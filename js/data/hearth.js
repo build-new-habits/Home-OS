@@ -1,11 +1,12 @@
-// js/data/hearth.js — 28 Nov 2026 v3
+// js/data/hearth.js — 28 Nov 2026 v4
+// v4: the price comment matches the decision of 27 Nov.
 // v3: aiImport — reading photos and captions with AI (Phase 45).
 // v2: menus — a whole menu into My meals in one tap (Phase 38).
 // Phase 36a. Free and Hearth.
 //
 // Graeme, 26 Nov 2026: "Free needs to be basic and premium has all features."
-// Hearth is the paid tier (COMPETITIVE_POSITION.md v3). £2.99 a month or
-// £24.99 a year per household. No billing yet: a household is switched to
+// Hearth is the paid tier (COMPETITIVE_POSITION.md v4). £3.99 a month or
+// £34.99 a year per household. No billing yet: a household is switched to
 // Hearth by hand in Supabase until the store phase.
 //
 // ---- Where the answer comes from ----
