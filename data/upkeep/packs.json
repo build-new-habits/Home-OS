@@ -1,109 +1,676 @@
 {
-  "version": "2026-11-28 v1",
+  "version": "2026-11-28 v2",
   "about": "Seasonal and occasion packs for Upkeep (Phase 46, Hearth). Offered from a month before opens_month to a month after closes_month. Ticked jobs are spread over Saturdays by choreCoach.spreadPack(). Book jobs end in a phone call, not steps.",
   "packs": [
-    { "id": "winter-ready", "title": "Ready for winter", "season": "winter", "opens_month": 11, "closes_month": 1,
+    {
+      "id": "winter-ready",
+      "title": "Ready for winter",
+      "season": "winter",
+      "opens_month": 11,
+      "closes_month": 1,
       "blurb": "Before the cold sets in: heating, alarms, the outside tap and the gutters.",
       "items": [
-        { "id": "wr-radiators", "title": "Bleed the radiators", "note": "Before the heating runs all day", "short_label": "radiators", "room": "whole_house", "tier": "comfort", "minutes": 20, "energy": "steady", "body_demand": "gentle",
+        {
+          "id": "wr-radiators",
+          "title": "Bleed the radiators",
+          "note": "Before the heating runs all day",
+          "short_label": "radiators",
+          "room": "whole_house",
+          "tier": "comfort",
+          "minutes": 20,
+          "energy": "steady",
+          "body_demand": "gentle",
           "steps": [
-            { "text": "Turn the heating off and let the radiators cool.", "done_when": "they're cool to touch" },
-            { "text": "Hold a cloth under the valve and turn the key a quarter.", "done_when": "you hear a hiss" },
-            { "text": "Close the valve when water drips out.", "done_when": "the hissing stops" },
-            { "text": "Do the next radiator, starting downstairs.", "done_when": "every radiator is done" }
-          ] },
-        { "id": "wr-alarms", "title": "Test smoke and CO alarms", "note": "Press each test button", "short_label": "alarms", "room": "whole_house", "tier": "hygiene", "minutes": 10, "energy": "low", "body_demand": "gentle",
+            {
+              "text": "Turn the heating off and let the radiators cool.",
+              "done_when": "they're cool to touch"
+            },
+            {
+              "text": "Hold a cloth under the valve and turn the key a quarter.",
+              "done_when": "you hear a hiss"
+            },
+            {
+              "text": "Close the valve when water drips out.",
+              "done_when": "the hissing stops"
+            },
+            {
+              "text": "Do the next radiator, starting downstairs.",
+              "done_when": "every radiator is done"
+            }
+          ]
+        },
+        {
+          "id": "wr-alarms",
+          "title": "Test smoke and CO alarms",
+          "note": "Press each test button",
+          "short_label": "alarms",
+          "room": "whole_house",
+          "tier": "hygiene",
+          "minutes": 10,
+          "energy": "low",
+          "body_demand": "gentle",
           "steps": [
-            { "text": "Press each alarm's test button, with a broom handle if it's high.", "done_when": "each one beeps" },
-            { "text": "Note any that stay quiet, for a new battery.", "done_when": "you've tried them all" }
-          ] },
-        { "id": "wr-tap", "title": "Cover the outside tap", "note": "A tap cover from any DIY shop", "short_label": "outside tap", "room": "outside", "tier": "comfort", "minutes": 15, "energy": "low", "body_demand": "gentle",
-          "supplies": ["Outside tap cover"],
+            {
+              "text": "Press each alarm's test button, with a broom handle if it's high.",
+              "done_when": "each one beeps"
+            },
+            {
+              "text": "Note any that stay quiet, for a new battery.",
+              "done_when": "you've tried them all"
+            }
+          ]
+        },
+        {
+          "id": "wr-tap",
+          "title": "Cover the outside tap",
+          "note": "A tap cover from any DIY shop",
+          "short_label": "outside tap",
+          "room": "outside",
+          "tier": "comfort",
+          "minutes": 15,
+          "energy": "low",
+          "body_demand": "gentle",
+          "supplies": [
+            "Outside tap cover"
+          ],
           "steps": [
-            { "text": "Turn off the tap's isolating valve indoors, if there is one.", "done_when": "the handle is across the pipe" },
-            { "text": "Open the outside tap to drain it, then close it.", "done_when": "no more water drips" },
-            { "text": "Fit the cover over the tap.", "done_when": "it's snug" }
-          ] },
-        { "id": "wr-furniture", "title": "Put garden furniture away", "note": "Or cover it", "short_label": "garden furniture", "room": "outside", "tier": "tidy", "minutes": 30, "energy": "steady", "body_demand": "demanding",
+            {
+              "text": "Turn off the tap's isolating valve indoors, if there is one.",
+              "done_when": "the handle is across the pipe"
+            },
+            {
+              "text": "Open the outside tap to drain it, then close it.",
+              "done_when": "no more water drips"
+            },
+            {
+              "text": "Fit the cover over the tap.",
+              "done_when": "it's snug"
+            }
+          ]
+        },
+        {
+          "id": "wr-furniture",
+          "title": "Put garden furniture away",
+          "note": "Or cover it",
+          "short_label": "garden furniture",
+          "room": "outside",
+          "tier": "tidy",
+          "minutes": 30,
+          "energy": "steady",
+          "body_demand": "demanding",
           "steps": [
-            { "text": "Wipe each chair and table dry.", "done_when": "no puddles are left" },
-            { "text": "Stack them in the shed or garage, or put the cover on.", "done_when": "nothing is out in the rain" }
-          ] },
-        { "id": "wr-draughts", "title": "Check draughts at doors", "note": "Feel for cold air and note any to fix", "short_label": "draughts", "room": "hall", "tier": "comfort", "minutes": 20, "energy": "low", "body_demand": "gentle",
+            {
+              "text": "Wipe each chair and table dry.",
+              "done_when": "no puddles are left"
+            },
+            {
+              "text": "Stack them in the shed or garage, or put the cover on.",
+              "done_when": "nothing is out in the rain"
+            }
+          ]
+        },
+        {
+          "id": "wr-draughts",
+          "title": "Check draughts at doors",
+          "note": "Feel for cold air and note any to fix",
+          "short_label": "draughts",
+          "room": "hall",
+          "tier": "comfort",
+          "minutes": 20,
+          "energy": "low",
+          "body_demand": "gentle",
           "steps": [
-            { "text": "Hold your hand along the edge of each outside door.", "done_when": "you've felt all four sides" },
-            { "text": "Note any door with cold air coming in.", "done_when": "you have a list" }
-          ] },
-        { "id": "wr-gutters", "title": "Clear gutters and drains", "note": "On a dry day with someone on the ladder, or get someone in", "short_label": "gutters", "room": "outside", "tier": "comfort", "minutes": 60, "energy": "full", "body_demand": "demanding", "help_ok": true,
+            {
+              "text": "Hold your hand along the edge of each outside door.",
+              "done_when": "you've felt all four sides"
+            },
+            {
+              "text": "Note any door with cold air coming in.",
+              "done_when": "you have a list"
+            }
+          ]
+        },
+        {
+          "id": "wr-gutters",
+          "title": "Clear gutters and drains",
+          "note": "On a dry day with someone on the ladder, or get someone in",
+          "short_label": "gutters",
+          "room": "outside",
+          "tier": "comfort",
+          "minutes": 60,
+          "energy": "full",
+          "body_demand": "demanding",
+          "help_ok": true,
           "steps": [
-            { "text": "Set the ladder on firm ground with someone holding it.", "done_when": "it doesn't wobble" },
-            { "text": "Scoop leaves out of the gutter into a bucket.", "done_when": "you can see the gutter's bottom" },
-            { "text": "Pour a jug of water in at the far end.", "done_when": "it runs out of the downpipe" },
-            { "text": "Clear leaves off the drain covers at the bottom.", "done_when": "the water drains away" }
-          ] }
-      ] },
-    { "id": "christmas-guests", "title": "Before Christmas guests", "season": "occasion", "opens_month": 12, "closes_month": 12,
+            {
+              "text": "Set the ladder on firm ground with someone holding it.",
+              "done_when": "it doesn't wobble"
+            },
+            {
+              "text": "Scoop leaves out of the gutter into a bucket.",
+              "done_when": "you can see the gutter's bottom"
+            },
+            {
+              "text": "Pour a jug of water in at the far end.",
+              "done_when": "it runs out of the downpipe"
+            },
+            {
+              "text": "Clear leaves off the drain covers at the bottom.",
+              "done_when": "the water drains away"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "christmas-guests",
+      "title": "Before Christmas guests",
+      "season": "occasion",
+      "opens_month": 12,
+      "closes_month": 12,
       "blurb": "A spare bed made, towels out, room in the fridge and an oven ready for the big day.",
       "items": [
-        { "id": "cg-bed", "title": "Make up the spare bed", "note": "Fresh bedding and a clear surface", "short_label": "spare bed", "room": "bedrooms", "tier": "comfort", "minutes": 20, "energy": "steady", "body_demand": "demanding",
+        {
+          "id": "cg-bed",
+          "title": "Make up the spare bed",
+          "note": "Fresh bedding and a clear surface",
+          "short_label": "spare bed",
+          "room": "bedrooms",
+          "tier": "comfort",
+          "minutes": 20,
+          "energy": "steady",
+          "body_demand": "demanding",
           "steps": [
-            { "text": "Fit a fresh sheet, corners first.", "done_when": "it's tight with no wrinkles" },
-            { "text": "Put the duvet in its cover and the pillowcases on.", "done_when": "the bed is made" },
-            { "text": "Clear a surface for their things.", "done_when": "there is space for a bag" }
-          ] },
-        { "id": "cg-towels", "title": "Put out guest towels", "note": "One big, one small each", "short_label": "guest towels", "room": "bathroom", "tier": "hygiene", "minutes": 5, "energy": "low", "body_demand": "gentle",
+            {
+              "text": "Fit a fresh sheet, corners first.",
+              "done_when": "it's tight with no wrinkles"
+            },
+            {
+              "text": "Put the duvet in its cover and the pillowcases on.",
+              "done_when": "the bed is made"
+            },
+            {
+              "text": "Clear a surface for their things.",
+              "done_when": "there is space for a bag"
+            }
+          ]
+        },
+        {
+          "id": "cg-towels",
+          "title": "Put out guest towels",
+          "note": "One big, one small each",
+          "short_label": "guest towels",
+          "room": "bathroom",
+          "tier": "hygiene",
+          "minutes": 5,
+          "energy": "low",
+          "body_demand": "gentle",
           "steps": [
-            { "text": "Fold a big and a small towel for each guest.", "done_when": "there's a pile each" },
-            { "text": "Leave them on the spare bed.", "done_when": "they're where guests will see them" }
-          ] },
-        { "id": "cg-fridge", "title": "Make room in the fridge", "note": "Space for the big shop", "short_label": "fridge space", "room": "kitchen", "tier": "hygiene", "minutes": 15, "energy": "steady", "body_demand": "gentle",
+            {
+              "text": "Fold a big and a small towel for each guest.",
+              "done_when": "there's a pile each"
+            },
+            {
+              "text": "Leave them on the spare bed.",
+              "done_when": "they're where guests will see them"
+            }
+          ]
+        },
+        {
+          "id": "cg-fridge",
+          "title": "Make room in the fridge",
+          "note": "Space for the big shop",
+          "short_label": "fridge space",
+          "room": "kitchen",
+          "tier": "hygiene",
+          "minutes": 15,
+          "energy": "steady",
+          "body_demand": "gentle",
           "steps": [
-            { "text": "Take out anything past its date.", "done_when": "only good food is left" },
-            { "text": "Move what's left onto the top shelves.", "done_when": "a shelf is empty" }
-          ] },
-        { "id": "cg-oven", "title": "Get the oven ready for the big day", "note": "A wipe now saves smoke on the day", "short_label": "oven", "room": "kitchen", "tier": "comfort", "minutes": 20, "energy": "steady", "body_demand": "demanding", "help_ok": true,
+            {
+              "text": "Take out anything past its date.",
+              "done_when": "only good food is left"
+            },
+            {
+              "text": "Move what's left onto the top shelves.",
+              "done_when": "a shelf is empty"
+            }
+          ]
+        },
+        {
+          "id": "cg-oven",
+          "title": "Get the oven ready for the big day",
+          "note": "A wipe now saves smoke on the day",
+          "short_label": "oven",
+          "room": "kitchen",
+          "tier": "comfort",
+          "minutes": 20,
+          "energy": "steady",
+          "body_demand": "demanding",
+          "help_ok": true,
           "steps": [
-            { "text": "Check the oven is cold, then take the shelves out.", "done_when": "the oven is empty" },
-            { "text": "Wipe the base and the door glass.", "done_when": "no burnt bits are left" },
-            { "text": "Check the roasting tin fits, then put the shelves back.", "done_when": "the tin slides in" }
-          ] },
-        { "id": "cg-hall", "title": "Clear the hall for coats and bags", "note": "Somewhere to put everything as they arrive", "short_label": "hall", "room": "hall", "tier": "tidy", "minutes": 10, "energy": "low", "body_demand": "gentle",
+            {
+              "text": "Check the oven is cold, then take the shelves out.",
+              "done_when": "the oven is empty"
+            },
+            {
+              "text": "Wipe the base and the door glass.",
+              "done_when": "no burnt bits are left"
+            },
+            {
+              "text": "Check the roasting tin fits, then put the shelves back.",
+              "done_when": "the tin slides in"
+            }
+          ]
+        },
+        {
+          "id": "cg-hall",
+          "title": "Clear the hall for coats and bags",
+          "note": "Somewhere to put everything as they arrive",
+          "short_label": "hall",
+          "room": "hall",
+          "tier": "tidy",
+          "minutes": 10,
+          "energy": "low",
+          "body_demand": "gentle",
           "steps": [
-            { "text": "Move shoes and bags off the hall floor.", "done_when": "the floor is clear" },
-            { "text": "Free up hooks or a chair for guests' coats.", "done_when": "there are empty hooks" }
-          ] }
-      ] },
-    { "id": "spring-reset", "title": "Spring reset", "season": "spring", "opens_month": 3, "closes_month": 5,
+            {
+              "text": "Move shoes and bags off the hall floor.",
+              "done_when": "the floor is clear"
+            },
+            {
+              "text": "Free up hooks or a chair for guests' coats.",
+              "done_when": "there are empty hooks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spring-reset",
+      "title": "Spring reset",
+      "season": "spring",
+      "opens_month": 3,
+      "closes_month": 5,
       "blurb": "Wardrobes, windows, under the beds, the garden coming back out, and the boiler booked.",
       "items": [
-        { "id": "sr-wardrobes", "title": "Swap winter clothes out", "note": "Coats and jumpers to the back", "short_label": "wardrobes", "room": "bedrooms", "tier": "tidy", "minutes": 30, "energy": "steady", "body_demand": "gentle",
+        {
+          "id": "sr-wardrobes",
+          "title": "Swap winter clothes out",
+          "note": "Coats and jumpers to the back",
+          "short_label": "wardrobes",
+          "room": "bedrooms",
+          "tier": "tidy",
+          "minutes": 30,
+          "energy": "steady",
+          "body_demand": "gentle",
           "steps": [
-            { "text": "Take out one wardrobe's winter clothes.", "done_when": "they're on the bed" },
-            { "text": "Put anything you didn't wear in a bag to give away.", "done_when": "the bag is tied" },
-            { "text": "Hang the rest at the back, lighter things at the front.", "done_when": "the bed is clear" }
-          ] },
-        { "id": "sr-under-beds", "title": "Hoover under the beds", "note": "Move what's stored there first", "short_label": "under the beds", "room": "bedrooms", "tier": "comfort", "minutes": 20, "energy": "full", "body_demand": "demanding",
+            {
+              "text": "Take out one wardrobe's winter clothes.",
+              "done_when": "they're on the bed"
+            },
+            {
+              "text": "Put anything you didn't wear in a bag to give away.",
+              "done_when": "the bag is tied"
+            },
+            {
+              "text": "Hang the rest at the back, lighter things at the front.",
+              "done_when": "the bed is clear"
+            }
+          ]
+        },
+        {
+          "id": "sr-under-beds",
+          "title": "Hoover under the beds",
+          "note": "Move what's stored there first",
+          "short_label": "under the beds",
+          "room": "bedrooms",
+          "tier": "comfort",
+          "minutes": 20,
+          "energy": "full",
+          "body_demand": "demanding",
           "steps": [
-            { "text": "Pull out whatever is stored under one bed.", "done_when": "you can see the floor" },
-            { "text": "Hoover under it with the long nozzle.", "done_when": "no dust is left" },
-            { "text": "Put back only what you still need.", "done_when": "it's tidy underneath" }
-          ] },
-        { "id": "sr-windows", "title": "Clean the windows inside and out", "note": "Or get the window cleaner in", "short_label": "windows", "room": "whole_house", "tier": "tidy", "minutes": 60, "energy": "full", "body_demand": "demanding", "help_ok": true,
+            {
+              "text": "Pull out whatever is stored under one bed.",
+              "done_when": "you can see the floor"
+            },
+            {
+              "text": "Hoover under it with the long nozzle.",
+              "done_when": "no dust is left"
+            },
+            {
+              "text": "Put back only what you still need.",
+              "done_when": "it's tidy underneath"
+            }
+          ]
+        },
+        {
+          "id": "sr-windows",
+          "title": "Clean the windows inside and out",
+          "note": "Or get the window cleaner in",
+          "short_label": "windows",
+          "room": "whole_house",
+          "tier": "tidy",
+          "minutes": 60,
+          "energy": "full",
+          "body_demand": "demanding",
+          "help_ok": true,
           "steps": [
-            { "text": "Spray one window at a time.", "done_when": "the glass looks misty" },
-            { "text": "Wipe in an S shape, top to bottom.", "done_when": "there are no drips" },
-            { "text": "Buff with a dry cloth.", "done_when": "no streaks when you look side-on" }
-          ] },
-        { "id": "sr-garden", "title": "Bring the garden furniture out", "note": "Wipe it down first", "short_label": "garden furniture", "room": "outside", "tier": "tidy", "minutes": 30, "energy": "steady", "body_demand": "demanding",
+            {
+              "text": "Spray one window at a time.",
+              "done_when": "the glass looks misty"
+            },
+            {
+              "text": "Wipe in an S shape, top to bottom.",
+              "done_when": "there are no drips"
+            },
+            {
+              "text": "Buff with a dry cloth.",
+              "done_when": "no streaks when you look side-on"
+            }
+          ]
+        },
+        {
+          "id": "sr-garden",
+          "title": "Bring the garden furniture out",
+          "note": "Wipe it down first",
+          "short_label": "garden furniture",
+          "room": "outside",
+          "tier": "tidy",
+          "minutes": 30,
+          "energy": "steady",
+          "body_demand": "demanding",
           "steps": [
-            { "text": "Carry the furniture out from the shed.", "done_when": "it's on the patio" },
-            { "text": "Wipe it with warm soapy water.", "done_when": "no green marks are left" }
-          ] },
-        { "id": "sr-boiler", "title": "Book the boiler service", "note": "Once a year, before next winter", "short_label": "boiler service", "room": "utility", "tier": "hygiene", "minutes": 10, "energy": "low", "body_demand": "gentle", "job_kind": "book",
+            {
+              "text": "Carry the furniture out from the shed.",
+              "done_when": "it's on the patio"
+            },
+            {
+              "text": "Wipe it with warm soapy water.",
+              "done_when": "no green marks are left"
+            }
+          ]
+        },
+        {
+          "id": "sr-boiler",
+          "title": "Book the boiler service",
+          "note": "Once a year, before next winter",
+          "short_label": "boiler service",
+          "room": "utility",
+          "tier": "hygiene",
+          "minutes": 10,
+          "energy": "low",
+          "body_demand": "gentle",
+          "job_kind": "book",
           "steps": [
-            { "text": "Find the last service date on the boiler or its paperwork.", "done_when": "you know when it was" },
-            { "text": "Ring your engineer or landlord to book a date.", "done_when": "it's in the calendar" }
-          ] }
-      ] }
+            {
+              "text": "Find the last service date on the boiler or its paperwork.",
+              "done_when": "you know when it was"
+            },
+            {
+              "text": "Ring your engineer or landlord to book a date.",
+              "done_when": "it's in the calendar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summer-fresh",
+      "title": "Summer refresh",
+      "season": "summer",
+      "opens_month": 6,
+      "closes_month": 8,
+      "blurb": "Barbecue clean, cushions washed, fans dusted, and the bins kept fresh in the heat.",
+      "items": [
+        {
+          "id": "su-bbq",
+          "title": "Clean the barbecue",
+          "note": "Before the first one of the year",
+          "short_label": "barbecue",
+          "room": "outside",
+          "tier": "hygiene",
+          "minutes": 30,
+          "energy": "steady",
+          "body_demand": "demanding",
+          "supplies": [
+            "Grill brush"
+          ],
+          "steps": [
+            {
+              "text": "Check the barbecue is cold, then lift out the grill.",
+              "done_when": "it's on the ground"
+            },
+            {
+              "text": "Scrub the grill with a wire brush and soapy water.",
+              "done_when": "no burnt bits are left"
+            },
+            {
+              "text": "Empty the old ash or check the gas bottle.",
+              "done_when": "it's ready to light"
+            },
+            {
+              "text": "Put the grill back.",
+              "done_when": "it sits level"
+            }
+          ]
+        },
+        {
+          "id": "su-cushions",
+          "title": "Wash the outdoor cushions",
+          "note": "Covers in the machine, pads in the sun",
+          "short_label": "cushions",
+          "room": "outside",
+          "tier": "tidy",
+          "minutes": 20,
+          "energy": "low",
+          "body_demand": "gentle",
+          "supplies": [
+            "Laundry detergent"
+          ],
+          "steps": [
+            {
+              "text": "Unzip the covers and put them on a 30-degree wash.",
+              "done_when": "the machine is running"
+            },
+            {
+              "text": "Stand the pads in the sun to air.",
+              "done_when": "they feel dry"
+            }
+          ]
+        },
+        {
+          "id": "su-fans",
+          "title": "Dust the fans and vents",
+          "note": "So they blow air, not dust",
+          "short_label": "fans",
+          "room": "whole_house",
+          "tier": "comfort",
+          "minutes": 15,
+          "energy": "low",
+          "body_demand": "gentle",
+          "steps": [
+            {
+              "text": "Switch off and unplug each fan.",
+              "done_when": "they're still"
+            },
+            {
+              "text": "Wipe the blades and grilles with a damp cloth.",
+              "done_when": "the cloth comes away clean"
+            }
+          ]
+        },
+        {
+          "id": "su-bins",
+          "title": "Freshen the wheelie bins",
+          "note": "Smells grow fast in the heat",
+          "short_label": "bins",
+          "room": "outside",
+          "tier": "hygiene",
+          "minutes": 15,
+          "energy": "steady",
+          "body_demand": "gentle",
+          "steps": [
+            {
+              "text": "After collection, rinse each bin with the hose.",
+              "done_when": "the water runs clear"
+            },
+            {
+              "text": "Stand them upside down in the sun to dry.",
+              "done_when": "they're resting on their lids"
+            }
+          ]
+        },
+        {
+          "id": "su-windows",
+          "title": "Clean the outside windows",
+          "note": "Or get the window cleaner in",
+          "short_label": "windows",
+          "room": "outside",
+          "tier": "tidy",
+          "minutes": 45,
+          "energy": "full",
+          "body_demand": "demanding",
+          "help_ok": true,
+          "steps": [
+            {
+              "text": "Hose or sponge the outside of each window.",
+              "done_when": "the dirt is off"
+            },
+            {
+              "text": "Squeegee from top to bottom.",
+              "done_when": "no streaks when you look side-on"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autumn-ready",
+      "title": "Ready for autumn",
+      "season": "autumn",
+      "opens_month": 9,
+      "closes_month": 10,
+      "blurb": "Before the dark evenings: the heating tried, leaves cleared, pots in, torches charged.",
+      "items": [
+        {
+          "id": "au-heating",
+          "title": "Try the heating before you need it",
+          "note": "A short run finds a problem while engineers are free",
+          "short_label": "heating",
+          "room": "utility",
+          "tier": "comfort",
+          "minutes": 15,
+          "energy": "low",
+          "body_demand": "gentle",
+          "steps": [
+            {
+              "text": "Turn the heating on for twenty minutes.",
+              "done_when": "the timer goes"
+            },
+            {
+              "text": "Feel each radiator from top to bottom.",
+              "done_when": "you've tried them all"
+            },
+            {
+              "text": "Note any that stay cold at the top, for bleeding.",
+              "done_when": "you have a list"
+            }
+          ]
+        },
+        {
+          "id": "au-leaves",
+          "title": "Clear leaves from paths and drains",
+          "note": "Wet leaves get slippery",
+          "short_label": "leaves",
+          "room": "outside",
+          "tier": "hygiene",
+          "minutes": 30,
+          "energy": "steady",
+          "body_demand": "demanding",
+          "steps": [
+            {
+              "text": "Rake the leaves into piles.",
+              "done_when": "the path is clear"
+            },
+            {
+              "text": "Scoop them into the garden bin or compost.",
+              "done_when": "no piles are left"
+            },
+            {
+              "text": "Clear any leaves sitting on drain covers.",
+              "done_when": "water drains away"
+            }
+          ]
+        },
+        {
+          "id": "au-pots",
+          "title": "Bring in pots and tender plants",
+          "note": "Before the first frost",
+          "short_label": "pots",
+          "room": "outside",
+          "tier": "tidy",
+          "minutes": 20,
+          "energy": "steady",
+          "body_demand": "demanding",
+          "steps": [
+            {
+              "text": "Choose the pots that won't survive a frost.",
+              "done_when": "you have them in a row"
+            },
+            {
+              "text": "Carry them into a porch, shed or sunny window.",
+              "done_when": "none are left out"
+            }
+          ]
+        },
+        {
+          "id": "au-torches",
+          "title": "Charge the torches and check batteries",
+          "note": "For power cuts and dark evenings",
+          "short_label": "torches",
+          "room": "whole_house",
+          "tier": "comfort",
+          "minutes": 10,
+          "energy": "low",
+          "body_demand": "gentle",
+          "supplies": [
+            "Batteries"
+          ],
+          "steps": [
+            {
+              "text": "Switch on each torch.",
+              "done_when": "you know which work"
+            },
+            {
+              "text": "Charge or change the batteries in any that are dim.",
+              "done_when": "they all shine brightly"
+            }
+          ]
+        },
+        {
+          "id": "au-chimney",
+          "title": "Book the chimney sweep",
+          "note": "If you have a fire or stove you use",
+          "short_label": "chimney sweep",
+          "room": "living",
+          "tier": "hygiene",
+          "minutes": 10,
+          "energy": "low",
+          "body_demand": "gentle",
+          "job_kind": "book",
+          "steps": [
+            {
+              "text": "Find a sweep near you, or last year's receipt.",
+              "done_when": "you have a number"
+            },
+            {
+              "text": "Ring to book a date before you light the first fire.",
+              "done_when": "it's in the calendar"
+            }
+          ]
+        }
+      ]
+    }
   ]
 }
