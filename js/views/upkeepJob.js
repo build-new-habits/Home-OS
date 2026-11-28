@@ -1,4 +1,5 @@
-// js/views/upkeepJob.js — 28 Nov 2026 v1
+// js/views/upkeepJob.js — 28 Nov 2026 v2
+// v2 (46b): a job being changed links to its steps (#/upkeep-steps).
 // Phase 46. Add or change a job (#/upkeep-job, ?job=<id> to change one,
 // ?room=<room> to start in a room).
 //
@@ -12,6 +13,8 @@ import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
 import { loadUpkeep, saveJob, archiveJob, ROOM_LABELS, ROOM_ORDER } from '../data/upkeep.js';
 import { ROUTES } from '../components/upkeepParts.js';
+
+const STEPS_ROUTE = '#/upkeep-steps';
 
 const EVERY = [[1, 'Every day'], [2, 'Every 2 days'], [3, 'Every 3 days'], [7, 'Every week'], [14, 'Every fortnight'],
   [30, 'Every month'], [60, 'Every 2 months'], [90, 'Every 3 months'], [182, 'Every 6 months'], [365, 'Once a year']];
@@ -78,6 +81,13 @@ export function render(mountEl) {
     mountEl.appendChild(action.element);
 
     if (job) {
+      const n = (job.steps || []).length;
+      const stepsLink = el('a', { class: 'hub-link upkeep-steps-link', href: `${STEPS_ROUTE}?job=${encodeURIComponent(job.id)}` });
+      const stepsText = el('span', { class: 'hub-text' });
+      stepsText.append(el('span', { class: 'hub-title', text: n ? `Steps (${n})` : 'Add steps' }),
+        el('span', { class: 'hub-blurb', text: n ? 'What Do it with me shows, one at a time.' : 'So Do it with me can take you through it.' }));
+      stepsLink.append(stepsText, el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
+      mountEl.appendChild(stepsLink);
       const stop = el('button', { type: 'button', class: 'btn btn-quiet', text: 'Stop doing this job' });
       stop.addEventListener('click', async () => {
         const out = await archiveJob(job.id, true);

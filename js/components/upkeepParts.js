@@ -21,7 +21,8 @@ export const ROUTES = Object.freeze({
   guide: '#/upkeep-guide',
   log: '#/upkeep-log',
   room: '#/upkeep-room',
-  job: '#/upkeep-job'
+  job: '#/upkeep-job',
+  steps: '#/upkeep-steps'
 });
 
 /** In memory only. Resets with the day, or when the app is closed. */

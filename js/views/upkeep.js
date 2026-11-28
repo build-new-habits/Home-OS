@@ -1,4 +1,7 @@
-// js/views/upkeep.js — 28 Nov 2026 v1
+// js/views/upkeep.js — 28 Nov 2026 v2
+// v2 (46b): kitchen links (Hearth). A roast yesterday puts the oven wipe on
+// today; the shop day puts the fridge wipe on. Said in a "From your
+// kitchen" card, and in the job's own reason.
 // Phase 46. Upkeep › Today (#/upkeep). Reference design:
 // Docs/Current/prototypes/upkeep-prototype.html, the Today screen.
 //
@@ -16,7 +19,11 @@ import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
 import { showCompletionStamp } from '../components/completionStamp.js';
 import { loadUpkeep, markDone, undoDone } from '../data/upkeep.js';
-import { planDay } from '../lib/choreCoach.js';
+import { planDay, kitchenLinks } from '../lib/choreCoach.js';
+import { loadHearth, isHearth } from '../data/hearth.js';
+import { listPlan, DAYS } from '../data/mealPlan.js';
+import { readBuild } from '../data/favourites.js';
+import { mondayOf } from '../lib/weeks.js';
 import {
   ROUTES, todaysChoices, isoToday, upkeepTabs, freshnessBar, tierChip, choiceRow, switchRow
 } from '../components/upkeepParts.js';
@@ -32,6 +39,7 @@ export function render(mountEl) {
   const choices = todaysChoices(today);
   let jobs = [];
   let done = [];
+  let yesterdayMeals = [];
 
   mountEl.appendChild(el('h1', { text: 'Upkeep' }));
   mountEl.appendChild(upkeepTabs('today'));
@@ -90,7 +98,10 @@ export function render(mountEl) {
     );
     body.appendChild(ask);
 
-    const plan = planDay(jobs, done, { todayIso: today, energy: choices.energy, minutes: choices.minutes, gentle: choices.gentle });
+    const links = isHearth()
+      ? kitchenLinks(jobs, done, { todayIso: today, yesterday: yesterdayMeals, shopToday: shopIsToday() })
+      : { boost: {}, notes: [] };
+    const plan = planDay(jobs, done, { todayIso: today, energy: choices.energy, minutes: choices.minutes, gentle: choices.gentle, boost: links.boost });
 
     // ---- Your N minutes ----
     const head = el('div', { class: 'upkeep-plan-head' });
@@ -141,6 +152,13 @@ export function render(mountEl) {
     body.append(waitH, list);
     if (plan.waiting.length > 12) body.appendChild(el('p', { class: 'field-hint', text: `And ${plan.waiting.length - 12} more, by room in Rooms.` }));
 
+    if (links.notes.length) {
+      const note = el('aside', { class: 'upkeep-kitchen', 'aria-labelledby': 'upkeep-kitchen-h' });
+      note.appendChild(el('h2', { id: 'upkeep-kitchen-h', text: 'From your kitchen' }));
+      for (const n of links.notes) note.appendChild(el('p', { text: n }));
+      body.appendChild(note);
+    }
+
     const more = el('div', { class: 'upkeep-more' });
     const off = el('button', { type: 'button', class: 'btn btn-quiet', text: 'Take today off' });
     off.addEventListener('click', () => {
@@ -170,9 +188,24 @@ export function render(mountEl) {
     action.element.hidden = true;
   }
 
-  loadUpkeep().then((res) => {
+  function shopIsToday() {
+    const build = readBuild();
+    return Boolean(build.on) && new Date().getDay() === build.day;
+  }
+
+  // Yesterday's planned meals, for the oven link. Yesterday can be last
+  // week (a Monday looks back at Sunday), so its own week is read.
+  async function readYesterday() {
+    const d = new Date(); d.setDate(d.getDate() - 1);
+    const code = DAYS[(d.getDay() + 6) % 7].value;
+    const res = await listPlan(mondayOf(d));
+    if (!res.ok) return [];
+    return (res.data || []).filter((e) => e.day_of_week === code && e.meals && e.meals.name && !e.is_leftover).map((e) => e.meals.name);
+  }
+
+  Promise.all([loadUpkeep(), loadHearth(), readYesterday().catch(() => [])]).then(([res, , meals]) => {
     if (destroyed) return;
-    jobs = res.data.jobs; done = res.data.done;
+    jobs = res.data.jobs; done = res.data.done; yesterdayMeals = meals;
     if (!jobs.length) welcome(); else paint();
   });
 
