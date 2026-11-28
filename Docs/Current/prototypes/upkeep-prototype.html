@@ -1,0 +1,802 @@
+<!doctype html>
+<!-- upkeep-prototype.html — 28 Nov 2026 v3 -->
+<!-- v3: excellence review (claude/UPKEEP_EXCELLENCE_REVIEW.md). One-minute setup, "When did you last…?",
+     Do it with me (guided steps), Stop here still counts, Go gently on my body, Take today off,
+     Did something else, Already done, Undo, Running low → Shop, room icons, pack ticks, Book jobs. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up your home — Alongside: Home prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#F1F3EE;--surface:#FFFFFF;--raised:#F8FAF6;--border:#D5DAD3;--text:#1C2620;--muted:#4E5A52;
+  --accent:#2B6649;--accent-strong:#1E4A35;--on-accent:#FFFFFF;--focus:#B65C2E;
+  --chip:#E1EDE4;--chip-ink:#1C4D33;--fill:#2F5C54;
+  --hyg:#CFE0F1;--hyg-ink:#1A4670;--tidy:#EDEAE1;--tidy-ink:#4E4637;
+  --pack:#3A2F52;--pack-ink:#FFFFFF;
+  --display:'Bricolage Grotesque','Avenir Next','Segoe UI',sans-serif;
+  --body:'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.5}
+.app{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding-bottom:5.5rem}
+.app.focus-mode{padding-bottom:1rem}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:.5rem 1rem;z-index:10}
+.skip:focus{left:.5rem;top:.5rem}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+header.top{padding:1.5rem 1.25rem .5rem}
+header.top p{margin:0;font-size:.9375rem;color:var(--muted)}
+h1{margin:0;font-family:var(--display);font-size:1.9rem;font-weight:700}
+h2{margin:0;font-family:var(--display);font-size:1.25rem;font-weight:700}
+h3{margin:0;font-size:1.0625rem;font-weight:700}
+p{margin:0}
+.tabs{display:flex;gap:.5rem;padding:.5rem 1.25rem .75rem;overflow-x:auto}
+.tab{min-height:44px;padding:0 1rem;display:flex;align-items:center;border-radius:22px;border:1.5px solid var(--muted);background:var(--surface);color:var(--text);font-size:.9375rem;white-space:nowrap;text-decoration:none}
+.tab[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.card{background:var(--surface);border-radius:16px;box-shadow:0 1px 2px rgba(35,38,31,.08);padding:1rem}
+.stack{display:flex;flex-direction:column;gap:.625rem}
+.pad{padding:1.25rem 1rem 0}
+.mx{margin:.25rem 1rem 0}
+.muted{color:var(--muted)}
+.small{font-size:.8125rem}
+.sm{font-size:.9375rem}
+.b{font-weight:700}
+.seg{display:grid;gap:.5rem}
+.opt,.btn{min-height:44px;border-radius:12px;border:1.5px solid var(--muted);background:var(--surface);color:var(--text);font-size:.9375rem;padding:0 .75rem}
+.opt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.btn.line{border-color:var(--accent);color:var(--accent);font-weight:700}
+.btn.line[aria-pressed="true"]{background:var(--chip);color:var(--chip-ink)}
+.quiet{min-height:44px;border:0;background:none;color:var(--accent);font-weight:700;font-size:.9375rem;padding:0 .5rem;text-decoration:underline;text-underline-offset:3px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:44px;width:100%;border:0;background:none;padding:0;text-align:left;color:var(--text)}
+.switch .track{flex-shrink:0;width:52px;height:30px;border-radius:15px;background:var(--surface);border:2px solid var(--muted);position:relative}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:left 120ms}
+.switch[aria-checked="true"] .track{background:var(--accent);border-color:var(--accent)}
+.switch[aria-checked="true"] .track::after{left:25px;background:var(--on-accent)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem}
+.chip{flex-shrink:0;padding:.25rem .625rem;border-radius:12px;font-size:.8125rem;font-weight:700}
+.chip.hygiene{background:var(--hyg);color:var(--hyg-ink)}
+.chip.comfort{background:var(--chip);color:var(--chip-ink)}
+.chip.tidy,.chip.book{background:var(--tidy);color:var(--tidy-ink)}
+.bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;flex-grow:1}
+.bar span{height:10px;border-radius:3px;background:var(--chip)}
+.bar span.on{background:var(--fill)}
+.bar.small span{height:8px}
+.bar.guess span.on{background:repeating-linear-gradient(90deg,var(--fill) 0 4px,var(--chip) 4px 7px);outline:1px solid var(--fill);outline-offset:-1px}
+.job{position:relative}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.stamp{position:absolute;top:3rem;right:1rem;transform:rotate(-8deg);border:3px solid var(--accent);color:var(--accent);border-radius:8px;padding:.125rem .625rem;font-family:var(--display);font-weight:700;font-size:1.125rem;letter-spacing:.08em;background:var(--surface)}
+.stamp.part{font-size:.9375rem}
+.list{background:var(--surface);border-radius:16px;margin:0;padding:0;list-style:none}
+.list li{padding:.5rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:.75rem;min-height:60px}
+.list li:last-child{border-bottom:0}
+.note{margin:1rem 1rem 0;padding:.875rem 1rem;border-radius:16px;background:var(--chip);color:var(--chip-ink);display:flex;gap:.75rem;align-items:flex-start}
+.primary{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--accent);color:var(--on-accent);font-size:1.0625rem;font-weight:700;text-decoration:none;padding:0 1rem;text-align:center}
+.primary:hover{background:var(--accent-strong)}
+.action{padding:1rem;display:flex;flex-direction:column;gap:.25rem;align-items:center}
+a.link-card{display:flex;flex-direction:column;gap:.625rem;color:var(--text);text-decoration:none}
+.room-ic{width:40px;height:40px;border-radius:12px;background:var(--chip);color:var(--chip-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.daybar{height:10px;border-radius:5px;background:var(--chip);overflow:hidden}
+.daybar span{display:block;height:100%;background:var(--fill);border-radius:5px;transition:width 220ms cubic-bezier(.4,0,.2,1)}
+.pack-head{background:var(--pack);color:var(--pack-ink);padding:1.125rem 1rem}
+.pack-head h2{font-size:1.5rem}
+.pack{padding:0;overflow:hidden}
+.pack ul{list-style:none;margin:0;padding:.25rem 1rem}
+.pack li{border-bottom:1px solid var(--border)}
+.tick{display:flex;gap:.75rem;align-items:flex-start;padding:.75rem 0;min-height:44px;cursor:pointer}
+.tick input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--accent);flex-shrink:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;font-weight:700;font-size:1rem;margin-bottom:.5rem}
+.radios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.radios label{position:relative}
+.radios input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.radios span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border-radius:12px;border:1.5px solid var(--muted);background:var(--surface);font-size:.875rem;padding:.25rem}
+.radios input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.radios input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:56px}
+.stepper .ctl{display:flex;align-items:center;gap:.5rem}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);font-size:1.25rem;font-weight:700}
+.stepper button:disabled{border-color:var(--border);color:var(--muted);cursor:default}
+.stepper output{min-width:2ch;text-align:center;font-weight:700;font-size:1.1875rem}
+.dots{display:flex;gap:6px}
+.dots span{flex:1;height:6px;border-radius:3px;background:var(--chip)}
+.dots span.on{background:var(--fill)}
+.step-text{font-family:var(--display);font-size:1.6rem;line-height:1.25;font-weight:700}
+.signal{padding:.875rem 1rem;border-radius:12px;background:var(--chip);color:var(--chip-ink)}
+.toast{position:fixed;left:50%;bottom:6.25rem;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:.5rem .5rem .5rem 1rem;border-radius:12px;font-size:.9375rem;width:min(400px,92vw);display:flex;align-items:center;justify-content:space-between;gap:.75rem;z-index:20}
+.toast button{min-height:44px;border:0;background:none;color:#A6D2C6;font-weight:700;padding:0 .75rem;text-decoration:underline}
+nav.main{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border)}
+nav.main ul{max-width:430px;margin:0 auto;padding:.375rem .25rem .875rem;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav.main a{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.8125rem;color:var(--muted);text-decoration:none}
+nav.main a[aria-current="page"]{color:var(--accent);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app" id="app">
+  <header class="top" id="top">
+    <p id="dateline">Saturday 28 November</p>
+    <h1 id="title" tabindex="-1">Upkeep</h1>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Upkeep sections">
+    <a class="tab" href="#today" data-view="today">Today</a>
+    <a class="tab" href="#week" data-view="week">Week</a>
+    <a class="tab" href="#rooms" data-view="rooms">Rooms</a>
+    <a class="tab" href="#seasons" data-view="seasons">Seasons</a>
+  </nav>
+
+  <main id="main">
+    <!-- SETUP 1 -->
+    <section data-view-panel="setup" aria-labelledby="title" hidden>
+      <div class="mx stack" style="gap:1rem">
+        <p class="sm muted">Step 1 of 2 · about a minute</p>
+        <div class="dots" aria-hidden="true"><span class="on"></span><span></span></div>
+        <p class="sm">Tell us about your home and we'll set up the jobs, how long they take and how often they come round. You can change any of it later.</p>
+        <div class="card stack" style="gap:.25rem">
+          <div class="stepper"><span id="beds-l" class="b">Bedrooms</span>
+            <div class="ctl" role="group" aria-labelledby="beds-l">
+              <button type="button" data-step="beds" data-d="-1" aria-label="One fewer bedroom">−</button>
+              <output id="beds" aria-live="polite">3</output>
+              <button type="button" data-step="beds" data-d="1" aria-label="One more bedroom">+</button></div></div>
+          <div class="stepper"><span id="baths-l" class="b">Bathrooms and toilets</span>
+            <div class="ctl" role="group" aria-labelledby="baths-l">
+              <button type="button" data-step="baths" data-d="-1" aria-label="One fewer bathroom">−</button>
+              <output id="baths" aria-live="polite">1</output>
+              <button type="button" data-step="baths" data-d="1" aria-label="One more bathroom">+</button></div></div>
+        </div>
+        <div class="card stack" style="gap:.25rem">
+          <button type="button" class="switch" role="switch" aria-checked="true" data-flag="garden"><span><span class="b">A garden or yard</span><br><span class="small muted">Adds outdoor and seasonal jobs</span></span><span class="track" aria-hidden="true"></span></button>
+          <button type="button" class="switch" role="switch" aria-checked="false" data-flag="pets"><span><span class="b">Pets</span><br><span class="small muted">Adds hoovering more often, and bowls and beds</span></span><span class="track" aria-hidden="true"></span></button>
+          <button type="button" class="switch" role="switch" aria-checked="true" data-flag="kids"><span><span class="b">Children at home</span><br><span class="small muted">Adds a few more washes and wipe-downs</span></span><span class="track" aria-hidden="true"></span></button>
+        </div>
+        <p class="card sm" id="setup-sum" aria-live="polite"></p>
+      </div>
+      <div class="action">
+        <a class="primary" href="#setup-last">Next: when did you last…?</a>
+        <a class="quiet" href="#today">Skip and add jobs myself</a>
+      </div>
+    </section>
+
+    <!-- SETUP 2 -->
+    <section data-view-panel="setup-last" aria-labelledby="title" hidden>
+      <div class="mx stack" style="gap:1rem">
+        <p class="sm muted">Step 2 of 2</p>
+        <div class="dots" aria-hidden="true"><span class="on"></span><span class="on"></span></div>
+        <p class="sm">So the bars start honest. A rough answer is fine. "Not sure" is shown as a guess until you next do the job.</p>
+        <div class="card stack" style="gap:1.25rem" id="last-list"></div>
+      </div>
+      <div class="action">
+        <button class="primary" type="button" id="finish-setup">Set up my jobs</button>
+        <a class="quiet" href="#setup">Back</a>
+      </div>
+    </section>
+
+    <!-- TODAY -->
+    <section data-view-panel="today" aria-label="Today" hidden>
+      <div id="today-on">
+        <div class="card stack mx" style="gap:.875rem">
+          <h2>How's today looking?</h2>
+          <div class="stack" style="gap:.5rem">
+            <span class="sm muted" id="energy-l">Energy</span>
+            <div class="seg" role="group" aria-labelledby="energy-l" style="grid-template-columns:repeat(3,minmax(0,1fr))" id="energy"></div>
+          </div>
+          <div class="stack" style="gap:.5rem">
+            <span class="sm muted" id="time-l">Time you have</span>
+            <div class="seg" role="group" aria-labelledby="time-l" style="grid-template-columns:repeat(4,minmax(0,1fr))" id="time"></div>
+          </div>
+          <button type="button" class="switch" role="switch" aria-checked="false" id="gentle"><span><span class="b">Go gently on my body</span><br><span class="small muted">No kneeling, stretching, lifting or ladders today</span></span><span class="track" aria-hidden="true"></span></button>
+        </div>
+        <div class="pad stack">
+          <div class="row" style="padding:0 .25rem">
+            <h2 id="plan-h">Your 20 minutes</h2>
+            <span class="sm muted" id="plan-sum" aria-live="polite"></span>
+          </div>
+          <div class="stack" id="picked"></div>
+        </div>
+        <div class="pad stack" style="gap:.5rem">
+          <h2 style="font-size:1.125rem;padding:0 .25rem">These can wait</h2>
+          <ul class="list" id="waiting"></ul>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem">
+            <a class="quiet" href="#log">Did something else?</a>
+            <button type="button" class="quiet" id="day-off">Take today off</button>
+          </div>
+        </div>
+        <aside class="note" aria-label="From your kitchen">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M9 14h6"/></svg>
+          <p class="sm">Roast chicken is on Sunday's plan. The oven clean is set for Monday, once it's cooled.</p>
+        </aside>
+        <div class="action"><a class="primary" href="#guide" id="start">Start</a></div>
+      </div>
+      <div id="today-off" hidden>
+        <div class="card stack mx" style="gap:.75rem">
+          <h2>Today's off</h2>
+          <p class="sm">Nothing piles up. Tomorrow is planned as normal, from what's due then.</p>
+        </div>
+        <div class="action"><button type="button" class="primary" id="day-on">Bring today back</button></div>
+      </div>
+    </section>
+
+    <!-- LOG -->
+    <section data-view-panel="log" aria-label="Did something else" hidden>
+      <div class="mx stack">
+        <h2>What did you do?</h2>
+        <p class="sm muted">Tap a job to count it as done today. Undo is on the message that follows.</p>
+        <ul class="list" id="log-list"></ul>
+      </div>
+      <div class="action"><a class="primary" href="#today">Back to today</a></div>
+    </section>
+
+    <!-- GUIDE -->
+    <section data-view-panel="guide" aria-labelledby="g-title" hidden>
+      <div id="g-steps" class="mx stack" style="gap:1rem">
+        <div class="row" style="align-items:center">
+          <a class="quiet" href="#today" style="padding-left:0">Close</a>
+          <span class="sm muted"><span class="visually-hidden">Time so far: </span><span id="g-time">0:00</span></span>
+        </div>
+        <div class="stack" style="gap:.375rem">
+          <p class="sm muted" id="g-count" aria-live="polite"></p>
+          <h2 id="g-title"></h2>
+          <div class="dots" id="g-dots" aria-hidden="true"></div>
+        </div>
+        <div class="card stack" style="gap:1rem;padding:1.25rem">
+          <p class="step-text" id="g-step" tabindex="-1"></p>
+          <p class="signal sm"><span class="b">Done when</span> <span id="g-signal"></span></p>
+        </div>
+        <div class="two"><button type="button" class="btn" id="g-back">Back a step</button><button type="button" class="btn line" id="g-stop">Stop here</button></div>
+        <p class="small muted" style="text-align:center">Stopping partway still counts. The bar fills back halfway.</p>
+        <button type="button" class="primary" id="g-next">Next step</button>
+      </div>
+      <div id="g-end" class="mx stack" style="gap:1rem" hidden>
+        <div class="card stack job" style="gap:.5rem;min-height:9rem;justify-content:center">
+          <h2 id="g-end-title" tabindex="-1"></h2>
+          <p class="sm muted" id="g-end-sub"></p>
+          <span class="stamp" id="g-end-stamp" aria-hidden="true" style="top:auto;bottom:1rem">COMPLETE</span>
+        </div>
+        <div class="card stack" id="g-supplies-card">
+          <h3>Running low on anything?</h3>
+          <p class="sm muted">Tap any that are nearly out. They go on the household list in Shop.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:.5rem" id="g-supplies" role="group" aria-label="Supplies running low"></div>
+          <button type="button" class="btn line" id="g-add-shop">Add to Shop</button>
+        </div>
+        <a class="primary" href="#today">Back to today</a>
+      </div>
+    </section>
+
+    <!-- WEEK -->
+    <section data-view-panel="week" aria-label="Week" hidden>
+      <div class="card stack mx" style="gap:.75rem">
+        <h2 id="week-h" aria-live="polite"></h2>
+        <p class="sm" id="week-sub"></p>
+        <div class="seg" role="group" aria-label="Show the week" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <button class="opt" type="button" id="wk-before" aria-pressed="false">As it falls</button>
+          <button class="opt" type="button" id="wk-after" aria-pressed="true">Evened out</button>
+        </div>
+        <span class="small muted">Light day: Tuesday. Tap any day to make it lighter.</span>
+      </div>
+      <div class="pad stack" id="days" style="gap:.5rem"></div>
+      <div class="action"><button class="primary" type="button" id="use-week">Use this week</button></div>
+    </section>
+
+    <!-- ROOMS -->
+    <section data-view-panel="rooms" aria-label="Rooms" hidden>
+      <div class="card stack mx">
+        <h2 style="font-family:var(--body);font-size:1.0625rem">How the bars work</h2>
+        <p class="sm">A bar fills as time passes since a job was done. Full means ready when you are. A dashed bar is a guess until you next do the job. Nothing turns red, and nothing counts against you.</p>
+        <div id="legend" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem"></div>
+      </div>
+      <div class="pad stack">
+        <h2 style="padding:0 .25rem">Your rooms</h2>
+        <div class="stack" id="rooms"></div>
+      </div>
+      <div class="action"><a class="primary" href="#rooms" id="add-room">Add a room or a job</a></div>
+    </section>
+
+    <!-- SEASONS -->
+    <section data-view-panel="seasons" aria-label="Seasons" hidden>
+      <div class="card pack mx" style="box-shadow:0 4px 12px rgba(35,38,31,.12)">
+        <div class="pack-head stack" style="gap:.375rem">
+          <span class="small b" style="letter-spacing:.06em">IN SEASON NOW</span>
+          <h2>Ready for winter</h2>
+          <span class="sm" id="pack-sum" aria-live="polite"></span>
+        </div>
+        <fieldset><legend class="visually-hidden">Jobs to add</legend><ul id="pack-jobs"></ul></fieldset>
+        <div class="stack" style="padding:.875rem 1rem 1rem">
+          <h3 style="font-size:.9375rem">Spread over Saturdays</h3>
+          <div class="stack" id="spread" style="gap:.375rem"></div>
+          <button class="primary" type="button" id="add-pack" style="margin-top:.25rem">Add to my calendar</button>
+        </div>
+      </div>
+      <div class="pad stack" style="gap:.5rem">
+        <h2 style="padding:0 .25rem">Coming up</h2>
+        <div class="stack" id="months" style="gap:.5rem"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="main" id="bottom" aria-label="Main">
+  <ul>
+    <li><a href="#today" data-soon><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-7 8 7v9H4z"/></svg>Today</a></li>
+    <li><a href="#today" data-soon><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Plan</a></li>
+    <li><a href="#today" data-soon><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Meals</a></li>
+    <li><a href="#today" data-soon><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16l-1.5 11a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Shop</a></li>
+    <li><a href="#today" aria-current="page"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3l-4.5 8"/><path d="M7 11h8l3 10H4z"/><path d="M9 15v3M13 15v3"/></svg>Upkeep</a></li>
+  </ul>
+</nav>
+<div class="toast" id="toast" role="status" hidden><span id="toast-msg"></span><button type="button" id="toast-undo" hidden>Undo</button></div>
+<style>.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, attrs, html) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // ---------- Toast with optional Undo ----------
+  var toastTimer, undoFn = null;
+  function toast(msg, undo) {
+    $('toast-msg').textContent = msg; $('toast').hidden = false;
+    undoFn = undo || null; $('toast-undo').hidden = !undo;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { $('toast').hidden = true; undoFn = null; }, undo ? 7000 : 3000);
+  }
+  $('toast-undo').addEventListener('click', function () { if (undoFn) undoFn(); $('toast').hidden = true; undoFn = null; });
+
+  // ---------- Jobs ----------
+  var E = { low: 1, steady: 2, full: 3 };
+  var W = { hygiene: 3, comfort: 2, tidy: 1 };
+  var TIER = { hygiene: 'Hygiene', comfort: 'Comfort', tidy: 'Tidy' };
+  function S(t, d) { return { t: t, d: d }; }
+  var tasks = [
+    { id: 'bath', title: 'Bathroom clean', room: 'Bathroom', minutes: 25, energy: 'full', tier: 'hygiene', fresh: 1.0, body: true,
+      supplies: ['Toilet cleaner', 'Bathroom spray', 'Cloths'],
+      steps: [S('Squirt toilet cleaner under the rim.', 'the rim is coated all round'), S('Spray the bath or shower and leave it to soak.', 'every surface looks wet'),
+        S('Spray the sink and taps, then wipe with a damp cloth.', 'no streaks when you look side-on'), S('Scrub the bath or shower, then rinse it.', 'no soap marks are left'),
+        S('Brush the toilet bowl and flush.', 'the water runs clear'), S('Wipe the floor round the toilet and sink.', 'the floor is dry')],
+      quick: { title: 'Toilet and sink', minutes: 8, energy: 'low', body: false,
+        steps: [S('Squirt toilet cleaner under the rim.', 'the rim is coated all round'), S('Spray the sink and taps, then wipe with a damp cloth.', 'no streaks when you look side-on'),
+          S('Brush the toilet bowl and flush.', 'the water runs clear'), S('Wipe the seat, lid and handle with a fresh cloth.', 'nothing feels sticky'),
+          S('Rinse both cloths and hang them to dry.', 'they’re over the bath or a radiator')] } },
+    { id: 'kit', title: 'Wipe kitchen surfaces and hob', room: 'Kitchen', minutes: 7, energy: 'low', tier: 'hygiene', fresh: 0.9, body: false,
+      supplies: ['Kitchen spray', 'Cloths'],
+      steps: [S('Clear the worktop into one pile.', 'you can see the whole surface'), S('Spray the hob and worktops.', 'every surface is damp'),
+        S('Wipe from the back to the front.', 'the crumbs are at the edge'), S('Sweep the crumbs into the bin.', 'the worktop is clear')] },
+    { id: 'bed', title: 'Change the bedding', room: 'Bedrooms', minutes: 20, energy: 'steady', tier: 'hygiene', fresh: 1.0, body: true,
+      supplies: ['Laundry detergent'],
+      steps: [S('Strip the duvet cover, sheet and pillowcases.', 'the bed is bare'), S('Fit the fresh sheet, corners first.', 'it’s tight with no wrinkles'),
+        S('Put the duvet in its cover and shake it.', 'the duvet corners reach the cover corners'), S('Put fresh pillowcases on.', 'no pillow is showing'),
+        S('Take the used bedding to the wash basket.', 'it’s all in the basket')],
+      quick: { title: 'Pillowcases only', minutes: 5, energy: 'low', body: false,
+        steps: [S('Take the pillowcases off.', 'the pillows are bare'), S('Put fresh ones on.', 'no pillow is showing'), S('Put the used ones in the wash basket.', 'they’re in the basket')] } },
+    { id: 'hoov', title: 'Hoover downstairs', room: 'Living room', minutes: 15, energy: 'steady', tier: 'comfort', fresh: 0.85, body: true,
+      supplies: ['Hoover bags'],
+      steps: [S('Pick up anything on the floor.', 'the floor is clear'), S('Hoover the middle of each room.', 'you can see lines on the carpet'),
+        S('Do the edges with the nozzle.', 'the skirting has no dust line'), S('Empty the hoover if it’s past the line.', 'it’s below the line')] },
+    { id: 'wash', title: 'Put a wash on', room: 'Utility', minutes: 5, energy: 'low', tier: 'comfort', fresh: 0.8, body: false,
+      supplies: ['Laundry detergent'],
+      steps: [S('Load the machine with darks or lights.', 'the drum is about three-quarters full'), S('Add detergent and choose the wash.', 'the dial is set'), S('Press start.', 'you can hear it filling')] },
+    { id: 'dust', title: 'Dust the living room', room: 'Living room', minutes: 10, energy: 'low', tier: 'tidy', fresh: 0.9, body: false, wait: 'Fine until Tuesday',
+      supplies: ['Dusters'],
+      steps: [S('Take a dry duster or a damp cloth.', 'it’s in your hand'), S('Wipe surfaces from high to low.', 'the top shelves are done first'), S('Shake the duster outside.', 'no more dust falls')] },
+    { id: 'win', title: 'Inside windows', room: 'Whole house', minutes: 30, energy: 'full', tier: 'tidy', fresh: 0.7, body: true, wait: 'Fine until next weekend',
+      supplies: ['Glass cleaner'],
+      steps: [S('Spray one window at a time.', 'the glass looks misty'), S('Wipe in an S shape, top to bottom.', 'there are no drips'), S('Buff with a dry cloth.', 'no streaks when you look side-on')] }
+  ];
+  var byId = {}; tasks.forEach(function (t) { byId[t.id] = t; });
+  var today = { energy: 'low', time: 20, gentle: false, off: false, done: {} }; // done[id] = 'full' | 'part'
+
+  function stateLabel(f) { return f >= 1 ? 'Ready when you are' : f >= 0.8 ? 'Due a look' : f >= 0.5 ? 'Fine' : 'Fresh'; }
+  function freshOf(t) { var d = today.done[t.id]; return d === 'full' ? 0 : d === 'part' ? 0.5 : t.fresh; }
+  function bar(n, label, cls) {
+    var b = el('div', { class: 'bar' + (cls ? ' ' + cls : ''), role: 'img', 'aria-label': label });
+    for (var i = 0; i < 5; i++) b.appendChild(el('span', i < n ? { class: 'on' } : null));
+    return b;
+  }
+
+  function fits(t, lvl) { return E[t.energy] <= lvl && !(today.gentle && t.body); }
+  function plan() {
+    var lvl = E[today.energy];
+    var cands = tasks.map(function (t) {
+      if (fits(t, lvl)) return Object.assign({}, t, { why: null, version: 'full' });
+      if (t.quick && t.tier === 'hygiene' && fits(t.quick, lvl)) {
+        var why = (today.gentle && t.body) ? 'The gentle version: no kneeling or lifting, and the hygiene part still gets done.'
+          : 'The quick version, so the hygiene part still gets done today.';
+        return Object.assign({}, t, t.quick, { why: why, version: 'quick' });
+      }
+      return null;
+    }).filter(Boolean).sort(function (a, b) { return W[b.tier] * b.fresh - W[a.tier] * a.fresh; });
+    var used = 0, picked = [], ids = {};
+    cands.forEach(function (t) { if (used + t.minutes <= today.time) { picked.push(t); used += t.minutes; ids[t.id] = 1; } });
+    var waiting = tasks.filter(function (t) { return !ids[t.id]; }).map(function (t) {
+      var reason = t.wait || ((today.gentle && t.body) ? 'Saved for a day your body’s up to it'
+        : E[t.energy] > lvl ? 'Saved for a fuller day' : 'Tomorrow, if there’s time');
+      return { t: t, when: reason };
+    });
+    return { picked: picked, used: used, waiting: waiting };
+  }
+
+  function markDone(id, kind, label) {
+    var prev = today.done[id];
+    today.done[id] = kind; renderAll();
+    toast((kind === 'part' ? 'Saved as part done. That still counts: ' : 'Done: ') + label + '.', function () {
+      if (prev) today.done[id] = prev; else delete today.done[id]; renderAll();
+    });
+  }
+
+  function options(host, list, current, onPick) {
+    host.innerHTML = '';
+    list.forEach(function (o) {
+      var b = el('button', { type: 'button', class: 'opt', 'aria-pressed': String(o.value === current) }, esc(o.label));
+      b.addEventListener('click', function () { onPick(o.value); });
+      host.appendChild(b);
+    });
+  }
+
+  var guideJob = null; // { id, title, steps, supplies, version }
+  function renderToday() {
+    $('today-on').hidden = today.off; $('today-off').hidden = !today.off;
+    if (today.off) return;
+    options($('energy'), [{ value: 'low', label: 'Low' }, { value: 'steady', label: 'Steady' }, { value: 'full', label: 'Full' }], today.energy,
+      function (v) { today.energy = v; renderToday(); });
+    options($('time'), [10, 20, 45, 60].map(function (m) { return { value: m, label: m + ' min' }; }), today.time,
+      function (v) { today.time = v; renderToday(); });
+    $('gentle').setAttribute('aria-checked', String(today.gentle));
+
+    var p = plan();
+    $('plan-h').textContent = 'Your ' + today.time + ' minutes';
+    $('plan-sum').textContent = p.picked.length + (p.picked.length === 1 ? ' job' : ' jobs') + ' · ' + p.used + ' min';
+
+    var host = $('picked'); host.innerHTML = '';
+    if (!p.picked.length) host.appendChild(el('p', { class: 'card sm' }, 'Nothing fits today, and that’s fine. Everything is listed below for another day.'));
+    p.picked.forEach(function (t) {
+      var d = today.done[t.id];
+      var f = freshOf(t), n = Math.round(f * 5), lbl = stateLabel(f);
+      var reason = t.why || (t.tier === 'hygiene' ? 'Hygiene first: this one keeps the house healthy.'
+        : t.minutes <= 5 ? 'Five minutes, and the machine does the rest.' : 'Next in line, and it fits your time.');
+      var card = el('article', { class: 'card stack job', 'aria-labelledby': 'job-' + t.id });
+      card.innerHTML = '<div class="row" style="align-items:flex-start"><div class="stack" style="gap:.25rem">' +
+        '<h3 id="job-' + t.id + '">' + esc(t.title) + '</h3><span class="sm muted">' + esc(t.room) + ' · ' + t.minutes + ' min · ' + t.steps.length + ' steps</span></div>' +
+        '<span class="chip ' + t.tier + '">' + TIER[t.tier] + '</span></div>';
+      var br = el('div', { style: 'display:flex;align-items:center;gap:.625rem' });
+      br.appendChild(bar(n, lbl + ', ' + n + ' of 5'));
+      br.appendChild(el('span', { class: 'small muted', style: 'min-width:6.5rem;text-align:right' }, esc(lbl)));
+      card.appendChild(br);
+      card.appendChild(el('p', { class: 'sm' }, esc(reason)));
+      var btns = el('div', { class: 'two' });
+      var guide = el('a', { class: 'btn line', href: '#guide', style: 'display:flex;align-items:center;justify-content:center;text-decoration:none' }, 'Do it with me');
+      guide.addEventListener('click', function () { guideJob = t; });
+      var done = el('button', { type: 'button', class: 'btn line', 'aria-label': (d ? 'Undo done: ' : 'Mark done: ') + t.title }, d ? 'Undo done' : 'Mark done');
+      done.addEventListener('click', function () {
+        if (d) { delete today.done[t.id]; renderAll(); } else markDone(t.id, 'full', t.title);
+        var again = $('job-' + t.id); if (again) again.closest('article').querySelectorAll('button')[0].focus();
+      });
+      btns.appendChild(guide); btns.appendChild(done); card.appendChild(btns);
+      if (d) card.appendChild(el('span', { class: 'stamp' + (d === 'part' ? ' part' : ''), 'aria-hidden': 'true' }, d === 'part' ? 'PART DONE' : 'COMPLETE'));
+      host.appendChild(card);
+    });
+
+    var w = $('waiting'); w.innerHTML = '';
+    p.waiting.forEach(function (x) {
+      var li = el('li');
+      var d = today.done[x.t.id];
+      li.appendChild(el('div', { class: 'stack', style: 'gap:0' }, '<span class="sm b">' + esc(x.t.title) + '</span><span class="small muted">' + esc(d ? 'Done today' : x.when) + '</span>'));
+      if (!d) {
+        var b = el('button', { type: 'button', class: 'btn', 'aria-label': 'Already done: ' + x.t.title }, 'Already done');
+        b.addEventListener('click', function () { markDone(x.t.id, 'full', x.t.title); });
+        li.appendChild(b);
+      }
+      w.appendChild(li);
+    });
+
+    var next = p.picked.filter(function (t) { return !today.done[t.id]; })[0];
+    var s = $('start');
+    if (next) { s.textContent = 'Start with ' + next.title.toLowerCase(); s.setAttribute('href', '#guide'); s.onclick = function () { guideJob = next; }; }
+    else { s.textContent = p.picked.length ? 'That’s today done' : 'Have a cup of tea'; s.setAttribute('href', '#today'); s.onclick = function (e) { e.preventDefault(); toast('Nothing else needed today.'); }; }
+  }
+  $('gentle').addEventListener('click', function () { today.gentle = !today.gentle; renderToday(); });
+  $('day-off').addEventListener('click', function () { today.off = true; renderToday(); $('title').focus(); toast('Today’s off.', function () { today.off = false; renderToday(); }); });
+  $('day-on').addEventListener('click', function () { today.off = false; renderToday(); $('title').focus(); });
+
+  // ---------- LOG ----------
+  function renderLog() {
+    var ul = $('log-list'); ul.innerHTML = '';
+    tasks.forEach(function (t) {
+      var li = el('li'); var d = today.done[t.id];
+      li.appendChild(el('div', { class: 'stack', style: 'gap:0' }, '<span class="sm b">' + esc(t.title) + '</span><span class="small muted">' + esc(t.room) + (d ? ' · done today' : '') + '</span>'));
+      if (!d) {
+        var b = el('button', { type: 'button', class: 'btn line', 'aria-label': 'Count as done: ' + t.title }, 'Done');
+        b.addEventListener('click', function () { markDone(t.id, 'full', t.title); });
+        li.appendChild(b);
+      }
+      ul.appendChild(li);
+    });
+  }
+
+  // ---------- GUIDE ----------
+  var g = { i: 0, start: 0, tick: null, picks: {} };
+  function startGuide() {
+    if (!guideJob) { var p = plan(); guideJob = p.picked.filter(function (t) { return !today.done[t.id]; })[0] || p.picked[0] || tasks[1]; }
+    g.i = 0; g.start = Date.now(); g.picks = {};
+    $('g-steps').hidden = false; $('g-end').hidden = true;
+    clearInterval(g.tick); g.tick = setInterval(tickTime, 1000); tickTime();
+    renderStep(false);
+  }
+  function tickTime() { var s = Math.floor((Date.now() - g.start) / 1000); $('g-time').textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function renderStep(focus) {
+    var steps = guideJob.steps, st = steps[g.i];
+    $('g-title').textContent = guideJob.title;
+    $('g-count').textContent = 'Step ' + (g.i + 1) + ' of ' + steps.length;
+    var dots = $('g-dots'); dots.innerHTML = '';
+    steps.forEach(function (_, k) { dots.appendChild(el('span', k <= g.i ? { class: 'on' } : null)); });
+    $('g-step').textContent = st.t; $('g-signal').textContent = st.d + '.';
+    $('g-back').disabled = g.i === 0;
+    $('g-next').textContent = g.i === steps.length - 1 ? 'Finish' : 'Next step';
+    if (focus) $('g-step').focus();
+  }
+  function endGuide(kind) {
+    clearInterval(g.tick);
+    var mins = Math.max(1, Math.round((Date.now() - g.start) / 60000));
+    today.done[guideJob.id] = kind;
+    $('g-steps').hidden = true; $('g-end').hidden = false;
+    $('g-end-title').textContent = guideJob.title;
+    $('g-end-sub').textContent = kind === 'part'
+      ? 'Part done, and that still counts. ' + (g.i) + ' of ' + guideJob.steps.length + ' steps. The bar is back to halfway.'
+      : 'All ' + guideJob.steps.length + ' steps, about ' + mins + ' min. The bar is back to Fresh.';
+    $('g-end-stamp').textContent = kind === 'part' ? 'PART DONE' : 'COMPLETE';
+    var host = $('g-supplies'); host.innerHTML = '';
+    var sup = guideJob.supplies || [];
+    $('g-supplies-card').hidden = !sup.length;
+    sup.forEach(function (s) {
+      var b = el('button', { type: 'button', class: 'opt', 'aria-pressed': 'false' }, esc(s));
+      b.addEventListener('click', function () { g.picks[s] = !g.picks[s]; b.setAttribute('aria-pressed', String(!!g.picks[s])); });
+      host.appendChild(b);
+    });
+    $('g-end-title').focus();
+  }
+  $('g-next').addEventListener('click', function () {
+    if (g.i < guideJob.steps.length - 1) { g.i++; renderStep(true); } else endGuide('full');
+  });
+  $('g-back').addEventListener('click', function () { if (g.i > 0) { g.i--; renderStep(true); } });
+  $('g-stop').addEventListener('click', function () {
+    if (g.i === 0) { clearInterval(g.tick); location.hash = '#today'; toast('Stopped before starting. Nothing recorded, and it’s still on today.'); return; }
+    endGuide('part');
+  });
+  $('g-add-shop').addEventListener('click', function () {
+    var list = Object.keys(g.picks).filter(function (k) { return g.picks[k]; });
+    if (!list.length) { toast('Nothing picked. Tap any that are nearly out first.'); return; }
+    toast('Added to Shop: ' + list.join(', ') + '.', function () { toast('Taken off the list.'); });
+  });
+
+  // ---------- WEEK ----------
+  var weekEven = true, lighter = {};
+  var before = [['Monday', 10, 'Bins back in, wipe surfaces'], ['Tuesday', 5, 'Put a wash on'], ['Wednesday', 10, 'Wipe surfaces, wash'],
+    ['Thursday', 15, 'Surfaces, toilet and sink'], ['Friday', 5, 'Put a wash on'],
+    ['Saturday', 95, 'Bathroom, bedding, hoover, dusting, fridge, oven, mirrors, floors'], ['Sunday', 20, 'Bins out, bits left from Saturday']];
+  var after = [['Monday', 25, 'Oven clean, after Sunday’s roast · bins back in'], ['Tuesday', 15, 'Toilet and sink · put a wash on'],
+    ['Wednesday', 25, 'Hoover downstairs · dust the living room'], ['Thursday', 25, 'Fridge wipe before Friday’s shop · surfaces · bathroom floor'],
+    ['Friday', 15, 'Pillowcases · surfaces · put a wash on'], ['Saturday', 30, 'Bathroom clean · mirrors'],
+    ['Sunday', 25, 'Change the bedding · bins out for Monday']];
+  function evened() {
+    // Rebalance: each extra light day sheds 10 minutes, shared across the heavier days.
+    var rows = after.map(function (d) { return d.slice(); });
+    var shed = 0, light = Object.keys(lighter).filter(function (k) { return lighter[k]; });
+    rows.forEach(function (r) { if (lighter[r[0]] && r[1] > 10) { shed += r[1] - 10; r[1] = 10; r[2] = 'Light day: the hygiene basics only'; } });
+    var heavy = rows.filter(function (r) { return !lighter[r[0]] && r[0] !== 'Tuesday'; });
+    heavy.forEach(function (r, k) { var add = Math.floor(shed / heavy.length) + (k < shed % heavy.length ? 1 : 0); r[1] += add; });
+    return { rows: rows, light: light };
+  }
+  function renderWeek() {
+    var data = weekEven ? evened().rows : before;
+    var max = Math.max.apply(null, data.map(function (d) { return d[1]; }));
+    $('week-h').textContent = weekEven ? 'No day over ' + max + ' minutes' : 'Saturday takes 95 minutes';
+    $('week-sub').textContent = weekEven
+      ? 'The same 160 minutes, spread so the hygiene jobs come round more often and most of Saturday stays yours.'
+      : 'Most of the week’s jobs land on one day. Evening it out keeps on top of it in smaller pieces.';
+    $('wk-before').setAttribute('aria-pressed', String(!weekEven));
+    $('wk-after').setAttribute('aria-pressed', String(weekEven));
+    var host = $('days'); host.innerHTML = '';
+    data.forEach(function (d) {
+      var isLight = d[0] === 'Tuesday' || lighter[d[0]];
+      var a = el('article', { class: 'card stack', style: 'gap:.5rem' });
+      a.innerHTML = '<div class="row"><h3>' + d[0] + (isLight ? '<span class="sm muted" style="font-weight:400"> · light day</span>' : '') +
+        '</h3><span class="sm b">' + d[1] + ' min</span></div>' +
+        '<div class="daybar" aria-hidden="true"><span style="width:' + Math.round(d[1] / 95 * 100) + '%"></span></div>' +
+        '<span class="sm muted">' + esc(d[2]) + '</span>';
+      if (weekEven && d[0] !== 'Tuesday') {
+        var b = el('button', { type: 'button', class: 'quiet', style: 'align-self:flex-start;padding-left:0', 'aria-pressed': String(!!lighter[d[0]]) },
+          lighter[d[0]] ? 'Back to normal' : 'Make ' + d[0] + ' lighter');
+        b.addEventListener('click', function () { lighter[d[0]] = !lighter[d[0]]; renderWeek(); toast(lighter[d[0]] ? d[0] + ' is lighter. The rest moved to other days.' : d[0] + ' is back to normal.'); });
+        a.appendChild(b);
+      }
+      host.appendChild(a);
+    });
+  }
+  $('wk-before').addEventListener('click', function () { weekEven = false; renderWeek(); });
+  $('wk-after').addEventListener('click', function () { weekEven = true; renderWeek(); });
+  $('use-week').addEventListener('click', function () { toast(weekEven ? 'This week is set. Each day’s jobs show on Today.' : 'Choose Evened out first to use the spread week.'); });
+
+  // ---------- ROOMS ----------
+  var ICON = {
+    Bathroom: '<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/>',
+    Kitchen: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 10h14M9 6.5h2M9 14v3"/>',
+    Bedrooms: '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 15h18M3 18v2M21 18v2"/><rect x="6" y="7" width="5" height="3" rx="1"/>',
+    'Living room': '<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M5 18v2M19 18v2"/>',
+    Utility: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M8 6.5h2"/>',
+    Outside: '<path d="M12 21v-7"/><path d="M12 14c-4 0-6-3-6-6a6 6 0 0 1 12 0c0 3-2 6-6 6z"/><path d="M4 21h16"/>'
+  };
+  function renderRooms() {
+    var lg = $('legend'); lg.innerHTML = '';
+    [[1, 'Fresh'], [3, 'Fine'], [4, 'Due a look'], [5, 'Ready']].forEach(function (x) {
+      var d = el('div', { class: 'stack small muted', style: 'gap:.25rem' });
+      var b = bar(x[0], '', 'small'); b.removeAttribute('role'); b.removeAttribute('aria-label'); b.setAttribute('aria-hidden', 'true');
+      d.appendChild(b); d.appendChild(el('span', null, x[1])); lg.appendChild(d);
+    });
+    var lab = function (n) { return n >= 5 ? 'Ready when you are' : n >= 4 ? 'Due a look' : n >= 3 ? 'Fine' : 'Fresh'; };
+    var host = $('rooms'); host.innerHTML = '';
+    var bathN = today.done.bath ? (today.done.bath === 'full' ? 1 : 3) : 5;
+    [['Bathroom', bathN, '4 jobs · next: toilet and sink, 8 min'], ['Kitchen', today.done.kit ? 1 : 4, '6 jobs · next: wipe surfaces and hob, 7 min'],
+     ['Bedrooms', today.done.bed ? 3 : 5, '3 jobs · bedding is ready to change'], ['Living room', 3, '3 jobs · dusting is fine until Tuesday'],
+     ['Utility', today.done.wash ? 1 : 4, '2 jobs · next: put a wash on, 5 min'], ['Outside', 2, '2 jobs · bins out Sunday evening · one is a guess']].forEach(function (r) {
+      var a = el('a', { class: 'card link-card', href: '#rooms' });
+      a.innerHTML = '<div style="display:flex;align-items:center;gap:.75rem"><span class="room-ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICON[r[0]] + '</svg></span>' +
+        '<span style="flex-grow:1;font-size:1.0625rem;font-weight:700">' + r[0] + '</span>' +
+        '<span class="small muted" style="display:flex;align-items:center;gap:.375rem">' + lab(r[1]) +
+        '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span></div>';
+      a.appendChild(bar(r[1], r[0] + ': ' + lab(r[1]) + ', ' + r[1] + ' of 5' + (r[0] === 'Outside' ? ', a guess' : ''), r[0] === 'Outside' ? 'guess' : ''));
+      a.appendChild(el('span', { class: 'sm muted' }, r[2]));
+      a.addEventListener('click', function (e) { e.preventDefault(); toast('In the app, this opens ' + r[0] + ' and its jobs.'); });
+      host.appendChild(a);
+    });
+  }
+  $('add-room').addEventListener('click', function (e) { e.preventDefault(); toast('In the app, this opens Add a job.'); });
+
+  // ---------- SEASONS ----------
+  var pack = [
+    { t: 'Bleed the radiators', n: 'Before the heating runs all day', m: 20, e: 'Steady', on: true, s: 'radiators' },
+    { t: 'Test smoke and CO alarms', n: 'Press each test button', m: 10, e: 'Low', on: true, s: 'alarms' },
+    { t: 'Cover the outside tap', n: 'A tap cover from any DIY shop', m: 15, e: 'Low', on: true, s: 'outside tap' },
+    { t: 'Put garden furniture away', n: 'Or cover it', m: 30, e: 'Steady', on: true, s: 'garden furniture' },
+    { t: 'Check draughts at doors', n: 'Feel for cold air and note any to fix', m: 20, e: 'Low', on: true, s: 'draughts' },
+    { t: 'Clear gutters and drains', n: 'On a dry day with someone on the ladder, or get someone in', m: 60, e: 'Full', on: true, s: 'gutters' }
+  ];
+  var packAdded = false;
+  function spreadPack() {
+    var on = pack.filter(function (j) { return j.on; });
+    var sats = ['6 Dec', '13 Dec', '20 Dec', '27 Dec'], out = [], cur = [], mins = 0;
+    var light = on.filter(function (j) { return j.e !== 'Full'; }), heavy = on.filter(function (j) { return j.e === 'Full'; });
+    light.forEach(function (j) { if (mins + j.m > 45 && cur.length) { out.push(cur); cur = []; mins = 0; } cur.push(j.s); mins += j.m; });
+    if (cur.length) out.push(cur);
+    heavy.forEach(function (j) { out.push([j.s + ', if it’s dry']); });
+    return out.slice(0, 4).map(function (g, k) { return [sats[k], g.join(', ').replace(/^./, function (c) { return c.toUpperCase(); })]; });
+  }
+  function renderSeasons() {
+    var on = pack.filter(function (j) { return j.on; });
+    var total = on.reduce(function (s, j) { return s + j.m; }, 0);
+    var h = Math.floor(total / 60), mm = total % 60;
+    $('pack-sum').textContent = on.length + ' of ' + pack.length + ' jobs ticked · about ' + (h ? h + (h === 1 ? ' hour ' : ' hours ') : '') + (mm ? mm + ' minutes' : '') + (total ? '' : 'nothing yet') + ' in all';
+    var ul = $('pack-jobs'); ul.innerHTML = '';
+    pack.forEach(function (j, k) {
+      var li = el('li');
+      li.innerHTML = '<label class="tick"><input type="checkbox" ' + (j.on ? 'checked' : '') + ' data-k="' + k + '">' +
+        '<span style="flex-grow:1" class="stack"><span class="sm b">' + esc(j.t) + '</span><span class="small muted">' + esc(j.n) + '</span></span>' +
+        '<span class="small muted" style="text-align:right;flex-shrink:0">' + j.m + ' min<br>' + j.e + ' energy</span></label>';
+      li.querySelector('input').addEventListener('change', function (e) { pack[k].on = e.target.checked; renderSeasons(); ul.querySelector('[data-k="' + k + '"]').focus(); });
+      ul.appendChild(li);
+    });
+    var sp = $('spread'); sp.innerHTML = '';
+    spreadPack().forEach(function (s) {
+      sp.appendChild(el('div', { style: 'display:flex;gap:.75rem;align-items:baseline' }, '<span class="sm b" style="min-width:4rem">' + s[0] + '</span><span class="sm">' + esc(s[1]) + '</span>'));
+    });
+    if (!on.length) sp.appendChild(el('p', { class: 'sm muted' }, 'Tick a job to see when it would go.'));
+    $('add-pack').textContent = packAdded ? 'Added. Tap to take off' : 'Add ' + on.length + ' jobs to my calendar';
+    $('add-pack').disabled = !on.length && !packAdded;
+    var m = $('months'); m.innerHTML = '';
+    [['December', null, 'Before Christmas guests: spare bed, guest towels, oven ready for the big day'], ['January', null, 'Defrost the freezer · descale the kettle and shower head'],
+     ['February', null, 'Spring reset opens early: wardrobes, windows, under the beds'], ['March', 'Book', 'Ring to book the boiler service · spring reset']].forEach(function (x) {
+      var a = el('a', { class: 'card link-card', href: '#seasons', style: 'gap:.375rem' });
+      a.innerHTML = '<div class="row" style="align-items:center"><span style="font-size:1.0625rem;font-weight:700">' + x[0] + '</span>' +
+        '<span style="display:flex;gap:.5rem;align-items:center">' + (x[1] ? '<span class="chip book">' + x[1] + '</span>' : '') +
+        '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4E5A52" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span></div>' +
+        '<span class="sm muted">' + esc(x[2]) + '</span>';
+      a.addEventListener('click', function (e) { e.preventDefault(); toast('In the app, this opens ' + x[0] + '’s jobs.'); });
+      m.appendChild(a);
+    });
+  }
+  $('add-pack').addEventListener('click', function () {
+    packAdded = !packAdded; renderSeasons();
+    if (packAdded) toast('Ready for winter is on your calendar.', function () { packAdded = false; renderSeasons(); });
+    else toast('Taken off your calendar.');
+  });
+
+  // ---------- SETUP ----------
+  var home = { beds: 3, baths: 1, garden: true, pets: false, kids: true };
+  var last = [['Clean the bathroom', 'week'], ['Change the bedding', 'while'], ['Hoover downstairs', 'week'], ['Wipe out the fridge', 'unsure'], ['Clean the oven', 'while']];
+  function setupSum() {
+    var jobs = 12 + home.beds * 3 + home.baths * 4 + (home.garden ? 5 : 0) + (home.pets ? 4 : 0) + (home.kids ? 3 : 0);
+    var mins = 60 + home.beds * 15 + home.baths * 25 + (home.garden ? 20 : 0) + (home.pets ? 20 : 0) + (home.kids ? 15 : 0);
+    $('setup-sum').innerHTML = 'That’s <strong>' + jobs + ' jobs</strong>, about <strong>' + Math.floor(mins / 60) + ' hours ' + (mins % 60) + ' minutes a week</strong>, spread over seven days. Most days are 15 to 30 minutes.';
+    $('beds').textContent = home.beds; $('baths').textContent = home.baths;
+    document.querySelectorAll('[data-step]').forEach(function (b) {
+      var k = b.getAttribute('data-step'), d = +b.getAttribute('data-d');
+      var min = k === 'beds' ? 0 : 1, max = k === 'beds' ? 6 : 4;
+      b.disabled = (d < 0 && home[k] <= min) || (d > 0 && home[k] >= max);
+    });
+    document.querySelectorAll('[data-flag]').forEach(function (b) { b.setAttribute('aria-checked', String(home[b.getAttribute('data-flag')])); });
+  }
+  document.querySelectorAll('[data-step]').forEach(function (b) {
+    b.addEventListener('click', function () { home[b.getAttribute('data-step')] += +b.getAttribute('data-d'); setupSum(); });
+  });
+  document.querySelectorAll('[data-flag]').forEach(function (b) {
+    b.addEventListener('click', function () { var k = b.getAttribute('data-flag'); home[k] = !home[k]; setupSum(); });
+  });
+  function renderLast() {
+    var host = $('last-list'); host.innerHTML = '';
+    last.forEach(function (row, k) {
+      var fs = el('fieldset');
+      fs.innerHTML = '<legend>' + esc(row[0]) + '</legend><div class="radios">' +
+        [['week', 'This week'], ['while', 'A while ago'], ['unsure', 'Not sure']].map(function (o) {
+          return '<label><input type="radio" name="last' + k + '" value="' + o[0] + '"' + (row[1] === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span></label>';
+        }).join('') + '</div>';
+      fs.addEventListener('change', function (e) { last[k][1] = e.target.value; });
+      host.appendChild(fs);
+    });
+  }
+  $('finish-setup').addEventListener('click', function () {
+    var guesses = last.filter(function (r) { return r[1] === 'unsure'; }).length;
+    location.hash = '#today';
+    toast('Your jobs are set up.' + (guesses ? (guesses === 1 ? ' One job is a guess until you next do it.' : ' ' + guesses + ' jobs are guesses until you next do them.') : ''));
+  });
+
+  // ---------- Bottom bar ----------
+  document.querySelectorAll('[data-soon]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); toast('This prototype covers Upkeep only.'); });
+  });
+
+  // ---------- Routing ----------
+  var VIEWS = {
+    setup: ['Set up your home', 'One minute', 'Set up your home', true],
+    'setup-last': ['When did you last…?', 'One minute', 'When did you last…?', true],
+    today: ['Upkeep', 'Saturday 28 November', 'Upkeep: Today', false],
+    log: ['Upkeep', 'Saturday 28 November', 'Upkeep: Did something else', false],
+    guide: ['Do it with me', 'Saturday 28 November', 'Upkeep: Do it with me', true],
+    week: ['Upkeep', '30 November to 6 December', 'Upkeep: Week', false],
+    rooms: ['Upkeep', 'Saturday 28 November', 'Upkeep: Rooms', false],
+    seasons: ['Upkeep', 'Late autumn', 'Upkeep: Seasons', false]
+  };
+  var TABFOR = { today: 'today', log: 'today', week: 'week', rooms: 'rooms', seasons: 'seasons' };
+  function renderAll() { renderToday(); renderLog(); renderRooms(); }
+  function route(moveFocus) {
+    var v = (location.hash || '#setup').slice(1);
+    if (!VIEWS[v]) v = 'today';
+    var cfg = VIEWS[v];
+    if (v !== 'guide') { clearInterval(g.tick); }
+    document.querySelectorAll('[data-view-panel]').forEach(function (s) { s.hidden = s.getAttribute('data-view-panel') !== v; });
+    document.querySelectorAll('.tab').forEach(function (t) {
+      if (t.getAttribute('data-view') === TABFOR[v]) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    $('tabs').hidden = cfg[3]; $('bottom').hidden = cfg[3]; $('app').classList.toggle('focus-mode', cfg[3]);
+    $('top').hidden = v === 'guide';
+    $('title').textContent = cfg[0]; $('dateline').textContent = cfg[1];
+    document.title = cfg[2] + ' — Alongside: Home prototype';
+    if (v === 'guide') startGuide();
+    if (v === 'today' || v === 'log') renderAll();
+    if (moveFocus) { if (v !== 'guide') $('title').focus(); else $('g-step').focus(); window.scrollTo(0, 0); }
+    if (v !== 'guide') guideJob = null;
+  }
+  window.addEventListener('hashchange', function () { route(true); });
+
+  setupSum(); renderLast(); renderAll(); renderWeek(); renderSeasons(); route(false);
+})();
+</script>
+</body>
+</html>
