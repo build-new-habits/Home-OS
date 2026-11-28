@@ -82,6 +82,7 @@ run "Week Shaper — rules, events, no AI"          weekShaper.mjs
 run "Pantry — every food has macros, the rule"   pantry.mjs
 run "Menus — Christmas recipes, menus, pairings" menus.mjs
 run "Help me choose — the coach, counts, loosening" mealCoach.mjs
+run "Upkeep — the coach, a day, a week, the seasons" upkeep.mjs
 run "Platform — what only breaks on a device"        platform.mjs
 run "Snapshots — every view's structure, frozen"      snapshot.mjs
 
