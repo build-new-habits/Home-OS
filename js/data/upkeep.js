@@ -1,0 +1,334 @@
+// js/data/upkeep.js — 28 Nov 2026 v1
+// Phase 46 (Upkeep). Where jobs and what was done are kept.
+//
+// ---- The phone first, the household second ----
+// Marking a job done is a one-tap daily action and must work with no signal
+// and before migration 032 has run. So the phone keeps the working copy
+// (localStorage), every change lands there first, and each change is then
+// mirrored to upkeep_jobs / upkeep_done. A change that can't be mirrored is
+// kept as pending and pushed on the next load. Ids are made on the phone
+// (crypto.randomUUID), so the same row has the same id in both places and
+// a replay is an upsert, never a duplicate.
+//
+// ---- Contract ----
+// Same as every data module: { ok, data|error } returns, nothing thrown at
+// views, the error field always checked, no user_id or household_id on
+// writes (the columns default; RLS scopes them).
+//
+// ---- What is never written anywhere ----
+// Today's energy, time, "Go gently on my body" and "Take today off". They
+// belong to the view's session state, by design (schema §0aa).
+
+import { supabase } from '../supabaseClient.js';
+import { attemptWrite, isOffline, withTimeout } from '../lib/net.js';
+import { jobsForHome, setupRecord } from '../lib/choreCoach.js';
+
+const JOBS = 'upkeep_jobs';
+const DONE = 'upkeep_done';
+const LOCAL_KEY = 'home-os-upkeep';
+
+export const ROOM_LABELS = Object.freeze({
+  kitchen: 'Kitchen', bathroom: 'Bathroom', bedrooms: 'Bedrooms', living: 'Living room',
+  utility: 'Utility', hall: 'Hall and stairs', outside: 'Outside', whole_house: 'Whole house'
+});
+export const ROOM_ORDER = ['bathroom', 'kitchen', 'bedrooms', 'living', 'utility', 'hall', 'whole_house', 'outside'];
+
+const JOB_FIELDS = ['id', 'template_id', 'title', 'room', 'tier', 'minutes', 'energy', 'body_demand',
+  'interval_days', 'slack_days', 'schedule_mode', 'weekdays', 'months', 'job_kind', 'help_ok',
+  'steps', 'quick', 'supplies', 'due_on', 'archived'];
+
+function missingTable(error) {
+  return Boolean(error) && (error.code === '42P01' || error.code === 'PGRST205' || /does not exist|schema cache/i.test(error.message || ''));
+}
+
+function newId() {
+  try { if (globalThis.crypto && globalThis.crypto.randomUUID) return globalThis.crypto.randomUUID(); } catch { /* fall through */ }
+  // RFC 4122 v4 shape, for the rare browser without randomUUID.
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (ch) => {
+    const r = Math.floor(Math.random() * 16);
+    return (ch === 'x' ? r : (r % 4) + 8).toString(16);
+  });
+}
+
+// ---- The phone's copy ---------------------------------------------------
+
+function emptyState() { return { home: null, jobs: [], done: [], pendingJobs: [], pendingDone: [], setupOn: null }; }
+
+function readLocal() {
+  try {
+    const raw = JSON.parse(globalThis.localStorage.getItem(LOCAL_KEY) || 'null');
+    if (!raw || typeof raw !== 'object') return emptyState();
+    return { ...emptyState(), ...raw };
+  } catch { return emptyState(); }
+}
+
+function writeLocal(state) {
+  try { globalThis.localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch { /* storage full or blocked: the session still works */ }
+}
+
+function cleanJob(job) {
+  const out = {};
+  for (const f of JOB_FIELDS) if (job[f] !== undefined) out[f] = job[f];
+  out.weekdays = Array.isArray(out.weekdays) ? out.weekdays : [];
+  out.months = Array.isArray(out.months) ? out.months : [];
+  out.supplies = Array.isArray(out.supplies) ? out.supplies : [];
+  out.steps = Array.isArray(out.steps) ? out.steps.slice(0, 8) : [];
+  out.quick = out.quick || null;
+  out.due_on = out.due_on || null;
+  out.archived = Boolean(out.archived);
+  out.help_ok = Boolean(out.help_ok);
+  return out;
+}
+
+const toRow = (d) => ({ job_id: d.job_id, on_date: d.on, kind: d.kind });
+const fromRow = (r) => ({ job_id: r.job_id, on: r.on_date, kind: r.kind });
+
+// ---- Content (shipped with the app) --------------------------------------
+
+let content = null;
+/** Starter templates and seasonal packs. Fetched once per session. */
+export async function loadContent() {
+  if (content) return { ok: true, data: content };
+  try {
+    const [t, p] = await Promise.all(['templates', 'packs'].map(async (name) => {
+      const res = await fetch(new URL(`../../data/upkeep/${name}.json`, import.meta.url).href);
+      if (!res.ok) throw new Error(`data/upkeep/${name}.json returned ${res.status}`);
+      return res.json();
+    }));
+    content = { templates: t.templates || [], packs: p.packs || [] };
+    return { ok: true, data: content };
+  } catch (error) {
+    console.error('Upkeep content unavailable:', error);
+    return { ok: false, error };
+  }
+}
+
+// ---- Mirroring ---------------------------------------------------------
+
+let tablesMissing = false;
+
+async function pushPending(state) {
+  if (tablesMissing) return;
+  if (state.pendingJobs.length) {
+    const rows = state.jobs.filter((j) => state.pendingJobs.includes(j.id)).map(cleanJob);
+    if (rows.length) {
+      const { error } = await supabase.from(JOBS).upsert(rows, { onConflict: 'id' });
+      if (error) { if (missingTable(error)) tablesMissing = true; return; }
+    }
+    state.pendingJobs = [];
+  }
+  if (state.pendingDone.length) {
+    const keep = [];
+    for (const p of state.pendingDone) {
+      const q = p.remove
+        ? supabase.from(DONE).delete().eq('job_id', p.job_id).eq('on_date', p.on)
+        : supabase.from(DONE).upsert(toRow(p), { onConflict: 'job_id,on_date' });
+      const { error } = await q;
+      if (error) { if (missingTable(error)) { tablesMissing = true; return; } keep.push(p); }
+    }
+    state.pendingDone = keep;
+  }
+}
+
+/**
+ * Everything Upkeep needs, from the household when it can, else the phone.
+ * @returns {{ ok: true, data: { home, jobs, done, setupOn, from: 'household'|'phone' } }}
+ */
+export async function loadUpkeep() {
+  const state = readLocal();
+  const out = (from) => ({ ok: true, data: { home: state.home, jobs: state.jobs, done: state.done, setupOn: state.setupOn, from } });
+  if (isOffline()) return out('phone');
+  try {
+    await withTimeout(pushPending(state));
+    if (tablesMissing) { writeLocal(state); return out('phone'); }
+    const since = new Date(Date.now() - 400 * 86400000).toISOString().slice(0, 10);
+    const [jobsRes, doneRes] = await withTimeout(Promise.all([
+      supabase.from(JOBS).select(JOB_FIELDS.join(', ')),
+      supabase.from(DONE).select('job_id, on_date, kind').gte('on_date', since)
+    ]));
+    if (jobsRes.error || doneRes.error) {
+      if (missingTable(jobsRes.error) || missingTable(doneRes.error)) tablesMissing = true;
+      writeLocal(state);
+      return out('phone');
+    }
+    const remoteJobs = (jobsRes.data || []).map(cleanJob);
+    if (!remoteJobs.length && state.jobs.length) {
+      // 032 has just arrived: the phone's jobs go up first.
+      state.pendingJobs = state.jobs.map((j) => j.id);
+      state.pendingDone = state.done.slice();
+      await pushPending(state);
+      writeLocal(state);
+      return out('household');
+    }
+    if (remoteJobs.length) {
+      state.jobs = remoteJobs;
+      state.done = (doneRes.data || []).map(fromRow);
+      if (!state.setupOn) state.setupOn = since;
+    }
+    writeLocal(state);
+    return out('household');
+  } catch {
+    writeLocal(state);
+    return out('phone');
+  }
+}
+
+async function mirrorJobs(state, ids) {
+  state.pendingJobs = [...new Set([...state.pendingJobs, ...ids])];
+  writeLocal(state);
+  if (tablesMissing) return 'phone';
+  try {
+    await attemptWrite(async () => {
+      await pushPending(state);
+      return { data: null, error: null };
+    });
+  } catch { /* stays pending */ }
+  writeLocal(state);
+  return state.pendingJobs.length ? 'phone' : 'household';
+}
+
+async function mirrorDone(state, entry) {
+  state.pendingDone = state.pendingDone.filter((p) => !(p.job_id === entry.job_id && p.on === entry.on)).concat(entry);
+  writeLocal(state);
+  if (tablesMissing) return 'phone';
+  try {
+    await attemptWrite(async () => {
+      await pushPending(state);
+      return { data: null, error: null };
+    });
+  } catch { /* stays pending */ }
+  writeLocal(state);
+  return state.pendingDone.length ? 'phone' : 'household';
+}
+
+// ---- Setup ----------------------------------------------------------------
+
+/**
+ * Makes this home's jobs from the templates.
+ * @param home     { bedrooms, bathrooms, garden, pets, kids, binDay: 0-6|null }
+ * @param answers  { [template_id]: 'week'|'while'|'unsure' } for the asked jobs
+ * Jobs nobody was asked about start as a labelled guess, so they surface
+ * gradually rather than all at once, and say so.
+ */
+export async function setUpHome(home, answers, todayIso) {
+  const got = await loadContent();
+  if (!got.ok) return got;
+  const state = readLocal();
+  const made = jobsForHome(got.data.templates, home).map((t) => {
+    const job = cleanJob({ ...t, id: newId(), template_id: t.template_id });
+    if (t.template_id === 'h-bins') job.weekdays = Number.isInteger(home.binDay) ? [home.binDay] : [];
+    return { job, template: t.template_id };
+  });
+  const records = [];
+  for (const { job, template } of made) {
+    if (job.schedule_mode === 'fixed') continue;
+    const answer = answers && answers[template];
+    records.push(setupRecord(job, answer || 'unsure', todayIso));
+  }
+  state.home = { ...home };
+  state.jobs = [...state.jobs.filter((j) => !j.template_id), ...made.map((m) => m.job)];
+  const ids = new Set(state.jobs.map((j) => j.id));
+  state.done = [...state.done.filter((d) => ids.has(d.job_id)), ...records];
+  state.setupOn = todayIso;
+  state.pendingDone = [...state.pendingDone, ...records];
+  const where = await mirrorJobs(state, made.map((m) => m.job.id));
+  return { ok: true, data: { jobs: state.jobs, done: state.done, where } };
+}
+
+// ---- Done, part done, undo ----------------------------------------------------
+
+const RANK = { guess: 0, setup: 1, part: 2, full: 3 };
+
+/**
+ * Records a job as done (or part done) on a day. A part then the rest on
+ * the same day becomes full; full is never knocked back to part.
+ * @returns {{ ok, data: { previous: object|null, where } }} — previous is
+ *   what Undo puts back.
+ */
+export async function markDone(jobId, kind, onIso) {
+  const state = readLocal();
+  const previous = state.done.find((d) => d.job_id === jobId && d.on === onIso) || null;
+  const finalKind = previous && RANK[previous.kind] > RANK[kind] ? previous.kind : kind;
+  const entry = { job_id: jobId, on: onIso, kind: finalKind };
+  state.done = state.done.filter((d) => !(d.job_id === jobId && d.on === onIso)).concat(entry);
+  const where = await mirrorDone(state, entry);
+  return { ok: true, data: { previous, entry, done: state.done, where } };
+}
+
+/** Undo: puts back exactly what was there before (or nothing). */
+export async function undoDone(jobId, onIso, previous) {
+  const state = readLocal();
+  state.done = state.done.filter((d) => !(d.job_id === jobId && d.on === onIso));
+  if (previous) state.done.push(previous);
+  const entry = previous ? { ...previous } : { job_id: jobId, on: onIso, remove: true };
+  const where = await mirrorDone(state, entry);
+  return { ok: true, data: { done: state.done, where } };
+}
+
+// ---- Jobs ------------------------------------------------------------------
+
+export function validateJob(job) {
+  const errors = [];
+  if (!job.title || !String(job.title).trim()) errors.push('A job needs a name.');
+  if (!(job.minutes >= 1 && job.minutes <= 240)) errors.push('Minutes must be between 1 and 240.');
+  if (!(job.interval_days >= 1 && job.interval_days <= 730)) errors.push('How often must be between 1 day and 2 years.');
+  for (const [k, st] of (job.steps || []).entries()) {
+    if (String(st.text || '').trim().split(/\s+/).length > 20) errors.push(`Step ${k + 1} is over 20 words.`);
+  }
+  return errors;
+}
+
+/** Adds or changes a job. */
+export async function saveJob(input) {
+  const job = cleanJob({ ...input, id: input.id || newId() });
+  const errors = validateJob(job);
+  if (errors.length) return { ok: false, error: new Error(errors.join(' ')) };
+  const state = readLocal();
+  state.jobs = state.jobs.filter((j) => j.id !== job.id).concat(job);
+  const where = await mirrorJobs(state, [job.id]);
+  return { ok: true, data: { job, where } };
+}
+
+/** Stops a job coming round without deleting its history. */
+export async function archiveJob(jobId, archived = true) {
+  const state = readLocal();
+  const job = state.jobs.find((j) => j.id === jobId);
+  if (!job) return { ok: false, error: new Error('That job is not here.') };
+  job.archived = archived;
+  const where = await mirrorJobs(state, [jobId]);
+  return { ok: true, data: { job, where } };
+}
+
+/**
+ * Adds a seasonal pack's ticked jobs as one-offs on their Saturdays.
+ * @param plan  spreadPack() output: [{ iso, items }]
+ */
+export async function addPackJobs(pack, plan) {
+  const state = readLocal();
+  const made = [];
+  for (const day of plan || []) {
+    for (const item of day.items) {
+      made.push(cleanJob({ ...item, id: newId(), template_id: `${pack.id}/${item.id}`, due_on: day.iso,
+        interval_days: 365, slack_days: 7, schedule_mode: 'rolling', job_kind: item.job_kind || 'do' }));
+    }
+  }
+  state.jobs = state.jobs.concat(made);
+  const where = await mirrorJobs(state, made.map((j) => j.id));
+  return { ok: true, data: { jobs: made, where } };
+}
+
+/** Takes a pack's jobs back off (Undo straight after adding). */
+export async function removePackJobs(ids) {
+  const state = readLocal();
+  for (const j of state.jobs) if (ids.includes(j.id)) j.archived = true;
+  const where = await mirrorJobs(state, ids);
+  return { ok: true, data: { where } };
+}
+
+/** Starts setup again (keeps history of jobs added by hand). */
+export function resetSetup() {
+  const state = readLocal();
+  state.setupOn = null;
+  writeLocal(state);
+  return { ok: true };
+}

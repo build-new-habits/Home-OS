@@ -1429,6 +1429,7 @@ Index on `(household_id, created_at)` for the monthly count.
 | slack_days | int | not null default 2; check 0–30. How long it can slip before it matters |
 | schedule_mode | text | not null default 'rolling'; check in ('rolling','fixed') |
 | weekdays | smallint[] | not null default '{}'. Fixed jobs: 0 = Monday … 6 = Sunday |
+| months | smallint[] | not null default '{}'. Empty = all year. Otherwise only comes round in these months (1–12): mowing, weeding |
 | job_kind | text | not null default 'do'; check in ('do','book'). Book jobs end in "Ring to book", not steps |
 | help_ok | boolean | not null default false. Shows "Or get someone in" |
 | steps | jsonb | not null default '[]'. `[{"text","done_when"}]`, at most 8; each text ≤20 words (checked in `data/upkeep.js`) |

@@ -4,9 +4,11 @@
 // inputs give the same day, every time.
 
 import path from 'node:path';
+import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const REPO = process.env.GATE_REPO || process.cwd();
+globalThis.__HOME_OS_SUPABASE_STUB__ = globalThis.__HOME_OS_SUPABASE_STUB__ || {};
 const failures = [];
 let checks = 0;
 function check(label, ok, detail = '') { checks += 1; if (!ok) failures.push(`${label}${detail ? ` — ${detail}` : ''}`); }
@@ -124,6 +126,120 @@ check('pets: hoovering comes round twice as often', home.find((j) => j.template_
 check('ids are unique', new Set(home.map((j) => j.id)).size === home.length);
 check('"Not sure" records a guess', c.setupRecord(jobs[1], 'unsure', TODAY).kind === 'guess');
 check('"A while ago" makes the job ready', c.freshness(jobs[1], [c.setupRecord(jobs[1], 'while', TODAY)], TODAY).value === 1);
+
+// ---- Months ------------------------------------------------------------------------
+const lawn = { ...jobs[4], id: 'lawn', months: [3, 4, 5, 6, 7, 8, 9, 10] };
+check('no mowing in November', !c.planDay([lawn], [{ job_id: 'lawn', on: '2026-11-01', kind: 'full' }], { todayIso: TODAY, energy: 'full', minutes: 60 }).picked.length);
+check('mowing comes back in spring', c.planDay([lawn], [{ job_id: 'lawn', on: '2027-04-01', kind: 'full' }], { todayIso: '2027-04-25', energy: 'full', minutes: 60 }).picked.length === 1);
+
+// ---- The shipped content: every step in the house style ------------------------------
+const T = JSON.parse(fs.readFileSync(path.join(REPO, 'data/upkeep/templates.json'), 'utf8')).templates;
+const P = JSON.parse(fs.readFileSync(path.join(REPO, 'data/upkeep/packs.json'), 'utf8')).packs;
+const BANNED = ['simply', 'just', 'obviously', 'quickly', 'easy', 'easily', 'merely', 'overdue', 'missed', 'should'];
+const ROOMS = ['kitchen', 'bathroom', 'bedrooms', 'living', 'utility', 'hall', 'outside', 'whole_house'];
+const WHEN = ['always', 'per_bedroom', 'per_bathroom', 'garden', 'pets', 'kids'];
+function stepsOk(id, steps) {
+  check(`${id} has steps`, Array.isArray(steps) && steps.length >= 1 && steps.length <= 8, String(steps && steps.length));
+  for (const [k, st] of (steps || []).entries()) {
+    const words = String(st.text || '').trim().split(/\s+/).length;
+    check(`${id} step ${k + 1} is 20 words or fewer`, words <= 20, `${words}: ${st.text}`);
+    check(`${id} step ${k + 1} has a finish signal`, typeof st.done_when === 'string' && st.done_when.length > 2);
+    const text = `${st.text} ${st.done_when}`;
+    const bad = BANNED.filter((w) => new RegExp(`\\b${w}\\b`, 'i').test(text));
+    check(`${id} step ${k + 1} has no shaming words`, bad.length === 0, bad.join(','));
+  }
+}
+function jobOk(id, j) {
+  check(`${id} room is real`, ROOMS.includes(j.room), j.room);
+  check(`${id} tier is real`, ['hygiene', 'comfort', 'tidy'].includes(j.tier), j.tier);
+  check(`${id} energy is real`, ['low', 'steady', 'full'].includes(j.energy), j.energy);
+  check(`${id} body is real`, ['gentle', 'demanding'].includes(j.body_demand), j.body_demand);
+  check(`${id} minutes 1–240`, j.minutes >= 1 && j.minutes <= 240);
+  check(`${id} title has no shaming words`, !BANNED.some((w) => new RegExp(`\\b${w}\\b`, 'i').test(j.title)));
+  stepsOk(id, j.steps);
+  if (j.quick) {
+    check(`${id} quick version is smaller`, j.quick.minutes < j.minutes);
+    check(`${id} quick version is gentle and low`, j.quick.body_demand === 'gentle' && j.quick.energy === 'low');
+    stepsOk(`${id} (quick)`, j.quick.steps);
+  }
+}
+check('about forty starter jobs', T.length >= 35 && T.length <= 50, String(T.length));
+check('template ids are unique', new Set(T.map((t) => t.id)).size === T.length);
+for (const t of T) {
+  jobOk(t.id, t);
+  check(`${t.id} applies_when is real`, WHEN.includes(t.applies_when), t.applies_when);
+  check(`${t.id} interval 1–730`, t.interval_days >= 1 && t.interval_days <= 730);
+  check(`${t.id} slack 0–30`, t.slack_days >= 0 && t.slack_days <= 30);
+}
+check('five jobs are asked about in setup', T.filter((t) => t.ask).length === 5, String(T.filter((t) => t.ask).length));
+check('every demanding hygiene job has a gentle version', T.filter((t) => t.tier === 'hygiene' && t.body_demand === 'demanding').every((t) => t.quick || t.id === 'b-floor'));
+for (const p of P) {
+  check(`${p.id} months are real`, p.opens_month >= 1 && p.opens_month <= 12 && p.closes_month >= 1 && p.closes_month <= 12);
+  for (const i of p.items) { jobOk(`${p.id}/${i.id}`, i); check(`${i.id} has a short label`, typeof i.short_label === 'string' && i.short_label.length > 1); }
+}
+const typical = c.jobsForHome(T, { bedrooms: 3, bathrooms: 1, garden: true, pets: false, kids: true });
+check('a three-bedroom family home gets 30–50 jobs', typical.length >= 30 && typical.length <= 50, String(typical.length));
+const mins = c.weeklyMinutes(typical);
+check('and roughly 2–8 hours a week, honestly counted', mins >= 120 && mins <= 480, String(mins));
+
+// ---- The data layer: phone first, before migration 032 ------------------------------
+{
+  const mem = new Map();
+  globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+  globalThis.fetch = async (url) => {
+    const file = new URL(url).pathname;
+    try { const text = fs.readFileSync(file, 'utf8'); return { ok: true, status: 200, json: async () => JSON.parse(text) }; }
+    catch { return { ok: false, status: 404, json: async () => ({}) }; }
+  };
+  const missing = { data: null, error: { code: '42P01', message: 'relation "upkeep_jobs" does not exist' } };
+  const builder = () => {
+    const b = { select: () => b, gte: () => b, eq: () => b, upsert: () => b, delete: () => b, insert: () => b,
+      then: (res) => Promise.resolve(missing).then(res) };
+    return b;
+  };
+  globalThis.__HOME_OS_SUPABASE_STUB__.from = builder;
+  const u = await import(pathToFileURL(path.join(REPO, 'js/data/upkeep.js')).href);
+  const first = await u.loadUpkeep();
+  check('before 032, Upkeep loads from the phone', first.ok && first.data.from === 'phone' && first.data.jobs.length === 0);
+  const made = await u.setUpHome({ bedrooms: 2, bathrooms: 1, garden: false, pets: false, kids: false, binDay: 0 },
+    { 'b-clean': 'week', 'k-oven': 'while' }, TODAY);
+  check('setup makes this home\'s jobs', made.ok && made.data.jobs.length > 20, made.ok ? String(made.data.jobs.length) : String(made.error));
+  check('setup keeps them on the phone until 032 runs', made.ok && made.data.where === 'phone');
+  const jobsNow = made.data.jobs;
+  const bins = jobsNow.find((j) => j.template_id === 'h-bins');
+  check('bin day becomes the bins job\'s weekday', bins && JSON.stringify(bins.weekdays) === '[0]');
+  const bath = jobsNow.find((j) => j.template_id === 'b-clean');
+  const oven = jobsNow.find((j) => j.template_id === 'k-oven');
+  const again = await u.loadUpkeep();
+  check('the jobs are still there next time', again.data.jobs.length === jobsNow.length);
+  check('"This week" for the bathroom reads as fine, not ready', c.freshness(bath, again.data.done, TODAY).value < 0.8);
+  check('"A while ago" for the oven reads as ready', c.freshness(oven, again.data.done, TODAY).value === 1);
+  const fridge = jobsNow.find((j) => j.template_id === 'k-fridge');
+  check('a job nobody was asked about starts as a labelled guess', c.freshness(fridge, again.data.done, TODAY).guess === true);
+  const p1 = await u.markDone(oven.id, 'part', TODAY);
+  const p2 = await u.markDone(oven.id, 'full', TODAY);
+  check('part then the rest on one day becomes full', p2.data.entry.kind === 'full' && p1.data.entry.kind === 'part');
+  const p3 = await u.markDone(oven.id, 'part', TODAY);
+  check('full is never knocked back to part', p3.data.entry.kind === 'full');
+  const sink = jobsNow.find((j) => j.template_id === 'k-sink');
+  const before = c.freshness(sink, (await u.loadUpkeep()).data.done, TODAY).value;
+  const d = await u.markDone(sink.id, 'full', TODAY);
+  await u.undoDone(sink.id, TODAY, d.data.previous);
+  check('Undo puts the bar back exactly', c.freshness(sink, (await u.loadUpkeep()).data.done, TODAY).value === before);
+  const bad = await u.saveJob({ title: '', minutes: 10, interval_days: 7 });
+  check('a job with no name is refused, with a reason', !bad.ok && /name/.test(bad.error.message));
+  const added = await u.saveJob({ title: 'Water the plants', room: 'living', tier: 'comfort', minutes: 5, energy: 'low', body_demand: 'gentle', interval_days: 4, slack_days: 2, schedule_mode: 'rolling', steps: [] });
+  check('a job added by hand is kept', added.ok && (await u.loadUpkeep()).data.jobs.some((j) => j.title === 'Water the plants'));
+  const remade = await u.setUpHome({ bedrooms: 1, bathrooms: 1, garden: false, pets: false, kids: false, binDay: null }, {}, TODAY);
+  check('setting up again keeps jobs added by hand', remade.data.jobs.some((j) => j.title === 'Water the plants'));
+  const winterPack = P.find((x) => x.id === 'winter-ready');
+  const plan = c.spreadPack(winterPack.items, c.nextSaturdays(TODAY, 4));
+  const packed = await u.addPackJobs(winterPack, plan);
+  check('a pack\'s jobs land on their Saturdays', packed.ok && packed.data.jobs.every((j) => plan.some((p) => p.iso === j.due_on)));
+  const firstSat = packed.data.jobs.find((j) => j.due_on === plan[0].iso);
+  check('a pack job is ready on its Saturday', c.freshness(firstSat, [], plan[0].iso).value === 1);
+  check('and done for good once done', c.freshness(firstSat, [{ job_id: firstSat.id, on: plan[0].iso, kind: 'full' }], c.addDaysIso(plan[0].iso, 30)).value === 0);
+}
 
 if (failures.length) {
   console.log(`FAIL — ${failures.length} of ${checks} checks`);

@@ -31,6 +31,7 @@ create table if not exists upkeep_jobs (
   slack_days int not null default 2 check (slack_days between 0 and 30),
   schedule_mode text not null default 'rolling' check (schedule_mode in ('rolling','fixed')),
   weekdays smallint[] not null default '{}',
+  months smallint[] not null default '{}',
   job_kind text not null default 'do' check (job_kind in ('do','book')),
   help_ok boolean not null default false,
   steps jsonb not null default '[]'::jsonb,

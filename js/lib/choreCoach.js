@@ -23,7 +23,8 @@
 //        energy: 'low'|'steady'|'full', body_demand: 'gentle'|'demanding',
 //        interval_days, slack_days, schedule_mode: 'rolling'|'fixed',
 //        weekdays?: [0-6] (fixed jobs: 0 = Monday), job_kind: 'do'|'book',
-//        quick?: { title, minutes, energy, body_demand } }
+//        quick?: { title, minutes, energy, body_demand },
+//        months?: [1-12] (only comes round in these months: mowing, weeding) }
 // done: { job_id, on: 'YYYY-MM-DD', kind: 'full'|'part'|'setup'|'guess' }
 
 export const TIER_WEIGHT = { hygiene: 3, comfort: 2, tidy: 1 };
@@ -42,6 +43,12 @@ export function addDaysIso(iso, n) { const d = toDate(iso); d.setUTCDate(d.getUT
 export function daysBetween(fromIso, toIsoDate) { return Math.round((toDate(toIsoDate) - toDate(fromIso)) / 86400000); }
 /** 0 = Monday … 6 = Sunday. */
 export function weekdayOf(iso) { return (toDate(iso).getUTCDay() + 6) % 7; }
+export function monthOf(iso) { return Number(String(iso).slice(5, 7)); }
+
+/** Out of its months (no mowing in December), a job sits quietly. */
+export function inMonths(job, iso) {
+  return !Array.isArray(job.months) || !job.months.length || job.months.includes(monthOf(iso));
+}
 
 // ---- Freshness ------------------------------------------------------------
 
@@ -58,6 +65,7 @@ const USED_AT = { full: 0, setup: 0, part: 0.5, guess: 0.6 };
  */
 export function freshness(job, doneList, todayIso) {
   const mine = (doneList || []).filter((d) => d.job_id === job.id && d.on <= todayIso);
+  if (job.due_on) return oneOffFreshness(job, mine, todayIso);
   if (job.schedule_mode === 'fixed') return fixedFreshness(job, mine, todayIso);
   if (!mine.length) return { value: null, guess: false, last: null };
   const interval = Math.max(1, Number(job.interval_days) || 7);
@@ -67,6 +75,13 @@ export function freshness(job, doneList, todayIso) {
   const latest = mine.slice().sort((a, b) => (a.on === b.on ? rank[b.kind] - rank[a.kind] : (a.on < b.on ? 1 : -1)))[0];
   const used = (USED_AT[latest.kind] ?? 0) + daysBetween(latest.on, todayIso) / interval;
   return { value: Math.min(1, Math.max(0, used)), guess: latest.kind === 'guess', last: latest.on };
+}
+
+// A one-off (a seasonal job's Saturday, a booking): ready from its date
+// until it's done, then fresh for good.
+function oneOffFreshness(job, mine, todayIso) {
+  const done = mine.some((d) => d.on >= job.due_on && (d.kind === 'full' || d.kind === 'part'));
+  return { value: !done && todayIso >= job.due_on ? 1 : 0, guess: false, last: done ? mine.map((d) => d.on).sort().pop() : null };
 }
 
 function fixedFreshness(job, mine, todayIso) {
@@ -150,7 +165,7 @@ export function fineUntil(job, value, todayIso) {
 export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20, gentle = false } = {}) {
   const level = ENERGY_LEVEL[energy] || 1;
   const doneToday = new Set((doneList || []).filter((d) => d.on === todayIso && d.kind !== 'guess' && d.kind !== 'setup').map((d) => d.job_id));
-  const rows = (jobs || []).filter((j) => j.job_kind !== 'book').map((job) => {
+  const rows = (jobs || []).filter((j) => (j.job_kind !== 'book' || j.due_on) && !j.archived && inMonths(j, todayIso)).map((job) => {
     const f = freshness(job, doneList, todayIso);
     return { job, f, fit: fitVersion(job, { energy, gentle }) };
   });
@@ -195,6 +210,13 @@ export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20
 export function weekOccurrences(jobs, doneList, weekStartIso) {
   const out = [];
   for (const job of jobs || []) {
+    if (job.archived || !inMonths(job, weekStartIso)) continue;
+    if (job.due_on) {
+      const k = daysBetween(weekStartIso, job.due_on);
+      const done = (doneList || []).some((d) => d.job_id === job.id && d.on >= job.due_on);
+      if (k >= 0 && k < 7 && !done) out.push({ job, due: k, earliest: k, latest: k });
+      continue;
+    }
     if (job.job_kind === 'book') continue;
     if (job.schedule_mode === 'fixed') {
       for (let k = 0; k < 7; k += 1) {
