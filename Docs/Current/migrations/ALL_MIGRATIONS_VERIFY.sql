@@ -3,7 +3,7 @@
 -- First run 28 Nov 2026: only 016 failed (onboarded_at); re-run, then clean.
 -- For every documented column, not just each migration's markers, see
 -- SCHEMA_VERIFY.sql.
--- One check for every migration, 001 to 032. Read-only: it changes nothing.
+-- One check for every migration, 001 to 033. Read-only: it changes nothing.
 -- Run in the "Home OS" project (not Alongside-Learn). One row per migration:
 -- PASS, or FAIL with what is missing. One statement, because the editor
 -- shows only the last statement's result.
@@ -95,7 +95,8 @@ with expected(step, kind, obj, detail) as (values
   ('031 ai imports', 'table', 'ai_imports', null),
   ('032 upkeep', 'table', 'upkeep_jobs', null),
   ('032 upkeep', 'table', 'upkeep_done', null),
-  ('032 upkeep', 'column', 'upkeep_jobs', 'months')
+  ('032 upkeep', 'column', 'upkeep_jobs', 'months'),
+  ('033 text size', 'column', 'user_settings', 'text_size')
 ),
 found as (
   select e.*,
