@@ -1,4 +1,6 @@
-// js/components/upkeepParts.js — 28 Nov 2026 v1
+// js/components/upkeepParts.js — 28 Nov 2026 v2
+// v2 (46b): cookingHours(), so Today can lead with food at tea time and
+// with Upkeep the rest of the day.
 // Phase 46 (Upkeep). Pieces every Upkeep page shares: the section tabs, the
 // freshness bar, room icons, and today's session choices.
 //
@@ -10,6 +12,29 @@
 
 import { el } from '../lib/dom.js';
 import { segments, stateLabel } from '../lib/choreCoach.js';
+import { getHousehold, findSelf } from '../data/household.js';
+import { getState } from '../lib/store.js';
+
+/**
+ * The household's people, for sharing jobs (Hearth). Never fails: with no
+ * household (signed out, offline first time) it is just you.
+ * @returns {Promise<{ members: object[], self: object|null }>}
+ */
+export async function loadPeople() {
+  try {
+    const res = await getHousehold();
+    if (!res.ok) return { members: [], self: null };
+    const state = getState() || {};
+    const userId = state.session && state.session.user && state.session.user.id;
+    return { members: res.data.members || [], self: findSelf(res.data, userId) };
+  } catch { return { members: [], self: null }; }
+}
+
+/** "Sam" for a member id, or '' when nobody is on it. */
+export function personName(members, id) {
+  const m = (members || []).find((x) => x.id === id);
+  return m ? m.display_name : '';
+}
 
 export const ROUTES = Object.freeze({
   today: '#/upkeep',
@@ -21,14 +46,15 @@ export const ROUTES = Object.freeze({
   guide: '#/upkeep-guide',
   log: '#/upkeep-log',
   room: '#/upkeep-room',
-  job: '#/upkeep-job'
+  job: '#/upkeep-job',
+  steps: '#/upkeep-steps'
 });
 
 /** In memory only. Resets with the day, or when the app is closed. */
-const session = { day: null, energy: 'low', minutes: 20, gentle: false, off: false, draft: null };
+const session = { day: null, energy: 'low', minutes: 20, gentle: false, off: false, who: 'mine', draft: null };
 
 export function todaysChoices(todayIso) {
-  if (session.day !== todayIso) Object.assign(session, { day: todayIso, energy: 'low', minutes: 20, gentle: false, off: false });
+  if (session.day !== todayIso) Object.assign(session, { day: todayIso, energy: 'low', minutes: 20, gentle: false, off: false, who: 'mine' });
   return session;
 }
 
@@ -38,6 +64,12 @@ export function setupDraft() {
   return session.draft;
 }
 export function clearSetupDraft() { session.draft = null; }
+
+/** 4pm to 8pm: when the next meal matters more than the next job. */
+export function cookingHours(now = new Date()) {
+  const h = now.getHours();
+  return h >= 16 && h < 20;
+}
 
 export function isoToday(now = new Date()) {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;

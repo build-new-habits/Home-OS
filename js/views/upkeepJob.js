@@ -1,4 +1,6 @@
-// js/views/upkeepJob.js — 28 Nov 2026 v1
+// js/views/upkeepJob.js — 28 Nov 2026 v3
+// v3 (46b): "Who's on it" (Hearth), when the household has more than one person.
+// v2 (46b): a job being changed links to its steps (#/upkeep-steps).
 // Phase 46. Add or change a job (#/upkeep-job, ?job=<id> to change one,
 // ?room=<room> to start in a room).
 //
@@ -11,7 +13,10 @@ import { el, field } from '../lib/dom.js';
 import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
 import { loadUpkeep, saveJob, archiveJob, ROOM_LABELS, ROOM_ORDER } from '../data/upkeep.js';
-import { ROUTES } from '../components/upkeepParts.js';
+import { ROUTES, loadPeople } from '../components/upkeepParts.js';
+import { loadHearth, isHearth } from '../data/hearth.js';
+
+const STEPS_ROUTE = '#/upkeep-steps';
 
 const EVERY = [[1, 'Every day'], [2, 'Every 2 days'], [3, 'Every 3 days'], [7, 'Every week'], [14, 'Every fortnight'],
   [30, 'Every month'], [60, 'Every 2 months'], [90, 'Every 3 months'], [182, 'Every 6 months'], [365, 'Once a year']];
@@ -47,7 +52,7 @@ export function render(mountEl) {
   mountEl.appendChild(form);
   const errors = el('p', { class: 'field-error', role: 'alert' });
 
-  loadUpkeep().then((res) => {
+  Promise.all([loadUpkeep(), loadPeople(), loadHearth()]).then(([res, people]) => {
     if (destroyed) return;
     const job = editId ? res.data.jobs.find((j) => j.id === editId) : null;
     if (editId && !job) { form.replaceChildren(el('p', { text: 'That job is not here any more.' })); return; }
@@ -62,13 +67,20 @@ export function render(mountEl) {
     const energy = select('job-energy', ENERGY, base.energy);
     const body = select('job-body', BODY, base.body_demand);
     form.append(field('What is the job?', name), field('Room', room), field('How often', every), field('How long it takes', mins),
-      field('How much it matters', tier), field('Energy it asks', energy), field('What it asks of your body', body), errors);
+      field('How much it matters', tier), field('Energy it asks', energy), field('What it asks of your body', body));
+    let who = null;
+    if (isHearth() && people.members.length > 1) {
+      who = select('job-who', [['', 'Anyone'], ...people.members.map((m) => [m.id, m.display_name])], base.assignee_member_id || '');
+      form.appendChild(field('Who’s on it', who, el('p', { class: 'field-hint', text: 'Their day shows it; nobody keeps score.' })));
+    }
+    form.appendChild(errors);
     if (job && job.schedule_mode === 'fixed') every.disabled = true;
     form.addEventListener('submit', (e) => e.preventDefault(), { signal });
 
     const action = createActionBar({ label: job ? 'Save changes' : 'Add this job', signal, onClick: async () => {
       const input = { ...base, title: name.value.trim(), room: room.value, interval_days: Number(every.value),
-        minutes: Number(mins.value), tier: tier.value, energy: energy.value, body_demand: body.value };
+        minutes: Number(mins.value), tier: tier.value, energy: energy.value, body_demand: body.value,
+        assignee_member_id: who ? (who.value || null) : (base.assignee_member_id || null) };
       const out = await saveJob(input);
       if (destroyed) return;
       if (!out.ok) { errors.textContent = out.error.message; name.focus(); return; }
@@ -78,6 +90,13 @@ export function render(mountEl) {
     mountEl.appendChild(action.element);
 
     if (job) {
+      const n = (job.steps || []).length;
+      const stepsLink = el('a', { class: 'hub-link upkeep-steps-link', href: `${STEPS_ROUTE}?job=${encodeURIComponent(job.id)}` });
+      const stepsText = el('span', { class: 'hub-text' });
+      stepsText.append(el('span', { class: 'hub-title', text: n ? `Steps (${n})` : 'Add steps' }),
+        el('span', { class: 'hub-blurb', text: n ? 'What Do it with me shows, one at a time.' : 'So Do it with me can take you through it.' }));
+      stepsLink.append(stepsText, el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
+      mountEl.appendChild(stepsLink);
       const stop = el('button', { type: 'button', class: 'btn btn-quiet', text: 'Stop doing this job' });
       stop.addEventListener('click', async () => {
         const out = await archiveJob(job.id, true);

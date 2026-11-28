@@ -1,4 +1,9 @@
-// js/views/upkeep.js — 28 Nov 2026 v1
+// js/views/upkeep.js — 28 Nov 2026 v3
+// v3 (46b): sharing (Hearth). "Mine and anyone's" or "Everyone's"; a job
+// says who is on it. Never who did most.
+// v2 (46b): kitchen links (Hearth). A roast yesterday puts the oven wipe on
+// today; the shop day puts the fridge wipe on. Said in a "From your
+// kitchen" card, and in the job's own reason.
 // Phase 46. Upkeep › Today (#/upkeep). Reference design:
 // Docs/Current/prototypes/upkeep-prototype.html, the Today screen.
 //
@@ -16,9 +21,13 @@ import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
 import { showCompletionStamp } from '../components/completionStamp.js';
 import { loadUpkeep, markDone, undoDone } from '../data/upkeep.js';
-import { planDay } from '../lib/choreCoach.js';
+import { planDay, kitchenLinks } from '../lib/choreCoach.js';
+import { loadHearth, isHearth } from '../data/hearth.js';
+import { listPlan, DAYS } from '../data/mealPlan.js';
+import { readBuild } from '../data/favourites.js';
+import { mondayOf } from '../lib/weeks.js';
 import {
-  ROUTES, todaysChoices, isoToday, upkeepTabs, freshnessBar, tierChip, choiceRow, switchRow
+  ROUTES, todaysChoices, isoToday, upkeepTabs, freshnessBar, tierChip, choiceRow, switchRow, loadPeople, personName
 } from '../components/upkeepParts.js';
 
 const ENERGY = [{ value: 'low', label: 'Low' }, { value: 'steady', label: 'Steady' }, { value: 'full', label: 'Full' }];
@@ -32,6 +41,8 @@ export function render(mountEl) {
   const choices = todaysChoices(today);
   let jobs = [];
   let done = [];
+  let yesterdayMeals = [];
+  let people = { members: [], self: null };
 
   mountEl.appendChild(el('h1', { text: 'Upkeep' }));
   mountEl.appendChild(upkeepTabs('today'));
@@ -88,9 +99,19 @@ export function render(mountEl) {
       switchRow('Go gently on my body', 'No kneeling, stretching, lifting or ladders today.', choices.gentle,
         (on) => { choices.gentle = on; paint(); say(on ? 'Going gently today.' : 'Every job is back in.'); }, { signal, id: 'upkeep-gentle' })
     );
+    // Sharing (Hearth): only when someone is on a job and we know who you are.
+    const sharing = isHearth() && people.self && jobs.some((j) => j.assignee_member_id);
+    if (sharing) {
+      ask.appendChild(choiceRow('Whose jobs', [{ value: 'mine', label: 'Mine and anyone’s' }, { value: 'all', label: 'Everyone’s' }], choices.who,
+        (v) => { choices.who = v; paint(); say(v === 'mine' ? 'Showing your jobs and anyone’s.' : 'Showing everyone’s jobs.'); }, { signal }));
+    }
     body.appendChild(ask);
 
-    const plan = planDay(jobs, done, { todayIso: today, energy: choices.energy, minutes: choices.minutes, gentle: choices.gentle });
+    const links = isHearth()
+      ? kitchenLinks(jobs, done, { todayIso: today, yesterday: yesterdayMeals, shopToday: shopIsToday() })
+      : { boost: {}, notes: [] };
+    const plan = planDay(jobs, done, { todayIso: today, energy: choices.energy, minutes: choices.minutes, gentle: choices.gentle, boost: links.boost,
+      member: sharing && choices.who === 'mine' ? people.self.id : null });
 
     // ---- Your N minutes ----
     const head = el('div', { class: 'upkeep-plan-head' });
@@ -105,8 +126,9 @@ export function render(mountEl) {
       const top = el('div', { class: 'upkeep-job-top' });
       const names = el('div', { class: 'upkeep-job-names' });
       const stepCount = (p.version === 'quick' && p.job.quick ? p.job.quick.steps : p.job.steps) || [];
+      const who = personName(people.members, p.job.assignee_member_id);
       names.append(el('h3', { id: `job-${p.job.id}`, text: p.title }),
-        el('span', { class: 'field-hint', text: `${p.minutes} min${stepCount.length ? ` · ${stepCount.length} steps` : ''}` }));
+        el('span', { class: 'field-hint', text: `${p.minutes} min${stepCount.length ? ` · ${stepCount.length} steps` : ''}${who ? ` · ${who} is on it` : ''}` }));
       top.append(names, tierChip(p.job.tier));
       card.append(top, freshnessBar(p.done ? 0 : p.value, { guess: !p.done && p.guess, name: p.title }), el('p', { text: p.reason }));
       const buttons = el('div', { class: 'upkeep-job-buttons' });
@@ -141,6 +163,13 @@ export function render(mountEl) {
     body.append(waitH, list);
     if (plan.waiting.length > 12) body.appendChild(el('p', { class: 'field-hint', text: `And ${plan.waiting.length - 12} more, by room in Rooms.` }));
 
+    if (links.notes.length) {
+      const note = el('aside', { class: 'upkeep-kitchen', 'aria-labelledby': 'upkeep-kitchen-h' });
+      note.appendChild(el('h2', { id: 'upkeep-kitchen-h', text: 'From your kitchen' }));
+      for (const n of links.notes) note.appendChild(el('p', { text: n }));
+      body.appendChild(note);
+    }
+
     const more = el('div', { class: 'upkeep-more' });
     const off = el('button', { type: 'button', class: 'btn btn-quiet', text: 'Take today off' });
     off.addEventListener('click', () => {
@@ -170,9 +199,24 @@ export function render(mountEl) {
     action.element.hidden = true;
   }
 
-  loadUpkeep().then((res) => {
+  function shopIsToday() {
+    const build = readBuild();
+    return Boolean(build.on) && new Date().getDay() === build.day;
+  }
+
+  // Yesterday's planned meals, for the oven link. Yesterday can be last
+  // week (a Monday looks back at Sunday), so its own week is read.
+  async function readYesterday() {
+    const d = new Date(); d.setDate(d.getDate() - 1);
+    const code = DAYS[(d.getDay() + 6) % 7].value;
+    const res = await listPlan(mondayOf(d));
+    if (!res.ok) return [];
+    return (res.data || []).filter((e) => e.day_of_week === code && e.meals && e.meals.name && !e.is_leftover).map((e) => e.meals.name);
+  }
+
+  Promise.all([loadUpkeep(), loadHearth(), readYesterday().catch(() => []), loadPeople()]).then(([res, , meals, who]) => {
     if (destroyed) return;
-    jobs = res.data.jobs; done = res.data.done;
+    jobs = res.data.jobs; done = res.data.done; yesterdayMeals = meals; people = who;
     if (!jobs.length) welcome(); else paint();
   });
 

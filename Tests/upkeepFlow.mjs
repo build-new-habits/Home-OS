@@ -257,6 +257,89 @@ document.getElementById('job-name').value = 'Water the plants';
 document.querySelector('.action-bar button').click(); await settle(60);
 check('a new job is added and you land in its room', window.location.hash === '#/upkeep-room?room=living' && JSON.parse(mem.get('home-os-upkeep')).jobs.some((j) => j.title === 'Water the plants'));
 
+// ---- Steps for your own job (46b) ---------------------------------------------------------
+const plants = JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.title === 'Water the plants');
+await open(`#/upkeep-job?job=${plants.id}`, 'upkeepJob.js');
+check('a job with no steps offers Add steps', !!byText('a', /Add steps/));
+await open(`#/upkeep-steps?job=${plants.id}`, 'upkeepSteps.js');
+check('the steps page starts with one empty step', $$('.upkeep-step-edit').length === 1);
+const t0 = document.getElementById('step-0-text');
+t0.value = 'Fill the watering can at the kitchen tap and carry it to the living room window, then water each plant slowly until done';
+t0.dispatchEvent(new window.Event('input'));
+check('the word count says when a step is over 20', /over the 20/.test(document.getElementById('step-0-count').textContent));
+document.querySelector('.action-bar button').click(); await settle(30);
+check('a step over 20 words is refused, with a reason', /over 20 words/.test($('.field-error').textContent));
+t0.value = 'Fill the watering can at the kitchen tap.'; t0.dispatchEvent(new window.Event('input'));
+document.querySelector('.action-bar button').click(); await settle(30);
+check('a step without Done when is refused, with a reason', /needs “Done when…”/.test($('.field-error').textContent));
+const d0 = document.getElementById('step-0-done'); d0.value = 'it is full'; d0.dispatchEvent(new window.Event('input'));
+byText('button', /^Add a step$/).click(); await settle();
+check('Add a step adds one and puts you in it', $$('.upkeep-step-edit').length === 2 && document.activeElement === document.getElementById('step-1-text'));
+const t1 = document.getElementById('step-1-text'); t1.value = 'Water each plant until it drips.'; t1.dispatchEvent(new window.Event('input'));
+const d1 = document.getElementById('step-1-done'); d1.value = 'the saucers have water'; d1.dispatchEvent(new window.Event('input'));
+byText('button', /^Move up$/) && $$('.upkeep-step-edit')[1].querySelector('button').click(); await settle();
+check('Move up swaps two steps', document.getElementById('step-0-text').value === 'Water each plant until it drips.');
+$$('.upkeep-step-edit')[0].querySelectorAll('button')[1].click(); await settle();
+check('every step field has a label', $$('.upkeep-step-edit textarea, .upkeep-step-edit input').every((n) => mount.querySelector(`label[for="${n.id}"]`)));
+document.querySelector('.action-bar button').click(); await settle(60);
+const saved = JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.id === plants.id);
+check('steps are saved in order', saved.steps.length === 2 && saved.steps[0].text === 'Fill the watering can at the kitchen tap.' && saved.steps[1].done_when === 'the saucers have water');
+check('and Do it with me is ready for it', /Do it with me is ready/.test(toastText()));
+
+// ---- Kitchen links (46b, Hearth) --------------------------------------------------------------
+{
+  const st = JSON.parse(mem.get('home-os-upkeep'));
+  const oven = st.jobs.find((j) => j.template_id === 'k-oven');
+  st.done = st.done.filter((d) => d.job_id !== oven.id).concat({ job_id: oven.id, on: coach.addDaysIso(TODAY, -5), kind: 'full' });
+  mem.set('home-os-upkeep', JSON.stringify(st));
+  const realFrom = globalThis.__HOME_OS_SUPABASE_STUB__.from;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  const code = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][(y.getDay() + 6) % 7];
+  globalThis.__HOME_OS_SUPABASE_STUB__.from = (table) => {
+    if (table !== 'weekly_meal_plan') return realFrom(table);
+    const b = realFrom(table);
+    b.then = (res) => Promise.resolve({ data: [{ id: 'p1', day_of_week: code, slot: 'dinner', meals: { id: 'm1', name: 'Roast chicken' } }], error: null }).then(res);
+    return b;
+  };
+  await open('#/upkeep', 'upkeep.js');
+  check('a roast yesterday puts the oven wipe on a low day', $$('.upkeep-job h3').some((h) => h.textContent === 'Wipe the oven door and hob'), $$('.upkeep-job h3').map((h) => h.textContent).join(' / '));
+  check('and says why, from the kitchen', /From your kitchen/.test(text()) && /Roast chicken was yesterday/.test(text()));
+  hearth.setHearthForTests(false);
+  await open('#/upkeep', 'upkeep.js');
+  check('Free sees no kitchen links', !/From your kitchen/.test(text()));
+  hearth.setHearthForTests(true);
+  globalThis.__HOME_OS_SUPABASE_STUB__.from = realFrom;
+}
+
+// ---- Sharing jobs (46b, Hearth) ----------------------------------------------------------------
+{
+  const store = await imp('js/lib/store.js');
+  store.setSession({ user: { id: 'u1' } });
+  const realFrom = globalThis.__HOME_OS_SUPABASE_STUB__.from;
+  globalThis.__HOME_OS_SUPABASE_STUB__.from = (table) => {
+    const rows = table === 'households' ? [{ id: 'h1', name: 'Home' }]
+      : table === 'household_members' ? [{ id: 'm-me', user_id: 'u1', display_name: 'Graeme' }, { id: 'm-sam', user_id: null, display_name: 'Sam' }] : null;
+    if (!rows) return realFrom(table);
+    const b = realFrom(table);
+    b.then = (res) => Promise.resolve({ data: rows, error: null }).then(res);
+    return b;
+  };
+  const sink = JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.template_id === 'k-sink');
+  await open(`#/upkeep-job?job=${sink.id}`, 'upkeepJob.js');
+  const whoSel = document.getElementById('job-who');
+  check('a household of two can say who is on a job', !!whoSel && whoSel.options.length === 3);
+  whoSel.value = 'm-sam';
+  document.querySelector('.action-bar button').click(); await settle(60);
+  check('the job keeps who is on it', JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.id === sink.id).assignee_member_id === 'm-sam');
+  await open('#/upkeep-room?room=kitchen', 'upkeepRoom.js');
+  check('the room says Sam is on it', /Sam is on it/.test(text()));
+  await open('#/upkeep', 'upkeep.js');
+  check('Today offers Mine and anyone\'s, or Everyone\'s', !!byText('.upkeep-choice-row button', /^Mine and anyone’s$/));
+  check('nothing keeps score', !/most|points|leader|score|streak/i.test(text()));
+  globalThis.__HOME_OS_SUPABASE_STUB__.from = realFrom;
+  store.setSession(null);
+}
+
 // ---- Seasons ----------------------------------------------------------------------------
 await open('#/upkeep-seasons', 'upkeepSeasons.js');
 const month = Number(TODAY.slice(5, 7));

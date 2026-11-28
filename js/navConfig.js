@@ -244,7 +244,8 @@ export const UPKEEP_PAGES = [
   { path: 'upkeep-last', title: 'When did you last…?', blurb: 'So the bars start honest.' },
   { path: 'upkeep-guide', title: 'Do it with me', blurb: 'One step at a time.' },
   { path: 'upkeep-log', title: 'Did something else?', blurb: 'Count any job as done today.' },
-  { path: 'upkeep-job', title: 'Add a job', blurb: 'Name, room, how often, how long.' }
+  { path: 'upkeep-job', title: 'Add a job', blurb: 'Name, room, how often, how long.' },
+  { path: 'upkeep-steps', title: 'Steps', blurb: 'What Do it with me shows, one at a time.' }
 ];
 
 /** What goes in the bottom bar for these settings. */

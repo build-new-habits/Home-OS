@@ -132,6 +132,65 @@ check('ids are unique', new Set(home.map((j) => j.id)).size === home.length);
 check('"Not sure" records a guess', c.setupRecord(jobs[1], 'unsure', TODAY).kind === 'guess');
 check('"A while ago" makes the job ready', c.freshness(jobs[1], [c.setupRecord(jobs[1], 'while', TODAY)], TODAY).value === 1);
 
+// ---- Kitchen links (Hearth) -------------------------------------------------------------
+{
+  const oven = { ...job('oven', 'Clean the oven', { tier: 'comfort', minutes: 45, energy: 'full', body: true,
+    quick: { title: 'Wipe the oven door and hob', minutes: 10, energy: 'low', body_demand: 'gentle' } }), template_id: 'k-oven', interval_days: 60 };
+  const fridge = { ...job('fridge', 'Wipe out the fridge', { tier: 'hygiene', minutes: 15, energy: 'steady' }), template_id: 'k-fridge', interval_days: 14 };
+  const kd = [{ job_id: 'oven', on: c.addDaysIso(TODAY, -10), kind: 'full' }, { job_id: 'fridge', on: c.addDaysIso(TODAY, -8), kind: 'full' }];
+  const links = c.kitchenLinks([oven, fridge], kd, { todayIso: TODAY, yesterday: ['Roast chicken', 'Porridge'], shopToday: true });
+  check('a roast yesterday puts the oven on today', Boolean(links.boost.oven) && /roast chicken/.test(links.boost.oven));
+  check('shop day puts the fridge wipe on today', Boolean(links.boost.fridge));
+  check('kitchen links say so in words', links.notes.length === 2);
+  const lowDay = c.planDay([oven, fridge], kd, { todayIso: TODAY, energy: 'low', minutes: 20, boost: links.boost });
+  check('on a low day the oven link offers the quick wipe, with both reasons', lowDay.picked.some((p) => p.title === 'Wipe the oven door and hob' && p.linked && /roast/.test(p.reason)), JSON.stringify(lowDay.picked.map((p) => p.title)));
+  check('porridge leaves the oven alone', !c.kitchenLinks([oven], kd, { todayIso: TODAY, yesterday: ['Porridge'] }).boost.oven);
+  const wipedYesterday = [...kd, { job_id: 'oven', on: c.addDaysIso(TODAY, -1), kind: 'full' }];
+  check('an oven cleaned since needs no reminder', !c.kitchenLinks([oven], wipedYesterday, { todayIso: TODAY, yesterday: ['Roast chicken'] }).boost.oven);
+  const freshFridge = [{ job_id: 'fridge', on: c.addDaysIso(TODAY, -2), kind: 'full' }];
+  check('a fridge wiped two days ago is left alone on shop day', !c.kitchenLinks([fridge], freshFridge, { todayIso: TODAY, shopToday: true }).boost.fridge);
+  check('no shop day, no fridge link', !c.kitchenLinks([fridge], kd, { todayIso: TODAY, shopToday: false }).boost.fridge);
+}
+
+// ---- App-wide: no "overdue" or "missed" in anything a person reads (46b) ----------------------
+{
+  const dirs = ['js/views', 'js/views/pantry', 'js/views/meals', 'js/components', 'js/data', 'js/lib'];
+  const hits = [];
+  for (const dir of dirs) {
+    let files = [];
+    try { files = fs.readdirSync(path.join(REPO, dir)).filter((f) => f.endsWith('.js')); } catch { continue; }
+    for (const f of files) {
+      const src = fs.readFileSync(path.join(REPO, dir, f), 'utf8')
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .split('\n').map((l) => l.replace(/(^|[^:'"`])\/\/.*$/, '$1')).join('\n');
+      for (const m of src.matchAll(/(['"`])((?:\\.|(?!\1)[^\\\n])*)\1/g)) {
+        const words = m[2];
+        if (/\b(overdue|missed)\b/i.test(words) && /\s/.test(words)) hits.push(`${dir}/${f}: ${words.slice(0, 60)}`);
+        else if (/^(overdue|missed)$/i.test(words.trim()) && /^[A-Z]/.test(words.trim())) hits.push(`${dir}/${f}: ${words}`);
+      }
+    }
+  }
+  check('no screen says "overdue" or "missed"', hits.length === 0, hits.join(' | '));
+}
+
+// ---- Today leads with food at tea time, jobs otherwise (46b) ------------------------------------
+{
+  // upkeepParts imports the DOM helper, so the one pure function is read from source.
+  const src = fs.readFileSync(path.join(REPO, 'js/components/upkeepParts.js'), 'utf8');
+  const fn = new Function(`${src.match(/export function cookingHours[\s\S]*?\n}\n/)[0].replace('export ', '')}; return cookingHours;`)();
+  const at = (h) => new Date(2026, 10, 28, h, 30);
+  check('tea time is 4pm to 8pm', fn(at(16)) && fn(at(19)) && !fn(at(15)) && !fn(at(20)));
+}
+
+// ---- Sharing jobs (46b, Hearth) ----------------------------------------------------------------
+{
+  const shared = jobs.map((j) => (j.id === 'kit' ? { ...j, assignee_member_id: 'sam' } : j.id === 'wash' ? { ...j, assignee_member_id: 'me' } : j));
+  const mineDay = c.planDay(shared, done, { todayIso: TODAY, energy: 'low', minutes: 60, member: 'me' });
+  check('a job someone else is on is not in my day', !mineDay.picked.some((p) => p.job.id === 'kit') && !mineDay.waiting.some((w) => w.job.id === 'kit'));
+  check('my own job and anyone\'s jobs are', mineDay.picked.some((p) => p.job.id === 'wash') && mineDay.picked.some((p) => p.job.id === 'bath'));
+  check('with nobody chosen, everyone\'s jobs show', c.planDay(shared, done, { todayIso: TODAY, energy: 'low', minutes: 60 }).picked.some((p) => p.job.id === 'kit'));
+}
+
 // ---- Months ------------------------------------------------------------------------
 const lawn = { ...jobs[4], id: 'lawn', months: [3, 4, 5, 6, 7, 8, 9, 10] };
 check('no mowing in November', !c.planDay([lawn], [{ job_id: 'lawn', on: '2026-11-01', kind: 'full' }], { todayIso: TODAY, energy: 'full', minutes: 60 }).picked.length);

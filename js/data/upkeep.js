@@ -37,7 +37,7 @@ export const ROOM_ORDER = ['bathroom', 'kitchen', 'bedrooms', 'living', 'utility
 
 const JOB_FIELDS = ['id', 'template_id', 'title', 'room', 'tier', 'minutes', 'energy', 'body_demand',
   'interval_days', 'slack_days', 'schedule_mode', 'weekdays', 'months', 'job_kind', 'help_ok',
-  'steps', 'quick', 'supplies', 'due_on', 'archived'];
+  'steps', 'quick', 'supplies', 'due_on', 'archived', 'assignee_member_id'];
 
 function missingTable(error) {
   return Boolean(error) && (error.code === '42P01' || error.code === 'PGRST205' || /does not exist|schema cache/i.test(error.message || ''));
@@ -79,6 +79,7 @@ function cleanJob(job) {
   out.due_on = out.due_on || null;
   out.archived = Boolean(out.archived);
   out.help_ok = Boolean(out.help_ok);
+  out.assignee_member_id = out.assignee_member_id || null;
   return out;
 }
 

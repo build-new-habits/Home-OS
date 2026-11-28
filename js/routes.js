@@ -1,4 +1,5 @@
-// js/routes.js — 28 Nov 2026 v16
+// js/routes.js — 28 Nov 2026 v17
+// v17: appends 'upkeep-steps' (Phase 46b).
 // v16: appends the Upkeep pages (Phase 46).
 // v15: appends 'occasions'.
 // v14: appends 'meal-coach' and 'meal-coach-results'.
@@ -348,7 +349,9 @@ export const routes = [
   { path: 'upkeep-rooms', title: 'Upkeep: rooms', load: () => import('./views/upkeepRooms.js') },
   { path: 'upkeep-room', title: 'A room', load: () => import('./views/upkeepRoom.js') },
   { path: 'upkeep-seasons', title: 'Upkeep: seasons', load: () => import('./views/upkeepSeasons.js') },
-  { path: 'upkeep-job', title: 'A job', load: () => import('./views/upkeepJob.js') }
+  { path: 'upkeep-job', title: 'A job', load: () => import('./views/upkeepJob.js') },
+  // 28 Nov 2026. Appended (Phase 46b): a job's steps, for Do it with me.
+  { path: 'upkeep-steps', title: 'Steps', load: () => import('./views/upkeepSteps.js') }
 ];
 
 export function findRoute(path) {

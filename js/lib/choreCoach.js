@@ -1,4 +1,7 @@
-// js/lib/choreCoach.js — 28 Nov 2026 v1
+// js/lib/choreCoach.js — 28 Nov 2026 v2
+// v2 (46b): kitchen links. planDay takes `boost` (job id → reason): a job
+// the kitchen has made ready today (the oven after a roast, the fridge on
+// shop day). kitchenLinks() works out which, from the plan. Hearth.
 // Phase 46 (Upkeep). The coach: which jobs today, which can wait, how a week
 // evens out, when a seasonal pack's jobs go. See Docs/Current/
 // phase46_build_brief.md and Docs/Current/prototypes/upkeep-prototype.html.
@@ -121,16 +124,16 @@ function allowed(version, level, gentle) {
  * The version of a job that fits today, or null.
  * A hygiene job that doesn't fit falls back to its quick version.
  */
-export function fitVersion(job, { energy = 'low', gentle = false } = {}) {
+export function fitVersion(job, { energy = 'low', gentle = false, anyTier = false } = {}) {
   const level = ENERGY_LEVEL[energy] || 1;
   if (allowed(job, level, gentle)) return { version: 'full', title: job.title, minutes: job.minutes, why: null };
-  if (job.tier === 'hygiene' && job.quick && allowed(job.quick, level, gentle)) {
+  if ((job.tier === 'hygiene' || anyTier) && job.quick && allowed(job.quick, level, gentle)) {
     const gentleReason = gentle && job.body_demand === 'demanding';
     return {
       version: 'quick', title: job.quick.title, minutes: job.quick.minutes,
       why: gentleReason
         ? 'The gentle version: no kneeling or lifting, and the hygiene part still gets done.'
-        : 'The quick version, so the hygiene part still gets done today.'
+        : job.tier === 'hygiene' ? 'The quick version, so the hygiene part still gets done today.' : 'The quick version fits today.'
     };
   }
   return null;
@@ -162,18 +165,26 @@ export function fineUntil(job, value, todayIso) {
  * @param opts      { todayIso, energy, minutes, gentle }
  * @returns {{ picked: object[], used: number, waiting: object[], doneToday: string[] }}
  */
-export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20, gentle = false } = {}) {
+export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20, gentle = false, boost = {}, member = null } = {}) {
   const level = ENERGY_LEVEL[energy] || 1;
   const doneToday = new Set((doneList || []).filter((d) => d.on === todayIso && d.kind !== 'guess' && d.kind !== 'setup').map((d) => d.job_id));
-  const rows = (jobs || []).filter((j) => (j.job_kind !== 'book' || j.due_on) && !j.archived && inMonths(j, todayIso)).map((job) => {
+  // Sharing (Hearth): a job someone else is on isn't in your day. A job with
+  // nobody on it is anyone's. With no member given, everything shows.
+  const mine = (j) => !member || !j.assignee_member_id || j.assignee_member_id === member;
+  const rows = (jobs || []).filter((j) => (j.job_kind !== 'book' || j.due_on) && !j.archived && inMonths(j, todayIso) && mine(j)).map((job) => {
     const f = freshness(job, doneList, todayIso);
-    return { job, f, fit: fitVersion(job, { energy, gentle }) };
+    // A kitchen link makes a job ready today, whatever its bar says.
+    if (boost[job.id] && !doneToday.has(job.id)) f.value = 1;
+    return { job, f, fit: fitVersion(job, { energy, gentle, anyTier: Boolean(boost[job.id]) }) };
   });
   // Ready (or nearly) and fitting, best first. Jobs done today keep their
   // place so the day's picture stays readable (principle 3).
   const eligible = rows
     .filter((r) => r.fit && r.f.value != null && (r.f.value >= 0.8 || doneToday.has(r.job.id)))
     .sort((a, b) => {
+      // A kitchen link is timely (a wipe while it's fresh), so it goes first.
+      const la = boost[a.job.id] ? 1 : 0; const lb = boost[b.job.id] ? 1 : 0;
+      if (la !== lb) return lb - la;
       const sa = score(a.job, doneToday.has(a.job.id) ? 1 : a.f.value);
       const sb = score(b.job, doneToday.has(b.job.id) ? 1 : b.f.value);
       // Ties: the job that comes round more often matters more for
@@ -194,8 +205,9 @@ export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20
     perTemplate.set(key, (perTemplate.get(key) || 0) + 1);
     used += r.fit.minutes;
     pickedIds.add(r.job.id);
+    const reason = boost[r.job.id] ? (r.fit.why ? `${boost[r.job.id]} ${r.fit.why}` : boost[r.job.id]) : reasonFor(r.job, r.fit);
     picked.push({ job: r.job, ...r.fit, value: r.f.value, guess: r.f.guess,
-      reason: reasonFor(r.job, r.fit), done: doneToday.has(r.job.id) });
+      reason, done: doneToday.has(r.job.id), linked: Boolean(boost[r.job.id]) });
   }
   const waiting = rows.filter((r) => !pickedIds.has(r.job.id)).map((r) => {
     let reason;
@@ -207,6 +219,39 @@ export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20
     return { job: r.job, value: r.f.value, guess: r.f.guess, reason, done: doneToday.has(r.job.id) };
   }).sort((a, b) => (b.value ?? -1) - (a.value ?? -1) || String(a.job.title).localeCompare(String(b.job.title)));
   return { picked, used, waiting, doneToday: [...doneToday] };
+}
+
+// ---- Kitchen links (Hearth) -------------------------------------------------
+
+/** Meals that leave the oven needing a wipe. By name, so it works for any meal. */
+export const OVEN_MEAL = /\b(roast(ed)?|traybake|tray bake|lasagne|lasagna|moussaka|pie|bake|baked|crumble|pizza|toad in the hole|yorkshire)\b/i;
+
+/**
+ * Which jobs the kitchen has made ready today.
+ * @param jobs           the home's jobs (template_id says which is which)
+ * @param doneList       done records
+ * @param opts.yesterday meal names planned yesterday
+ * @param opts.shopToday true when today is the household's shop day
+ * @returns {{ boost: {[jobId]: string}, notes: string[] }}
+ */
+export function kitchenLinks(jobs, doneList, { todayIso, yesterday = [], shopToday = false } = {}) {
+  const boost = {}; const notes = [];
+  const recent = (job, days) => (doneList || []).some((d) => d.job_id === job.id && (d.kind === 'full' || d.kind === 'part') && daysBetween(d.on, todayIso) < days);
+  const oven = (jobs || []).find((j) => j.template_id === 'k-oven' && !j.archived);
+  const ovenMeal = (yesterday || []).find((name) => OVEN_MEAL.test(String(name)));
+  if (oven && ovenMeal && !recent(oven, 2)) {
+    boost[oven.id] = `Yesterday’s ${String(ovenMeal).toLowerCase()} used the oven. A wipe now, while it’s fresh, saves a deep clean later.`;
+    notes.push(`${ovenMeal} was yesterday, so the oven is on today’s list.`);
+  }
+  const fridge = (jobs || []).find((j) => j.template_id === 'k-fridge' && !j.archived);
+  if (fridge && shopToday) {
+    const f = freshness(fridge, doneList, todayIso);
+    if (f.value == null || f.value >= 0.5) {
+      boost[fridge.id] = 'The shop is today. A wiped fridge has room for it, and anything past its date goes first.';
+      notes.push('The shop is today, so the fridge wipe is on today’s list.');
+    }
+  }
+  return { boost, notes };
 }
 
 // ---- A week ------------------------------------------------------------

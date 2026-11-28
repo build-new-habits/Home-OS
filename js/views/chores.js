@@ -1,4 +1,5 @@
-// js/views/chores.js — 06 Sep 2026 v9
+// js/views/chores.js — 28 Nov 2026 v10
+// v10: "Overdue" is "Due a look" (46b: "overdue" and "missed" are banned app-wide).
 // v6: a Due now section, and a colour palette instead of a colour wheel.
 // v4: THE FLAT LIST DOES NOT SCALE, AND NEITHER DID COMPLETION.
 //
@@ -619,7 +620,7 @@ export function render(mountEl) {
 
       const project = projects.find((p) => p.id === task.project_id);
       const bits = [project ? project.title : null];
-      if (state.occurrence?.overdue) bits.push('Overdue');
+      if (state.occurrence?.overdue) bits.push('Due a look');
       const meta = document.createElement('span');
       meta.className = 'due-now-meta';
       meta.textContent = bits.filter(Boolean).join(' · ');

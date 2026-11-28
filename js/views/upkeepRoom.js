@@ -1,4 +1,5 @@
-// js/views/upkeepRoom.js — 28 Nov 2026 v1
+// js/views/upkeepRoom.js — 28 Nov 2026 v2
+// v2 (46b): says who is on a job, when someone is.
 // Phase 46. One room's jobs (#/upkeep-room?room=kitchen).
 //
 // Every job in the room with its bar and when it comes round. Each opens
@@ -9,7 +10,7 @@ import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
 import { loadUpkeep, markDone, undoDone, ROOM_LABELS } from '../data/upkeep.js';
 import { freshness, fineUntil } from '../lib/choreCoach.js';
-import { ROUTES, freshnessBar, tierChip, roomIcon, isoToday } from '../components/upkeepParts.js';
+import { ROUTES, freshnessBar, tierChip, roomIcon, isoToday, loadPeople, personName } from '../components/upkeepParts.js';
 
 function roomParam() {
   const v = new URLSearchParams(window.location.hash.split('?')[1] || '').get('room');
@@ -32,7 +33,7 @@ export function render(mountEl) {
   let destroyed = false;
   const today = isoToday();
   const room = roomParam();
-  let jobs = []; let done = [];
+  let jobs = []; let done = []; let members = [];
 
   mountEl.appendChild(el('a', { class: 'back-link', href: ROUTES.rooms, text: 'Rooms' }));
   const h1 = el('h1', { class: 'upkeep-room-head' });
@@ -54,7 +55,7 @@ export function render(mountEl) {
       const top = el('div', { class: 'upkeep-job-top' });
       const names = el('div', { class: 'upkeep-job-names' });
       names.append(el('h2', { id: `job-${job.id}`, class: 'upkeep-job-title', text: job.title }),
-        el('span', { class: 'field-hint', text: `${job.minutes} min · ${everyWords(job)}` }));
+        el('span', { class: 'field-hint', text: `${job.minutes} min · ${everyWords(job)}${personName(members, job.assignee_member_id) ? ` · ${personName(members, job.assignee_member_id)} is on it` : ''}` }));
       top.append(names, tierChip(job.tier));
       card.append(top, freshnessBar(f.value, { guess: f.guess, name: job.title }));
       if (f.value != null && f.value < 0.8) card.appendChild(el('p', { class: 'field-hint', text: fineUntil(job, f.value, today) }));
@@ -79,9 +80,9 @@ export function render(mountEl) {
     }
   }
 
-  loadUpkeep().then((res) => {
+  Promise.all([loadUpkeep(), loadPeople()]).then(([res, people]) => {
     if (destroyed) return;
-    jobs = res.data.jobs; done = res.data.done;
+    jobs = res.data.jobs; done = res.data.done; members = people.members;
     paint();
   });
 

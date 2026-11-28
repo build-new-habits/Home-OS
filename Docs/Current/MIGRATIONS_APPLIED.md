@@ -49,27 +49,27 @@ Status values are deliberately blunt:
 
 | Migration | Status | Verified on | Note |
 |---|---|---|---|
-| 003_shopping_revision | unverified | — | predates this ledger |
-| 004_recipe_units | unverified | — | predates this ledger |
-| 005_occurrences_and_classification | unverified | — | predates this ledger |
-| 006_holiday_todo_items | unverified | — | predates this ledger |
+| 003_shopping_revision | applied | 28 Nov 2026 | verified 28 Nov 2026 by ALL_MIGRATIONS_VERIFY.sql against "Home OS": every marker present. predates this ledger |
+| 004_recipe_units | applied | 28 Nov 2026 | verified 28 Nov 2026 by ALL_MIGRATIONS_VERIFY.sql against "Home OS": every marker present. predates this ledger |
+| 005_occurrences_and_classification | applied | 28 Nov 2026 | verified 28 Nov 2026 by ALL_MIGRATIONS_VERIFY.sql against "Home OS": every marker present. predates this ledger |
+| 006_holiday_todo_items | applied | 28 Nov 2026 | verified 28 Nov 2026 by ALL_MIGRATIONS_VERIFY.sql against "Home OS": every marker present. predates this ledger |
 | 006_recipes (household library, run from another chat) | applied | 13 Sep 2026 | **not in the repo until 4 Oct.** meals: method, prep_minutes, cook_minutes, source; meal_ingredients: display_text NOT NULL, sort_order NOT NULL default 0, component_meal_id, food_id and quantity_g made nullable. Confirmed live by the error "null value in column display_text … violates not-null constraint" (4 Oct). The app now sends display_text and sort_order on every insert |
-| 007_pantry_use_by | unverified | — | predates this ledger |
-| 008_household_foundation | unverified | — | predates this ledger |
-| 009_pack_labels | unverified | — | predates this ledger |
-| 010_reference_source | unverified | — | predates this ledger |
-| 011_meal_steps | unverified | — | predates this ledger |
-| 012_ingredient_options | unverified | — | predates this ledger |
-| 013_plan_members | unverified | — | predates this ledger |
-| 014_recipe_library | unverified | — | predates this ledger |
-| 015_density | unverified | — | predates this ledger |
-| 016_onboarding | unverified | — | predates this ledger |
+| 007_pantry_use_by | applied | 28 Nov 2026 | verified 28 Nov 2026 by ALL_MIGRATIONS_VERIFY.sql against "Home OS": every marker present. predates this ledger |
+| 008_household_foundation | applied | 28 Nov 2026 | verified 28 Nov 2026 by ALL_MIGRATIONS_VERIFY.sql against "Home OS": every marker present. predates this ledger |
+| 009_pack_labels | applied | 28 Nov 2026 | verified 28 Nov 2026 by ALL_MIGRATIONS_VERIFY.sql against "Home OS": every marker present. predates this ledger |
+| 010_reference_source | applied | 28 Nov 2026 | verified 28 Nov 2026 by ALL_MIGRATIONS_VERIFY.sql against "Home OS": every marker present. predates this ledger |
+| 011_meal_steps | applied | 28 Nov 2026 | verified 28 Nov 2026 by ALL_MIGRATIONS_VERIFY.sql against "Home OS": every marker present. predates this ledger |
+| 012_ingredient_options | applied | 28 Nov 2026 | verified 28 Nov 2026 by ALL_MIGRATIONS_VERIFY.sql against "Home OS": every marker present. predates this ledger |
+| 013_plan_members | applied | 28 Nov 2026 | verified 28 Nov 2026 by ALL_MIGRATIONS_VERIFY.sql against "Home OS": every marker present. predates this ledger |
+| 014_recipe_library | applied | 28 Nov 2026 | verified 28 Nov 2026 by ALL_MIGRATIONS_VERIFY.sql against "Home OS": every marker present. predates this ledger |
+| 015_density | applied | 28 Nov 2026 | verified 28 Nov 2026 by ALL_MIGRATIONS_VERIFY.sql against "Home OS": every marker present. predates this ledger |
+| 016_onboarding | applied | 28 Nov 2026 | **had never run.** ALL_MIGRATIONS_VERIFY.sql found user_settings.onboarded_at missing. Re-run (the same idempotent ALTER) against "Home OS" on 28 Nov 2026, then the full check returned no failures. Until then every settings save sent a column the database did not have |
 | 017_reorder_points | applied | 6 Sep 2026 | was missing; repaired by 023 and confirmed by query |
 | 018_pantry_level | applied | 6 Sep 2026 | repaired by 023 and confirmed by query |
 | 019_household_invites | applied | 6 Sep 2026 | invites work on device; its `level_set_at` column confirmed present, though 023 would also have added it |
-| 020_focus_areas | unverified | — | |
-| 021_prices | unverified | — | |
-| 022_rotation_mode | unverified | — | |
+| 020_focus_areas | applied | 28 Nov 2026 | verified 28 Nov 2026 by ALL_MIGRATIONS_VERIFY.sql against "Home OS": every marker present |
+| 021_prices | applied | 28 Nov 2026 | verified 28 Nov 2026 by ALL_MIGRATIONS_VERIFY.sql against "Home OS": every marker present |
+| 022_rotation_mode | applied | 28 Nov 2026 | verified 28 Nov 2026 by ALL_MIGRATIONS_VERIFY.sql against "Home OS": every marker present |
 | 023_repair_pantry_columns | applied | 6 Sep 2026 | run against "Home OS"; VERIFY returned all three columns |
 | 024_plan_weeks | applied | 8 Sep 2026 | week_start present and NOT NULL, Monday constraint on, index created; 6 existing meals backfilled to Monday 2026-09-07 |
 | 025_recipe_notes | applied | 8 Sep 2026 | both tables, both indexes, RLS true on both, policies present |
@@ -79,7 +79,7 @@ Status values are deliberately blunt:
 | 029_shop_favourites | applied | 27 Nov 2026 | run against "Home OS"; VERIFY: table exists, row level security on, one food once per household — three PASS |
 | 030_week_shapes | APPLIED | 28 Nov 2026 | verified: table present, row level security on. written 27 Nov 2026 (Phase 37): Week Shaper rules and events, one row per household. Until it runs, the app keeps both on the phone |
 | 031_ai_imports | APPLIED | 28 Nov 2026 | verified: table present (run together with 030 in one script). written 28 Nov 2026 (Phase 45): one row per AI import, for the Hearth fair-use limit. Until it runs, the ai-import-recipe function answers "unavailable" and makes no AI call |
-| 032_upkeep | NOT RUN | — | written 28 Nov 2026 (Phase 46): upkeep_jobs and upkeep_done, household-scoped. Until it runs, Upkeep keeps jobs and what was done on the phone. VERIFY has six checks |
+| 032_upkeep | APPLIED | 28 Nov 2026 | run against "Home OS" (screenshot 19:48): "Success. No rows returned", then VERIFY: six PASS (both tables, row level security on both, one record per job per day, done rows go with their job, kinds limited to full/part/setup/guess). Upkeep now mirrors the phone to the household |
 
 ## The honest caveat
 
@@ -138,6 +138,17 @@ Three rows. The pantry query can now succeed. 017 and 018 are marked
 applied on the strength of that query rather than on the strength of the
 app appearing to work — which is the distinction this whole file exists
 to hold on to.
+
+## Everything checked, 28 Nov 2026
+
+`ALL_MIGRATIONS_VERIFY.sql` was run against "Home OS": one row per migration,
+001 to 032. Only 016 failed; it was re-run, and the failures-only check then
+returned no rows. Every row above is now applied and verified.
+
+From now on, `SCHEMA_VERIFY.sql` (generated from schema.md and every
+migration by `scripts/schema_verify.mjs`, kept current by gate 23) checks
+every documented table and column against the live database in one paste.
+Run it after any migration.
 
 ## Edge Functions deployed
 
