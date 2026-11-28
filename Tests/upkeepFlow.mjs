@@ -311,6 +311,35 @@ check('and Do it with me is ready for it', /Do it with me is ready/.test(toastTe
   globalThis.__HOME_OS_SUPABASE_STUB__.from = realFrom;
 }
 
+// ---- Sharing jobs (46b, Hearth) ----------------------------------------------------------------
+{
+  const store = await imp('js/lib/store.js');
+  store.setSession({ user: { id: 'u1' } });
+  const realFrom = globalThis.__HOME_OS_SUPABASE_STUB__.from;
+  globalThis.__HOME_OS_SUPABASE_STUB__.from = (table) => {
+    const rows = table === 'households' ? [{ id: 'h1', name: 'Home' }]
+      : table === 'household_members' ? [{ id: 'm-me', user_id: 'u1', display_name: 'Graeme' }, { id: 'm-sam', user_id: null, display_name: 'Sam' }] : null;
+    if (!rows) return realFrom(table);
+    const b = realFrom(table);
+    b.then = (res) => Promise.resolve({ data: rows, error: null }).then(res);
+    return b;
+  };
+  const sink = JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.template_id === 'k-sink');
+  await open(`#/upkeep-job?job=${sink.id}`, 'upkeepJob.js');
+  const whoSel = document.getElementById('job-who');
+  check('a household of two can say who is on a job', !!whoSel && whoSel.options.length === 3);
+  whoSel.value = 'm-sam';
+  document.querySelector('.action-bar button').click(); await settle(60);
+  check('the job keeps who is on it', JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.id === sink.id).assignee_member_id === 'm-sam');
+  await open('#/upkeep-room?room=kitchen', 'upkeepRoom.js');
+  check('the room says Sam is on it', /Sam is on it/.test(text()));
+  await open('#/upkeep', 'upkeep.js');
+  check('Today offers Mine and anyone\'s, or Everyone\'s', !!byText('.upkeep-choice-row button', /^Mine and anyone’s$/));
+  check('nothing keeps score', !/most|points|leader|score|streak/i.test(text()));
+  globalThis.__HOME_OS_SUPABASE_STUB__.from = realFrom;
+  store.setSession(null);
+}
+
 // ---- Seasons ----------------------------------------------------------------------------
 await open('#/upkeep-seasons', 'upkeepSeasons.js');
 const month = Number(TODAY.slice(5, 7));

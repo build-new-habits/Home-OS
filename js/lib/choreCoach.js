@@ -165,10 +165,13 @@ export function fineUntil(job, value, todayIso) {
  * @param opts      { todayIso, energy, minutes, gentle }
  * @returns {{ picked: object[], used: number, waiting: object[], doneToday: string[] }}
  */
-export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20, gentle = false, boost = {} } = {}) {
+export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20, gentle = false, boost = {}, member = null } = {}) {
   const level = ENERGY_LEVEL[energy] || 1;
   const doneToday = new Set((doneList || []).filter((d) => d.on === todayIso && d.kind !== 'guess' && d.kind !== 'setup').map((d) => d.job_id));
-  const rows = (jobs || []).filter((j) => (j.job_kind !== 'book' || j.due_on) && !j.archived && inMonths(j, todayIso)).map((job) => {
+  // Sharing (Hearth): a job someone else is on isn't in your day. A job with
+  // nobody on it is anyone's. With no member given, everything shows.
+  const mine = (j) => !member || !j.assignee_member_id || j.assignee_member_id === member;
+  const rows = (jobs || []).filter((j) => (j.job_kind !== 'book' || j.due_on) && !j.archived && inMonths(j, todayIso) && mine(j)).map((job) => {
     const f = freshness(job, doneList, todayIso);
     // A kitchen link makes a job ready today, whatever its bar says.
     if (boost[job.id] && !doneToday.has(job.id)) f.value = 1;

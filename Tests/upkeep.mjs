@@ -173,6 +173,24 @@ check('"A while ago" makes the job ready', c.freshness(jobs[1], [c.setupRecord(j
   check('no screen says "overdue" or "missed"', hits.length === 0, hits.join(' | '));
 }
 
+// ---- Today leads with food at tea time, jobs otherwise (46b) ------------------------------------
+{
+  // upkeepParts imports the DOM helper, so the one pure function is read from source.
+  const src = fs.readFileSync(path.join(REPO, 'js/components/upkeepParts.js'), 'utf8');
+  const fn = new Function(`${src.match(/export function cookingHours[\s\S]*?\n}\n/)[0].replace('export ', '')}; return cookingHours;`)();
+  const at = (h) => new Date(2026, 10, 28, h, 30);
+  check('tea time is 4pm to 8pm', fn(at(16)) && fn(at(19)) && !fn(at(15)) && !fn(at(20)));
+}
+
+// ---- Sharing jobs (46b, Hearth) ----------------------------------------------------------------
+{
+  const shared = jobs.map((j) => (j.id === 'kit' ? { ...j, assignee_member_id: 'sam' } : j.id === 'wash' ? { ...j, assignee_member_id: 'me' } : j));
+  const mineDay = c.planDay(shared, done, { todayIso: TODAY, energy: 'low', minutes: 60, member: 'me' });
+  check('a job someone else is on is not in my day', !mineDay.picked.some((p) => p.job.id === 'kit') && !mineDay.waiting.some((w) => w.job.id === 'kit'));
+  check('my own job and anyone\'s jobs are', mineDay.picked.some((p) => p.job.id === 'wash') && mineDay.picked.some((p) => p.job.id === 'bath'));
+  check('with nobody chosen, everyone\'s jobs show', c.planDay(shared, done, { todayIso: TODAY, energy: 'low', minutes: 60 }).picked.some((p) => p.job.id === 'kit'));
+}
+
 // ---- Months ------------------------------------------------------------------------
 const lawn = { ...jobs[4], id: 'lawn', months: [3, 4, 5, 6, 7, 8, 9, 10] };
 check('no mowing in November', !c.planDay([lawn], [{ job_id: 'lawn', on: '2026-11-01', kind: 'full' }], { todayIso: TODAY, energy: 'full', minutes: 60 }).picked.length);

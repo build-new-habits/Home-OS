@@ -1,4 +1,7 @@
-// js/views/kitchenToday.js — 28 Nov 2026 v15
+// js/views/kitchenToday.js — 28 Nov 2026 v16
+// v16 (46b): outside tea time (4pm–8pm), when there are jobs left, the
+// Upkeep card leads the page, straight under the date. At tea time the
+// next meal leads, as before.
 // v15 (Phase 46): an Upkeep card under Things to buy: today's jobs and
 // minutes on a gentle default (low energy, 20 minutes), one tap to Upkeep.
 // v14: a planned meal opens its recipe with the plan entry (&e=), so you can
@@ -73,7 +76,7 @@ import { dashboardLinks, FIRST_RUN_ACTION } from '../navConfig.js';
 import { getState } from '../lib/store.js';
 import { loadUpkeep } from '../data/upkeep.js';
 import { planDay } from '../lib/choreCoach.js';
-import { todaysChoices } from '../components/upkeepParts.js';
+import { todaysChoices, cookingHours } from '../components/upkeepParts.js';
 import { eatenOf, setEaten } from '../data/eaten.js';
 import { repairNutrition, unseenFixes } from '../data/nutritionRepair.js';
 import { looksAhead } from '../lib/foodWeek.js';
@@ -232,6 +235,10 @@ export function render(mountEl) {
     const plan = planDay(jobs, res.data.done, { todayIso: day, energy: c.energy, minutes: c.minutes, gentle: c.gentle });
     const left = plan.picked.filter((p) => !p.done);
     upkeepCount.textContent = String(left.length);
+    if (left.length && !cookingHours(new Date())) {
+      upkeepLink.classList.add('is-lead');
+      nextWrap.before(upkeepLink);
+    }
     upkeepHint.textContent = left.length
       ? `${left.length === 1 ? 'job' : 'jobs'} · ${left.reduce((s, p) => s + p.minutes, 0)} min`
       : (plan.picked.length ? 'That’s today done' : 'Nothing needs doing today');
