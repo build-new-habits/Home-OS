@@ -43,7 +43,14 @@ div
       span
       button.switch-control[role=switch][type=button]
   details.settings-group
-    summary"How it looks"
+    summary"How it looks: text size, theme, contrast"
+    fieldset
+      legend"Text size"
+      div.toggle-group[role=group]
+        button.toggle-option[type=button][aria-pressed=true]"Standard"
+        button.toggle-option[type=button][aria-pressed=false]"Large"
+        button.toggle-option[type=button][aria-pressed=false]"Largest"
+      p.field-hint
     fieldset
       legend"Theme"
       div.toggle-group[role=group]

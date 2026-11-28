@@ -1,4 +1,6 @@
-/* css/tokens.css — 03 Oct 2026 v3 */
+/* css/tokens.css — 28 Nov 2026 v4 */
+/* v4: text size (revision 33). Every type size is in rem, so one root size
+   scales all of it. */
 /* v3 (kitchen rebuild K3): the approved mockup's light palette and type,
    and five meal colours in all four theme combinations. Dusk and both
    high-contrast themes keep their colours; they gain only the meal tokens.
@@ -222,6 +224,10 @@
 [data-brightness="bright"] {
   filter: brightness(1.08);
 }
+
+/* ============ Text size: standard (default), large, largest ============ */
+html[data-text-size="large"] { font-size: 115%; }
+html[data-text-size="largest"] { font-size: 130%; }
 
 /* ============ Density: comfortable (default) — no override needed ============ */
 

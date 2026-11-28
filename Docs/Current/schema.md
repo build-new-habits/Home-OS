@@ -1,5 +1,5 @@
 # Home PWA: Schema (Canonical)
-28 Nov 2026 v30
+28 Nov 2026 v31
 
 **This is the single source of truth for the database.** Every phase reads
 this before writing code. If live code and this document disagree, stop and
@@ -11,6 +11,21 @@ policies**, 3 trigger functions, 25 update triggers.
 
 **No longer single-owner.** Revision 8 moved 13 tables to household
 ownership; 5 remain personal. See §0f and §4.
+
+---
+
+## 0ab. Revision 33 — text size (28 Nov 2026)
+
+`user_settings.text_size text not null default 'standard'`, check in
+`('standard','large','largest')`.
+
+A fifth display preference beside theme, contrast, brightness and spacing.
+Every type size is in rem, so the app sets one root size: standard 100%,
+large 115%, largest 130%. The phone's own zoom and font size still apply on
+top. The choice is also kept on the phone, so it applies before settings
+load and while the column is missing.
+
+Migration: `migrations/033_text_size.sql`.
 
 ---
 
@@ -1315,6 +1330,7 @@ the list by creating (or matching) a `foods` row with the right `category` —
 | contrast_mode | text | default 'standard' |
 | brightness_pref | text | default 'standard' |
 | density | text | not null; check in ('comfortable','compact'); default 'comfortable' (revision 15) |
+| text_size | text | not null; check in ('standard','large','largest'); default 'standard' (revision 33) |
 | rotation_mode | boolean | not null default false. True = stop offering suggestions (revision 22) |
 | focus_areas | text[] | not null default '{}'. Empty = show everything (revision 20) |
 | onboarded_at | timestamptz | nullable, no default. Null = not yet (revision 16) |

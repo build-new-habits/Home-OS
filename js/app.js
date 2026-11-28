@@ -1,4 +1,7 @@
-// js/app.js — 04 Oct 2026 v7
+// js/app.js — 28 Nov 2026 v8
+// v8: a fifth display attribute, data-text-size, applied like the other four;
+// and applied from the phone's copy before sign-in, so the sign-in screen is
+// already the size somebody chose.
 // v7: DEFECT FIX, recorded like v6: new versions arrive on the next return
 // to the app (lib/updates.js) instead of the second reopen.
 // v6: DEFECT FIX, breaking the write-once convention deliberately. The
@@ -18,7 +21,7 @@
 // edit this file; they add view files that routes.js already points at.
 
 import { supabase } from './supabaseClient.js';
-import { getSettings } from './data/settings.js';
+import { getSettings, effectiveTextSize } from './data/settings.js';
 import { startRouter, navigate } from './router.js';
 import { mountBottomNav } from './components/bottomNav.js';
 import { mountLiveRegion } from './components/liveRegion.js';
@@ -41,6 +44,7 @@ function applyTheme(settings) {
   // three above — applying it here is this function doing its job, not a
   // break of the write-once rule, which reads "app.js owns bootstrap".
   root.setAttribute('data-density', settings?.density || 'comfortable');
+  root.setAttribute('data-text-size', effectiveTextSize(settings));
 }
 
 // ---- app.js is write-once by convention; this is a defect fix ----------
@@ -128,6 +132,7 @@ async function bootAuthedShell() {
 }
 
 async function init() {
+  document.documentElement.setAttribute('data-text-size', effectiveTextSize(null));
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./service-worker.js').catch((err) => {
       console.error('Service worker registration failed:', err);

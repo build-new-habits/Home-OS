@@ -1,4 +1,6 @@
-// js/data/settings.js — 01 Sep 2026 v9
+// js/data/settings.js — 28 Nov 2026 v10
+// v10: text size (revision 33). Kept on the phone as well, so it applies
+// before settings load and while migration 033 has not run.
 // v4: changePassword() no longer assumes the account HAS a password. A user
 // who signed in by magic link may never have set one, so requiring the
 // current password locked out exactly the people who most needed to set it.
@@ -46,6 +48,34 @@ const DEFAULT_SETTINGS = {
   notification_prefs: {}
 };
 
+// ---- Text size (revision 33) -------------------------------------------
+export const TEXT_SIZES = ['standard', 'large', 'largest'];
+const TEXT_SIZE_KEY = 'home-os-text-size';
+
+/** The text size kept on this phone, or null. Never throws. */
+export function readLocalTextSize() {
+  try {
+    const v = localStorage.getItem(TEXT_SIZE_KEY);
+    return TEXT_SIZES.includes(v) ? v : null;
+  } catch { return null; }
+}
+
+export function writeLocalTextSize(value) {
+  try { if (TEXT_SIZES.includes(value)) localStorage.setItem(TEXT_SIZE_KEY, value); } catch { /* private mode */ }
+}
+
+/** The account's choice when the column exists, else this phone's. Pure but for localStorage. */
+export function effectiveTextSize(settings) {
+  const saved = settings && TEXT_SIZES.includes(settings.text_size) ? settings.text_size : null;
+  return saved || readLocalTextSize() || 'standard';
+}
+
+function missingTextSize(error) {
+  if (!error) return false;
+  return /text_size/.test(String(error.message || ''))
+    && (error.code === '42703' || error.code === 'PGRST204' || /does not exist|could not find|schema cache/i.test(String(error.message || '')));
+}
+
 /**
  * Fetch the single user_settings row. Follows the shared data-access
  * contract (GEMINI_BUILD_CONVENTIONS.md §2): every call checks the error
@@ -74,11 +104,24 @@ export async function upsertSettings(patch) {
   delete merged.id;
   delete merged.user_id;
 
-  const { data, error } = await supabase
+  if (patch && TEXT_SIZES.includes(patch.text_size)) writeLocalTextSize(patch.text_size);
+
+  let { data, error } = await supabase
     .from('user_settings')
     .upsert(merged, { onConflict: 'user_id' })
     .select()
     .single();
+  // Before migration 033 the column is missing: save the rest, and keep the
+  // text size on this phone, rather than losing every change.
+  if (error && 'text_size' in merged && missingTextSize(error)) {
+    const { text_size: textSize, ...rest } = merged;
+    ({ data, error } = await supabase
+      .from('user_settings')
+      .upsert(rest, { onConflict: 'user_id' })
+      .select()
+      .single());
+    if (!error && data) data = { ...data, text_size: textSize };
+  }
   if (error) return { ok: false, error };
   return { ok: true, data };
 }

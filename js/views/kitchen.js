@@ -1,4 +1,5 @@
-// js/views/kitchen.js — 08 Sep 2026 v4
+// js/views/kitchen.js — 28 Nov 2026 v5
+// v5: the Meals card opens the Meals hub (meals-home); Kitchen is in the bar.
 // v2: the shopping card carries a real count now the list exists.
 // Meals, pantry and shopping behind one entry.
 //
@@ -128,7 +129,7 @@ export function render(mountEl) {
     const meals = new Map((mealResult.data || []).map((m) => [m.id, m]));
 
     if (!planResult.ok || (planResult.data || []).length === 0) {
-      setStatus('meals', meals.size === 0
+      setStatus('meals-home', meals.size === 0
         ? 'No recipes yet'
         : `${meals.size} recipe${meals.size === 1 ? '' : 's'}, nothing planned this week`);
       return;
@@ -149,7 +150,7 @@ export function render(mountEl) {
       bits.push(`Tonight: ${meal ? meal.name : 'planned'}`);
     }
     bits.push(`${plannedDays} of 7 days planned`);
-    setStatus('meals', bits.join(' · '));
+    setStatus('meals-home', bits.join(' · '));
   }
 
   async function loadPantry() {

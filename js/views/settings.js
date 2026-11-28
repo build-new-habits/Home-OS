@@ -1,4 +1,5 @@
-// js/views/settings.js — 26 Nov 2026 v23
+// js/views/settings.js — 28 Nov 2026 v24
+// v24: Text size, first in How it looks, which now names it (revision 33).
 // v23: a Hearth line under the heading: which tier, and what it adds (Phase 36a).
 // v22: Your food week — the day it starts.
 // v21: a link to Nutrition filled in.
@@ -23,7 +24,7 @@
 // v3: adds a Change password form under Account. Requested out-of-band
 // during the Phase 5 session; logged in PHASE5_HANDOFF.md.
 import { loadHearth, isHearth } from '../data/hearth.js';
-import { upsertSettings, exportAllData, downloadJson, signOutUser, changePassword, sendPasswordReset } from '../data/settings.js';
+import { upsertSettings, exportAllData, downloadJson, signOutUser, changePassword, sendPasswordReset, effectiveTextSize } from '../data/settings.js';
 import { announce } from '../lib/a11y.js';
 import { permissionState, requestPermission, describePermission, describeDelivery } from '../lib/notify.js';
 import { el } from '../lib/dom.js';
@@ -54,6 +55,11 @@ const BRIGHTNESS_OPTIONS = [
   { value: 'bright', label: 'Bright' }
 ];
 
+const TEXT_SIZE_OPTIONS = [
+  { value: 'standard', label: 'Standard' },
+  { value: 'large', label: 'Large' },
+  { value: 'largest', label: 'Largest' }
+];
 const DENSITY_OPTIONS = [
   { value: 'comfortable', label: 'Comfortable' },
   { value: 'compact', label: 'Compact' }
@@ -85,6 +91,7 @@ function applyThemeAttrs(settings) {
   root.setAttribute('data-contrast', settings.contrast_mode || 'standard');
   root.setAttribute('data-brightness', settings.brightness_pref || 'standard');
   root.setAttribute('data-density', settings.density || 'comfortable');
+  root.setAttribute('data-text-size', effectiveTextSize(settings));
 }
 
 function buildToggleGroup({ legend, name, options, current, onChange }) {
@@ -711,8 +718,21 @@ export function render(mountEl) {
     const lookSection = document.createElement('details');
     lookSection.className = 'settings-group';
     const lookSummary = document.createElement('summary');
-    lookSummary.textContent = 'How it looks';
+    // v24: the summary names text size, the one people come looking for.
+    lookSummary.textContent = 'How it looks: text size, theme, contrast';
     lookSection.appendChild(lookSummary);
+
+    const textGroup = buildToggleGroup({
+      legend: 'Text size',
+      options: TEXT_SIZE_OPTIONS,
+      current: effectiveTextSize(settings),
+      onChange: (value) => saveAndRerender({ text_size: value }, 'Text size updated')
+    });
+    const textHint = document.createElement('p');
+    textHint.className = 'field-hint';
+    textHint.textContent = 'Makes every word in the app bigger. Your phone\'s own text size still works too.';
+    textGroup.appendChild(textHint);
+    lookSection.appendChild(textGroup);
 
     lookSection.appendChild(buildToggleGroup({
       legend: 'Theme',

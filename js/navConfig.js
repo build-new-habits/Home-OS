@@ -1,4 +1,7 @@
-// js/navConfig.js — 28 Nov 2026 v16
+// js/navConfig.js — 28 Nov 2026 v17
+// v17: Kitchen in the bar, where Meals was. The Kitchen's Meals card now
+// opens the Meals hub, so My meals, the library and Help me choose stay one
+// tap from it. Graeme, 28 Nov 2026.
 // v16: Upkeep in the bar, where Pantry was; Pantry is the first card in Shop
 // and stays in the Kitchen pages (Phase 46).
 // v15: the Recipes tab is Meals (#/meals-home): My meals and the Community library.
@@ -178,7 +181,9 @@ export const KITCHEN_PAGES = [
   // v8: the blurb said "Recipes and the weekly plan", which describes the
   // wrong screen and never mentioned the hundred recipes that ship with the
   // app. Somebody looking for the library had no reason to tap here.
-  { path: 'meals', title: 'Meals', blurb: 'Your own recipes.' },
+  // v17: opens the Meals hub (My meals, the library, Help me choose), now
+  // that Kitchen has Meals' place in the bar.
+  { path: 'meals-home', title: 'Meals', blurb: 'Your recipes, and help choosing one.' },
   // Device test 5 Sep 2026: the library needed its own space rather than a
   // section of the Meals page. The Meals blurb loses its mention of it,
   // because two cards both claiming the library is behind them is worse
@@ -217,8 +222,10 @@ export const KITCHEN_NAV_ITEMS = [
     svg: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>' },
   // v15 (Phase 34): "Recipes" became "Meals", opening on My meals and the
   // Community library. Graeme, 24 Nov 2026.
-  { path: 'meals-home', label: 'Meals', icon: '☰', area: 'kitchen',
-    svg: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>' },
+  // v17: Kitchen, the whole pipeline, takes Meals' place: Meals is a card
+  // on it. Graeme, 28 Nov 2026. The icon is a pan with a lid.
+  { path: 'kitchen', label: 'Kitchen', icon: '☰', area: 'kitchen',
+    svg: '<path d="M4 11h16v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 11h2M20 11h2"/><path d="M6 8h12"/><path d="M12 5v3"/>' },
   { path: 'shopping', label: 'Shop', icon: '✓', area: 'kitchen',
     svg: '<path d="M4 7h16l-1.5 11a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><path d="M9 7a3 3 0 0 1 6 0"/>' },
   // v16 (Phase 46): Upkeep, the rebuild of chores, takes Pantry's place.

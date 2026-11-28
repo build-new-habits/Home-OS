@@ -80,6 +80,7 @@ Status values are deliberately blunt:
 | 030_week_shapes | APPLIED | 28 Nov 2026 | verified: table present, row level security on. written 27 Nov 2026 (Phase 37): Week Shaper rules and events, one row per household. Until it runs, the app keeps both on the phone |
 | 031_ai_imports | APPLIED | 28 Nov 2026 | verified: table present (run together with 030 in one script). written 28 Nov 2026 (Phase 45): one row per AI import, for the Hearth fair-use limit. Until it runs, the ai-import-recipe function answers "unavailable" and makes no AI call |
 | 032_upkeep | APPLIED | 28 Nov 2026 | run against "Home OS" (screenshot 19:48): "Success. No rows returned", then VERIFY: six PASS (both tables, row level security on both, one record per job per day, done rows go with their job, kinds limited to full/part/setup/guess). Upkeep now mirrors the phone to the household |
+| 033_text_size | NOT APPLIED | — | written 28 Nov 2026: user_settings.text_size. Until it runs, text size is kept on the phone only |
 
 ## The honest caveat
 
