@@ -1,5 +1,5 @@
 # Home PWA: Schema (Canonical)
-28 Nov 2026 v29
+28 Nov 2026 v30
 
 **This is the single source of truth for the database.** Every phase reads
 this before writing code. If live code and this document disagree, stop and
@@ -1115,6 +1115,7 @@ and no macros. `category` is what keeps non-food out of ingredient pickers.
 | protein_g | numeric | **per 100 g** |
 | fat_g | numeric | **per 100 g** |
 | carbs_g | numeric | **per 100 g** |
+| fibre_g | numeric | nullable; **per 100 g** (revision 25, migration 026). Documented here 28 Nov 2026: it was only in the migration |
 | source | text | check in ('manual','openfoodfacts','reference'); default 'manual' (revision 10) |
 
 **`category` values** (order is display order; `other` sits last so it does
@@ -1319,6 +1320,8 @@ the list by creating (or matching) a `foods` row with the right `category` —
 | onboarded_at | timestamptz | nullable, no default. Null = not yet (revision 16) |
 | weight_unit_display | text | check in ('stone_lb','kg'); default 'stone_lb' |
 | notification_prefs | jsonb | default '{}'::jsonb — every notification type off by default (principle 8) |
+| show_nutrition | boolean | not null default true. Revision 25, migration 026: whether nutrition shows on Today. Documented here 28 Nov 2026 |
+| nutrition_targets | jsonb | revision 25, migration 026: daily targets for the nutrition bars. Documented here 28 Nov 2026 |
 
 App **upserts** this single row, keyed on the unique `user_id`. Settings
 apply immediately, no save step (principle 7).

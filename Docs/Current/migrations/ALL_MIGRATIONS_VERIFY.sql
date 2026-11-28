@@ -1,4 +1,8 @@
--- Docs/Current/migrations/ALL_MIGRATIONS_VERIFY.sql — 28 Nov 2026 v1
+-- Docs/Current/migrations/ALL_MIGRATIONS_VERIFY.sql — 28 Nov 2026 v2
+-- v2: shows only failures. "Success. No rows returned" = every migration in.
+-- First run 28 Nov 2026: only 016 failed (onboarded_at); re-run, then clean.
+-- For every documented column, not just each migration's markers, see
+-- SCHEMA_VERIFY.sql.
 -- One check for every migration, 001 to 032. Read-only: it changes nothing.
 -- Run in the "Home OS" project (not Alongside-Learn). One row per migration:
 -- PASS, or FAIL with what is missing. One statement, because the editor
@@ -110,8 +114,9 @@ found as (
   from expected e
 )
 select step as migration,
-       case when bool_and(ok) then 'PASS' else 'FAIL' end as result,
-       coalesce(string_agg(case when not ok then coalesce(obj || '.' || detail, obj) end, ', '), '') as missing
+       'FAIL' as result,
+       string_agg(case when not ok then coalesce(obj || '.' || detail, obj) end, ', ') as missing
 from found
 group by step
+having not bool_and(ok)
 order by step;
