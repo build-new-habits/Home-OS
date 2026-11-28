@@ -51,6 +51,9 @@ export const WHAT_HEARTH_ADDS = {
   weekShaper: 'Hearth shapes your week from your rules: fish and veggie nights, a match or the gym, what suits everyone, and what is in the pantry.',
   favourites: 'Hearth keeps your favourites and regulars, splits Groceries, Household and Toiletries, and builds your list each week.',
   menus: 'Hearth adds a whole menu to your meals in one tap, drinks included, ready to plan and shop for.',
+  upkeepSeasons: 'Hearth adds seasonal jobs to your calendar in one tap, spread over Saturdays so no weekend gets heavy.',
+  upkeepWeek: 'Hearth evens out your week so no day gets heavy, and makes any day lighter when you need it.',
+  upkeepSupplies: 'Hearth puts cleaning supplies that are running low on the household part of your shopping list.',
   aiImport: 'Hearth reads a recipe from a photo of a cookbook page or card, or from a messy caption, and rewrites the steps plainly, with vegetarian and vegan swaps.'
 };
 

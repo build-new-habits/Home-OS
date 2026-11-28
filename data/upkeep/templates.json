@@ -1,0 +1,296 @@
+{
+  "version": "2026-11-28 v1",
+  "about": "Starter jobs for Upkeep (Phase 46). Setup copies the ones that fit a home. Steps follow the recipe step style: one action, 20 words at most, a finish signal, no shaming words. Checked by Tests/upkeep.mjs.",
+  "templates": [
+    { "id": "k-surfaces", "title": "Wipe kitchen surfaces and hob", "room": "kitchen", "tier": "hygiene", "minutes": 7, "energy": "low", "body_demand": "gentle", "interval_days": 1, "slack_days": 1, "applies_when": "always",
+      "supplies": ["Kitchen spray", "Cloths"],
+      "steps": [
+        { "text": "Clear the worktop into one pile.", "done_when": "you can see the whole surface" },
+        { "text": "Spray the hob and worktops.", "done_when": "every surface is damp" },
+        { "text": "Wipe from the back to the front.", "done_when": "the crumbs are at the edge" },
+        { "text": "Sweep the crumbs into the bin.", "done_when": "the worktop is clear" }
+      ] },
+    { "id": "k-sink", "title": "Clean the kitchen sink", "room": "kitchen", "tier": "hygiene", "minutes": 5, "energy": "low", "body_demand": "gentle", "interval_days": 4, "slack_days": 2, "applies_when": "always",
+      "supplies": ["Kitchen spray", "Cloths"],
+      "steps": [
+        { "text": "Empty the sink and the plughole strainer.", "done_when": "nothing is left in the bowl" },
+        { "text": "Spray the sink, taps and draining board.", "done_when": "everything looks wet" },
+        { "text": "Wipe round, then rinse with hot water.", "done_when": "no bubbles are left" }
+      ] },
+    { "id": "k-cloths", "title": "Wash the cloths and tea towels", "room": "kitchen", "tier": "hygiene", "minutes": 5, "energy": "low", "body_demand": "gentle", "interval_days": 4, "slack_days": 1, "applies_when": "always",
+      "supplies": ["Cloths"],
+      "steps": [
+        { "text": "Gather the dishcloths and tea towels.", "done_when": "none are left by the sink" },
+        { "text": "Put them in a hot wash, 60 degrees.", "done_when": "the machine is running" },
+        { "text": "Put out fresh ones.", "done_when": "there is a clean cloth by the sink" }
+      ] },
+    { "id": "k-microwave", "title": "Clean the microwave", "room": "kitchen", "tier": "hygiene", "minutes": 5, "energy": "low", "body_demand": "gentle", "interval_days": 10, "slack_days": 3, "applies_when": "always",
+      "supplies": ["Kitchen spray"],
+      "steps": [
+        { "text": "Heat a bowl of water with lemon for three minutes.", "done_when": "the window is steamed up" },
+        { "text": "Leave the door shut for two minutes.", "done_when": "the timer goes" },
+        { "text": "Wipe the inside and the turntable.", "done_when": "no splashes are left" }
+      ] },
+    { "id": "k-fridge", "title": "Wipe out the fridge", "room": "kitchen", "tier": "hygiene", "minutes": 15, "energy": "steady", "body_demand": "gentle", "interval_days": 14, "slack_days": 3, "applies_when": "always", "ask": true,
+      "supplies": ["Kitchen spray", "Cloths"],
+      "steps": [
+        { "text": "Take out anything past its date.", "done_when": "only good food is left" },
+        { "text": "Move one shelf of food onto the worktop.", "done_when": "that shelf is empty" },
+        { "text": "Wipe the shelf, then put the food back.", "done_when": "the shelf is dry and full" },
+        { "text": "Do the other shelves and the door the same way.", "done_when": "every shelf is wiped" }
+      ] },
+    { "id": "k-bin", "title": "Wash out the kitchen bin", "room": "kitchen", "tier": "hygiene", "minutes": 10, "energy": "steady", "body_demand": "gentle", "interval_days": 30, "slack_days": 7, "applies_when": "always",
+      "supplies": ["Bin bags", "Kitchen spray"],
+      "steps": [
+        { "text": "Take the bag out and tie it.", "done_when": "the bin is empty" },
+        { "text": "Spray inside the bin and the lid.", "done_when": "every side is wet" },
+        { "text": "Wipe it, then leave it to dry.", "done_when": "no smell is left" },
+        { "text": "Put a fresh bag in.", "done_when": "the bag is hooked over the rim" }
+      ] },
+    { "id": "k-floor", "title": "Mop the kitchen floor", "room": "kitchen", "tier": "comfort", "minutes": 15, "energy": "steady", "body_demand": "demanding", "interval_days": 7, "slack_days": 3, "applies_when": "always",
+      "supplies": ["Floor cleaner"],
+      "quick": { "title": "Spot-clean the kitchen floor", "minutes": 5, "energy": "low", "body_demand": "gentle",
+        "steps": [
+          { "text": "Look for sticky or dirty patches.", "done_when": "you have found them all" },
+          { "text": "Wipe each patch with a damp cloth on a mop.", "done_when": "no patches are left" }
+        ] },
+      "steps": [
+        { "text": "Sweep or hoover the floor.", "done_when": "no crumbs are left" },
+        { "text": "Fill a bucket with warm water and floor cleaner.", "done_when": "it is bubbly" },
+        { "text": "Mop from the far corner towards the door.", "done_when": "the whole floor is damp" },
+        { "text": "Leave it to dry before walking on it.", "done_when": "it no longer looks shiny" }
+      ] },
+    { "id": "k-oven", "title": "Clean the oven", "room": "kitchen", "tier": "comfort", "minutes": 45, "energy": "full", "body_demand": "demanding", "interval_days": 60, "slack_days": 14, "applies_when": "always", "ask": true, "help_ok": true,
+      "supplies": ["Oven cleaner", "Rubber gloves"],
+      "quick": { "title": "Wipe the oven door and hob", "minutes": 10, "energy": "low", "body_demand": "gentle",
+        "steps": [
+          { "text": "Check the oven and hob are cold.", "done_when": "they feel cool to touch" },
+          { "text": "Spray the glass door and wipe it.", "done_when": "you can see through it" },
+          { "text": "Wipe the hob and its knobs.", "done_when": "nothing feels sticky" }
+        ] },
+      "steps": [
+        { "text": "Check the oven is cold, then take the shelves out.", "done_when": "the oven is empty" },
+        { "text": "Put on gloves and spray the inside with oven cleaner.", "done_when": "every surface is coated" },
+        { "text": "Soak the shelves in hot soapy water.", "done_when": "they are covered" },
+        { "text": "Wait for the time on the cleaner's label.", "done_when": "the label's time has passed" },
+        { "text": "Wipe the inside clean with a damp cloth.", "done_when": "no cleaner is left" },
+        { "text": "Scrub, rinse and dry the shelves, then put them back.", "done_when": "the shelves are in" }
+      ] },
+    { "id": "k-dishwasher", "title": "Clean the dishwasher filter", "room": "kitchen", "tier": "tidy", "minutes": 10, "energy": "low", "body_demand": "gentle", "interval_days": 30, "slack_days": 14, "applies_when": "always",
+      "steps": [
+        { "text": "Twist out the filter at the bottom of the dishwasher.", "done_when": "it is in your hand" },
+        { "text": "Rinse it under the hot tap.", "done_when": "no bits are stuck to it" },
+        { "text": "Twist it back in until it clicks.", "done_when": "it doesn't move" }
+      ] },
+    { "id": "b-clean", "title": "Clean the bathroom", "room": "bathroom", "tier": "hygiene", "minutes": 25, "energy": "full", "body_demand": "demanding", "interval_days": 7, "slack_days": 2, "applies_when": "per_bathroom", "ask": true,
+      "supplies": ["Toilet cleaner", "Bathroom spray", "Cloths"],
+      "quick": { "title": "Toilet and sink", "minutes": 8, "energy": "low", "body_demand": "gentle",
+        "steps": [
+          { "text": "Squirt toilet cleaner under the rim.", "done_when": "the rim is coated all round" },
+          { "text": "Spray the sink and taps, then wipe with a damp cloth.", "done_when": "no streaks when you look side-on" },
+          { "text": "Brush the toilet bowl and flush.", "done_when": "the water runs clear" },
+          { "text": "Wipe the seat, lid and handle with a fresh cloth.", "done_when": "nothing feels sticky" },
+          { "text": "Rinse both cloths and hang them to dry.", "done_when": "they're over the bath or a radiator" }
+        ] },
+      "steps": [
+        { "text": "Squirt toilet cleaner under the rim.", "done_when": "the rim is coated all round" },
+        { "text": "Spray the bath or shower and leave it to soak.", "done_when": "every surface looks wet" },
+        { "text": "Spray the sink and taps, then wipe with a damp cloth.", "done_when": "no streaks when you look side-on" },
+        { "text": "Scrub the bath or shower, then rinse it.", "done_when": "no soap marks are left" },
+        { "text": "Brush the toilet bowl and flush.", "done_when": "the water runs clear" },
+        { "text": "Wipe the floor round the toilet and sink.", "done_when": "the floor is dry" }
+      ] },
+    { "id": "b-towels", "title": "Change the towels", "room": "bathroom", "tier": "hygiene", "minutes": 5, "energy": "low", "body_demand": "gentle", "interval_days": 5, "slack_days": 2, "applies_when": "per_bathroom",
+      "supplies": ["Laundry detergent"],
+      "steps": [
+        { "text": "Take the used towels to the wash basket.", "done_when": "the rail is empty" },
+        { "text": "Hang fresh towels up.", "done_when": "everyone has one" }
+      ] },
+    { "id": "b-floor", "title": "Mop the bathroom floor", "room": "bathroom", "tier": "hygiene", "minutes": 10, "energy": "steady", "body_demand": "demanding", "interval_days": 7, "slack_days": 3, "applies_when": "per_bathroom",
+      "supplies": ["Floor cleaner"],
+      "steps": [
+        { "text": "Move the mat and the bin out of the room.", "done_when": "the floor is clear" },
+        { "text": "Mop round the toilet first, then the rest.", "done_when": "the whole floor is damp" },
+        { "text": "Put the mat and bin back once it's dry.", "done_when": "the floor no longer looks shiny" }
+      ] },
+    { "id": "b-mirror", "title": "Clean the mirror and taps", "room": "bathroom", "tier": "tidy", "minutes": 5, "energy": "low", "body_demand": "gentle", "interval_days": 7, "slack_days": 4, "applies_when": "per_bathroom",
+      "supplies": ["Glass cleaner"],
+      "steps": [
+        { "text": "Spray the mirror and wipe in an S shape.", "done_when": "no streaks when you look side-on" },
+        { "text": "Wipe the taps with a dry cloth.", "done_when": "they shine" }
+      ] },
+    { "id": "b-shower-head", "title": "Descale the shower head", "room": "bathroom", "tier": "tidy", "minutes": 15, "energy": "steady", "body_demand": "demanding", "interval_days": 90, "slack_days": 30, "applies_when": "per_bathroom",
+      "supplies": ["Limescale remover"],
+      "steps": [
+        { "text": "Unscrew the shower head.", "done_when": "it is in your hand" },
+        { "text": "Soak it in limescale remover for the label's time.", "done_when": "the time has passed" },
+        { "text": "Rinse it and screw it back on.", "done_when": "the water sprays evenly" }
+      ] },
+    { "id": "bed-bedding", "title": "Change the bedding", "room": "bedrooms", "tier": "hygiene", "minutes": 20, "energy": "steady", "body_demand": "demanding", "interval_days": 10, "slack_days": 3, "applies_when": "per_bedroom", "ask": true,
+      "supplies": ["Laundry detergent"],
+      "quick": { "title": "Pillowcases only", "minutes": 5, "energy": "low", "body_demand": "gentle",
+        "steps": [
+          { "text": "Take the pillowcases off.", "done_when": "the pillows are bare" },
+          { "text": "Put fresh ones on.", "done_when": "no pillow is showing" },
+          { "text": "Put the used ones in the wash basket.", "done_when": "they're in the basket" }
+        ] },
+      "steps": [
+        { "text": "Strip the duvet cover, sheet and pillowcases.", "done_when": "the bed is bare" },
+        { "text": "Fit the fresh sheet, corners first.", "done_when": "it's tight with no wrinkles" },
+        { "text": "Put the duvet in its cover and shake it.", "done_when": "the duvet corners reach the cover corners" },
+        { "text": "Put fresh pillowcases on.", "done_when": "no pillow is showing" },
+        { "text": "Take the used bedding to the wash basket.", "done_when": "it's all in the basket" }
+      ] },
+    { "id": "bed-tidy", "title": "Clear the floor and surfaces", "room": "bedrooms", "tier": "tidy", "minutes": 10, "energy": "low", "body_demand": "gentle", "interval_days": 7, "slack_days": 3, "applies_when": "per_bedroom",
+      "steps": [
+        { "text": "Put clothes in the wash basket or away.", "done_when": "the floor has no clothes" },
+        { "text": "Take cups and plates to the kitchen.", "done_when": "none are left" },
+        { "text": "Put everything else back where it lives.", "done_when": "the surfaces are clear" }
+      ] },
+    { "id": "bed-hoover", "title": "Hoover the bedroom", "room": "bedrooms", "tier": "comfort", "minutes": 10, "energy": "steady", "body_demand": "demanding", "interval_days": 10, "slack_days": 4, "applies_when": "per_bedroom",
+      "steps": [
+        { "text": "Pick up anything on the floor.", "done_when": "the floor is clear" },
+        { "text": "Hoover the middle, then along the edges.", "done_when": "you can see lines on the carpet" }
+      ] },
+    { "id": "bed-dust", "title": "Dust the bedroom", "room": "bedrooms", "tier": "tidy", "minutes": 10, "energy": "low", "body_demand": "gentle", "interval_days": 14, "slack_days": 7, "applies_when": "per_bedroom",
+      "supplies": ["Dusters"],
+      "steps": [
+        { "text": "Take a dry duster or a damp cloth.", "done_when": "it's in your hand" },
+        { "text": "Wipe surfaces from high to low.", "done_when": "the top shelves are done first" }
+      ] },
+    { "id": "l-tidy", "title": "Tidy the living room", "room": "living", "tier": "tidy", "minutes": 10, "energy": "low", "body_demand": "gentle", "interval_days": 3, "slack_days": 2, "applies_when": "always",
+      "steps": [
+        { "text": "Take cups and plates to the kitchen.", "done_when": "none are left" },
+        { "text": "Fold the throws and plump the cushions.", "done_when": "the sofa looks ready" },
+        { "text": "Put everything else back where it lives.", "done_when": "the surfaces are clear" }
+      ] },
+    { "id": "l-hoover", "title": "Hoover downstairs", "room": "living", "tier": "comfort", "minutes": 15, "energy": "steady", "body_demand": "demanding", "interval_days": 6, "slack_days": 3, "applies_when": "always", "ask": true,
+      "supplies": ["Hoover bags"],
+      "steps": [
+        { "text": "Pick up anything on the floor.", "done_when": "the floor is clear" },
+        { "text": "Hoover the middle of each room.", "done_when": "you can see lines on the carpet" },
+        { "text": "Do the edges with the nozzle.", "done_when": "the skirting has no dust line" },
+        { "text": "Empty the hoover if it's past the line.", "done_when": "it's below the line" }
+      ] },
+    { "id": "l-dust", "title": "Dust the living room", "room": "living", "tier": "tidy", "minutes": 10, "energy": "low", "body_demand": "gentle", "interval_days": 10, "slack_days": 4, "applies_when": "always",
+      "supplies": ["Dusters"],
+      "steps": [
+        { "text": "Take a dry duster or a damp cloth.", "done_when": "it's in your hand" },
+        { "text": "Wipe surfaces from high to low.", "done_when": "the top shelves are done first" },
+        { "text": "Shake the duster outside.", "done_when": "no more dust falls" }
+      ] },
+    { "id": "h-stairs", "title": "Hoover the stairs and landing", "room": "hall", "tier": "comfort", "minutes": 15, "energy": "full", "body_demand": "demanding", "interval_days": 14, "slack_days": 7, "applies_when": "always",
+      "steps": [
+        { "text": "Start at the top of the stairs.", "done_when": "you are on the landing" },
+        { "text": "Hoover the landing, then one stair at a time going down.", "done_when": "you reach the bottom" }
+      ] },
+    { "id": "h-handles", "title": "Wipe door handles and light switches", "room": "whole_house", "tier": "hygiene", "minutes": 10, "energy": "low", "body_demand": "gentle", "interval_days": 14, "slack_days": 3, "applies_when": "always",
+      "supplies": ["Kitchen spray", "Cloths"],
+      "steps": [
+        { "text": "Spray a cloth, not the switch.", "done_when": "the cloth is damp" },
+        { "text": "Wipe every door handle and light switch, room by room.", "done_when": "you are back where you started" }
+      ] },
+    { "id": "h-mats", "title": "Shake out the doormats", "room": "hall", "tier": "tidy", "minutes": 5, "energy": "low", "body_demand": "gentle", "interval_days": 14, "slack_days": 7, "applies_when": "always",
+      "steps": [
+        { "text": "Take each mat outside and shake it.", "done_when": "no more grit falls" },
+        { "text": "Put them back.", "done_when": "they're flat by the doors" }
+      ] },
+    { "id": "h-windows", "title": "Clean the inside windows", "room": "whole_house", "tier": "tidy", "minutes": 30, "energy": "full", "body_demand": "demanding", "interval_days": 30, "slack_days": 14, "applies_when": "always", "help_ok": true,
+      "supplies": ["Glass cleaner"],
+      "steps": [
+        { "text": "Spray one window at a time.", "done_when": "the glass looks misty" },
+        { "text": "Wipe in an S shape, top to bottom.", "done_when": "there are no drips" },
+        { "text": "Buff with a dry cloth.", "done_when": "no streaks when you look side-on" }
+      ] },
+    { "id": "h-skirting", "title": "Dust the skirting boards", "room": "whole_house", "tier": "tidy", "minutes": 20, "energy": "steady", "body_demand": "demanding", "interval_days": 60, "slack_days": 21, "applies_when": "always",
+      "steps": [
+        { "text": "Run the hoover's brush along the skirting, room by room.", "done_when": "no dust line is left" }
+      ] },
+    { "id": "h-alarms", "title": "Test the smoke alarms", "room": "whole_house", "tier": "hygiene", "minutes": 5, "energy": "low", "body_demand": "gentle", "interval_days": 30, "slack_days": 7, "applies_when": "always",
+      "steps": [
+        { "text": "Press each alarm's test button, with a broom handle if it's high.", "done_when": "each one beeps" },
+        { "text": "Note any that stay quiet, for a new battery.", "done_when": "you've tried them all" }
+      ] },
+    { "id": "h-bins", "title": "Put the bins out", "room": "outside", "tier": "hygiene", "minutes": 5, "energy": "low", "body_demand": "gentle", "interval_days": 7, "slack_days": 0, "applies_when": "always", "schedule_mode": "fixed", "weekdays": [],
+      "supplies": ["Bin bags"],
+      "steps": [
+        { "text": "Tie the bags and put them in the right bins.", "done_when": "the lids close" },
+        { "text": "Wheel the bins to the kerb.", "done_when": "they're out for collection" }
+      ] },
+    { "id": "u-wash", "title": "Put a wash on", "room": "utility", "tier": "comfort", "minutes": 5, "energy": "low", "body_demand": "gentle", "interval_days": 3, "slack_days": 1, "applies_when": "always",
+      "supplies": ["Laundry detergent"],
+      "steps": [
+        { "text": "Load the machine with darks or lights.", "done_when": "the drum is about three-quarters full" },
+        { "text": "Add detergent and choose the wash.", "done_when": "the dial is set" },
+        { "text": "Press start.", "done_when": "you can hear it filling" }
+      ] },
+    { "id": "u-away", "title": "Put the washing away", "room": "utility", "tier": "comfort", "minutes": 10, "energy": "low", "body_demand": "gentle", "interval_days": 4, "slack_days": 2, "applies_when": "always",
+      "steps": [
+        { "text": "Take the dry washing off the airer or line.", "done_when": "it is all in the basket" },
+        { "text": "Fold it into one pile per person.", "done_when": "the basket is empty" },
+        { "text": "Put each pile in its room.", "done_when": "no piles are left" }
+      ] },
+    { "id": "u-machine", "title": "Clean the washing machine drawer and seal", "room": "utility", "tier": "tidy", "minutes": 15, "energy": "low", "body_demand": "gentle", "interval_days": 60, "slack_days": 30, "applies_when": "always",
+      "steps": [
+        { "text": "Pull the detergent drawer out and rinse it under the tap.", "done_when": "no gunk is left" },
+        { "text": "Wipe round the rubber seal with a damp cloth.", "done_when": "the cloth comes away clean" },
+        { "text": "Slide the drawer back in.", "done_when": "it clicks shut" }
+      ] },
+    { "id": "p-bowls", "title": "Wash the pet bowls", "room": "kitchen", "tier": "hygiene", "minutes": 5, "energy": "low", "body_demand": "gentle", "interval_days": 1, "slack_days": 0, "applies_when": "pets",
+      "steps": [
+        { "text": "Wash the food and water bowls in hot soapy water.", "done_when": "they feel clean" },
+        { "text": "Refill the water bowl.", "done_when": "it's full" }
+      ] },
+    { "id": "p-tray", "title": "Clean the litter tray or cage", "room": "utility", "tier": "hygiene", "minutes": 10, "energy": "low", "body_demand": "gentle", "interval_days": 2, "slack_days": 1, "applies_when": "pets",
+      "supplies": ["Bin bags"],
+      "steps": [
+        { "text": "Scoop or empty the old bedding into a bag.", "done_when": "it's tied" },
+        { "text": "Add fresh litter or bedding.", "done_when": "it's level" }
+      ] },
+    { "id": "p-bed", "title": "Wash the pet's bed", "room": "living", "tier": "hygiene", "minutes": 10, "energy": "steady", "body_demand": "gentle", "interval_days": 14, "slack_days": 7, "applies_when": "pets",
+      "supplies": ["Laundry detergent"],
+      "steps": [
+        { "text": "Shake the bed out outside.", "done_when": "no more hair falls" },
+        { "text": "Put the cover in a hot wash.", "done_when": "the machine is running" }
+      ] },
+    { "id": "c-toys", "title": "Tidy away the toys", "room": "living", "tier": "tidy", "minutes": 10, "energy": "low", "body_demand": "gentle", "interval_days": 3, "slack_days": 2, "applies_when": "kids",
+      "steps": [
+        { "text": "Put a box or basket in the middle of the room.", "done_when": "it's within reach" },
+        { "text": "Drop every toy in it.", "done_when": "the floor is clear" }
+      ] },
+    { "id": "c-table", "title": "Wipe the table and chairs", "room": "kitchen", "tier": "hygiene", "minutes": 5, "energy": "low", "body_demand": "gentle", "interval_days": 2, "slack_days": 1, "applies_when": "kids",
+      "supplies": ["Kitchen spray", "Cloths"],
+      "steps": [
+        { "text": "Spray the table and wipe it.", "done_when": "nothing feels sticky" },
+        { "text": "Wipe the chair seats and backs.", "done_when": "each chair is done" }
+      ] },
+    { "id": "c-uniform", "title": "Wash the school uniform", "room": "utility", "tier": "comfort", "minutes": 5, "energy": "low", "body_demand": "gentle", "interval_days": 3, "slack_days": 1, "applies_when": "kids",
+      "supplies": ["Laundry detergent"],
+      "steps": [
+        { "text": "Gather the uniform from each bedroom.", "done_when": "it's all in the basket" },
+        { "text": "Put it on a 30-degree wash.", "done_when": "the machine is running" }
+      ] },
+    { "id": "o-lawn", "title": "Mow the lawn", "room": "outside", "tier": "comfort", "minutes": 30, "energy": "full", "body_demand": "demanding", "interval_days": 14, "slack_days": 7, "applies_when": "garden", "months": [3, 4, 5, 6, 7, 8, 9, 10], "help_ok": true,
+      "steps": [
+        { "text": "Pick up anything on the grass.", "done_when": "the lawn is clear" },
+        { "text": "Mow in straight lines, overlapping a little.", "done_when": "all the grass is short" },
+        { "text": "Empty the grass box into the garden bin.", "done_when": "the box is empty" }
+      ] },
+    { "id": "o-sweep", "title": "Sweep the path and patio", "room": "outside", "tier": "tidy", "minutes": 15, "energy": "steady", "body_demand": "gentle", "interval_days": 14, "slack_days": 7, "applies_when": "garden",
+      "steps": [
+        { "text": "Sweep from the house outwards.", "done_when": "the leaves are in a pile" },
+        { "text": "Put the pile in the garden bin.", "done_when": "the path is clear" }
+      ] },
+    { "id": "o-weeds", "title": "Weed the borders", "room": "outside", "tier": "tidy", "minutes": 20, "energy": "steady", "body_demand": "demanding", "interval_days": 14, "slack_days": 14, "applies_when": "garden", "months": [4, 5, 6, 7, 8, 9], "help_ok": true,
+      "steps": [
+        { "text": "Kneel on a pad and pull weeds from one border.", "done_when": "that border is clear" },
+        { "text": "Put the weeds in the garden bin.", "done_when": "none are left on the path" }
+      ] },
+    { "id": "o-wheelie", "title": "Rinse out the wheelie bins", "room": "outside", "tier": "hygiene", "minutes": 15, "energy": "steady", "body_demand": "gentle", "interval_days": 30, "slack_days": 14, "applies_when": "always",
+      "steps": [
+        { "text": "After collection, tip each bin on its side.", "done_when": "it's lying flat" },
+        { "text": "Hose or rinse the inside and drain it.", "done_when": "the water runs clear" },
+        { "text": "Stand it upside down to dry.", "done_when": "it's resting on its lid" }
+      ] }
+  ]
+}

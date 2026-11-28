@@ -1,18 +1,50 @@
 # Home PWA: Schema (Canonical)
-28 Nov 2026 v28
+28 Nov 2026 v29
 
 **This is the single source of truth for the database.** Every phase reads
 this before writing code. If live code and this document disagree, stop and
 reconcile before writing anything (PROJECT_BLUEPRINT.md §3). No field is
 added, renamed, or removed anywhere without changing it here first.
 
-Backend: Supabase (PostgreSQL, **EU region**). **23 tables, 23 RLS
-policies**, 3 trigger functions, 23 update triggers.
+Backend: Supabase (PostgreSQL, **EU region**). **25 tables, 25 RLS
+policies**, 3 trigger functions, 25 update triggers.
 
 **No longer single-owner.** Revision 8 moved 13 tables to household
 ownership; 5 remain personal. See §0f and §4.
 
 ---
+
+## 0aa. Revision 32 — Upkeep (28 Nov 2026)
+
+Two new household-scoped tables for **Upkeep** (Phase 46), the rebuild of
+chores: **`upkeep_jobs`** (one row per job in this home: how long, how much
+energy and body it asks, how often it comes round, its steps and its quick
+version) and **`upkeep_done`** (one row per job per day: `full`, `part`,
+`setup` or `guess`; `unique (job_id, on_date)`).
+
+The parked `chore_projects`, `chore_tasks` and `chore_task_completions` are
+**left untouched**. They require a project per task and model recurrence as
+calendar dates; Upkeep's jobs are rolling ("due N days after it was last
+done") and need no project. Bolting Upkeep onto them would have made the
+parked Chores view show Upkeep's jobs.
+
+**Starter templates and seasonal packs are shipped content, not tables**
+(`data/upkeep/templates.json`, `data/upkeep/packs.json`), like the recipe
+library: curated, versioned with the app, checked by the step-style gate,
+and readable offline before anyone signs in. A job made from one keeps its
+`template_id` (text, not a foreign key). This replaces the brief's
+`upkeep_templates`, `chore_packs` and `chore_pack_items` tables.
+
+**Supplies are names** (`supplies text[]`). "Running low" adds them to the
+shopping list through the normal add-by-name path, which finds or makes the
+food on the `household` shelf. No join table, no new CHECK.
+
+**Deliberately NOT stored:** today's energy, time, "Go gently on my body"
+and "Take today off". They live in session state only, so they can never
+become a log of bad days or a record of someone's body.
+
+Until it runs, the app keeps both on the phone.
+Migration: `migrations/032_upkeep.sql`.
 
 ## 0z. Revision 31 — AI import fair use (28 Nov 2026)
 
@@ -1381,6 +1413,45 @@ Revision 30.
 
 Revision 31. **Select-only** for members; written by the Edge Function only.
 Index on `(household_id, created_at)` for the monthly count.
+
+### upkeep_jobs
+| Column | Type | Notes |
+|---|---|---|
+| household_id | uuid | not null, default my_household_id() |
+| template_id | text | nullable; the shipped template it came from (`data/upkeep/templates.json`). Not a foreign key |
+| title | text | not null; 1–120 characters |
+| room | text | not null default 'whole_house'; check in ('kitchen','bathroom','bedrooms','living','utility','hall','outside','whole_house') |
+| tier | text | not null default 'comfort'; check in ('hygiene','comfort','tidy') |
+| minutes | int | not null default 10; check 1–240 |
+| energy | text | not null default 'low'; check in ('low','steady','full') |
+| body_demand | text | not null default 'gentle'; check in ('gentle','demanding'). Demanding = kneeling, stretching, lifting or ladders |
+| interval_days | int | not null default 7; check 1–730. Rolling jobs come round this long after they were last done |
+| slack_days | int | not null default 2; check 0–30. How long it can slip before it matters |
+| schedule_mode | text | not null default 'rolling'; check in ('rolling','fixed') |
+| weekdays | smallint[] | not null default '{}'. Fixed jobs: 0 = Monday … 6 = Sunday |
+| months | smallint[] | not null default '{}'. Empty = all year. Otherwise only comes round in these months (1–12): mowing, weeding |
+| job_kind | text | not null default 'do'; check in ('do','book'). Book jobs end in "Ring to book", not steps |
+| help_ok | boolean | not null default false. Shows "Or get someone in" |
+| steps | jsonb | not null default '[]'. `[{"text","done_when"}]`, at most 8; each text ≤20 words (checked in `data/upkeep.js`) |
+| quick | jsonb | nullable. The smaller or gentler version: `{"title","minutes","energy","body_demand","steps"}` |
+| supplies | text[] | not null default '{}'. Names for "Running low" |
+| due_on | date | nullable. A one-off date: a seasonal job's Saturday, a booking |
+| archived | boolean | not null default false. Stopped, not deleted |
+| assignee_member_id | uuid | nullable, references household_members, on delete set null (Hearth) |
+
+Revision 32. Index on `household_id`.
+
+### upkeep_done
+| Column | Type | Notes |
+|---|---|---|
+| household_id | uuid | not null, default my_household_id() |
+| job_id | uuid | not null, references upkeep_jobs, **on delete cascade** |
+| on_date | date | not null |
+| kind | text | not null default 'full'; check in ('full','part','setup','guess') |
+
+Revision 32. **`unique (job_id, on_date)`**: a part then the rest on the same
+day upgrades the row to `full`; a double tap or an offline replay is
+harmless. Index on `(household_id, on_date)`.
 
 ### household_entitlements
 | Column | Type | Notes |

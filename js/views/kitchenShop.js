@@ -1,4 +1,6 @@
-// js/views/kitchenShop.js — 27 Nov 2026 v10
+// js/views/kitchenShop.js — 28 Nov 2026 v11
+// v11 (Phase 46): Pantry left the bottom bar for Upkeep, so "What we have"
+// is the first card here, one tap from the list it feeds.
 // v10 (Phase 36b, Hearth): Groceries, Household and Toiletries as three
 // lists; Favourites and regulars one tap away; the list built for you on
 // the day and time you choose, the first time the list opens after it.
@@ -211,6 +213,13 @@ export function render(mountEl) {
   listGroup.hidden = true;
   header.appendChild(listGroup);
   mountEl.appendChild(header);
+
+  const pantryCard = el('a', { class: 'hub-link shop-pantry-link', href: '#/pantry' });
+  const pantryText = el('span', { class: 'hub-text' });
+  pantryText.append(el('span', { class: 'hub-title', text: 'What we have' }),
+    el('span', { class: 'hub-blurb', text: 'The pantry: what’s in the cupboards, fridge and freezer.' }));
+  pantryCard.append(pantryText, el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
+  mountEl.appendChild(pantryCard);
 
   const status = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
   mountEl.appendChild(status);

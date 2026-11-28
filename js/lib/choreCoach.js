@@ -1,0 +1,383 @@
+// js/lib/choreCoach.js — 28 Nov 2026 v1
+// Phase 46 (Upkeep). The coach: which jobs today, which can wait, how a week
+// evens out, when a seasonal pack's jobs go. See Docs/Current/
+// phase46_build_brief.md and Docs/Current/prototypes/upkeep-prototype.html.
+//
+// ---- Rules, not AI ----
+// Plain functions over plain objects. Same inputs, same answer, every time:
+// ties are broken by title, and nothing here is random. Every reason this
+// file writes says why in plain words ("Hygiene first…"), which an AI
+// planner could not.
+//
+// ---- Pure ----
+// No imports from data/, no Supabase, no DOM, no clock. Today is always
+// passed in as an ISO date, so the gate can pin it.
+//
+// ---- No shame ----
+// Nothing is ever "overdue" or "missed". A job is Fresh, Fine, Due a look or
+// Ready when you are. Unknown is never treated as overdue: a job nobody has
+// told us about is "unknown", and stays out of the way.
+//
+// ---- The shapes ----
+// job: { id, title, room, tier: 'hygiene'|'comfort'|'tidy', minutes,
+//        energy: 'low'|'steady'|'full', body_demand: 'gentle'|'demanding',
+//        interval_days, slack_days, schedule_mode: 'rolling'|'fixed',
+//        weekdays?: [0-6] (fixed jobs: 0 = Monday), job_kind: 'do'|'book',
+//        quick?: { title, minutes, energy, body_demand },
+//        months?: [1-12] (only comes round in these months: mowing, weeding) }
+// done: { job_id, on: 'YYYY-MM-DD', kind: 'full'|'part'|'setup'|'guess' }
+
+export const TIER_WEIGHT = { hygiene: 3, comfort: 2, tidy: 1 };
+export const ENERGY_LEVEL = { low: 1, steady: 2, full: 3 };
+export const STATE_LABELS = ['Fresh', 'Fine', 'Due a look', 'Ready when you are'];
+export const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+// ---- Dates (ISO, UTC arithmetic, never local-time parsing) ---------------
+
+function toDate(iso) {
+  const [y, m, d] = String(iso).slice(0, 10).split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d));
+}
+function toIso(date) { return date.toISOString().slice(0, 10); }
+export function addDaysIso(iso, n) { const d = toDate(iso); d.setUTCDate(d.getUTCDate() + n); return toIso(d); }
+export function daysBetween(fromIso, toIsoDate) { return Math.round((toDate(toIsoDate) - toDate(fromIso)) / 86400000); }
+/** 0 = Monday … 6 = Sunday. */
+export function weekdayOf(iso) { return (toDate(iso).getUTCDay() + 6) % 7; }
+export function monthOf(iso) { return Number(String(iso).slice(5, 7)); }
+
+/** Out of its months (no mowing in December), a job sits quietly. */
+export function inMonths(job, iso) {
+  return !Array.isArray(job.months) || !job.months.length || job.months.includes(monthOf(iso));
+}
+
+// ---- Freshness ------------------------------------------------------------
+
+/**
+ * How far a completion of each kind puts the clock back, as a share of the
+ * interval already used up on that date. A full clean leaves 0 used; a part
+ * clean leaves half; "Not sure" in setup is a guess at 60%.
+ */
+const USED_AT = { full: 0, setup: 0, part: 0.5, guess: 0.6 };
+
+/**
+ * @returns {{ value: number|null, guess: boolean, last: string|null }}
+ *   value: 0 (just done) … 1 (ready), or null when nothing is known.
+ */
+export function freshness(job, doneList, todayIso) {
+  const mine = (doneList || []).filter((d) => d.job_id === job.id && d.on <= todayIso);
+  if (job.due_on) return oneOffFreshness(job, mine, todayIso);
+  if (job.schedule_mode === 'fixed') return fixedFreshness(job, mine, todayIso);
+  if (!mine.length) return { value: null, guess: false, last: null };
+  const interval = Math.max(1, Number(job.interval_days) || 7);
+  // The most recent record wins. A real completion on the same day as a
+  // guess beats the guess.
+  const rank = { full: 3, part: 2, setup: 1, guess: 0 };
+  const latest = mine.slice().sort((a, b) => (a.on === b.on ? rank[b.kind] - rank[a.kind] : (a.on < b.on ? 1 : -1)))[0];
+  const used = (USED_AT[latest.kind] ?? 0) + daysBetween(latest.on, todayIso) / interval;
+  return { value: Math.min(1, Math.max(0, used)), guess: latest.kind === 'guess', last: latest.on };
+}
+
+// A one-off (a seasonal job's Saturday, a booking): ready from its date
+// until it's done, then fresh for good.
+function oneOffFreshness(job, mine, todayIso) {
+  const done = mine.some((d) => d.on >= job.due_on && (d.kind === 'full' || d.kind === 'part'));
+  return { value: !done && todayIso >= job.due_on ? 1 : 0, guess: false, last: done ? mine.map((d) => d.on).sort().pop() : null };
+}
+
+function fixedFreshness(job, mine, todayIso) {
+  const weekdays = Array.isArray(job.weekdays) ? job.weekdays : [];
+  if (!weekdays.length) return { value: null, guess: false, last: null };
+  const doneToday = mine.some((d) => d.on === todayIso && (d.kind === 'full' || d.kind === 'part'));
+  const dueToday = weekdays.includes(weekdayOf(todayIso));
+  const last = mine.length ? mine.map((d) => d.on).sort().pop() : null;
+  return { value: dueToday && !doneToday ? 1 : 0, guess: false, last };
+}
+
+/** Five segments filled, for the bar. Unknown draws as none. */
+export function segments(value) { return value == null ? 0 : Math.round(value * 5); }
+
+/** The bar's words. Never "overdue". */
+export function stateLabel(value) {
+  if (value == null) return 'Not known yet';
+  if (value >= 1) return STATE_LABELS[3];
+  if (value >= 0.8) return STATE_LABELS[2];
+  if (value >= 0.5) return STATE_LABELS[1];
+  return STATE_LABELS[0];
+}
+
+/** Higher first. Unknown scores nothing, so it never pushes a known job out. */
+export function score(job, value) {
+  if (value == null) return 0;
+  return (TIER_WEIGHT[job.tier] || 1) * value;
+}
+
+// ---- One day -------------------------------------------------------------
+
+function allowed(version, level, gentle) {
+  return (ENERGY_LEVEL[version.energy] || 1) <= level && !(gentle && version.body_demand === 'demanding');
+}
+
+/**
+ * The version of a job that fits today, or null.
+ * A hygiene job that doesn't fit falls back to its quick version.
+ */
+export function fitVersion(job, { energy = 'low', gentle = false } = {}) {
+  const level = ENERGY_LEVEL[energy] || 1;
+  if (allowed(job, level, gentle)) return { version: 'full', title: job.title, minutes: job.minutes, why: null };
+  if (job.tier === 'hygiene' && job.quick && allowed(job.quick, level, gentle)) {
+    const gentleReason = gentle && job.body_demand === 'demanding';
+    return {
+      version: 'quick', title: job.quick.title, minutes: job.quick.minutes,
+      why: gentleReason
+        ? 'The gentle version: no kneeling or lifting, and the hygiene part still gets done.'
+        : 'The quick version, so the hygiene part still gets done today.'
+    };
+  }
+  return null;
+}
+
+function reasonFor(job, fit) {
+  if (fit.why) return fit.why;
+  if (job.tier === 'hygiene') return 'Hygiene first: this one keeps the house healthy.';
+  if (fit.minutes <= 5) return 'Five minutes, and the machine does the rest.';
+  return 'Next in line, and it fits your time.';
+}
+
+/** When a job that can wait will be ready: "Fine until Tuesday". */
+export function fineUntil(job, value, todayIso) {
+  if (value == null) return 'Not known yet. Mark it done next time and the bar starts';
+  const interval = Math.max(1, Number(job.interval_days) || 7);
+  const slack = Math.max(0, Number(job.slack_days) || 0);
+  const days = Math.ceil((1 - value) * interval) + slack;
+  if (days <= 1) return 'Tomorrow, if there’s time';
+  if (days < 7) return `Fine until ${DAY_NAMES[weekdayOf(addDaysIso(todayIso, days))]}`;
+  if (days < 14) return 'Fine until next week';
+  return 'Fine for a while yet';
+}
+
+/**
+ * Today's plan.
+ * @param jobs      job[]
+ * @param doneList  done[]
+ * @param opts      { todayIso, energy, minutes, gentle }
+ * @returns {{ picked: object[], used: number, waiting: object[], doneToday: string[] }}
+ */
+export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20, gentle = false } = {}) {
+  const level = ENERGY_LEVEL[energy] || 1;
+  const doneToday = new Set((doneList || []).filter((d) => d.on === todayIso && d.kind !== 'guess' && d.kind !== 'setup').map((d) => d.job_id));
+  const rows = (jobs || []).filter((j) => (j.job_kind !== 'book' || j.due_on) && !j.archived && inMonths(j, todayIso)).map((job) => {
+    const f = freshness(job, doneList, todayIso);
+    return { job, f, fit: fitVersion(job, { energy, gentle }) };
+  });
+  // Ready (or nearly) and fitting, best first. Jobs done today keep their
+  // place so the day's picture stays readable (principle 3).
+  const eligible = rows
+    .filter((r) => r.fit && r.f.value != null && (r.f.value >= 0.8 || doneToday.has(r.job.id)))
+    .sort((a, b) => {
+      const sa = score(a.job, doneToday.has(a.job.id) ? 1 : a.f.value);
+      const sb = score(b.job, doneToday.has(b.job.id) ? 1 : b.f.value);
+      // Ties: the job that comes round more often matters more for
+      // hygiene (the bathroom before pillowcases), then by name.
+      return sb - sa || (a.job.interval_days || 7) - (b.job.interval_days || 7)
+        || String(a.job.title).localeCompare(String(b.job.title));
+    });
+  let used = 0;
+  const picked = [];
+  const pickedIds = new Set();
+  // At most two of the same job a day: four bedrooms' bedding is a day's
+  // worth on its own, and a day of one thing four times isn't a plan.
+  const perTemplate = new Map();
+  for (const r of eligible) {
+    if (used + r.fit.minutes > minutes) continue;
+    const key = r.job.template_id || r.job.id;
+    if (!doneToday.has(r.job.id) && (perTemplate.get(key) || 0) >= 2) continue;
+    perTemplate.set(key, (perTemplate.get(key) || 0) + 1);
+    used += r.fit.minutes;
+    pickedIds.add(r.job.id);
+    picked.push({ job: r.job, ...r.fit, value: r.f.value, guess: r.f.guess,
+      reason: reasonFor(r.job, r.fit), done: doneToday.has(r.job.id) });
+  }
+  const waiting = rows.filter((r) => !pickedIds.has(r.job.id)).map((r) => {
+    let reason;
+    if (doneToday.has(r.job.id)) reason = 'Done today';
+    else if (gentle && r.job.body_demand === 'demanding' && !r.fit) reason = 'Saved for a day your body’s up to it';
+    else if (!r.fit) reason = 'Saved for a fuller day';
+    else if (r.f.value != null && r.f.value >= 0.8) reason = 'Tomorrow, if there’s time';
+    else reason = fineUntil(r.job, r.f.value, todayIso);
+    return { job: r.job, value: r.f.value, guess: r.f.guess, reason, done: doneToday.has(r.job.id) };
+  }).sort((a, b) => (b.value ?? -1) - (a.value ?? -1) || String(a.job.title).localeCompare(String(b.job.title)));
+  return { picked, used, waiting, doneToday: [...doneToday] };
+}
+
+// ---- A week ------------------------------------------------------------
+
+/**
+ * Every time a job comes round in the seven days from weekStartIso, with the
+ * days it may move to and still stay inside its interval.
+ * Rolling jobs come round from their freshness; fixed jobs on their weekdays.
+ */
+export function weekOccurrences(jobs, doneList, weekStartIso) {
+  const out = [];
+  for (const job of jobs || []) {
+    if (job.archived || !inMonths(job, weekStartIso)) continue;
+    if (job.due_on) {
+      const k = daysBetween(weekStartIso, job.due_on);
+      const done = (doneList || []).some((d) => d.job_id === job.id && d.on >= job.due_on);
+      if (k >= 0 && k < 7 && !done) out.push({ job, due: k, earliest: k, latest: k });
+      continue;
+    }
+    if (job.job_kind === 'book') continue;
+    if (job.schedule_mode === 'fixed') {
+      for (let k = 0; k < 7; k += 1) {
+        const day = addDaysIso(weekStartIso, k);
+        if ((job.weekdays || []).includes(weekdayOf(day))) out.push({ job, due: k, earliest: k, latest: k });
+      }
+      continue;
+    }
+    const f = freshness(job, doneList, weekStartIso);
+    if (f.value == null) continue;
+    const interval = Math.max(1, Number(job.interval_days) || 7);
+    let due = Math.max(0, Math.ceil((1 - f.value) * interval));
+    while (due < 7) {
+      // May come forward up to two days, or slip by its slack, never past the week.
+      out.push({ job, due, earliest: Math.max(0, due - Math.min(2, interval - 1)), latest: Math.min(6, due + Math.max(0, Number(job.slack_days) || 0)) });
+      due += interval;
+    }
+  }
+  return out;
+}
+
+/**
+ * The week as it falls (every job on its due day) or evened out (the
+ * busiest day as light as possible). Light days hold only hygiene jobs and
+ * at most lightCap minutes. Same minutes either way: nothing is dropped.
+ * @returns {{ days: {index, iso, name, minutes, jobs: object[], light}[], total, busiest }}
+ */
+export function shapeWeek(jobs, doneList, { weekStartIso, even = true, lightDays = [], lightCap = 15 } = {}) {
+  const occ = weekOccurrences(jobs, doneList, weekStartIso);
+  const days = Array.from({ length: 7 }, (_, k) => ({
+    index: k, iso: addDaysIso(weekStartIso, k), name: DAY_NAMES[weekdayOf(addDaysIso(weekStartIso, k))],
+    minutes: 0, jobs: [], light: lightDays.includes(weekdayOf(addDaysIso(weekStartIso, k)))
+  }));
+  const place = (o, k) => { days[k].jobs.push(o.job); days[k].minutes += Number(o.job.minutes) || 0; };
+  if (!even) {
+    for (const o of occ) place(o, o.due);
+  } else {
+    // Longest first onto the lightest allowed day: the standard greedy for
+    // keeping the busiest day small. Ties go to the earliest day.
+    const ordered = occ.slice().sort((a, b) => (b.job.minutes - a.job.minutes) || (a.due - b.due) || String(a.job.title).localeCompare(String(b.job.title)));
+    for (const o of ordered) {
+      let best = null;
+      for (let k = o.earliest; k <= o.latest; k += 1) {
+        const d = days[k];
+        if (d.light && (o.job.tier !== 'hygiene' || d.minutes + o.job.minutes > lightCap)) continue;
+        if (best == null || d.minutes < days[best].minutes) best = k;
+      }
+      // Nowhere allowed (a light day was its only option): it stays on its
+      // own day rather than disappearing. Light means lighter, not empty.
+      place(o, best == null ? o.due : best);
+    }
+  }
+  for (const d of days) d.jobs.sort((a, b) => String(a.title).localeCompare(String(b.title)));
+  const total = days.reduce((s, d) => s + d.minutes, 0);
+  return { days, total, busiest: Math.max(...days.map((d) => d.minutes)) };
+}
+
+// ---- Seasons -----------------------------------------------------------
+
+/**
+ * Is a pack offered in this month (1–12)? From a month before it opens to a
+ * month after it closes, wrapping the year (Nov–Feb works).
+ */
+export function packOpen(pack, month) {
+  const open = ((Number(pack.opens_month) - 2 + 12) % 12) + 1;
+  const close = (Number(pack.closes_month) % 12) + 1;
+  return open <= close ? month >= open && month <= close : month >= open || month <= close;
+}
+
+/** In its own months (not the month either side)? */
+export function packInSeason(pack, month) {
+  const o = Number(pack.opens_month); const c = Number(pack.closes_month);
+  return o <= c ? month >= o && month <= c : month >= o || month <= c;
+}
+
+/** The next n Saturdays on or after fromIso. */
+export function nextSaturdays(fromIso, n = 4) {
+  const first = addDaysIso(fromIso, (5 - weekdayOf(fromIso) + 7) % 7);
+  return Array.from({ length: n }, (_, k) => addDaysIso(first, k * 7));
+}
+
+/**
+ * Spread the ticked jobs over Saturdays, at most capMinutes each. Lighter
+ * jobs first; full-energy and outdoor jobs last, each on its own day, "if
+ * it's dry".
+ * @returns {{ iso, items: object[], label }[]}
+ */
+export function spreadPack(items, saturdays, capMinutes = 45) {
+  const ticked = (items || []).filter((i) => i.on !== false);
+  const light = ticked.filter((i) => i.energy !== 'full');
+  const heavy = ticked.filter((i) => i.energy === 'full');
+  const groups = [];
+  let cur = []; let mins = 0;
+  for (const i of light) {
+    if (cur.length && mins + i.minutes > capMinutes) { groups.push(cur); cur = []; mins = 0; }
+    cur.push(i); mins += i.minutes;
+  }
+  if (cur.length) groups.push(cur);
+  for (const i of heavy) groups.push([i]);
+  return groups.slice(0, saturdays.length).map((g, k) => {
+    const words = g.map((i) => i.short_label || i.title.toLowerCase());
+    const heavyOnly = g.length === 1 && g[0].energy === 'full';
+    const text = words.join(', ') + (heavyOnly ? ', if it’s dry' : '');
+    return { iso: saturdays[k], items: g, label: text.charAt(0).toUpperCase() + text.slice(1) };
+  });
+}
+
+// ---- Setup ----------------------------------------------------------------
+
+/**
+ * The jobs a home gets from the starter templates.
+ * home: { bedrooms, bathrooms, garden, pets, kids }
+ * A per_bedroom template becomes one job per bedroom ("Bedroom 2: change
+ * the bedding"); the rest come once, or not at all.
+ */
+export function jobsForHome(templates, home) {
+  const out = [];
+  for (const t of templates || []) {
+    const when = t.applies_when || 'always';
+    if (when === 'garden' && !home.garden) continue;
+    if (when === 'pets' && !home.pets) continue;
+    if (when === 'kids' && !home.kids) continue;
+    const count = when === 'per_bedroom' ? Math.max(0, Number(home.bedrooms) || 0)
+      : when === 'per_bathroom' ? Math.max(0, Number(home.bathrooms) || 0) : 1;
+    for (let k = 1; k <= count; k += 1) {
+      const n = count > 1 ? ` ${k}` : '';
+      const prefix = when === 'per_bedroom' && count > 1 ? `Bedroom${n}: ` : when === 'per_bathroom' && count > 1 ? `Bathroom${n}: ` : '';
+      const named = (title) => (prefix ? prefix + title.charAt(0).toLowerCase() + title.slice(1) : title);
+      out.push({ ...t, template_id: t.id, id: count > 1 ? `${t.id}-${k}` : t.id, title: named(t.title),
+        quick: t.quick ? { ...t.quick, title: named(t.quick.title) } : t.quick });
+    }
+  }
+  // Pets: hoovering comes round twice as often.
+  if (home.pets) for (const j of out) if (/hoover/i.test(j.title)) j.interval_days = Math.max(1, Math.round(j.interval_days / 2));
+  return out;
+}
+
+/** Roughly how much a set of jobs asks of a week, in minutes. */
+export function weeklyMinutes(jobs) {
+  return Math.round((jobs || []).reduce((s, j) => {
+    if (j.job_kind === 'book') return s;
+    if (j.schedule_mode === 'fixed') return s + j.minutes * (j.weekdays || []).length;
+    return s + j.minutes * (7 / Math.max(1, j.interval_days || 7));
+  }, 0));
+}
+
+/**
+ * What "When did you last…?" records. "This week" is three days ago,
+ * "A while ago" is a full interval back (ready), "Not sure" is a guess.
+ */
+export function setupRecord(job, answer, todayIso) {
+  if (answer === 'week') return { job_id: job.id, on: addDaysIso(todayIso, -3), kind: 'setup' };
+  if (answer === 'while') return { job_id: job.id, on: addDaysIso(todayIso, -Math.max(1, job.interval_days || 7)), kind: 'setup' };
+  return { job_id: job.id, on: todayIso, kind: 'guess' };
+}

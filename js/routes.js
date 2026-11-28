@@ -1,4 +1,5 @@
-// js/routes.js — 27 Nov 2026 v15
+// js/routes.js — 28 Nov 2026 v16
+// v16: appends the Upkeep pages (Phase 46).
 // v15: appends 'occasions'.
 // v14: appends 'meal-coach' and 'meal-coach-results'.
 // v13: appends 'menus' and 'menu'.
@@ -335,7 +336,19 @@ export const routes = [
     path: 'occasions',
     title: 'Seasons and occasions',
     load: () => import('./views/occasions.js')
-  }
+  },
+  // 28 Nov 2026. Appended. Upkeep (Phase 46): the rebuild of chores. The
+  // parked 'chores' route above is left as it was.
+  { path: 'upkeep', title: 'Upkeep', load: () => import('./views/upkeep.js') },
+  { path: 'upkeep-setup', title: 'Set up your home', load: () => import('./views/upkeepSetup.js') },
+  { path: 'upkeep-last', title: 'When did you last…?', load: () => import('./views/upkeepLast.js') },
+  { path: 'upkeep-guide', title: 'Do it with me', load: () => import('./views/upkeepGuide.js') },
+  { path: 'upkeep-log', title: 'What did you do?', load: () => import('./views/upkeepLog.js') },
+  { path: 'upkeep-week', title: 'Upkeep: week', load: () => import('./views/upkeepWeek.js') },
+  { path: 'upkeep-rooms', title: 'Upkeep: rooms', load: () => import('./views/upkeepRooms.js') },
+  { path: 'upkeep-room', title: 'A room', load: () => import('./views/upkeepRoom.js') },
+  { path: 'upkeep-seasons', title: 'Upkeep: seasons', load: () => import('./views/upkeepSeasons.js') },
+  { path: 'upkeep-job', title: 'A job', load: () => import('./views/upkeepJob.js') }
 ];
 
 export function findRoute(path) {

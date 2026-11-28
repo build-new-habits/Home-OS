@@ -1,4 +1,6 @@
-// js/navConfig.js — 24 Nov 2026 v15
+// js/navConfig.js — 28 Nov 2026 v16
+// v16: Upkeep in the bar, where Pantry was; Pantry is the first card in Shop
+// and stays in the Kitchen pages (Phase 46).
 // v15: the Recipes tab is Meals (#/meals-home): My meals and the Community library.
 // v14: Import a recipe, among the Meals pages (Phase 33).
 // v13: Pantry quick start, first in the pantry's pages.
@@ -219,8 +221,30 @@ export const KITCHEN_NAV_ITEMS = [
     svg: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>' },
   { path: 'shopping', label: 'Shop', icon: '✓', area: 'kitchen',
     svg: '<path d="M4 7h16l-1.5 11a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><path d="M9 7a3 3 0 0 1 6 0"/>' },
-  { path: 'pantry', label: 'Pantry', icon: '▤', area: 'kitchen',
-    svg: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 12h14M10 7.5h4M10 16.5h4"/>' }
+  // v16 (Phase 46): Upkeep, the rebuild of chores, takes Pantry's place.
+  // Pantry is now the first card on the Shop page ("What we have"): stock
+  // and shopping are one job. Graeme, 28 Nov 2026. The icon is a bucket, so
+  // it can't be read as Today's house.
+  { path: 'upkeep', label: 'Upkeep', icon: '◍', area: 'home',
+    svg: '<path d="M15 3l-4.5 8"/><path d="M7 11h8l3 10H4z"/><path d="M9 15v3M13 15v3"/>' }
+];
+
+/**
+ * Upkeep's pages (Phase 46). Declared here, like every hub's, so the
+ * orphan gate can see them: the views build some of these hrefs with a
+ * query string (?job=, ?room=), which a regex over the source can't.
+ */
+export const UPKEEP_PAGES = [
+  { path: 'upkeep', title: 'Today', blurb: 'The jobs that fit your energy and time.' },
+  { path: 'upkeep-week', title: 'Week', blurb: 'The week as it falls, or evened out.' },
+  { path: 'upkeep-rooms', title: 'Rooms', blurb: 'How each room is doing.' },
+  { path: 'upkeep-room', title: 'A room', blurb: 'One room’s jobs.' },
+  { path: 'upkeep-seasons', title: 'Seasons', blurb: 'The bigger jobs, spread over Saturdays.' },
+  { path: 'upkeep-setup', title: 'Set up your home', blurb: 'Rooms and who lives here, in a minute.' },
+  { path: 'upkeep-last', title: 'When did you last…?', blurb: 'So the bars start honest.' },
+  { path: 'upkeep-guide', title: 'Do it with me', blurb: 'One step at a time.' },
+  { path: 'upkeep-log', title: 'Did something else?', blurb: 'Count any job as done today.' },
+  { path: 'upkeep-job', title: 'Add a job', blurb: 'Name, room, how often, how long.' }
 ];
 
 /** What goes in the bottom bar for these settings. */
