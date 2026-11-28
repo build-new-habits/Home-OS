@@ -1,4 +1,5 @@
-// service-worker.js — 28 Nov 2026 v147
+// service-worker.js — 28 Nov 2026 v148
+// v148: Phase 46 — Upkeep: lib/choreCoach.js, data/upkeep.js, components/upkeepParts.js, ten views, data/upkeep/templates.json and packs.json; Pantry card in Shop; components.css v108. Shell v195.
 // v147: Phase 45 — AI recipe import (Hearth): data/aiImport.js. Phase 44 doubled the recipes (v193). Shell v194.
 // v146: Phase 43 — how it's cooked: data/cookingMethods.js; Microwave recipes (14). Shell v192.
 // v145: Phase 42 — a month either side of a season; Coming up next month. Shell v191.
@@ -291,9 +292,24 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v194';
+const CACHE_NAME = 'home-os-shell-v195';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
+  './js/lib/choreCoach.js',
+  './js/data/upkeep.js',
+  './js/components/upkeepParts.js',
+  './js/views/upkeep.js',
+  './js/views/upkeepSetup.js',
+  './js/views/upkeepLast.js',
+  './js/views/upkeepGuide.js',
+  './js/views/upkeepLog.js',
+  './js/views/upkeepWeek.js',
+  './js/views/upkeepRooms.js',
+  './js/views/upkeepRoom.js',
+  './js/views/upkeepSeasons.js',
+  './js/views/upkeepJob.js',
+  './data/upkeep/templates.json',
+  './data/upkeep/packs.json',
   './js/data/cookingMethods.js',
   './js/data/seasons.js',
   './js/views/occasions.js',
@@ -345,9 +361,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=194',
-  './css/base.css?v=194',
-  './css/components.css?v=194',
+  './css/tokens.css?v=195',
+  './css/base.css?v=195',
+  './css/components.css?v=195',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

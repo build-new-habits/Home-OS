@@ -1,0 +1,180 @@
+// js/views/upkeep.js — 28 Nov 2026 v1
+// Phase 46. Upkeep › Today (#/upkeep). Reference design:
+// Docs/Current/prototypes/upkeep-prototype.html, the Today screen.
+//
+// How's today looking? (energy, time, Go gently) → the jobs that fit, each
+// with its bar, why it's today's, Do it with me and Mark done → These can
+// wait, each with Already done → Did something else? and Take today off.
+// One primary action: Start with the first job not yet done.
+//
+// Rules, not AI (lib/choreCoach.js). The choices at the top are held in
+// memory only (components/upkeepParts.js) and never stored.
+
+import { el } from '../lib/dom.js';
+import { announce } from '../lib/a11y.js';
+import { showToast } from '../components/toast.js';
+import { createActionBar } from '../components/actionBar.js';
+import { showCompletionStamp } from '../components/completionStamp.js';
+import { loadUpkeep, markDone, undoDone } from '../data/upkeep.js';
+import { planDay } from '../lib/choreCoach.js';
+import {
+  ROUTES, todaysChoices, isoToday, upkeepTabs, freshnessBar, tierChip, choiceRow, switchRow
+} from '../components/upkeepParts.js';
+
+const ENERGY = [{ value: 'low', label: 'Low' }, { value: 'steady', label: 'Steady' }, { value: 'full', label: 'Full' }];
+const TIME = [10, 20, 45, 60].map((m) => ({ value: m, label: `${m} min` }));
+
+export function render(mountEl) {
+  const controller = new AbortController();
+  const { signal } = controller;
+  let destroyed = false;
+  const today = isoToday();
+  const choices = todaysChoices(today);
+  let jobs = [];
+  let done = [];
+
+  mountEl.appendChild(el('h1', { text: 'Upkeep' }));
+  mountEl.appendChild(upkeepTabs('today'));
+  const status = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
+  const body = el('div', { class: 'upkeep' });
+  body.appendChild(el('p', { class: 'field-hint', text: 'Looking at the house…' }));
+  mountEl.append(status, body);
+  const action = createActionBar({ label: 'Start', href: ROUTES.today, signal });
+  mountEl.appendChild(action.element);
+  const actionLink = action.element.querySelector('a');
+
+  const say = (words) => { status.textContent = words; announce(words); };
+
+  async function record(job, title) {
+    const res = await markDone(job.id, 'full', today);
+    if (destroyed || !res.ok) return;
+    done = res.data.done;
+    paint();
+    showToast(`Done: ${title}.`, {
+      undo: async () => {
+        const back = await undoDone(job.id, today, res.data.previous);
+        if (destroyed || !back.ok) return;
+        done = back.data.done;
+        paint();
+        say(`${title} is back on today.`);
+      }
+    });
+  }
+
+  function welcome() {
+    body.replaceChildren();
+    const card = el('section', { class: 'card upkeep-welcome', 'aria-labelledby': 'upkeep-welcome-h' });
+    card.append(
+      el('h2', { id: 'upkeep-welcome-h', text: 'Set up your home in a minute' }),
+      el('p', { text: 'Tell us your rooms and who lives there, and Upkeep sets up the jobs, how long they take and how often they come round. Nothing to type.' }),
+      el('a', { class: 'btn btn-primary btn-block', href: ROUTES.setup, text: 'Set up my home' }),
+      el('a', { class: 'card-link', href: ROUTES.job, text: 'Add jobs myself instead' })
+    );
+    body.appendChild(card);
+    action.element.hidden = true;
+  }
+
+  function paint() {
+    body.replaceChildren();
+    action.element.hidden = false;
+    if (choices.off) return paintOff();
+
+    // ---- How's today looking? ----
+    const ask = el('section', { class: 'card upkeep-ask', 'aria-labelledby': 'upkeep-ask-h' });
+    ask.append(
+      el('h2', { id: 'upkeep-ask-h', text: 'How’s today looking?' }),
+      choiceRow('Energy', ENERGY, choices.energy, (v) => { choices.energy = v; paint(); say(`Energy: ${v}.`); }, { signal }),
+      choiceRow('Time you have', TIME, choices.minutes, (v) => { choices.minutes = v; paint(); say(`${v} minutes.`); }, { signal }),
+      switchRow('Go gently on my body', 'No kneeling, stretching, lifting or ladders today.', choices.gentle,
+        (on) => { choices.gentle = on; paint(); say(on ? 'Going gently today.' : 'Every job is back in.'); }, { signal, id: 'upkeep-gentle' })
+    );
+    body.appendChild(ask);
+
+    const plan = planDay(jobs, done, { todayIso: today, energy: choices.energy, minutes: choices.minutes, gentle: choices.gentle });
+
+    // ---- Your N minutes ----
+    const head = el('div', { class: 'upkeep-plan-head' });
+    head.append(el('h2', { text: `Your ${choices.minutes} minutes` }),
+      el('span', { class: 'field-hint', text: `${plan.picked.length} ${plan.picked.length === 1 ? 'job' : 'jobs'} · ${plan.used} min` }));
+    body.appendChild(head);
+    if (!plan.picked.length) {
+      body.appendChild(el('p', { class: 'card', text: 'Nothing needs doing today, and that’s fine. Everything is listed below for another day.' }));
+    }
+    for (const p of plan.picked) {
+      const card = el('article', { class: 'card upkeep-job', 'aria-labelledby': `job-${p.job.id}` });
+      const top = el('div', { class: 'upkeep-job-top' });
+      const names = el('div', { class: 'upkeep-job-names' });
+      const stepCount = (p.version === 'quick' && p.job.quick ? p.job.quick.steps : p.job.steps) || [];
+      names.append(el('h3', { id: `job-${p.job.id}`, text: p.title }),
+        el('span', { class: 'field-hint', text: `${p.minutes} min${stepCount.length ? ` · ${stepCount.length} steps` : ''}` }));
+      top.append(names, tierChip(p.job.tier));
+      card.append(top, freshnessBar(p.done ? 0 : p.value, { guess: !p.done && p.guess, name: p.title }), el('p', { text: p.reason }));
+      const buttons = el('div', { class: 'upkeep-job-buttons' });
+      if (stepCount.length && !p.done) {
+        buttons.appendChild(el('a', { class: 'btn', href: `${ROUTES.guide}?job=${encodeURIComponent(p.job.id)}&v=${p.version}`, text: 'Do it with me' }));
+      }
+      const doneBtn = el('button', { type: 'button', class: 'btn btn-done', 'aria-pressed': String(p.done),
+        text: p.done ? 'Done today' : 'Mark done' });
+      if (p.done) doneBtn.disabled = true;
+      else doneBtn.addEventListener('click', () => record(p.job, p.title), { signal });
+      buttons.appendChild(doneBtn);
+      card.appendChild(buttons);
+      if (p.done) showCompletionStamp(card, { label: 'Complete' });
+      body.appendChild(card);
+    }
+
+    // ---- These can wait ----
+    const waitH = el('h2', { text: 'These can wait' });
+    const list = el('ul', { class: 'upkeep-list' });
+    for (const w of plan.waiting.slice(0, 12)) {
+      const li = el('li', { class: 'upkeep-list-row' });
+      const words = el('span', { class: 'upkeep-list-words' });
+      words.append(el('span', { class: 'upkeep-list-title', text: w.job.title }), el('span', { class: 'field-hint', text: w.reason }));
+      li.appendChild(words);
+      if (!w.done) {
+        const b = el('button', { type: 'button', class: 'btn btn-small', text: 'Already done', 'aria-label': `Already done: ${w.job.title}` });
+        b.addEventListener('click', () => record(w.job, w.job.title), { signal });
+        li.appendChild(b);
+      }
+      list.appendChild(li);
+    }
+    body.append(waitH, list);
+    if (plan.waiting.length > 12) body.appendChild(el('p', { class: 'field-hint', text: `And ${plan.waiting.length - 12} more, by room in Rooms.` }));
+
+    const more = el('div', { class: 'upkeep-more' });
+    const off = el('button', { type: 'button', class: 'btn btn-quiet', text: 'Take today off' });
+    off.addEventListener('click', () => {
+      choices.off = true; paint();
+      showToast('Today’s off. Nothing piles up.', { undo: () => { choices.off = false; paint(); } });
+    }, { signal });
+    more.append(el('a', { class: 'card-link', href: ROUTES.log, text: 'Did something else?' }), off);
+    body.appendChild(more);
+
+    const next = plan.picked.find((p) => !p.done);
+    if (next) {
+      actionLink.textContent = `Start with ${next.title.charAt(0).toLowerCase()}${next.title.slice(1)}`;
+      actionLink.setAttribute('href', `${ROUTES.guide}?job=${encodeURIComponent(next.job.id)}&v=${next.version}`);
+    } else {
+      actionLink.textContent = plan.picked.length ? 'That’s today done' : 'See the week';
+      actionLink.setAttribute('href', ROUTES.week);
+    }
+  }
+
+  function paintOff() {
+    const card = el('section', { class: 'card', 'aria-labelledby': 'upkeep-off-h' });
+    const back = el('button', { type: 'button', class: 'btn btn-primary btn-block', text: 'Bring today back' });
+    back.addEventListener('click', () => { choices.off = false; paint(); say('Today is back.'); }, { signal });
+    card.append(el('h2', { id: 'upkeep-off-h', text: 'Today’s off' }),
+      el('p', { text: 'Nothing piles up. Tomorrow is worked out from what’s due then, as normal.' }), back);
+    body.appendChild(card);
+    action.element.hidden = true;
+  }
+
+  loadUpkeep().then((res) => {
+    if (destroyed) return;
+    jobs = res.data.jobs; done = res.data.done;
+    if (!jobs.length) welcome(); else paint();
+  });
+
+  return () => { destroyed = true; controller.abort(); };
+}

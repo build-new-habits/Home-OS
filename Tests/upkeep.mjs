@@ -121,6 +121,11 @@ const templates = [
 const home = c.jobsForHome(templates, { bedrooms: 3, bathrooms: 1, garden: false, pets: true, kids: false });
 check('one bathroom job per bathroom, three bedding jobs for three bedrooms', home.filter((j) => j.template_id === 't-bed').length === 3 && home.filter((j) => j.template_id === 't-bath').length === 1);
 check('bedroom jobs are named by room', home.some((j) => j.title === 'Bedroom 2: change the bedding'));
+const fourBeds = c.jobsForHome([{ ...templates[1], tier: 'hygiene', energy: 'low', body_demand: 'gentle', quick: { title: 'Pillowcases only', minutes: 5, energy: 'low', body_demand: 'gentle' } }],
+  { bedrooms: 4, bathrooms: 1 });
+check('quick versions are named by room too', fourBeds[1].quick.title === 'Bedroom 2: pillowcases only');
+const fourReady = fourBeds.map((j) => ({ job_id: j.id, on: c.addDaysIso(TODAY, -30), kind: 'full' }));
+check('at most two of the same job in a day', c.planDay(fourBeds, fourReady, { todayIso: TODAY, energy: 'full', minutes: 120 }).picked.length === 2);
 check('no garden, no lawn', !home.some((j) => j.template_id === 't-lawn'));
 check('pets: hoovering comes round twice as often', home.find((j) => j.template_id === 't-hoov').interval_days === 3);
 check('ids are unique', new Set(home.map((j) => j.id)).size === home.length);

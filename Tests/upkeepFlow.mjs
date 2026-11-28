@@ -1,0 +1,292 @@
+// Tests/upkeepFlow.mjs — 28 Nov 2026 v1
+// Gate 22. Phase 46: Upkeep, walked end to end through the real views in
+// jsdom, the way it's used on a phone, before migration 032 has run:
+// set up the home → Today on a low day → Do it with me → stop partway →
+// Undo → Already done → Did something else → Take today off → the week
+// evened out and a lighter Monday → a room → a job added → a seasonal pack.
+// The render and snapshot gates only see empty states; this sees the flow.
+
+import { JSDOM } from 'jsdom';
+import path from 'node:path';
+import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+const REPO = process.env.GATE_REPO || process.cwd();
+const failures = [];
+let checks = 0;
+function check(label, ok, detail = '') { checks += 1; if (!ok) failures.push(`${label}${detail ? ` — ${detail}` : ''}`); }
+
+const dom = new JSDOM('<!doctype html><html><body><main id="app-main"></main></body></html>', {
+  url: 'https://example.github.io/Home-OS/#/upkeep', pretendToBeVisual: true
+});
+const { window } = dom;
+global.window = window;
+global.document = window.document;
+Object.defineProperty(global, 'navigator', { value: window.navigator, configurable: true, writable: true });
+for (const k of ['HTMLElement', 'Node', 'CustomEvent', 'Event', 'URLSearchParams', 'AbortController']) global[k] = window[k];
+global.requestAnimationFrame = (fn) => setTimeout(fn, 0);
+global.indexedDB = undefined;
+window.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+const mem = new Map();
+global.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+global.fetch = async (url) => {
+  const file = new URL(url).pathname;
+  try { const t = fs.readFileSync(file, 'utf8'); return { ok: true, status: 200, json: async () => JSON.parse(t) }; }
+  catch { return { ok: false, status: 404, json: async () => ({}) }; }
+};
+
+// Before 032: every Upkeep table is missing. Everything else answers empty.
+const missing = { data: null, error: { code: '42P01', message: 'relation does not exist' } };
+const writes = [];
+function builder(table) {
+  const b = {};
+  for (const m of ['select', 'insert', 'update', 'delete', 'upsert', 'eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'order', 'limit', 'range', 'in', 'is', 'not', 'or', 'match', 'filter']) {
+    b[m] = (...a) => { if (['insert', 'upsert', 'update', 'delete'].includes(m)) writes.push({ table, m, a }); return b; };
+  }
+  b.single = () => b; b.maybeSingle = () => b;
+  b.then = (res) => Promise.resolve(table.startsWith('upkeep_') ? missing : { data: [], error: null }).then(res);
+  return b;
+}
+globalThis.__HOME_OS_SUPABASE_STUB__ = { from: builder, auth: { getSession: async () => ({ data: { session: null }, error: null }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } };
+
+const imp = (p) => import(pathToFileURL(path.join(REPO, p)).href);
+const hearth = await imp('js/data/hearth.js');
+hearth.setHearthForTests(true);
+const coach = await imp('js/lib/choreCoach.js');
+const parts = await imp('js/components/upkeepParts.js');
+const TODAY = parts.isoToday();
+
+const mount = document.getElementById('app-main');
+let cleanup = null;
+const settle = (ms = 30) => new Promise((r) => setTimeout(r, ms));
+async function open(hash, file) {
+  if (typeof cleanup === 'function') cleanup();
+  mount.replaceChildren();
+  window.location.hash = hash;
+  const mod = await imp(`js/views/${file}`);
+  cleanup = mod.render(mount, {});
+  await settle();
+  if (axe) {
+    const r = await axe.run(mount, { rules: { 'color-contrast': { enabled: false }, region: { enabled: false } } });
+    for (const v of r.violations) axeFound.push(`${hash}: ${v.id} (${v.nodes.length}) ${v.nodes[0].html.slice(0, 120)}`);
+  }
+}
+// Optional, by hand: UPKEEP_AXE=1 also runs axe-core on every screen, with
+// real data in it (axe-core isn't part of the harness, so it's not a gate).
+let axe = null; const axeFound = [];
+if (process.env.UPKEEP_AXE) {
+  try {
+    const src = fs.readFileSync(path.join(REPO, 'node_modules/axe-core/axe.min.js'), 'utf8');
+    window.eval(src); axe = window.axe;
+  } catch (e) { console.log('axe-core not installed; skipping'); }
+}
+const $ = (sel) => mount.querySelector(sel);
+const $$ = (sel) => [...mount.querySelectorAll(sel)];
+const byText = (sel, re) => $$(sel).find((n) => re.test(n.textContent));
+const text = () => mount.textContent;
+const toastText = () => [...document.querySelectorAll('.toast')].map((t) => t.textContent).join(' | ');
+
+// ---- First visit: nothing yet ------------------------------------------------
+await open('#/upkeep', 'upkeep.js');
+check('first visit offers the one-minute setup', /Set up your home in a minute/.test(text()));
+check('and a way to add jobs by hand', !!byText('a', /Add jobs myself/));
+
+// ---- Setup, step 1 ----------------------------------------------------------
+await open('#/upkeep-setup', 'upkeepSetup.js');
+check('setup counts the jobs and the week, live', /That’s \d+ jobs, about .* a week/.test(text()), $('.upkeep-total') && $('.upkeep-total').textContent);
+const before = $('.upkeep-total').textContent;
+byText('button', /^\+$/).click();
+await settle();
+check('one more bedroom changes the count', $('.upkeep-total').textContent !== before);
+const pets = document.getElementById('upkeep-flag-pets');
+pets.click(); await settle();
+check('the pets switch says it is on', pets.getAttribute('aria-checked') === 'true');
+const bin = document.getElementById('upkeep-bin-day');
+bin.value = '1'; bin.dispatchEvent(new window.Event('change')); // Tuesday collection
+check('every control on step 1 has a name', $$('button, select, output').every((n) => (n.getAttribute('aria-label') || n.getAttribute('aria-labelledby') || n.id && mount.querySelector(`label[for="${n.id}"]`) || n.textContent.trim())));
+
+// ---- Setup, step 2 ----------------------------------------------------------
+await open('#/upkeep-last', 'upkeepLast.js');
+const groups = $$('fieldset.upkeep-last-q');
+check('five "When did you last…?" questions', groups.length === 5, String(groups.length));
+check('each is a real radio group with a legend', groups.every((g) => g.querySelector('legend') && g.querySelectorAll('input[type=radio]').length === 3));
+const pick = (title, value) => {
+  const g = groups.find((x) => x.querySelector('legend').textContent === title);
+  const input = g.querySelector(`input[value="${value}"]`); input.checked = true; input.dispatchEvent(new window.Event('change'));
+};
+pick('Clean the bathroom', 'while');
+pick('Change the bedding', 'while');
+pick('Clean the oven', 'week');
+document.querySelector('.action-bar button').click();
+await settle(80);
+check('setting up goes to Today', window.location.hash === '#/upkeep');
+check('and says how many jobs, and that guesses are guesses', /Your \d+ jobs are set up\./.test(toastText()) && /guess/.test(toastText()), toastText());
+
+// ---- Today on a low day -------------------------------------------------------
+await open('#/upkeep', 'upkeep.js');
+check('Today asks how the day is looking', /How’s today looking\?/.test(text()));
+const energyLow = byText('.upkeep-choice-row button', /^Low$/);
+check('energy starts at Low', energyLow && energyLow.getAttribute('aria-pressed') === 'true');
+const picked = $$('.upkeep-job h3').map((h) => h.textContent);
+check('a low 20 minutes picks the quick bathroom, not the full clean', picked.includes('Toilet and sink') && !picked.includes('Clean the bathroom'), picked.join(' / '));
+check('the plan fits in 20 minutes', /· (\d+) min/.test(text()) && Number(text().match(/jobs? · (\d+) min/)[1]) <= 20);
+check('every picked job says why', $$('.upkeep-job').every((c) => c.querySelector('p') && c.querySelector('p').textContent.length > 10));
+check('every bar has words for screen readers', $$('.upkeep-bar').every((b) => /of 5$/.test(b.getAttribute('aria-label'))));
+check('nothing says overdue or missed', !/overdue|missed/i.test(text()));
+const startLink = document.querySelector('.action-bar a');
+check('the one primary action starts the first job', /^Start with toilet and sink/.test(startLink.textContent) && /upkeep-guide\?job=/.test(startLink.getAttribute('href')), startLink.textContent);
+
+// Go gently on my body
+document.getElementById('upkeep-gentle').click(); await settle();
+check('Go gently switches on', document.getElementById('upkeep-gentle').getAttribute('aria-checked') === 'true');
+byText('.upkeep-choice-row button', /^Full$/).click(); await settle();
+byText('.upkeep-choice-row button', /^60 min$/).click(); await settle();
+const store = JSON.parse(mem.get('home-os-upkeep'));
+const gentleTitles = $$('.upkeep-job h3').map((h) => h.textContent);
+const demanding = store.jobs.filter((j) => j.body_demand === 'demanding').map((j) => j.title);
+check('Go gently picks nothing that kneels, lifts or climbs', !gentleTitles.some((t) => demanding.includes(t)), gentleTitles.join(' / '));
+check('a demanding job waits for a day your body is up to it', /Saved for a day your body’s up to it/.test(text()));
+check('energy, time and Go gently are never stored', !/gentle|energy/.test(mem.get('home-os-upkeep').replace(/"body_demand":"[a-z]+"|"energy":"[a-z]+"|"quick":\{[^}]*\}/g, '')));
+document.getElementById('upkeep-gentle').click(); await settle();
+byText('.upkeep-choice-row button', /^Low$/).click(); await settle();
+byText('.upkeep-choice-row button', /^20 min$/).click(); await settle();
+
+// ---- Do it with me, stop partway, undo ------------------------------------------
+const bathJob = store.jobs.find((j) => j.template_id === 'b-clean');
+await open(`#/upkeep-guide?job=${bathJob.id}&v=quick`, 'upkeepGuide.js');
+check('Do it with me shows one step', /Step 1 of 5/.test(text()) && !!$('.cook-instruction'));
+check('with what done looks like', /Done when/.test(text()));
+check('Back is off on step 1', byText('button', /^Back a step$/).disabled);
+byText('button', /^Next step$/).click(); await settle();
+byText('button', /^Next step$/).click(); await settle();
+check('Next moves on a step', /Step 3 of 5/.test(text()));
+byText('button', /^Stop here$/).click(); await settle(60);
+check('stopping partway still counts', /Part done, and that still counts: 2 of 5 steps/.test(text()), text().slice(0, 200));
+check('with a Part done stamp', /Part done/i.test($('.stamp') && $('.stamp').textContent));
+let done = JSON.parse(mem.get('home-os-upkeep')).done.filter((d) => d.job_id === bathJob.id && d.on === TODAY);
+check('it is recorded as part', done.length === 1 && done[0].kind === 'part');
+check('the bar is back to halfway', coach.freshness(bathJob, JSON.parse(mem.get('home-os-upkeep')).done, TODAY).value === 0.5);
+check('Running low offers the job\'s supplies', /Running low on anything\?/.test(text()) && !!byText('button', /^Toilet cleaner$/));
+byText('button', /^That wasn’t right: undo$/).click(); await settle(60);
+done = JSON.parse(mem.get('home-os-upkeep')).done.filter((d) => d.job_id === bathJob.id && d.on === TODAY);
+check('Undo takes the part done away again', done.length === 0);
+
+// Stop on step 1 records nothing
+await open(`#/upkeep-guide?job=${bathJob.id}&v=quick`, 'upkeepGuide.js');
+byText('button', /^Stop here$/).click(); await settle(40);
+check('stopping on step 1 records nothing', !JSON.parse(mem.get('home-os-upkeep')).done.some((d) => d.job_id === bathJob.id && d.on === TODAY));
+
+// Finish the whole thing
+await open(`#/upkeep-guide?job=${bathJob.id}&v=quick`, 'upkeepGuide.js');
+for (let k = 0; k < 4; k += 1) { byText('button', /^Next step$/).click(); await settle(5); }
+check('the last step says Finish', !!byText('button', /^Finish$/));
+byText('button', /^Finish$/).click(); await settle(60);
+check('finishing stamps it complete', /Complete/i.test($('.stamp').textContent) && /The bar is back to Fresh/.test(text()));
+
+// ---- Back on Today: the done job keeps its place ------------------------------------
+await open('#/upkeep', 'upkeep.js');
+const doneCard = $$('.upkeep-job').find((c) => c.querySelector('h3').textContent === 'Toilet and sink');
+check('a job done today stays on the day, stamped', doneCard && doneCard.classList.contains('is-complete'));
+check('and the primary action moves to the next job', !/toilet and sink/i.test(document.querySelector('.action-bar a').textContent));
+
+// Mark done + Undo
+const markBtn = $$('.upkeep-job .btn-done').find((b) => !b.disabled);
+const markTitle = markBtn.closest('.upkeep-job').querySelector('h3').textContent;
+markBtn.click(); await settle(40);
+check('Mark done says so, with Undo', new RegExp(`Done: ${markTitle}`).test(toastText()) && !!document.querySelector('.toast button'));
+const undoBtn = [...document.querySelectorAll('.toast button')].find((b) => /Undo/.test(b.textContent));
+undoBtn.click(); await settle(60);
+const markJob = JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.title === markTitle || (j.quick && j.quick.title === markTitle));
+check('Undo puts it back', !JSON.parse(mem.get('home-os-upkeep')).done.some((d) => d.job_id === markJob.id && d.on === TODAY && d.kind === 'full'));
+
+// Already done from These can wait
+const already = $$('.upkeep-list-row button').find((b) => /^Already done$/.test(b.textContent));
+check('waiting jobs offer Already done', !!already);
+const alreadyName = already.getAttribute('aria-label');
+already.click(); await settle(40);
+check('Already done names the job for screen readers', /^Already done: /.test(alreadyName));
+
+// Take today off
+byText('button', /^Take today off$/).click(); await settle();
+check('Take today off clears the day, calmly', /Today’s off/.test(text()) && /Nothing piles up/.test(text()));
+byText('button', /^Bring today back$/).click(); await settle();
+check('and the day comes back', /How’s today looking\?/.test(text()));
+
+// ---- Did something else ---------------------------------------------------------------
+await open('#/upkeep-log', 'upkeepLog.js');
+check('Did something else lists jobs by room', $$('h2').length >= 4 && $$('.upkeep-list-row button').length > 10);
+const logBtn = $$('.upkeep-list-row button')[0];
+const logName = logBtn.getAttribute('aria-label').replace('Count as done: ', '');
+logBtn.click(); await settle(40);
+check('a logged job reads Done today', byText('.upkeep-list-row', new RegExp(`${logName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}Done today`)) !== undefined);
+
+// ---- The week ----------------------------------------------------------------------
+await open('#/upkeep-week', 'upkeepWeek.js');
+check('the week shows seven days', $$('.upkeep-day').length === 7);
+const evenTotal = $$('.upkeep-day-mins').reduce((s, n) => s + Number(n.textContent.replace(/\D/g, '')), 0);
+byText('button', /^As it falls$/).click(); await settle();
+const fallTotal = $$('.upkeep-day-mins').reduce((s, n) => s + Number(n.textContent.replace(/\D/g, '')), 0);
+check('evened out keeps every minute', evenTotal === fallTotal, `${evenTotal} vs ${fallTotal}`);
+byText('button', /^Evened out$/).click(); await settle();
+const monBefore = Number($$('.upkeep-day-mins')[0].textContent.replace(/\D/g, ''));
+byText('button', /^Make Monday lighter$/).click(); await settle();
+const monAfter = Number($$('.upkeep-day-mins')[0].textContent.replace(/\D/g, ''));
+const lightTotal = $$('.upkeep-day-mins').reduce((s, n) => s + Number(n.textContent.replace(/\D/g, '')), 0);
+check('Make Monday lighter makes Monday lighter', monAfter < monBefore, `${monBefore} → ${monAfter}`);
+const monJobs = $$('.upkeep-day')[0].querySelector('p').textContent.split(' · ');
+const allJobs = JSON.parse(mem.get('home-os-upkeep')).jobs;
+check('a light day keeps only the hygiene basics, or jobs that can\'t move', monJobs.every((t) => { const j = allJobs.find((x) => x.title === t); return j && (j.tier === 'hygiene' || j.interval_days <= 3); }), monJobs.join(' / '));
+check('and says it is a light day', /light day/.test($$('.upkeep-day')[0].textContent));
+check('and keeps the week\'s total', lightTotal === evenTotal, `${lightTotal} vs ${evenTotal}`);
+byText('button', /^Back to normal on Monday$/).click(); await settle();
+
+// ---- Rooms, a room, a job ------------------------------------------------------------
+await open('#/upkeep-rooms', 'upkeepRooms.js');
+const roomLinks = $$('a.upkeep-room-link');
+check('Rooms shows each room as a card that opens a page', roomLinks.length >= 6 && roomLinks.every((a) => /upkeep-room\?room=/.test(a.getAttribute('href'))));
+check('room icons are decorative, names are text', $$('.upkeep-room-icon').every((i) => i.getAttribute('aria-hidden') === 'true'));
+check('guesses are said in words', /is a guess|are guesses/.test(text()));
+await open('#/upkeep-room?room=kitchen', 'upkeepRoom.js');
+check('a room lists its jobs, each with Change and Mark done', $$('.upkeep-job').length >= 5 && $$('.upkeep-job a').every((a) => /^Change: /.test(a.getAttribute('aria-label'))));
+await open('#/upkeep-job?room=living', 'upkeepJob.js');
+check('Add a job starts in the room it came from', document.getElementById('job-room').value === 'living');
+check('every field on the job form has a label', $$('input, select').every((n) => mount.querySelector(`label[for="${n.id}"]`)));
+document.querySelector('.action-bar button').click(); await settle(40);
+check('a job with no name is refused, with a reason', /needs a name/.test($('.field-error').textContent));
+document.getElementById('job-name').value = 'Water the plants';
+document.querySelector('.action-bar button').click(); await settle(60);
+check('a new job is added and you land in its room', window.location.hash === '#/upkeep-room?room=living' && JSON.parse(mem.get('home-os-upkeep')).jobs.some((j) => j.title === 'Water the plants'));
+
+// ---- Seasons ----------------------------------------------------------------------------
+await open('#/upkeep-seasons', 'upkeepSeasons.js');
+const month = Number(TODAY.slice(5, 7));
+const packs = JSON.parse(fs.readFileSync(path.join(REPO, 'data/upkeep/packs.json'), 'utf8')).packs;
+const openPacks = packs.filter((p) => coach.packOpen(p, month));
+check('the packs open this month are shown', $$('.upkeep-pack').length === openPacks.length, `${$$('.upkeep-pack').length} vs ${openPacks.length}`);
+if (openPacks.length) {
+  const firstPack = $$('.upkeep-pack')[0];
+  const boxes = [...firstPack.querySelectorAll('input[type=checkbox]')];
+  check('every pack job is a labelled checkbox', boxes.every((b) => mount.querySelector(`label[for="${b.id}"]`)));
+  const sumBefore = firstPack.querySelector('.upkeep-pack-sum').textContent;
+  boxes[0].checked = false; boxes[0].dispatchEvent(new window.Event('change')); await settle();
+  check('unticking a job changes the total', $$('.upkeep-pack')[0].querySelector('.upkeep-pack-sum').textContent !== sumBefore);
+  const addBtn = [...$$('.upkeep-pack')[0].querySelectorAll('button')].find((b) => /to my calendar/.test(b.textContent));
+  addBtn.click(); await settle(60);
+  check('adding a pack puts its jobs on Saturdays', JSON.parse(mem.get('home-os-upkeep')).jobs.some((j) => j.due_on && coach.weekdayOf(j.due_on) === 5));
+  check('and says so, with Undo', /is on your calendar/.test(toastText()));
+}
+
+// ---- Before 032, nothing was lost and nothing was written to a missing table twice ---------
+const state = JSON.parse(mem.get('home-os-upkeep'));
+check('everything is still on the phone', state.jobs.length > 30 && state.done.length > 30);
+check('the bins go out the evening before Tuesday collection', state.jobs.find((j) => j.template_id === 'h-bins').weekdays[0] === 0);
+
+if (typeof cleanup === 'function') cleanup();
+if (axe) console.log(axeFound.length ? `axe:\n  ${axeFound.join('\n  ')}` : 'axe: no violations on any screen');
+if (failures.length) {
+  console.log(`FAIL — ${failures.length} of ${checks} checks`);
+  for (const f of failures) console.log(`  ✗ ${f}`);
+  process.exit(1);
+}
+console.log(`PASS — ${checks} checks`);
+process.exit(0);

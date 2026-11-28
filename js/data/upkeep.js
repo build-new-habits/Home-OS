@@ -22,6 +22,8 @@
 import { supabase } from '../supabaseClient.js';
 import { attemptWrite, isOffline, withTimeout } from '../lib/net.js';
 import { jobsForHome, setupRecord } from '../lib/choreCoach.js';
+import { listFoods, createFood } from './foods.js';
+import { addItem } from './shopping.js';
 
 const JOBS = 'upkeep_jobs';
 const DONE = 'upkeep_done';
@@ -331,4 +333,31 @@ export function resetSetup() {
   state.setupOn = null;
   writeLocal(state);
   return { ok: true };
+}
+
+// ---- Running low → Shop (Hearth) ---------------------------------------------
+
+/**
+ * Puts cleaning supplies on the shopping list by name. An existing food of
+ * that name is used; otherwise one is made on the Household shelf, so it
+ * lands in the household part of the list.
+ * @returns {{ ok, data: { added: string[], notAdded: string[] } }}
+ */
+export async function addSupplies(names) {
+  const wanted = [...new Set((names || []).map((n) => String(n).trim()).filter(Boolean))];
+  if (!wanted.length) return { ok: true, data: { added: [], notAdded: [] } };
+  const foodsRes = await listFoods();
+  const foods = foodsRes && foodsRes.ok ? foodsRes.data : [];
+  const added = []; const notAdded = [];
+  for (const name of wanted) {
+    let food = foods.find((f) => String(f.name).trim().toLowerCase() === name.toLowerCase());
+    if (!food) {
+      const made = await createFood({ name, category: 'household', source: 'manual' });
+      food = made.ok && !made.queued ? made.data : null;
+    }
+    if (!food || String(food.id).startsWith('pending-')) { notAdded.push(name); continue; }
+    const res = await addItem({ food_id: food.id, unit: 'item', source: 'usual' });
+    (res.ok ? added : notAdded).push(name);
+  }
+  return { ok: true, data: { added, notAdded } };
 }

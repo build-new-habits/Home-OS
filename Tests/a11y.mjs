@@ -833,6 +833,8 @@ const reachable = new Set([
   ...navMod.PANTRY_PAGES.map((i) => i.path),
   ...navMod.MEALS_PAGES.map((i) => i.path),
   ...navMod.PLAN_PAGES.map((i) => i.path),
+  ...(navMod.UPKEEP_PAGES || []).map((i) => i.path),
+  ...(navMod.KITCHEN_NAV_ITEMS || []).map((i) => i.path),
   navMod.PRIMARY_ACTION.path,
   navMod.FIRST_RUN_ACTION.path
 ]);

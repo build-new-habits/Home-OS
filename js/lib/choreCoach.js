@@ -176,13 +176,22 @@ export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20
     .sort((a, b) => {
       const sa = score(a.job, doneToday.has(a.job.id) ? 1 : a.f.value);
       const sb = score(b.job, doneToday.has(b.job.id) ? 1 : b.f.value);
-      return sb - sa || String(a.job.title).localeCompare(String(b.job.title));
+      // Ties: the job that comes round more often matters more for
+      // hygiene (the bathroom before pillowcases), then by name.
+      return sb - sa || (a.job.interval_days || 7) - (b.job.interval_days || 7)
+        || String(a.job.title).localeCompare(String(b.job.title));
     });
   let used = 0;
   const picked = [];
   const pickedIds = new Set();
+  // At most two of the same job a day: four bedrooms' bedding is a day's
+  // worth on its own, and a day of one thing four times isn't a plan.
+  const perTemplate = new Map();
   for (const r of eligible) {
     if (used + r.fit.minutes > minutes) continue;
+    const key = r.job.template_id || r.job.id;
+    if (!doneToday.has(r.job.id) && (perTemplate.get(key) || 0) >= 2) continue;
+    perTemplate.set(key, (perTemplate.get(key) || 0) + 1);
     used += r.fit.minutes;
     pickedIds.add(r.job.id);
     picked.push({ job: r.job, ...r.fit, value: r.f.value, guess: r.f.guess,
@@ -344,8 +353,9 @@ export function jobsForHome(templates, home) {
     for (let k = 1; k <= count; k += 1) {
       const n = count > 1 ? ` ${k}` : '';
       const prefix = when === 'per_bedroom' && count > 1 ? `Bedroom${n}: ` : when === 'per_bathroom' && count > 1 ? `Bathroom${n}: ` : '';
-      out.push({ ...t, template_id: t.id, id: count > 1 ? `${t.id}-${k}` : t.id,
-        title: prefix ? prefix + t.title.charAt(0).toLowerCase() + t.title.slice(1) : t.title });
+      const named = (title) => (prefix ? prefix + title.charAt(0).toLowerCase() + title.slice(1) : title);
+      out.push({ ...t, template_id: t.id, id: count > 1 ? `${t.id}-${k}` : t.id, title: named(t.title),
+        quick: t.quick ? { ...t.quick, title: named(t.quick.title) } : t.quick });
     }
   }
   // Pets: hoovering comes round twice as often.

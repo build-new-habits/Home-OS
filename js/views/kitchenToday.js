@@ -1,4 +1,6 @@
-// js/views/kitchenToday.js — 17 Oct 2026 v14
+// js/views/kitchenToday.js — 28 Nov 2026 v15
+// v15 (Phase 46): an Upkeep card under Things to buy: today's jobs and
+// minutes on a gentle default (low energy, 20 minutes), one tap to Upkeep.
 // v14: a planned meal opens its recipe with the plan entry (&e=), so you can
 // say what you already have from the recipe itself.
 // v13: Plan tomorrow follows your food week.
@@ -69,6 +71,9 @@ import { nutritionBars } from '../components/nutritionBars.js';
 import { openItemSheet } from '../components/itemSheet.js';
 import { dashboardLinks, FIRST_RUN_ACTION } from '../navConfig.js';
 import { getState } from '../lib/store.js';
+import { loadUpkeep } from '../data/upkeep.js';
+import { planDay } from '../lib/choreCoach.js';
+import { todaysChoices } from '../components/upkeepParts.js';
 import { eatenOf, setEaten } from '../data/eaten.js';
 import { repairNutrition, unseenFixes } from '../data/nutritionRepair.js';
 import { looksAhead } from '../lib/foodWeek.js';
@@ -207,6 +212,30 @@ export function render(mountEl) {
   shopText.append(shopTitle, shopHint);
   shopLink.append(shopCount, shopText, el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
   mountEl.appendChild(shopLink);
+
+  // Upkeep (Phase 46): today's jobs, on whatever was chosen in Upkeep today
+  // (low energy and 20 minutes until then). Held in memory, never stored.
+  const upkeepLink = el('a', { class: 'today-shop today-upkeep', href: '#/upkeep' });
+  const upkeepCount = el('span', { class: 'today-shop-count', text: '…' });
+  const upkeepText = el('span', { class: 'today-shop-text' });
+  const upkeepHint = el('span', { class: 'today-shop-hint', text: 'Jobs that fit today' });
+  upkeepText.append(el('span', { class: 'today-shop-title', text: 'Upkeep' }), upkeepHint);
+  upkeepLink.append(upkeepCount, upkeepText, el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
+  mountEl.appendChild(upkeepLink);
+  loadUpkeep().then((res) => {
+    if (controller.signal.aborted) return;
+    const jobs = res.data.jobs;
+    if (!jobs.length) { upkeepCount.textContent = '+'; upkeepHint.textContent = 'Set up your home in a minute'; return; }
+    const day = todayIso();
+    const c = todaysChoices(day);
+    if (c.off) { upkeepCount.textContent = '0'; upkeepHint.textContent = 'Today’s off. Nothing piles up'; return; }
+    const plan = planDay(jobs, res.data.done, { todayIso: day, energy: c.energy, minutes: c.minutes, gentle: c.gentle });
+    const left = plan.picked.filter((p) => !p.done);
+    upkeepCount.textContent = String(left.length);
+    upkeepHint.textContent = left.length
+      ? `${left.length === 1 ? 'job' : 'jobs'} · ${left.reduce((s, p) => s + p.minutes, 0)} min`
+      : (plan.picked.length ? 'That’s today done' : 'Nothing needs doing today');
+  });
 
   mountEl.appendChild(el('h2', { class: 'today-more-h', text: 'Everything else' }));
   const links = el('ul', { class: 'hub-list' });
