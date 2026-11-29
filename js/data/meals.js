@@ -1,4 +1,5 @@
-// js/data/meals.js — 29 Nov 2026 v12
+// js/data/meals.js — 29 Nov 2026 v13
+// v13: listMeals leaves out Going out (data/goingOut.js): it's on the plan, not a recipe.
 // v12: listIngredients reads display_text, so a recipe can tell an unmeasured
 // ingredient ("raita, to serve", stored as 1 item) from a real 1 item.
 // v11: ingredient inserts send display_text and sort_order (schema revision 26).
@@ -51,6 +52,7 @@
 // clearly in the UI; never fail silently").
 
 import { supabase } from '../supabaseClient.js';
+import { isGoingOut } from './goingOut.js';
 import { readAll } from '../lib/readAll.js';
 import { ingredientLine } from '../lib/units.js';
 
@@ -133,7 +135,7 @@ export async function listMeals() {
     .select('*')
     .order('name', { ascending: true });
   if (error) return { ok: false, error };
-  return { ok: true, data };
+  return { ok: true, data: (data || []).filter((m) => !isGoingOut(m)) };
 }
 
 /**

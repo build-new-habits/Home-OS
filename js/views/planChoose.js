@@ -1,4 +1,5 @@
-// js/views/planChoose.js — 26 Nov 2026 v3
+// js/views/planChoose.js — 29 Nov 2026 v4
+// v4: a week further ahead says so ("in 3 weeks").
 // v3: Free chooses dinners for this week; anything else shows the Hearth card (Phase 36a).
 // v3: future plans ask the same question, so they use the same screen.
 // v2: the answer goes back to the page that asked the question.
@@ -63,7 +64,8 @@ export function render(mountEl) {
   const context = el('p', { class: 'choose-context' });
   const dayLabel = DAY_LABELS[draft.day];
   const slotLabel = SLOT_LABELS[draft.slot];
-  const weekLabel = WEEK_LABELS[draft.origin] || '';
+  const aheadN = /^ahead-(\d+)$/.exec(String(draft.origin || ''));
+  const weekLabel = aheadN ? ` in ${aheadN[1]} weeks` : (WEEK_LABELS[draft.origin] || '');
   // A future plan has no day and no meal time — it has a name. Saying "pick
   // something to add to the week" there would be describing a different
   // errand back at the person who just started this one.
@@ -103,7 +105,7 @@ export function render(mountEl) {
   loadHearth().then(() => {
     if (destroyed || isHearth()) return;
     const otherMeal = draft.slot && draft.slot !== 'dinner';
-    const ahead = draft.origin === 'next' || draft.origin === 'future';
+    const ahead = draft.origin === 'next' || draft.origin === 'future' || /^ahead-/.test(String(draft.origin || ''));
     if (otherMeal || ahead) {
       showHearthCard(ahead ? 'planAhead' : 'planSlots').then(() => {
         if (!destroyed) window.location.hash = `#/${returnPath || 'plan-this-week'}`;

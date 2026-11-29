@@ -416,6 +416,25 @@ if (axe) console.log(axeFound.length ? `axe:\n  ${axeFound.join('\n  ')}` : 'axe
   check('days say their date', week.dayMonth('2026-12-25') === '25 Dec');
 }
 
+// ---- Planning weeks ahead on the meal plan (29 Nov 2026) ----
+{
+  const fut = await imp('js/views/planFuture.js');
+  const wk = fut.weeksAhead(new Date(2026, 10, 29), 8);
+  check('twelve weeks list from this week', wk[0].title.startsWith('This week') && wk[1].title.startsWith('Next week'));
+  check('the week with 25 December says Christmas', wk.some((w) => /Christmas/.test(w.title)), wk.map((w) => w.title).join(' | '));
+  check('the week with 1 January says New Year', wk.some((w) => /New Year’s Day/.test(w.title)));
+  const kp = await imp('js/views/kitchenPlan.js');
+  check('week addresses', kp.weekHref(0) === '#/plan-this-week?week=this' && kp.weekHref(1) === '#/plan-next-week' && kp.weekHref(4) === '#/plan-next-week?w=4');
+  check('week titles', kp.weekTitle(3) === 'In 3 weeks');
+  const pd = await imp('js/lib/planDraft.js');
+  check('a meal chosen for a week ahead returns to that week', pd.returnPathFor({ origin: 'ahead-4' }) === 'plan-next-week?w=4');
+  check('and nothing else gets through', pd.returnPathFor({ origin: 'ahead-x' }) === 'plan-this-week' && pd.returnPathFor({ origin: 'ahead-99' }) === 'plan-this-week');
+  const go = await imp('js/data/goingOut.js');
+  check('Going out, with and without a place', go.goingOutName('') === 'Going out' && go.goingOutName(' Nando’s ') === 'Going out · Nando’s');
+  check('Going out is known by name, and a recipe is not', go.isGoingOut('Going out · Nando’s') && go.isGoingOut({ name: 'Going out' }) && !go.isGoingOut('Going outdoors stew'));
+  check('the place comes back', go.placeOf('Going out · Nando’s') === 'Nando’s');
+}
+
 if (failures.length) {
   console.log(`FAIL — ${failures.length} of ${checks} checks`);
   for (const f of failures) console.log(`  ✗ ${f}`);

@@ -21,7 +21,7 @@ import { loadHearth, isHearth, FREE_LIMITS } from '../data/hearth.js';
 export const ROWS = [
   ['Plan', 'Dinners, this week', 'All meals, any week ahead, repeat a week'],
   ['Week Shaper', '—', 'Your rules and the week’s events: five ideas a day, or one picked from your pantry'],
-  ['Shopping list', 'One list from the plan', 'Groceries, Household and Toiletries; favourites and regulars; built for you each week; shared live'],
+  ['Shopping list', 'One list from the plan', 'Groceries, Household and Toiletries; favourites and usuals; built for you each week; shared live'],
   ['Pantry', `A simple list, up to ${FREE_LIMITS.pantryItems} things`, 'Everything, with use-by dates, filled from your shopping'],
   ['Your recipes', `Up to ${FREE_LIMITS.recipes}`, 'As many as you like'],
   ['Import', `${FREE_LIMITS.importsPerMonth} a month, from a link or a caption`, 'As many as you like, plus Instagram, TikTok and cookbook photos'],

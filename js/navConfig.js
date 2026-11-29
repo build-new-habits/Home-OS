@@ -1,4 +1,5 @@
-// js/navConfig.js — 28 Nov 2026 v17
+// js/navConfig.js — 29 Nov 2026 v18
+// v18: Kitchen hub: Future plans in place of Things you buy (now on Shopping).
 // v17: Kitchen in the bar, where Meals was. The Kitchen's Meals card now
 // opens the Meals hub, so My meals, the library and Help me choose stay one
 // tap from it. Graeme, 28 Nov 2026.
@@ -190,7 +191,10 @@ export const KITCHEN_PAGES = [
   // than the burial this replaces.
   { path: 'library', title: 'Community library', blurb: 'Recipes that come with the app, ready to cook.' },
   { path: 'pantry', title: 'Pantry', blurb: 'What is in your cupboards.' },
-  { path: 'foods', title: 'Things you buy', blurb: 'Food and everything else that ends up in the trolley.' }
+  // 29 Nov 2026 (Graeme): Future plans takes Things you buy's place here —
+  // weeks ahead, Christmas, and ideas with no date. Things you buy moved to
+  // the Shopping page, beside the list it feeds.
+  { path: 'plan-future', title: 'Future plans', blurb: 'Weeks ahead, Christmas, and ideas with no date yet.' }
 ];
 
 /**

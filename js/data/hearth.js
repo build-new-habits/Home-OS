@@ -51,7 +51,7 @@ export const WHAT_HEARTH_ADDS = {
   planAhead: 'Hearth plans any week ahead, and can repeat a week you liked.',
   planSlots: 'Hearth plans breakfasts, lunches, snacks and drinks as well as dinners.',
   weekShaper: 'Hearth shapes your week from your rules: fish and veggie nights, a match or the gym, what suits everyone, and what is in the pantry.',
-  favourites: 'Hearth keeps your favourites and regulars, splits Groceries, Household and Toiletries, and builds your list each week.',
+  favourites: 'Hearth keeps your favourites and usuals, splits Groceries, Household and Toiletries, and builds your list each week.',
   menus: 'Hearth adds a whole menu to your meals in one tap, drinks included, ready to plan and shop for.',
   upkeepSeasons: 'Hearth adds seasonal jobs to your calendar in one tap, spread over Saturdays so no weekend gets heavy.',
   upkeepWeek: 'Hearth fits your week to the time you have each day, evens it out so no day gets heavy, and makes any day lighter when you need it.',

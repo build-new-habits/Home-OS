@@ -1,4 +1,5 @@
-/* css/components.css — 29 Nov 2026 v114 */
+/* css/components.css — 29 Nov 2026 v115 */
+/* v115: dates on the plan, Going out, Favourites and usuals on Shop, weeks ahead. */
 /* v114: Add a ready meal. */
 /* v113: Upkeep week navigation, dated days, occasion planning. */
 /* v112: Upkeep week planning — time each day, over, ideas, season soon. */
@@ -5400,3 +5401,15 @@ body.sheet-open {
 .upkeep-step-edit .field-hint.is-over { color: var(--color-text); font-weight: 700; }
 .upkeep-steps-link { margin-top: var(--space-4); }
 @media (prefers-reduced-motion: reduce) { .upkeep-daybar span { transition: none; } }
+
+/* 29 Nov 2026: plan any week, Going out, Favourites and usuals, weeks ahead. */
+.plan-day-date { display: block; font-size: var(--text-xs); font-weight: 400; }
+.plan-going-out { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+.plan-week-switch { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.shop-quick { margin: var(--space-4) 0; }
+.shop-quick h2 { margin-bottom: var(--space-2); }
+.shop-quick-fold { margin-bottom: var(--space-2); }
+.shop-quick-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--tap-min); }
+.shop-quick-name { flex: 1; }
+.future-weeks { margin: var(--space-4) 0; }
+.future-week-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
