@@ -1,4 +1,6 @@
-// js/views/mealsHome.js — 27 Nov 2026 v4
+// js/views/mealsHome.js — 29 Nov 2026 v5
+// v5: Import a recipe at the top, under the heading (Graeme, 29 Nov 2026),
+// not in the bar at the bottom.
 // v4: Seasons and occasions in place of Christmas menus, saying what is in season (Phase 40).
 // v3: Help me choose, first of the places: a few taps narrow 600 recipes (Phase 39).
 // v2: Christmas menus, a third place beside My meals and the library (Phase 38).
@@ -17,7 +19,6 @@
 // Make a plate sit beside it as ordinary buttons.
 
 import { el } from '../lib/dom.js';
-import { createActionBar } from '../components/actionBar.js';
 import { listMeals } from '../data/meals.js';
 import { listLocal } from '../data/localRecipes.js';
 import { inSeasonWords } from '../data/menus.js';
@@ -62,6 +63,7 @@ export function render(mountEl) {
   let destroyed = false;
 
   mountEl.appendChild(el('h1', { text: 'Meals' }));
+  mountEl.appendChild(el('a', { class: 'btn btn-primary btn-block meals-top-action', href: '#/recipe-import', text: 'Import a recipe' }));
 
   const places = el('ul', { class: 'hub-list meals-home__places' });
   const coach = hubLink('#/meal-coach', 'Help me choose', 'A few taps, and the recipes that fit: what it is for, how long, what you feel like.');
@@ -85,8 +87,6 @@ export function render(mountEl) {
   recentBody.appendChild(el('p', { class: 'field-hint', text: 'Looking…' }));
   recent.appendChild(recentBody);
   mountEl.appendChild(recent);
-
-  mountEl.appendChild(createActionBar({ label: 'Import a recipe', href: '#/recipe-import', signal }).element);
 
   (async () => {
     const result = await listMeals().catch(() => ({ ok: false }));

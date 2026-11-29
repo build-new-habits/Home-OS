@@ -1,4 +1,5 @@
-// service-worker.js — 29 Nov 2026 v152
+// service-worker.js — 29 Nov 2026 v153
+// v153: saved recipes tidied once (data/recipeRepair.js v1, new); Import a recipe at the top of Meals and My meals (views/mealsHome.js v5, views/meals.js v35). Shell v200.
 // v152: every recipe amount says what it is of (views/recipe.js v20, data/ownRecipe.js v7, data/meals.js v12, data/plannedIngredients.js v2). Shell v199.
 // v151: Hearth price £3.99 / £34.99 and an Upkeep row (views/hearth.js v2, data/hearth.js v4). Shell v198.
 // v150: text size (data/settings.js v10, views/settings.js v24, app.js v8, tokens.css v4); Kitchen in the bar where Meals was (navConfig.js v17, views/kitchen.js v5). Shell v197.
@@ -296,7 +297,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v199';
+const CACHE_NAME = 'home-os-shell-v200';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -366,9 +367,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=199',
-  './css/base.css?v=199',
-  './css/components.css?v=199',
+  './css/tokens.css?v=200',
+  './css/base.css?v=200',
+  './css/components.css?v=200',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',
@@ -457,6 +458,7 @@ const SHELL_FILES = [
   './js/views/recipeEditor.js',
   './js/components/leftoverSheet.js',
   './js/data/ownRecipe.js',
+  './js/data/recipeRepair.js',
   './js/data/courses.js',
   './js/data/localRecipes.js',
   './js/data/recipeImages.js',

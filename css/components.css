@@ -1,4 +1,5 @@
-/* css/components.css — 28 Nov 2026 v109 */
+/* css/components.css — 29 Nov 2026 v110 */
+/* v110: Import a recipe and Write your own at the top of Meals and My meals. */
 /* v109: Upkeep kitchen links card and the steps editor (Phase 46b). */
 /* v108: Upkeep — tabs, freshness bars, jobs, the guide, packs (Phase 46). */
 /* v107: Help me choose — the coach line, questions and counts (Phase 39). */
@@ -5139,6 +5140,10 @@ body.sheet-open {
 .check-ing .btn { flex: 0 0 auto; min-height: var(--tap-min); }
 .check-steps { margin: 0; }
 .meals-home__places { margin-bottom: var(--space-4); }
+/* 29 Nov 2026: the ways in, above the lists. Full width, 44px+ targets from .btn. */
+.meals-top { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-4); }
+.meals-top-action { margin-bottom: var(--space-3); }
+.meals-top .meals-top-action { margin-bottom: 0; }
 .meals-home__recent h2 { margin: var(--space-4) 0 var(--space-2); }
 
 /* ---- Shopping list: Where it goes / Aisle order (Phase 35) ----------------- */
