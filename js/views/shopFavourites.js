@@ -1,4 +1,5 @@
-// js/views/shopFavourites.js — 27 Nov 2026 v1
+// js/views/shopFavourites.js — 29 Nov 2026 v2
+// v2: regulars are called Usuals (Graeme, 29 Nov 2026).
 // Phase 36b (Hearth). "Favourites and regulars" (#/shop-favourites).
 //
 // Three things on one page, each in its own section with its own heading:
@@ -30,7 +31,7 @@ export function render(mountEl) {
   let destroyed = false;
 
   mountEl.appendChild(el('a', { class: 'back-link', href: '#/shopping', text: 'Shopping list' }));
-  mountEl.appendChild(el('h1', { text: 'Favourites and regulars' }));
+  mountEl.appendChild(el('h1', { text: 'Favourites and usuals' }));
   const status = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
   const body = el('div', { class: 'favs' });
   body.appendChild(el('p', { class: 'field-hint', text: 'Getting your favourites…' }));
@@ -44,7 +45,7 @@ export function render(mountEl) {
     if (destroyed) return;
     if (!isHearth()) {
       body.replaceChildren(
-        el('p', { text: `Favourites, regulars and a list built for you each week come with Hearth. ${WHAT_HEARTH_ADDS.pantry}` }),
+        el('p', { text: `Favourites, usuals and a list built for you each week come with Hearth. ${WHAT_HEARTH_ADDS.pantry}` }),
         el('a', { class: 'btn btn-primary', href: '#/hearth', text: 'See Hearth' })
       );
       return;
@@ -198,7 +199,7 @@ export function render(mountEl) {
     section.appendChild(el('h2', { id: 'favs-week-h', text: 'Your weekly list' }));
     section.appendChild(el('p', {
       class: 'field-hint',
-      text: 'Built from your plan, with your regulars, the first time you open the list after this time. Nothing goes on twice.'
+      text: 'Built from your plan, with your usuals, the first time you open the list after this time. Nothing goes on twice.'
     }));
     const onWrap = el('div', { class: 'checkbox-row' });
     const on = el('input', { type: 'checkbox', id: 'week-build-on' });
@@ -232,7 +233,7 @@ export function render(mountEl) {
       now.textContent = 'Build it now';
       const words = !result.ok
         ? 'The plan could not be read. Check your connection and try again.'
-        : `${result.fromPlan} from your plan and ${result.regulars.length} regular${result.regulars.length === 1 ? '' : 's'} on the list.`;
+        : `${result.fromPlan} from your plan and ${result.regulars.length} usual${result.regulars.length === 1 ? '' : 's'} on the list.`;
       say(words);
       showToast(words);
     }, { signal });

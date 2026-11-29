@@ -1,4 +1,8 @@
-// js/views/kitchenShop.js — 28 Nov 2026 v11
+// js/views/kitchenShop.js — 29 Nov 2026 v12
+// v12 (Graeme, 29 Nov 2026: "In shopping we need to add Favourites and
+// Usuals"): both at the top of the list, one tap to add each (Hearth, as
+// favourites already were); "regulars" are called Usuals. Things you buy
+// moved here from the Kitchen hub, where Future plans takes its place.
 // v11 (Phase 46): Pantry left the bottom bar for Upkeep, so "What we have"
 // is the first card here, one tap from the list it feeds.
 // v10 (Phase 36b, Hearth): Groceries, Household and Toiletries as three
@@ -64,7 +68,7 @@ import { showToast } from '../components/toast.js';
 import { arrange, readSort, saveSort, SORTS } from '../lib/shopSections.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { showHearthCard } from '../components/hearthCard.js';
-import { LISTS, listOf, readBuild, buildDue, runWeeklyBuild } from '../data/favourites.js';
+import { LISTS, listOf, readBuild, buildDue, runWeeklyBuild, listFavourites, addFavouriteToList } from '../data/favourites.js';
 
 const REFRESH_MS = 20000;
 
@@ -221,6 +225,11 @@ export function render(mountEl) {
   pantryCard.append(pantryText, el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
   mountEl.appendChild(pantryCard);
 
+  // v12: Favourites and Usuals, one tap each, above the list they feed.
+  const quick = el('section', { class: 'shop-quick', 'aria-labelledby': 'shop-quick-h' });
+  mountEl.appendChild(quick);
+  let favourites = null; // null until read; [] when there are none
+
   const status = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
   mountEl.appendChild(status);
 
@@ -246,7 +255,9 @@ export function render(mountEl) {
   const doneBtn = el('button', { type: 'button', class: 'btn btn-primary btn-block', text: 'Done shopping' });
   const addLink = el('a', { class: 'btn btn-block', href: '#/shopping-add', text: 'Add something to the list' });
   // Phase 36b: favourites, regulars and the weekly list (Hearth).
-  const favLink = el('a', { class: 'btn btn-block', href: '#/shop-favourites', text: 'Favourites and regulars' });
+  const favLink = el('a', { class: 'btn btn-block', href: '#/shop-favourites', text: 'Change favourites and usuals' });
+  // v12: Things you buy lives with the list now.
+  const foodsLink = el('a', { class: 'btn btn-block', href: '#/foods', text: 'Things you buy' });
   favLink.addEventListener('click', (event) => {
     if (isHearth()) return;
     event.preventDefault();
@@ -350,7 +361,7 @@ export function render(mountEl) {
     fromPlanBtn.focus();
   }, { signal });
 
-  actions.append(doneBtn, allBtn, fromPlanBtn, favLink, shareBtn, addLink, clearBtn);
+  actions.append(doneBtn, allBtn, fromPlanBtn, favLink, foodsLink, shareBtn, addLink, clearBtn);
   mountEl.appendChild(actions);
 
   const buildLink = el('p', { class: 'shop-build' });
@@ -359,7 +370,58 @@ export function render(mountEl) {
   mountEl.appendChild(buildLink);
 
   // ------------------------------------------------------------- paint
+  /** v12: Favourites and Usuals, each with Add. Hearth; Free sees one line. */
+  function paintQuick() {
+    quick.replaceChildren(el('h2', { id: 'shop-quick-h', text: 'Favourites and usuals' }));
+    if (!isHearth()) {
+      const b = el('button', { type: 'button', class: 'btn btn-block', text: 'About favourites and usuals' });
+      b.addEventListener('click', () => showHearthCard('favourites'), { signal });
+      quick.append(el('p', { class: 'field-hint', text: 'Keep the things you buy often one tap away. Part of Hearth.' }), b);
+      return;
+    }
+    if (favourites === null) { quick.appendChild(el('p', { class: 'field-hint', text: 'Loading…' })); return; }
+    if (!favourites.length) {
+      quick.append(el('p', { class: 'field-hint', text: 'None yet. Star things in Things you buy, or add them here.' }),
+        el('a', { class: 'btn btn-block', href: '#/shop-favourites', text: 'Add favourites and usuals' }));
+      return;
+    }
+    const groups = [
+      ['shop-usuals', 'Usuals', favourites.filter((f) => f.every)],
+      ['shop-favs', 'Favourites', favourites.filter((f) => !f.every)]
+    ];
+    for (const [id, title, list] of groups) {
+      if (!list.length) continue;
+      const fold = el('details', { class: 'shop-fold shop-quick-fold' });
+      fold.open = id === 'shop-usuals';
+      fold.appendChild(el('summary', { text: `${title} · ${list.length}` }));
+      const ul = el('ul', { class: 'shop-fold-list' });
+      for (const fav of list) {
+        const nm = (fav.foods && fav.foods.name) || 'Something';
+        const onList = items.some((i) => i.food_id === fav.food_id && i.status === 'needed');
+        const li = el('li', { class: 'shop-quick-row' });
+        li.appendChild(el('span', { class: 'shop-quick-name', text: nm }));
+        const b = el('button', { type: 'button', class: 'btn btn-small', text: onList ? 'On the list' : 'Add',
+          'aria-label': onList ? `${nm} is on the list` : `Add ${nm} to the list` });
+        b.disabled = onList;
+        b.addEventListener('click', async () => {
+          b.disabled = true;
+          const out = await addFavouriteToList(fav, items);
+          if (destroyed) return;
+          if (!out.ok) { b.disabled = false; showToast(`${nm} didn’t go on. Try again.`); return; }
+          showToast(`${nm} is on the list.`);
+          await load();
+        }, { signal });
+        li.appendChild(b);
+        ul.appendChild(li);
+      }
+      fold.appendChild(ul);
+      quick.appendChild(fold);
+    }
+    quick.appendChild(el('a', { class: 'btn btn-quiet', href: '#/shop-favourites', text: 'Change favourites and usuals' }));
+  }
+
   function paint() {
+    paintQuick();
     const needed = items.filter((i) => i.status === 'needed');
     const bought = items.filter((i) => i.status === 'bought');
     const have = items.filter((i) => i.status === 'have');
@@ -612,6 +674,11 @@ export function render(mountEl) {
       return;
     }
     items = result.data || [];
+    if (isHearth()) {
+      const favs = await listFavourites().catch(() => ({ ok: false }));
+      if (destroyed) return;
+      favourites = favs.ok ? favs.data : [];
+    }
     const stock = await listStock();
     if (destroyed) return;
     if (stock.ok) {
@@ -644,7 +711,7 @@ export function render(mountEl) {
       const built = await runWeeklyBuild();
       if (destroyed) return;
       if (built.ok) {
-        const words = `Your weekly list is ready: ${built.fromPlan} from your plan and ${built.regulars.length} regular${built.regulars.length === 1 ? '' : 's'}.`;
+        const words = `Your weekly list is ready: ${built.fromPlan} from your plan and ${built.regulars.length} usual${built.regulars.length === 1 ? '' : 's'}.`;
         showToast(words);
         status.textContent = words;
       }

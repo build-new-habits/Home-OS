@@ -1,4 +1,5 @@
-// js/lib/planDraft.js — 10 Sep 2026 v2
+// js/lib/planDraft.js — 29 Nov 2026 v3
+// v3: a week further ahead (origin 'ahead-N', 2 to 52) returns to that week.
 // v3: future plans borrow the chooser too.
 // v2: the draft carries which page it has to come back to.
 //
@@ -49,6 +50,9 @@ export const PLAN_RETURN_PAGES = {
  * with the choice intact — not landing somewhere that cannot accept it.
  */
 export function returnPathFor(draft) {
+  // v3: still a whitelist — only a number of weeks, never a free string.
+  const ahead = /^ahead-(\d{1,2})$/.exec(String((draft && draft.origin) || ''));
+  if (ahead && Number(ahead[1]) >= 2 && Number(ahead[1]) <= 52) return `plan-next-week?w=${Number(ahead[1])}`;
   return PLAN_RETURN_PAGES[draft && draft.origin] || PLAN_RETURN_PAGES.week;
 }
 

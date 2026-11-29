@@ -1,4 +1,9 @@
-// js/views/planFuture.js — 26 Nov 2026 v3
+// js/views/planFuture.js — 29 Nov 2026 v4
+// v4 (Graeme, 29 Nov 2026: "Future plans isn't a one day thing. I want to
+// plan the future weeks"): Plan a week ahead first — the next twelve weeks
+// with their dates, Christmas and New Year marked, each opening that week
+// on the plan, where recipes, ready meals and Going out all go. The ideas
+// with no date yet follow.
 // v3: weeks ahead are Hearth's; Free sees what Hearth adds (Phase 36a).
 // v2: recipes can be attached, so recipe_refs is no longer a column nobody
 //     can reach.
@@ -36,6 +41,31 @@ import {
 import { listMeals } from '../data/meals.js';
 import { readDraft, writeDraft, clearDraft } from '../lib/planDraft.js';
 import { navigate } from '../router.js';
+import { foodWeekDays } from '../lib/foodWeek.js';
+import { weekHref } from './kitchenPlan.js';
+
+/**
+ * The next weeks of YOUR food week, with dates and anything special in them.
+ * Pure apart from the start day setting.
+ * @returns {{ offset: number, title: string, range: string }[]}
+ */
+export function weeksAhead(now = new Date(), count = 12) {
+  const out = [];
+  for (let offset = 0; offset < count; offset += 1) {
+    const days = foodWeekDays(now, offset);
+    const fmt = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    const marks = [];
+    for (const d of days) {
+      const md = `${d.date.getMonth() + 1}-${d.date.getDate()}`;
+      if (md === '12-25') marks.push('Christmas');
+      if (md === '12-31') marks.push('New Year’s Eve');
+      if (md === '1-1') marks.push('New Year’s Day');
+    }
+    const title = offset === 0 ? 'This week' : offset === 1 ? 'Next week' : `In ${offset} weeks`;
+    out.push({ offset, title: marks.length ? `${title} · ${marks.join(', ')}` : title, range: `${fmt(days[0].date)} to ${fmt(days[6].date)}` });
+  }
+  return out;
+}
 
 function renderFuture(mountEl) {
   let destroyed = false;
@@ -57,6 +87,31 @@ function renderFuture(mountEl) {
   mountEl.appendChild(el('a', {
     class: 'btn btn-quiet', href: '#/meal-plan', text: 'Back to the plan'
   }));
+
+  // ---- v4: the weeks ahead, by date ---------------------------------------
+  const weeks = el('section', { class: 'card future-weeks', 'aria-labelledby': 'future-weeks-h' });
+  weeks.appendChild(el('h2', { id: 'future-weeks-h', text: 'Plan a week ahead' }));
+  weeks.appendChild(el('p', { class: 'field-hint', text: 'Recipes, ready meals and going out, on the days they’re for.' }));
+  const ul = el('ul', { class: 'future-week-list' });
+  for (const w of weeksAhead(new Date(), 12)) {
+    const li = el('li');
+    const a = el('a', { class: 'hub-link', href: weekHref(w.offset) });
+    const text = el('span', { class: 'hub-text' });
+    text.append(el('span', { class: 'hub-title', text: w.title }), el('span', { class: 'hub-blurb', text: w.range }));
+    a.append(text, el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
+    if (w.offset >= 1) {
+      a.addEventListener('click', (event) => {
+        if (isHearth()) return;
+        event.preventDefault();
+        showToast(`Free plans this week. ${WHAT_HEARTH_ADDS.planAhead}`);
+      }, { signal });
+    }
+    li.appendChild(a);
+    ul.appendChild(li);
+  }
+  weeks.appendChild(ul);
+  mountEl.appendChild(weeks);
+  mountEl.appendChild(el('h2', { text: 'Ideas with no date yet' }));
 
   // ---- The list ---------------------------------------------------------
   const list = el('ul', { class: 'hub-list' });

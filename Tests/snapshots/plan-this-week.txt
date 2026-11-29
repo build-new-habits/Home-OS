@@ -2,7 +2,7 @@ header.plan-header
   h1.plan-title"This week"
   p.plan-range
   p.plan-week-switch
-    a"Next week"
+    a.btn.btn-small"Later week ›"
   p.plan-week-start
     a"Change the day"
 p.visually-hidden[role=status]
@@ -18,24 +18,31 @@ div.plan-board-wrap
         td.plan-corner
         th[scope=col]
           span.plan-day-short
+          span.plan-day-date
           span.visually-hidden
         th[scope=col]
           span.plan-day-short
+          span.plan-day-date
           span.visually-hidden
         th[scope=col]
           span.plan-day-short
+          span.plan-day-date
           span.visually-hidden
         th[scope=col]
           span.plan-day-short
+          span.plan-day-date
           span.visually-hidden
         th[scope=col]
           span.plan-day-short
+          span.plan-day-date
           span.visually-hidden
         th[scope=col]
           span.plan-day-short
+          span.plan-day-date
           span.visually-hidden
         th[scope=col]
           span.plan-day-short
+          span.plan-day-date
           span.visually-hidden
     tbody
       tr
@@ -164,6 +171,12 @@ section.plan-detail
     h2"<day> dinner"
     button.btn[type=button]"Choose"
   p.plan-detail-open
+  div.plan-going-out
+    div.field
+      label"Going out? Where (optional)"
+      input[type=text]
+      p.field-hint
+    button.btn.btn-block[type=button]"Plan going out"
 div.plan-actions
   a.btn.btn-block"Shape my week"
   button.btn.btn-block[type=button]"Fill the week for me"

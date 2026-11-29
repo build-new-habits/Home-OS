@@ -1,4 +1,10 @@
-// js/views/kitchenPlan.js — 27 Nov 2026 v16
+// js/views/kitchenPlan.js — 29 Nov 2026 v17
+// v17 (Graeme, 29 Nov 2026: "I want to plan the future weeks, so 19th, 20th
+// ... 31st December, 1st, 2nd, 3rd, 4th January"): any week, up to a year
+// ahead — Earlier and Later move between them (weeks after next are Hearth,
+// as next week already was); every day says its date; and Going out can be
+// planned for any meal (data/goingOut.js). The shopping list is built from
+// this week or next only: a week further off gets its turn nearer the time.
 // v16: Shape my week (Phase 37, Hearth) beside Fill the week for me.
 // v15: Free plans dinners: other meals show the Hearth card (Phase 36a).
 // v14: a planned meal opens its recipe with the plan entry (&e=), so you can
@@ -48,7 +54,7 @@
 
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { showHearthCard } from '../components/hearthCard.js';
-import { el } from '../lib/dom.js';
+import { el, field } from '../lib/dom.js';
 import {
   listPlan, addPlanEntry, removePlanEntry, servesFor, DAYS, SLOTS,
   isLeftover, leftoversReady
@@ -77,6 +83,7 @@ import { listStock, useSoon } from '../data/pantry.js';
 import { DIETARY_TAGS } from '../data/household.js';
 import { listDrinks, tallyText, drinkNutritionItems } from '../data/drinks.js';
 import { drinksQuickAdd } from '../components/drinksQuickAdd.js';
+import { goingOutMeal, isGoingOut } from '../data/goingOut.js';
 
 const JS_DAY = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 // The board's rows: the meal slots, then drinks (kept on this phone, not in
@@ -140,6 +147,24 @@ export function proposeFills(entries, meals, fromDayIndex = 0) {
  * @param {HTMLElement} mountEl
  * @param {{ week: 'this' | 'next' }} opts
  */
+/** v17: how far ahead the plan goes. */
+export const MAX_AHEAD = 52;
+
+/** "This week", "Next week", "In 3 weeks". Pure. */
+export function weekTitle(offset) {
+  return offset === 0 ? 'This week' : offset === 1 ? 'Next week' : `In ${offset} weeks`;
+}
+
+/** The address of a week on the plan. Pure. */
+export function weekHref(offset) {
+  return offset <= 0 ? '#/plan-this-week?week=this' : offset === 1 ? '#/plan-next-week' : `#/plan-next-week?w=${offset}`;
+}
+
+/** "21 December". Pure. */
+export function dayMonthWords(date) {
+  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+}
+
 export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
   loadHearth(); // Phase 36a: known before anything is tapped
   const controller = new AbortController();
@@ -150,11 +175,13 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
   // chose, which can cross two calendar weeks. Within seven days each day
   // value is unique, so the board still keys its cells by day; writes and
   // drinks use that day's own calendar Monday.
-  const days = foodWeekDays(new Date(), week === 'next' ? 1 : 0);
+  // v17: week is 'this', 'next' or a number of weeks ahead.
+  const offset = typeof week === 'number' ? Math.max(0, Math.min(MAX_AHEAD, week)) : (week === 'next' ? 1 : 0);
+  const days = foodWeekDays(new Date(), offset);
   const weekStartFor = (day) => (days.find((d) => d.value === day) || days[0]).weekStart;
   const weekStart = days[0].weekStart;
-  const origin = week === 'next' ? 'next' : 'week';
-  const todayValue = week === 'this' ? JS_DAY[new Date().getDay()] : null;
+  const origin = offset === 0 ? 'week' : offset === 1 ? 'next' : `ahead-${offset}`;
+  const todayValue = offset === 0 ? JS_DAY[new Date().getDay()] : null;
 
   let entries = [];
   let meals = [];
@@ -166,12 +193,12 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
 
   // ---------------------------------------------------------------- shell
   const header = el('header', { class: 'plan-header' });
-  header.appendChild(el('h1', { class: 'plan-title', text: week === 'next' ? 'Next week' : 'This week' }));
+  header.appendChild(el('h1', { class: 'plan-title', text: weekTitle(offset) }));
   header.appendChild(el('p', { class: 'plan-range', text: foodWeekLabel(days) }));
   const weekNav = el('p', { class: 'plan-week-switch' });
-  weekNav.appendChild(week === 'next'
-    ? el('a', { href: '#/plan-this-week?week=this', text: 'This week' })
-    : el('a', { href: '#/plan-next-week', text: 'Next week' }));
+  // v17: Earlier and Later, a week at a time, as far as a year ahead.
+  if (offset > 0) weekNav.appendChild(el('a', { class: 'btn btn-small', href: weekHref(offset - 1), text: '‹ Earlier week' }));
+  if (offset < MAX_AHEAD) weekNav.appendChild(el('a', { class: 'btn btn-small', href: weekHref(offset + 1), text: 'Later week ›' }));
   header.appendChild(weekNav);
   // v12: say which day the week starts, and where to change it.
   const startNote = el('p', { class: 'plan-week-start' });
@@ -247,13 +274,20 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
   const shopBtn = el('button', { type: 'button', class: 'btn btn-primary btn-block', text: 'Update shopping list' });
   const fillBtn = el('button', { type: 'button', class: 'btn btn-block', text: 'Fill the week for me', 'aria-haspopup': 'dialog' });
   // v16: Shape my week. Free sees what Hearth adds, once, on a tap.
-  const shapeLink = el('a', { class: 'btn btn-block', href: `#/week-shaper?week=${week === 'next' ? 'next' : 'this'}`, text: 'Shape my week' });
+  const shapeLink = el('a', { class: 'btn btn-block', href: `#/week-shaper?week=${offset >= 1 ? 'next' : 'this'}`, text: 'Shape my week' });
   shapeLink.addEventListener('click', (event) => {
     if (isHearth()) return;
     event.preventDefault();
     showHearthCard('weekShaper');
   }, { signal });
   actions.append(shapeLink, fillBtn, shopBtn);
+  // v17: a week after next: no list yet, and no Shape my week (it shapes this
+  // week or next). Said, not hidden without a word.
+  if (offset >= 2) {
+    shapeLink.remove();
+    shopBtn.remove();
+    actions.appendChild(el('p', { class: 'field-hint', text: 'The shopping list for this week is made when it’s next week, so nothing is bought too early.' }));
+  }
   mountEl.appendChild(actions);
 
   // ---- Fill the week for me (v10) ----------------------------------------
@@ -425,7 +459,9 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
   for (const d of days) {
     const th = el('th', { scope: 'col', class: d.value === todayValue ? 'is-today' : '', abbr: d.label });
     th.appendChild(el('span', { class: 'plan-day-short', text: d.value === todayValue ? 'Today' : d.short }));
-    th.appendChild(el('span', { class: 'visually-hidden', text: d.value === todayValue ? `, ${d.label}` : '' }));
+    // v17: the date under the day, so a week in December reads as one.
+    th.appendChild(el('span', { class: 'plan-day-date', text: String(d.date.getDate()) }));
+    th.appendChild(el('span', { class: 'visually-hidden', text: `, ${d.label} ${dayMonthWords(d.date)}` }));
     headRow.appendChild(th);
   }
   thead.appendChild(headRow);
@@ -501,7 +537,7 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
     listWrap.replaceChildren();
     for (const d of days) {
       const day = el('section', { class: d.value === todayValue ? 'plan-list-day is-today' : 'plan-list-day', 'aria-labelledby': `plan-list-${d.value}` });
-      day.appendChild(el('h2', { id: `plan-list-${d.value}`, class: 'plan-list-day-name', text: d.value === todayValue ? `${d.label} (today)` : d.label }));
+      day.appendChild(el('h2', { id: `plan-list-${d.value}`, class: 'plan-list-day-name', text: `${d.label} ${dayMonthWords(d.date)}${d.value === todayValue ? ' (today)' : ''}` }));
       const ul = el('ul', { class: 'plan-list-slots' });
       for (const s of ROWS) {
         const here = cellEntries(d.value, s.value);
@@ -579,10 +615,13 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
       const m = computeMacros(rows, { serves: (entry.meals && entry.meals.default_serves) || 1 });
       return { perServing: m.perServing, complete: m.complete };
     }).filter(Boolean).concat(drinkNutritionItems(listDrinks(weekStartFor(sel.day), sel.day)));
+    // v17: eating out has no figures here; say so rather than count it as nothing.
+    const out = cellsForDay(sel.day).some((e) => isGoingOut(e.meals || meals.find((m) => m.id === e.meal_id) || ''));
     if (items.length === 0) {
-      dayNutri.appendChild(el('p', { class: 'field-hint', text: 'Nothing planned with ingredients yet.' }));
+      dayNutri.appendChild(el('p', { class: 'field-hint', text: out ? 'Going out isn’t counted here, and nothing else is planned with ingredients yet.' : 'Nothing planned with ingredients yet.' }));
       return;
     }
+    if (out) dayNutri.appendChild(el('p', { class: 'field-hint', text: 'Plus going out, which isn’t counted.' }));
     const day = dayNutrition(items);
     const dl = el('dl', { class: 'plan-nutri-strip' });
     for (const row of nutritionRows(day.totals, day.complete)) {
@@ -643,7 +682,7 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
         li.appendChild(text);
         if (!isLeftover(entry)) li.appendChild(portionsControl(entry, { members, signal }));
         // Eaten (4 Oct 2026): this week only; next week has not happened.
-        if (week === 'this') {
+        if (offset === 0) {
           li.appendChild(eatenTick(entry, {
             signal, members, entries, weekStart: entry.week_start,
             onChange: () => paintBoard(),
@@ -709,6 +748,26 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
       wrap.appendChild(ul);
       detail.appendChild(wrap);
     }
+    if (s.value !== 'snack') detail.appendChild(goingOutRow(d, s));
+  }
+
+  /** v17: Going out, with an optional place. */
+  function goingOutRow(d, s) {
+    const wrap = el('div', { class: 'plan-going-out' });
+    const id = `plan-out-${d.value}-${s.value}`;
+    const place = el('input', { id, type: 'text', maxlength: '80', autocomplete: 'off', 'aria-describedby': `${id}-hint` });
+    const b = el('button', { type: 'button', class: 'btn btn-block', text: 'Plan going out' });
+    b.setAttribute('aria-label', `Plan going out for ${d.label} ${SLOT_WORDS[s.value]}`);
+    b.addEventListener('click', async () => {
+      b.disabled = true;
+      const meal = await goingOutMeal(place.value);
+      if (destroyed) return;
+      if (!meal.ok) { b.disabled = false; showToast('That did not save. Try again.'); return; }
+      await addMeal(meal.data, b);
+    }, { signal });
+    wrap.append(field('Going out? Where (optional)', place,
+      el('p', { class: 'field-hint', id: `${id}-hint`, text: 'Nothing goes on the shopping list for it.' })), b);
+    return wrap;
   }
 
   function paintDrinks(d) {
@@ -751,7 +810,7 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
   shopBtn.addEventListener('click', async () => {
     shopBtn.disabled = true;
     shopBtn.textContent = 'Updating…';
-    const result = await buildWeekIntoList(week === 'next' ? 'next' : 'this');
+    const result = await buildWeekIntoList(offset === 1 ? 'next' : 'this');
     if (destroyed) return;
     shopBtn.disabled = false;
     shopBtn.textContent = 'Update shopping list';
