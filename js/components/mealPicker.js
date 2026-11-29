@@ -1,4 +1,5 @@
-// js/components/mealPicker.js — 24 Nov 2026 v6
+// js/components/mealPicker.js — 29 Nov 2026 v7
+// v7: setTerm fills the search, for Find a recipe on a planned idea.
 // v6: Recently imported — recipes shared in during the last 14 days (Phase 33).
 // v5: a library that fails to load says so, and can be tried again.
 // v4: favourites, from both sources, filterable.
@@ -552,6 +553,12 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
       render();
     },
     refresh() { render(); },
+    /** v7: start with a search ("Roast turkey"), as if typed. */
+    setTerm(text) {
+      search.value = String(text || '');
+      state.term = search.value;
+      render();
+    },
     load: ensureLibrary
   };
 }

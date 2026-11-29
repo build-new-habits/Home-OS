@@ -1,4 +1,5 @@
-// js/views/planChoose.js — 29 Nov 2026 v4
+// js/views/planChoose.js — 29 Nov 2026 v5
+// v5: Find a recipe for an idea: the search starts with the idea's name.
 // v4: a week further ahead says so ("in 3 weeks").
 // v3: Free chooses dinners for this week; anything else shows the Hearth card (Phase 36a).
 // v3: future plans ask the same question, so they use the same screen.
@@ -100,6 +101,12 @@ export function render(mountEl) {
   });
 
   picker.setSlot(draft.slot || '');
+  // v5: finding a recipe for a planned idea starts with its name.
+  if (draft.search) {
+    picker.setTerm(draft.search);
+    context.textContent = `A recipe for your idea: ${draft.search}. Choose one and it takes the idea’s place.`;
+    writeDraft({ search: null });
+  }
 
   // Phase 36a: a Free household plans dinners, this week.
   loadHearth().then(() => {

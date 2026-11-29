@@ -1,4 +1,5 @@
-// js/views/kitchenToday.js — 28 Nov 2026 v16
+// js/views/kitchenToday.js — 29 Nov 2026 v17
+// v17: a planned idea (data/mealIdeas.js) isn't counted in nutrition.
 // v16 (46b): outside tea time (4pm–8pm), when there are jobs left, the
 // Upkeep card leads the page, straight under the date. At tea time the
 // next meal leads, as before.
@@ -44,6 +45,7 @@
 // Nothing here is a verdict. An empty meal says "Nothing planned", never
 // "missed"; a day over its reference intake shows the number, nothing more.
 
+import { IDEA_NOTE } from '../data/mealIdeas.js';
 import { el } from '../lib/dom.js';
 import { todayIso } from '../lib/dates.js';
 import { listPlan, servesFor, isLeftover, leftoversReady } from '../data/mealPlan.js';
@@ -294,7 +296,8 @@ export function render(mountEl) {
     const itemFor = (entry) => {
       const meal = entry.meals || {};
       const rows = todayByMeal.get(entry.meal_id) || [];
-      if (rows.length === 0) return null;
+      // An idea is a name and a few things to buy, not a portion: not counted.
+      if (rows.length === 0 || meal.method_note === IDEA_NOTE) return null;
       const m = computeMacros(rows, { serves: meal.default_serves || 1 });
       return { perServing: m.perServing, complete: m.complete };
     };

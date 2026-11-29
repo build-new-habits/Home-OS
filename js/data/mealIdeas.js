@@ -1,0 +1,62 @@
+// js/data/mealIdeas.js — 29 Nov 2026 v1
+// v1: an idea on the plan, without a recipe (Hearth). Graeme, 29 Nov 2026:
+// "I need to put ideas down for foods even if I don't have a recipe. This is
+// particularly for future meals."
+//
+// An idea is a meal row marked by its method_note (IDEA_NOTE), so it sits
+// on the board, Today and the list like any meal. It may carry what it
+// needs, one line each ("turkey crown", "1.5kg potatoes"): those go on the
+// shopping list when its week comes. It is never counted in nutrition — a
+// name and a few things to buy are not a portion — and the plan says so.
+// "Find a recipe" swaps the idea for a recipe; the idea row is left for
+// history, and kept out of every list of your meals.
+
+import { supabase } from '../supabaseClient.js';
+import { emptyDraft, newIngredient, parseIngredientLine, saveDraft, buildNameIndex } from './ownRecipe.js';
+import { referenceBySlug } from './foodReference.js';
+import { listFoods } from './foods.js';
+
+export const IDEA_NOTE = 'An idea for the plan, not a recipe yet.';
+const MAX_NEEDS = 12;
+
+/** True for an idea, by its note. Pure. */
+export function isIdea(meal) {
+  return Boolean(meal) && meal.method_note === IDEA_NOTE;
+}
+
+/** "turkey crown\n\n1.5kg potatoes" → parsed lines, at most 12. Pure. */
+export function needsFrom(text) {
+  return String(text || '').split(/\n+/).map((t) => t.trim()).filter(Boolean).slice(0, MAX_NEEDS)
+    .map((line) => {
+      const p = parseIngredientLine(line);
+      return p && p.name ? { name: p.name, quantity: p.quantity, unit: p.unit } : { name: line, quantity: '', unit: 'item' };
+    });
+}
+
+/** The recipe draft an idea is saved as. Pure. */
+export function ideaDraft(name, needs) {
+  return { ...emptyDraft(), name: String(name || '').trim().slice(0, 120), serves: 1, note: IDEA_NOTE,
+    ingredients: needs.map((n) => newIngredient({ name: n.name, quantity: n.quantity, unit: n.unit || 'item' })), steps: [] };
+}
+
+/**
+ * Save an idea.
+ * @returns {Promise<{ ok: boolean, data?: object, error?: Error }>}
+ */
+export async function createIdea(name, needsText = '') {
+  const title = String(name || '').trim().slice(0, 120);
+  if (!title) return { ok: false, error: new Error('Give the idea a name.') };
+  const needs = needsFrom(needsText);
+  if (!needs.length) {
+    const made = await supabase.from('meals').insert({
+      name: title, default_serves: 1, meal_type: null, default_slot: null, dietary_tags: [], method_note: IDEA_NOTE
+    }).select('id, name, default_serves, dietary_tags, library_ref, method_note').single();
+    if (made.error) return { ok: false, error: made.error };
+    return { ok: true, data: made.data };
+  }
+  const [refs, foods] = await Promise.all([referenceBySlug().catch(() => new Map()), listFoods().catch(() => ({ ok: false }))]);
+  const index = buildNameIndex([...refs.values()], foods && foods.ok ? foods.data : []);
+  const out = await saveDraft(ideaDraft(title, needs), index);
+  if (!out.ok) return out;
+  return { ok: true, data: { id: out.data.id, name: out.data.name || title, default_serves: 1, dietary_tags: [], library_ref: null, method_note: IDEA_NOTE } };
+}
