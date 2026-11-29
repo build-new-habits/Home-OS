@@ -1,4 +1,6 @@
-// js/lib/kitchenMeasures.js — 24 Nov 2026 v1
+// js/lib/kitchenMeasures.js — 30 Nov 2026 v2
+// v2 (the macro audit): a bunch of spring onions is about 100 g (eight
+// onions), not one 15 g onion. An estimate, like every measure here.
 // Phase 34. Kitchen words to grams or millilitres.
 //
 // Graeme, 24 Nov 2026: recipes say "1 cup", "a handful", "a knob", "8oz",
@@ -122,7 +124,7 @@ export function toMetric(amount, measure, name) {
     case 'sprig': return g(n * 1);
     case 'knob': return g(n * (/ginger/.test(what) ? 15 : 10));
     case 'handful': return g(n * (HERB.test(what) ? 15 : 30));
-    case 'bunch': return HERB.test(what) ? g(n * 30) : null;
+    case 'bunch': return HERB.test(what) ? g(n * 30) : /spring onion|scallion/.test(what) ? g(n * 100) : null;
     case 'tin': return /tomato|bean|chickpea|lentil|coconut|sweetcorn|tuna|fruit|soup/.test(what) ? g(n * 400) : null;
     case 'stick': return /butter/.test(what) ? g(n * 113) : null;
     case 'cup': {

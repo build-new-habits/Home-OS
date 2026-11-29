@@ -1,4 +1,5 @@
-# scripts/seasons/nocook.py — 27 Nov 2026 v1
+# scripts/seasons/nocook.py — 30 Nov 2026 v2
+# v2: sliced turkey breast in the wraps (macro audit, 30 Nov 2026): "turkey-crown" is now on the bone.
 # Phase 44. No cooking at all: salads, dips, smoothies, overnight oats,
 # sandwiches and wraps, boards, cold puddings and cold drinks.
 # Nothing here uses a hob, an oven, a grill or a kettle.
@@ -279,7 +280,7 @@ for key, name, cui, course, ings, dk in SALADS2:
   b.R(f'salad-{key}', name, course, all_i, steps, serves=4, tier='budget', cuisine=cui)
 
 SANDWICHES2 = [
-  ('turkey-cranberry', 'Turkey, brie and cranberry wraps', ['turkey-crown 200g', 'brie 100g', 'cranberry-sauce 3tbsp', 'rocket 30g', 'tortilla-wrap 4']),
+  ('turkey-cranberry', 'Turkey, brie and cranberry wraps', ['turkey-breast 200g', 'brie 100g', 'cranberry-sauce 3tbsp', 'rocket 30g', 'tortilla-wrap 4']),
   ('chicken-pesto-roll', 'Chicken, pesto and tomato rolls', ['chicken-breast-roast 250g', 'pesto 60g', 'tomato-medium 2', 'rocket 30g', 'bread-roll-white 4']),
   ('avocado-chickpea-wrap', 'Avocado and chickpea wraps', ['avocado 2', 'chickpeas-tinned 1', 'lime 1', 'cos-lettuce 60g', 'tortilla-wrap 4']),
   ('cheese-apple', 'Cheddar and apple sandwiches', ['cheddar-cheese 150g', 'apple-medium 1', 'brown-sauce 45g', 'bread-slice-medium 8']),

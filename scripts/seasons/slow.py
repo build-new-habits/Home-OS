@@ -1,4 +1,5 @@
-# scripts/seasons/slow.py — 27 Nov 2026 v1
+# scripts/seasons/slow.py — 30 Nov 2026 v2
+# v2: diced lamb (the macro audit, 30 Nov 2026): "lamb-leg" is now the joint on the bone.
 # Phase 44. Slow-cooked casseroles: one casserole, a low oven, hours of
 # nothing to do. Browned first, then left alone.
 from build import Book
@@ -8,7 +9,7 @@ b = Book('slow', 'Slow-cooked', 'slow')
 
 MEATS = {
   'beef': dict(name='beef', ing='beef-braising 900g', hours='3 hours', done='the beef falls apart', flour=True),
-  'lamb': dict(name='lamb', ing='lamb-leg 900g', hours='2 hours 30 minutes', done='the lamb is meltingly tender', flour=True),
+  'lamb': dict(name='lamb', ing='lamb-diced 900g', hours='2 hours 30 minutes', done='the lamb is meltingly tender', flour=True),
   'pork': dict(name='pork', ing='pork-shoulder 1000g', hours='3 hours', done='the pork pulls apart', flour=True),
   'chicken': dict(name='chicken', ing='chicken-thigh-boneless 10', hours='2 hours', done='the chicken is very tender', flour=False),
   'bean': dict(name='bean', ing='butter-beans-tinned 3', hours='2 hours', done='the sauce is thick and rich', flour=False, veg=True),

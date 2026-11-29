@@ -1,4 +1,10 @@
-// js/data/nutritionRepair.js — 29 Nov 2026 v4
+// js/data/nutritionRepair.js — 30 Nov 2026 v5
+// v5: REFERENCE_VERSION 7 (the macro audit: chicken weighed raw, meat on
+// the bone, duck and goose, tins at their drained weight). The refresh now
+// brings a reference food's weight per item and per ml up to date as well
+// as its figures: a tin of chickpeas is 240 g drained, not 400 g, and a
+// goose's figures are for its roasted weight, so the two must move together.
+// Still only source 'reference'; a weight someone typed makes the food 'manual'.
 // v4: REFERENCE_VERSION 6 (whole fish, fresh plum tomatoes). A food is
 // first matched the way recipe lines are (any word order, size words
 // dropped, "whole" kept), so "large whole sea bass" is the whole fish and
@@ -41,8 +47,10 @@ const UNSEEN_KEY = 'home-os-nutrition-fixes-unseen';
 const REFRESHED_KEY = 'home-os-reference-refreshed';
 
 /** Bump when data/food_reference.json changes figures already in use. */
-export const REFERENCE_VERSION = 6;
+export const REFERENCE_VERSION = 7;
 const COMPARED = ['calories_per_100g', 'protein_g', 'fat_g', 'carbs_g'];
+/** v5: weights a reference food carries, refreshed with its figures. */
+const WEIGHTS = ['grams_per_item', 'grams_per_ml', 'item_label'];
 
 const BRANDS = [
   'tesco', 'sainsbury s', 'sainsburys', 'asda', 'morrisons', 'aldi', 'lidl', 'waitrose', 'm s', 'marks and spencer', 'co op', 'coop',
@@ -119,7 +127,9 @@ export async function matchFood(food, cofidFoods = null) {
       if (!(Number(food.grams_per_item) > 0) && Number(entry.grams_per_item) > 0) figures.grams_per_item = entry.grams_per_item;
       if (!(Number(food.grams_per_ml) > 0) && Number(entry.grams_per_ml) > 0) figures.grams_per_ml = entry.grams_per_ml;
       if (!food.item_label && entry.item_label) figures.item_label = entry.item_label;
-      return { via: 'reference', name: entry.name, figures, fibre: entry.fibre_g ?? null };
+      const weights = {};
+      for (const k of WEIGHTS) if (entry[k] !== undefined && entry[k] !== null) weights[k] = entry[k];
+      return { via: 'reference', name: entry.name, figures, fibre: entry.fibre_g ?? null, weights };
     }
   }
   const tables = cofidFoods || await loadCofid();
@@ -150,16 +160,21 @@ export function markFixesSeen() {
  * What a food filled from the reference should now read, or null when it
  * already agrees. Pure: the gates check it without a database.
  */
-export function referenceRefresh(food, figures) {
+export function referenceRefresh(food, figures, weights = null) {
   if (!food || !figures) return null;
   const differs = COMPARED.some((k) => {
     const want = Number(figures[k]);
     const have = Number(food[k]);
     return Number.isFinite(want) && !(Number.isFinite(have) && Math.abs(have - want) < 0.05);
   });
-  if (!differs) return null;
+  // v5: a weight that moved ("1 tin" now its drained 240 g) is a change too.
+  const moved = WEIGHTS.filter((k) => weights && weights[k] !== undefined && weights[k] !== null
+    && (k === 'item_label' ? String(food[k] || '') !== String(weights[k])
+      : !(Number(food[k]) > 0 && Math.abs(Number(food[k]) - Number(weights[k])) < 0.005)));
+  if (!differs && !moved.length) return null;
   const patch = { source: 'reference' };
   for (const k of COMPARED) if (Number.isFinite(Number(figures[k]))) patch[k] = figures[k];
+  for (const k of moved) patch[k] = weights[k];
   return patch;
 }
 
@@ -179,7 +194,7 @@ export async function refreshReferenceFoods({ force = false } = {}) {
     // An empty table list: the reference only, never the UK tables here.
     const match = await matchFood(food, []);
     if (!match || match.via !== 'reference') continue;
-    const patch = referenceRefresh(food, match.figures);
+    const patch = referenceRefresh(food, match.figures, match.weights);
     if (!patch) continue;
     const saved = await updateFood(food.id, patch);
     if (!saved.ok) continue;

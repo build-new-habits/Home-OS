@@ -1,4 +1,10 @@
-// Tests/pantry.mjs — 27 Nov 2026 v1
+// Tests/pantry.mjs — 30 Nov 2026 v2
+// v2: the macro audit (scripts/macro_audit.mjs). Each class of fault it found
+// is checked here so it cannot come back: cooked figures on raw meat, meat
+// bought on the bone counted as boneless, a whole duck's fat for a cut, a
+// goose's raw fat counted after it is poured off, tins counted at the weight
+// on the front instead of drained, tin weights written into library recipes
+// as grams, and implausible servings.
 // Gate 17. Phase 38. The macros rule.
 //
 // Graeme, 27 Nov 2026: "All ingredients, including bottle green peppercorns,
@@ -23,6 +29,7 @@
 //      resolve to a food with figures and an amount in grams.
 
 import { readFile, readdir } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -207,6 +214,7 @@ globalThis.fetch = async (url) => {
   return { ok: true, status: 200, json: async () => JSON.parse(text) };
 };
 const repair = await import(pathToFileURL(path.join(REPO, 'js/data/nutritionRepair.js')).href);
+const repairPreview = repair;
 const cin = bySlug.get('cinnamon-ground');
 const stale = { id: 'f1', name: 'Cinnamon', source: 'reference', calories_per_100g: 247, protein_g: 4, fat_g: 1.2, carbs_g: 81 };
 const patchCin = repair.referenceRefresh(stale, cin);
@@ -215,6 +223,89 @@ check('a reference food that agrees is left alone', repair.referenceRefresh({ ..
 const viaName = await repair.matchFood(stale, []);
 check('a saved food is matched back to its reference by name, without the tables', viaName && viaName.via === 'reference' && viaName.figures.carbs_g === cin.carbs_g);
 check('the refresh runs once per reference version', repair.REFERENCE_VERSION === reference.version, `${repair.REFERENCE_VERSION} vs ${reference.version}`);
+
+
+// ---- v2: the macro audit (30 Nov 2026) -------------------------------------
+// Graeme, 29 Nov 2026: "We need to ensure all recipes have accurate macros."
+{
+  const MEAT = /chicken|turkey|duck|goose|lamb|beef|pork|venison|pheasant|quail|gammon|steak|mince|veal|rabbit/i;
+  const NOT_RAW = /cooked|roast|grilled|fried|baked|smoked|cured|dried|jerky|ham|bacon|prosciutto|sandwich|wrap|salad|baguette|pie|burger|nugget|sausage|curry|korma|masala|ready|stock|gravy|pate|chorizo|salami|bake|roll|panini|toastie|melt|livers?|chow|sweet-sour|plant|meatball/i;
+  // Raw meat and fish are about 15 to 25 g protein per 100 g. 31 g (the old chicken
+  // breast) is roast meat: cooked figures against a raw weight overcount by
+  // half again. Goose is counted roasted on purpose, and its basis says so.
+  for (const f of foods) {
+    const words = `${f.name} ${f.slug}`;
+    if (!['food_fresh', 'food_frozen'].includes(f.category) || !MEAT.test(words) || NOT_RAW.test(words)) continue;
+    if (f.slug === 'goose') { check('goose is counted roasted, and says so', /roasted/.test(f.basis) && /poured off/.test(f.basis)); continue; }
+    check(`${f.slug} carries raw figures (protein under 26 g per 100 g)`, f.protein_g < 26, `${f.protein_g} g`);
+  }
+
+  // Meat bought on the bone is counted on the bone: the recipe weighs the
+  // joint or counts the chops, and bone has no energy. Each of these says so.
+  for (const slug of ['chicken-whole', 'chicken-wings', 'chicken-drumstick', 'chicken-thigh-bone-in', 'lamb-chops', 'pork-chops',
+    'lamb-rack', 'lamb-leg', 'turkey-crown', 'pheasant-whole', 'pork-ribs', 'duck-leg']) {
+    const f = bySlug.get(slug);
+    check(`${slug} exists`, Boolean(f));
+    if (f) check(`${slug} is counted on the bone`, /weighed with bone|on the bone|bone in|as bought|rack as bought|of the bird/i.test(f.basis), f.basis);
+  }
+  // A whole duck's meat, fat and skin is not a breast or a leg.
+  for (const f of foods) {
+    if (/^USDA SR Legacy: Duck, domesticated, meat and skin, raw|^CoFID 2019: Duck, raw, meat, fat and skin/.test(f.basis || '')) {
+      check(`${f.slug} is a whole duck if it uses the whole-duck figure`, /whole/i.test(f.name), f.name);
+    }
+  }
+  // Boneless foods of their own, so a joint and a dice are not one food.
+  check('diced lamb is its own food', bySlug.get('lamb-diced') && !bySlug.get('lamb-diced').grams_per_item);
+  check('a boneless turkey breast is its own food', bySlug.get('turkey-breast') && /breast/.test(bySlug.get('turkey-breast').basis));
+
+  // Tins of food that is drained count their drained weight.
+  for (const slug of ['chickpeas-tinned', 'kidney-beans-tinned', 'cannellini-beans-tinned', 'butter-beans-tinned', 'black-beans-tinned', 'lentils-tinned', 'tuna-tinned-in-spring-water', 'sweetcorn-tinned']) {
+    const f = bySlug.get(slug);
+    check(`${slug}: one tin is its drained weight`, f && f.grams_per_item < 260 && /drained weight/.test(f.basis), f && `${f.grams_per_item} g`);
+  }
+  check('chopped tomatoes are a whole 400 g tin', bySlug.get('chopped-tomatoes-tinned').grams_per_item === 400);
+
+  // Library recipes: no tin weight written as grams of a drained food, and
+  // no serving the audit would flag as implausible.
+  const DRAINED_TINS = new Set(['chickpeas-tinned', 'kidney-beans-tinned', 'cannellini-beans-tinned', 'butter-beans-tinned', 'black-beans-tinned', 'lentils-tinned']);
+  let worst = { kcal: 0, where: '' };
+  for (const file of (await readdir(libDir)).filter((n) => n.endsWith('.json') && n !== 'index.json')) {
+    const doc = JSON.parse(await readFile(path.join(libDir, file), 'utf8'));
+    for (const r of doc.recipes || []) {
+      for (const ing of r.ingredients || []) {
+        if (DRAINED_TINS.has(ing.ref) && ing.unit === 'g') {
+          check(`${file}:${r.slug} gives ${ing.ref} in tins, not the weight on the tin`, ing.quantity % 400 !== 0, `${ing.quantity} g`);
+        }
+      }
+      const n = recipeNutrition(r, refMap);
+      if (n.perServing.calories > worst.kcal) worst = { kcal: n.perServing.calories, where: `${file}:${r.slug}` };
+      check(`${file}:${r.slug} protein a serving is plausible`, n.perServing.protein_g <= 80, `${n.perServing.protein_g} g`);
+    }
+  }
+  check('no library serving is over 1,200 kcal', worst.kcal <= 1200, `${Math.round(worst.kcal)} kcal, ${worst.where}`);
+
+  // The whole sea bass and friends, per serving (29 Nov 2026 and this audit).
+  const per = (file, slug) => {
+    const doc = JSON.parse(readFileSync(path.join(libDir, file), 'utf8'));
+    const r = doc.recipes.find((x) => x.slug === slug);
+    return r ? recipeNutrition(r, refMap).perServing : null;
+  };
+  const goose = per('christmas.json', 'xmas-roast-goose-apples');
+  check('roast goose is under 800 kcal a serving (was 1,200)', goose && goose.calories < 800, goose && String(goose.calories));
+  const duck = per('panfried.json', 'pf-peppercorn-duck');
+  check('duck breast with cream is under 850 kcal a serving (was 1,217)', duck && duck.calories < 850, duck && String(duck.calories));
+  const peri = per('bbq.json', 'bbq-peri-peri-chicken');
+  check('a 1.5 kg chicken for four is under 700 kcal a serving (was 865)', peri && peri.calories < 700, peri && String(peri.calories));
+
+  // The refresh carries a weight that moved, so a saved tin of chickpeas
+  // stops counting 400 g once the reference says 240 g drained.
+  const chick = bySlug.get('chickpeas-tinned');
+  const savedTin = { id: 'f2', name: 'Chickpeas, tinned', source: 'reference', calories_per_100g: chick.calories_per_100g, protein_g: chick.protein_g, fat_g: chick.fat_g, carbs_g: chick.carbs_g, grams_per_item: 400, item_label: 'tin' };
+  const tinPatch = repairPreview.referenceRefresh(savedTin, chick, { grams_per_item: chick.grams_per_item, item_label: 'tin' });
+  check('a saved tin moves to its drained weight', tinPatch && tinPatch.grams_per_item === chick.grams_per_item, JSON.stringify(tinPatch));
+  check('a saved food that agrees on figures and weight is left alone',
+    repairPreview.referenceRefresh({ ...savedTin, grams_per_item: chick.grams_per_item }, chick, { grams_per_item: chick.grams_per_item, item_label: 'tin' }) === null);
+}
 
 if (failures.length) {
   console.log(`PANTRY GATE FAILED — ${failures.length} of ${checks} checks`);
