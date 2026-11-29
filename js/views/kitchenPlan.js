@@ -1,4 +1,9 @@
-// js/views/kitchenPlan.js — 29 Nov 2026 v17
+// js/views/kitchenPlan.js — 29 Nov 2026 v18
+// v18 (Graeme, 29 Nov 2026: "I need to put ideas down for foods even if I
+// don't have a recipe"): Write in an idea for any meal (Hearth), with what
+// it needs if you know. Ideas are marked on the panel, never counted in
+// nutrition, and carry Find a recipe, which swaps the idea for a recipe.
+// This week and next say how many meals are still ideas.
 // v17 (Graeme, 29 Nov 2026: "I want to plan the future weeks, so 19th, 20th
 // ... 31st December, 1st, 2nd, 3rd, 4th January"): any week, up to a year
 // ahead — Earlier and Later move between them (weeks after next are Hearth,
@@ -84,6 +89,7 @@ import { DIETARY_TAGS } from '../data/household.js';
 import { listDrinks, tallyText, drinkNutritionItems } from '../data/drinks.js';
 import { drinksQuickAdd } from '../components/drinksQuickAdd.js';
 import { goingOutMeal, isGoingOut } from '../data/goingOut.js';
+import { createIdea, isIdea } from '../data/mealIdeas.js';
 
 const JS_DAY = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 // The board's rows: the meal slots, then drinks (kept on this phone, not in
@@ -200,6 +206,9 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
   if (offset > 0) weekNav.appendChild(el('a', { class: 'btn btn-small', href: weekHref(offset - 1), text: '‹ Earlier week' }));
   if (offset < MAX_AHEAD) weekNav.appendChild(el('a', { class: 'btn btn-small', href: weekHref(offset + 1), text: 'Later week ›' }));
   header.appendChild(weekNav);
+  // v18: this week and next say how many meals are still ideas.
+  const ideasNote = el('p', { class: 'field-hint plan-ideas-left', role: 'status' });
+  header.appendChild(ideasNote);
   // v12: say which day the week starts, and where to change it.
   const startNote = el('p', { class: 'plan-week-start' });
   startNote.appendChild(document.createTextNode(`Your food week starts on ${days[0].label}. `));
@@ -471,6 +480,9 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
   }
 
   function paintBoard() {
+    const ideasLeft = offset <= 1 ? entries.filter((e) => isIdea(e.meals)).length : 0;
+    ideasNote.hidden = !ideasLeft;
+    ideasNote.textContent = ideasLeft ? `${ideasLeft} meal${ideasLeft === 1 ? ' is' : 's are'} still an idea${ideasLeft === 1 ? '' : 's'}. Find a recipe for ${ideasLeft === 1 ? 'it' : 'them'} from the day.` : '';
     if (view === 'list') paintList();
     tbody.replaceChildren();
     ROWS.forEach((s, r) => {
@@ -611,7 +623,7 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
     dayNutri.appendChild(head);
     const items = cellsForDay(sel.day).map((entry) => {
       const rows = ingredientsByMeal.get(entry.meal_id) || [];
-      if (rows.length === 0) return null;
+      if (rows.length === 0 || isIdea(entry.meals)) return null;
       const m = computeMacros(rows, { serves: (entry.meals && entry.meals.default_serves) || 1 });
       return { perServing: m.perServing, complete: m.complete };
     }).filter(Boolean).concat(drinkNutritionItems(listDrinks(weekStartFor(sel.day), sel.day)));
@@ -622,6 +634,8 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
       return;
     }
     if (out) dayNutri.appendChild(el('p', { class: 'field-hint', text: 'Plus going out, which isn’t counted.' }));
+    const ideaCount = cellsForDay(sel.day).filter((e) => isIdea(e.meals)).length;
+    if (ideaCount) dayNutri.appendChild(el('p', { class: 'field-hint', text: `Plus ${ideaCount} idea${ideaCount === 1 ? '' : 's'}, not counted until there’s a recipe.` }));
     const day = dayNutrition(items);
     const dl = el('dl', { class: 'plan-nutri-strip' });
     for (const row of nutritionRows(day.totals, day.complete)) {
@@ -652,7 +666,7 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
     const choose = el('button', { type: 'button', class: 'btn', text: 'Choose' });
     choose.setAttribute('aria-label', `Choose a meal for ${d.label} ${SLOT_WORDS[s.value]}`);
     choose.addEventListener('click', () => {
-      writeDraft({ day: sel.day, slot: sel.slot, origin, mealId: null, mealName: null });
+      writeDraft({ day: sel.day, slot: sel.slot, origin, mealId: null, mealName: null, search: null, replaceEntryId: null });
       navigate('plan-choose');
     }, { signal });
     head.appendChild(choose);
@@ -676,6 +690,17 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
         const text = el('span', { class: 'plan-detail-text' });
         text.appendChild(el('a', { href: recipeHref(entry.meals, entry), text: (entry.meals && entry.meals.name) || 'A meal' }));
         if (showCourses) text.appendChild(el('span', { class: 'plan-detail-course', text: courseLabel(courseFor(entry)) }));
+        if (isIdea(entry.meals)) {
+          text.appendChild(el('span', { class: 'plan-idea-mark', text: 'Idea, no recipe yet' }));
+          const find = el('button', { type: 'button', class: 'btn btn-small', text: 'Find a recipe' });
+          find.setAttribute('aria-label', `Find a recipe for ${(entry.meals && entry.meals.name) || 'this idea'}`);
+          find.addEventListener('click', () => {
+            writeDraft({ day: sel.day, slot: sel.slot, origin, mealId: null, mealName: null,
+              search: (entry.meals && entry.meals.name) || '', replaceEntryId: entry.id });
+            navigate('plan-choose');
+          }, { signal });
+          text.appendChild(find);
+        }
         if (isLeftover(entry)) {
           text.appendChild(el('span', { class: 'field-hint', text: `Leftovers, ${servesFor(entry)} portion${servesFor(entry) === 1 ? '' : 's'}. Nothing to buy.` }));
         }
@@ -749,6 +774,38 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
       detail.appendChild(wrap);
     }
     if (s.value !== 'snack') detail.appendChild(goingOutRow(d, s));
+    detail.appendChild(ideaRow(d, s));
+  }
+
+  /** v18: write in an idea, with what it needs if you know (Hearth). */
+  function ideaRow(d, s) {
+    const fold = el('details', { class: 'plan-write-idea' });
+    fold.appendChild(el('summary', { text: 'Write in an idea' }));
+    if (!isHearth()) {
+      const b = el('button', { type: 'button', class: 'btn btn-block', text: 'About Hearth' });
+      b.addEventListener('click', () => showHearthCard('planAhead'), { signal });
+      fold.append(el('p', { class: 'field-hint', text: 'Ideas without a recipe, for meals ahead, are part of Hearth.' }), b);
+      return fold;
+    }
+    const id = `plan-idea-${d.value}-${s.value}`;
+    const name = el('input', { id, type: 'text', maxlength: '120', autocomplete: 'off' });
+    const needs = el('textarea', { id: `${id}-needs`, rows: '4', 'aria-describedby': `${id}-needs-hint` });
+    const err = el('p', { class: 'field-error', role: 'alert' });
+    const b = el('button', { type: 'button', class: 'btn btn-block', text: 'Add the idea' });
+    b.setAttribute('aria-label', `Add the idea to ${d.label} ${SLOT_WORDS[s.value]}`);
+    b.addEventListener('click', async () => {
+      err.textContent = '';
+      if (!name.value.trim()) { err.textContent = 'Give the idea a name.'; name.focus(); return; }
+      b.disabled = true;
+      const out = await createIdea(name.value, needs.value);
+      if (destroyed) return;
+      if (!out.ok) { b.disabled = false; err.textContent = out.error && out.error.message ? out.error.message : 'That did not save. Try again.'; return; }
+      await addMeal(out.data, b);
+    }, { signal });
+    fold.append(err, field('The idea', name),
+      field('What it needs (optional)', needs, el('p', { class: 'field-hint', id: `${id}-needs-hint`, text: 'One per line, with amounts if you know them. They go on the shopping list in its week.' })),
+      b);
+    return fold;
   }
 
   /** v17: Going out, with an optional place. */
@@ -858,6 +915,13 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
       clearDraft();
       sel = { day: draft.day, slot: draft.slot };
       const meal = meals.find((m) => m.id === draft.mealId) || { id: draft.mealId, name: draft.mealName || 'The meal' };
+      // v18: a recipe found for an idea takes the idea's place.
+      const idea = draft.replaceEntryId && entries.find((e) => e.id === draft.replaceEntryId);
+      if (idea && isIdea(idea.meals) && idea.day_of_week === draft.day && idea.slot === draft.slot) {
+        const gone = await removePlanEntry(draft.replaceEntryId);
+        if (destroyed) return;
+        if (gone.ok) entries = entries.filter((e) => e.id !== draft.replaceEntryId);
+      }
       paintBoard();
       await addMeal(meal, null);
       if (destroyed) return;

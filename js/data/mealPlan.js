@@ -1,4 +1,5 @@
-// js/data/mealPlan.js — 17 Oct 2026 v8
+// js/data/mealPlan.js — 29 Nov 2026 v9
+// v9: the meal embed reads method_note, so an idea (data/mealIdeas.js) is known on the plan.
 // v8: getPlanEntry() for a recipe opened from the plan; removing an entry
 // forgets what you said about its ingredients (data/plannedHave.js).
 // v7: listPlan also reads eaten_at (same migration as is_leftover; data/eaten.js).
@@ -79,7 +80,7 @@ export function isValidSlot(value) {
  */
 export async function listPlan(weekStart = thisWeekStart()) {
   const base = 'id, day_of_week, slot, serves_override, member_ids, week_start, meal_id';
-  const embed = 'meals(id, name, default_serves, dietary_tags, library_ref)';
+  const embed = 'meals(id, name, default_serves, dietary_tags, library_ref, method_note)';
   const read = (withLeftover) => supabase
     .from(TABLE)
     .select(withLeftover ? `${base}, is_leftover, eaten_at, ${embed}` : `${base}, ${embed}`)
@@ -287,7 +288,7 @@ export async function removePlanEntry(entryId) {
 export async function getPlanEntry(entryId) {
   if (!entryId) return { ok: true, data: null };
   const base = 'id, day_of_week, slot, serves_override, member_ids, week_start, meal_id';
-  const embed = 'meals(id, name, default_serves, dietary_tags, library_ref)';
+  const embed = 'meals(id, name, default_serves, dietary_tags, library_ref, method_note)';
   const read = (withLeftover) => supabase
     .from(TABLE)
     .select(withLeftover ? `${base}, is_leftover, eaten_at, ${embed}` : `${base}, ${embed}`)

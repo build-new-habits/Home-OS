@@ -435,6 +435,19 @@ if (axe) console.log(axeFound.length ? `axe:\n  ${axeFound.join('\n  ')}` : 'axe
   check('the place comes back', go.placeOf('Going out · Nando’s') === 'Nando’s');
 }
 
+// ---- Ideas on the plan, without a recipe (29 Nov 2026) ----
+{
+  const ideas = await imp('js/data/mealIdeas.js');
+  check('an idea is known by its note', ideas.isIdea({ method_note: ideas.IDEA_NOTE }) && !ideas.isIdea({ method_note: 'Serve with rice.' }) && !ideas.isIdea(null));
+  const needs = ideas.needsFrom('turkey crown\n\n1.5kg potatoes\n2 tbsp goose fat');
+  check('what it needs: one per line, blanks dropped', needs.length === 3);
+  check('amounts are read when given', needs[1].quantity === 1.5 || needs[1].quantity === 1500, JSON.stringify(needs[1]));
+  check('no amount stays no amount', needs[0].quantity === '' && needs[0].name === 'turkey crown');
+  check('at most twelve', ideas.needsFrom(Array(20).fill('salt').join('\n')).length === 12);
+  const d = ideas.ideaDraft('Roast turkey', needs);
+  check('an idea is saved with its note, serving one', d.note === ideas.IDEA_NOTE && d.serves === 1 && d.ingredients.length === 3 && d.steps.length === 0);
+}
+
 if (failures.length) {
   console.log(`FAIL — ${failures.length} of ${checks} checks`);
   for (const f of failures) console.log(`  ✗ ${f}`);

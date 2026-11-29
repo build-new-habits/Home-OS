@@ -4,6 +4,7 @@ header.plan-header
   p.plan-week-switch
     a.btn.btn-small"‹ Earlier week"
     a.btn.btn-small"Later week ›"
+  p.field-hint.plan-ideas-left[role=status][hidden=]
   p.plan-week-start
     a"Change the day"
 p.visually-hidden[role=status]
@@ -178,6 +179,17 @@ section.plan-detail
       input[type=text]
       p.field-hint
     button.btn.btn-block[type=button]"Plan going out"
+  details.plan-write-idea
+    summary"Write in an idea"
+    p.field-error[role=alert]
+    div.field
+      label"The idea"
+      input[type=text]
+    div.field
+      label"What it needs (optional)"
+      textarea
+      p.field-hint
+    button.btn.btn-block[type=button]"Add the idea"
 div.plan-actions
   a.btn.btn-block"Shape my week"
   button.btn.btn-block[type=button]"Fill the week for me"

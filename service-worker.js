@@ -1,4 +1,5 @@
-// service-worker.js — 29 Nov 2026 v160
+// service-worker.js — 29 Nov 2026 v161
+// v161: ideas on the plan without a recipe (data/mealIdeas.js v1, new; kitchenPlan v18; planChoose v5; mealPicker v7). Shell v208.
 // v160: plan any week with dates, Going out (data/goingOut.js v1, new), Future plans weeks ahead, Favourites and usuals on Shop. Shell v207.
 // v159: Add a ready meal (views/readyMeal.js v1, new; mealsHome v6; meals v36; routes v19). Shell v206.
 // v158: whole fish, plum tomatoes, bracket weights (food_reference v6, ownRecipe v8, ingredientMatch v2, nutritionRepair v4). Shell v205.
@@ -304,7 +305,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v207';
+const CACHE_NAME = 'home-os-shell-v208';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -377,9 +378,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=207',
-  './css/base.css?v=207',
-  './css/components.css?v=207',
+  './css/tokens.css?v=208',
+  './css/base.css?v=208',
+  './css/components.css?v=208',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',
@@ -427,6 +428,7 @@ const SHELL_FILES = [
   './js/data/foods.js',
   './js/data/meals.js',
   './js/data/goingOut.js',
+  './js/data/mealIdeas.js',
   './js/data/mealPlan.js',
   './js/data/household.js',
   './js/data/foodReference.js',

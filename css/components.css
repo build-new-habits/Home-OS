@@ -1,4 +1,5 @@
-/* css/components.css — 29 Nov 2026 v115 */
+/* css/components.css — 29 Nov 2026 v116 */
+/* v116: ideas on the plan. */
 /* v115: dates on the plan, Going out, Favourites and usuals on Shop, weeks ahead. */
 /* v114: Add a ready meal. */
 /* v113: Upkeep week navigation, dated days, occasion planning. */
@@ -5413,3 +5414,9 @@ body.sheet-open {
 .shop-quick-name { flex: 1; }
 .future-weeks { margin: var(--space-4) 0; }
 .future-week-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+
+/* 29 Nov 2026: ideas on the plan, without a recipe. */
+.plan-idea-mark { display: block; font-size: var(--text-sm); font-style: italic; margin: var(--space-1) 0; }
+.plan-write-idea { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+.plan-write-idea > summary { min-height: var(--tap-min); display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.plan-ideas-left { margin: var(--space-2) 0 0; }
