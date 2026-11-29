@@ -1,4 +1,5 @@
-/* css/components.css — 29 Nov 2026 v112 */
+/* css/components.css — 29 Nov 2026 v113 */
+/* v113: Upkeep week navigation, dated days, occasion planning. */
 /* v112: Upkeep week planning — time each day, over, ideas, season soon. */
 /* v111: Upkeep "These can wait" folds. */
 /* v110: Import a recipe and Write your own at the top of Meals and My meals. */
@@ -5306,6 +5307,19 @@ body.sheet-open {
 .upkeep-time-row select { min-width: 9rem; }
 .upkeep-day-over { margin: var(--space-2) 0 0; font-weight: 700; color: var(--color-text); }
 .upkeep-ideas { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+.upkeep-week-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-4); }
+.upkeep-week-of { display: flex; flex-direction: column; align-items: center; text-align: center; margin: 0; font-size: var(--text-lg); }
+.upkeep-week-of .field-hint { font-weight: 400; margin: 0; }
+.upkeep-week-nav .btn { min-width: 6.5rem; }
+.upkeep-coming-ways { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+.upkeep-occasion { margin-bottom: var(--space-4); }
+.upkeep-occasion-pick { border: 0; padding: 0; margin: 0 0 var(--space-4); }
+.upkeep-occasion-pick legend { font-weight: 700; margin-bottom: var(--space-2); }
+.upkeep-occasion-option { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap-min); }
+.upkeep-occasion-option input, .upkeep-occasion-job input { width: 1.5rem; height: 1.5rem; flex: none; }
+.upkeep-occasion-jobs { list-style: none; margin: 0; padding: 0; }
+.upkeep-occasion-job { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid var(--color-border); }
+.upkeep-occasion-job:first-child { border-top: 0; }
 .upkeep-season-soon { border-left: 4px solid var(--color-accent-strong); }
 .upkeep-wait-fold { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 0 var(--space-4); margin-bottom: var(--space-3); }
 .upkeep-wait-fold > summary { min-height: var(--tap-large); display: flex; align-items: center; font-weight: 700; cursor: pointer; }

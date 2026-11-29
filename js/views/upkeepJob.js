@@ -19,6 +19,7 @@ import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
 import { loadUpkeep, saveJob, archiveJob, addOneOff, ROOM_LABELS, ROOM_ORDER } from '../data/upkeep.js';
 import { DAY_NAMES } from '../lib/choreCoach.js';
+import { ONE_OFF_IDEAS } from '../lib/occasions.js';
 import { ROUTES, loadPeople } from '../components/upkeepParts.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 
@@ -30,32 +31,8 @@ const MINUTES = [5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240];
 const MONTH_WEEKS = [['', 'Whenever it comes round'], [1, 'First week'], [2, 'Second week'], [3, 'Third week'], [4, 'Fourth week'], [5, 'Last week']];
 const MAX_STEPS = 8;
 
-/**
- * One-off ideas: tap one and the name, time and steps fill in. Each step
- * one action, under 20 words, with a finish signal (upkeep step style).
- */
-export const ONE_OFF_IDEAS = [
-  { title: 'Put up the Christmas tree', minutes: 90, room: 'living', energy: 'full', body_demand: 'demanding', steps: [
-    { text: 'Move the furniture away from where the tree goes.', done_when: 'the corner is clear' },
-    { text: 'Hoover behind and under the furniture you moved.', done_when: 'no dust is left on the floor' },
-    { text: 'Wipe the skirting board and the wall behind it.', done_when: 'the cloth comes away clean' },
-    { text: 'Put the furniture back where it will stay.', done_when: 'there is room for the tree' },
-    { text: 'Stand the tree up and check it is straight.', done_when: 'it does not lean' },
-    { text: 'Put the lights on, then the decorations.', done_when: 'the lights are on' }
-  ] },
-  { title: 'Take down the Christmas tree', minutes: 60, room: 'living', energy: 'steady', body_demand: 'demanding', steps: [
-    { text: 'Take the decorations off into their boxes.', done_when: 'the tree is bare' },
-    { text: 'Take the lights off and wind them round card.', done_when: 'the lights are boxed' },
-    { text: 'Take the tree down and out.', done_when: 'the corner is empty' },
-    { text: 'Hoover where the tree stood.', done_when: 'no needles are left' }
-  ] },
-  { title: 'Get the spare room ready for guests', minutes: 45, room: 'bedrooms', energy: 'steady', body_demand: 'gentle', steps: [
-    { text: 'Clear the bed and surfaces.', done_when: 'every surface is empty' },
-    { text: 'Make the bed with clean bedding.', done_when: 'the bed is made' },
-    { text: 'Hoover the floor.', done_when: 'the floor is clear' },
-    { text: 'Put out clean towels.', done_when: 'the towels are on the bed' }
-  ] }
-];
+/** One-off ideas now live with the occasions (lib/occasions.js). */
+export { ONE_OFF_IDEAS };
 
 /** "Clear the hall\nHoover it" → steps. At most 8, blank lines dropped. Pure. */
 export function stepsFromText(text) {
