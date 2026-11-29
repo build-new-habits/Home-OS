@@ -7,6 +7,23 @@ h1.page-heading"My meals"
   span
 p.field-hint[hidden=]
 section
+  div.meals-top
+    a.btn.btn-block.btn-primary.meals-top-action"Import a recipe"
+    a.btn.btn-block.meals-top-action"Write your own recipe"
+    ul.hub-list
+      li.hub-item
+        a.hub-link"What could I make?Recipes you could cook from the cupboards right now.›"
+          span.hub-text
+            span.hub-title
+            span.hub-blurb
+          span.hub-chevron
+      li.hub-item
+        a.hub-link"Community libraryRecipes to add from, ready to cook.›"
+          span.hub-text
+            span.hub-title
+            span.hub-blurb
+          span.hub-chevron
+  p.field-hint[role=status][hidden=]
   div.filter-row
     button.btn[type=button]"Filter"
     p.field-hint[role=status]
@@ -16,18 +33,3 @@ section
         p.empty-state
         button.btn[type=button]"Browse the recipe library"
         p.field-hint
-  ul.hub-list
-    li.hub-item
-      a.hub-link"What could I make?Recipes you could cook from the cupboards right now.›"
-        span.hub-text
-          span.hub-title
-          span.hub-blurb
-        span.hub-chevron
-    li.hub-item
-      a.hub-link"Community libraryRecipes to add from, ready to cook.›"
-        span.hub-text
-          span.hub-title
-          span.hub-blurb
-        span.hub-chevron
-div.action-bar
-  a.action-bar__control.btn.btn-primary"Write your own recipe"

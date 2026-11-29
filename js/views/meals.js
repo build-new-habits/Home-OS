@@ -1,4 +1,7 @@
-// js/views/meals.js — 24 Nov 2026 v34
+// js/views/meals.js — 29 Nov 2026 v35
+// v35: Import a recipe, Write your own, What could I make? and the Community
+// library at the top, above the list (Graeme, 29 Nov 2026). The list says
+// when imported recipes were tidied (data/recipeRepair.js).
 // v34: headed "My meals", with a way back to the Meals tab (Phase 34).
 // v33: the action bar opens the full recipe editor; the quick form stays at #/meals-add.
 // v32: #/meals?edit=<id> opens that meal's sheet (from the recipe page).
@@ -143,7 +146,7 @@ import { createMethodSection } from './meals/method.js';
 import { createIngredientBuilders } from './meals/ingredients.js';
 import { emptyState } from '../components/emptyState.js';
 import { createCookNowPanel } from './meals/cookNow.js';
-import { createActionBar } from '../components/actionBar.js';
+import { tidyImported } from '../data/recipeRepair.js';
 import { addItem } from '../data/shopping.js';
 import { announce } from '../lib/a11y.js';
 
@@ -291,6 +294,10 @@ export function render(mountEl, { section = 'list' } = {}) {
   // ingredients, so one owner beats two copies that can disagree.
   const cookNowPanel = createCookNowPanel({ signal, isDestroyed: () => destroyed });
   // Mounted only on the matching page — see the section switch below.
+
+  // 29 Nov 2026: says so when saved recipes were tidied (data/recipeRepair.js).
+  const repairNote = el('p', { class: 'field-hint', role: 'status' });
+  repairNote.hidden = true;
 
   const mealsList = el('ul', { class: 'recipe-rows' });
   mealsSection.appendChild(mealsList);
@@ -1170,16 +1177,27 @@ export function render(mountEl, { section = 'list' } = {}) {
       class: 'btn btn-quiet', href: '#/meals', text: 'Back to your meals'
     }));
   } else {
-    mealsSection.appendChild(el('ul', { class: 'hub-list' }, [
-      hubTile('meals-match', 'What could I make?',
-        'Recipes you could cook from the cupboards right now.'),
-      hubTile('library', 'Community library',
-        'Recipes to add from, ready to cook.')
-    ]));
+    // 29 Nov 2026: the ways in come first, then the list.
+    const top = el('div', { class: 'meals-top' });
+    top.append(
+      el('a', { class: 'btn btn-primary btn-block meals-top-action', href: '#/recipe-import', text: 'Import a recipe' }),
+      el('a', { class: 'btn btn-block meals-top-action', href: '#/recipe-edit', text: 'Write your own recipe' }),
+      el('ul', { class: 'hub-list' }, [
+        hubTile('meals-match', 'What could I make?',
+          'Recipes you could cook from the cupboards right now.'),
+        hubTile('library', 'Community library',
+          'Recipes to add from, ready to cook.')
+      ])
+    );
+    mealsSection.insertBefore(top, mealsSection.firstChild);
+    mealsSection.insertBefore(repairNote, top.nextSibling);
     mountEl.append(mealsSection);
-    mountEl.appendChild(createActionBar({
-      label: 'Write your own recipe', href: '#/recipe-edit'
-    }).element);
+    tidyImported().then((result) => {
+      if (destroyed || !result || !result.fixed) return;
+      repairNote.hidden = false;
+      repairNote.textContent = `Tidied ${result.fixed} ingredient${result.fixed === 1 ? '' : 's'} in ${result.meals} of your recipe${result.meals === 1 ? '' : 's'}, so their amounts and nutrition count.`;
+      loadMeals();
+    }).catch(() => {});
   }
 
   paintOfflineNote();

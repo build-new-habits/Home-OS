@@ -4,7 +4,8 @@
 // is "garlic cloves" and "1 head cauliflower" "cauliflower head", so they
 // match the foods that know their own count word; "500g carton passata" is
 // passata; "paneer cut into cubes" puts the cutting after a comma so the
-// food still matches. Graeme, 29 Nov 2026: "1/4 of what?"
+// food still matches. foodFor is exported for data/recipeRepair.js.
+// Graeme, 29 Nov 2026: "1/4 of what?"
 // v6: resolveName finds "large onion" as "Onion, large" and "garlic cloves,
 // finely chopped" as a garlic clove (data/ingredientMatch.js); a food matched
 // in the offline tables saves its figures, source 'reference'.
@@ -555,7 +556,8 @@ export function draftFromMeal(meal, ingredientRows = [], stepRows = []) {
 
 // ---- Saving ---------------------------------------------------------------
 
-async function foodFor(name, index, foodsByName) {
+/** v7: exported for data/recipeRepair.js. */
+export async function foodFor(name, index, foodsByName) {
   const hit = resolveName(name, index);
   if (hit && hit.foodId) return { ok: true, id: hit.foodId };
   const existing = foodsByName.get(normalise(name)) || (hit && hit.entry && foodsByName.get(normalise(hit.entry.name)));

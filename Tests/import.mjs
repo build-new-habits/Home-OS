@@ -1,4 +1,5 @@
 // Tests/import.mjs — 29 Nov 2026 v3
+// v4: saved recipes tidied (data/recipeRepair.js).
 // v3: measures a cook writes keep their unit ("1/4 of what?", 29 Nov 2026).
 // v2 (Phase 34): kitchen measures to grams, matching ingredient lines to
 // foods without asking, the Meals tab's Recently added, and the copy of the
@@ -267,6 +268,22 @@ check('imported says where from', rows[0].origin === 'Imported from Pie Site', r
     { id: 'r1', food_id: 'f1', quantity_g: 1, unit: 'item', display_text: 'Fresh coriander', foods: { id: 'f1', name: 'Fresh coriander' } }
   ], []);
   check('unmeasured carried to the page', recipe.ingredients[0].unmeasured === true);
+}
+
+// ---- v4: recipes saved before v3, tidied once ----
+{
+  const rr = await import(pathToFileURL(path.join(REPO, 'js/data/recipeRepair.js')).href);
+  const ref = JSON.parse(readFileSync(path.join(REPO, 'data/food_reference.json'), 'utf8'));
+  const idx = own.buildNameIndex(ref.foods || ref, []);
+  const fix = (row, name, kcal = null) => rr.repairFor(row, { id: 'old', name, calories_per_100g: kcal }, idx);
+  const garlic = fix({ quantity_g: 2, unit: 'item', display_text: '2 cloves garlic' }, 'cloves garlic');
+  check('saved cloves garlic becomes 2 garlic cloves', garlic && garlic.entry.slug === 'garlic-clove' && garlic.quantity_g === 2 && garlic.unit === 'item');
+  const passata = fix({ quantity_g: 500, unit: 'g', display_text: '500 g carton passata' }, 'carton passata');
+  check('saved carton passata becomes 500 g passata', passata && passata.entry.slug === 'passata' && passata.quantity_g === 500 && passata.unit === 'g');
+  const bunch = fix({ quantity_g: 1, unit: 'item', display_text: 'small bunch coriander' }, 'small bunch coriander');
+  check('saved unmeasured bunch becomes grams', bunch && bunch.unit === 'g' && bunch.quantity_g > 0);
+  check('unmeasured with no measure is left', fix({ quantity_g: 1, unit: 'item', display_text: 'raita or your favourite chutney' }, 'raita or your favourite chutney') === null);
+  check('a food with figures is never touched', fix({ quantity_g: 2, unit: 'item', display_text: '2 cloves garlic' }, 'cloves garlic', 120) === null);
 }
 
 console.log(`  ${checks} checks`);
