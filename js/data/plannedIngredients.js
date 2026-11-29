@@ -1,4 +1,5 @@
-// js/data/plannedIngredients.js — 04 Oct 2026 v1
+// js/data/plannedIngredients.js — 29 Nov 2026 v2
+// v2: reads display_text, so an unmeasured ingredient is not shown as "¼".
 // v1: the ingredients of the meals that are actually planned, read so that
 // nothing can go missing, and repaired when a meal has none.
 //
@@ -28,7 +29,7 @@ import { toStorage } from '../lib/units.js';
 import { loadAllRecipes, reseedLibraryIngredients } from './recipeLibrary.js';
 import { referenceBySlug } from './foodReference.js';
 
-const SELECT = 'id, meal_id, food_id, quantity_g, unit, option_group, is_selected, option_label, '
+const SELECT = 'id, meal_id, food_id, quantity_g, unit, display_text, option_group, is_selected, option_label, '
   + 'foods(id, name, barcode, calories_per_100g, protein_g, fat_g, carbs_g, grams_per_ml, grams_per_item, item_label, source)';
 const CHUNK = 60;
 const repairing = new Set();

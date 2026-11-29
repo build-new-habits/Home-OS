@@ -1,4 +1,6 @@
-// js/data/meals.js — 04 Oct 2026 v11
+// js/data/meals.js — 29 Nov 2026 v12
+// v12: listIngredients reads display_text, so a recipe can tell an unmeasured
+// ingredient ("raita, to serve", stored as 1 item) from a real 1 item.
 // v11: ingredient inserts send display_text and sort_order (schema revision 26).
 // v10: fibre filled from the food reference until foods.fibre_g exists.
 // v9: listIngredients reads every page (lib/readAll.js): past 1,000 rows
@@ -147,7 +149,7 @@ export async function listIngredients(mealId) {
   const build = () => {
     let query = supabase
       .from(INGREDIENTS)
-      .select('id, meal_id, food_id, quantity_g, unit, option_group, is_selected, option_label, foods(id, name, barcode, calories_per_100g, protein_g, fat_g, carbs_g, grams_per_ml, grams_per_item, item_label, source)')
+      .select('id, meal_id, food_id, quantity_g, unit, display_text, option_group, is_selected, option_label, foods(id, name, barcode, calories_per_100g, protein_g, fat_g, carbs_g, grams_per_ml, grams_per_item, item_label, source)')
       .order('created_at', { ascending: true })
       .order('id', { ascending: true });
     if (mealId) query = query.eq('meal_id', mealId);

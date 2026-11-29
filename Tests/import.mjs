@@ -1,4 +1,5 @@
-// Tests/import.mjs — 24 Nov 2026 v2
+// Tests/import.mjs — 29 Nov 2026 v3
+// v3: measures a cook writes keep their unit ("1/4 of what?", 29 Nov 2026).
 // v2 (Phase 34): kitchen measures to grams, matching ingredient lines to
 // foods without asking, the Meals tab's Recently added, and the copy of the
 // two new screens.
@@ -240,6 +241,33 @@ const rows = home.recentlyAdded([
 ], [{ id: 'l1', name: 'Phone soup', savedAt: '2026-11-20T00:00:00Z', draft: {} }]);
 check('recently added is newest first', rows.map((r) => r.name).join(',') === 'Pie,Phone soup,Library curry,Old stew', rows.map((r) => r.name).join(','));
 check('imported says where from', rows[0].origin === 'Imported from Pie Site', rows[0].origin);
+
+// ---- v3: every amount says what it is of (Graeme, 29 Nov 2026) ----
+{
+  const p = (line) => own.parseIngredientLine(line);
+  const spoon = p('2 heaped tbsp tikka masala paste');
+  check('heaped tbsp is a spoon', spoon.unit === 'tbsp' && spoon.quantity === 2 && spoon.name === 'tikka masala paste', JSON.stringify(spoon));
+  check('cloves garlic reads garlic cloves', p('2 cloves garlic').name === 'garlic cloves', JSON.stringify(p('2 cloves garlic')));
+  const cauli = p('1 head cauliflower broken into small florets');
+  check('head cauliflower reads cauliflower head', cauli.name === 'cauliflower head, broken into small florets', JSON.stringify(cauli));
+  check('carton dropped after a weight', p('500g carton passata').name === 'passata');
+  check('cutting goes after a comma', p('225g paneer cut into cubes').name === 'paneer, cut into cubes');
+  const bunch = p('small bunch coriander');
+  check('small bunch with no number is a bunch', bunch.unit === 'g' && bunch.quantity > 0 && bunch.name === 'coriander', JSON.stringify(bunch));
+  check('1 medium onion unchanged', p('1 medium onion').name === 'medium onion' && p('1 medium onion').unit === 'item');
+  const ref = JSON.parse(readFileSync(path.join(REPO, 'data/food_reference.json'), 'utf8'));
+  const idx = own.buildNameIndex(ref.foods || ref, []);
+  check('garlic cloves match the garlic clove', own.resolveName('garlic cloves', idx)?.entry.slug === 'garlic-clove');
+  check('cauliflower head matches', own.resolveName('cauliflower head, broken into small florets', idx)?.entry.slug === 'cauliflower-head');
+  const view = await import(pathToFileURL(path.join(REPO, 'js/views/recipe.js')).href);
+  check('unmeasured row is noticed', view.isUnmeasured({ unit: 'item', quantity_g: 1, display_text: 'Raita or your favourite chutney' }));
+  check('one onion is measured', !view.isUnmeasured({ unit: 'item', quantity_g: 1, display_text: '1 medium onion' }));
+  check('grams are measured', !view.isUnmeasured({ unit: 'g', quantity_g: 1, display_text: 'Salt' }));
+  const { recipe } = view.ownMealAsRecipe({ id: 'm', name: 'Curry', servings: 4 }, [
+    { id: 'r1', food_id: 'f1', quantity_g: 1, unit: 'item', display_text: 'Fresh coriander', foods: { id: 'f1', name: 'Fresh coriander' } }
+  ], []);
+  check('unmeasured carried to the page', recipe.ingredients[0].unmeasured === true);
+}
 
 console.log(`  ${checks} checks`);
 if (failures.length) {
