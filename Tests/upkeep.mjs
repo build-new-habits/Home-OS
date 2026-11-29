@@ -319,6 +319,36 @@ check('and roughly 2–8 hours a week, honestly counted', mins >= 120 && mins <=
   check('not known yet counts as not for a while', c.waitGroupOf(w('Not known yet. Mark it done next time and the bar starts')) === 'later');
 }
 
+// ---- Planning the week (29 Nov 2026) ----
+{
+  const mk = (i, tier) => ({ id: `p${i}`, title: `Job ${i}`, tier, minutes: 20, interval_days: 7, slack_days: 2 });
+  const js = Array.from({ length: 20 }, (_, i) => mk(i, i % 3 ? 'tidy' : 'hygiene'));
+  const dn = js.map((j, i) => ({ job_id: j.id, on: `2026-11-${String(24 + (i % 6)).padStart(2, '0')}`, kind: 'full' }));
+  const capped = c.shapeWeek(js, dn, { weekStartIso: '2026-11-30', even: true, capacity: [30, 30, 30, 30, 30, 90, 60] });
+  const hygieneTotal = js.filter((j) => j.tier === 'hygiene').length;
+  const placedHygiene = capped.days.flatMap((d) => d.jobs).filter((j) => j.tier === 'hygiene').length;
+  check('hygiene is never moved to next week', placedHygiene === hygieneTotal && capped.later.every((j) => j.tier !== 'hygiene'));
+  check('a day without hygiene over it stays inside its time', capped.days.every((d) => d.over === 0 || d.jobs.some((j) => j.tier === 'hygiene')));
+  check('what does not fit is listed, with its minutes', capped.later.length > 0 && capped.laterMinutes === capped.later.length * 20);
+  const all = c.shapeWeek(js, dn, { weekStartIso: '2026-11-30', even: true });
+  check('nothing is lost: placed plus later is the whole week',
+    capped.days.reduce((n, d) => n + d.jobs.length, 0) + capped.later.length === all.days.reduce((n, d) => n + d.jobs.length, 0));
+  check('no limit set means nothing moves to next week', all.later.length === 0);
+  const oven = { id: 'ov', title: 'Clean the oven', minutes: 45, interval_days: 30, month_week: 1, weekdays: [5] };
+  const w = c.monthWindow(oven, 2026, 12);
+  check('first Saturday of December 2026 is the 5th', w.from === '2026-12-05' && w.to === '2026-12-05');
+  check('last week of February runs to the 28th', c.monthWindow({ month_week: 5 }, 2026, 2).to === '2026-02-28');
+  check('a monthly job is not ready before its week', c.freshness(oven, [], '2026-12-01').value < 0.8);
+  check('and is ready on its day', c.freshness(oven, [], '2026-12-05').value === 1);
+  check('done this month, it waits for next month', c.freshness(oven, [{ job_id: 'ov', on: '2026-12-05', kind: 'full' }], '2026-12-20').value === 0);
+  check('the week shows it on its Saturday', c.shapeWeek([oven], [], { weekStartIso: '2026-11-30' }).days[5].jobs.length === 1);
+  const soon = c.seasonSoon([{ id: 'winter-ready', title: 'Ready for winter', opens_month: 12 }], [], '2026-11-26');
+  check('a season five days away is flagged', soon && soon.days === 5 && soon.startsOn === '2026-12-01');
+  check('a season planned already is not flagged', !c.seasonSoon([{ id: 'winter-ready', opens_month: 12 }],
+    [{ template_id: 'winter-ready/x', due_on: '2026-12-05' }], '2026-11-26'));
+  check('a season a month away is not flagged yet', !c.seasonSoon([{ id: 'a', opens_month: 1 }], [], '2026-11-26'));
+}
+
 if (failures.length) {
   console.log(`FAIL — ${failures.length} of ${checks} checks`);
   for (const f of failures) console.log(`  ✗ ${f}`);

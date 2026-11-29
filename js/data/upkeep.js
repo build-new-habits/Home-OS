@@ -1,4 +1,9 @@
-// js/data/upkeep.js — 28 Nov 2026 v1
+// js/data/upkeep.js — 29 Nov 2026 v2
+// v2: month_week (which week of the month a monthly job comes round; needs
+// migration 034, and until it runs it is kept on the phone and the rest
+// still syncs), addOneOff (a job on a date, with its steps: "Put up the
+// Christmas tree"), moveOneOff (do a seasonal job early), and each
+// weekday's time (kept on the phone, like light days).
 // Phase 46 (Upkeep). Where jobs and what was done are kept.
 //
 // ---- The phone first, the household second ----
@@ -37,7 +42,17 @@ export const ROOM_ORDER = ['bathroom', 'kitchen', 'bedrooms', 'living', 'utility
 
 const JOB_FIELDS = ['id', 'template_id', 'title', 'room', 'tier', 'minutes', 'energy', 'body_demand',
   'interval_days', 'slack_days', 'schedule_mode', 'weekdays', 'months', 'job_kind', 'help_ok',
-  'steps', 'quick', 'supplies', 'due_on', 'archived', 'assignee_member_id'];
+  'steps', 'quick', 'supplies', 'due_on', 'archived', 'assignee_member_id', 'month_week'];
+
+// v2: columns added after 032. Until their migration runs, the household
+// copy is read and written without them and the phone keeps them.
+const LATE_FIELDS = ['month_week'];
+let lateColumns = true;
+const jobFields = () => (lateColumns ? JOB_FIELDS : JOB_FIELDS.filter((f) => !LATE_FIELDS.includes(f)));
+function missingColumn(error) {
+  return Boolean(error) && (error.code === '42703' || error.code === 'PGRST204' || LATE_FIELDS.some((f) => String(error.message || '').includes(f)));
+}
+const stripLate = (row) => { const out = { ...row }; for (const f of LATE_FIELDS) delete out[f]; return out; };
 
 function missingTable(error) {
   return Boolean(error) && (error.code === '42P01' || error.code === 'PGRST205' || /does not exist|schema cache/i.test(error.message || ''));
@@ -80,6 +95,8 @@ function cleanJob(job) {
   out.archived = Boolean(out.archived);
   out.help_ok = Boolean(out.help_ok);
   out.assignee_member_id = out.assignee_member_id || null;
+  const mw = Number(out.month_week);
+  out.month_week = mw >= 1 && mw <= 5 ? mw : null;
   return out;
 }
 
@@ -115,7 +132,11 @@ async function pushPending(state) {
   if (state.pendingJobs.length) {
     const rows = state.jobs.filter((j) => state.pendingJobs.includes(j.id)).map(cleanJob);
     if (rows.length) {
-      const { error } = await supabase.from(JOBS).upsert(rows, { onConflict: 'id' });
+      let { error } = await supabase.from(JOBS).upsert(lateColumns ? rows : rows.map(stripLate), { onConflict: 'id' });
+      if (error && lateColumns && missingColumn(error)) {
+        lateColumns = false;
+        ({ error } = await supabase.from(JOBS).upsert(rows.map(stripLate), { onConflict: 'id' }));
+      }
       if (error) { if (missingTable(error)) tablesMissing = true; return; }
     }
     state.pendingJobs = [];
@@ -145,16 +166,28 @@ export async function loadUpkeep() {
     await withTimeout(pushPending(state));
     if (tablesMissing) { writeLocal(state); return out('phone'); }
     const since = new Date(Date.now() - 400 * 86400000).toISOString().slice(0, 10);
-    const [jobsRes, doneRes] = await withTimeout(Promise.all([
-      supabase.from(JOBS).select(JOB_FIELDS.join(', ')),
+    let [jobsRes, doneRes] = await withTimeout(Promise.all([
+      supabase.from(JOBS).select(jobFields().join(', ')),
       supabase.from(DONE).select('job_id, on_date, kind').gte('on_date', since)
     ]));
+    if (jobsRes.error && lateColumns && missingColumn(jobsRes.error)) {
+      lateColumns = false;
+      jobsRes = await withTimeout(supabase.from(JOBS).select(jobFields().join(', ')));
+    }
     if (jobsRes.error || doneRes.error) {
       if (missingTable(jobsRes.error) || missingTable(doneRes.error)) tablesMissing = true;
       writeLocal(state);
       return out('phone');
     }
-    const remoteJobs = (jobsRes.data || []).map(cleanJob);
+    // Without the late columns, the phone's values for them are kept.
+    const localById = new Map(state.jobs.map((j) => [j.id, j]));
+    const remoteJobs = (jobsRes.data || []).map((r) => {
+      if (lateColumns) return cleanJob(r);
+      const mine = localById.get(r.id) || {};
+      const merged = { ...r };
+      for (const f of LATE_FIELDS) merged[f] = mine[f];
+      return cleanJob(merged);
+    });
     if (!remoteJobs.length && state.jobs.length) {
       // 032 has just arrived: the phone's jobs go up first.
       state.pendingJobs = state.jobs.map((j) => j.id);
@@ -290,6 +323,45 @@ export async function saveJob(input) {
   state.jobs = state.jobs.filter((j) => j.id !== job.id).concat(job);
   const where = await mirrorJobs(state, [job.id]);
   return { ok: true, data: { job, where } };
+}
+
+/**
+ * v2: a job on one date, with its steps ("Put up the Christmas tree":
+ * move the furniture, hoover behind it, wipe behind it…).
+ * @param input { title, due_on, minutes, room?, tier?, energy?, body_demand?, steps? }
+ */
+export async function addOneOff(input) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(input.due_on || ''))) return { ok: false, error: new Error('Choose the day it’s for.') };
+  return saveJob({ room: 'whole_house', tier: 'comfort', energy: 'steady', body_demand: 'gentle', ...input,
+    interval_days: 365, slack_days: 7, schedule_mode: 'rolling', job_kind: 'do' });
+}
+
+/** v2: bring a one-off (a seasonal job) forward, or put it back. */
+export async function moveOneOff(jobId, dueOn) {
+  const state = readLocal();
+  const job = state.jobs.find((j) => j.id === jobId);
+  if (!job || !job.due_on) return { ok: false, error: new Error('That job is not here.') };
+  const previous = job.due_on;
+  job.due_on = dueOn;
+  const where = await mirrorJobs(state, [jobId]);
+  return { ok: true, data: { job, previous, where } };
+}
+
+// ---- Time each weekday (v2) -----------------------------------------------
+// Minutes for Monday…Sunday, null for "no limit". Kept on the phone: it's
+// how much time YOU have, not the household's.
+const TIME_KEY = 'home-os-upkeep-week-time';
+export function readWeekTime() {
+  try {
+    const v = JSON.parse(globalThis.localStorage.getItem(TIME_KEY) || 'null');
+    return Array.isArray(v) && v.length === 7 ? v.map((x) => (x == null ? null : Math.max(0, Number(x) || 0))) : null;
+  } catch { return null; }
+}
+export function writeWeekTime(times) {
+  try {
+    if (!times || times.every((x) => x == null)) globalThis.localStorage.removeItem(TIME_KEY);
+    else globalThis.localStorage.setItem(TIME_KEY, JSON.stringify(times));
+  } catch { /* fine */ }
 }
 
 /** Stops a job coming round without deleting its history. */

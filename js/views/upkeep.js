@@ -1,4 +1,7 @@
-// js/views/upkeep.js — 29 Nov 2026 v4
+// js/views/upkeep.js — 29 Nov 2026 v5
+// v5: a week before a season starts, Today says so, with a way to plan its
+// jobs in Seasons (Graeme, 29 Nov 2026: "flag the task a week before the
+// season starts").
 // v4: "These can wait" in folded groups by when (Next up, more energy,
 // later this week, not for a while), only Next up open. Each group says how
 // many. Graeme, 29 Nov 2026: "nearly smart and then it gets overwhelming".
@@ -23,8 +26,8 @@ import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
 import { showCompletionStamp } from '../components/completionStamp.js';
-import { loadUpkeep, markDone, undoDone } from '../data/upkeep.js';
-import { planDay, kitchenLinks, groupWaiting } from '../lib/choreCoach.js';
+import { loadUpkeep, markDone, undoDone, loadContent } from '../data/upkeep.js';
+import { planDay, kitchenLinks, groupWaiting, seasonSoon } from '../lib/choreCoach.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { listPlan, DAYS } from '../data/mealPlan.js';
 import { readBuild } from '../data/favourites.js';
@@ -48,6 +51,7 @@ export function render(mountEl) {
   let people = { members: [], self: null };
   // v4: which "These can wait" groups are open, kept across repaints.
   const openWait = new Set(['next']);
+  let packs = [];
 
   mountEl.appendChild(el('h1', { text: 'Upkeep' }));
   mountEl.appendChild(upkeepTabs('today'));
@@ -111,6 +115,18 @@ export function render(mountEl) {
         (v) => { choices.who = v; paint(); say(v === 'mine' ? 'Showing your jobs and anyone’s.' : 'Showing everyone’s jobs.'); }, { signal }));
     }
     body.appendChild(ask);
+
+    // v5: a season starting within the week, before its jobs are planned.
+    const soon = seasonSoon(packs, jobs, today);
+    if (soon) {
+      const note = el('aside', { class: 'card upkeep-season-soon', 'aria-labelledby': 'upkeep-soon-h' });
+      const d = Number(soon.startsOn.slice(8, 10));
+      const monthName = new Date(`${soon.startsOn}T12:00:00Z`).toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' });
+      note.append(el('h2', { id: 'upkeep-soon-h', text: `${soon.pack.title}: from ${d} ${monthName}` }),
+        el('p', { text: `That’s in ${soon.days} day${soon.days === 1 ? '' : 's'}. Plan its jobs now, or start some early.` }),
+        el('a', { class: 'btn btn-block', href: ROUTES.seasons, text: `Plan ${soon.pack.title.toLowerCase()}` }));
+      body.appendChild(note);
+    }
 
     const links = isHearth()
       ? kitchenLinks(jobs, done, { todayIso: today, yesterday: yesterdayMeals, shopToday: shopIsToday() })
@@ -232,9 +248,10 @@ export function render(mountEl) {
     return (res.data || []).filter((e) => e.day_of_week === code && e.meals && e.meals.name && !e.is_leftover).map((e) => e.meals.name);
   }
 
-  Promise.all([loadUpkeep(), loadHearth(), readYesterday().catch(() => []), loadPeople()]).then(([res, , meals, who]) => {
+  Promise.all([loadUpkeep(), loadHearth(), readYesterday().catch(() => []), loadPeople(), loadContent().catch(() => ({ ok: false }))]).then(([res, , meals, who, content]) => {
     if (destroyed) return;
     jobs = res.data.jobs; done = res.data.done; yesterdayMeals = meals; people = who;
+    packs = content && content.ok ? content.data.packs : [];
     if (!jobs.length) welcome(); else paint();
   });
 

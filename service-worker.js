@@ -1,4 +1,5 @@
-// service-worker.js — 29 Nov 2026 v155
+// service-worker.js — 29 Nov 2026 v156
+// v156: Upkeep planning — time each day, monthly week, one-offs, season a week ahead (choreCoach v4, data/upkeep v2, views upkeep v5, upkeepWeek v2, upkeepJob v4). Shell v203.
 // v155: Upkeep "These can wait" in folded groups (views/upkeep.js v4, lib/choreCoach.js v3). Shell v202.
 // v154: spoons in quarter teaspoons and half tablespoons (lib/units.js v9). Shell v201.
 // v153: saved recipes tidied once (data/recipeRepair.js v1, new); Import a recipe at the top of Meals and My meals (views/mealsHome.js v5, views/meals.js v35). Shell v200.
@@ -299,7 +300,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v202';
+const CACHE_NAME = 'home-os-shell-v203';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -369,9 +370,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=202',
-  './css/base.css?v=202',
-  './css/components.css?v=202',
+  './css/tokens.css?v=203',
+  './css/base.css?v=203',
+  './css/components.css?v=203',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

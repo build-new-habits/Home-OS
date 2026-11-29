@@ -366,6 +366,20 @@ check('the bins go out the evening before Tuesday collection', state.jobs.find((
 
 if (typeof cleanup === 'function') cleanup();
 if (axe) console.log(axeFound.length ? `axe:\n  ${axeFound.join('\n  ')}` : 'axe: no violations on any screen');
+// ---- Planning the week (29 Nov 2026) ----
+{
+  const jobView = await import(pathToFileURL(path.join(REPO, 'js/views/upkeepJob.js')).href);
+  check('steps from text: one per line, blanks dropped', jobView.stepsFromText('Move the sofa\n\nHoover behind it\n').length === 2);
+  check('at most 8 steps', jobView.stepsFromText(Array(12).fill('Step').join('\n')).length === 8);
+  const tree = jobView.ONE_OFF_IDEAS.find((i) => /Christmas tree/.test(i.title));
+  check('the Christmas tree idea hoovers and wipes behind the furniture', tree && tree.steps.some((st) => /Hoover behind/.test(st.text)) && tree.steps.some((st) => /Wipe/.test(st.text)));
+  check('every idea step is 20 words or fewer with a finish signal', jobView.ONE_OFF_IDEAS.every((i) => i.steps.every((st) => st.text.split(/\s+/).length <= 20 && st.done_when)));
+  const weekView = await import(pathToFileURL(path.join(REPO, 'js/views/upkeepWeek.js')).href);
+  const up = weekView.comingUp([{ id: 'a', title: 'Tree', due_on: '2026-12-13' }, { id: 'b', title: 'Old', due_on: '2026-12-01' }, { id: 'c', title: 'Far', due_on: '2027-03-01' }], [], '2026-12-06');
+  check('coming up lists the next eight weeks only', up.length === 1 && up[0].id === 'a');
+  check('dates read short', weekView.shortDate('2026-12-13') === 'Sun 13 Dec');
+}
+
 if (failures.length) {
   console.log(`FAIL — ${failures.length} of ${checks} checks`);
   for (const f of failures) console.log(`  ✗ ${f}`);

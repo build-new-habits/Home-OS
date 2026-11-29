@@ -1,4 +1,12 @@
-// js/views/upkeepWeek.js — 28 Nov 2026 v1
+// js/views/upkeepWeek.js — 29 Nov 2026 v2
+// v2 (Graeme, 29 Nov 2026: "The jobs each day could be too much. It needs
+// to allow for time available"):
+//   - Your time each day: minutes for each weekday. A day is filled to its
+//     time; other jobs slip later in the week (to the weekend you gave more
+//     time); what still doesn't fit is shown as moving to next week, with
+//     its minutes. Hygiene never waits, and says so when it runs over.
+//   - Coming up: one-off and seasonal jobs in the next eight weeks, each
+//     with Do it this week (skip ahead), and Add a one-off job.
 // Phase 46. Upkeep › Week (#/upkeep-week). Next Monday to Sunday.
 //
 // As it falls (every job on the day it comes round) or Evened out (the
@@ -13,11 +21,27 @@ import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
 import { showHearthCard } from '../components/hearthCard.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
-import { loadUpkeep } from '../data/upkeep.js';
-import { shapeWeek, addDaysIso, weekdayOf } from '../lib/choreCoach.js';
+import { loadUpkeep, readWeekTime, writeWeekTime, moveOneOff } from '../data/upkeep.js';
+import { shapeWeek, addDaysIso, weekdayOf, DAY_NAMES } from '../lib/choreCoach.js';
 import { ROUTES, upkeepTabs, isoToday } from '../components/upkeepParts.js';
 
 const LIGHT_KEY = 'home-os-upkeep-light-days';
+const TIME_CHOICES = [15, 20, 30, 45, 60, 90, 120, 180, 240];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "Sat 6 Dec". Pure. */
+export function shortDate(iso) {
+  const [, m, d] = iso.split('-').map(Number);
+  return `${DAY_NAMES[weekdayOf(iso)].slice(0, 3)} ${d} ${MONTHS[m - 1]}`;
+}
+
+/** One-off jobs after the week shown, within eight weeks, not done. Pure. */
+export function comingUp(jobs, done, afterIso, weeks = 8) {
+  const until = addDaysIso(afterIso, weeks * 7);
+  return (jobs || []).filter((j) => !j.archived && j.due_on && j.due_on > afterIso && j.due_on <= until
+    && !(done || []).some((d) => d.job_id === j.id && d.on >= j.due_on))
+    .sort((a, b) => (a.due_on < b.due_on ? -1 : a.due_on > b.due_on ? 1 : String(a.title).localeCompare(String(b.title))));
+}
 
 function readLight() {
   try { const v = JSON.parse(globalThis.localStorage.getItem(LIGHT_KEY) || '[]'); return Array.isArray(v) ? v.filter(Number.isInteger) : []; } catch { return []; }
@@ -33,6 +57,8 @@ export function render(mountEl) {
   let jobs = []; let done = [];
   let even = true;
   let light = readLight();
+  let times = readWeekTime();
+  let timeOpen = false;
 
   mountEl.appendChild(el('h1', { text: 'Upkeep' }));
   mountEl.appendChild(upkeepTabs('week'));
@@ -55,7 +81,7 @@ export function render(mountEl) {
       return;
     }
     const asFalls = shapeWeek(jobs, done, { weekStartIso: monday, even: false });
-    const shaped = even ? shapeWeek(jobs, done, { weekStartIso: monday, even: true, lightDays: light }) : asFalls;
+    const shaped = shapeWeek(jobs, done, { weekStartIso: monday, even, lightDays: even ? light : [], capacity: times });
     const card = el('section', { class: 'card', 'aria-labelledby': 'upkeep-week-h' });
     const heavy = asFalls.days.reduce((a, d) => (d.minutes > a.minutes ? d : a), asFalls.days[0]);
     card.append(
@@ -72,20 +98,27 @@ export function render(mountEl) {
     }
     card.appendChild(seg);
     if (even && !isHearth()) card.appendChild(el('p', { class: 'field-hint', text: 'Evening out is part of Hearth. You can look; Use this week says more.' }));
+    if (times) {
+      card.appendChild(el('p', { class: 'upkeep-week-fit', text: shaped.later.length
+        ? `${shaped.later.length} job${shaped.later.length === 1 ? '' : 's'} (${shaped.laterMinutes} min) don’t fit the time you gave. They move to next week, listed below.`
+        : 'Everything fits the time you gave.' }));
+    }
     body.appendChild(card);
+    body.appendChild(timePanel());
 
-    const max = Math.max(1, ...asFalls.days.map((d) => d.minutes));
+    const max = Math.max(1, ...asFalls.days.map((d) => d.minutes), ...shaped.days.map((d) => d.cap || 0));
     for (const d of shaped.days) {
       const day = el('article', { class: 'card upkeep-day', 'aria-labelledby': `day-${d.index}` });
       const head = el('div', { class: 'upkeep-plan-head' });
       const h = el('h3', { id: `day-${d.index}`, text: d.name });
       if (d.light) h.appendChild(el('span', { class: 'field-hint', text: ' · light day' }));
-      head.append(h, el('span', { class: 'upkeep-day-mins', text: `${d.minutes} min` }));
+      head.append(h, el('span', { class: 'upkeep-day-mins', text: d.cap == null ? `${d.minutes} min` : `${d.minutes} of ${d.cap} min` }));
       const bar = el('div', { class: 'upkeep-daybar', 'aria-hidden': 'true' });
       const fill = el('span');
       fill.style.width = `${Math.round((d.minutes / max) * 100)}%`;
       bar.appendChild(fill);
       day.append(head, bar, el('p', { class: 'field-hint', text: d.jobs.length ? d.jobs.map((j) => j.title).join(' · ') : 'Nothing due' }));
+      if (d.over) day.appendChild(el('p', { class: 'upkeep-day-over', text: `${d.over} min over your time: hygiene jobs that can’t wait.` }));
       if (even) {
         const wd = weekdayOf(d.iso);
         const isLight = light.includes(wd);
@@ -102,6 +135,89 @@ export function render(mountEl) {
       }
       body.appendChild(day);
     }
+
+    if (shaped.later.length) {
+      const nx = el('section', { class: 'card', 'aria-labelledby': 'upkeep-later-h' });
+      nx.append(el('h2', { id: 'upkeep-later-h', text: `Next week · ${shaped.laterMinutes} min` }),
+        el('p', { class: 'field-hint', text: 'Didn’t fit this week. Nothing here is hygiene; each comes round again next week.' }),
+        el('p', { text: shaped.later.map((j) => j.title).join(' · ') }));
+      body.appendChild(nx);
+    }
+    body.appendChild(comingPanel());
+  }
+
+  /** Your time each day: one select per weekday. */
+  function timePanel() {
+    const fold = el('details', { class: 'upkeep-wait-fold upkeep-time' });
+    fold.open = timeOpen;
+    fold.addEventListener('toggle', () => { timeOpen = fold.open; }, { signal });
+    const summary = times
+      ? `Your time each day · ${DAY_NAMES.map((n, k) => `${n.slice(0, 3)} ${times[k] == null ? '–' : times[k]}`).join(', ')}`
+      : 'Your time each day · not set';
+    fold.appendChild(el('summary', { text: summary }));
+    fold.appendChild(el('p', { class: 'field-hint', text: 'Give each day the minutes you have. Busy days get less; the rest go to days with room, like the weekend.' }));
+    const grid = el('div', { class: 'upkeep-time-grid' });
+    DAY_NAMES.forEach((name, k) => {
+      const id = `upkeep-time-${k}`;
+      const s = el('select', { id });
+      s.appendChild(el('option', { value: '', text: 'No limit' }));
+      for (const m of TIME_CHOICES) s.appendChild(el('option', { value: String(m), text: m >= 60 ? `${m / 60 === Math.floor(m / 60) ? m / 60 : (m / 60).toFixed(1)} hour${m === 60 ? '' : 's'}` : `${m} min` }));
+      s.value = times && times[k] != null ? String(times[k]) : '';
+      s.addEventListener('change', () => {
+        const next = times ? times.slice() : Array(7).fill(null);
+        next[k] = s.value === '' ? null : Number(s.value);
+        times = next.every((x) => x == null) ? null : next;
+        writeWeekTime(times);
+        paint();
+        const again = document.getElementById(id);
+        if (again) again.focus();
+        say(`${name}: ${s.value === '' ? 'no limit' : `${s.value} minutes`}.`);
+      }, { signal });
+      const row = el('div', { class: 'upkeep-time-row' });
+      row.append(el('label', { for: id, text: name }), s);
+      grid.appendChild(row);
+    });
+    fold.appendChild(grid);
+    return fold;
+  }
+
+  /** One-offs and seasonal jobs ahead, with Do it this week. */
+  function comingPanel() {
+    const sec = el('section', { class: 'card', 'aria-labelledby': 'upkeep-coming-h' });
+    sec.appendChild(el('h2', { id: 'upkeep-coming-h', text: 'Coming up' }));
+    const lastDay = addDaysIso(monday, 6);
+    const list = comingUp(jobs, done, lastDay);
+    if (!list.length) sec.appendChild(el('p', { class: 'field-hint', text: 'Nothing planned in the next eight weeks.' }));
+    else {
+      const ul = el('ul', { class: 'upkeep-list' });
+      for (const j of list) {
+        const li = el('li', { class: 'upkeep-list-row' });
+        const words = el('span', { class: 'upkeep-list-words' });
+        words.append(el('span', { class: 'upkeep-list-title', text: j.title }), el('span', { class: 'field-hint', text: `${shortDate(j.due_on)} · ${j.minutes} min` }));
+        const b = el('button', { type: 'button', class: 'btn btn-small', text: 'Do it this week', 'aria-label': `Do it this week: ${j.title}` });
+        b.addEventListener('click', async () => {
+          // Onto the day this week with the most room.
+          const week = shapeWeek(jobs, done, { weekStartIso: monday, even: true, capacity: times });
+          const roomy = week.days.reduce((a, d) => ((d.cap ?? 600) - d.minutes > (a.cap ?? 600) - a.minutes ? d : a), week.days[0]);
+          const out = await moveOneOff(j.id, roomy.iso);
+          if (destroyed || !out.ok) return;
+          const setDue = (iso) => { jobs = jobs.map((x) => (x.id === j.id ? { ...x, due_on: iso } : x)); };
+          setDue(roomy.iso);
+          paint();
+          showToast(`${j.title}: ${roomy.name} this week.`, { undo: async () => {
+            const back = await moveOneOff(j.id, out.data.previous);
+            if (destroyed || !back.ok) return;
+            setDue(out.data.previous);
+            paint();
+          } });
+        }, { signal });
+        li.append(words, b);
+        ul.appendChild(li);
+      }
+      sec.appendChild(ul);
+    }
+    sec.appendChild(el('a', { class: 'btn btn-block', href: `${ROUTES.job}?once=1`, text: 'Add a one-off job' }));
+    return sec;
   }
 
   loadUpkeep().then((res) => {
