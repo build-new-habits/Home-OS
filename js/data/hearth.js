@@ -1,5 +1,5 @@
 // js/data/hearth.js — 29 Nov 2026 v5
-// v5: the Upkeep week card says Hearth fits the week to your time each day.
+// v5: upkeepOccasion card; the Upkeep week card says Hearth fits the week to your time each day.
 // v4: the price comment matches the decision of 27 Nov.
 // v3: aiImport — reading photos and captions with AI (Phase 45).
 // v2: menus — a whole menu into My meals in one tap (Phase 38).
@@ -55,6 +55,7 @@ export const WHAT_HEARTH_ADDS = {
   menus: 'Hearth adds a whole menu to your meals in one tap, drinks included, ready to plan and shop for.',
   upkeepSeasons: 'Hearth adds seasonal jobs to your calendar in one tap, spread over Saturdays so no weekend gets heavy.',
   upkeepWeek: 'Hearth fits your week to the time you have each day, evens it out so no day gets heavy, and makes any day lighter when you need it.',
+  upkeepOccasion: 'Hearth plans ahead for Christmas, Easter, guests or a party: the jobs before it, each on its own day, weeks ahead.',
   upkeepSupplies: 'Hearth puts cleaning supplies that are running low on the household part of your shopping list.',
   aiImport: 'Hearth reads a recipe from a photo of a cookbook page or card, or from a messy caption, and rewrites the steps plainly, with vegetarian and vegan swaps.'
 };

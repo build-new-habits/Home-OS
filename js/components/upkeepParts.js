@@ -1,4 +1,5 @@
-// js/components/upkeepParts.js — 28 Nov 2026 v2
+// js/components/upkeepParts.js — 29 Nov 2026 v3
+// v3: ROUTES.occasion.
 // v2 (46b): cookingHours(), so Today can lead with food at tea time and
 // with Upkeep the rest of the day.
 // Phase 46 (Upkeep). Pieces every Upkeep page shares: the section tabs, the
@@ -47,7 +48,8 @@ export const ROUTES = Object.freeze({
   log: '#/upkeep-log',
   room: '#/upkeep-room',
   job: '#/upkeep-job',
-  steps: '#/upkeep-steps'
+  steps: '#/upkeep-steps',
+  occasion: '#/upkeep-occasion'
 });
 
 /** In memory only. Resets with the day, or when the app is closed. */

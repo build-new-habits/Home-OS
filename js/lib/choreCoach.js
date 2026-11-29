@@ -1,4 +1,6 @@
-// js/lib/choreCoach.js — 29 Nov 2026 v4
+// js/lib/choreCoach.js — 29 Nov 2026 v5
+// v5: weekOccurrences/shapeWeek take todayIso; a week more than a week
+// ahead projects each rolling job forward from when it's next due.
 // v4 (Graeme, 29 Nov 2026, planning the week): shapeWeek takes `capacity`
 // (minutes each weekday; hygiene never waits, other jobs slip later in the
 // week or to next week, listed); month_week (which week of the month a
@@ -339,7 +341,7 @@ export function kitchenLinks(jobs, doneList, { todayIso, yesterday = [], shopTod
  * days it may move to and still stay inside its interval.
  * Rolling jobs come round from their freshness; fixed jobs on their weekdays.
  */
-export function weekOccurrences(jobs, doneList, weekStartIso) {
+export function weekOccurrences(jobs, doneList, weekStartIso, todayIso = null) {
   const out = [];
   for (const job of jobs || []) {
     if (job.archived || !inMonths(job, weekStartIso)) continue;
@@ -376,10 +378,22 @@ export function weekOccurrences(jobs, doneList, weekStartIso) {
       }
       continue;
     }
-    const f = freshness(job, doneList, weekStartIso);
-    if (f.value == null) continue;
     const interval = Math.max(1, Number(job.interval_days) || 7);
-    let due = Math.max(0, Math.ceil((1 - f.value) * interval));
+    let due;
+    if (todayIso && daysBetween(todayIso, weekStartIso) > 7) {
+      // v5: a week further ahead. Assume each time comes round when due from
+      // today, rather than every overdue job piling onto that Monday.
+      const f = freshness(job, doneList, todayIso);
+      if (f.value == null) continue;
+      const first = addDaysIso(todayIso, Math.max(0, Math.ceil((1 - f.value) * interval)));
+      const gap = daysBetween(first, weekStartIso);
+      const steps = gap > 0 ? Math.ceil(gap / interval) : 0;
+      due = daysBetween(weekStartIso, addDaysIso(first, steps * interval));
+    } else {
+      const f = freshness(job, doneList, weekStartIso);
+      if (f.value == null) continue;
+      due = Math.max(0, Math.ceil((1 - f.value) * interval));
+    }
     while (due < 7) {
       // May come forward up to two days, or slip by its slack, never past the week.
       out.push({ job, due, earliest: Math.max(0, due - Math.min(2, interval - 1)), latest: Math.min(6, due + Math.max(0, Number(job.slack_days) || 0)) });
@@ -401,8 +415,8 @@ export function weekOccurrences(jobs, doneList, weekStartIso) {
  * in `later`: it comes round again next week. Hygiene never waits.
  * @returns {{ days: {index, iso, name, minutes, cap, over, jobs: object[], light}[], total, busiest, later: object[], laterMinutes }}
  */
-export function shapeWeek(jobs, doneList, { weekStartIso, even = true, lightDays = [], lightCap = 15, capacity = null } = {}) {
-  const occ = weekOccurrences(jobs, doneList, weekStartIso);
+export function shapeWeek(jobs, doneList, { weekStartIso, even = true, lightDays = [], lightCap = 15, capacity = null, todayIso = null } = {}) {
+  const occ = weekOccurrences(jobs, doneList, weekStartIso, todayIso);
   const capFor = (iso) => {
     if (!Array.isArray(capacity)) return null;
     const c = capacity[weekdayOf(iso)];

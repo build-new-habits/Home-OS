@@ -1,4 +1,5 @@
-// js/routes.js — 28 Nov 2026 v17
+// js/routes.js — 29 Nov 2026 v18
+// v18: appends 'upkeep-occasion' (planning ahead for Christmas, Easter, guests).
 // v17: appends 'upkeep-steps' (Phase 46b).
 // v16: appends the Upkeep pages (Phase 46).
 // v15: appends 'occasions'.
@@ -351,7 +352,9 @@ export const routes = [
   { path: 'upkeep-seasons', title: 'Upkeep: seasons', load: () => import('./views/upkeepSeasons.js') },
   { path: 'upkeep-job', title: 'A job', load: () => import('./views/upkeepJob.js') },
   // 28 Nov 2026. Appended (Phase 46b): a job's steps, for Do it with me.
-  { path: 'upkeep-steps', title: 'Steps', load: () => import('./views/upkeepSteps.js') }
+  { path: 'upkeep-steps', title: 'Steps', load: () => import('./views/upkeepSteps.js') },
+  // 29 Nov 2026. Appended: plan for an occasion (Hearth).
+  { path: 'upkeep-occasion', title: 'Plan for an occasion', load: () => import('./views/upkeepOccasion.js') }
 ];
 
 export function findRoute(path) {
