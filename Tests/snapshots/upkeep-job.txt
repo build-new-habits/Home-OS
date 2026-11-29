@@ -28,9 +28,35 @@ form.card.upkeep-form
       option
       option
       option
+      option
+  div.field[hidden=]
+    label"Which day"
+    input[type=date]
+  div.field[hidden=]
+    label"Which week of the month"
+    select
+      option
+      option
+      option
+      option
+      option
+      option
+  div.field[hidden=]
+    label"Which day that week"
+    select
+      option
+      option
+      option
+      option
+      option
+      option
+      option
+      option
   div.field
     label"How long it takes"
     select
+      option
+      option
       option
       option
       option
@@ -57,6 +83,10 @@ form.card.upkeep-form
     select
       option
       option
+  div.field
+    label"What it involves (optional)"
+    textarea
+    p.field-hint
   p.field-error[role=alert]
 div.action-bar
   button.action-bar__control.btn.btn-primary[type=button]"Add this job"

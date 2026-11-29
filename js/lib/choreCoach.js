@@ -1,4 +1,10 @@
-// js/lib/choreCoach.js — 28 Nov 2026 v2
+// js/lib/choreCoach.js — 29 Nov 2026 v4
+// v4 (Graeme, 29 Nov 2026, planning the week): shapeWeek takes `capacity`
+// (minutes each weekday; hygiene never waits, other jobs slip later in the
+// week or to next week, listed); month_week (which week of the month a
+// monthly job comes round, monthWindow); seasonSoon (a season a week away).
+// v3: groupWaiting — "These can wait" in four short groups, not one long
+// list (Graeme, 29 Nov 2026: "nearly smart and then it gets overwhelming").
 // v2 (46b): kitchen links. planDay takes `boost` (job id → reason): a job
 // the kitchen has made ready today (the oven after a roast, the fridge on
 // shop day). kitchenLinks() works out which, from the plan. Hearth.
@@ -70,6 +76,7 @@ export function freshness(job, doneList, todayIso) {
   const mine = (doneList || []).filter((d) => d.job_id === job.id && d.on <= todayIso);
   if (job.due_on) return oneOffFreshness(job, mine, todayIso);
   if (job.schedule_mode === 'fixed') return fixedFreshness(job, mine, todayIso);
+  if (job.month_week) return monthFreshness(job, mine, todayIso);
   if (!mine.length) return { value: null, guess: false, last: null };
   const interval = Math.max(1, Number(job.interval_days) || 7);
   // The most recent record wins. A real completion on the same day as a
@@ -85,6 +92,47 @@ export function freshness(job, doneList, todayIso) {
 function oneOffFreshness(job, mine, todayIso) {
   const done = mine.some((d) => d.on >= job.due_on && (d.kind === 'full' || d.kind === 'part'));
   return { value: !done && todayIso >= job.due_on ? 1 : 0, guess: false, last: done ? mine.map((d) => d.on).sort().pop() : null };
+}
+
+// ---- Which week of the month (v4) ----------------------------------------
+
+function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+
+/**
+ * The dates a month_week job may be done in a given month: days 1-7 for the
+ * first week, 8-14, 15-21, 22-28, or the last seven days for "last". With a
+ * weekday, just that day in the window. Pure.
+ * @returns {{ from: string, to: string }}
+ */
+export function monthWindow(job, year, month) {
+  const n = daysInMonth(year, month);
+  const week = Number(job.month_week) || 1;
+  const start = week >= 5 ? n - 6 : (week - 1) * 7 + 1;
+  const pad = (d) => `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  const from = pad(start); const to = pad(start + 6);
+  const wd = Array.isArray(job.weekdays) && job.weekdays.length ? Number(job.weekdays[0]) : null;
+  if (wd == null) return { from, to };
+  for (let k = 0; k < 7; k += 1) {
+    const iso = addDaysIso(from, k);
+    if (weekdayOf(iso) === wd) return { from: iso, to: iso };
+  }
+  return { from, to };
+}
+
+/** Ready from its window in this month until done; months it skips stay fresh. */
+function monthFreshness(job, mine, todayIso) {
+  const y = Number(todayIso.slice(0, 4)); const m = monthOf(todayIso);
+  const every = Math.max(1, Math.round((Number(job.interval_days) || 30) / 30));
+  const last = mine.length ? mine.map((d) => d.on).sort().pop() : null;
+  const win = monthWindow(job, y, m);
+  const monthStart = `${todayIso.slice(0, 7)}-01`;
+  const doneThisMonth = Boolean(last && last >= monthStart);
+  // Every 2 or 3 months: a month inside the gap since the last time is skipped.
+  const monthsSince = last ? (y - Number(last.slice(0, 4))) * 12 + (m - monthOf(last)) : every;
+  if (doneThisMonth || monthsSince < every) return { value: 0, guess: false, last };
+  if (todayIso >= win.from) return { value: 1, guess: false, last };
+  // Before its week it shows as coming, never as ready (Today picks from 0.8).
+  return { value: Math.min(0.7, Math.max(0, 1 - daysBetween(todayIso, win.from) / 30)), guess: false, last };
 }
 
 function fixedFreshness(job, mine, todayIso) {
@@ -221,6 +269,36 @@ export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20
   return { picked, used, waiting, doneToday: [...doneToday] };
 }
 
+/**
+ * "These can wait", sorted into a few groups by when. Pure.
+ * Order is the order you'd reach for them; empty groups are left out.
+ * @returns {{ key: string, title: string, items: object[] }[]}
+ */
+export const WAIT_GROUPS = [
+  { key: 'next', title: 'Next up, if there’s time' },
+  { key: 'fuller', title: 'For a day with more energy' },
+  { key: 'body', title: 'For a day your body’s up to it' },
+  { key: 'week', title: 'Later this week' },
+  { key: 'later', title: 'Not for a while' },
+  { key: 'done', title: 'Done today' }
+];
+
+export function waitGroupOf(w) {
+  const r = String(w.reason || '');
+  if (w.done || r === 'Done today') return 'done';
+  if (r.startsWith('Tomorrow')) return 'next';
+  if (r.startsWith('Saved for a day your body')) return 'body';
+  if (r.startsWith('Saved for')) return 'fuller';
+  if (/^Fine until (Mon|Tue|Wed|Thu|Fri|Sat|Sun)/.test(r)) return 'week';
+  return 'later';
+}
+
+export function groupWaiting(waiting = []) {
+  const by = new Map(WAIT_GROUPS.map((g) => [g.key, []]));
+  for (const w of waiting) by.get(waitGroupOf(w)).push(w);
+  return WAIT_GROUPS.map((g) => ({ ...g, items: by.get(g.key) })).filter((g) => g.items.length);
+}
+
 // ---- Kitchen links (Hearth) -------------------------------------------------
 
 /** Meals that leave the oven needing a wipe. By name, so it works for any meal. */
@@ -272,6 +350,25 @@ export function weekOccurrences(jobs, doneList, weekStartIso) {
       continue;
     }
     if (job.job_kind === 'book') continue;
+    if (job.month_week && job.schedule_mode !== 'fixed') {
+      // v4: its window in whichever month(s) this week touches.
+      const lastIso = addDaysIso(weekStartIso, 6);
+      const mine = (doneList || []).filter((d) => d.job_id === job.id).map((d) => d.on).sort();
+      const every = Math.max(1, Math.round((Number(job.interval_days) || 30) / 30));
+      for (const iso of new Set([weekStartIso.slice(0, 7), lastIso.slice(0, 7)])) {
+        const y = Number(iso.slice(0, 4)); const m = Number(iso.slice(5, 7));
+        const win = monthWindow(job, y, m);
+        const last = mine.filter((d) => d < `${iso}-01`).pop() || null;
+        const doneIn = mine.some((d) => d.slice(0, 7) === iso);
+        const since = last ? (y - Number(last.slice(0, 4))) * 12 + (m - monthOf(last)) : every;
+        if (doneIn || since < every) continue;
+        const a = Math.max(0, daysBetween(weekStartIso, win.from));
+        const b = Math.min(6, daysBetween(weekStartIso, win.to));
+        if (a > 6 || b < 0 || a > b) continue;
+        out.push({ job, due: a, earliest: a, latest: b });
+      }
+      continue;
+    }
     if (job.schedule_mode === 'fixed') {
       for (let k = 0; k < 7; k += 1) {
         const day = addDaysIso(weekStartIso, k);
@@ -295,37 +392,89 @@ export function weekOccurrences(jobs, doneList, weekStartIso) {
 /**
  * The week as it falls (every job on its due day) or evened out (the
  * busiest day as light as possible). Light days hold only hygiene jobs and
- * at most lightCap minutes. Same minutes either way: nothing is dropped.
- * @returns {{ days: {index, iso, name, minutes, jobs: object[], light}[], total, busiest }}
+ * at most lightCap minutes.
+ *
+ * v4: `capacity` is minutes for each weekday (0 = Monday), null for no
+ * limit. With it, a day is filled to its time and no further, except by
+ * hygiene; comfort and tidy jobs may slip to any later day this week (the
+ * weekend you gave more time to), and what still doesn't fit is returned
+ * in `later`: it comes round again next week. Hygiene never waits.
+ * @returns {{ days: {index, iso, name, minutes, cap, over, jobs: object[], light}[], total, busiest, later: object[], laterMinutes }}
  */
-export function shapeWeek(jobs, doneList, { weekStartIso, even = true, lightDays = [], lightCap = 15 } = {}) {
+export function shapeWeek(jobs, doneList, { weekStartIso, even = true, lightDays = [], lightCap = 15, capacity = null } = {}) {
   const occ = weekOccurrences(jobs, doneList, weekStartIso);
-  const days = Array.from({ length: 7 }, (_, k) => ({
-    index: k, iso: addDaysIso(weekStartIso, k), name: DAY_NAMES[weekdayOf(addDaysIso(weekStartIso, k))],
-    minutes: 0, jobs: [], light: lightDays.includes(weekdayOf(addDaysIso(weekStartIso, k)))
-  }));
+  const capFor = (iso) => {
+    if (!Array.isArray(capacity)) return null;
+    const c = capacity[weekdayOf(iso)];
+    return c == null || c === '' ? null : Math.max(0, Number(c) || 0);
+  };
+  const days = Array.from({ length: 7 }, (_, k) => {
+    const iso = addDaysIso(weekStartIso, k);
+    return { index: k, iso, name: DAY_NAMES[weekdayOf(iso)], minutes: 0, cap: capFor(iso), over: 0, jobs: [], light: lightDays.includes(weekdayOf(iso)) };
+  });
+  const later = [];
   const place = (o, k) => { days[k].jobs.push(o.job); days[k].minutes += Number(o.job.minutes) || 0; };
-  if (!even) {
+  const limited = days.some((d) => d.cap != null);
+  if (!even && !limited) {
     for (const o of occ) place(o, o.due);
   } else {
-    // Longest first onto the lightest allowed day: the standard greedy for
-    // keeping the busiest day small. Ties go to the earliest day.
-    const ordered = occ.slice().sort((a, b) => (b.job.minutes - a.job.minutes) || (a.due - b.due) || String(a.job.title).localeCompare(String(b.job.title)));
+    // Hygiene first, then longest first, onto the allowed day with the most
+    // room: the standard greedy for keeping the busiest day small.
+    const ordered = occ.slice().sort((a, b) => ((a.job.tier === 'hygiene' ? 0 : 1) - (b.job.tier === 'hygiene' ? 0 : 1))
+      || (b.job.minutes - a.job.minutes) || (a.due - b.due) || String(a.job.title).localeCompare(String(b.job.title)));
+    const room = (d) => (d.cap == null ? Infinity : d.cap - d.minutes);
     for (const o of ordered) {
+      const mins = Number(o.job.minutes) || 0;
+      const hygiene = o.job.tier === 'hygiene';
+      const lastDay = limited && !hygiene ? 6 : o.latest;
+      const firstDay = even ? o.earliest : o.due;
       let best = null;
-      for (let k = o.earliest; k <= o.latest; k += 1) {
+      for (let k = firstDay; k <= lastDay; k += 1) {
         const d = days[k];
-        if (d.light && (o.job.tier !== 'hygiene' || d.minutes + o.job.minutes > lightCap)) continue;
-        if (best == null || d.minutes < days[best].minutes) best = k;
+        if (d.light && (!hygiene || d.minutes + mins > lightCap)) continue;
+        if (room(d) < mins) continue;
+        if (!even) { best = k; break; }
+        if (best == null || d.minutes - (d.cap ?? 0) < days[best].minutes - (days[best].cap ?? 0)) best = k;
       }
-      // Nowhere allowed (a light day was its only option): it stays on its
-      // own day rather than disappearing. Light means lighter, not empty.
-      place(o, best == null ? o.due : best);
+      if (best != null) { place(o, best); continue; }
+      if (hygiene || !limited) {
+        // Nowhere with room: it stays on the day in its window with the most
+        // room. Hygiene doesn't wait; light means lighter, not empty.
+        let k2 = o.due;
+        for (let k = o.earliest; k <= o.latest; k += 1) if (room(days[k]) > room(days[k2])) k2 = k;
+        place(o, k2);
+      } else {
+        later.push(o.job);
+      }
     }
   }
-  for (const d of days) d.jobs.sort((a, b) => String(a.title).localeCompare(String(b.title)));
+  for (const d of days) {
+    d.jobs.sort((a, b) => String(a.title).localeCompare(String(b.title)));
+    d.over = d.cap == null ? 0 : Math.max(0, d.minutes - d.cap);
+  }
+  later.sort((a, b) => String(a.title).localeCompare(String(b.title)));
   const total = days.reduce((s, d) => s + d.minutes, 0);
-  return { days, total, busiest: Math.max(...days.map((d) => d.minutes)) };
+  return { days, total, busiest: Math.max(...days.map((d) => d.minutes)), later,
+    laterMinutes: later.reduce((n, j) => n + (Number(j.minutes) || 0), 0) };
+}
+
+/**
+ * A seasonal pack whose season starts in the next seven days and has
+ * nothing of yours planned yet: Today says so a week ahead. Pure.
+ * @returns {{ pack: object, startsOn: string, days: number } | null}
+ */
+export function seasonSoon(packs, jobs, todayIso) {
+  for (const pack of packs || []) {
+    const m = Number(pack.opens_month);
+    let y = Number(todayIso.slice(0, 4));
+    let startsOn = `${y}-${String(m).padStart(2, '0')}-01`;
+    if (startsOn < todayIso) { y += 1; startsOn = `${y}-${String(m).padStart(2, '0')}-01`; }
+    const days = daysBetween(todayIso, startsOn);
+    if (days < 1 || days > 7) continue;
+    const planned = (jobs || []).some((j) => !j.archived && String(j.template_id || '').startsWith(`${pack.id}/`) && j.due_on && j.due_on >= todayIso);
+    if (!planned) return { pack, startsOn, days };
+  }
+  return null;
 }
 
 // ---- Seasons -----------------------------------------------------------

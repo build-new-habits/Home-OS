@@ -1,4 +1,5 @@
-// js/views/hearth.js — 28 Nov 2026 v2
+// js/views/hearth.js — 29 Nov 2026 v3
+// v3: Upkeep row: free adds your own jobs and one-offs; Hearth fits the week to your time.
 // v2: the price decided on 27 Nov (£3.99 a month or £34.99 a year), and
 // Upkeep's row in the table.
 // Phase 36a. "Hearth" (#/hearth): what the paid tier adds, and which one
@@ -25,7 +26,7 @@ export const ROWS = [
   ['Your recipes', `Up to ${FREE_LIMITS.recipes}`, 'As many as you like'],
   ['Import', `${FREE_LIMITS.importsPerMonth} a month, from a link or a caption`, 'As many as you like, plus Instagram, TikTok and cookbook photos'],
   ['Community library', `${FREE_LIMITS.libraryPerMonth} recipes each month`, 'The whole library'],
-  ['Upkeep', 'Today’s jobs, fitted to your energy and time; Do it with me', 'Seasonal jobs spread over Saturdays, an even week with lighter days, jobs shared out, cleaning jobs that follow your cooking, supplies to the shopping list'],
+  ['Upkeep', 'Today’s jobs, fitted to your energy and time; Do it with me; add your own jobs and one-offs', 'Seasonal jobs spread over Saturdays, a week fitted to your time each day, an even week with lighter days, jobs shared out, cleaning jobs that follow your cooking, supplies to the shopping list'],
   ['Nutrition', 'Calories', 'Full macros, daily amounts, per person'],
   ['Household', 'One phone', 'The whole family, on every phone'],
   ['Cook mode', 'Yes', 'Yes'],

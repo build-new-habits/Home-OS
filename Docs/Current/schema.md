@@ -1,5 +1,5 @@
 # Home PWA: Schema (Canonical)
-28 Nov 2026 v31
+29 Nov 2026 v32
 
 **This is the single source of truth for the database.** Every phase reads
 this before writing code. If live code and this document disagree, stop and
@@ -11,6 +11,20 @@ policies**, 3 trigger functions, 25 update triggers.
 
 **No longer single-owner.** Revision 8 moved 13 tables to household
 ownership; 5 remain personal. See §0f and §4.
+
+---
+
+## 0ac. Revision 34 — which week of the month (29 Nov 2026)
+
+`upkeep_jobs.month_week smallint`, nullable, check between 1 and 5.
+
+A monthly job (every 1, 2 or 3 months) can come round in a chosen week of
+the month: 1–4 are days 1–7, 8–14, 15–21 and 22–28; 5 is the last seven
+days. With a day in `weekdays`, it is that day in that week. Null keeps
+the old behaviour: whenever it is due. Until the migration runs, the app
+reads and writes the table without it and keeps the choice on the phone.
+
+Migration: `migrations/034_upkeep_month_week.sql`.
 
 ---
 
@@ -1457,6 +1471,7 @@ Index on `(household_id, created_at)` for the monthly count.
 | due_on | date | nullable. A one-off date: a seasonal job's Saturday, a booking |
 | archived | boolean | not null default false. Stopped, not deleted |
 | assignee_member_id | uuid | nullable, references household_members, on delete set null (Hearth) |
+| month_week | smallint | nullable; check 1–5. Which week of the month a monthly job comes round (5 = last). With `weekdays`, that day in that week (revision 34) |
 
 Revision 32. Index on `household_id`.
 
