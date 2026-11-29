@@ -1,4 +1,5 @@
 // Tests/import.mjs — 29 Nov 2026 v3
+// v6: ready meals (a branded pack as a meal).
 // v5: weights in brackets, whole fish, plum tomatoes (sea bass, 29 Nov 2026).
 // v4: saved recipes tidied (data/recipeRepair.js).
 // v3: measures a cook writes keep their unit ("1/4 of what?", 29 Nov 2026).
@@ -309,6 +310,19 @@ check('imported says where from', rows[0].origin === 'Imported from Pie Site', r
   const whole = (ref.foods || ref).find((f) => f.slug === 'sea-bass-whole');
   const fillet = (ref.foods || ref).find((f) => f.slug === 'sea-bass-fillet');
   check('a whole fish counts half its weight as flesh', Math.abs(whole.protein_g - fillet.protein_g / 2) < 0.1 && /Half the weight/.test(whole.basis));
+}
+
+// ---- v6: a ready meal is one pack of a food, shared by who it serves ----
+{
+  const rm = await import(pathToFileURL(path.join(REPO, 'js/views/readyMeal.js')).href);
+  check('pack size in grams', rm.packGrams({ amount: 400, unit: 'g' }) === 400 && rm.packGrams({ amount: 1.2, unit: 'kg' }) === 1200);
+  check('a pack in ml has no weight to guess', rm.packGrams({ amount: 500, unit: 'ml' }) === null && rm.packGrams(null) === null);
+  check('the pack size leaves the meal name', rm.mealName('Cook Lasagne (400 g)') === 'Cook Lasagne');
+  const d = rm.readyDraft({ name: 'Cook Lasagne', foodName: 'Cook Lasagne (400 g)', kind: 'dinner', serves: 2 });
+  check('a ready meal is one pack of its food', d.ingredients.length === 1 && d.ingredients[0].quantity === 1 && d.ingredients[0].unit === 'item' && d.ingredients[0].name === 'Cook Lasagne (400 g)');
+  check('it serves who the pack serves', d.serves === 2 && d.kind === 'dinner');
+  check('its one step says piping hot', d.steps.length === 1 && /piping hot/.test(d.steps[0].instruction));
+  check('the draft passes the recipe rules', own.validateDraft(d).length === 0, JSON.stringify(own.validateDraft(d)));
 }
 
 console.log(`  ${checks} checks`);
