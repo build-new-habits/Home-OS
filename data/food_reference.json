@@ -1,7 +1,7 @@
 {
- "version": 5,
- "updated": "2026-11-27",
- "note": "Published composition averages (USDA FoodData Central; McCance and Widdowson). Factual measurements, rounded. Foods created from these carry source='reference' and are shown as estimates until a real product is scanned. fibre_g (v3, 3 Oct 2026) is AOAC dietary fibre per 100 g, rounded. v4 (4 Oct 2026): everyday shop-bought and takeaway foods, generic, from CoFID 2019 (OGL v3.0) where it has them; portion_g is a typical adult portion. v5 (27 Nov 2026): world pantry and Christmas ingredients; every food carries all five figures and a basis; carbohydrate is UK-style everywhere (fibre not counted), so USDA figures have fibre taken out. v6 (27 Nov 2026): seasons and occasions foods (barbecue cuts, spring and summer produce, pumpkin, marshmallows, sprinkles).",
+ "version": 6,
+ "updated": "2026-11-29",
+ "note": "Published composition averages (USDA FoodData Central; McCance and Widdowson). Factual measurements, rounded. Foods created from these carry source='reference' and are shown as estimates until a real product is scanned. fibre_g (v3, 3 Oct 2026) is AOAC dietary fibre per 100 g, rounded. v4 (4 Oct 2026): everyday shop-bought and takeaway foods, generic, from CoFID 2019 (OGL v3.0) where it has them; portion_g is a typical adult portion. v5 (27 Nov 2026): world pantry and Christmas ingredients; every food carries all five figures and a basis; carbohydrate is UK-style everywhere (fibre not counted), so USDA figures have fibre taken out. v6 (27 Nov 2026): seasons and occasions foods (barbecue cuts, spring and summer produce, pumpkin, marshmallows, sprinkles). v6 (29 Nov 2026): whole fish per 100 g as bought (half is flesh); fresh plum tomatoes, so 'plum tomatoes' is no longer a tin.",
  "foods": [
   {
    "slug": "egg-small",
@@ -930,7 +930,10 @@
     "chopped tomatoes",
     "tinned tomatoes",
     "tin of tomatoes",
-    "plum tomatoes"
+    "tinned plum tomatoes",
+    "tin of plum tomatoes",
+    "tins of plum tomatoes",
+    "plum tomatoes, tinned"
    ],
    "grams_per_item": 400,
    "item_label": "tin",
@@ -2663,7 +2666,11 @@
    "aliases": [
     "olives",
     "black olives",
-    "green olives"
+    "green olives",
+    "green and black olives",
+    "black and green olives",
+    "mixed olives",
+    "kalamata olives"
    ],
    "calories_per_100g": 145,
    "protein_g": 1.0,
@@ -11738,6 +11745,95 @@
    "carbs_g": 93.0,
    "fibre_g": 0.0,
    "basis": "Typical of UK supermarket labels per 100 g; brands vary."
+  },
+  {
+   "slug": "sea-bass-whole",
+   "name": "Sea bass, whole",
+   "category": "food_fresh",
+   "aliases": [
+    "whole sea bass",
+    "sea bass whole",
+    "whole seabass"
+   ],
+   "grams_per_item": 500,
+   "item_label": "fish",
+   "calories_per_100g": 49,
+   "protein_g": 9.2,
+   "fat_g": 1.0,
+   "carbs_g": 0.0,
+   "fibre_g": 0.0,
+   "basis": "Half the weight of a whole gutted fish is flesh you eat; the rest is head, bone, skin and fins. Figures are the fillet's, halved, per 100 g as bought."
+  },
+  {
+   "slug": "sea-bream-whole",
+   "name": "Sea bream, whole",
+   "category": "food_fresh",
+   "aliases": [
+    "whole sea bream",
+    "whole bream",
+    "whole dorade"
+   ],
+   "grams_per_item": 450,
+   "item_label": "fish",
+   "calories_per_100g": 48,
+   "protein_g": 8.8,
+   "fat_g": 1.5,
+   "carbs_g": 0.0,
+   "fibre_g": 0.0,
+   "basis": "Half the weight of a whole gutted fish is flesh you eat; the rest is head, bone, skin and fins. Figures are the fillet's, halved, per 100 g as bought."
+  },
+  {
+   "slug": "trout-whole",
+   "name": "Trout, whole",
+   "category": "food_fresh",
+   "aliases": [
+    "whole trout",
+    "whole rainbow trout"
+   ],
+   "grams_per_item": 350,
+   "item_label": "fish",
+   "calories_per_100g": 64,
+   "protein_g": 10.0,
+   "fat_g": 2.7,
+   "carbs_g": 0.0,
+   "fibre_g": 0.0,
+   "basis": "Half the weight of a whole gutted fish is flesh you eat; the rest is head, bone, skin and fins. Figures are the fillet's, halved, per 100 g as bought."
+  },
+  {
+   "slug": "mackerel-whole",
+   "name": "Mackerel, whole",
+   "category": "food_fresh",
+   "aliases": [
+    "whole mackerel"
+   ],
+   "grams_per_item": 300,
+   "item_label": "fish",
+   "calories_per_100g": 117,
+   "protein_g": 9.0,
+   "fat_g": 9.0,
+   "carbs_g": 0.0,
+   "fibre_g": 0.0,
+   "basis": "Half the weight of a whole gutted fish is flesh you eat; the rest is head, bone, skin and fins. Figures are the fillet's, halved, per 100 g as bought."
+  },
+  {
+   "slug": "tomato-plum",
+   "name": "Plum tomato",
+   "category": "food_fresh",
+   "aliases": [
+    "plum tomato",
+    "plum tomatoes",
+    "roma tomato",
+    "roma tomatoes",
+    "fresh plum tomatoes"
+   ],
+   "grams_per_item": 65,
+   "item_label": "tomato",
+   "calories_per_100g": 18,
+   "protein_g": 0.9,
+   "fat_g": 0.2,
+   "carbs_g": 2.7,
+   "fibre_g": 1.2,
+   "basis": "The same as any fresh tomato per 100 g; a plum tomato weighs about 65 g."
   }
  ]
 }

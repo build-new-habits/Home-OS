@@ -1,4 +1,4 @@
-// js/data/ownRecipe.js — 29 Nov 2026 v7
+// js/data/ownRecipe.js — 29 Nov 2026 v8
 // v7: parseIngredientLine keeps the measure a cook wrote. "2 heaped tbsp
 // paste" is 2 tbsp (was 2 items of "heaped tbsp paste"); "2 cloves garlic"
 // is "garlic cloves" and "1 head cauliflower" "cauliflower head", so they
@@ -6,6 +6,7 @@
 // passata; "paneer cut into cubes" puts the cutting after a comma so the
 // food still matches. foodFor is exported for data/recipeRepair.js.
 // Graeme, 29 Nov 2026: "1/4 of what?"
+// v8: a weight in brackets is used ("4 potatoes (600g)" is 600 g).
 // v6: resolveName finds "large onion" as "Onion, large" and "garlic cloves,
 // finely chopped" as a garlic clove (data/ingredientMatch.js); a food matched
 // in the offline tables saves its figures, source 'reference'.
@@ -47,7 +48,7 @@ import { toStorage, ENTRY_UNITS } from '../lib/units.js';
 import { COURSES, isMissingColumnError } from './courses.js';
 import { ingredientLine } from '../lib/units.js';
 import { readAll } from '../lib/readAll.js';
-import { candidateKeys, sortedKey } from './ingredientMatch.js';
+import { candidateKeys, sortedKey, cleanName } from './ingredientMatch.js';
 import { measureWord, toMetric } from '../lib/kitchenMeasures.js';
 
 let courseColumn = null; // meals.course: null = not known yet (migration 026)
@@ -165,6 +166,33 @@ function measured(amount, word, rest) {
 }
 
 export function parseIngredientLine(line) {
+  const out = parseLine(line);
+  return out ? withBracketWeight(out, line) : out;
+}
+
+/**
+ * v8: "4 medium waxy potatoes (600g)", "1 large whole sea bass (1.5-2kg, net
+ * weight)", "2 chicken breasts (about 150g each)": the recipe has told us
+ * the weight, so use it rather than guessing from a count. A range is its
+ * middle. "each" multiplies by the count. Only for counted items.
+ * Graeme, 29 Nov 2026: a whole sea bass came out at 1,202 kcal.
+ */
+const BRACKET_WEIGHT = /\(\s*(?:about|approx\.?|roughly|around|c\.)?\s*(\d+(?:\.\d+)?)\s*(?:[-–]|to)?\s*(\d+(?:\.\d+)?)?\s*(kg|g)\b([^)]*)\)/i;
+function withBracketWeight(out, line) {
+  if (out.unit !== 'item' || out.quantity === '') return out;
+  const m = String(line || '').match(BRACKET_WEIGHT);
+  if (!m) return out;
+  const low = Number(m[1]);
+  const high = m[2] ? Number(m[2]) : low;
+  const per = m[3].toLowerCase() === 'kg' ? 1000 : 1;
+  let grams = ((low + high) / 2) * per;
+  if (/\beach\b/i.test(m[4])) grams *= Number(out.quantity) || 1;
+  if (!(grams > 0)) return out;
+  const name = out.name.replace(BRACKET_WEIGHT, '').replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ').replace(/^,\s*|,\s*$/g, '').trim();
+  return { quantity: Math.round(grams), unit: 'g', name: name || out.name, converted: `${String(line).trim().split('(')[0].trim()} (${m[0].slice(1, -1).trim()})` };
+}
+
+function parseLine(line) {
   let text = String(line || '').replace(/^\s*([-*•·]|\d+[.)])\s+/, '').trim();
   if (!text) return null;
   // v6: "a handful of basil", "a small knob of butter", "one cup of milk"
@@ -282,6 +310,12 @@ export function buildNameIndex(referenceFoods = [], ownFoods = []) {
       const k = normalise(alias);
       if (!byName.has(k)) byName.set(k, hit);
       if (!byKey.has(sortedKey(alias))) byKey.set(sortedKey(alias), hit);
+      // v8: "green and black olives" is also found as "black green olives",
+      // the way a line with "and" is cleaned before matching.
+      if (/\band\b/.test(alias)) {
+        const cleaned = sortedKey(cleanName(alias));
+        if (cleaned && !byKey.has(cleaned)) byKey.set(cleaned, hit);
+      }
     }
   }
   for (const food of ownFoods) {

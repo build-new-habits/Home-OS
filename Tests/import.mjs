@@ -1,4 +1,5 @@
 // Tests/import.mjs — 29 Nov 2026 v3
+// v5: weights in brackets, whole fish, plum tomatoes (sea bass, 29 Nov 2026).
 // v4: saved recipes tidied (data/recipeRepair.js).
 // v3: measures a cook writes keep their unit ("1/4 of what?", 29 Nov 2026).
 // v2 (Phase 34): kitchen measures to grams, matching ingredient lines to
@@ -284,6 +285,30 @@ check('imported says where from', rows[0].origin === 'Imported from Pie Site', r
   check('saved unmeasured bunch becomes grams', bunch && bunch.unit === 'g' && bunch.quantity_g > 0);
   check('unmeasured with no measure is left', fix({ quantity_g: 1, unit: 'item', display_text: 'raita or your favourite chutney' }, 'raita or your favourite chutney') === null);
   check('a food with figures is never touched', fix({ quantity_g: 2, unit: 'item', display_text: '2 cloves garlic' }, 'cloves garlic', 120) === null);
+}
+
+// ---- v5: the whole sea bass (Graeme, 29 Nov 2026: 1,202 kcal a serving) ----
+{
+  const p = (line) => own.parseIngredientLine(line);
+  const ref = JSON.parse(readFileSync(path.join(REPO, 'data/food_reference.json'), 'utf8'));
+  const idx = own.buildNameIndex(ref.foods || ref, []);
+  const r = (name) => own.resolveName(name, idx)?.entry.slug;
+  const fish = p('1 large whole sea bass (1.5-2kg, net weight), scaled and gutted');
+  check('a weight range in brackets is used: 1750 g', fish.unit === 'g' && fish.quantity === 1750, JSON.stringify(fish));
+  check('the bracket leaves the name', !/\(/.test(fish.name));
+  check('a whole sea bass is the whole fish, not a fillet', r(fish.name) === 'sea-bass-whole', r(fish.name));
+  check('a sea bass fillet is still a fillet', r('sea bass fillets') === 'sea-bass-fillet' || r('sea bass') === 'sea-bass-fillet');
+  const pots = p('4 medium waxy potatoes (600g), cut into 2mm thick slices');
+  check('4 potatoes (600g) is 600 g of potato', pots.unit === 'g' && pots.quantity === 600 && r(pots.name) === 'potato-medium', JSON.stringify(pots));
+  const each = p('2 chicken breasts (about 150g each)');
+  check('"150g each" times two is 300 g', each.unit === 'g' && each.quantity === 300, JSON.stringify(each));
+  const toms = p('7 plum tomatoes, cut into 5mm slices');
+  check('7 plum tomatoes are fresh, not 7 tins', r(toms.name) === 'tomato-plum' && toms.unit === 'item');
+  check('a tin of plum tomatoes is still a tin', r('tinned plum tomatoes') === 'chopped-tomatoes-tinned');
+  check('green and black olives are olives', r(p('200g green and black olives, pitted').name) === 'olives-pitted');
+  const whole = (ref.foods || ref).find((f) => f.slug === 'sea-bass-whole');
+  const fillet = (ref.foods || ref).find((f) => f.slug === 'sea-bass-fillet');
+  check('a whole fish counts half its weight as flesh', Math.abs(whole.protein_g - fillet.protein_g / 2) < 0.1 && /Half the weight/.test(whole.basis));
 }
 
 console.log(`  ${checks} checks`);

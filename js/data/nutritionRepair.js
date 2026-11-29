@@ -1,4 +1,9 @@
-// js/data/nutritionRepair.js — 27 Nov 2026 v3
+// js/data/nutritionRepair.js — 29 Nov 2026 v4
+// v4: REFERENCE_VERSION 6 (whole fish, fresh plum tomatoes). A food is
+// first matched the way recipe lines are (any word order, size words
+// dropped, "whole" kept), so "large whole sea bass" is the whole fish and
+// not, by its last two words, a fillet. Graeme, 29 Nov 2026: a whole sea
+// bass recipe came out at 1,202 kcal.
 // v3: foods filled from the app's own reference are brought up to date once
 // when the reference changes (v5, 27 Nov 2026: carbohydrate UK-style, the
 // world pantry). Only source 'reference': a figure typed or scanned is never
@@ -26,7 +31,8 @@
 import { supabase } from '../supabaseClient.js';
 import { readAll } from '../lib/readAll.js';
 import { updateFood } from './foods.js';
-import { lookup as lookupReference } from './foodReference.js';
+import { lookup as lookupReference, referenceBySlug } from './foodReference.js';
+import { candidateKeys, sortedKey } from './ingredientMatch.js';
 import { loadCofid, bestMatch, rememberFibre } from './cofid.js';
 
 const LOG_KEY = 'home-os-nutrition-fixes';
@@ -35,7 +41,7 @@ const UNSEEN_KEY = 'home-os-nutrition-fixes-unseen';
 const REFRESHED_KEY = 'home-os-reference-refreshed';
 
 /** Bump when data/food_reference.json changes figures already in use. */
-export const REFERENCE_VERSION = 5;
+export const REFERENCE_VERSION = 6;
 const COMPARED = ['calories_per_100g', 'protein_g', 'fat_g', 'carbs_g'];
 
 const BRANDS = [
@@ -81,11 +87,30 @@ function variants(clean) {
  * gates can check the matching without a database.
  * @returns {Promise<{ via: 'reference'|'tables', name: string, figures: object, fibre: number|null } | null>}
  */
+let keyIndex = null;
+/** Reference foods by sorted words of their name and aliases (v4). */
+async function referenceByKey() {
+  if (keyIndex) return keyIndex;
+  const map = new Map();
+  const bySlug = await referenceBySlug().catch(() => new Map());
+  for (const entry of bySlug.values()) {
+    for (const n of [entry.name, ...(entry.aliases || [])]) {
+      const k = sortedKey(n);
+      if (k && !map.has(k)) map.set(k, entry);
+    }
+  }
+  keyIndex = map;
+  return map;
+}
+
 export async function matchFood(food, cofidFoods = null) {
   const clean = cleanFoodName(food && food.name);
   if (!clean) return null;
+  // v4: the recipe-line way first, then the older name variants.
+  const byKey = await referenceByKey();
+  const keyed = candidateKeys(String(food.name || '')).map((k) => byKey.get(k)).find(Boolean) || null;
   for (const v of [String(food.name || ''), ...variants(clean)]) {
-    const entry = await lookupReference(v);
+    const entry = v === String(food.name || '') && keyed ? keyed : await lookupReference(v);
     if (entry && entry.calories_per_100g !== null && entry.calories_per_100g !== undefined) {
       const figures = {
         calories_per_100g: entry.calories_per_100g, protein_g: entry.protein_g, fat_g: entry.fat_g, carbs_g: entry.carbs_g,
