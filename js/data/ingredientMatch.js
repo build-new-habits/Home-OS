@@ -1,4 +1,5 @@
-// js/data/ingredientMatch.js — 24 Nov 2026 v1
+// js/data/ingredientMatch.js — 29 Nov 2026 v2
+// v2: "whole" is kept when trying a name ("whole sea bass" is the whole fish); waxy and floury are dropped (potatoes).
 // Phase 34. Finding the food an ingredient line means, without asking.
 //
 // Graeme, 24 Nov 2026: "We need to be better at figuring out the macros
@@ -47,7 +48,7 @@ const PREP = new Set([
 ]);
 // "virgin" kept out of PREP on purpose: "extra virgin olive oil" → "virgin olive oil"
 // still finds olive oil (every word except virgin matches and virgin is dropped below).
-const DROP_TOO = new Set(['virgin', 'unsalted', 'salted', 'plain', 'whole', 'large', 'medium', 'small', 'big', 'baby', 'mini', 'jumbo', 'very']);
+const DROP_TOO = new Set(['virgin', 'unsalted', 'salted', 'plain', 'whole', 'large', 'medium', 'small', 'big', 'baby', 'mini', 'jumbo', 'very', 'waxy', 'floury']);
 
 export const SIZES = ['small', 'medium', 'large'];
 
@@ -126,6 +127,9 @@ export function candidateKeys(rawName) {
   add(full);
   add(sortedKey(clean));
   if (size && core.length) add([...core, size].sort().join(' '));
+  // v2 (29 Nov 2026): "large whole sea bass" is a whole fish, not a fillet.
+  // Try the name with "whole" kept before the name without it.
+  if (wordsOf(clean).includes('whole') && core.length) add([...core, 'whole'].sort().join(' '));
   add(core.slice().sort().join(' '));
   if (core.length) add([...core, 'medium'].sort().join(' '));
   return keys;

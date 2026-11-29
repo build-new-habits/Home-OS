@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-# scripts/world_pantry.py — 27 Nov 2026 v1
+# scripts/world_pantry.py — 29 Nov 2026 v2
+# v2: whole fish (as bought: half the weight is flesh) and fresh plum
+# tomatoes; "plum tomatoes" no longer means a tin. Reference v6.
+#   Graeme, 29 Nov 2026: a whole sea bass recipe came out at 1,202 kcal.
 # Phase 38. The world pantry and Christmas ingredients in
 # data/food_reference.json, and UK-style carbohydrate everywhere.
 #
@@ -505,6 +508,18 @@ SPEC = [
        src=('uk', 'Grape juice, unsweetened')),
   dict(slug='elderflower-cordial', name='Elderflower cordial', category='drink', aliases=['elderflower', 'elderflower squash'], grams_per_ml=1.25,
        src=('label', 185, 0.0, 0.0, 46.0, 0.0, 'Worked out from UK cordial labels (17 to 18 kcal per 100 ml diluted 1:10 to 1:15), undiluted, per 100 g.')),
+  # ---------------- v2: whole fish, as bought ----------------
+  dict(slug='sea-bass-whole', name='Sea bass, whole', category='food_fresh', aliases=['whole sea bass', 'sea bass whole', 'whole seabass'], grams_per_item=500, item_label='fish',
+       src=('label', 49, 9.2, 1.0, 0.0, 0.0, "Half the weight of a whole gutted fish is flesh you eat; the rest is head, bone, skin and fins. Figures are the fillet's, halved, per 100 g as bought.")),
+  dict(slug='sea-bream-whole', name='Sea bream, whole', category='food_fresh', aliases=['whole sea bream', 'whole bream', 'whole dorade'], grams_per_item=450, item_label='fish',
+       src=('label', 48, 8.8, 1.5, 0.0, 0.0, "Half the weight of a whole gutted fish is flesh you eat; the rest is head, bone, skin and fins. Figures are the fillet's, halved, per 100 g as bought.")),
+  dict(slug='trout-whole', name='Trout, whole', category='food_fresh', aliases=['whole trout', 'whole rainbow trout'], grams_per_item=350, item_label='fish',
+       src=('label', 64, 10.0, 2.7, 0.0, 0.0, "Half the weight of a whole gutted fish is flesh you eat; the rest is head, bone, skin and fins. Figures are the fillet's, halved, per 100 g as bought.")),
+  dict(slug='mackerel-whole', name='Mackerel, whole', category='food_fresh', aliases=['whole mackerel'], grams_per_item=300, item_label='fish',
+       src=('label', 117, 9.0, 9.0, 0.0, 0.0, "Half the weight of a whole gutted fish is flesh you eat; the rest is head, bone, skin and fins. Figures are the fillet's, halved, per 100 g as bought.")),
+  # ---------------- v2: fresh plum tomatoes ----------------
+  dict(slug='tomato-plum', name='Plum tomato', category='food_fresh', aliases=['plum tomato', 'plum tomatoes', 'roma tomato', 'roma tomatoes', 'fresh plum tomatoes'], grams_per_item=65, item_label='tomato',
+       src=('blend', {'tomato-medium': 1}, 'The same as any fresh tomato per 100 g; a plum tomato weighs about 65 g.')),
 ]
 
 # Aliases that would now point two ways: the new, more exact food keeps them.
@@ -643,8 +658,20 @@ def main():
         if not f.get('basis'):
             f['basis'] = LEGACY_BASIS
 
-    doc['version'] = 5
-    doc['updated'] = '2026-11-27'
+    # v2: names that pointed at the wrong food.
+    for f in foods:
+        if f['slug'] == 'chopped-tomatoes-tinned':
+            f['aliases'] = [a for a in f.get('aliases', []) if a != 'plum tomatoes']
+            for a in ['tinned plum tomatoes', 'tin of plum tomatoes', 'tins of plum tomatoes', 'plum tomatoes, tinned']:
+                if a not in f['aliases']:
+                    f['aliases'].append(a)
+        if f['slug'] == 'olives-pitted':
+            for a in ['green and black olives', 'black and green olives', 'mixed olives', 'kalamata olives']:
+                if a not in f.setdefault('aliases', []):
+                    f['aliases'].append(a)
+
+    doc['version'] = 6
+    doc['updated'] = '2026-11-29'
     v4 = (" v4 (4 Oct 2026): everyday shop-bought and takeaway foods, generic, from CoFID 2019 (OGL v3.0) "
           "where it has them; portion_g is a typical adult portion.")
     note = doc['note']
@@ -654,6 +681,10 @@ def main():
           "basis; carbohydrate is UK-style everywhere (fibre not counted), so USDA figures have fibre taken out.")
     if 'v5 (27 Nov 2026)' not in note:
         note += v5
+    v6 = (" v6 (29 Nov 2026): whole fish per 100 g as bought (half is flesh); fresh plum tomatoes, so "
+          "'plum tomatoes' is no longer a tin.")
+    if 'v6 (29 Nov 2026)' not in note:
+        note += v6
     doc['note'] = note
     with open(ref_path, 'w', encoding='utf-8') as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1)
