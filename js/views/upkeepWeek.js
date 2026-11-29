@@ -5,6 +5,8 @@
 //     time; other jobs slip later in the week (to the weekend you gave more
 //     time); what still doesn't fit is shown as moving to next week, with
 //     its minutes. Hygiene never waits, and says so when it runs over.
+//     Setting your time is Hearth (Graeme, 29 Nov 2026); adding jobs and
+//     one-offs is free.
 //   - Coming up: one-off and seasonal jobs in the next eight weeks, each
 //     with Do it this week (skip ahead), and Add a one-off job.
 // Phase 46. Upkeep › Week (#/upkeep-week). Next Monday to Sunday.
@@ -81,7 +83,9 @@ export function render(mountEl) {
       return;
     }
     const asFalls = shapeWeek(jobs, done, { weekStartIso: monday, even: false });
-    const shaped = shapeWeek(jobs, done, { weekStartIso: monday, even, lightDays: even ? light : [], capacity: times });
+    // Your time each day is Hearth: without it the week is shaped as before.
+    const capacity = isHearth() ? times : null;
+    const shaped = shapeWeek(jobs, done, { weekStartIso: monday, even, lightDays: even ? light : [], capacity });
     const card = el('section', { class: 'card', 'aria-labelledby': 'upkeep-week-h' });
     const heavy = asFalls.days.reduce((a, d) => (d.minutes > a.minutes ? d : a), asFalls.days[0]);
     card.append(
@@ -98,7 +102,7 @@ export function render(mountEl) {
     }
     card.appendChild(seg);
     if (even && !isHearth()) card.appendChild(el('p', { class: 'field-hint', text: 'Evening out is part of Hearth. You can look; Use this week says more.' }));
-    if (times) {
+    if (capacity) {
       card.appendChild(el('p', { class: 'upkeep-week-fit', text: shaped.later.length
         ? `${shaped.later.length} job${shaped.later.length === 1 ? '' : 's'} (${shaped.laterMinutes} min) don’t fit the time you gave. They move to next week, listed below.`
         : 'Everything fits the time you gave.' }));
@@ -155,7 +159,9 @@ export function render(mountEl) {
       ? `Your time each day · ${DAY_NAMES.map((n, k) => `${n.slice(0, 3)} ${times[k] == null ? '–' : times[k]}`).join(', ')}`
       : 'Your time each day · not set';
     fold.appendChild(el('summary', { text: summary }));
-    fold.appendChild(el('p', { class: 'field-hint', text: 'Give each day the minutes you have. Busy days get less; the rest go to days with room, like the weekend.' }));
+    fold.appendChild(el('p', { class: 'field-hint', text: isHearth()
+      ? 'Give each day the minutes you have. Busy days get less; the rest go to days with room, like the weekend.'
+      : 'Part of Hearth: give each day the minutes you have, and the week fits around them.' }));
     const grid = el('div', { class: 'upkeep-time-grid' });
     DAY_NAMES.forEach((name, k) => {
       const id = `upkeep-time-${k}`;
@@ -164,6 +170,11 @@ export function render(mountEl) {
       for (const m of TIME_CHOICES) s.appendChild(el('option', { value: String(m), text: m >= 60 ? `${m / 60 === Math.floor(m / 60) ? m / 60 : (m / 60).toFixed(1)} hour${m === 60 ? '' : 's'}` : `${m} min` }));
       s.value = times && times[k] != null ? String(times[k]) : '';
       s.addEventListener('change', () => {
+        if (!isHearth()) {
+          s.value = times && times[k] != null ? String(times[k]) : '';
+          showHearthCard('upkeepWeek');
+          return;
+        }
         const next = times ? times.slice() : Array(7).fill(null);
         next[k] = s.value === '' ? null : Number(s.value);
         times = next.every((x) => x == null) ? null : next;
@@ -197,7 +208,7 @@ export function render(mountEl) {
         const b = el('button', { type: 'button', class: 'btn btn-small', text: 'Do it this week', 'aria-label': `Do it this week: ${j.title}` });
         b.addEventListener('click', async () => {
           // Onto the day this week with the most room.
-          const week = shapeWeek(jobs, done, { weekStartIso: monday, even: true, capacity: times });
+          const week = shapeWeek(jobs, done, { weekStartIso: monday, even: true, capacity: isHearth() ? times : null });
           const roomy = week.days.reduce((a, d) => ((d.cap ?? 600) - d.minutes > (a.cap ?? 600) - a.minutes ? d : a), week.days[0]);
           const out = await moveOneOff(j.id, roomy.iso);
           if (destroyed || !out.ok) return;
