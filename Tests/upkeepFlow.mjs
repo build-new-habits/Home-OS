@@ -380,6 +380,42 @@ if (axe) console.log(axeFound.length ? `axe:\n  ${axeFound.join('\n  ')}` : 'axe
   check('dates read short', weekView.shortDate('2026-12-13') === 'Sun 13 Dec');
 }
 
+// ---- Planning further ahead (29 Nov 2026) ----
+{
+  const occ = await imp('js/lib/occasions.js');
+  const coach = await imp('js/lib/choreCoach.js');
+  check('Easter Sunday 2027 is 28 March', occ.easterSunday(2027) === '2027-03-28');
+  check('Easter Sunday 2026 is 5 April', occ.easterSunday(2026) === '2026-04-05');
+  const xmas = occ.OCCASIONS.find((o) => o.id === 'christmas');
+  check('next Christmas from 29 Nov 2026', occ.nextDate(xmas, '2026-11-29') === '2026-12-25');
+  check('after Christmas, next year', occ.nextDate(xmas, '2026-12-26') === '2027-12-25');
+  const plan = occ.occasionPlan(xmas, '2026-12-25', '2026-11-29', []);
+  const tree = plan.find((p) => p.slug === 'tree-up');
+  check('the tree goes up on 5 December', tree.on === '2026-12-05' && !tree.past && !tree.planned);
+  check('plan is in date order', plan.every((p, k) => k === 0 || plan[k - 1].on <= p.on));
+  const late = occ.occasionPlan(xmas, '2026-12-25', '2026-12-10', []);
+  check('days already gone are marked past', late.find((p) => p.slug === 'tree-up').past === true);
+  const again = occ.occasionPlan(xmas, '2026-12-25', '2026-11-29', [{ template_id: tree.template_id }]);
+  check('a job already planned is not planned twice', again.find((p) => p.slug === 'tree-up').planned === true);
+  const allSteps = occ.OCCASIONS.flatMap((o) => o.jobs).flatMap((j) => j.steps || []);
+  check('every occasion step is 20 words or fewer with a finish signal', allSteps.every((st) => st.text.split(/\s+/).length <= 20 && st.done_when));
+  check('every occasion job is 240 minutes or less', occ.OCCASIONS.every((o) => o.jobs.every((j) => j.minutes >= 1 && j.minutes <= 240)));
+  const oneOff = occ.toOneOff(tree);
+  check('a planned job is a one-off with its steps', oneOff.due_on === '2026-12-05' && oneOff.steps.length === 6 && oneOff.template_id.startsWith('occasion/christmas-2026-12-25/'));
+  const view = await imp('js/views/upkeepOccasion.js');
+  check('5 December is in 1 week from 29 November (Sunday)', view.weekOffsetFor('2026-12-05', '2026-11-29') === 1);
+  check('25 December is 4 weeks ahead', view.weekOffsetFor('2026-12-25', '2026-11-29') === 4);
+  const weekly = { id: 'wk', title: 'Weekly', minutes: 20, interval_days: 7, slack_days: 2 };
+  const far = coach.weekOccurrences([weekly], [{ job_id: 'wk', on: '2026-11-27', kind: 'full' }], '2027-01-04', '2026-11-29');
+  check('a weekly job comes once in a week a month ahead, not piled up', far.length === 1);
+  const fort = { id: 'ft', title: 'Fortnightly', minutes: 20, interval_days: 14, slack_days: 2 };
+  const a = coach.weekOccurrences([fort], [{ job_id: 'ft', on: '2026-11-27', kind: 'full' }], '2026-12-14', '2026-11-29').length;
+  const b = coach.weekOccurrences([fort], [{ job_id: 'ft', on: '2026-11-27', kind: 'full' }], '2026-12-21', '2026-11-29').length;
+  check('a fortnightly job comes every other week ahead', a + b === 1);
+  const week = await imp('js/views/upkeepWeek.js');
+  check('days say their date', week.dayMonth('2026-12-25') === '25 Dec');
+}
+
 if (failures.length) {
   console.log(`FAIL — ${failures.length} of ${checks} checks`);
   for (const f of failures) console.log(`  ✗ ${f}`);

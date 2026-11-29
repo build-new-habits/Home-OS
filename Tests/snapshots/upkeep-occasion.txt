@@ -1,0 +1,68 @@
+a.back-link"Week"
+h1"Plan for an occasion"
+p.field-hint
+div.upkeep-occasion
+  fieldset.upkeep-occasion-pick
+    legend"What are you planning for?"
+    div.upkeep-occasion-option
+      input[type=radio]
+      label"Christmas"
+    div.upkeep-occasion-option
+      input[type=radio]
+      label"Easter"
+    div.upkeep-occasion-option
+      input[type=radio]
+      label"Guests staying"
+    div.upkeep-occasion-option
+      input[type=radio]
+      label"A party at home"
+  div.field
+    label"The day itself"
+    input[type=date]
+div
+  section.card
+    h2"Christmas: <day> <n> <month>"
+    p.field-hint
+    ul.upkeep-occasion-jobs
+      li.upkeep-occasion-job
+        input[type=checkbox]
+        span.upkeep-list-words
+          label.upkeep-list-title"Get the decorations down"
+          span.field-hint
+      li.upkeep-occasion-job
+        input[type=checkbox]
+        span.upkeep-list-words
+          label.upkeep-list-title"Put up the Christmas tree"
+          span.field-hint
+      li.upkeep-occasion-job
+        input[type=checkbox]
+        span.upkeep-list-words
+          label.upkeep-list-title"Clean the living room properly"
+          span.field-hint
+      li.upkeep-occasion-job
+        input[type=checkbox]
+        span.upkeep-list-words
+          label.upkeep-list-title"Clean the oven"
+          span.field-hint
+      li.upkeep-occasion-job
+        input[type=checkbox]
+        span.upkeep-list-words
+          label.upkeep-list-title"Get the spare room ready for guests"
+          span.field-hint
+      li.upkeep-occasion-job
+        input[type=checkbox]
+        span.upkeep-list-words
+          label.upkeep-list-title"Clean the bathroom for guests"
+          span.field-hint
+      li.upkeep-occasion-job
+        input[type=checkbox]
+        span.upkeep-list-words
+          label.upkeep-list-title"Make room in the fridge for the Christmas food"
+          span.field-hint
+      li.upkeep-occasion-job
+        input[type=checkbox]
+        span.upkeep-list-words
+          label.upkeep-list-title"Take down the Christmas tree"
+          span.field-hint
+div.action-bar
+  button.action-bar__control.btn.btn-primary[type=button]"Add <n> jobs"

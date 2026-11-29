@@ -26,7 +26,7 @@ export const ROWS = [
   ['Your recipes', `Up to ${FREE_LIMITS.recipes}`, 'As many as you like'],
   ['Import', `${FREE_LIMITS.importsPerMonth} a month, from a link or a caption`, 'As many as you like, plus Instagram, TikTok and cookbook photos'],
   ['Community library', `${FREE_LIMITS.libraryPerMonth} recipes each month`, 'The whole library'],
-  ['Upkeep', 'Today’s jobs, fitted to your energy and time; Do it with me; add your own jobs and one-offs', 'Seasonal jobs spread over Saturdays, a week fitted to your time each day, an even week with lighter days, jobs shared out, cleaning jobs that follow your cooking, supplies to the shopping list'],
+  ['Upkeep', 'Today’s jobs, fitted to your energy and time; Do it with me; add your own jobs and one-offs', 'Seasonal jobs spread over Saturdays, planning weeks ahead for Christmas, Easter or guests, a week fitted to your time each day, an even week with lighter days, jobs shared out, cleaning jobs that follow your cooking, supplies to the shopping list'],
   ['Nutrition', 'Calories', 'Full macros, daily amounts, per person'],
   ['Household', 'One phone', 'The whole family, on every phone'],
   ['Cook mode', 'Yes', 'Yes'],

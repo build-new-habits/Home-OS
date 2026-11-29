@@ -6,6 +6,12 @@ nav.upkeep-tabs
   a.upkeep-tab"Seasons"
 p.visually-hidden[role=status]
 div.upkeep
+  nav.upkeep-week-nav
+    button.btn.btn-small[type=button]"‹ Earlier"
+    h2.upkeep-week-of"Next weekFrom <day> <n> <month> to <day> <n> <month>"
+      span
+      span.field-hint
+    button.btn.btn-small[type=button]"Later ›"
   p.card
 div.action-bar
   button.action-bar__control.btn.btn-primary[type=button]"Use this week"
