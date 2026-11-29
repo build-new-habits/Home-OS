@@ -1,4 +1,7 @@
-// js/views/recipe.js — 26 Nov 2026 v19
+// js/views/recipe.js — 29 Nov 2026 v20
+// v20: an ingredient the recipe gave no amount for ("raita, to serve",
+// "small bunch coriander") is stored as 1 item; it now reads "As needed"
+// instead of scaling to a bare "¼". Graeme, 29 Nov 2026: "1/4 of what?"
 // v19: Free plans this month's ten library recipes; others show the Hearth card (Phase 36a).
 // v18: an imported recipe credits where it came from, linking to the original
 // (meals.source and source_url, Phase 33).
@@ -168,7 +171,7 @@ export function ownMealAsRecipe(meal, ingredientRows = [], stepRows = []) {
     const food = row.foods || {};
     const ref = slugifyFoodName(food.name) || `food-${row.food_id}`;
     refMap.set(ref, food);
-    ingredients.push({ ref, name: food.name, quantity: row.quantity_g, unit: row.unit || 'g', rowId: row.id });
+    ingredients.push({ ref, name: food.name, quantity: row.quantity_g, unit: row.unit || 'g', rowId: row.id, unmeasured: isUnmeasured(row) });
   }
   const recipe = {
     slug: null,
@@ -245,6 +248,20 @@ export async function checkAmounts(recipe, refMap) {
 export function slugFromHash(hash) {
   const match = String(hash || '').match(/[?&]r=([a-z0-9-]+)/i);
   return match ? match[1].toLowerCase() : '';
+}
+
+/** What an ingredient with no amount reads as, in place of a number. */
+export const NO_AMOUNT = 'As needed';
+
+/**
+ * True when the recipe gave no amount. Saving stores those as 1 item
+ * (quantity_g is not nullable) with display_text set to the bare name, so
+ * a 1-item row whose line starts with no number was never measured.
+ */
+export function isUnmeasured(row) {
+  if (!row || (row.unit || 'g') !== 'item' || Number(row.quantity_g) !== 1) return false;
+  const line = String(row.display_text || '').trim();
+  return Boolean(line) && !/^[\d½¼¾⅓⅔⅛]/.test(line);
 }
 
 /**
@@ -837,8 +854,8 @@ export function render(mountEl) {
       list.replaceChildren();
       for (const ing of recipe.ingredients || []) {
         const entry = refMap.get(ing.ref);
-        const amount = scaledAmount(ing.quantity, ing.unit, serves / baseServes);
-        const one = ing.unit === 'item' && (amount === '1' || /^[¼½¾]$/.test(amount));
+        const amount = ing.unmeasured ? NO_AMOUNT : scaledAmount(ing.quantity, ing.unit, serves / baseServes);
+        const one = ing.unit === 'item' && (ing.unmeasured || amount === '1' || /^[¼½¾]$/.test(amount));
         const li = el('li', { class: 'recipe-ingredient' });
         li.appendChild(el('span', { class: 'recipe-ingredient-amount', text: amount }));
         li.appendChild(el('span', { class: 'recipe-ingredient-name', text: ingredientName(ing, entry, one) }));
@@ -933,8 +950,9 @@ export function render(mountEl) {
         list.classList.add('recipe-ingredients--planned');
         rows.forEach((row, index) => {
           const food = row.foods;
-          const amount = scaledAmount(row.quantity_g, row.unit || 'g', scale);
-          const one = row.unit === 'item' && (amount === '1' || /^[¼½¾]$/.test(amount));
+          const unmeasured = isUnmeasured(row);
+          const amount = unmeasured ? NO_AMOUNT : scaledAmount(row.quantity_g, row.unit || 'g', scale);
+          const one = row.unit === 'item' && (unmeasured || amount === '1' || /^[¼½¾]$/.test(amount));
           const name = ingredientName({ unit: row.unit, ref: '' }, food, one);
           const over = said[food.id] || null;
           const items = status.get(food.id) || [];

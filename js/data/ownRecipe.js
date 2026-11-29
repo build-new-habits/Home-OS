@@ -1,4 +1,10 @@
-// js/data/ownRecipe.js — 24 Nov 2026 v6
+// js/data/ownRecipe.js — 29 Nov 2026 v7
+// v7: parseIngredientLine keeps the measure a cook wrote. "2 heaped tbsp
+// paste" is 2 tbsp (was 2 items of "heaped tbsp paste"); "2 cloves garlic"
+// is "garlic cloves" and "1 head cauliflower" "cauliflower head", so they
+// match the foods that know their own count word; "500g carton passata" is
+// passata; "paneer cut into cubes" puts the cutting after a comma so the
+// food still matches. Graeme, 29 Nov 2026: "1/4 of what?"
 // v6: resolveName finds "large onion" as "Onion, large" and "garlic cloves,
 // finely chopped" as a garlic clove (data/ingredientMatch.js); a food matched
 // in the offline tables saves its figures, source 'reference'.
@@ -166,23 +172,70 @@ export function parseIngredientLine(line) {
     const hit = measured(1, worded[2], worded[3]);
     if (hit) return hit;
   }
+  // v7: "small bunch coriander", "large handful spinach": no number, one measure.
+  const sized = text.match(/^(small|large|big|generous|good)\s+(\S+\s+.+)$/i);
+  if (sized) {
+    const hit = measured(1, sized[1], sized[2]);
+    if (hit) return { ...hit, name: tidyName(hit.name) };
+  }
   const m = text.match(/^((?:\d+(?:\.\d+)?)?\s*[½¼¾⅓⅔]|\d+\/\d+|\d+(?:\.\d+)?)\s*([a-zA-Z]+)?\.?\s+(?:of\s+)?(.+)$/);
   if (!m) {
     const pinch = text.replace(/^(a\s+)?(pinch|handful|dash|splash|few)\s+(of\s+)?/i, '');
     return { quantity: '', unit: 'item', name: pinch };
   }
   const qty = readNumber(m[1].replace(/\s+/g, ''));
-  const word = m[2] || '';
-  const asMeasure = word ? measured(qty, word, m[3]) : null;
-  if (asMeasure) return asMeasure;
-  for (const [pattern, unit, factor] of UNIT_WORDS) {
-    if (pattern.test(word)) {
-      return { quantity: qty === null ? '' : Math.round(qty * factor * 100) / 100, unit, name: m[3].trim() };
+  let word = m[2] || '';
+  let rest = m[3];
+  const asMeasure = word ? measured(qty, word, rest) : null;
+  if (asMeasure) return { ...asMeasure, name: tidyName(asMeasure.name) };
+  // v7: "2 heaped tbsp paste": the size belongs to the spoon.
+  let said = '';
+  if (SIZE_WORDS.test(word)) {
+    const next = rest.match(/^(\S+?)\.?\s+(?:of\s+)?(.+)$/);
+    if (next && UNIT_WORDS.some(([pattern]) => pattern.test(next[1]))) {
+      said = `${word.toLowerCase()} ${next[1]}`;
+      word = next[1];
+      rest = next[2];
     }
   }
+  for (const [pattern, unit, factor] of UNIT_WORDS) {
+    if (pattern.test(word)) {
+      const out = { quantity: qty === null ? '' : Math.round(qty * factor * 100) / 100, unit, name: tidyName(rest, unit) };
+      if (said) out.converted = `${m[1].trim()} ${said}`;
+      return out;
+    }
+  }
+  // v7: "2 cloves garlic" → "garlic cloves"; "1 head cauliflower" → "cauliflower head".
+  if (COUNT_WORDS.test(word)) {
+    const name = tidyName(rest);
+    const cut = name.indexOf(',');
+    const main = cut === -1 ? name : name.slice(0, cut);
+    const tail = cut === -1 ? '' : name.slice(cut);
+    return { quantity: qty === null ? '' : qty, unit: 'item', name: `${main} ${word.toLowerCase()}${tail}` };
+  }
   // No unit word: "3 eggs", or "2 large onions" where the word is part of the name.
-  const name = `${word ? `${word} ` : ''}${m[3]}`.trim();
+  const name = tidyName(`${word ? `${word} ` : ''}${rest}`);
   return { quantity: qty === null ? '' : qty, unit: 'item', name };
+}
+
+/** Words that count a thing; the food's own item label says them back. */
+const COUNT_WORDS = /^(cloves?|heads?|bulbs?)$/i;
+
+/** Packaging after a weight: "500g carton passata" is passata. */
+const PACKAGING = /^(cartons?|tins?|cans?|jars?|pots?|packs?|packets?|bags?|bottles?|tubs?|punnets?|blocks?)\s+(?:of\s+)?/i;
+
+/**
+ * v7: the name a food is matched by. Packaging is dropped after a weight or
+ * volume, and "cut into cubes" / "broken into florets" / "to serve" goes
+ * after a comma, which is where preparation is read from.
+ */
+function tidyName(text, unit) {
+  let name = String(text || '').trim();
+  if (unit === 'g' || unit === 'ml') name = name.replace(PACKAGING, '');
+  if (!name.includes(',')) {
+    name = name.replace(/\s+((?:cut|broken|torn|sliced|chopped|diced|pulled|separated|shredded)\s+(?:into|in)\b.*|to serve\b.*|for serving\b.*)$/i, ', $1');
+  }
+  return name.trim();
 }
 
 /** A pasted method: one step per line, bullets and numbers dropped. */
