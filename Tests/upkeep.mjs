@@ -305,6 +305,20 @@ check('and roughly 2–8 hours a week, honestly counted', mins >= 120 && mins <=
   check('and done for good once done', c.freshness(firstSat, [{ job_id: firstSat.id, on: plan[0].iso, kind: 'full' }], c.addDaysIso(plan[0].iso, 30)).value === 0);
 }
 
+// ---- These can wait, grouped (29 Nov 2026) ----
+{
+  const w = (reason, done = false) => ({ job: { title: reason }, reason, done });
+  const groups = c.groupWaiting([
+    w('Fine for a while yet'), w('Tomorrow, if there’s time'), w('Saved for a fuller day'),
+    w('Fine until Saturday'), w('Fine until next week'), w('Saved for a day your body’s up to it'), w('Done today', true)
+  ]);
+  check('waiting jobs fall into groups in order', groups.map((g) => g.key).join() === 'next,fuller,body,week,later,done');
+  check('every job lands in one group', groups.reduce((n, g) => n + g.items.length, 0) === 7);
+  check('a job saved for your body has its own group', groups.find((g) => g.key === 'body').items.length === 1);
+  check('empty groups are left out', c.groupWaiting([w('Fine until Monday')]).length === 1);
+  check('not known yet counts as not for a while', c.waitGroupOf(w('Not known yet. Mark it done next time and the bar starts')) === 'later');
+}
+
 if (failures.length) {
   console.log(`FAIL — ${failures.length} of ${checks} checks`);
   for (const f of failures) console.log(`  ✗ ${f}`);

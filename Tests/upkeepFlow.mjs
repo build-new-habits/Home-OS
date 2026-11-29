@@ -145,7 +145,7 @@ const store = JSON.parse(mem.get('home-os-upkeep'));
 const gentleTitles = $$('.upkeep-job h3').map((h) => h.textContent);
 const demanding = store.jobs.filter((j) => j.body_demand === 'demanding').map((j) => j.title);
 check('Go gently picks nothing that kneels, lifts or climbs', !gentleTitles.some((t) => demanding.includes(t)), gentleTitles.join(' / '));
-check('a demanding job waits for a day your body is up to it', /Saved for a day your body’s up to it/.test(text()));
+check('a demanding job waits for a day your body is up to it', /For a day your body’s up to it/.test(text()));
 check('energy, time and Go gently are never stored', !/gentle|energy/.test(mem.get('home-os-upkeep').replace(/"body_demand":"[a-z]+"|"energy":"[a-z]+"|"quick":\{[^}]*\}/g, '')));
 document.getElementById('upkeep-gentle').click(); await settle();
 byText('.upkeep-choice-row button', /^Low$/).click(); await settle();

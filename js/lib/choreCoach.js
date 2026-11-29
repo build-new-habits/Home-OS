@@ -1,4 +1,6 @@
-// js/lib/choreCoach.js — 28 Nov 2026 v2
+// js/lib/choreCoach.js — 29 Nov 2026 v3
+// v3: groupWaiting — "These can wait" in four short groups, not one long
+// list (Graeme, 29 Nov 2026: "nearly smart and then it gets overwhelming").
 // v2 (46b): kitchen links. planDay takes `boost` (job id → reason): a job
 // the kitchen has made ready today (the oven after a roast, the fridge on
 // shop day). kitchenLinks() works out which, from the plan. Hearth.
@@ -219,6 +221,36 @@ export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20
     return { job: r.job, value: r.f.value, guess: r.f.guess, reason, done: doneToday.has(r.job.id) };
   }).sort((a, b) => (b.value ?? -1) - (a.value ?? -1) || String(a.job.title).localeCompare(String(b.job.title)));
   return { picked, used, waiting, doneToday: [...doneToday] };
+}
+
+/**
+ * "These can wait", sorted into a few groups by when. Pure.
+ * Order is the order you'd reach for them; empty groups are left out.
+ * @returns {{ key: string, title: string, items: object[] }[]}
+ */
+export const WAIT_GROUPS = [
+  { key: 'next', title: 'Next up, if there’s time' },
+  { key: 'fuller', title: 'For a day with more energy' },
+  { key: 'body', title: 'For a day your body’s up to it' },
+  { key: 'week', title: 'Later this week' },
+  { key: 'later', title: 'Not for a while' },
+  { key: 'done', title: 'Done today' }
+];
+
+export function waitGroupOf(w) {
+  const r = String(w.reason || '');
+  if (w.done || r === 'Done today') return 'done';
+  if (r.startsWith('Tomorrow')) return 'next';
+  if (r.startsWith('Saved for a day your body')) return 'body';
+  if (r.startsWith('Saved for')) return 'fuller';
+  if (/^Fine until (Mon|Tue|Wed|Thu|Fri|Sat|Sun)/.test(r)) return 'week';
+  return 'later';
+}
+
+export function groupWaiting(waiting = []) {
+  const by = new Map(WAIT_GROUPS.map((g) => [g.key, []]));
+  for (const w of waiting) by.get(waitGroupOf(w)).push(w);
+  return WAIT_GROUPS.map((g) => ({ ...g, items: by.get(g.key) })).filter((g) => g.items.length);
 }
 
 // ---- Kitchen links (Hearth) -------------------------------------------------

@@ -1,4 +1,7 @@
-// js/views/upkeep.js — 28 Nov 2026 v3
+// js/views/upkeep.js — 29 Nov 2026 v4
+// v4: "These can wait" in folded groups by when (Next up, more energy,
+// later this week, not for a while), only Next up open. Each group says how
+// many. Graeme, 29 Nov 2026: "nearly smart and then it gets overwhelming".
 // v3 (46b): sharing (Hearth). "Mine and anyone's" or "Everyone's"; a job
 // says who is on it. Never who did most.
 // v2 (46b): kitchen links (Hearth). A roast yesterday puts the oven wipe on
@@ -21,7 +24,7 @@ import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
 import { showCompletionStamp } from '../components/completionStamp.js';
 import { loadUpkeep, markDone, undoDone } from '../data/upkeep.js';
-import { planDay, kitchenLinks } from '../lib/choreCoach.js';
+import { planDay, kitchenLinks, groupWaiting } from '../lib/choreCoach.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { listPlan, DAYS } from '../data/mealPlan.js';
 import { readBuild } from '../data/favourites.js';
@@ -43,6 +46,8 @@ export function render(mountEl) {
   let done = [];
   let yesterdayMeals = [];
   let people = { members: [], self: null };
+  // v4: which "These can wait" groups are open, kept across repaints.
+  const openWait = new Set(['next']);
 
   mountEl.appendChild(el('h1', { text: 'Upkeep' }));
   mountEl.appendChild(upkeepTabs('today'));
@@ -145,23 +150,36 @@ export function render(mountEl) {
       body.appendChild(card);
     }
 
-    // ---- These can wait ----
+    // ---- These can wait (v4: folded groups, by when) ----
     const waitH = el('h2', { text: 'These can wait' });
-    const list = el('ul', { class: 'upkeep-list' });
-    for (const w of plan.waiting.slice(0, 12)) {
-      const li = el('li', { class: 'upkeep-list-row' });
-      const words = el('span', { class: 'upkeep-list-words' });
-      words.append(el('span', { class: 'upkeep-list-title', text: w.job.title }), el('span', { class: 'field-hint', text: w.reason }));
-      li.appendChild(words);
-      if (!w.done) {
-        const b = el('button', { type: 'button', class: 'btn btn-small', text: 'Already done', 'aria-label': `Already done: ${w.job.title}` });
-        b.addEventListener('click', () => record(w.job, w.job.title), { signal });
-        li.appendChild(b);
+    const groupsEl = el('div', { class: 'upkeep-wait' });
+    for (const group of groupWaiting(plan.waiting)) {
+      const fold = el('details', { class: 'upkeep-wait-fold' });
+      fold.open = openWait.has(group.key);
+      fold.addEventListener('toggle', () => {
+        if (fold.open) openWait.add(group.key); else openWait.delete(group.key);
+      }, { signal });
+      const n = group.items.length;
+      fold.appendChild(el('summary', { text: `${group.title} · ${n} job${n === 1 ? '' : 's'}` }));
+      const list = el('ul', { class: 'upkeep-list' });
+      for (const w of group.items) {
+        const li = el('li', { class: 'upkeep-list-row' });
+        const words = el('span', { class: 'upkeep-list-words' });
+        words.appendChild(el('span', { class: 'upkeep-list-title', text: w.job.title }));
+        // The heading already says why for most groups; the day is worth keeping.
+        if (group.key === 'week' || group.key === 'later') words.appendChild(el('span', { class: 'field-hint', text: w.reason }));
+        li.appendChild(words);
+        if (!w.done) {
+          const b = el('button', { type: 'button', class: 'btn btn-small', text: 'Already done', 'aria-label': `Already done: ${w.job.title}` });
+          b.addEventListener('click', () => record(w.job, w.job.title), { signal });
+          li.appendChild(b);
+        }
+        list.appendChild(li);
       }
-      list.appendChild(li);
+      fold.appendChild(list);
+      groupsEl.appendChild(fold);
     }
-    body.append(waitH, list);
-    if (plan.waiting.length > 12) body.appendChild(el('p', { class: 'field-hint', text: `And ${plan.waiting.length - 12} more, by room in Rooms.` }));
+    if (groupsEl.childElementCount) body.append(waitH, groupsEl);
 
     if (links.notes.length) {
       const note = el('aside', { class: 'upkeep-kitchen', 'aria-labelledby': 'upkeep-kitchen-h' });
