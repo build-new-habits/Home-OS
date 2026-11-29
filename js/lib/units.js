@@ -1,4 +1,5 @@
-// js/lib/units.js — 27 Nov 2026 v8
+// js/lib/units.js — 29 Nov 2026 v9
+// v9: toSpoons reads quarter teaspoons and half tablespoons: 2.5 ml is "½ tsp".
 // v8: berry, berries (juniper berries, Phase 38).
 // v7: ingredientLine() — the display_text every meal_ingredients row needs.
 // v6: plurals by the last word ("sweet potatoes"), -es after ch, sh and x.
@@ -198,15 +199,27 @@ export function toStorage(value, entryUnit) {
 export function toSpoons(ml) {
   const n = Number(ml);
   if (!Number.isFinite(n) || n <= 0 || n >= SPOON_CEILING_ML) return null;
-  if (n % ML_PER_TBSP === 0) {
-    const count = n / ML_PER_TBSP;
-    return { count, unit: 'tbsp', text: `${count} tbsp` };
+  // v-29 Nov 2026: a cook's spoons come in quarters of a teaspoon and
+  // halves of a tablespoon. 2.5 ml of coriander seeds is "½ tsp", not
+  // "2.5 ml" (Graeme: "not measured in ml"). Still exact only: 23 ml is
+  // no spoon anyone owns, so it stays 23 ml.
+  const whole = (x) => Math.abs(x - Math.round(x)) < 1e-6;
+  if (whole(n / ML_PER_TBSP) || (n > ML_PER_TBSP && whole(n / (ML_PER_TBSP / 2)))) {
+    const count = Math.round((n / ML_PER_TBSP) * 2) / 2;
+    return { count, unit: 'tbsp', text: `${spoonCount(count)} tbsp` };
   }
-  if (n % ML_PER_TSP === 0) {
-    const count = n / ML_PER_TSP;
-    return { count, unit: 'tsp', text: `${count} tsp` };
+  if (whole(n / (ML_PER_TSP / 4))) {
+    const count = Math.round((n / ML_PER_TSP) * 4) / 4;
+    return { count, unit: 'tsp', text: `${spoonCount(count)} tsp` };
   }
   return null;
+}
+
+/** 1.5 → "1½", 0.25 → "¼". Quarters only. */
+function spoonCount(count) {
+  const whole = Math.floor(count);
+  const part = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[Math.round((count - whole) * 4) / 4] || '';
+  return `${whole || ''}${part}` || '0';
 }
 
 /**

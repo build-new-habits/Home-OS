@@ -732,6 +732,10 @@ eq('ten millilitres reads back as two teaspoons',
 eq('two hundred millilitres of milk stays millilitres',
   formatPackQuantity(200, 'ml'), '200 ml');
 check('a non-multiple is not forced into spoons', toSpoons(23) === null);
+check('½ tsp of seeds reads as a spoon, not ml', toSpoons(2.5) && toSpoons(2.5).text === '½ tsp');
+check('¼ tsp reads as a spoon', toSpoons(1.25) && toSpoons(1.25).text === '¼ tsp');
+check('1½ tbsp reads as a spoon', toSpoons(22.5) && toSpoons(22.5).text === '1½ tbsp');
+check('7.5 ml reads as 1½ tsp', toSpoons(7.5) && toSpoons(7.5).text === '1½ tsp');
 check('nothing at or above the ceiling becomes spoons', toSpoons(60) === null);
 
 // Regression, found on a real pantry screen 01 Sep: the form label said
