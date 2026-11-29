@@ -1,4 +1,5 @@
-// service-worker.js — 29 Nov 2026 v158
+// service-worker.js — 29 Nov 2026 v159
+// v159: Add a ready meal (views/readyMeal.js v1, new; mealsHome v6; meals v36; routes v19). Shell v206.
 // v158: whole fish, plum tomatoes, bracket weights (food_reference v6, ownRecipe v8, ingredientMatch v2, nutritionRepair v4). Shell v205.
 // v157: plan weeks ahead and for occasions (views/upkeepOccasion.js v1 and lib/occasions.js v1, new; upkeepWeek v3; choreCoach v5; routes v18). Shell v204.
 // v156: Upkeep planning — time each day, monthly week, one-offs, season a week ahead (choreCoach v4, data/upkeep v2, views upkeep v5, upkeepWeek v2, upkeepJob v4). Shell v203.
@@ -302,7 +303,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v205';
+const CACHE_NAME = 'home-os-shell-v206';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -344,6 +345,7 @@ const SHELL_FILES = [
   './js/lib/shopSections.js',
   './js/views/recipeCheck.js',
   './js/views/mealsHome.js',
+  './js/views/readyMeal.js',
   './js/data/ingredientMatch.js',
   './js/lib/kitchenMeasures.js',
   './share.html',
@@ -374,9 +376,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=205',
-  './css/base.css?v=205',
-  './css/components.css?v=205',
+  './css/tokens.css?v=206',
+  './css/base.css?v=206',
+  './css/components.css?v=206',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

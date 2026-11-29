@@ -1,0 +1,51 @@
+a.back-link"Meals"
+h1"Add a ready meal"
+p.field-hint
+button.btn.btn-block[type=button]"Scan the barcode"
+p.field-hint[role=status]
+form.ready-meal-form
+  p.field-error[role=alert]
+  div.field
+    label"Name"
+    input[type=text]
+  div.field
+    label"Pack weight (g)"
+    input[type=number]
+    p.field-hint
+  div.field
+    label"One pack serves"
+    select
+      option
+      option
+      option
+      option
+  div.field
+    label"Usually for"
+    select
+      option
+      option
+      option
+      option
+  div.field
+    label"Kept in the"
+    select
+      option
+      option
+      option
+  fieldset.ready-meal-label
+    legend"From the label, per <n> g"
+    div.field
+      label"Energy (kcal)"
+      input[type=number]
+    div.field
+      label"Protein (g)"
+      input[type=number]
+    div.field
+      label"Fat (g)"
+      input[type=number]
+    div.field
+      label"Carbohydrate (g)"
+      input[type=number]
+    p.field-hint
+div.action-bar
+  button.action-bar__control.btn.btn-primary[type=button]"Save ready meal"

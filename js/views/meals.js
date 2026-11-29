@@ -1,4 +1,5 @@
-// js/views/meals.js — 29 Nov 2026 v35
+// js/views/meals.js — 29 Nov 2026 v36
+// v36: Add a ready meal at the top, with Import and Write your own.
 // v35: Import a recipe, Write your own, What could I make? and the Community
 // library at the top, above the list (Graeme, 29 Nov 2026). The list says
 // when imported recipes were tidied (data/recipeRepair.js).
@@ -1182,6 +1183,7 @@ export function render(mountEl, { section = 'list' } = {}) {
     top.append(
       el('a', { class: 'btn btn-primary btn-block meals-top-action', href: '#/recipe-import', text: 'Import a recipe' }),
       el('a', { class: 'btn btn-block meals-top-action', href: '#/recipe-edit', text: 'Write your own recipe' }),
+      el('a', { class: 'btn btn-block meals-top-action', href: '#/ready-meal', text: 'Add a ready meal' }),
       el('ul', { class: 'hub-list' }, [
         hubTile('meals-match', 'What could I make?',
           'Recipes you could cook from the cupboards right now.'),

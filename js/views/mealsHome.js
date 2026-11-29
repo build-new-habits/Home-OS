@@ -1,4 +1,5 @@
-// js/views/mealsHome.js — 29 Nov 2026 v5
+// js/views/mealsHome.js — 29 Nov 2026 v6
+// v6: Add a ready meal under Import a recipe.
 // v5: Import a recipe at the top, under the heading (Graeme, 29 Nov 2026),
 // not in the bar at the bottom.
 // v4: Seasons and occasions in place of Christmas menus, saying what is in season (Phase 40).
@@ -64,6 +65,7 @@ export function render(mountEl) {
 
   mountEl.appendChild(el('h1', { text: 'Meals' }));
   mountEl.appendChild(el('a', { class: 'btn btn-primary btn-block meals-top-action', href: '#/recipe-import', text: 'Import a recipe' }));
+  mountEl.appendChild(el('a', { class: 'btn btn-block meals-top-action', href: '#/ready-meal', text: 'Add a ready meal' }));
 
   const places = el('ul', { class: 'hub-list meals-home__places' });
   const coach = hubLink('#/meal-coach', 'Help me choose', 'A few taps, and the recipes that fit: what it is for, how long, what you feel like.');
