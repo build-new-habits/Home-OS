@@ -1,10 +1,12 @@
-// js/views/hearth.js — 26 Nov 2026 v1
+// js/views/hearth.js — 28 Nov 2026 v2
+// v2: the price decided on 27 Nov (£3.99 a month or £34.99 a year), and
+// Upkeep's row in the table.
 // Phase 36a. "Hearth" (#/hearth): what the paid tier adds, and which one
 // this household is on.
 //
 // Hearth is named for Hestia's domain, the hearth: home, food, family.
-// £2.99 a month or £24.99 a year for the whole household
-// (COMPETITIVE_POSITION.md v3). Not on sale yet: until the app stores,
+// £3.99 a month or £34.99 a year for the whole household
+// (COMPETITIVE_POSITION.md v4). Not on sale yet: until the app stores,
 // Hearth is switched on by hand. The page says so plainly rather than
 // showing a buy button that goes nowhere.
 //
@@ -23,6 +25,7 @@ export const ROWS = [
   ['Your recipes', `Up to ${FREE_LIMITS.recipes}`, 'As many as you like'],
   ['Import', `${FREE_LIMITS.importsPerMonth} a month, from a link or a caption`, 'As many as you like, plus Instagram, TikTok and cookbook photos'],
   ['Community library', `${FREE_LIMITS.libraryPerMonth} recipes each month`, 'The whole library'],
+  ['Upkeep', 'Today’s jobs, fitted to your energy and time; Do it with me', 'Seasonal jobs spread over Saturdays, an even week with lighter days, jobs shared out, cleaning jobs that follow your cooking, supplies to the shopping list'],
   ['Nutrition', 'Calories', 'Full macros, daily amounts, per person'],
   ['Household', 'One phone', 'The whole family, on every phone'],
   ['Cook mode', 'Yes', 'Yes'],
@@ -39,7 +42,7 @@ export function render(mountEl) {
   mountEl.appendChild(el('h1', { text: 'Hearth' }));
   const status = el('p', { class: 'hearth-status', role: 'status', text: 'Checking your household…' });
   mountEl.append(
-    el('p', { class: 'hearth-lead', text: 'Everything in Home-OS, for the whole household. £2.99 a month or £24.99 a year.' }),
+    el('p', { class: 'hearth-lead', text: 'Everything in Home-OS, for the whole household. £3.99 a month or £34.99 a year.' }),
     status
   );
 

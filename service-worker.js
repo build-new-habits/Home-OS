@@ -1,4 +1,5 @@
-// service-worker.js — 28 Nov 2026 v150
+// service-worker.js — 28 Nov 2026 v151
+// v151: Hearth price £3.99 / £34.99 and an Upkeep row (views/hearth.js v2, data/hearth.js v4). Shell v198.
 // v150: text size (data/settings.js v10, views/settings.js v24, app.js v8, tokens.css v4); Kitchen in the bar where Meals was (navConfig.js v17, views/kitchen.js v5). Shell v197.
 // v149: Phase 46b — kitchen links and sharing (lib/choreCoach.js v2, views/upkeep.js v3, upkeepJob.js v3, upkeepRoom.js v2, components/upkeepParts.js v2), views/upkeepSteps.js, Today leads with Upkeep outside tea time (kitchenToday.js v16); components.css v109. Shell v196.
 // v148: Phase 46 — Upkeep: lib/choreCoach.js, data/upkeep.js, components/upkeepParts.js, ten views, data/upkeep/templates.json and packs.json; Pantry card in Shop; components.css v108. Shell v195.
@@ -294,7 +295,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v197';
+const CACHE_NAME = 'home-os-shell-v198';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -364,9 +365,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=197',
-  './css/base.css?v=197',
-  './css/components.css?v=197',
+  './css/tokens.css?v=198',
+  './css/base.css?v=198',
+  './css/components.css?v=198',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',
