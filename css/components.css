@@ -4640,6 +4640,15 @@ body.sheet-open {
 .upkeep-standard-words { margin: var(--space-2) 0 0; }
 .upkeep-room-page-head { gap: var(--space-4); }
 .upkeep-room-job { width: 100%; border: 0; background: transparent; font: inherit; text-align: left; cursor: pointer; }
+/* Sharing: the board (30 Nov 2026) */
+.upkeep-board { margin-top: var(--space-4); }
+.upkeep-board .upkeep-job { display: flex; flex-direction: row; align-items: center; gap: var(--space-3); min-height: 60px; padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3); }
+.upkeep-board-add { display: flex; gap: var(--space-2); margin-top: var(--space-3); }
+.upkeep-board-add input { flex: 1; min-height: var(--tap-min); padding: 0 var(--space-3); border-radius: 14px; border: 1px solid var(--color-text-muted); background: var(--color-surface); font: inherit; color: var(--color-text); }
+.upkeep-done-row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); min-height: 52px; padding: var(--space-3) var(--space-4); }
+.upkeep-share { margin: 0; }
+.upkeep-share-words { display: flex; flex-direction: column; gap: 2px; }
+.upkeep-share-ask { margin-bottom: var(--space-4); }
 /* Shop (wave 2, from the canvas) */
 .shop-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); padding: var(--space-1); border-radius: 14px; background: var(--color-neutral-chip); }
 .shop-switch a { min-height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 600; color: var(--color-text-muted); text-decoration: none; }

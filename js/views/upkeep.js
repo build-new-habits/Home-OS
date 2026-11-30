@@ -1,4 +1,14 @@
-// js/views/upkeep.js — 30 Nov 2026 v8
+// js/views/upkeep.js — 30 Nov 2026 v9
+// v9 (Graeme, 30 Nov 2026: "writing a job on the white board and just
+// doing them, crossing them off ... My wife just does whatever and I guess
+// jobs around hers"). Sharing, the household's way:
+//   • On the board: write a job in one line; anyone does it; it's crossed
+//     off, with who and when, and gone tomorrow. No names needed;
+//   • Done today: what everyone has done, with who and when, so you can
+//     work around each other (households of more than one);
+//   • How does your home share jobs? Asked once, changeable from the foot:
+//     a shared board (default) or we each have our jobs (Mine / Everyone's,
+//     and Who does it on a job). Free: this is you deciding.
 // v8 (Graeme, 30 Nov 2026: "I can't decide what is fine for each room or
 // how often ... I can't swap days, or hybrid between do x, and y for the
 // remaining time"). From the canvas, "Upkeep: your say, its help":
@@ -37,6 +47,7 @@
 // Rules, not AI (lib/choreCoach.js). The choices at the top are held in
 // memory only (components/upkeepParts.js) and never stored.
 
+import { SHARE_STYLES, setShareStyle, shareStyleAsked } from '../data/household.js';
 import { openJobSheet } from '../components/upkeepJobSheet.js';
 import { applyStandards } from '../data/upkeepRooms.js';
 import { pageHead, linkRow } from '../components/pageHead.js';
@@ -47,7 +58,7 @@ import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
-import { loadUpkeep, markDone, undoDone, loadContent, ROOM_LABELS } from '../data/upkeep.js';
+import { loadUpkeep, markDone, undoDone, loadContent, ROOM_LABELS, addOneOff } from '../data/upkeep.js';
 import { planDay, kitchenLinks, groupWaiting, seasonSoon, addDaysIso } from '../lib/choreCoach.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { listPlan, DAYS } from '../data/mealPlan.js';
@@ -60,6 +71,8 @@ import {
 const ENERGY = [{ value: 'low', label: 'Low' }, { value: 'steady', label: 'Steady' }, { value: 'full', label: 'Full' }];
 const TIME = [10, 20, 45, 60].map((m) => ({ value: m, label: `${m} min` }));
 
+const BOARD = 'board';
+
 export function render(mountEl) {
   const controller = new AbortController();
   const { signal } = controller;
@@ -69,7 +82,7 @@ export function render(mountEl) {
   let jobs = [];
   let done = [];
   let yesterdayMeals = [];
-  let people = { members: [], self: null };
+  let people = { members: [], self: null, style: 'board' };
   // v4: which "These can wait" groups are open, kept across repaints.
   const openWait = new Set(['next']);
   let packs = [];
@@ -89,7 +102,7 @@ export function render(mountEl) {
   const say = (words) => { status.textContent = words; announce(words); };
 
   async function record(job, title) {
-    const res = await markDone(job.id, 'full', today);
+    const res = await markDone(job.id, 'full', today, people.self ? people.self.id : null);
     if (destroyed || !res.ok) return;
     done = res.data.done;
     paint();
@@ -120,6 +133,12 @@ export function render(mountEl) {
   function paint() {
     body.replaceChildren();
     action.element.hidden = false;
+    // v9: asked once, the first time Upkeep sees more than one person.
+    if (people.members.length > 1 && !shareStyleAsked()) {
+      const card = el('section', { class: 'card upkeep-share-ask' });
+      card.appendChild(shareChooser());
+      body.appendChild(card);
+    }
     if (choices.off) return paintOff();
 
     // ---- How's today looking? ----
@@ -132,7 +151,8 @@ export function render(mountEl) {
         (on) => { choices.gentle = on; paint(); say(on ? 'Going gently today.' : 'Every job is back in.'); }, { signal, id: 'upkeep-gentle' })
     );
     // Sharing (Hearth): only when someone is on a job and we know who you are.
-    const sharing = isHearth() && people.self && jobs.some((j) => j.assignee_member_id);
+    // v9: Mine / Everyone's is the 'each have our jobs' style, Free.
+    const sharing = people.style === 'own' && people.self && people.members.length > 1;
     if (sharing) {
       ask.appendChild(choiceRow('Whose jobs', [{ value: 'mine', label: 'Mine and anyone’s' }, { value: 'all', label: 'Everyone’s' }], choices.who,
         (v) => { choices.who = v; paint(); say(v === 'mine' ? 'Showing your jobs and anyone’s.' : 'Showing everyone’s jobs.'); }, { signal }));
@@ -155,7 +175,8 @@ export function render(mountEl) {
       ? kitchenLinks(jobs, done, { todayIso: today, yesterday: yesterdayMeals, shopToday: shopIsToday() })
       : { boost: {}, notes: [] };
     const rawById = new Map(jobs.map((j) => [j.id, j]));
-    const plan = planDay(applyStandards(jobs), done, { todayIso: today, energy: choices.energy, minutes: choices.minutes, gentle: choices.gentle, boost: links.boost,
+    paintBoard();
+    const plan = planDay(applyStandards(jobs.filter((j) => j.template_id !== BOARD)), done, { todayIso: today, energy: choices.energy, minutes: choices.minutes, gentle: choices.gentle, boost: links.boost,
       member: sharing && choices.who === 'mine' ? people.self.id : null, moved: movedForPlan(moves, shortDay) });
 
     // ---- Today's jobs (wave 2, from the canvas) ----
@@ -179,7 +200,7 @@ export function render(mountEl) {
       if (p.done) tick.disabled = true;
       else tick.addEventListener('click', () => record(p.job, p.title), { signal });
       const open = el('button', { type: 'button', class: 'upkeep-job-open', 'aria-haspopup': 'dialog', text: p.title });
-      open.addEventListener('click', () => openJobSheet({ job: rawById.get(p.job.id) || p.job, todayIso: today, done: p.done,
+      open.addEventListener('click', () => openJobSheet({ job: rawById.get(p.job.id) || p.job, todayIso: today, done: p.done, people, by: people.self ? people.self.id : null,
         version: p.version, minutes: p.minutes, returnFocusTo: open, onChanged: refresh }), { signal });
       const names = el('div', { class: 'upkeep-job-names' }, [
         el('h3', { id: `job-${p.job.id}` }, [open]),
@@ -198,11 +219,21 @@ export function render(mountEl) {
     chooseBtn.addEventListener('click', () => openChoose(plan, chooseBtn), { signal });
     jobsGroup.appendChild(chooseBtn);
     body.appendChild(jobsGroup);
-    const places = el('section', { class: 'row-group' }, [el('ul', { class: 'row-group-list' }, [
+    paintDoneToday();
+    const placeRows = [
       linkRow({ href: ROUTES.rooms, title: 'Rooms', sub: 'How clean is fine, and how often each job comes round' }).element,
       linkRow({ href: ROUTES.week, title: 'The week', sub: 'Move jobs, or swap two days' }).element
-    ])]);
-    body.appendChild(places);
+    ];
+    if (people.members.length > 1) {
+      const style = SHARE_STYLES.find((s) => s.value === people.style) || SHARE_STYLES[0];
+      const shareBtn = el('button', { type: 'button', class: 'row-link upkeep-room-job', 'aria-haspopup': 'dialog' }, [
+        el('span', { class: 'row-text' }, [el('span', { class: 'row-title', text: 'How we share jobs' }), el('span', { class: 'row-sub', text: style.label })]),
+        el('span', { class: 'row-chev', 'aria-hidden': 'true', text: '›' })
+      ]);
+      shareBtn.addEventListener('click', () => openShareStyle(shareBtn), { signal });
+      placeRows.push(el('li', {}, [shareBtn]));
+    }
+    body.appendChild(el('section', { class: 'row-group' }, [el('ul', { class: 'row-group-list' }, placeRows)]));
 
     // ---- These can wait (v4: folded groups, by when) ----
     const waitH = el('h2', { text: 'These can wait' });
@@ -284,6 +315,99 @@ export function render(mountEl) {
     const res = await listPlan(mondayOf(d));
     if (!res.ok) return [];
     return (res.data || []).filter((e) => e.day_of_week === code && e.meals && e.meals.name && !e.is_leftover).map((e) => e.meals.name);
+  }
+
+  // ---- v9: the board -------------------------------------------------------
+  // Written in one line, anyone's, ticked off by whoever does it. A board
+  // job is a one-off on today (data/upkeep.js addOneOff) marked BOARD, so
+  // it shows on every phone and never enters the day's fitting.
+  function whoWords(d) {
+    if (!d || !d.by) return '';
+    const name = people.self && d.by === people.self.id ? 'you' : personName(people.members, d.by);
+    const time = d.at ? new Date(d.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
+    return [name, time].filter(Boolean).join(', ');
+  }
+
+  function paintBoard() {
+    const doneOn = (id) => done.find((d) => d.job_id === id && (d.kind === 'full' || d.kind === 'part'));
+    const items = jobs.filter((j) => j.template_id === BOARD && !j.archived && j.due_on && j.due_on <= today)
+      .filter((j) => { const d = doneOn(j.id); return !d || d.on === today; })
+      .sort((a, b) => Number(Boolean(doneOn(a.id))) - Number(Boolean(doneOn(b.id))) || String(a.title).localeCompare(String(b.title)));
+    const board = el('section', { class: 'row-group upkeep-board', 'aria-labelledby': 'upkeep-board-h' });
+    board.appendChild(el('h2', { id: 'upkeep-board-h', class: 'row-group-h', text: 'On the board' }));
+    const list = el('ul', { class: 'row-group-list' });
+    for (const j of items) {
+      const d = doneOn(j.id);
+      const tick = el('button', { type: 'button', class: 'btn-done upkeep-tick', 'aria-pressed': String(Boolean(d)),
+        'aria-label': d ? `Done: ${j.title}` : `Mark done: ${j.title}` }, [el('span', { class: 'visually-hidden', text: d ? 'Done' : 'Mark done' })]);
+      if (d) tick.disabled = true; else tick.addEventListener('click', () => record(j, j.title), { signal });
+      const li = el('li', { class: `upkeep-job${d ? ' is-complete' : ''}` }, [tick,
+        el('div', { class: 'upkeep-job-names' }, [el('h3', { text: j.title }),
+          el('p', { class: 'row-sub', text: d ? `Done${whoWords(d) ? ` by ${whoWords(d)}` : ''}` : (j.due_on < today ? 'Still on the board' : 'Anyone’s') })])]);
+      list.appendChild(li);
+    }
+    // Write a job: one line and Add, as on a whiteboard.
+    const form = el('form', { class: 'upkeep-board-add', novalidate: '' });
+    const input = el('input', { id: 'upkeep-board-new', type: 'text', maxlength: '80', autocomplete: 'off', enterkeyhint: 'done', placeholder: 'Write a job' });
+    const label = el('label', { for: 'upkeep-board-new', class: 'visually-hidden', text: 'Write a job for the board' });
+    form.append(label, input, el('button', { type: 'submit', class: 'btn btn-primary', text: 'Add' }));
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const title = input.value.trim();
+      if (!title) { input.focus(); announce('Write the job first.'); return; }
+      const res = await addOneOff({ title, due_on: today, minutes: 10, energy: 'low', room: 'whole_house', template_id: BOARD });
+      if (destroyed) return;
+      if (!res.ok) { showToast(res.error.message); return; }
+      jobs = [...jobs.filter((x) => x.id !== res.data.job.id), res.data.job];
+      paint();
+      const again = document.getElementById('upkeep-board-new');
+      if (again) again.focus();
+      say(`${title} is on the board.`);
+    }, { signal });
+    if (items.length) board.appendChild(list);
+    board.appendChild(form);
+    body.appendChild(board);
+  }
+
+  // ---- v9: done today, by anyone ---------------------------------------------
+  function paintDoneToday() {
+    if (people.members.length < 2) return;
+    const todays = done.filter((d) => d.on === today && (d.kind === 'full' || d.kind === 'part') && d.by && (!people.self || d.by !== people.self.id));
+    if (!todays.length) return;
+    const titleOf = (id) => { const j = jobs.find((x) => x.id === id); return j ? j.title : 'A job'; };
+    const sec = el('section', { class: 'row-group', 'aria-labelledby': 'upkeep-others-h' }, [el('h2', { id: 'upkeep-others-h', class: 'row-group-h', text: 'Already done today' })]);
+    const ul = el('ul', { class: 'row-group-list' });
+    for (const d of todays.sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')))) {
+      ul.appendChild(el('li', { class: 'upkeep-done-row' }, [el('span', { class: 'row-title', text: titleOf(d.job_id) }), el('span', { class: 'row-sub', text: whoWords(d) })]));
+    }
+    sec.appendChild(ul);
+    body.appendChild(sec);
+  }
+
+  // ---- v9: how the household shares jobs -----------------------------------------
+  function shareChooser(onChosen) {
+    const set = el('fieldset', { class: 'days-fill-set upkeep-share' }, [el('legend', { text: 'How does your home share jobs?' })]);
+    for (const s of SHARE_STYLES) {
+      const id = `upkeep-share-${s.value}`;
+      const radio = el('input', { type: 'radio', name: 'upkeep-share', id, value: s.value });
+      radio.checked = s.value === people.style;
+      radio.addEventListener('change', async () => {
+        await setShareStyle(s.value);
+        people.style = s.value;
+        if (onChosen) onChosen(s);
+        paint();
+        say(`${s.label}.`);
+      });
+      set.appendChild(el('label', { for: id, class: 'list-day-option days-fill-option' }, [radio,
+        el('span', { class: 'upkeep-share-words' }, [el('strong', { text: s.label }), el('span', { class: 'field-hint', text: s.blurb })])]));
+    }
+    set.appendChild(el('p', { class: 'field-hint', text: 'Taking turns, with Upkeep keeping track, is coming next with Hearth.' }));
+    return set;
+  }
+
+  function openShareStyle(opener) {
+    openDetailSheet({ title: 'How we share jobs', returnFocusTo: opener,
+      build(sheetBody, api) { sheetBody.appendChild(shareChooser(() => api.close())); } });
   }
 
   // v8: choose jobs for today. What you tick goes on today, first.

@@ -81,6 +81,41 @@ export async function getHousehold({ force = false } = {}) {
   return { ok: true, data: cache };
 }
 
+// ---- How the household shares jobs (30 Nov 2026, migration 040) ----------
+// Graeme: "writing a job on the white board and just doing them, crossing
+// them off ... My wife just does whatever and I guess jobs around hers."
+//   board — a shared board: anyone writes a job, anyone does it (default);
+//   own   — we each have our jobs;
+//   turns — jobs take turns between people (Hearth; built next).
+// Until 040 runs the choice is kept on this phone.
+export const SHARE_STYLES = Object.freeze([
+  { value: 'board', label: 'A shared board', blurb: 'Anyone writes a job, anyone does it, it’s crossed off.' },
+  { value: 'own', label: 'We each have our jobs', blurb: 'Jobs can belong to someone, and you see your own first.' }
+]);
+const SHARE_KEY = 'home-os-share-style';
+
+/** The household's sharing style. Pure apart from storage. */
+export function shareStyleOf(household) {
+  const v = (household && household.share_style) || (() => { try { return globalThis.localStorage.getItem(SHARE_KEY); } catch { return null; } })();
+  return SHARE_STYLES.some((s) => s.value === v) ? v : 'board';
+}
+
+/** Has this household been asked yet? (On this phone.) */
+export function shareStyleAsked() {
+  try { return Boolean(globalThis.localStorage.getItem(SHARE_KEY)); } catch { return true; }
+}
+
+export async function setShareStyle(style) {
+  if (!SHARE_STYLES.some((s) => s.value === style)) return { ok: false, error: new Error('Choose a way to share.') };
+  try { globalThis.localStorage.setItem(SHARE_KEY, style); } catch { /* private mode */ }
+  const current = await getHousehold().catch(() => null);
+  if (!current || !current.ok) return { ok: true, where: 'phone' };
+  const { error } = await supabase.from('households').update({ share_style: style }).eq('id', current.data.id);
+  clearHouseholdCache();
+  if (error) return { ok: true, where: 'phone' };
+  return { ok: true, where: 'household' };
+}
+
 export async function renameHousehold(name) {
   const clean = String(name || '').trim();
   if (!clean) return { ok: false, error: new Error('A household needs a name.') };

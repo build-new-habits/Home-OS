@@ -86,7 +86,8 @@ Status values are deliberately blunt:
 | 036_cooked_portions | APPLIED | 30 Nov 2026 | run against "Home OS" (screenshot 10:21), then VERIFY (10:22): three PASS. Cooked food in the pool syncs |
 | 037_household_lists | APPLIED | 30 Nov 2026 | run against "Home OS" (screenshot 11:58), then VERIFY (11:59): five PASS. Who sees a list is enforced by the database; ticks and trips are the household's |
 | 038_claim_jobs | APPLIED | 30 Nov 2026 | run against "Home OS" (screenshot 12:24), then VERIFY (12:25): two PASS. Claims are the household's |
-| 039_upkeep_moves | NOT YET RUN | — | written 30 Nov 2026. Until it runs, chores moved on the week stay on the phone that moved them |
+| 039_upkeep_moves | APPLIED | 30 Nov 2026 | verified from Graeme's screenshots (recorded with 040) |
+| 040_sharing | NOT YET RUN | — | written 30 Nov 2026. Until it runs, the sharing style is kept on the phone and ticks carry no who or when |
 
 ## The honest caveat
 
