@@ -1,5 +1,5 @@
 # Home PWA: Schema (Canonical)
-30 Nov 2026 v35
+30 Nov 2026 v36
 
 **This is the single source of truth for the database.** Every phase reads
 this before writing code. If live code and this document disagree, stop and
@@ -11,6 +11,18 @@ policies**, 3 trigger functions, 25 update triggers.
 
 **No longer single-owner.** Revision 8 moved 13 tables to household
 ownership; 5 remain personal. See §0f and §4.
+
+---
+
+## 0ag. Revision 38 — sharing the work (30 Nov 2026)
+
+`weekly_meal_plan.cook_member_id` and `shop_trips.shopper_member_id`: uuid,
+nullable, references household_members on delete set null. Anyone claims a
+job ("I'll cook", "I'll go"); everyone sees it. Nobody yet is null. Read and
+written by `js/data/claims.js` and `js/data/shopTrips.js`, not listPlan, so
+until the migration runs a claim stays on the phone that made it.
+
+Migration: `migrations/038_claim_jobs.sql`.
 
 ---
 
@@ -1290,6 +1302,7 @@ here from that chat's migration text; see MIGRATIONS_APPLIED.md
 | serves_override | int | nullable; overrides meals.default_serves for this instance (principle 5) |
 | is_leftover | boolean | not null default false (revision 25, **migration 026 — applied 27 Nov 2026**). Food already cooked for another entry: counted in nutrition, skipped by the shortfall and by "We cooked it". The app detects the column on its first read and offers leftovers only once it exists (`data/mealPlan.js`) |
 | eaten_at | timestamptz | nullable (revision 25, **migration 026 — applied 27 Nov 2026**). When this meal was eaten; null = not ticked. Before 026 the tick is kept on the phone |
+| cook_member_id | uuid | nullable, references household_members, on delete set null. Who is cooking it (revision 38) |
 
 #### Revision 24 — the plan gets weeks (8 Sep 2026)
 
@@ -1597,6 +1610,7 @@ Revision 37. `unique (household_id, job_key)`.
 | position | smallint | not null; check in (0, 1). The first trip or the second |
 | on_date | date | not null |
 | label | text | not null; 1–40 characters. "Big shop", "Top-up" |
+| shopper_member_id | uuid | nullable, references household_members, on delete set null. Who is doing it (revision 38) |
 
 Revision 37. `unique (household_id, position)`.
 

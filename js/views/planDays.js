@@ -1,4 +1,6 @@
-// js/views/planDays.js — 30 Nov 2026 v5
+// js/views/planDays.js — 30 Nov 2026 v6
+// v6: who's cooking, per day (households of more than one): "I'll cook" in
+// one tap, or Change; for every meal that day that needs cooking.
 // v5: Who's in, per day (households of more than one): who is eating at
 // home and any guests, for every meal that day, so portions and the
 // shopping list follow. Meals put on a day take that day's who's in.
@@ -35,7 +37,9 @@ import { openDaySheet } from '../components/daySheet.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { showHearthCard } from '../components/hearthCard.js';
 import { listPlan, removePlanEntry, isLeftover, updatePlanEntry, membersFor, describeDiners } from '../data/mealPlan.js';
-import { getHousehold, servingsFor } from '../data/household.js';
+import { getHousehold, servingsFor, findSelf } from '../data/household.js';
+import { cooksFor, setCook, cookWords } from '../data/claims.js';
+import { myUserId } from '../data/planLists.js';
 import { requestListSync } from '../data/listSync.js';
 import { isGoingOut } from '../data/goingOut.js';
 import { isIdea } from '../data/mealIdeas.js';
@@ -128,6 +132,8 @@ export function render(mountEl) {
   const chosenPool = new Set();
   let entries = [];
   let members = [];
+  let self = null;
+  let cooks = new Map();
   let lists = readListsNow();
 
   mountEl.appendChild(el('a', { class: 'back-link', href: '#/kitchen', text: 'Kitchen' }));
@@ -179,6 +185,8 @@ export function render(mountEl) {
     } else {
       entries = results.flatMap((r) => r.data || []);
       status.textContent = '';
+      cooks = members.length > 1 ? await cooksFor(entries.map((e) => e.id)).catch(() => new Map()) : new Map();
+      if (destroyed) return;
     }
     paint();
     paintPrep();
@@ -253,6 +261,9 @@ export function render(mountEl) {
         head.splice(1, 0, who);
       }
       section.appendChild(el('div', { class: 'list-group-head' }, head));
+      // Leftovers and going out need no cook; an idea still does.
+      const toCook = on.filter((e) => !isLeftover(e) && !isGoingOut(e.meals));
+      if (members.length > 1 && toCook.length) section.appendChild(cookRow(day, toCook));
       if (on.length) {
         const ul = el('ul', { class: 'list-pills' });
         for (const entry of on) {
@@ -508,6 +519,57 @@ export function render(mountEl) {
     if (entry) openCooked(leftBtn, entry);
   });
 
+  // ---- Who's cooking ----------------------------------------------------------
+  function cookRow(day, toCook) {
+    const ids = [...new Set(toCook.map((e) => cooks.get(e.id) || null))];
+    const who = ids.length === 1 ? ids[0] : null;
+    const words = ids.length > 1 ? 'More than one cook' : cookWords(who, members, self && self.id);
+    const row = el('div', { class: 'days-cook' }, [el('p', { class: 'days-cook-words', text: words })]);
+    const buttons = [];
+    if (self && who !== self.id) {
+      const mine = el('button', { type: 'button', class: 'btn btn-small', text: 'I’ll cook', 'aria-label': `I’ll cook on ${longDay(day.iso)}`, 'data-pick': `cook:${day.iso}` });
+      mine.addEventListener('click', () => claimCook(day, toCook, self, mine));
+      buttons.push(mine);
+    }
+    const change = el('button', { type: 'button', class: 'btn btn-small', text: who ? 'Change' : 'Someone else', 'aria-haspopup': 'dialog',
+      'aria-label': `Who’s cooking on ${longDay(day.iso)}: change`, 'data-pick': `cookch:${day.iso}` });
+    change.addEventListener('click', () => {
+      openDetailSheet({
+        title: `Who’s cooking, ${longDay(day.iso)}?`,
+        returnFocusTo: change,
+        build(body, api) {
+          const set = el('fieldset', { class: 'list-slots' }, [el('legend', { text: 'Cooking' })]);
+          let pick = members.find((m) => m.id === who) || null;
+          for (const m of [...members, null]) {
+            const rid = `days-cook-${m ? m.id : 'none'}`;
+            const radio = el('input', { type: 'radio', name: 'days-cook', id: rid });
+            radio.checked = (m ? m.id : null) === who;
+            radio.addEventListener('change', () => { pick = m; });
+            set.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text: m ? m.display_name : 'Nobody yet' })]));
+          }
+          body.appendChild(set);
+          const save = el('button', { type: 'button', class: 'btn btn-primary', text: 'Save' });
+          save.addEventListener('click', async () => { api.close(); await claimCook(day, toCook, pick, change); });
+          body.appendChild(save);
+        }
+      });
+    });
+    buttons.push(change);
+    row.appendChild(el('div', { class: 'list-add-buttons' }, buttons));
+    return row;
+  }
+
+  async function claimCook(day, toCook, member, opener) {
+    const res = await setCook(toCook.map((e) => e.id), member ? member.id : null);
+    if (destroyed) return;
+    if (!res.ok) { showToast(res.error.message); return; }
+    for (const e of toCook) { if (member) cooks.set(e.id, member.id); else cooks.delete(e.id); }
+    paint();
+    const msg = `${longDay(day.iso)}: ${cookWords(member ? member.id : null, members, self && self.id)}.${res.where === 'phone' ? ' Kept on this phone until the database update (038) is in.' : ''}`;
+    showToast(msg); announce(msg);
+    if (opener && opener.isConnected) opener.focus();
+  }
+
   // ---- Who's in ----------------------------------------------------------------
   function openWho(day, opener) {
     const on = entriesOn(entries, day);
@@ -578,9 +640,10 @@ export function render(mountEl) {
   });
 
   paint();
-  Promise.all([loadHearth().catch(() => null), loadLists(), getHousehold().catch(() => null)]).then(([, res, household]) => {
+  Promise.all([loadHearth().catch(() => null), loadLists(), getHousehold().catch(() => null), myUserId()]).then(([, res, household, me]) => {
     if (destroyed) return;
     members = household && household.ok ? ((household.data && household.data.members) || []) : [];
+    self = household && household.ok ? findSelf(household.data, me) : null;
     lists = { lists: res.data.lists, items: res.data.items };
     return load();
   });

@@ -7,7 +7,7 @@
 -- Read-only. Run in the "Home OS" project (not Alongside-Learn).
 -- "Success. No rows returned" means every documented table and column is
 -- really in the database. Any row returned is missing, named.
--- 35 tables, 293 columns.
+-- 35 tables, 295 columns.
 
 with expected(tbl, col) as (values
   ('ai_imports', null),
@@ -255,6 +255,7 @@ with expected(tbl, col) as (values
   ('shop_trips', 'label'),
   ('shop_trips', 'on_date'),
   ('shop_trips', 'position'),
+  ('shop_trips', 'shopper_member_id'),
   ('shop_trips', 'updated_at'),
   ('shop_trips', 'user_id'),
   ('shopping_list_items', null),
@@ -325,6 +326,7 @@ with expected(tbl, col) as (values
   ('week_shapes', 'updated_at'),
   ('week_shapes', 'user_id'),
   ('weekly_meal_plan', null),
+  ('weekly_meal_plan', 'cook_member_id'),
   ('weekly_meal_plan', 'day_of_week'),
   ('weekly_meal_plan', 'eaten_at'),
   ('weekly_meal_plan', 'is_leftover'),

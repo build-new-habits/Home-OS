@@ -1,4 +1,5 @@
-// Tests/planLists.mjs — 30 Nov 2026 v6
+// Tests/planLists.mjs — 30 Nov 2026 v7
+// v7: who's cooking — I'll cook on a day.
 // v6: things lists ticked off; who can see a list.
 // v5: use a list again (its days moved to next year); who's in per day; the
 // shopping list asked to follow.
@@ -49,26 +50,28 @@ const mealNames = new Map();
 let n = 0;
 const nextId = () => { n += 1; return `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`; };
 function builder(table) {
-  const b = {}; let op = 'select'; let payload = null; const eqs = {};
-  for (const m of ['select', 'insert', 'update', 'delete', 'upsert', 'neq', 'gt', 'gte', 'lt', 'lte', 'order', 'limit', 'range', 'in', 'is', 'not', 'or', 'match', 'filter', 'ilike']) {
+  const b = {}; let op = 'select'; let payload = null; const eqs = {}; const ins = {};
+  for (const m of ['select', 'insert', 'update', 'delete', 'upsert', 'neq', 'gt', 'gte', 'lt', 'lte', 'order', 'limit', 'range', 'is', 'not', 'or', 'match', 'filter', 'ilike']) {
     b[m] = (...a) => {
       if (['insert', 'upsert', 'update', 'delete'].includes(m)) { op = m; payload = a[0]; writes.push({ table, m, a }); }
       return b;
     };
   }
   b.eq = (k, v) => { eqs[k] = v; return b; };
+  b.in = (k, v) => { ins[k] = v; return b; };
   b.single = () => b; b.maybeSingle = () => b;
   b.then = (res, rej) => {
     let out = { data: [], error: null };
     if (table.startsWith('plan_list') || ['prep_done', 'shop_trips', 'shop_trip_moves'].includes(table)) out = missing;
     else if (table === 'households' && op === 'select') out = { data: [{ id: 'h1', name: 'Home' }], error: null };
     else if (table === 'household_members' && op === 'select') out = { data: [
-      { id: 'p1', display_name: 'Graeme', portion_factor: 1 }, { id: 'p2', display_name: 'Ellie', portion_factor: 0.5, user_id: 'u2' }], error: null };
+      { id: 'p1', display_name: 'Graeme', portion_factor: 1, user_id: 'u1' }, { id: 'p2', display_name: 'Ellie', portion_factor: 0.5, user_id: 'u2' }], error: null };
     else if (table === 'weekly_meal_plan') {
       if (op === 'insert') { const row = { id: nextId(), ...payload, meals: { id: payload.meal_id, ...(mealNames.get(payload.meal_id) || { name: 'A meal' }) } }; plan.push(row); out = { data: row, error: null }; }
+      else if (op === 'update' && ins.id) { const rows = plan.filter((r) => ins.id.includes(r.id)); rows.forEach((r) => Object.assign(r, payload)); out = { data: rows, error: null }; }
       else if (op === 'update') { const row = plan.find((r) => r.id === eqs.id); out = row ? (Object.assign(row, payload), { data: row, error: null }) : { data: null, error: { code: 'PGRST116', message: 'no rows' } }; }
       else if (op === 'delete') { const i = plan.findIndex((r) => r.id === eqs.id); if (i >= 0) plan.splice(i, 1); out = { data: null, error: null }; }
-      else out = { data: plan.filter((r) => !eqs.week_start || r.week_start === eqs.week_start), error: null };
+      else out = { data: plan.filter((r) => (!eqs.week_start || r.week_start === eqs.week_start) && (!ins.id || ins.id.includes(r.id))), error: null };
     } else if (op === 'insert' || op === 'update') {
       const row = { id: nextId(), ...(payload || {}) };
       if (table === 'meals' && payload && payload.name) mealNames.set(row.id, { name: payload.name, method_note: payload.method_note || null });
@@ -78,7 +81,7 @@ function builder(table) {
   };
   return b;
 }
-globalThis.__HOME_OS_SUPABASE_STUB__ = { from: builder, auth: { getSession: async () => ({ data: { session: null }, error: null }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } };
+globalThis.__HOME_OS_SUPABASE_STUB__ = { from: builder, auth: { getSession: async () => ({ data: { session: { user: { id: 'u1' } } }, error: null }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } };
 
 const imp = (p) => import(pathToFileURL(path.join(REPO, p)).href);
 const hearth = await imp('js/data/hearth.js');
@@ -354,6 +357,18 @@ await settle(150);
 const whoWrites = writes.slice(beforeWho).filter((w) => w.table === 'weekly_meal_plan' && w.m === 'update');
 check('every meal that day gets it', whoWrites.length === 2 && whoWrites.every((w) => JSON.stringify(w.a[0].member_ids) === '["p1"]' && w.a[0].serves_override === 3), JSON.stringify(whoWrites.map((w) => w.a[0])));
 check('and the day says so', /Graeme, 3 portions/.test(dayEl(1).querySelector('.days-who').textContent));
+
+// Who's cooking: one tap.
+const C = await imp('js/data/claims.js');
+check('cook words', C.cookWords(null) === 'Nobody’s cooking yet' && C.cookWords('p2', [{ id: 'p2', display_name: 'Ellie' }]) === 'Ellie’s cooking' && C.cookWords('p1', [], 'p1') === 'You’re cooking');
+check('a day says nobody is cooking yet', /Nobody’s cooking yet/.test(dayEl(1).querySelector('.days-cook').textContent));
+const beforeCook = writes.length;
+byText('.days-cook button', /I’ll cook/, dayEl(1)).click();
+await settle(100);
+const cookWrite = writes.slice(beforeCook).find((w) => w.table === 'weekly_meal_plan' && w.m === 'update');
+check('I\'ll cook writes me on that day\'s meals', cookWrite && cookWrite.a[0].cook_member_id === 'p1');
+check('and says so, plainly', /You’re cooking/.test(dayEl(1).querySelector('.days-cook').textContent));
+check('no I\'ll cook once it is me', !byText('.days-cook button', /I’ll cook/, dayEl(1)));
 
 byText('.days-day .list-pill', /Fajitas/).click();
 await settle();

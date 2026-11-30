@@ -1,4 +1,6 @@
-// js/data/shopTrips.js — 30 Nov 2026 v3
+// js/data/shopTrips.js — 30 Nov 2026 v4
+// v4 (revision 38): who is doing each trip (shopper). Without 038 the trip
+// still syncs and the shopper stays on this phone.
 // v3 (revision 37): trips and moves are shared with the household
 // (shop_trips, shop_trip_moves), so whoever goes on the top-up sees the
 // same split. The phone keeps a copy; a change made with no signal is
@@ -34,6 +36,8 @@ import { isOffline } from '../lib/net.js';
 const TRIPS = 'shop_trips';
 const MOVES = 'shop_trip_moves';
 let tablesMissing = false;
+let shopperColumn = true;
+const noShopperColumn = (e) => Boolean(e) && (e.code === '42703' || e.code === 'PGRST204' || /shopper_member_id/.test(e.message || ''));
 const missing = (e) => Boolean(e) && (e.code === '42P01' || e.code === 'PGRST205' || /does not exist|schema cache/i.test(e.message || ''));
 
 const KEY = 'home-os-shop-trips';
@@ -63,7 +67,12 @@ async function pushTrips(state) {
   try {
     let { error } = await supabase.from(TRIPS).delete().gte('position', 0);
     if (!error && state.trips.length) {
-      ({ error } = await supabase.from(TRIPS).insert(state.trips.slice(0, MAX_TRIPS).map((t, i) => ({ position: i, on_date: t.on, label: t.label }))));
+      const rows = state.trips.slice(0, MAX_TRIPS).map((t, i) => ({ position: i, on_date: t.on, label: t.label, ...(shopperColumn ? { shopper_member_id: t.shopper || null } : {}) }));
+      ({ error } = await supabase.from(TRIPS).insert(rows));
+      if (error && shopperColumn && noShopperColumn(error)) {
+        shopperColumn = false;
+        ({ error } = await supabase.from(TRIPS).insert(rows.map(({ shopper_member_id, ...r }) => r)));
+      }
     }
     if (!error) ({ error } = await supabase.from(MOVES).delete().gte('trip', 0));
     const moves = Object.entries(state.moved || {}).map(([food_id, trip]) => ({ food_id, trip }));
@@ -92,12 +101,20 @@ export async function pullTrips() {
     return state;
   }
   try {
-    const [t, m] = await Promise.all([
-      supabase.from(TRIPS).select('position, on_date, label').order('position', { ascending: true }),
+    const cols = shopperColumn ? 'position, on_date, label, shopper_member_id' : 'position, on_date, label';
+    let [t, m] = await Promise.all([
+      supabase.from(TRIPS).select(cols).order('position', { ascending: true }),
       supabase.from(MOVES).select('food_id, trip')
     ]);
+    if (t.error && shopperColumn && noShopperColumn(t.error)) {
+      shopperColumn = false;
+      t = await supabase.from(TRIPS).select('position, on_date, label').order('position', { ascending: true });
+    }
     if (t.error || m.error) { if (missing(t.error) || missing(m.error)) tablesMissing = true; return state; }
-    state.trips = (t.data || []).map((r) => ({ on: r.on_date, label: r.label }));
+    const before = state.trips || [];
+    // Without 038, each trip keeps the shopper this phone knows.
+    state.trips = (t.data || []).map((r, i) => ({ on: r.on_date, label: r.label,
+      shopper: shopperColumn ? (r.shopper_member_id || null) : ((before[i] && before[i].on === r.on_date && before[i].shopper) || null) }));
     state.moved = Object.fromEntries((m.data || []).map((r) => [r.food_id, r.trip]));
     write(state);
   } catch { /* keep the phone's */ }
@@ -107,8 +124,24 @@ export async function pullTrips() {
 /** Sets the trips: a big shop and a top-up. Moves made by hand are kept. */
 export function setTrips(bigIso, topUpIso) {
   const state = readTrips();
-  state.trips = [{ on: bigIso, label: 'Big shop' }];
-  if (topUpIso && topUpIso > bigIso) state.trips.push({ on: topUpIso, label: 'Top-up' });
+  const was = state.trips || [];
+  state.trips = [{ on: bigIso, label: 'Big shop', shopper: (was[0] && was[0].shopper) || null }];
+  if (topUpIso && topUpIso > bigIso) state.trips.push({ on: topUpIso, label: 'Top-up', shopper: (was[1] && was[1].shopper) || null });
+  write(state);
+  save(state);
+  return state;
+}
+
+/**
+ * Says who is doing a trip (null: nobody yet). With no trips yet, the whole
+ * list becomes one trip, today, so "I'll do the shop" always has a home.
+ */
+export function setShopper(onIso, memberId = null, todayIso = null) {
+  const state = readTrips();
+  const live = (state.trips || []).filter((t) => !todayIso || t.on >= todayIso);
+  if (!live.length) state.trips = [{ on: onIso || todayIso, label: 'The shop' }];
+  const trip = state.trips.find((t) => t.on === (onIso || todayIso)) || state.trips[0];
+  trip.shopper = memberId || null;
   write(state);
   save(state);
   return state;
