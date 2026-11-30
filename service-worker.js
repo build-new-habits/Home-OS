@@ -1,4 +1,5 @@
-// service-worker.js — 30 Nov 2026 v180
+// service-worker.js — 30 Nov 2026 v181
+// v181: wave 2 — brand type (Newsreader, Inter, Easier-to-read letters), shared head and rows, Kitchen rebuilt, Shop and Upkeep heads. Shell v228.
 // v180: quality wave 1 — calm Today, lists first, fresh-only Use soon, title focus ring for keyboards only, updated notice. Shell v227.
 // v179: Plan one day at a time (views/planHome.js); Fill the week, day nutrition, hidden and 4th+ lists are Hearth. Shell v226.
 // v178: Edit beside a list name; dated starters near their date; no Eaten ticks. Shell v225.
@@ -324,7 +325,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v227';
+const CACHE_NAME = 'home-os-shell-v228';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -372,6 +373,7 @@ const SHELL_FILES = [
   './js/views/planList.js',
   './js/views/planDays.js',
   './js/views/planHome.js',
+  './js/components/pageHead.js',
   './js/components/daySheet.js',
   './js/lib/prepAhead.js',
   './js/data/prepJobs.js',
@@ -409,9 +411,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=227',
-  './css/base.css?v=227',
-  './css/components.css?v=227',
+  './css/tokens.css?v=228',
+  './css/base.css?v=228',
+  './css/components.css?v=228',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',
@@ -515,7 +517,11 @@ const SHELL_FILES = [
   './js/components/nutritionBars.js',
   './assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2',
   './assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2',
-  './assets/fonts/bricolage-grotesque-latin-standard-normal.woff2',
+  './assets/fonts/newsreader-latin-500-normal.woff2',
+  './assets/fonts/inter-latin-400-normal.woff2',
+  './assets/fonts/inter-latin-500-normal.woff2',
+  './assets/fonts/inter-latin-600-normal.woff2',
+  './assets/fonts/inter-latin-700-normal.woff2',
   './js/data/nutrition.js',
   './js/views/pantry/place.js',
   './js/lib/weeks.js',

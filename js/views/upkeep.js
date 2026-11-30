@@ -23,6 +23,7 @@
 // Rules, not AI (lib/choreCoach.js). The choices at the top are held in
 // memory only (components/upkeepParts.js) and never stored.
 
+import { pageHead } from '../components/pageHead.js';
 import { syncMoves, readMovesNow, movedForPlan } from '../data/upkeepMoves.js';
 import { shortDay } from '../data/planLists.js';
 import { el } from '../lib/dom.js';
@@ -57,7 +58,10 @@ export function render(mountEl) {
   const openWait = new Set(['next']);
   let packs = [];
 
-  mountEl.appendChild(el('h1', { text: 'Upkeep' }));
+  // 30 Nov 2026 (quality review, wave 2): the shared head, warm on Hearth.
+  const head = pageHead({ title: 'Upkeep', sub: 'Jobs that fit today' });
+  mountEl.appendChild(head.element);
+  loadHearth().catch(() => null).then(() => head.setHearth(isHearth()));
   mountEl.appendChild(upkeepTabs('today'));
   const status = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
   const body = el('div', { class: 'upkeep' });

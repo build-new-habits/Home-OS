@@ -179,30 +179,20 @@ export const PANTRY_PAGES = [
 ];
 
 export const KITCHEN_PAGES = [
-  // 30 Nov 2026 (quality review): from Today, which now stays short.
-  { path: 'shopping', title: 'Shopping list', blurb: 'What you still need to buy.' },
-  { path: 'tonight', title: 'What can I make?', blurb: 'Meals from what is already in the house.' },
-  // 30 Nov 2026 (Graeme): "What I do is write a list of meals I want to eat
-  // ... Then I choose what days they go on." Lists come straight after the
-  // shopping list (what you open in a shop) because planning starts there.
-  { path: 'plan-lists', title: 'Lists', blurb: 'Write down what you fancy, then put it on days.' },
-  // 30 Nov 2026: the next seven days and the weekly plan live on Plan now.
-  // v8: the blurb said "Recipes and the weekly plan", which describes the
-  // wrong screen and never mentioned the hundred recipes that ship with the
-  // app. Somebody looking for the library had no reason to tap here.
-  // v17: opens the Meals hub (My meals, the library, Help me choose), now
-  // that Kitchen has Meals' place in the bar.
-  { path: 'meals-home', title: 'Meals', blurb: 'Your recipes, and help choosing one.' },
+  // 30 Nov 2026 (quality review, wave 2): Kitchen is recipes and what's in.
+  // The shopping list is its own tab (Shop); lists, the week and future
+  // plans live on Plan.
+  { path: 'meals-home', title: 'Your meals', blurb: 'Your recipes, and help choosing one.' },
   // Device test 5 Sep 2026: the library needed its own space rather than a
-  // section of the Meals page. The Meals blurb loses its mention of it,
-  // because two cards both claiming the library is behind them is worse
-  // than the burial this replaces.
+  // section of the Meals page.
   { path: 'library', title: 'Community library', blurb: 'Recipes that come with the app, ready to cook.' },
-  { path: 'pantry', title: 'Pantry', blurb: 'What is in your cupboards.' },
-  // 29 Nov 2026 (Graeme): Future plans takes Things you buy's place here —
-  // weeks ahead, Christmas, and ideas with no date. Things you buy moved to
-  // the Shopping page, beside the list it feeds.
-  { path: 'plan-future', title: 'Future plans', blurb: 'Weeks ahead, Christmas, and ideas with no date yet.' }
+  { path: 'tonight', title: 'What can I make?', blurb: 'Meals from what is already in the house.' },
+  { path: 'pantry', title: 'Pantry', blurb: 'What is in your cupboards.' }
+];
+
+/** Kitchen's Hearth row: shown on Hearth only, under its own small heading. */
+export const KITCHEN_HEARTH_PAGES = [
+  { path: 'menus', title: 'Menus', blurb: 'Christmas, Sunday lunch, a birthday: whole menus, drinks included.' }
 ];
 
 /**

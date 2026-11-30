@@ -21,7 +21,7 @@
 // edit this file; they add view files that routes.js already points at.
 
 import { supabase } from './supabaseClient.js';
-import { getSettings, effectiveTextSize } from './data/settings.js';
+import { getSettings, effectiveTextSize, readLetters } from './data/settings.js';
 import { startRouter, navigate } from './router.js';
 import { mountBottomNav } from './components/bottomNav.js';
 import { mountLiveRegion } from './components/liveRegion.js';
@@ -45,6 +45,7 @@ function applyTheme(settings) {
   // break of the write-once rule, which reads "app.js owns bootstrap".
   root.setAttribute('data-density', settings?.density || 'comfortable');
   root.setAttribute('data-text-size', effectiveTextSize(settings));
+  root.setAttribute('data-letters', readLetters());
 }
 
 // ---- app.js is write-once by convention; this is a defect fix ----------
@@ -133,6 +134,7 @@ async function bootAuthedShell() {
 
 async function init() {
   document.documentElement.setAttribute('data-text-size', effectiveTextSize(null));
+  document.documentElement.setAttribute('data-letters', readLetters());
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./service-worker.js').catch((err) => {
       console.error('Service worker registration failed:', err);
