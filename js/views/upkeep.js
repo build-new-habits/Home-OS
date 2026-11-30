@@ -197,7 +197,7 @@ export function render(mountEl) {
       const li = el('li', { class: 'upkeep-job', 'aria-labelledby': `job-${p.job.id}` });
       const stepCount = (p.version === 'quick' && p.job.quick ? p.job.quick.steps : p.job.steps) || [];
       const who = personName(people.members, p.job.assignee_member_id);
-      const tick = el('button', { type: 'button', class: 'btn-done upkeep-tick', 'aria-pressed': String(p.done),
+      const tick = el('button', { type: 'button', class: 'btn-done upkeep-tickbtn', 'aria-pressed': String(p.done),
         'aria-label': p.done ? `Done today: ${p.title}` : `Mark done: ${p.title}` }, [
         el('span', { class: 'visually-hidden', text: p.done ? 'Done today' : 'Mark done' })
       ]);
@@ -344,7 +344,7 @@ export function render(mountEl) {
     const list = el('ul', { class: 'row-group-list' });
     for (const j of items) {
       const d = doneOn(j.id);
-      const tick = el('button', { type: 'button', class: 'btn-done upkeep-tick', 'aria-pressed': String(Boolean(d)),
+      const tick = el('button', { type: 'button', class: 'btn-done upkeep-tickbtn', 'aria-pressed': String(Boolean(d)),
         'aria-label': d ? `Done: ${j.title}` : `Mark done: ${j.title}` }, [el('span', { class: 'visually-hidden', text: d ? 'Done' : 'Mark done' })]);
       if (d) tick.disabled = true; else tick.addEventListener('click', () => record(j, j.title), { signal });
       const li = el('li', { class: `upkeep-job${d ? ' is-complete' : ''}` }, [tick,

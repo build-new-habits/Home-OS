@@ -4611,12 +4611,12 @@ body.sheet-open {
 /* Upkeep (wave 2, from the canvas) */
 .upkeep-today { margin-top: var(--space-4); }
 .upkeep-today .upkeep-job { display: flex; flex-direction: row; align-items: center; gap: var(--space-3); min-height: 64px; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); }
-.upkeep-tick { flex: none; width: var(--tap-min); height: var(--tap-min); margin-left: calc(-1 * var(--space-2)); border: 0; background: transparent; display: grid; place-content: center; cursor: pointer; }
-.upkeep-tick::before { content: ''; width: 28px; height: 28px; border-radius: 999px; border: 2px solid var(--color-text-muted); box-sizing: border-box; }
-.upkeep-tick[aria-pressed="true"]::before { background: var(--color-accent); border-color: var(--color-accent); }
-.upkeep-tick[aria-pressed="true"]::after { content: ''; position: absolute; width: 12px; height: 7px; border-left: 3px solid var(--color-accent-contrast); border-bottom: 3px solid var(--color-accent-contrast); transform: translateY(-2px) rotate(-45deg); }
-.upkeep-tick { position: relative; }
-.upkeep-tick[aria-pressed="true"]::after { top: 50%; left: 50%; transform: translate(-50%, -70%) rotate(-45deg); }
+.upkeep-tickbtn { flex: none; width: var(--tap-min); height: var(--tap-min); margin-left: calc(-1 * var(--space-2)); border: 0; background: transparent; display: grid; place-content: center; cursor: pointer; }
+.upkeep-tickbtn::before { content: ''; width: 28px; height: 28px; border-radius: 999px; border: 2px solid var(--color-text-muted); box-sizing: border-box; }
+.upkeep-tickbtn[aria-pressed="true"]::before { background: var(--color-accent); border-color: var(--color-accent); }
+.upkeep-tickbtn[aria-pressed="true"]::after { content: ''; position: absolute; width: 12px; height: 7px; border-left: 3px solid var(--color-accent-contrast); border-bottom: 3px solid var(--color-accent-contrast); transform: translateY(-2px) rotate(-45deg); }
+.upkeep-tickbtn { position: relative; }
+.upkeep-tickbtn[aria-pressed="true"]::after { top: 50%; left: 50%; transform: translate(-50%, -70%) rotate(-45deg); }
 .upkeep-job-names { flex: 1; min-width: 0; }
 .upkeep-job-names h3 { margin: 0; font-size: var(--text-lg); font-weight: 600; }
 .upkeep-job-names p { margin: 2px 0 0; }
@@ -5718,5 +5718,5 @@ body.sheet-open {
 .toast { animation: home-rise var(--motion-normal) var(--motion-ease); }
 .plan-home-meals, .plan-home-nutri, .plan-home-prep { animation: home-settle var(--motion-normal) var(--motion-ease); }
 .shop-check:checked::after { animation: home-pop var(--motion-normal) var(--motion-ease); }
-.shop-check:checked, .upkeep-tick[aria-pressed="true"]::before { animation: home-ring var(--motion-normal) var(--motion-ease); }
+.shop-check:checked, .upkeep-tickbtn[aria-pressed="true"]::before { animation: home-ring var(--motion-normal) var(--motion-ease); }
 .plan-home-daybtn { transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease); }

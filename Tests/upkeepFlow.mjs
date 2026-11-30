@@ -405,7 +405,7 @@ check('and Do it with me is ready for it', /Do it with me is ready/.test(toastTe
   boardIn.closest('form').dispatchEvent(new window.Event('submit', { cancelable: true })); await settle(80);
   const boardRow = $$('.upkeep-board .upkeep-job').find((li) => /Fix the bathroom door/.test(li.textContent));
   check('it is on the board, anyone’s', !!boardRow && /Anyone’s/.test(boardRow.textContent));
-  boardRow.querySelector('.upkeep-tick').click(); await settle(80);
+  boardRow.querySelector('.upkeep-tickbtn').click(); await settle(80);
   const boardDone = $$('.upkeep-board .upkeep-job').find((li) => /Fix the bathroom door/.test(li.textContent));
   check('ticked: crossed off, with who did it', !!boardDone && boardDone.classList.contains('is-complete') && /Done by you/.test(boardDone.textContent), boardDone && boardDone.textContent);
   const tick = JSON.parse(mem.get('home-os-upkeep')).done.find((d) => d.by === 'm-me');
