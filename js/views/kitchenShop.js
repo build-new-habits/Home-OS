@@ -1,4 +1,6 @@
-// js/views/kitchenShop.js — 30 Nov 2026 v17
+// js/views/kitchenShop.js — 30 Nov 2026 v18
+// v18 (sharing): Split the list under ••• (who's getting what, then send it
+// to them); a line says who's getting it; the basket says who got it.
 // v17 (quality review, wave 2, from the canvas): the shared head with a To
 // buy / What we have switch; + Add something above the list; round ticks;
 // only Done shopping on the page; the rest under •••. Free sees no
@@ -80,7 +82,7 @@ import { setShopper, pullTrips, readTrips, liveTrips, setTrips, clearTrips, move
 import { shortDay, longDay, addDays, myUserId } from '../data/planLists.js';
 import { getHousehold, findSelf } from '../data/household.js';
 import { shopperWords } from '../data/claims.js';
-import { listItems, setStatus, clearAll, restoreItems } from '../data/shopping.js';
+import { listItems, setStatus, clearAll, restoreItems, setFor, canSplit } from '../data/shopping.js';
 import { buildWeekIntoList } from '../data/planShopping.js';
 import { confirmDialog } from '../components/confirmDialog.js';
 import { shelfFor, loadShelfChoices } from '../data/foodShelves.js';
@@ -457,6 +459,61 @@ export function render(mountEl) {
   addLink.textContent = '+ Add something';
   listWrap.before(addLink);
 
+  // ---- v18: split the list ----------------------------------------------------
+  // Graeme, 30 Nov 2026: shopping together. Choose someone, tick what they're
+  // getting (the bakery, the chemist on their way home), then send them it.
+  function memberName(id) { const m = members.find((x) => x.id === id); return m ? m.display_name : 'Someone'; }
+
+  function openSplit(opener) {
+    const others = members.filter((m) => !self || m.id !== self.id);
+    let who = others[0] ? others[0].id : null;
+    openDetailSheet({
+      title: 'Split the list',
+      subtitle: 'Who’s getting some of it?',
+      returnFocusTo: opener,
+      build(body, api) {
+        if (!canSplit()) { body.appendChild(el('p', { text: 'Splitting the list needs the latest database update (041). Everything else works as before.' })); return; }
+        const chips = el('div', { class: 'upkeep-often-chips', role: 'group', 'aria-label': 'Who' });
+        const list = el('fieldset', { class: 'days-fill-set' }, [el('legend', { text: 'What they’re getting' })]);
+        const boxes = new Map();
+        const needed = () => items.filter((i) => i.status === 'needed');
+        function paintList() {
+          list.querySelectorAll('label').forEach((n) => n.remove());
+          boxes.clear();
+          for (const line of needed()) {
+            const id = `shop-split-${line.id}`;
+            const box = el('input', { type: 'checkbox', id });
+            box.checked = line.for_member_id === who;
+            boxes.set(line.id, box);
+            list.appendChild(el('label', { for: id, class: 'list-day-option days-fill-option' }, [box, el('span', { text: nameOf(line) })]));
+          }
+        }
+        for (const m of others) {
+          const b = el('button', { type: 'button', class: 'chip-toggle', 'aria-pressed': String(m.id === who), text: m.display_name });
+          b.addEventListener('click', () => { who = m.id; for (const c of chips.children) c.setAttribute('aria-pressed', String(c === b)); paintList(); });
+          chips.appendChild(b);
+        }
+        const save = el('button', { type: 'button', class: 'btn btn-primary btn-block', text: 'Save and send it to them' });
+        save.addEventListener('click', async () => {
+          const mine = [...boxes].filter(([, box]) => box.checked).map(([id]) => id);
+          const off = needed().filter((l) => l.for_member_id === who && !mine.includes(l.id)).map((l) => l.id);
+          const a = await setFor(mine, who);
+          const b2 = await setFor(off, null);
+          if (!a.ok || !b2.ok) { showToast((a.error || b2.error).message); return; }
+          for (const l of items) { if (mine.includes(l.id)) l.for_member_id = who; else if (off.includes(l.id)) l.for_member_id = null; }
+          api.close();
+          paint();
+          const theirs = items.filter((l) => l.status === 'needed' && l.for_member_id === who);
+          if (theirs.length) await sendText(`For ${memberName(who)}: ${theirs.map((l) => nameOf(l)).join(', ')}.`);
+          const words = `${memberName(who)} is getting ${theirs.length} thing${theirs.length === 1 ? '' : 's'}.`;
+          showToast(words); announce(words);
+        });
+        body.append(chips, list, save);
+        paintList();
+      }
+    });
+  }
+
   // ---- ••• : the rest, in one sheet (v17) ----------------------------------
   function openMenu(opener) {
     openDetailSheet({
@@ -476,6 +533,12 @@ export function render(mountEl) {
         // Each row closes this sheet, then does what the old button did, so
         // a second sheet (Send to someone) never opens on top of this one.
         const ul = el('ul', { class: 'plan-home-actions' });
+        // v18: split the list, when there is someone to split it with.
+        if (members.length > 1) {
+          const split = el('button', { type: 'button', class: 'plan-home-action', text: 'Split the list' });
+          split.addEventListener('click', () => { api.close(); setTimeout(() => openSplit(opener), 0); });
+          ul.appendChild(el('li', {}, [split]));
+        }
         for (const original of [fromPlanBtn, shareBtn, allBtn, foodsLink, favLink, clearBtn]) {
           if (original.hidden) continue;
           const b = el('button', { type: 'button', class: 'plan-home-action', text: original.textContent });
@@ -842,6 +905,8 @@ export function render(mountEl) {
     const b = buyOf(line);
     if (b.kind !== 'check' && b.text) label.appendChild(el('span', { class: 'shop-amount', text: b.text }));
     if (b.detail) label.appendChild(el('span', { class: 'shop-amount-detail', text: b.detail }));
+    // v18: split list — who is getting it, when it is someone else.
+    if (line.for_member_id) label.appendChild(el('span', { class: 'shop-for', text: self && line.for_member_id === self.id ? 'You’re getting this' : `${memberName(line.for_member_id)}’s getting this` }));
     box.addEventListener('change', () => { if (box.checked) change(line, 'bought'); }, { signal });
     const have = el('button', { type: 'button', class: 'btn btn-small shop-have', text: 'Have it' });
     have.setAttribute('aria-label', `I already have ${nameOf(line).toLowerCase()}`);
@@ -858,6 +923,8 @@ export function render(mountEl) {
     box.checked = true;
     const label = el('label', { for: id, class: 'shop-label shop-label-done' });
     label.appendChild(el('span', { class: 'shop-name', text: nameOf(line) }));
+    // v18: who got it, when it was someone else.
+    if (line.got_by && (!self || line.got_by !== self.id)) label.appendChild(el('span', { class: 'shop-for', text: `Got by ${memberName(line.got_by)}` }));
     box.addEventListener('change', () => { if (!box.checked) change(line, 'needed'); }, { signal });
     top.append(box, label);
     li.appendChild(top);
@@ -954,7 +1021,8 @@ export function render(mountEl) {
     announce(message);
     focusAfterChange();
 
-    const result = await setStatus(line.id, next);
+    line.got_by = next === 'bought' ? (self ? self.id : null) : null;
+    const result = await setStatus(line.id, next, self ? self.id : null);
     if (destroyed) return;
     if (!result.ok) {
       line.status = before;

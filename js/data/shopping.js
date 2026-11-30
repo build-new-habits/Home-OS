@@ -44,16 +44,45 @@ export const STATUS_LABELS = {
   bought: 'Bought'
 };
 
+// 30 Nov 2026 (migration 041): who got a thing and when, and who is getting
+// it when the list is split. Before 041 the list works as it always did.
+let shareColumns = true;
+const shareMissing = (e) => Boolean(e) && (e.code === '42703' || e.code === 'PGRST204' || /got_by|got_at|for_member_id/.test(String(e.message || '')));
+// Phase 12: item_label and grams_per_item come along so the list can read
+// "4 tins (1.6 kg)" rather than "4 item" while you are in the shop.
+const ITEM_FIELDS = 'id, food_id, qty_needed, unit, source, status, '
+  + 'foods(id, name, category, item_label, grams_per_item, typical_price, price_updated_at)';
+
 export async function listItems() {
-  const { data, error } = await supabase
+  let { data, error } = await supabase
     .from(TABLE)
-    // Phase 12: item_label and grams_per_item come along so the list can
-    // read "4 tins (1.6 kg)" rather than "4 item" while you are in the shop.
-    .select('id, food_id, qty_needed, unit, source, status, '
-      + 'foods(id, name, category, item_label, grams_per_item, typical_price, price_updated_at)')
+    .select(shareColumns ? `${ITEM_FIELDS}, got_by, got_at, for_member_id` : ITEM_FIELDS)
     .order('created_at', { ascending: true });
+  if (error && shareColumns && shareMissing(error)) {
+    shareColumns = false;
+    ({ data, error } = await supabase.from(TABLE).select(ITEM_FIELDS).order('created_at', { ascending: true }));
+  }
   if (error) return { ok: false, error };
   return { ok: true, data };
+}
+
+/** Is the list ready to be split (migration 041)? */
+export function canSplit() { return shareColumns; }
+
+/**
+ * Who is getting these things (null: whoever shops). 30 Nov 2026: "split
+ * the list" — the bakery and the chemist on someone's way home.
+ */
+export async function setFor(itemIds = [], memberId = null) {
+  if (!itemIds.length) return { ok: true };
+  const needs = () => ({ ok: false, error: new Error('Splitting the list needs the latest database update (041).') });
+  if (!shareColumns) return needs();
+  const { error } = await supabase.from(TABLE).update({ for_member_id: memberId }).in('id', itemIds);
+  if (error) {
+    if (shareMissing(error)) { shareColumns = false; return needs(); }
+    return { ok: false, error };
+  }
+  return { ok: true };
 }
 
 /**
@@ -88,15 +117,25 @@ export async function addItem({ food_id, qty_needed, unit = 'item', source = 'us
  * it — so `queued` is a success from the user's point of view, not a
  * deferral to apologise for.
  */
-export async function setStatus(itemId, status) {
+export async function setStatus(itemId, status, by = null) {
   if (!STATUSES.includes(status)) {
     return { ok: false, error: new Error(`"${status}" is not a valid status.`) };
   }
-  const payload = { id: itemId, status };
+  // 30 Nov 2026: a thing bought says who got it and when; unticked, it doesn't.
+  const extra = shareColumns
+    ? (status === 'bought' ? { got_by: by || null, got_at: new Date().toISOString() } : { got_by: null, got_at: null })
+    : {};
+  const payload = { id: itemId, status, ...extra };
   try {
-    const data = await attemptWrite(() =>
-      supabase.from(TABLE).update({ status }).eq('id', itemId).select().single()
-    );
+    const data = await attemptWrite(async () => {
+      let res = await supabase.from(TABLE).update({ status, ...extra }).eq('id', itemId).select().single();
+      if (res.error && shareColumns && shareMissing(res.error)) {
+        shareColumns = false;
+        delete payload.got_by; delete payload.got_at;
+        res = await supabase.from(TABLE).update({ status }).eq('id', itemId).select().single();
+      }
+      return res;
+    });
     return { ok: true, data };
   } catch (err) {
     try {

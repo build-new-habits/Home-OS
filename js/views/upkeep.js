@@ -47,6 +47,8 @@
 // Rules, not AI (lib/choreCoach.js). The choices at the top are held in
 // memory only (components/upkeepParts.js) and never stored.
 
+import { showHearthCard } from '../components/hearthCard.js';
+import { withTurns, whoseTurn } from '../data/upkeepShare.js';
 import { SHARE_STYLES, setShareStyle, shareStyleAsked } from '../data/household.js';
 import { openJobSheet } from '../components/upkeepJobSheet.js';
 import { applyStandards } from '../data/upkeepRooms.js';
@@ -152,7 +154,7 @@ export function render(mountEl) {
     );
     // Sharing (Hearth): only when someone is on a job and we know who you are.
     // v9: Mine / Everyone's is the 'each have our jobs' style, Free.
-    const sharing = people.style === 'own' && people.self && people.members.length > 1;
+    const sharing = (people.style === 'own' || (people.style === 'turns' && isHearth())) && people.self && people.members.length > 1;
     if (sharing) {
       ask.appendChild(choiceRow('Whose jobs', [{ value: 'mine', label: 'Mine and anyone’s' }, { value: 'all', label: 'Everyone’s' }], choices.who,
         (v) => { choices.who = v; paint(); say(v === 'mine' ? 'Showing your jobs and anyone’s.' : 'Showing everyone’s jobs.'); }, { signal }));
@@ -176,7 +178,9 @@ export function render(mountEl) {
       : { boost: {}, notes: [] };
     const rawById = new Map(jobs.map((j) => [j.id, j]));
     paintBoard();
-    const plan = planDay(applyStandards(jobs.filter((j) => j.template_id !== BOARD)), done, { todayIso: today, energy: choices.energy, minutes: choices.minutes, gentle: choices.gentle, boost: links.boost,
+    const turnsOn = people.style === 'turns' && isHearth();
+    const dayJobs = jobs.filter((j) => j.template_id !== BOARD);
+    const plan = planDay(applyStandards(turnsOn ? withTurns(dayJobs, today) : dayJobs), done, { todayIso: today, energy: choices.energy, minutes: choices.minutes, gentle: choices.gentle, boost: links.boost,
       member: sharing && choices.who === 'mine' ? people.self.id : null, moved: movedForPlan(moves, shortDay) });
 
     // ---- Today's jobs (wave 2, from the canvas) ----
@@ -205,7 +209,9 @@ export function render(mountEl) {
       const names = el('div', { class: 'upkeep-job-names' }, [
         el('h3', { id: `job-${p.job.id}` }, [open]),
         ...(p.chosen ? [el('span', { class: 'upkeep-chosen', text: 'Your choice' })] : []),
-        el('p', { class: 'row-sub', text: p.reason })
+        el('p', { class: 'row-sub', text: p.reason }),
+        ...(turnsOn && (rawById.get(p.job.id) || {}).turn_member_ids && rawById.get(p.job.id).turn_member_ids.length
+          ? [el('span', { class: 'upkeep-chosen', text: whoseTurn(rawById.get(p.job.id), today) === (people.self && people.self.id) ? 'Your turn this week' : `${personName(people.members, whoseTurn(rawById.get(p.job.id), today))}’s turn` })] : [])
       ]);
       const mins = el('span', { class: 'upkeep-job-mins', text: `${p.minutes} min` });
       li.append(tick, names, mins);
@@ -392,6 +398,13 @@ export function render(mountEl) {
       const radio = el('input', { type: 'radio', name: 'upkeep-share', id, value: s.value });
       radio.checked = s.value === people.style;
       radio.addEventListener('change', async () => {
+        if (s.hearth && !isHearth()) {
+          radio.checked = false;
+          const back = document.getElementById(`upkeep-share-${people.style}`);
+          if (back) back.checked = true;
+          showHearthCard('turns');
+          return;
+        }
         await setShareStyle(s.value);
         people.style = s.value;
         if (onChosen) onChosen(s);
@@ -399,9 +412,8 @@ export function render(mountEl) {
         say(`${s.label}.`);
       });
       set.appendChild(el('label', { for: id, class: 'list-day-option days-fill-option' }, [radio,
-        el('span', { class: 'upkeep-share-words' }, [el('strong', { text: s.label }), el('span', { class: 'field-hint', text: s.blurb })])]));
+        el('span', { class: 'upkeep-share-words' }, [el('strong', { text: s.hearth && !isHearth() ? `${s.label} (Hearth)` : s.label }), el('span', { class: 'field-hint', text: s.blurb })])]));
     }
-    set.appendChild(el('p', { class: 'field-hint', text: 'Taking turns, with Upkeep keeping track, is coming next with Hearth.' }));
     return set;
   }
 

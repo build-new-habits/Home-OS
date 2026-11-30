@@ -411,6 +411,13 @@ check('and Do it with me is ready for it', /Do it with me is ready/.test(toastTe
   const tick = JSON.parse(mem.get('home-os-upkeep')).done.find((d) => d.by === 'm-me');
   check('the tick keeps who and when', !!tick && !!tick.at);
   const board = JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.title === 'Fix the bathroom door');
+  // Taking turns (Hearth): whose turn comes from the date, a week each.
+  const T = await imp('js/data/upkeepShare.js');
+  const bins = { turn_member_ids: ['m-me', 'm-sam'] };
+  check('turns: a week each, then round again', T.whoseTurn(bins, '2026-11-30') !== T.whoseTurn(bins, '2026-12-07') && T.whoseTurn(bins, '2026-11-30') === T.whoseTurn(bins, '2026-12-14'));
+  check('turns: the same all week', T.whoseTurn(bins, '2026-11-30') === T.whoseTurn(bins, '2026-12-06'));
+  check('turns: a job that takes turns is this week\'s person\'s', T.withTurns([{ id: 'x', ...bins }], '2026-11-30')[0].assignee_member_id === T.whoseTurn(bins, '2026-11-30'));
+  check('the question offers taking turns too', !!document.getElementById('upkeep-share-turns') || !!byText('button', /How we share jobs/));
   check('a board job never enters the day\'s fitting', !$$('.upkeep-today .upkeep-job h3').some((h) => h.textContent === 'Fix the bathroom door') && board.template_id === 'board');
   globalThis.__HOME_OS_SUPABASE_STUB__.from = realFrom;
   store.setSession(null);

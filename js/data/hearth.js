@@ -63,6 +63,7 @@ export const WHAT_HEARTH_ADDS = {
   prepAhead: 'Hearth works out what to do before each meal — soak, marinate, defrost, and when to buy fresh things — and puts it on the right day.',
   reuseDays: 'Hearth copies a list onto the same days next time — Christmas Eve on next Christmas Eve — so last year’s plan is this year’s start.',
   freshTrips: 'Hearth spots fresh things bought too early for their meal, asks if you want them later, and puts them on a top-up shop for you.',
+  turns: 'Hearth takes turns for you: a job goes round between people, a week each, and everyone’s Today knows whose turn it is.',
   fillWeek: 'Hearth fills the open meals for you: ideas from your recipes and the library, suited to your household, using up what needs using. You choose which to keep.',
   dayNutrition: 'Hearth adds up the whole day for you: energy, carbs, fat, protein and fibre, against UK reference intakes. Every recipe still shows its own.',
   hiddenLists: 'Hearth keeps a list from someone in the house, like presents, so their phone is never sent it.',
