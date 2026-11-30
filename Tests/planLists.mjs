@@ -533,6 +533,34 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   check('and not in the summer', !titles('2026-07-01').includes('Christmas') && !titles('2026-07-01').includes('Presents') && titles('2026-07-01').includes('Dinners to have soon'));
 }
 
+// ---- Graeme, 30 Nov 2026: "I still can't edit or delete lists created" ----
+{
+  hearth.setHearthForTests(true);
+  const made = await L.createList({ title: 'Mrs', kind: 'things' });
+  await open(`#/plan-list?id=${made.data.id}`, 'planList.js');
+  await settle(120);
+  const edit = byText('button', /^Edit$/);
+  check('Edit is beside the name', !!edit && edit.parentElement.classList.contains('list-title-row'));
+  edit.click();
+  await settle();
+  const t = document.getElementById('list-edit-title');
+  check('Edit opens on the name', !!t && t.value === 'Mrs');
+  t.value = 'Mrs Wright presents'; t.dispatchEvent(new window.Event('input'));
+  byText('button', /^Save$/, sheet()).click();
+  await settle(150);
+  check('renamed on the page', $('h1').textContent === 'Mrs Wright presents', $('h1').textContent);
+  check('renamed in the lists', L.readListsNow().lists.find((l) => l.id === made.data.id).title === 'Mrs Wright presents');
+  byText('button', /^Edit$/).click();
+  await settle();
+  byText('button', /^Delete list$/, sheet()).click();
+  await settle();
+  const yes = [...document.querySelectorAll('.dialog button')].find((b) => b.textContent === 'Delete');
+  check('Delete asks first', !!yes);
+  if (yes) yes.click();
+  await settle(150);
+  check('deleted: gone from your lists', L.readListsNow().lists.find((l) => l.id === made.data.id).archived === true);
+}
+
 if (typeof cleanup === 'function') cleanup();
 if (failures.length) {
   console.log(`FAIL — ${failures.length} of ${checks} checks`);
