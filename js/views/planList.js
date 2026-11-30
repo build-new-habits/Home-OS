@@ -1,0 +1,579 @@
+// js/views/planList.js — 30 Nov 2026 v1
+// v1: one list (revision 35).
+//
+// Graeme, 30 Nov 2026: "What if my list had lots of meals and elements,
+// like a Christmas plan might have? Do I want to put everything in on one
+// day, or some grouped elements in on one day and others in a different
+// day? ... select the pills I want, then add those." And: "I need to be
+// able to edit the days too. Swap things around."
+//
+// ---- How it works ----
+// Write: one line, Add (or paste several lines). Choose: tap the things,
+// or a whole group, or everything. Then one action, Put on a day, which
+// asks the day, the meal, and (for several) together or one a day. A thing
+// already on a day is MOVED by doing the same again; Take off days takes it
+// off and leaves it on the list.
+//
+// ---- Accessibility ----
+// Choosing is tapping, never dragging (WCAG 2.5.7). Each thing is a toggle
+// button with aria-pressed, a tick and bold text, so being chosen is never
+// colour alone (1.4.1). The count of chosen things is announced. Focus
+// stays on the thing tapped when the list is redrawn, and returns to the
+// control that opened a sheet when it closes.
+
+import { el, field } from '../lib/dom.js';
+import { announce } from '../lib/a11y.js';
+import { showToast } from '../components/toast.js';
+import { createActionBar } from '../components/actionBar.js';
+import { openDetailSheet } from '../components/detailSheet.js';
+import { confirmDialog } from '../components/confirmDialog.js';
+import { showHearthCard } from '../components/hearthCard.js';
+import { loadHearth, isHearth } from '../data/hearth.js';
+import { listMeals } from '../data/meals.js';
+import { loadAllRecipes } from '../data/recipeLibrary.js';
+import {
+  loadLists, readListsNow, itemsOf, groupsOf, summaryOf, isPlaced, shortDay, longDay, dayChoices,
+  addItems, updateItem, updateList, setGroup, removeItems, restoreItems, placeItems, takeOff,
+  needsHearth, SLOTS, FREE_DAYS_AHEAD, MAX_GROUP
+} from '../data/planLists.js';
+
+function todayIso(now = new Date()) {
+  const p = (n) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
+}
+
+const slotWord = (value) => (SLOTS.find((s) => s.value === value) || { label: '' }).label.toLowerCase();
+
+/** "Thu 3 Dec, dinner" for a placed item, else ''. Pure. */
+export function placedWords(item) {
+  return isPlaced(item) ? `${shortDay(item.placed_on)}, ${slotWord(item.placed_slot)}` : '';
+}
+
+/** The meal to suggest in "Put on a day". Pure. */
+export function suggestSlot(items = [], listTitle = '') {
+  const placed = items.find((i) => i.placed_slot);
+  if (placed) return placed.placed_slot;
+  return /lunch/i.test(listTitle) ? 'lunch' : 'dinner';
+}
+
+/** "Turkey, roast potatoes and 3 more". Pure. */
+export function namesWords(items = []) {
+  const names = items.map((i) => i.name);
+  if (names.length <= 2) return names.join(' and ');
+  if (names.length === 3) return `${names[0]}, ${names[1]} and ${names[2]}`;
+  return `${names[0]}, ${names[1]} and ${names.length - 2} more`;
+}
+
+export function render(mountEl) {
+  let destroyed = false;
+  const today = todayIso();
+  const listId = new URLSearchParams(window.location.hash.split('?')[1] || '').get('id') || '';
+  const chosen = new Set();
+  let data = readListsNow();
+
+  const back = el('a', { class: 'back-link', href: '#/plan-lists', text: 'Lists' });
+  const h1 = el('h1', { tabindex: '-1' });
+  const meta = el('p', { class: 'field-hint list-meta' });
+  const editList = el('button', { type: 'button', class: 'btn list-edit', text: 'Name and date' });
+  mountEl.append(back, h1, meta, editList);
+
+  // ---- Write ----------------------------------------------------------
+  const addForm = el('form', { class: 'list-add', novalidate: '' });
+  const addInput = el('textarea', { id: 'list-add-text', rows: '2', maxlength: '2000', autocomplete: 'off', enterkeyhint: 'enter' });
+  const addHint = el('p', { class: 'field-hint', id: 'list-add-hint', text: 'One thing at a time, or paste several lines.' });
+  addInput.setAttribute('aria-describedby', addHint.id);
+  const addBtn = el('button', { type: 'submit', class: 'btn btn-primary', text: 'Add' });
+  const addRecipe = el('button', { type: 'button', class: 'btn', text: 'Add a recipe' });
+  addForm.append(field('Add to the list', addInput, addHint), el('div', { class: 'list-add-buttons' }, [addBtn, addRecipe]));
+  mountEl.appendChild(addForm);
+
+  // ---- Choose ---------------------------------------------------------
+  const chooseRow = el('div', { class: 'list-choose-row' });
+  const chooseAll = el('input', { type: 'checkbox', id: 'list-choose-all' });
+  const chooseAllLabel = el('label', { for: 'list-choose-all', class: 'list-choose-all', text: 'Choose everything' });
+  chooseAllLabel.prepend(chooseAll);
+  const chosenStatus = el('p', { class: 'list-chosen', role: 'status' });
+  chooseRow.append(chooseAllLabel, chosenStatus);
+  const groupsWrap = el('div', { class: 'list-groups' });
+  const empty = el('p', { class: 'field-hint list-empty' });
+  mountEl.append(chooseRow, groupsWrap, empty);
+
+  // ---- Act on the chosen ------------------------------------------------
+  const actions = el('div', { class: 'list-actions', role: 'group', 'aria-label': 'With the chosen things' });
+  const groupBtn = el('button', { type: 'button', class: 'btn', text: 'Group' });
+  const offBtn = el('button', { type: 'button', class: 'btn', text: 'Take off days' });
+  const editBtn = el('button', { type: 'button', class: 'btn', text: 'Edit' });
+  const removeBtn = el('button', { type: 'button', class: 'btn', text: 'Remove' });
+  actions.append(groupBtn, offBtn, editBtn, removeBtn);
+  const where = el('p', { class: 'field-hint lists-where', role: 'status' });
+  mountEl.append(actions, where);
+  const bar = createActionBar({ label: 'Put on a day', onClick: () => openPlace(bar.element.querySelector('button')) });
+  mountEl.appendChild(bar.element);
+
+  const list = () => data.lists.find((l) => l.id === listId);
+  const mine = () => itemsOf(data.items, listId);
+  const chosenItems = () => mine().filter((i) => chosen.has(i.id));
+
+  function refresh() { data = readListsNow(); paint(); }
+
+  function paint() {
+    const theList = list();
+    if (!theList || theList.archived) {
+      h1.textContent = 'This list has gone';
+      meta.textContent = 'It may have been archived on another phone.';
+      for (const node of [editList, addForm, chooseRow, groupsWrap, actions, bar.element]) node.hidden = true;
+      return;
+    }
+    const items = mine();
+    for (const id of [...chosen]) if (!items.some((i) => i.id === id)) chosen.delete(id);
+    h1.textContent = theList.title;
+    meta.textContent = [theList.occasion_date ? longDay(theList.occasion_date) : '', summaryOf(items)].filter(Boolean).join('. ');
+
+    const focusedId = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.item : null;
+    groupsWrap.replaceChildren();
+    const groups = groupsOf(items);
+    const anyNamed = groups.some((g) => g.name);
+    groups.forEach((group, gi) => {
+      const section = el('section', { class: 'list-group' });
+      if (group.name || anyNamed) {
+        const headId = `list-group-${gi}`;
+        section.setAttribute('aria-labelledby', headId);
+        const all = group.items.every((i) => chosen.has(i.id));
+        const pick = el('button', { type: 'button', class: 'btn list-group-pick',
+          text: all ? 'Unchoose these' : 'Choose these' });
+        pick.addEventListener('click', () => {
+          for (const i of group.items) { if (all) chosen.delete(i.id); else chosen.add(i.id); }
+          paint();
+          pick.focus();
+          announceCount();
+        });
+        section.appendChild(el('div', { class: 'list-group-head' }, [
+          el('h2', { id: headId, text: group.name || 'Not in a group' }), pick
+        ]));
+      }
+      const pills = el('ul', { class: 'list-pills' });
+      for (const item of group.items) {
+        const on = chosen.has(item.id);
+        const note = placedWords(item) || (item.meal_id || item.library_slug ? 'Recipe' : '');
+        const pill = el('button', { type: 'button', class: 'chip-toggle list-pill', 'aria-pressed': String(on), 'data-item': item.id }, [
+          el('span', { class: 'list-pill-tick', 'aria-hidden': 'true', text: on ? '✓' : '' }),
+          el('span', { class: 'list-pill-name', text: item.name })
+        ]);
+        if (note) pill.appendChild(el('span', { class: 'list-pill-note', text: note }));
+        pill.addEventListener('click', () => {
+          if (chosen.has(item.id)) chosen.delete(item.id); else chosen.add(item.id);
+          paint();
+          announceCount();
+        });
+        pills.appendChild(el('li', {}, [pill]));
+      }
+      section.appendChild(pills);
+      groupsWrap.appendChild(section);
+    });
+    if (focusedId) {
+      const again = [...groupsWrap.querySelectorAll('[data-item]')].find((n) => n.dataset.item === focusedId);
+      if (again) again.focus();
+    }
+
+    empty.textContent = items.length ? '' : 'Nothing here yet. Add what you fancy above; it does not need a day.';
+    chooseRow.hidden = !items.length;
+    chooseAll.checked = items.length > 0 && chosen.size === items.length;
+    chooseAll.indeterminate = chosen.size > 0 && chosen.size < items.length;
+    const picked = chosenItems();
+    chosenStatus.textContent = picked.length ? `${picked.length} chosen` : 'Tap things to choose them.';
+    actions.hidden = !picked.length;
+    offBtn.hidden = !picked.some(isPlaced);
+    editBtn.hidden = picked.length !== 1;
+    bar.setDisabled(!picked.length);
+    bar.setLabel(picked.length && picked.every(isPlaced) ? 'Move to another day' : 'Put on a day');
+  }
+
+  function announceCount() {
+    const n = chosen.size;
+    announce(n ? `${n} chosen.` : 'Nothing chosen.');
+  }
+
+  function showWhere(res) {
+    where.textContent = res && res.where === 'phone' ? 'Kept on this phone for now. It joins your household when it can.' : '';
+  }
+
+  // ---- Writing --------------------------------------------------------
+  async function addTyped() {
+    const text = addInput.value;
+    if (!text.trim()) { announce('Write something to add first.'); addInput.focus(); return; }
+    const res = await addItems(listId, text);
+    if (destroyed) return;
+    if (!res.ok) { showToast(res.error.message); return; }
+    addInput.value = '';
+    refresh();
+    showWhere(res);
+    announce(res.data.length === 1 ? `Added ${res.data[0].name}.` : `Added ${res.data.length} things.`);
+    addInput.focus();
+  }
+  addForm.addEventListener('submit', (event) => { event.preventDefault(); addTyped(); });
+  // Enter adds; Shift and Enter starts a new line, for writing several.
+  addInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); addTyped(); }
+  });
+
+  chooseAll.addEventListener('change', () => {
+    if (chooseAll.checked) for (const i of mine()) chosen.add(i.id); else chosen.clear();
+    paint();
+    announceCount();
+  });
+
+  // ---- A recipe finder, used to add one and to link one -------------------
+  function recipeFinder(body, { onPick, label = 'Find a recipe' }) {
+    const id = `list-find-${Math.random().toString(36).slice(2, 7)}`;
+    const input = el('input', { id, type: 'search', autocomplete: 'off', enterkeyhint: 'search' });
+    const results = el('ul', { class: 'list-find-results', 'aria-live': 'polite' });
+    const hint = el('p', { class: 'field-hint', text: 'Your recipes first, then the Community library.' });
+    body.append(field(label, input, hint), results);
+    let yours = null; let library = null;
+    Promise.all([listMeals().catch(() => null), loadAllRecipes().catch(() => null)]).then(([m, l]) => {
+      yours = m && m.ok ? m.data : [];
+      library = l && l.ok ? l.data : [];
+      show();
+    });
+    function show() {
+      results.replaceChildren();
+      const term = input.value.trim().toLowerCase();
+      if (!term) return;
+      if (!yours) { results.appendChild(el('li', { class: 'field-hint', text: 'Loading recipes…' })); return; }
+      const hits = [
+        ...yours.filter((m) => m.name.toLowerCase().includes(term)).slice(0, 6).map((m) => ({ id: m.id, name: m.name, from: 'Yours' })),
+        ...library.filter((r) => String(r.name).toLowerCase().includes(term)).slice(0, 6).map((r) => ({ slug: r.slug, name: r.name, from: 'Library' }))
+      ];
+      if (!hits.length) { results.appendChild(el('li', { class: 'field-hint', text: 'No recipe by that name. You can add it as words; it goes on the plan as an idea.' })); return; }
+      for (const hit of hits) {
+        const b = el('button', { type: 'button', class: 'btn list-find-hit' }, [
+          el('span', { text: hit.name }), el('span', { class: 'list-find-from', text: hit.from })
+        ]);
+        b.addEventListener('click', () => onPick(hit));
+        results.appendChild(el('li', {}, [b]));
+      }
+    }
+    input.addEventListener('input', show);
+    return input;
+  }
+
+  addRecipe.addEventListener('click', () => {
+    openDetailSheet({
+      title: 'Add a recipe',
+      returnFocusTo: addRecipe,
+      onClose: refresh,
+      build(body, api) {
+        const input = recipeFinder(body, {
+          async onPick(hit) {
+            const res = await addItems(listId, '', { meal: hit });
+            if (!res.ok) { showToast(res.error.message); return; }
+            announce(`Added ${hit.name}.`);
+            showWhere(res);
+            api.close();
+          }
+        });
+        input.focus();
+      }
+    });
+  });
+
+  // ---- Put on a day -----------------------------------------------------
+  async function openPlace(opener) {
+    const picked = chosenItems();
+    if (!picked.length) { announce('Choose something first.'); return; }
+    const hearth = isHearth();
+    const days = dayChoices(today, hearth ? 14 : FREE_DAYS_AHEAD + 1);
+    let iso = picked.length && isPlaced(picked[0]) && days.some((d) => d.iso === picked[0].placed_on) ? picked[0].placed_on : days[0].iso;
+    let slot = suggestSlot(picked, list().title);
+    const sameGroup = picked.length > 1 && picked.every((i) => i.group_name && i.group_name === picked[0].group_name);
+    // A group goes on together; a handful of loose dinners usually spread.
+    let spread = picked.length > 1 && !sameGroup && picked.every((i) => !i.group_name) && /dinner/i.test(list().title);
+
+    openDetailSheet({
+      title: 'Put on a day',
+      subtitle: namesWords(picked),
+      returnFocusTo: opener,
+      onClose: refresh,
+      build(body, api) {
+        const dayField = el('fieldset', { class: 'list-days' }, [el('legend', { text: 'Which day' })]);
+        const dayList = el('div', { class: 'list-day-options' });
+        for (const d of days) {
+          const rid = `list-day-${d.iso}`;
+          const radio = el('input', { type: 'radio', name: 'list-day', id: rid, value: d.iso });
+          if (d.iso === iso) radio.checked = true;
+          radio.addEventListener('change', () => { iso = d.iso; other.value = ''; label(); });
+          dayList.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text: d.short })]));
+        }
+        dayField.appendChild(dayList);
+        const other = el('input', { type: 'date', id: 'list-day-other', min: today });
+        const otherHint = el('p', { class: 'field-hint', id: 'list-day-other-hint',
+          text: hearth ? 'Any day ahead: Christmas, Easter, the summer.' : `Free plans the next ${FREE_DAYS_AHEAD + 1} days. Hearth plans any day ahead.` });
+        other.setAttribute('aria-describedby', otherHint.id);
+        other.addEventListener('change', () => {
+          if (!other.value) return;
+          iso = other.value;
+          for (const r of dayList.querySelectorAll('input')) r.checked = r.value === iso;
+          label();
+        });
+        dayField.appendChild(field('Another day', other, otherHint));
+        body.appendChild(dayField);
+
+        const slotField = el('fieldset', { class: 'list-slots' }, [el('legend', { text: 'Which meal' })]);
+        for (const s of SLOTS) {
+          const rid = `list-slot-${s.value}`;
+          const radio = el('input', { type: 'radio', name: 'list-slot', id: rid, value: s.value });
+          if (s.value === slot) radio.checked = true;
+          radio.addEventListener('change', () => { slot = s.value; });
+          slotField.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text: s.label })]));
+        }
+        body.appendChild(slotField);
+
+        if (picked.length > 1) {
+          const howField = el('fieldset', { class: 'list-how' }, [el('legend', { text: `These ${picked.length}` })]);
+          for (const [value, text] of [[false, 'All on that day, as one meal'], [true, 'One a day, starting that day']]) {
+            const rid = `list-how-${value ? 'spread' : 'together'}`;
+            const radio = el('input', { type: 'radio', name: 'list-how', id: rid });
+            radio.checked = spread === value;
+            radio.addEventListener('change', () => { spread = value; label(); });
+            howField.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text })]));
+          }
+          body.appendChild(howField);
+        }
+
+        const go = el('button', { type: 'button', class: 'btn btn-primary list-place-go' });
+        function label() { go.textContent = spread ? `Start on ${longDay(iso)}` : `Put on ${longDay(iso)}`; }
+        label();
+        body.appendChild(go);
+
+        go.addEventListener('click', async () => {
+          if (!hearth && needsHearth(iso, today)) { await showHearthCard('planAhead'); return; }
+          if (!hearth && slot !== 'dinner') { await showHearthCard('planSlots'); return; }
+          if (iso < today) { announce('Choose today or a day ahead.'); return; }
+          go.disabled = true;
+          go.textContent = 'Putting them on…';
+          const needLibrary = picked.some((i) => i.library_slug && !i.meal_id);
+          let bySlug = null;
+          if (needLibrary) {
+            const lib = await loadAllRecipes().catch(() => null);
+            bySlug = new Map(((lib && lib.ok && lib.data) || []).map((r) => [r.slug, r]));
+          }
+          const res = await placeItems(picked.map((i) => i.id), { iso, slot, spread }, bySlug);
+          if (destroyed) return;
+          go.disabled = false;
+          label();
+          if (!res.ok) { showToast(res.error.message); announce(res.error.message); return; }
+          const { placed, failed } = res.data;
+          const when = spread ? `from ${longDay(iso)}` : `on ${longDay(iso)}`;
+          const msg = failed.length
+            ? `${placed} put ${when}. ${namesWords(failed.map((name) => ({ name })))} could not be added; try again.`
+            : `${placed === 1 ? namesWords(picked) : `${placed} things`} ${placed === 1 ? 'is' : 'are'} ${when}, ${slotWord(slot)}.`;
+          chosen.clear();
+          api.close();
+          showToast(msg, failed.length ? {} : {
+            undo: async () => { await takeOff(picked.map((i) => i.id)); refresh(); announce('Taken off again.'); }
+          });
+          announce(msg);
+        });
+      }
+    });
+  }
+
+  // ---- Take off, group, edit, remove ------------------------------------
+  offBtn.addEventListener('click', async () => {
+    const picked = chosenItems().filter(isPlaced);
+    const res = await takeOff(picked.map((i) => i.id));
+    if (destroyed) return;
+    if (!res.ok) { showToast(res.error.message); return; }
+    chosen.clear();
+    refresh();
+    const msg = `${namesWords(picked)} taken off ${picked.length === 1 ? 'its day' : 'their days'}. Still on the list.`;
+    showToast(msg);
+    announce(msg);
+    addInput.focus();
+  });
+
+  groupBtn.addEventListener('click', () => {
+    const picked = chosenItems();
+    const existing = [...new Set(mine().map((i) => i.group_name).filter(Boolean))];
+    openDetailSheet({
+      title: 'Group',
+      subtitle: namesWords(picked),
+      returnFocusTo: groupBtn,
+      onClose: refresh,
+      build(body, api) {
+        const input = el('input', { id: 'list-group-name', type: 'text', maxlength: String(MAX_GROUP), autocomplete: 'off',
+          placeholder: /christmas/i.test(list().title) ? 'Christmas dinner' : 'Sunday roast' });
+        const hint = el('p', { class: 'field-hint', id: 'list-group-hint', text: 'Things in a group can go on a day together.' });
+        input.setAttribute('aria-describedby', hint.id);
+        body.appendChild(field('Group name', input, hint));
+        if (existing.length) {
+          const row = el('div', { class: 'list-group-existing', role: 'group', 'aria-label': 'Groups already on this list' });
+          for (const name of existing) {
+            const b = el('button', { type: 'button', class: 'chip-toggle', 'aria-pressed': 'false', text: name });
+            b.addEventListener('click', () => { input.value = name; input.focus(); });
+            row.appendChild(b);
+          }
+          body.appendChild(row);
+        }
+        const save = el('button', { type: 'button', class: 'btn btn-primary', text: 'Put in this group' });
+        save.addEventListener('click', async () => {
+          const name = input.value.trim();
+          if (!name) { announce('Give the group a name first.'); input.focus(); return; }
+          const res = await setGroup(picked.map((i) => i.id), name);
+          showWhere(res);
+          chosen.clear();
+          api.close();
+          announce(`In ${name}.`);
+        });
+        body.appendChild(save);
+        if (picked.some((i) => i.group_name)) {
+          const out = el('button', { type: 'button', class: 'btn', text: 'Take out of the group' });
+          out.addEventListener('click', async () => {
+            const res = await setGroup(picked.map((i) => i.id), '');
+            showWhere(res);
+            api.close();
+            announce('Taken out of the group.');
+          });
+          body.appendChild(out);
+        }
+        input.focus();
+      }
+    });
+  });
+
+  editBtn.addEventListener('click', () => {
+    const [item] = chosenItems();
+    if (!item) return;
+    openDetailSheet({
+      title: 'Edit',
+      subtitle: item.name,
+      returnFocusTo: editBtn,
+      onClose: refresh,
+      build(body, api) {
+        const name = el('input', { id: 'list-item-name', type: 'text', maxlength: '120', value: item.name, autocomplete: 'off' });
+        body.appendChild(field('Name', name));
+        const save = el('button', { type: 'button', class: 'btn btn-primary', text: 'Save' });
+        save.addEventListener('click', async () => {
+          const res = await updateItem(item.id, { name: name.value });
+          if (!res.ok) { showToast(res.error.message); name.focus(); return; }
+          showWhere(res);
+          api.close();
+          announce('Saved.');
+        });
+        body.appendChild(save);
+
+        const recipe = el('section', { class: 'list-item-recipe', 'aria-labelledby': 'list-item-recipe-h' });
+        recipe.appendChild(el('h3', { id: 'list-item-recipe-h', text: 'Recipe' }));
+        if (item.meal_id || item.library_slug) {
+          const href = item.meal_id ? `#/recipe?m=${encodeURIComponent(item.meal_id)}` : `#/recipe?r=${encodeURIComponent(item.library_slug)}`;
+          recipe.appendChild(el('a', { class: 'card-link', href, text: 'Open the recipe' }));
+          const unlink = el('button', { type: 'button', class: 'btn', text: 'Use a different recipe' });
+          unlink.addEventListener('click', async () => {
+            await updateItem(item.id, { meal_id: null, library_slug: null });
+            api.close();
+            announce('Recipe unlinked. Choose Edit to link another.');
+          });
+          recipe.appendChild(unlink);
+        } else {
+          recipe.appendChild(el('p', { class: 'field-hint', text: 'No recipe yet. On a day it shows as an idea, and you can find a recipe later.' }));
+          recipeFinder(recipe, {
+            label: 'Link a recipe',
+            async onPick(hit) {
+              const res = await updateItem(item.id, { meal_id: hit.id || null, library_slug: hit.slug || null });
+              if (!res.ok) { showToast(res.error.message); return; }
+              api.close();
+              announce(`Linked to ${hit.name}.`);
+            }
+          });
+        }
+        body.appendChild(recipe);
+
+        if (isPlaced(item)) {
+          const off = el('button', { type: 'button', class: 'btn', text: `Take off ${shortDay(item.placed_on)}` });
+          off.addEventListener('click', async () => {
+            const res = await takeOff([item.id]);
+            if (!res.ok) { showToast(res.error.message); return; }
+            api.close();
+            announce('Taken off. Still on the list.');
+          });
+          body.appendChild(off);
+        }
+        name.focus();
+      }
+    });
+  });
+
+  removeBtn.addEventListener('click', async () => {
+    const picked = chosenItems();
+    const onDays = picked.filter(isPlaced).length;
+    if (onDays) {
+      const ok = await confirmDialog({
+        title: `Remove ${picked.length === 1 ? 'this' : `these ${picked.length}`}?`,
+        message: `${onDays === 1 ? 'One is' : `${onDays} are`} on a day. Removing takes ${onDays === 1 ? 'it' : 'them'} off the plan too.`,
+        confirmLabel: 'Remove',
+        cancelLabel: 'Keep'
+      });
+      if (!ok) { removeBtn.focus(); return; }
+    }
+    const res = await removeItems(picked.map((i) => i.id));
+    if (destroyed) return;
+    if (!res.ok) { showToast(res.error.message); return; }
+    chosen.clear();
+    refresh();
+    showWhere(res);
+    const ids = picked.map((i) => i.id);
+    const msg = `Removed ${namesWords(picked)}.`;
+    showToast(msg, { undo: async () => { await restoreItems(ids); refresh(); announce('Back on the list.'); } });
+    announce(msg);
+    addInput.focus();
+  });
+
+  editList.addEventListener('click', () => {
+    const theList = list();
+    if (!theList) return;
+    openDetailSheet({
+      title: 'Name and date',
+      returnFocusTo: editList,
+      onClose: refresh,
+      build(body, api) {
+        const title = el('input', { id: 'list-edit-title', type: 'text', maxlength: '80', value: theList.title, autocomplete: 'off' });
+        const date = el('input', { id: 'list-edit-date', type: 'date', value: theList.occasion_date || '' });
+        body.append(field('Name', title), field('Date (optional)', date));
+        const save = el('button', { type: 'button', class: 'btn btn-primary', text: 'Save' });
+        save.addEventListener('click', async () => {
+          const res = await updateList(listId, { title: title.value, occasion_date: date.value || null });
+          if (!res.ok) { showToast(res.error.message); title.focus(); return; }
+          showWhere(res);
+          api.close();
+          announce('Saved.');
+        });
+        const archive = el('button', { type: 'button', class: 'btn', text: 'Put this list away' });
+        archive.addEventListener('click', async () => {
+          const ok = await confirmDialog({
+            title: 'Put this list away?',
+            message: 'It leaves your lists. Anything already on a day stays on the plan.',
+            confirmLabel: 'Put away',
+            cancelLabel: 'Keep it'
+          });
+          if (!ok) return;
+          await updateList(listId, { archived: true });
+          api.close();
+          window.location.hash = '#/plan-lists';
+          showToast(`${theList.title} put away.`);
+        });
+        body.append(save, archive);
+        title.focus();
+      }
+    });
+  });
+
+  paint();
+  Promise.all([loadHearth().catch(() => null), loadLists()]).then(([, res]) => {
+    if (destroyed) return;
+    data = { lists: res.data.lists, items: res.data.items };
+    paint();
+    if (res.data.from === 'phone') where.textContent = 'Kept on this phone for now. It joins your household when it can.';
+  });
+
+  return () => { destroyed = true; };
+}

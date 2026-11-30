@@ -96,7 +96,10 @@ with expected(step, kind, obj, detail) as (values
   ('032 upkeep', 'table', 'upkeep_jobs', null),
   ('032 upkeep', 'table', 'upkeep_done', null),
   ('032 upkeep', 'column', 'upkeep_jobs', 'months'),
-  ('033 text size', 'column', 'user_settings', 'text_size')
+  ('033 text size', 'column', 'user_settings', 'text_size'),
+  ('035 lists', 'table', 'plan_lists', null),
+  ('035 lists', 'table', 'plan_list_items', null),
+  ('035 lists', 'column', 'plan_list_items', 'placed_entry_id')
 ),
 found as (
   select e.*,

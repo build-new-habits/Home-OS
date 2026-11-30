@@ -7,7 +7,7 @@
 -- Read-only. Run in the "Home OS" project (not Alongside-Learn).
 -- "Success. No rows returned" means every documented table and column is
 -- really in the database. Any row returned is missing, named.
--- 30 tables, 241 columns.
+-- 32 tables, 265 columns.
 
 with expected(tbl, col) as (values
   ('ai_imports', null),
@@ -172,6 +172,32 @@ with expected(tbl, col) as (values
   ('pantry_stock', 'shelf_life_days'),
   ('pantry_stock', 'unit'),
   ('pantry_stock', 'use_by'),
+  ('plan_list_items', null),
+  ('plan_list_items', 'created_at'),
+  ('plan_list_items', 'group_name'),
+  ('plan_list_items', 'household_id'),
+  ('plan_list_items', 'id'),
+  ('plan_list_items', 'library_slug'),
+  ('plan_list_items', 'list_id'),
+  ('plan_list_items', 'meal_id'),
+  ('plan_list_items', 'name'),
+  ('plan_list_items', 'placed_entry_id'),
+  ('plan_list_items', 'placed_on'),
+  ('plan_list_items', 'placed_slot'),
+  ('plan_list_items', 'position'),
+  ('plan_list_items', 'removed'),
+  ('plan_list_items', 'updated_at'),
+  ('plan_list_items', 'user_id'),
+  ('plan_lists', null),
+  ('plan_lists', 'archived'),
+  ('plan_lists', 'created_at'),
+  ('plan_lists', 'household_id'),
+  ('plan_lists', 'id'),
+  ('plan_lists', 'kind'),
+  ('plan_lists', 'occasion_date'),
+  ('plan_lists', 'title'),
+  ('plan_lists', 'updated_at'),
+  ('plan_lists', 'user_id'),
   ('planning_notes', null),
   ('planning_notes', 'body'),
   ('planning_notes', 'created_at'),

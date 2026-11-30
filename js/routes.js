@@ -1,4 +1,5 @@
-// js/routes.js — 29 Nov 2026 v19
+// js/routes.js — 30 Nov 2026 v20
+// v20: appends 'plan-lists' and 'plan-list' (Lists, revision 35).
 // v19: appends 'ready-meal' (a branded pack as a meal).
 // v18: appends 'upkeep-occasion' (planning ahead for Christmas, Easter, guests).
 // v17: appends 'upkeep-steps' (Phase 46b).
@@ -357,7 +358,10 @@ export const routes = [
   // 29 Nov 2026. Appended: plan for an occasion (Hearth).
   { path: 'upkeep-occasion', title: 'Plan for an occasion', load: () => import('./views/upkeepOccasion.js') },
   // 29 Nov 2026. Appended: a ready meal (a branded pack) as one of your meals.
-  { path: 'ready-meal', title: 'Add a ready meal', load: () => import('./views/readyMeal.js') }
+  { path: 'ready-meal', title: 'Add a ready meal', load: () => import('./views/readyMeal.js') },
+  // 30 Nov 2026. Appended: Lists, the notebook the plan starts from.
+  { path: 'plan-lists', title: 'Lists', load: () => import('./views/planLists.js') },
+  { path: 'plan-list', title: 'A list', load: () => import('./views/planList.js') }
 ];
 
 export function findRoute(path) {

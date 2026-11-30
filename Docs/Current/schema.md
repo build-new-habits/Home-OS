@@ -1,5 +1,5 @@
 # Home PWA: Schema (Canonical)
-29 Nov 2026 v32
+30 Nov 2026 v33
 
 **This is the single source of truth for the database.** Every phase reads
 this before writing code. If live code and this document disagree, stop and
@@ -11,6 +11,23 @@ policies**, 3 trigger functions, 25 update triggers.
 
 **No longer single-owner.** Revision 8 moved 13 tables to household
 ownership; 5 remain personal. See §0f and §4.
+
+---
+
+## 0ad. Revision 35 — lists (30 Nov 2026)
+
+Two household tables, `plan_lists` and `plan_list_items`: the notebook the
+plan starts from. A list is a title and an optional date; an item is a name,
+optionally linked to a meal or a library recipe, optionally in a group, and
+optionally on a day. Being on a day is a real `weekly_meal_plan` row;
+`placed_entry_id` points at it and is cleared by the database
+(`on delete set null`) when the entry is deleted anywhere.
+
+The phone keeps the working copy and mirrors it here (the Upkeep pattern),
+so lists work offline and before the migration runs. Ids are made on the
+phone. Nothing is deleted by the app: lists are `archived`, items `removed`.
+
+Migration: `migrations/035_plan_lists.sql`.
 
 ---
 
@@ -1486,6 +1503,34 @@ Revision 32. Index on `household_id`.
 Revision 32. **`unique (job_id, on_date)`**: a part then the rest on the same
 day upgrades the row to `full`; a double tap or an offline replay is
 harmless. Index on `(household_id, on_date)`.
+
+### plan_lists
+| Column | Type | Notes |
+|---|---|---|
+| household_id | uuid | not null, default my_household_id() |
+| title | text | not null; 1–80 characters |
+| kind | text | not null default 'food'; check in ('food','things'). Things lists (presents, packing) are for a later revision |
+| occasion_date | date | nullable. "Christmas" has a date; "Dinners to have soon" does not |
+| archived | boolean | not null default false. Put away, not deleted |
+
+Revision 35. Index on `household_id`.
+
+### plan_list_items
+| Column | Type | Notes |
+|---|---|---|
+| household_id | uuid | not null, default my_household_id() |
+| list_id | uuid | not null, references plan_lists, **on delete cascade** |
+| name | text | not null; 1–120 characters |
+| meal_id | uuid | nullable, references meals, on delete set null. Its recipe, or the idea it went on the plan as |
+| library_slug | text | nullable. A library recipe not yet in your meals. Not a foreign key (the library is JSON) |
+| group_name | text | nullable; 1–60 characters. Things in a group can go on a day together |
+| position | int | not null default 0. Order written |
+| placed_entry_id | uuid | nullable, references weekly_meal_plan, **on delete set null**. The day it is on |
+| placed_on | date | nullable. That day's date, for showing without reading the plan |
+| placed_slot | text | nullable; check in ('breakfast','lunch','dinner','snack') |
+| removed | boolean | not null default false. Taken off the list, not deleted, so an offline replay cannot bring it back |
+
+Revision 35. Indexes on `list_id` and `household_id`.
 
 ### household_entitlements
 | Column | Type | Notes |

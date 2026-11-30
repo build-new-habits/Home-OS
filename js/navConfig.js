@@ -1,4 +1,5 @@
-// js/navConfig.js — 29 Nov 2026 v18
+// js/navConfig.js — 30 Nov 2026 v19
+// v19: Kitchen hub: Lists, after the shopping list (revision 35).
 // v18: Kitchen hub: Future plans in place of Things you buy (now on Shopping).
 // v17: Kitchen in the bar, where Meals was. The Kitchen's Meals card now
 // opens the Meals hub, so My meals, the library and Help me choose stay one
@@ -178,6 +179,10 @@ export const PANTRY_PAGES = [
 
 export const KITCHEN_PAGES = [
   { path: 'shopping', title: 'Shopping list', blurb: 'What you still need to buy.' },
+  // 30 Nov 2026 (Graeme): "What I do is write a list of meals I want to eat
+  // ... Then I choose what days they go on." Lists come straight after the
+  // shopping list (what you open in a shop) because planning starts there.
+  { path: 'plan-lists', title: 'Lists', blurb: 'Write down what you fancy, then put it on days.' },
   { path: 'meal-plan', title: 'Weekly plan', blurb: 'What you are eating this week.' },
   // v8: the blurb said "Recipes and the weekly plan", which describes the
   // wrong screen and never mentioned the hundred recipes that ship with the

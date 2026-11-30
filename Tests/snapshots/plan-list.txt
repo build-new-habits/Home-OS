@@ -1,0 +1,26 @@
+a.back-link"Lists"
+h1"This list has gone"
+p.field-hint.list-meta
+button.btn.list-edit[type=button][hidden=]"Name and date"
+form.list-add[hidden=]
+  div.field
+    label"Add to the list"
+    textarea
+    p.field-hint
+  div.list-add-buttons
+    button.btn.btn-primary[type=submit]"Add"
+    button.btn[type=button]"Add a recipe"
+div.list-choose-row[hidden=]
+  label.list-choose-all"Choose everything"
+    input[type=checkbox]
+  p.list-chosen[role=status]
+div.list-groups[hidden=]
+p.field-hint.list-empty
+div.list-actions[role=group][hidden=]
+  button.btn[type=button]"Group"
+  button.btn[type=button]"Take off days"
+  button.btn[type=button]"Edit"
+  button.btn[type=button]"Remove"
+p.field-hint.lists-where[role=status]
+div.action-bar[hidden=]
+  button.action-bar__control.btn.btn-primary[type=button]"Put on a day"

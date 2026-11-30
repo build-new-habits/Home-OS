@@ -1,0 +1,28 @@
+a.back-link"Kitchen"
+h1"Lists"
+p.field-hint
+form.lists-new
+  div.field
+    label"New list"
+    input[type=text]
+  div.field
+    label"Date (optional)"
+    input[type=date]
+    p.field-hint
+  button.btn.btn-primary[type=submit]"Start the list"
+section.lists-index
+  h2"Start with one of these"
+  ul.lists-starters
+    li
+      button.btn.lists-starter[type=button]"Dinners to have soonThe meals you fancy over the next week or two."
+        span.lists-starter-title
+        span.lists-starter-blurb
+    li
+      button.btn.lists-starter[type=button]"Lunch optionsA few lunches to choose from on the day."
+        span.lists-starter-title
+        span.lists-starter-blurb
+    li
+      button.btn.lists-starter[type=button]"ChristmasEvery meal and treat for the holidays, placed when you are ready. <day>"
+        span.lists-starter-title
+        span.lists-starter-blurb
+p.field-hint.lists-where[role=status]
