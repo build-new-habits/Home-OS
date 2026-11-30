@@ -1,4 +1,6 @@
-// Tests/planLists.mjs — 30 Nov 2026 v4
+// Tests/planLists.mjs — 30 Nov 2026 v5
+// v5: use a list again (its days moved to next year); who's in per day; the
+// shopping list asked to follow.
 // v4: before your meals — soak, marinate, fresh, thaw; ticks kept.
 // v3: cooked, not eaten yet — some left over, the freezer, placed as a leftover.
 // v2: the next seven days — fill from the pool one a day, swap two days, back to the pool.
@@ -58,6 +60,9 @@ function builder(table) {
   b.then = (res, rej) => {
     let out = { data: [], error: null };
     if (table.startsWith('plan_list')) out = missing;
+    else if (table === 'households' && op === 'select') out = { data: [{ id: 'h1', name: 'Home' }], error: null };
+    else if (table === 'household_members' && op === 'select') out = { data: [
+      { id: 'p1', display_name: 'Graeme', portion_factor: 1 }, { id: 'p2', display_name: 'Ellie', portion_factor: 0.5 }], error: null };
     else if (table === 'weekly_meal_plan') {
       if (op === 'insert') { const row = { id: nextId(), ...payload, meals: { id: payload.meal_id, ...(mealNames.get(payload.meal_id) || { name: 'A meal' }) } }; plan.push(row); out = { data: row, error: null }; }
       else if (op === 'update') { const row = plan.find((r) => r.id === eqs.id); out = row ? (Object.assign(row, payload), { data: row, error: null }) : { data: null, error: { code: 'PGRST116', message: 'no rows' } }; }
@@ -98,6 +103,10 @@ const ordered = L.listOrder([
 ], '2026-11-30');
 check('lists: coming dates soonest, undated newest, past last, put-away hidden', ordered.map((l) => l.id).join() === 'soon,xmas,u2,u1,old', ordered.map((l) => l.id).join());
 check('a placed item without its entry is not placed', !L.isPlaced(L.cleanItem({ name: 'x', placed_on: '2026-12-01' })));
+
+check('next year, same day', L.sameDayNextYear('2026-12-24') === '2027-12-24');
+check('29 February has no twin: the 28th', L.sameDayNextYear('2028-02-29') === '2029-02-28');
+check('days move with the date', JSON.stringify(L.copiedDays([{ name: 'Turkey', placed_entry_id: 'x', placed_on: '2026-12-25', placed_slot: 'dinner' }, { name: 'Pies' }], '2026-12-25', '2027-12-25')) === '[{"name":"Turkey","iso":"2027-12-25","slot":"dinner"}]');
 
 // ---- The flow -----------------------------------------------------------------
 const mount = document.getElementById('app-main');
@@ -217,6 +226,25 @@ if (undo) { undo.click(); await settle(60); }
 check('Undo brings it back', pills().length === 4);
 check('nothing on this page is dragged', !mount.querySelector('[draggable="true"]'));
 
+// Use it again: next Christmas, same days.
+await open(hash, 'planList.js');
+byText('button', /Use this list again/).click();
+await settle();
+const copyDate = document.getElementById('list-copy-date');
+check('the copy dates itself next year', copyDate.value === L.sameDayNextYear(L.readListsNow().lists.find((l) => l.id === listId).occasion_date), copyDate.value);
+check('on Hearth, keeping the days is ticked', document.getElementById('list-copy-keep').checked);
+check('and it shows where things will go', /For example, .* on /.test(document.getElementById('list-copy-days').textContent));
+const beforeCopy = writes.length;
+byText('button', /Make the copy/, sheet()).click();
+await settle(150);
+const copyHash = window.location.hash;
+check('opens the copy', /^#\/plan-list\?id=/.test(copyHash) && copyHash !== hash);
+const copied = writes.slice(beforeCopy).filter((w) => w.table === 'weekly_meal_plan' && w.m === 'insert');
+check('its two things on next year\'s days', copied.length === 2 && copied.every((w) => w.a[0].week_start.startsWith(String(new Date().getFullYear() + 1)) || w.a[0].week_start > `${new Date().getFullYear()}-12-31`), copied.map((w) => w.a[0].week_start).join());
+check('together still: same day and meal', new Set(copied.map((w) => w.a[0].week_start + w.a[0].day_of_week)).size === 1);
+await open(copyHash, 'planList.js');
+check('the copy has all four things', pills().length === 4);
+
 // ---- Back on Lists -----------------------------------------------------------
 await open('#/plan-lists', 'planLists.js');
 check('the list is listed with what is on days', /2 on days/.test(mount.textContent), mount.textContent.slice(0, 200));
@@ -262,6 +290,25 @@ check('swapped: Fajitas moved to the Christmas dinner\'s day', /Fajitas/.test(da
 const potatoes = L.readListsNow().items.find((i) => i.name === 'Roast potatoes');
 check('the list knows where its things went', potatoes.placed_on === L.addDays(TODAY, 1), potatoes.placed_on);
 check('Undo on the swap', /Undo/.test(toastText()));
+
+// Who's in: Ellie is out tomorrow and two friends come.
+const S = await imp('js/data/listSync.js');
+check('moving meals asks the shopping list to follow', S.listSyncPending());
+const D2 = await imp('js/views/planDays.js');
+check('everyone is no ids; guests add portions', JSON.stringify(D2.dinersPatch([{ id: 'p1', portion_factor: 1 }], [{ id: 'p1' }, { id: 'p2' }], 2)) === '{"member_ids":["p1"],"serves_override":3}' && D2.dinersPatch([{ id: 'p1' }, { id: 'p2' }], [{ id: 'p1' }, { id: 'p2' }], 0).member_ids.length === 0);
+const whoBtn = dayEl(1).querySelector('.days-who');
+check('a day with meals says who is in', whoBtn && /Who’s in: Everyone/.test(whoBtn.textContent), whoBtn && whoBtn.textContent);
+whoBtn.click();
+await settle();
+const ellie = document.getElementById('days-who-p2');
+ellie.checked = false;
+document.getElementById('days-who-guests').value = '2';
+const beforeWho = writes.length;
+byText('button', /^Save$/, sheet()).click();
+await settle(150);
+const whoWrites = writes.slice(beforeWho).filter((w) => w.table === 'weekly_meal_plan' && w.m === 'update');
+check('every meal that day gets it', whoWrites.length === 2 && whoWrites.every((w) => JSON.stringify(w.a[0].member_ids) === '["p1"]' && w.a[0].serves_override === 3), JSON.stringify(whoWrites.map((w) => w.a[0])));
+check('and the day says so', /Graeme, 3 portions/.test(dayEl(1).querySelector('.days-who').textContent));
 
 byText('.days-day .list-pill', /Fajitas/).click();
 await settle();

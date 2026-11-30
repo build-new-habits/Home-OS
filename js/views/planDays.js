@@ -1,4 +1,7 @@
-// js/views/planDays.js — 30 Nov 2026 v4
+// js/views/planDays.js — 30 Nov 2026 v5
+// v5: Who's in, per day (households of more than one): who is eating at
+// home and any guests, for every meal that day, so portions and the
+// shopping list follow. Meals put on a day take that day's who's in.
 // v4: Before your meals is Hearth's. Free sees one quiet line when there is
 // something to do ahead, and what Hearth adds.
 // v3: Before your meals — soak, defrost, marinate, buy fresh — by day, above
@@ -31,7 +34,9 @@ import { openDetailSheet } from '../components/detailSheet.js';
 import { openDaySheet } from '../components/daySheet.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { showHearthCard } from '../components/hearthCard.js';
-import { listPlan, removePlanEntry, isLeftover } from '../data/mealPlan.js';
+import { listPlan, removePlanEntry, isLeftover, updatePlanEntry, membersFor, describeDiners } from '../data/mealPlan.js';
+import { getHousehold, servingsFor } from '../data/household.js';
+import { requestListSync } from '../data/listSync.js';
 import { isGoingOut } from '../data/goingOut.js';
 import { isIdea } from '../data/mealIdeas.js';
 import { loadAllRecipes } from '../data/recipeLibrary.js';
@@ -74,6 +79,34 @@ export function swapMoves(entries = [], a, b) {
   ];
 }
 
+/**
+ * A day's who's in, if every meal on it agrees: { member_ids, serves_override }.
+ * null when the day is empty or its meals differ. Pure.
+ */
+export function dayDiners(on = []) {
+  if (!on.length) return null;
+  const key = (e) => `${[...(e.member_ids || [])].sort().join(',')}|${e.serves_override ?? ''}`;
+  const first = key(on[0]);
+  if (!on.every((e) => key(e) === first)) return null;
+  return { member_ids: on[0].member_ids || [], serves_override: on[0].serves_override ?? null };
+}
+
+/** "Everyone", "Sam and Ellie, 6 portions", "Varies by meal". Pure. */
+export function dinersWords(on = [], members = []) {
+  const d = dayDiners(on);
+  if (!d) return 'Varies by meal';
+  const who = describeDiners({ member_ids: d.member_ids }, members);
+  return d.serves_override ? `${who}, ${d.serves_override} portions` : who;
+}
+
+/** What to write for who's in: everyone is []; guests add portions. Pure. */
+export function dinersPatch(chosen = [], members = [], guests = 0) {
+  const all = chosen.length === members.length;
+  const ids = all ? [] : chosen.map((m) => m.id);
+  const g = Math.max(0, Math.min(20, Number(guests) || 0));
+  return { member_ids: ids, serves_override: g ? Math.ceil(servingsFor(chosen) + g) : null };
+}
+
 /** What a planned meal is called, and the words beside it. Pure. */
 export function entryWords(entry) {
   const meal = entry.meals || {};
@@ -94,6 +127,7 @@ export function render(mountEl) {
   const chosenEntries = new Set();
   const chosenPool = new Set();
   let entries = [];
+  let members = [];
   let lists = readListsNow();
 
   mountEl.appendChild(el('a', { class: 'back-link', href: '#/kitchen', text: 'Kitchen' }));
@@ -207,8 +241,18 @@ export function render(mountEl) {
       const swap = el('button', { type: 'button', class: 'btn btn-small days-swap', text: 'Swap',
         'aria-label': `Swap ${longDay(day.iso)} with another day` });
       swap.addEventListener('click', () => openSwap(day, swap));
-      section.appendChild(el('div', { class: 'list-group-head' }, [el('h2', { id: headId, text: title }), swap]));
       const on = entriesOn(entries, day);
+      const head = [el('h2', { id: headId, text: title }), swap];
+      if (members.length > 1 && on.length) {
+        const words = dinersWords(on, members);
+        const who = el('button', { type: 'button', class: 'btn btn-small days-who', 'aria-haspopup': 'dialog',
+          'aria-label': `Who's eating, ${longDay(day.iso)}: ${words}. Change`, 'data-pick': `who:${day.iso}` }, [
+          el('span', { class: 'days-who-label', text: 'Who’s in: ' }), document.createTextNode(words)
+        ]);
+        who.addEventListener('click', () => openWho(day, who));
+        head.splice(1, 0, who);
+      }
+      section.appendChild(el('div', { class: 'list-group-head' }, head));
       if (on.length) {
         const ul = el('ul', { class: 'list-pills' });
         for (const entry of on) {
@@ -321,6 +365,12 @@ export function render(mountEl) {
         const res = await placeItems(items.map((i) => i.id), { iso, slot, spread }, bySlug);
         if (destroyed) return false;
         if (!res.ok) { showToast(res.error.message); return false; }
+        // A meal put on a day takes that day's who's in.
+        for (const made of res.data.entries || []) {
+          const day = daysFrom(made.iso)[0];
+          const d = dayDiners(entriesOn(entries, day));
+          if (d && (d.member_ids.length || d.serves_override)) await updatePlanEntry(made.id, d);
+        }
         chosenPool.clear();
         reloadLists();
         await load();
@@ -458,6 +508,53 @@ export function render(mountEl) {
     if (entry) openCooked(leftBtn, entry);
   });
 
+  // ---- Who's in ----------------------------------------------------------------
+  function openWho(day, opener) {
+    const on = entriesOn(entries, day);
+    const d = dayDiners(on) || { member_ids: [], serves_override: null };
+    const current = membersFor({ member_ids: d.member_ids }, members);
+    const guessGuests = d.serves_override ? Math.max(0, Math.round(d.serves_override - servingsFor(current))) : 0;
+    openDetailSheet({
+      title: `Who’s eating, ${longDay(day.iso)}`,
+      subtitle: on.length === 1 ? entryWords(on[0]).name : `All ${on.length} meals that day.`,
+      returnFocusTo: opener,
+      build(body, api) {
+        const set = el('fieldset', { class: 'days-fill-set' }, [el('legend', { text: 'At home' })]);
+        const boxes = members.map((m) => {
+          const id = `days-who-${m.id}`;
+          const box = el('input', { type: 'checkbox', id });
+          box.checked = current.some((c) => c.id === m.id);
+          set.appendChild(el('label', { for: id, class: 'list-day-option days-fill-option' }, [box, el('span', { text: m.display_name })]));
+          return [box, m];
+        });
+        body.appendChild(set);
+        const guests = el('select', { id: 'days-who-guests' });
+        for (let i = 0; i <= 10; i += 1) guests.appendChild(el('option', { value: String(i), text: i === 0 ? 'None' : String(i) }));
+        guests.value = String(Math.min(10, guessGuests));
+        body.appendChild(field('Guests too', guests));
+        const save = el('button', { type: 'button', class: 'btn btn-primary', text: 'Save' });
+        save.addEventListener('click', async () => {
+          const chosen = boxes.filter(([b]) => b.checked).map(([, m]) => m);
+          if (!chosen.length && guests.value === '0') { announce('Tick who is eating, or take the meals off the day.'); return; }
+          const patch = dinersPatch(chosen, members, guests.value);
+          save.disabled = true;
+          for (const e of on) {
+            const res = await updatePlanEntry(e.id, patch);
+            if (!res.ok) { save.disabled = false; showToast(res.error.message); return; }
+          }
+          if (destroyed) return;
+          requestListSync();
+          api.close();
+          await load();
+          const words = dinersWords(entriesOn(entries, day), members);
+          const msg = `${longDay(day.iso)}: ${words}. Portions and the shopping list follow.`;
+          showToast(msg); announce(msg);
+        });
+        body.appendChild(save);
+      }
+    });
+  }
+
   poolBtn.addEventListener('click', async () => {
     const pe = pickedEntries();
     if (!pe.length) return;
@@ -481,8 +578,9 @@ export function render(mountEl) {
   });
 
   paint();
-  Promise.all([loadHearth().catch(() => null), loadLists()]).then(([, res]) => {
+  Promise.all([loadHearth().catch(() => null), loadLists(), getHousehold().catch(() => null)]).then(([, res, household]) => {
     if (destroyed) return;
+    members = household && household.ok ? ((household.data && household.data.members) || []) : [];
     lists = { lists: res.data.lists, items: res.data.items };
     return load();
   });

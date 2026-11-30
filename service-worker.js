@@ -1,4 +1,5 @@
-// service-worker.js — 30 Nov 2026 v168
+// service-worker.js — 30 Nov 2026 v169
+// v169: Use this list again; who's in per day; the shopping list follows every plan change from Lists and Days (planLists v4, planList v3, planDays v5, hearth.js). Shell v216.
 // v168: Free is a notebook, Hearth thinks ahead — Before your meals and the fresh question are Hearth's, with one quiet line on Free (hearth.js, shopTrips v2, kitchenShop v14, planDays v4, kitchenToday v19). Shell v215.
 // v167: shopping trips and Send to someone (data/shopTrips.js v1, new; kitchenShop v13). Shell v214.
 // v166: Before your meals — soak, defrost, marinate, buy fresh (lib/prepAhead.js v1, data/prepJobs.js v1, components/prepList.js v1, new; planDays v3; kitchenToday v18). Shell v213.
@@ -312,7 +313,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v215';
+const CACHE_NAME = 'home-os-shell-v216';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -394,9 +395,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=215',
-  './css/base.css?v=215',
-  './css/components.css?v=215',
+  './css/tokens.css?v=216',
+  './css/base.css?v=216',
+  './css/components.css?v=216',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',
