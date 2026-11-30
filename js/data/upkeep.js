@@ -42,11 +42,11 @@ export const ROOM_ORDER = ['bathroom', 'kitchen', 'bedrooms', 'living', 'utility
 
 const JOB_FIELDS = ['id', 'template_id', 'title', 'room', 'tier', 'minutes', 'energy', 'body_demand',
   'interval_days', 'slack_days', 'schedule_mode', 'weekdays', 'months', 'job_kind', 'help_ok',
-  'steps', 'quick', 'supplies', 'due_on', 'archived', 'assignee_member_id', 'month_week'];
+  'steps', 'quick', 'supplies', 'due_on', 'archived', 'assignee_member_id', 'month_week', 'turn_member_ids'];
 
 // v2: columns added after 032. Until their migration runs, the household
 // copy is read and written without them and the phone keeps them.
-const LATE_FIELDS = ['month_week'];
+const LATE_FIELDS = ['month_week', 'turn_member_ids'];
 let lateColumns = true;
 const jobFields = () => (lateColumns ? JOB_FIELDS : JOB_FIELDS.filter((f) => !LATE_FIELDS.includes(f)));
 function missingColumn(error) {
@@ -88,6 +88,7 @@ function cleanJob(job) {
   for (const f of JOB_FIELDS) if (job[f] !== undefined) out[f] = job[f];
   out.weekdays = Array.isArray(out.weekdays) ? out.weekdays : [];
   out.months = Array.isArray(out.months) ? out.months : [];
+  out.turn_member_ids = Array.isArray(out.turn_member_ids) ? out.turn_member_ids : [];
   out.supplies = Array.isArray(out.supplies) ? out.supplies : [];
   out.steps = Array.isArray(out.steps) ? out.steps.slice(0, 8) : [];
   out.quick = out.quick || null;

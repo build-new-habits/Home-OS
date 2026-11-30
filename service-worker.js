@@ -1,4 +1,5 @@
-// service-worker.js — 30 Nov 2026 v185
+// service-worker.js — 30 Nov 2026 v186
+// v186: taking turns (Hearth); shopping together — split the list, who got it. Shell v233.
 // v185: sharing — the board, done by whom, how we share jobs, Who does it. Shell v232.
 // v184: Upkeep your say — how clean is fine per room, how often in one tap, move or not today, choose jobs and Upkeep fills the rest. Shell v231.
 // v183: wave 3 — Fill and day nutrition inside Plan, gentle motion, a quiet celebration. Shell v230.
@@ -329,7 +330,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v232';
+const CACHE_NAME = 'home-os-shell-v233';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -381,6 +382,7 @@ const SHELL_FILES = [
   './js/components/fillSheet.js',
   './js/components/upkeepJobSheet.js',
   './js/data/upkeepRooms.js',
+  './js/data/upkeepShare.js',
   './js/components/daySheet.js',
   './js/lib/prepAhead.js',
   './js/data/prepJobs.js',
@@ -418,9 +420,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=232',
-  './css/base.css?v=232',
-  './css/components.css?v=232',
+  './css/tokens.css?v=233',
+  './css/base.css?v=233',
+  './css/components.css?v=233',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

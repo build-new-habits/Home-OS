@@ -17,6 +17,8 @@ import { setMoves } from '../data/upkeepMoves.js';
 import { addDaysIso } from '../lib/choreCoach.js';
 import { OFTEN, everyWords } from '../data/upkeepRooms.js';
 import { ROUTES } from './upkeepParts.js';
+import { isHearth } from '../data/hearth.js';
+import { whoseTurn } from '../data/upkeepShare.js';
 
 function dayWords(iso, todayIso) {
   if (iso === addDaysIso(todayIso, 1)) return 'Tomorrow';
@@ -61,7 +63,7 @@ export function openJobSheet({ job, todayIso, done = false, version = 'full', mi
 
       // 30 Nov 2026: Who does it, when the household has each of us on our
       // own jobs. On the shared board nobody is asked to choose.
-      if (people && people.style === 'own' && (people.members || []).length > 1) {
+      if (people && (people.style === 'own' || people.style === 'turns') && (people.members || []).length > 1) {
         const whoSet = el('fieldset', { class: 'upkeep-often' }, [el('legend', { text: 'Who does it' })]);
         const chips = el('div', { class: 'upkeep-often-chips' });
         for (const [id, label] of [[null, 'Anyone'], ...people.members.map((m) => [m.id, people.self && m.id === people.self.id ? 'Me' : m.display_name])]) {
@@ -78,6 +80,40 @@ export function openJobSheet({ job, todayIso, done = false, version = 'full', mi
         }
         whoSet.append(chips, el('p', { class: 'field-hint', text: 'Their Today shows it. Nobody keeps score.' }));
         body.appendChild(whoSet);
+      }
+
+      // 30 Nov 2026: Take turns (Hearth), a week each, when the household takes turns.
+      if (people && people.style === 'turns' && isHearth() && (people.members || []).length > 1 && !job.due_on) {
+        const turnSet = el('fieldset', { class: 'upkeep-often upkeep-turns' }, [el('legend', { text: 'Take turns between' })]);
+        const chips = el('div', { class: 'upkeep-often-chips' });
+        const words = el('p', { class: 'field-hint', role: 'status' });
+        const nameOf = (id) => { const m = people.members.find((x) => x.id === id); return m ? (people.self && m.id === people.self.id ? 'you' : m.display_name) : ''; };
+        const say = () => {
+          const ids = job.turn_member_ids || [];
+          words.textContent = ids.length > 1
+            ? `This week ${nameOf(whoseTurn(job, todayIso))}, next week ${nameOf(whoseTurn(job, todayIso, 1))}.`
+            : 'Choose two or more people.';
+        };
+        for (const m of people.members) {
+          const b = el('button', { type: 'button', class: 'chip-toggle', 'aria-pressed': String((job.turn_member_ids || []).includes(m.id)),
+            text: people.self && m.id === people.self.id ? 'Me' : m.display_name });
+          b.addEventListener('click', async () => {
+            const ids = new Set(job.turn_member_ids || []);
+            if (ids.has(m.id)) ids.delete(m.id); else ids.add(m.id);
+            const ordered = people.members.map((x) => x.id).filter((id) => ids.has(id));
+            const res = await saveJob({ ...job, turn_member_ids: ordered });
+            if (!res.ok) { showToast(res.error.message); return; }
+            job.turn_member_ids = ordered;
+            b.setAttribute('aria-pressed', String(ids.has(m.id)));
+            say();
+            announce(words.textContent);
+            changed();
+          });
+          chips.appendChild(b);
+        }
+        say();
+        turnSet.append(chips, words);
+        body.appendChild(turnSet);
       }
 
       const ul = el('ul', { class: 'plan-home-actions' });

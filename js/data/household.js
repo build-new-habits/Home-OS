@@ -90,7 +90,8 @@ export async function getHousehold({ force = false } = {}) {
 // Until 040 runs the choice is kept on this phone.
 export const SHARE_STYLES = Object.freeze([
   { value: 'board', label: 'A shared board', blurb: 'Anyone writes a job, anyone does it, it’s crossed off.' },
-  { value: 'own', label: 'We each have our jobs', blurb: 'Jobs can belong to someone, and you see your own first.' }
+  { value: 'own', label: 'We each have our jobs', blurb: 'Jobs can belong to someone, and you see your own first.' },
+  { value: 'turns', label: 'We take turns', blurb: 'Jobs go round between people, a week each. Upkeep keeps track.', hearth: true }
 ]);
 const SHARE_KEY = 'home-os-share-style';
 

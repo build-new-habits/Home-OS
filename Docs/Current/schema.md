@@ -1393,6 +1393,9 @@ Holds **non-food as well as food** — 3 spare light bulbs is a legitimate row.
 | unit | text | not null; check in ('g','ml','item'); default `'g'` |
 | source | text | not null; check in ('usual','meal_plan','holiday') |
 | status | text | check in ('needed','have','bought'); default 'needed' |
+| got_by | uuid | references household_members, on delete set null. Revision 41: who bought it |
+| got_at | timestamptz | Revision 41: when it was bought |
+| for_member_id | uuid | references household_members, on delete set null. Revision 41: who is getting it when the list is split |
 
 `food_id` stays `not null`: with `foods` now covering everything you buy,
 every list item has a real row behind it. A holiday purchase item reaches
