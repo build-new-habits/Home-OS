@@ -1,4 +1,6 @@
-// js/views/planList.js — 30 Nov 2026 v4
+// js/views/planList.js — 30 Nov 2026 v5
+// v5: a thing on a things list can go on a day as an Upkeep job ("Clean
+// the oven" on Saturday), where Today and the week pick it up.
 // v4 (revision 37): things lists — presents, packing, school — ticked off
 // with real checkboxes, each with its own Edit; who can see a list, set by
 // whoever made it (everyone, only me, or everyone except some), enforced by
@@ -39,6 +41,7 @@ import { loadHearth, isHearth } from '../data/hearth.js';
 import { showHearthCard } from '../components/hearthCard.js';
 import { listMeals } from '../data/meals.js';
 import { getHousehold } from '../data/household.js';
+import { addOneOff } from '../data/upkeep.js';
 import { loadAllRecipes } from '../data/recipeLibrary.js';
 import {
   loadLists, readListsNow, itemsOf, groupsOf, summaryOf, isPlaced, shortDay, longDay,
@@ -471,6 +474,27 @@ export function render(mountEl) {
           const groupSave = el('button', { type: 'button', class: 'btn', text: 'Put in this group' });
           groupSave.addEventListener('click', async () => { await setGroup([item.id], group.value); api.close(); announce(group.value.trim() ? `In ${group.value.trim()}.` : 'Out of the group.'); });
           body.append(field('Group (optional)', group, el('p', { class: 'field-hint', text: 'Like a person’s name on a presents list.' })), groupSave);
+          const asJob = el('button', { type: 'button', class: 'btn', text: 'Put on a day as a job', 'aria-haspopup': 'dialog' });
+          asJob.addEventListener('click', () => {
+            api.close();
+            openDaySheet({
+              opener,
+              title: 'Put on a day as a job',
+              subtitle: `${item.name}. It shows in Upkeep and on Today that day.`,
+              todayIso: today,
+              askSlot: false,
+              async onChoose({ iso }) {
+                const res = await addOneOff({ title: item.name, due_on: iso, minutes: 20 });
+                if (destroyed) return false;
+                if (!res.ok) { showToast(res.error.message); return false; }
+                refresh();
+                const msg = `${item.name} is a job on ${longDay(iso)}. Tick it here when it’s done, or in Upkeep.`;
+                showToast(msg); announce(msg);
+                return true;
+              }
+            });
+          });
+          body.appendChild(asJob);
           const remove = el('button', { type: 'button', class: 'btn', text: 'Remove' });
           remove.addEventListener('click', async () => {
             await removeItems([item.id]);

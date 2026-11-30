@@ -233,12 +233,36 @@ byText('button', /^Make Monday lighter$/).click(); await settle();
 const monAfter = Number($$('.upkeep-day-mins')[0].textContent.replace(/\D/g, ''));
 const lightTotal = $$('.upkeep-day-mins').reduce((s, n) => s + Number(n.textContent.replace(/\D/g, '')), 0);
 check('Make Monday lighter makes Monday lighter', monAfter < monBefore, `${monBefore} → ${monAfter}`);
-const monJobs = $$('.upkeep-day')[0].querySelector('p').textContent.split(' · ');
+const monJobs = [...$$('.upkeep-day')[0].querySelectorAll('.list-pill-name')].map((n) => n.textContent);
 const allJobs = JSON.parse(mem.get('home-os-upkeep')).jobs;
 check('a light day keeps only the hygiene basics, or jobs that can\'t move', monJobs.every((t) => { const j = allJobs.find((x) => x.title === t); return j && (j.tier === 'hygiene' || j.interval_days <= 3); }), monJobs.join(' / '));
 check('and says it is a light day', /light day/.test($$('.upkeep-day')[0].textContent));
 check('and keeps the week\'s total', lightTotal === evenTotal, `${lightTotal} vs ${evenTotal}`);
 byText('button', /^Back to normal on Monday$/).click(); await settle();
+
+// ---- Moving a chore: the planning model in Upkeep ----------------------------------
+const coach2 = await imp('js/lib/choreCoach.js');
+const firstDay = $$('.upkeep-day').find((d) => d.querySelector('.list-pill'));
+const pillA = firstDay.querySelector('.list-pill');
+const movedTitle = pillA.querySelector('.list-pill-name').textContent;
+check('each chore is a toggle you can choose', pillA.getAttribute('aria-pressed') === 'false');
+pillA.click(); await settle();
+check('chosen: tick, and Move / Next week appear', byText('.list-pill', new RegExp(movedTitle)).getAttribute('aria-pressed') === 'true' && !document.querySelector('.list-actions').hidden);
+byText('.list-actions button', /^Next week$/).click(); await settle(60);
+check('moved on a week: off its day, in The week after', !byText('.upkeep-day .list-pill-name', new RegExp(`^${movedTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`)) || /\(moved\)/.test(text()), text().slice(0, 80));
+check('said, with Undo', /Moved on a week/.test(toastText()));
+const movedJobs = JSON.parse(mem.get('home-os-upkeep-moves')).moves;
+check('the move is kept (on the phone before 039)', Object.keys(movedJobs).length >= 1);
+// planDay follows: moved away is waiting with words; moved onto today is in.
+const jobX = { id: 'jx', title: 'Hoover', minutes: 10, tier: 'comfort', energy: 'low', body_demand: 'gentle', interval_days: 7, slack_days: 2, schedule_mode: 'rolling', months: [], weekdays: [] };
+const doneX = [{ job_id: 'jx', on: '2026-11-20', kind: 'full' }];
+const away = coach2.planDay([jobX], doneX, { todayIso: '2026-11-30', energy: 'full', minutes: 60, moved: { jx: { from: '2026-11-30', to: '2026-12-03', words: 'Moved to Thu 3 Dec' } } });
+check('moved away from today: waiting, in words', !away.picked.length && away.waiting[0].reason === 'Moved to Thu 3 Dec');
+const onto = coach2.planDay([jobX], [{ job_id: 'jx', on: '2026-11-29', kind: 'full' }], { todayIso: '2026-12-03', energy: 'full', minutes: 60, moved: { jx: { from: '2026-12-05', to: '2026-12-03' } } });
+check('moved onto today: in today\'s plan, though not due', onto.picked.length === 1 && /You put this on today/.test(onto.picked[0].reason));
+const shapedX = { days: Array.from({ length: 7 }, (_, k) => ({ index: k, iso: coach2.addDaysIso('2026-11-30', k), minutes: k === 1 ? 10 : 0, cap: null, jobs: k === 1 ? [jobX] : [] })), later: [] };
+const appliedX = coach2.applyMoves(shapedX, { jx: { from: '2026-12-01', to: '2026-12-04' } }, '2026-11-30');
+check('a week with a move: off Tuesday, on Friday, minutes follow', !appliedX.days[1].jobs.length && appliedX.days[4].jobs[0].moved && appliedX.days[4].minutes === 10 && appliedX.days[1].minutes === 0);
 
 // ---- Rooms, a room, a job ------------------------------------------------------------
 await open('#/upkeep-rooms', 'upkeepRooms.js');
@@ -290,7 +314,7 @@ check('and Do it with me is ready for it', /Do it with me is ready/.test(toastTe
 {
   const st = JSON.parse(mem.get('home-os-upkeep'));
   const oven = st.jobs.find((j) => j.template_id === 'k-oven');
-  st.done = st.done.filter((d) => d.job_id !== oven.id).concat({ job_id: oven.id, on: coach.addDaysIso(TODAY, -5), kind: 'full' });
+  st.done = st.done.filter((d) => d.job_id !== oven.id).concat({ job_id: oven.id, on: coach2.addDaysIso(TODAY, -5), kind: 'full' });
   mem.set('home-os-upkeep', JSON.stringify(st));
   const realFrom = globalThis.__HOME_OS_SUPABASE_STUB__.from;
   const y = new Date(); y.setDate(y.getDate() - 1);

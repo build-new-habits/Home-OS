@@ -1,4 +1,5 @@
-// service-worker.js — 30 Nov 2026 v171
+// service-worker.js — 30 Nov 2026 v172
+// v172: Upkeep, the planning way — choose chores on the week, move, next week, put back, swap; Today follows; a things-list item as a job (data/upkeepMoves.js v1, new; choreCoach v6; upkeepWeek; upkeep v6; kitchenToday v20; planList v5). Shell v219.
 // v171: sharing the work — who's cooking, who's doing the shop (data/claims.js v1, new; shopTrips v4; planDays v6; kitchenShop v16). Shell v218.
 // v170: the household layer — who can see a list, things lists, shared ticks and trips (planLists v5, planList v4, planLists view v3, prepJobs v2, shopTrips v3, kitchenShop v15, recipe v22). Shell v217.
 // v169: Use this list again; who's in per day; the shopping list follows every plan change from Lists and Days (planLists v4, planList v3, planDays v5, hearth.js). Shell v216.
@@ -315,7 +316,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v218';
+const CACHE_NAME = 'home-os-shell-v219';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -368,6 +369,7 @@ const SHELL_FILES = [
   './js/components/prepList.js',
   './js/data/shopTrips.js',
   './js/data/claims.js',
+  './js/data/upkeepMoves.js',
   './js/data/ingredientMatch.js',
   './js/lib/kitchenMeasures.js',
   './share.html',
@@ -398,9 +400,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=218',
-  './css/base.css?v=218',
-  './css/components.css?v=218',
+  './css/tokens.css?v=219',
+  './css/base.css?v=219',
+  './css/components.css?v=219',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

@@ -1,4 +1,8 @@
-// js/lib/choreCoach.js — 29 Nov 2026 v5
+// js/lib/choreCoach.js — 30 Nov 2026 v6
+// v6: moved jobs (revision 39). planDay takes `moved` (job id → { from, to,
+// words }): moved away from today → waiting, "Moved to Thu 3 Dec"; moved
+// onto today → in today's plan, "You put this on today". applyMoves does
+// the same to a shaped week.
 // v5: weekOccurrences/shapeWeek take todayIso; a week more than a week
 // ahead projects each rolling job forward from when it's next due.
 // v4 (Graeme, 29 Nov 2026, planning the week): shapeWeek takes `capacity`
@@ -215,7 +219,15 @@ export function fineUntil(job, value, todayIso) {
  * @param opts      { todayIso, energy, minutes, gentle }
  * @returns {{ picked: object[], used: number, waiting: object[], doneToday: string[] }}
  */
-export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20, gentle = false, boost = {}, member = null } = {}) {
+export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20, gentle = false, boost: linkBoost = {}, member = null, moved = {} } = {}) {
+  // Moved onto today: as sure as a kitchen link. Moved away: not today.
+  const boost = { ...linkBoost };
+  const away = new Map();
+  for (const [id, m] of Object.entries(moved || {})) {
+    if (!m || !m.to) continue;
+    if (m.to === todayIso) boost[id] = boost[id] || 'You put this on today.';
+    else if (m.to > todayIso && m.from <= todayIso) away.set(id, m);
+  }
   const level = ENERGY_LEVEL[energy] || 1;
   const doneToday = new Set((doneList || []).filter((d) => d.on === todayIso && d.kind !== 'guess' && d.kind !== 'setup').map((d) => d.job_id));
   // Sharing (Hearth): a job someone else is on isn't in your day. A job with
@@ -230,6 +242,7 @@ export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20
   // Ready (or nearly) and fitting, best first. Jobs done today keep their
   // place so the day's picture stays readable (principle 3).
   const eligible = rows
+    .filter((r) => !away.has(r.job.id) || doneToday.has(r.job.id))
     .filter((r) => r.fit && r.f.value != null && (r.f.value >= 0.8 || doneToday.has(r.job.id)))
     .sort((a, b) => {
       // A kitchen link is timely (a wipe while it's fresh), so it goes first.
@@ -262,6 +275,7 @@ export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20
   const waiting = rows.filter((r) => !pickedIds.has(r.job.id)).map((r) => {
     let reason;
     if (doneToday.has(r.job.id)) reason = 'Done today';
+    else if (away.has(r.job.id)) reason = away.get(r.job.id).words || 'Moved to another day';
     else if (gentle && r.job.body_demand === 'demanding' && !r.fit) reason = 'Saved for a day your body’s up to it';
     else if (!r.fit) reason = 'Saved for a fuller day';
     else if (r.f.value != null && r.f.value >= 0.8) reason = 'Tomorrow, if there’s time';
@@ -469,6 +483,44 @@ export function shapeWeek(jobs, doneList, { weekStartIso, even = true, lightDays
   later.sort((a, b) => String(a.title).localeCompare(String(b.title)));
   const total = days.reduce((s, d) => s + d.minutes, 0);
   return { days, total, busiest: Math.max(...days.map((d) => d.minutes)), later,
+    laterMinutes: later.reduce((n, j) => n + (Number(j.minutes) || 0), 0) };
+}
+
+/**
+ * A shaped week with your moves applied: each moved job leaves the day it
+ * was on (its `from`, or wherever it fell this week) and lands on its `to`
+ * if that is this week, or in `later` if it is after. Minutes follow. Pure.
+ */
+export function applyMoves(shaped, moved = {}, weekStartIso) {
+  const weekEnd = addDaysIso(weekStartIso, 6);
+  const days = shaped.days.map((d) => ({ ...d, jobs: d.jobs.slice() }));
+  const later = shaped.later.slice();
+  const byId = new Map();
+  for (const d of days) for (const j of d.jobs) byId.set(j.id, j);
+  for (const [id, m] of Object.entries(moved || {})) {
+    if (!m || !m.to) continue;
+    let job = byId.get(id);
+    // Off the day it was on: its from day if it is there, else its first day this week.
+    const fromDay = days.find((d) => d.iso === m.from && d.jobs.some((j) => j.id === id)) || days.find((d) => d.jobs.some((j) => j.id === id));
+    if (fromDay) {
+      const i = fromDay.jobs.findIndex((j) => j.id === id);
+      job = fromDay.jobs[i];
+      fromDay.jobs.splice(i, 1);
+      fromDay.minutes -= Number(job.minutes) || 0;
+    }
+    if (!job) continue;
+    if (m.to >= weekStartIso && m.to <= weekEnd) {
+      const to = days.find((d) => d.iso === m.to);
+      if (!to.jobs.some((j) => j.id === id)) { to.jobs.push({ ...job, moved: true }); to.minutes += Number(job.minutes) || 0; }
+    } else if (m.to > weekEnd && fromDay && !later.some((j) => j.id === id)) {
+      later.push({ ...job, moved: true });
+    }
+  }
+  for (const d of days) {
+    d.jobs.sort((a, b) => String(a.title).localeCompare(String(b.title)));
+    d.over = d.cap == null ? 0 : Math.max(0, d.minutes - d.cap);
+  }
+  return { ...shaped, days, later, busiest: Math.max(...days.map((d) => d.minutes)),
     laterMinutes: later.reduce((n, j) => n + (Number(j.minutes) || 0), 0) };
 }
 

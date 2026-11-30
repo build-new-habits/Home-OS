@@ -109,7 +109,8 @@ with expected(step, kind, obj, detail) as (values
   ('037 household', 'table', 'shop_trips', null),
   ('037 household', 'table', 'shop_trip_moves', null),
   ('038 claims', 'column', 'weekly_meal_plan', 'cook_member_id'),
-  ('038 claims', 'column', 'shop_trips', 'shopper_member_id')
+  ('038 claims', 'column', 'shop_trips', 'shopper_member_id'),
+  ('039 upkeep moves', 'table', 'upkeep_moves', null)
 ),
 found as (
   select e.*,
