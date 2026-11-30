@@ -1,4 +1,10 @@
-# scripts/photo_style.py — 30 Nov 2026 v1
+# scripts/photo_style.py — 30 Nov 2026 v2
+# v2: shoot days (Graeme, 30 Nov 2026: "the images where the corner can be
+# seen are starting to look the same... like a new set and a new day for
+# photographing the food"). Each batch is one shoot day: its own table, light
+# and background, the same for all ten photos in it, so a batch hangs
+# together and the next one looks like a different day. Batches 1-3 keep the
+# first day (oak table, light from the left), as they were shot that way.
 # How every recipe photo is shot, written into each prompt.
 #
 # Graeme, 30 Nov 2026, after batches 001 and 002:
@@ -24,7 +30,25 @@
 
 import hashlib, re
 
-SETTING = "Set on the same pale oak kitchen table as always, lit by soft daylight from a window on the left."
+# (surface, light, background, how high the 45-degree view sits)
+DAYS = [
+    ("a pale oak kitchen table", "soft daylight from a window on the left",
+     "warm white and pale sage green", "about 45 degrees"),
+    ("a dark walnut table", "soft daylight from the right",
+     "warm stone and greige", "about 35 degrees, a little lower"),
+    ("a pale grey linen tablecloth", "bright, even overcast daylight from behind and to the left",
+     "soft white", "about 50 degrees"),
+    ("a light grey stone worktop", "fresh morning light from the right",
+     "pale blue-grey", "about 40 degrees"),
+    ("a scrubbed pine table", "warm late-afternoon sun from the left, gentle long shadows",
+     "warm cream and soft terracotta", "about 45 degrees, from slightly to one side"),
+]
+
+
+def day(b):
+    # Batches 1-3 were shot on the first day; from batch 4 a new day each batch.
+    return DAYS[0] if b <= 3 else DAYS[(b - 3) % len(DAYS)]
+
 
 TALL = re.compile(r'burger|sandwich|stack|layer|cake|gateau|trifle|sundae|tower|pancakes|eclair|profiterole|choux|tiramisu|bun|bap|wrap|roll\b')
 FLAT = re.compile(r'tart|tatin|pizza|flatbread|salad|board|platter|toast|omelette|frittata|carpaccio|galette|tray ?bake|traybake|soup|crostini|bruschetta|quesadilla|tortilla|focaccia|pavlova|cheeseboard|antipasti|mezze|poke|bowl|dhal|dal\b|ramen|pho\b|laksa|porridge|granola|shakshuka')
@@ -72,8 +96,9 @@ def plate(r):
     return 'cream'
 
 
-def style(r, n):
+def style(r, n, b=1):
     a = angle(r, n)
+    surface, light, blur, tilt = day(b)
     drink = r.get('default_slot') == 'drink'
     out = ["Photograph, 4:3 landscape."]
     if a == 'overhead':
@@ -81,13 +106,13 @@ def style(r, n):
     elif a == 'side':
         out.append("Shot almost straight on, from just above table height, so its height shows.")
     else:
-        out.append("Shot from about 45 degrees, as if seated at the table.")
+        out.append(f"Shot from {tilt}, as if seated at the table.")
     if not drink:
         out.append(f"The plate or bowl is {PLATES[plate(r)]}.")
-    out.append(SETTING)
+    out.append(f"Set on {surface}, lit by {light}.")
     if a != 'overhead':
-        out.append("Behind it only a soft, plain blur of warm white and pale sage green: no cabinets, "
-                   "tiles, window, sink or other kitchen details can be made out.")
+        out.append(f"Behind it only a soft, plain blur of {blur}: no walls, corners, windows, "
+                   "cabinets or other room details can be made out.")
     out.append("The corner of a plain oatmeal linen napkin at the edge of the frame."
                if _h(r['slug'], 'napkin') % 3 == 0 else "Nothing else on the table.")
     out.append(TAIL)

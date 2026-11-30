@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# scripts/recipe_photos.py — 30 Nov 2026 v4
+# scripts/recipe_photos.py — 30 Nov 2026 v5
+# v5: passes the batch number to photo_style, which sets that batch's shoot day.
 # v4: how each photo is shot now lives in scripts/photo_style.py: three
 # angles chosen by the dish's shape, a close crop, three plates chosen for
 # contrast, and one setting (the same oak table, nothing but soft blur
@@ -168,8 +169,8 @@ def priority(r):
     return (group, COURSE_ORDER[course_key(r)], r['name'].lower())
 
 
-def copilot_prompt(r, ref, n=1):
-    return f"Create an image: {prompt_for(r, ref)} {style(r, n)}"
+def copilot_prompt(r, ref, n=1, b=1):
+    return f"Create an image: {prompt_for(r, ref)} {style(r, n, b)}"
 
 
 def write_prompts():
@@ -209,7 +210,7 @@ def write_prompts():
             out.append(f"**{i:03d}·{n:02d} {r['name']}** — save as `batch-{i:03d}/{n:02d}.png`")
             out.append('')
             out.append('```text')
-            out.append(copilot_prompt(r, ref, n))
+            out.append(copilot_prompt(r, ref, n, i))
             out.append('```')
             out.append('')
     page = []
@@ -218,7 +219,7 @@ def write_prompts():
             if s in by:
                 r = by[s]; c = r.get('cuisine') or ''
                 g = 'Shop-bought' if c == 'Grab and go' else c if c in SEASON_ORDER else 'Everyday cooking'
-                page.append({'b': i, 'n': n, 'slug': s, 'name': r['name'], 'g': g, 'p': copilot_prompt(r, ref, n)})
+                page.append({'b': i, 'n': n, 'slug': s, 'name': r['name'], 'g': g, 'p': copilot_prompt(r, ref, n, i)})
     json.dump(page, open(os.path.join(REPO, 'Docs', 'Current', 'photo_prompts.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     path = os.path.join(REPO, 'Docs', 'Current', 'PHOTO_PROMPTS.md')
     open(path, 'w').write('\n'.join(out))
