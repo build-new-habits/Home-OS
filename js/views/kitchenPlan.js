@@ -1,4 +1,5 @@
-// js/views/kitchenPlan.js — 30 Nov 2026 v20
+// js/views/kitchenPlan.js — 30 Nov 2026 v21
+// v21: no Eaten tick (Graeme: "We are not calorie counting").
 // v20: Plan opens on the days now (views/planDays.js); the grid says how to
 // get back to it, as a back link and in its week switch.
 // v19: See as a list of days (views/planDays.js).
@@ -80,7 +81,6 @@ import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import { openDetailSheet } from '../components/detailSheet.js';
 import { openLeftoverSheet } from '../components/leftoverSheet.js';
-import { eatenTick } from '../components/eatenTick.js';
 import { portionsControl } from '../components/portionsControl.js';
 import { getHousehold } from '../data/household.js';
 import { isEaten } from '../data/eaten.js';
@@ -711,14 +711,6 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
         }
         li.appendChild(text);
         if (!isLeftover(entry)) li.appendChild(portionsControl(entry, { members, signal }));
-        // Eaten (4 Oct 2026): this week only; next week has not happened.
-        if (offset === 0) {
-          li.appendChild(eatenTick(entry, {
-            signal, members, entries, weekStart: entry.week_start,
-            onChange: () => paintBoard(),
-            onLeftovers: (row) => { entries = [...entries, row]; refreshAfterChange(`Leftovers of ${(entry.meals && entry.meals.name) || 'the meal'} planned.`); }
-          }));
-        }
         if (leftoversReady() && !isLeftover(entry)) {
           const lo = el('button', { type: 'button', class: 'btn btn-quiet btn-small', text: 'Plan leftovers', 'aria-haspopup': 'dialog' });
           lo.setAttribute('aria-label', `Plan the leftovers of ${(entry.meals && entry.meals.name) || 'this meal'}`);

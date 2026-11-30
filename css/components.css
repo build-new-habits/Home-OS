@@ -5480,6 +5480,11 @@ body.sheet-open {
 
 /* 30 Nov 2026: the next seven days, day by day, and the pool. */
 .days-list { display: grid; gap: var(--space-3); margin: var(--space-4) 0; }
+/* List page (30 Nov 2026): Edit beside the name, as on a phone. */
+.list-title-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.list-title-row h1 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.list-title-row .list-edit { flex: none; min-height: var(--tap-min); }
+.list-delete { margin-top: var(--space-4); }
 .days-day { padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
 .days-day .list-group-head h2, .days-day .list-group-head h3 { margin: 0; font-size: var(--text-base); }
 /* Plan home (30 Nov 2026): lists first, then the days, then the week's jobs. */

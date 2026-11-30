@@ -1,4 +1,7 @@
-// js/views/planList.js — 30 Nov 2026 v5
+// js/views/planList.js — 30 Nov 2026 v6
+// v6 (Graeme, 30 Nov 2026: "I made a mistake in naming a list and I can't
+// undo that"): Edit sits beside the name, where a phone puts it, and the
+// sheet opens on the name. Delete list says what it does.
 // v5: a thing on a things list can go on a day as an Upkeep job ("Clean
 // the oven" on Saturday), where Today and the week pick it up.
 // v4 (revision 37): things lists — presents, packing, school — ticked off
@@ -88,9 +91,9 @@ export function render(mountEl) {
   const back = el('a', { class: 'back-link', href: '#/plan-lists', text: 'Lists' });
   const h1 = el('h1', { tabindex: '-1' });
   const meta = el('p', { class: 'field-hint list-meta' });
-  const editList = el('button', { type: 'button', class: 'btn list-edit', text: 'Name, date and who sees it' });
+  const editList = el('button', { type: 'button', class: 'btn btn-small list-edit', text: 'Edit', 'aria-haspopup': 'dialog', 'aria-label': 'Edit the list: name, date, who sees it' });
   const reuse = el('button', { type: 'button', class: 'btn list-edit', text: 'Use this list again', 'aria-haspopup': 'dialog' });
-  mountEl.append(back, h1, meta, el('div', { class: 'list-add-buttons' }, [editList, reuse]));
+  mountEl.append(back, el('div', { class: 'list-title-row' }, [h1, editList]), meta, el('div', { class: 'list-add-buttons' }, [reuse]));
 
   // ---- Write ----------------------------------------------------------
   const addForm = el('form', { class: 'list-add', novalidate: '' });
@@ -576,7 +579,7 @@ export function render(mountEl) {
     const theList = list();
     if (!theList) return;
     openDetailSheet({
-      title: 'Name, date and who sees it',
+      title: 'Edit list',
       returnFocusTo: editList,
       onClose: refresh,
       build(body, api) {
@@ -627,19 +630,19 @@ export function render(mountEl) {
           api.close();
           announce('Saved.');
         });
-        const archive = el('button', { type: 'button', class: 'btn', text: 'Put this list away' });
+        const archive = el('button', { type: 'button', class: 'btn list-delete', text: 'Delete list' });
         archive.addEventListener('click', async () => {
           const ok = await confirmDialog({
-            title: 'Put this list away?',
+            title: `Delete ${theList.title}?`,
             message: 'It leaves your lists. Anything already on a day stays on the plan.',
-            confirmLabel: 'Put away',
+            confirmLabel: 'Delete',
             cancelLabel: 'Keep it'
           });
           if (!ok) return;
           await updateList(listId, { archived: true });
           api.close();
           window.location.hash = '#/plan-lists';
-          showToast(`${theList.title} put away.`);
+          showToast(`${theList.title} deleted.`);
         });
         body.append(save, archive);
         title.focus();
