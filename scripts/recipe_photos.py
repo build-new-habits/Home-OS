@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-# scripts/recipe_photos.py — 27 Nov 2026 v3
+# scripts/recipe_photos.py — 30 Nov 2026 v4
+# v4: how each photo is shot now lives in scripts/photo_style.py: three
+# angles chosen by the dish's shape, a close crop, three plates chosen for
+# contrast, and one setting (the same oak table, nothing but soft blur
+# behind) so the kitchen no longer changes from photo to photo. Also writes
+# Docs/Current/photo_prompts.json, which the "Recipe photo prompts" copy page
+# reads, so the page and this file can never drift apart.
 # v3: Christmas first (Graeme, 27 Nov 2026), then everyday cooking, then the
 # year. Each prompt sits alone in its own block, so it copies whole with
 # nothing to add or trim; the save name sits above it.
@@ -31,6 +37,9 @@
 # fish, so the picture cannot promise something the recipe does not have.
 
 import json, sys, os, re
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from photo_style import style  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.join(REPO, 'data', 'recipe_library')
@@ -159,8 +168,8 @@ def priority(r):
     return (group, COURSE_ORDER[course_key(r)], r['name'].lower())
 
 
-def copilot_prompt(r, ref):
-    return f"Create an image: {prompt_for(r, ref)} {HOUSE_STYLE}"
+def copilot_prompt(r, ref, n=1):
+    return f"Create an image: {prompt_for(r, ref)} {style(r, n)}"
 
 
 def write_prompts():
@@ -200,9 +209,17 @@ def write_prompts():
             out.append(f"**{i:03d}·{n:02d} {r['name']}** — save as `batch-{i:03d}/{n:02d}.png`")
             out.append('')
             out.append('```text')
-            out.append(copilot_prompt(r, ref))
+            out.append(copilot_prompt(r, ref, n))
             out.append('```')
             out.append('')
+    page = []
+    for i, batch in enumerate(batches, start=1):
+        for n, s in enumerate(batch, start=1):
+            if s in by:
+                r = by[s]; c = r.get('cuisine') or ''
+                g = 'Shop-bought' if c == 'Grab and go' else c if c in SEASON_ORDER else 'Everyday cooking'
+                page.append({'b': i, 'n': n, 'slug': s, 'name': r['name'], 'g': g, 'p': copilot_prompt(r, ref, n)})
+    json.dump(page, open(os.path.join(REPO, 'Docs', 'Current', 'photo_prompts.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     path = os.path.join(REPO, 'Docs', 'Current', 'PHOTO_PROMPTS.md')
     open(path, 'w').write('\n'.join(out))
     print(f'wrote {path}: {len(todo)} prompts in {len(batches)} batches')
