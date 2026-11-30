@@ -62,6 +62,7 @@
 // Nothing here is a verdict. An empty meal says "Nothing planned", never
 // "missed"; a day over its reference intake shows the number, nothing more.
 
+import { applyStandards } from '../data/upkeepRooms.js';
 import { IDEA_NOTE } from '../data/mealIdeas.js';
 import { el } from '../lib/dom.js';
 import { todayIso } from '../lib/dates.js';
@@ -262,7 +263,7 @@ export function render(mountEl) {
     const day = todayIso();
     const c = todaysChoices(day);
     if (c.off) { upkeepCount.textContent = '0'; upkeepHint.textContent = 'Today’s off. Nothing piles up'; return; }
-    const plan = planDay(jobs, res.data.done, { todayIso: day, energy: c.energy, minutes: c.minutes, gentle: c.gentle, moved: movedForPlan(readMovesNow(day), shortDay) });
+    const plan = planDay(applyStandards(jobs), res.data.done, { todayIso: day, energy: c.energy, minutes: c.minutes, gentle: c.gentle, moved: movedForPlan(readMovesNow(day), shortDay) });
     const left = plan.picked.filter((p) => !p.done);
     upkeepCount.textContent = String(left.length);
     if (left.length && !cookingHours(new Date())) {

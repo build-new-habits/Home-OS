@@ -223,9 +223,13 @@ export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20
   // Moved onto today: as sure as a kitchen link. Moved away: not today.
   const boost = { ...linkBoost };
   const away = new Map();
+  // 30 Nov 2026 (Graeme: "hybrid between do x, and y for the remaining
+  // time"): a job you put on today is YOUR choice. It always comes first and
+  // always stays, even past your minutes; the rest of the time is filled.
+  const chosen = new Set();
   for (const [id, m] of Object.entries(moved || {})) {
     if (!m || !m.to) continue;
-    if (m.to === todayIso) boost[id] = boost[id] || 'You put this on today.';
+    if (m.to === todayIso) { boost[id] = boost[id] || 'You put this on today.'; chosen.add(id); }
     else if (m.to > todayIso && m.from <= todayIso) away.set(id, m);
   }
   const level = ENERGY_LEVEL[energy] || 1;
@@ -237,7 +241,9 @@ export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20
     const f = freshness(job, doneList, todayIso);
     // A kitchen link makes a job ready today, whatever its bar says.
     if (boost[job.id] && !doneToday.has(job.id)) f.value = 1;
-    return { job, f, fit: fitVersion(job, { energy, gentle, anyTier: Boolean(boost[job.id]) }) };
+    const fit = fitVersion(job, { energy, gentle, anyTier: Boolean(boost[job.id]) })
+      || (chosen.has(job.id) ? { version: 'full', title: job.title, minutes: Number(job.minutes) || 10, why: '' } : null);
+    return { job, f, fit };
   });
   // Ready (or nearly) and fitting, best first. Jobs done today keep their
   // place so the day's picture stays readable (principle 3).
@@ -246,6 +252,8 @@ export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20
     .filter((r) => r.fit && r.f.value != null && (r.f.value >= 0.8 || doneToday.has(r.job.id)))
     .sort((a, b) => {
       // A kitchen link is timely (a wipe while it's fresh), so it goes first.
+      const ca = chosen.has(a.job.id) ? 1 : 0; const cb = chosen.has(b.job.id) ? 1 : 0;
+      if (ca !== cb) return cb - ca;
       const la = boost[a.job.id] ? 1 : 0; const lb = boost[b.job.id] ? 1 : 0;
       if (la !== lb) return lb - la;
       const sa = score(a.job, doneToday.has(a.job.id) ? 1 : a.f.value);
@@ -262,7 +270,7 @@ export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20
   // worth on its own, and a day of one thing four times isn't a plan.
   const perTemplate = new Map();
   for (const r of eligible) {
-    if (used + r.fit.minutes > minutes) continue;
+    if (used + r.fit.minutes > minutes && !chosen.has(r.job.id)) continue;
     const key = r.job.template_id || r.job.id;
     if (!doneToday.has(r.job.id) && (perTemplate.get(key) || 0) >= 2) continue;
     perTemplate.set(key, (perTemplate.get(key) || 0) + 1);
@@ -270,7 +278,7 @@ export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20
     pickedIds.add(r.job.id);
     const reason = boost[r.job.id] ? (r.fit.why ? `${boost[r.job.id]} ${r.fit.why}` : boost[r.job.id]) : reasonFor(r.job, r.fit);
     picked.push({ job: r.job, ...r.fit, value: r.f.value, guess: r.f.guess,
-      reason, done: doneToday.has(r.job.id), linked: Boolean(boost[r.job.id]) });
+      reason, done: doneToday.has(r.job.id), linked: Boolean(boost[r.job.id]), chosen: chosen.has(r.job.id) });
   }
   const waiting = rows.filter((r) => !pickedIds.has(r.job.id)).map((r) => {
     let reason;

@@ -4,6 +4,7 @@
 // How the bars work, then one card per room: its icon, its name, the bar of
 // its most-ready job, and what's next. Each card opens the room's jobs.
 
+import { readStandards, applyStandards, STANDARDS } from '../data/upkeepRooms.js';
 import { el } from '../lib/dom.js';
 import { createActionBar } from '../components/actionBar.js';
 import { loadUpkeep, ROOM_LABELS, ROOM_ORDER } from '../data/upkeep.js';
@@ -20,7 +21,7 @@ export function render(mountEl) {
   mountEl.appendChild(upkeepTabs('rooms'));
   const key = el('section', { class: 'card', 'aria-labelledby': 'upkeep-key-h' });
   key.append(el('h2', { id: 'upkeep-key-h', text: 'How the bars work' }),
-    el('p', { text: 'A bar fills as time passes since a job was done. Full means ready when you are. A dashed bar is a guess until you next do the job. Nothing turns red, and nothing counts against you.' }));
+    el('p', { text: 'Tap a room to say how clean is fine in it, and how often each job comes round. A bar fills as time passes since a job was done. Full means ready when you are. A dashed bar is a guess until you next do the job. Nothing turns red, and nothing counts against you.' }));
   const legend = el('div', { class: 'upkeep-legend', 'aria-hidden': 'true' });
   for (const v of [0.1, 0.6, 0.85, 1]) legend.appendChild(freshnessBar(v, { compact: true }));
   key.appendChild(legend);
@@ -30,7 +31,9 @@ export function render(mountEl) {
 
   loadUpkeep().then((res) => {
     if (destroyed) return;
-    const jobs = res.data.jobs.filter((j) => !j.archived && !j.due_on);
+    // 30 Nov 2026: bars follow each room's How clean is fine.
+    const standards = readStandards();
+    const jobs = applyStandards(res.data.jobs.filter((j) => !j.archived && !j.due_on), standards);
     const done = res.data.done;
     if (!jobs.length) {
       body.appendChild(el('p', { class: 'card', text: 'No rooms yet. Set up your home from Today.' }));
@@ -51,7 +54,7 @@ export function render(mountEl) {
       const head = el('span', { class: 'upkeep-room-head' });
       head.append(roomIcon(room), el('span', { class: 'hub-title', text: ROOM_LABELS[room] }));
       text.append(head, freshnessBar(top.f.value, { guess: top.f.guess, name: ROOM_LABELS[room] }),
-        el('span', { class: 'hub-blurb', text: `${inRoom.length} ${inRoom.length === 1 ? 'job' : 'jobs'} · next: ${top.job.title.toLowerCase()}, ${stateLabel(top.f.value).toLowerCase()}${guesses ? ` · ${guesses} ${guesses === 1 ? 'is a guess' : 'are guesses'}` : ''}` }));
+        el('span', { class: 'hub-blurb', text: `${(STANDARDS.find((s) => s.value === (standards[room] || 'usual')) || {}).label} · ${inRoom.length} ${inRoom.length === 1 ? 'job' : 'jobs'} · next: ${top.job.title.toLowerCase()}, ${stateLabel(top.f.value).toLowerCase()}${guesses ? ` · ${guesses} ${guesses === 1 ? 'is a guess' : 'are guesses'}` : ''}` }));
       a.append(text, el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
       li.appendChild(a);
       list.appendChild(li);

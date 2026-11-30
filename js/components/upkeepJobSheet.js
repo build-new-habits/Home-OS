@@ -1,0 +1,111 @@
+// js/components/upkeepJobSheet.js — 30 Nov 2026 v1
+// Tap a job, anywhere in Upkeep: one sheet with everything you'd want to
+// say about it (Graeme, 30 Nov 2026: "I can't decide ... how often I would
+// like to do it. I can't swap days"). Built from the canvas, "Tap a job".
+//   • Do it with me, when it has steps;
+//   • How often, as chips: one tap changes it for good;
+//   • Mark done · Move to another day · Not today · Change everything.
+// Moves are the same moves as the week's (data/upkeepMoves.js), so Today,
+// the week and a second phone all agree.
+
+import { el } from '../lib/dom.js';
+import { announce } from '../lib/a11y.js';
+import { showToast } from './toast.js';
+import { openDetailSheet } from './detailSheet.js';
+import { saveJob, markDone, undoDone, ROOM_LABELS } from '../data/upkeep.js';
+import { setMoves } from '../data/upkeepMoves.js';
+import { addDaysIso } from '../lib/choreCoach.js';
+import { OFTEN, everyWords } from '../data/upkeepRooms.js';
+import { ROUTES } from './upkeepParts.js';
+
+function dayWords(iso, todayIso) {
+  if (iso === addDaysIso(todayIso, 1)) return 'Tomorrow';
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+}
+
+/**
+ * @param {{ job: object, todayIso: string, done?: boolean, version?: string, minutes?: number, onChanged: Function, returnFocusTo: HTMLElement }} o
+ */
+export function openJobSheet({ job, todayIso, done = false, version = 'full', minutes = null, onChanged, returnFocusTo }) {
+  const steps = (version === 'quick' && job.quick ? job.quick.steps : job.steps) || [];
+  const mins = minutes || job.minutes;
+  const changed = () => { if (typeof onChanged === 'function') onChanged(); };
+  openDetailSheet({
+    title: version === 'quick' && job.quick ? job.quick.title : job.title,
+    subtitle: [ROOM_LABELS[job.room], `${mins} min`, steps.length ? `${steps.length} steps` : '', everyWords(job)].filter(Boolean).join(' · '),
+    returnFocusTo,
+    build(body, api) {
+      if (steps.length && !done) {
+        body.appendChild(el('a', { class: 'btn btn-primary btn-block', href: `${ROUTES.guide}?job=${encodeURIComponent(job.id)}&v=${version}`, text: 'Do it with me' }));
+      }
+
+      if (!job.due_on && job.schedule_mode !== 'fixed') {
+        const often = el('fieldset', { class: 'upkeep-often' }, [el('legend', { text: 'How often' })]);
+        const chips = el('div', { class: 'upkeep-often-chips' });
+        for (const [days, label] of OFTEN) {
+          const b = el('button', { type: 'button', class: 'chip-toggle', 'aria-pressed': String(Number(job.interval_days) === days), text: label });
+          b.addEventListener('click', async () => {
+            const res = await saveJob({ ...job, interval_days: days });
+            if (!res.ok) { showToast(res.error.message); return; }
+            job.interval_days = days;
+            for (const c of chips.children) c.setAttribute('aria-pressed', String(c === b));
+            const msg = `${job.title}: ${everyWords(job).toLowerCase()} from now on.`;
+            showToast(msg); announce(msg);
+            changed();
+          });
+          chips.appendChild(b);
+        }
+        often.appendChild(chips);
+        body.appendChild(often);
+      }
+
+      const ul = el('ul', { class: 'plan-home-actions' });
+      const action = (text, fn) => {
+        const b = el('button', { type: 'button', class: 'plan-home-action', text });
+        b.addEventListener('click', fn);
+        ul.appendChild(el('li', {}, [b]));
+      };
+      if (!done) {
+        action('Mark done', async () => {
+          const res = await markDone(job.id, 'full', todayIso);
+          if (!res.ok) return;
+          api.close();
+          changed();
+          showToast(`Done: ${job.title}.`, { undo: async () => { await undoDone(job.id, todayIso, res.data.previous); changed(); } });
+        });
+      }
+      action('Move to another day', () => {
+        // The same sheet, now asking which day: no second sheet on top.
+        body.replaceChildren(el('p', { class: 'field-hint', text: 'Which day? It waits until then.' }));
+        const days = el('ul', { class: 'plan-home-actions' });
+        for (let k = 1; k <= 7; k += 1) {
+          const iso = addDaysIso(todayIso, k);
+          const b = el('button', { type: 'button', class: 'plan-home-action', text: dayWords(iso, todayIso) });
+          b.addEventListener('click', async () => {
+            await setMoves([{ jobId: job.id, from: todayIso, to: iso }]);
+            api.close();
+            changed();
+            const msg = `${job.title} moved to ${dayWords(iso, todayIso).toLowerCase() === 'tomorrow' ? 'tomorrow' : dayWords(iso, todayIso)}.`;
+            showToast(msg, { undo: async () => { await setMoves([{ jobId: job.id, from: todayIso, to: null }]); changed(); } });
+            announce(msg);
+          });
+          days.appendChild(el('li', {}, [b]));
+        }
+        body.appendChild(days);
+        const first = days.querySelector('button');
+        if (first) first.focus();
+      });
+      if (!done) {
+        action('Not today', async () => {
+          const iso = addDaysIso(todayIso, 1);
+          await setMoves([{ jobId: job.id, from: todayIso, to: iso }]);
+          api.close();
+          changed();
+          showToast(`${job.title} moved to tomorrow.`, { undo: async () => { await setMoves([{ jobId: job.id, from: todayIso, to: null }]); changed(); } });
+        });
+      }
+      ul.appendChild(el('li', {}, [el('a', { class: 'plan-home-action', href: `${ROUTES.job}?job=${encodeURIComponent(job.id)}`, text: 'Change everything about this job' })]));
+      body.appendChild(ul);
+    }
+  });
+}

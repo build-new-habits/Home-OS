@@ -1,83 +1,116 @@
-// js/views/upkeepRoom.js — 28 Nov 2026 v2
+// js/views/upkeepRoom.js — 30 Nov 2026 v3
+// v3 (Graeme, 30 Nov 2026: "I can't decide what is fine for each room or
+// how often I would like to do it"). From the canvas, "A room: how clean
+// is fine":
+//   • How clean is fine in here? Lived-in, Just right or Spotless, one tap
+//     (data/upkeepRooms.js). It spaces the room's jobs out or brings them
+//     closer; cleaning that keeps you healthy never gets less often;
+//   • every job as one row: how often it comes round and how long it takes.
+//     Tap it for How often, Move to another day, Mark done, Do it with me,
+//     and Change everything (components/upkeepJobSheet.js);
+//   • + Add a job to this room.
 // v2 (46b): says who is on a job, when someone is.
 // Phase 46. One room's jobs (#/upkeep-room?room=kitchen).
-//
-// Every job in the room with its bar and when it comes round. Each opens
-// the job to change it. Mark done is here too, with Undo.
 
 import { el } from '../lib/dom.js';
-import { showToast } from '../components/toast.js';
-import { createActionBar } from '../components/actionBar.js';
-import { loadUpkeep, markDone, undoDone, ROOM_LABELS } from '../data/upkeep.js';
+import { announce } from '../lib/a11y.js';
+import { loadUpkeep, ROOM_LABELS } from '../data/upkeep.js';
 import { freshness, fineUntil } from '../lib/choreCoach.js';
-import { ROUTES, freshnessBar, tierChip, roomIcon, isoToday, loadPeople, personName } from '../components/upkeepParts.js';
+import { ROUTES, isoToday, loadPeople, personName } from '../components/upkeepParts.js';
+import { readStandards, writeStandard, STANDARDS, applyStandards, everyWords } from '../data/upkeepRooms.js';
+import { openJobSheet } from '../components/upkeepJobSheet.js';
 
 function roomParam() {
   const v = new URLSearchParams(window.location.hash.split('?')[1] || '').get('room');
   return ROOM_LABELS[v] ? v : 'kitchen';
 }
 
-function everyWords(job) {
-  if (job.schedule_mode === 'fixed') return job.weekdays && job.weekdays.length ? 'On a set day each week' : 'Set day not chosen yet';
-  const d = job.interval_days;
-  if (d === 1) return 'Every day';
-  if (d === 7) return 'Every week';
-  if (d === 14) return 'Every fortnight';
-  if (d % 30 === 0) return d === 30 ? 'Every month' : `Every ${d / 30} months`;
-  return `Every ${d} days`;
+const STANDARD_WORDS = {
+  lived: 'Lived-in: jobs here come round less often. Cleaning that keeps you healthy stays as it is.',
+  usual: 'Just right: jobs here come round as each one is set.',
+  spotless: 'Spotless: jobs here come round sooner.'
+};
+
+/** Minutes a week the room's jobs take, at its standard. Pure. */
+export function minutesAWeek(jobs = []) {
+  return Math.round(jobs.reduce((s, j) => s + (Number(j.minutes) || 0) * (7 / Math.max(1, Number(j.interval_days) || 7)), 0));
 }
 
 export function render(mountEl) {
-  const controller = new AbortController();
-  const { signal } = controller;
   let destroyed = false;
   const today = isoToday();
   const room = roomParam();
   let jobs = []; let done = []; let members = [];
+  let standards = readStandards();
 
   mountEl.appendChild(el('a', { class: 'back-link', href: ROUTES.rooms, text: 'Rooms' }));
-  const h1 = el('h1', { class: 'upkeep-room-head' });
-  h1.append(roomIcon(room), document.createTextNode(ROOM_LABELS[room]));
-  mountEl.appendChild(h1);
-  const body = el('div', { class: 'upkeep' });
-  mountEl.appendChild(body);
-  mountEl.appendChild(createActionBar({ label: `Add a job to ${ROOM_LABELS[room].toLowerCase()}`, href: `${ROUTES.job}?room=${room}`, signal }).element);
+  const head = el('header', { class: 'page-head upkeep-room-page-head' });
+  const h1 = el('h1', { class: 'page-head-title', tabindex: '-1', text: ROOM_LABELS[room] });
+  const sub = el('p', { class: 'page-head-sub' });
+  head.append(el('div', { class: 'page-head-row' }, [el('div', {}, [h1, sub])]));
+
+  const fine = el('fieldset', { class: 'upkeep-standard' }, [el('legend', { text: 'How clean is fine in here?' })]);
+  const seg = el('div', { class: 'upkeep-standard-seg', role: 'group', 'aria-label': 'How clean is fine' });
+  const segWords = el('p', { class: 'field-hint upkeep-standard-words', role: 'status' });
+  fine.append(seg, segWords);
+  head.appendChild(fine);
+  mountEl.appendChild(head);
+
+  const list = el('section', { class: 'row-group' }, [el('h2', { class: 'row-group-h', text: 'Jobs in here' })]);
+  const ul = el('ul', { class: 'row-group-list' });
+  list.appendChild(ul);
+  mountEl.appendChild(list);
+  mountEl.appendChild(el('a', { class: 'shop-add-row', href: `${ROUTES.job}?room=${room}`, text: `+ Add a job to ${ROOM_LABELS[room].toLowerCase()}` }));
+
+  function paintStandard() {
+    const current = standards[room] || 'usual';
+    seg.replaceChildren();
+    for (const s of STANDARDS) {
+      const b = el('button', { type: 'button', class: 'upkeep-standard-opt', 'aria-pressed': String(s.value === current), text: s.label });
+      b.addEventListener('click', () => {
+        standards = writeStandard(room, s.value);
+        paint();
+        const again = seg.querySelector(`[aria-pressed="true"]`);
+        if (again) again.focus();
+        announce(STANDARD_WORDS[s.value]);
+      });
+      seg.appendChild(b);
+    }
+    segWords.textContent = STANDARD_WORDS[current];
+  }
 
   function paint() {
-    body.replaceChildren();
-    const inRoom = jobs.filter((j) => j.room === room && !j.archived && !j.due_on)
-      .map((j) => ({ job: j, f: freshness(j, done, today) }))
-      .sort((a, b) => (b.f.value ?? -1) - (a.f.value ?? -1) || a.job.title.localeCompare(b.job.title));
-    if (!inRoom.length) { body.appendChild(el('p', { class: 'card', text: 'No jobs in this room yet.' })); return; }
+    paintStandard();
+    const raw = jobs.filter((j) => j.room === room && !j.archived && !j.due_on);
+    const scaled = applyStandards(raw, standards);
+    sub.textContent = raw.length ? `${raw.length} job${raw.length === 1 ? '' : 's'} · about ${minutesAWeek(scaled)} min a week` : 'No jobs here yet';
+    ul.replaceChildren();
     const doneToday = new Set(done.filter((d) => d.on === today && (d.kind === 'full' || d.kind === 'part')).map((d) => d.job_id));
-    for (const { job, f } of inRoom) {
-      const card = el('article', { class: 'card upkeep-job', 'aria-labelledby': `job-${job.id}` });
-      const top = el('div', { class: 'upkeep-job-top' });
-      const names = el('div', { class: 'upkeep-job-names' });
-      names.append(el('h2', { id: `job-${job.id}`, class: 'upkeep-job-title', text: job.title }),
-        el('span', { class: 'field-hint', text: `${job.minutes} min · ${everyWords(job)}${personName(members, job.assignee_member_id) ? ` · ${personName(members, job.assignee_member_id)} is on it` : ''}` }));
-      top.append(names, tierChip(job.tier));
-      card.append(top, freshnessBar(f.value, { guess: f.guess, name: job.title }));
-      if (f.value != null && f.value < 0.8) card.appendChild(el('p', { class: 'field-hint', text: fineUntil(job, f.value, today) }));
-      const buttons = el('div', { class: 'upkeep-job-buttons' });
-      buttons.appendChild(el('a', { class: 'btn', href: `${ROUTES.job}?job=${encodeURIComponent(job.id)}`, text: 'Change', 'aria-label': `Change: ${job.title}` }));
-      const b = el('button', { type: 'button', class: 'btn btn-done', 'aria-pressed': String(doneToday.has(job.id)),
-        text: doneToday.has(job.id) ? 'Done today' : 'Mark done', 'aria-label': `${doneToday.has(job.id) ? 'Done today' : 'Mark done'}: ${job.title}` });
-      if (doneToday.has(job.id)) b.disabled = true;
-      b.addEventListener('click', async () => {
-        const res = await markDone(job.id, 'full', today);
-        if (destroyed || !res.ok) return;
-        done = res.data.done; paint();
-        showToast(`Done: ${job.title}.`, { undo: async () => {
-          const back = await undoDone(job.id, today, res.data.previous);
-          if (destroyed || !back.ok) return;
-          done = back.data.done; paint();
-        } });
-      }, { signal });
-      buttons.appendChild(b);
-      card.appendChild(buttons);
-      body.appendChild(card);
+    const rows = scaled.map((job) => ({ job, f: freshness(job, done, today) }))
+      .sort((a, b) => (b.f.value ?? -1) - (a.f.value ?? -1) || a.job.title.localeCompare(b.job.title));
+    for (const { job, f } of rows) {
+      const original = raw.find((j) => j.id === job.id) || job;
+      const who = personName(members, job.assignee_member_id);
+      const when = doneToday.has(job.id) ? 'Done today' : (f.value != null && f.value < 0.8 ? fineUntil(job, f.value, today) : 'Ready when you are');
+      const btn = el('button', { type: 'button', class: 'row-link upkeep-room-job', 'aria-haspopup': 'dialog' }, [
+        el('span', { class: 'row-text' }, [
+          el('span', { class: 'row-title', text: job.title }),
+          el('span', { class: 'row-sub', text: [everyWords(original), `${job.minutes} min`, who ? `${who} is on it` : '', when].filter(Boolean).join(' · ') })
+        ]),
+        el('span', { class: 'row-chev', 'aria-hidden': 'true', text: '›' })
+      ]);
+      btn.setAttribute('aria-label', `${job.title}. ${everyWords(original)}, ${job.minutes} minutes. ${when}. Change`);
+      btn.addEventListener('click', () => openJobSheet({ job: original, todayIso: today, done: doneToday.has(job.id), returnFocusTo: btn, onChanged: reload }));
+      ul.appendChild(el('li', { class: 'upkeep-job' }, [btn]));
     }
+    if (!rows.length) ul.appendChild(el('li', {}, [el('p', { class: 'upkeep-none', text: 'No jobs in this room yet.' })]));
+  }
+
+  async function reload() {
+    const res = await loadUpkeep();
+    if (destroyed) return;
+    jobs = res.data.jobs; done = res.data.done;
+    paint();
   }
 
   Promise.all([loadUpkeep(), loadPeople()]).then(([res, people]) => {
@@ -86,5 +119,5 @@ export function render(mountEl) {
     paint();
   });
 
-  return () => { destroyed = true; controller.abort(); };
+  return () => { destroyed = true; };
 }
