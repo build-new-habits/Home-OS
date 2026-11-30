@@ -1,4 +1,6 @@
-// js/views/planList.js — 30 Nov 2026 v6
+// js/views/planList.js — 30 Nov 2026 v7
+// v7 (quality review, wave 1): the list's things come first and the Add box
+// sits under them, as in a notes app; Use this list again moves into Edit.
 // v6 (Graeme, 30 Nov 2026: "I made a mistake in naming a list and I can't
 // undo that"): Edit sits beside the name, where a phone puts it, and the
 // sheet opens on the name. Delete list says what it does.
@@ -93,7 +95,7 @@ export function render(mountEl) {
   const meta = el('p', { class: 'field-hint list-meta' });
   const editList = el('button', { type: 'button', class: 'btn btn-small list-edit', text: 'Edit', 'aria-haspopup': 'dialog', 'aria-label': 'Edit the list: name, date, who sees it' });
   const reuse = el('button', { type: 'button', class: 'btn list-edit', text: 'Use this list again', 'aria-haspopup': 'dialog' });
-  mountEl.append(back, el('div', { class: 'list-title-row' }, [h1, editList]), meta, el('div', { class: 'list-add-buttons' }, [reuse]));
+  mountEl.append(back, el('div', { class: 'list-title-row' }, [h1, editList]), meta);
 
   // ---- Write ----------------------------------------------------------
   const addForm = el('form', { class: 'list-add', novalidate: '' });
@@ -103,7 +105,6 @@ export function render(mountEl) {
   const addBtn = el('button', { type: 'submit', class: 'btn btn-primary', text: 'Add' });
   const addRecipe = el('button', { type: 'button', class: 'btn', text: 'Add a recipe' });
   addForm.append(field('Add to the list', addInput, addHint), el('div', { class: 'list-add-buttons' }, [addBtn, addRecipe]));
-  mountEl.appendChild(addForm);
 
   // ---- Choose ---------------------------------------------------------
   const chooseRow = el('div', { class: 'list-choose-row' });
@@ -114,7 +115,7 @@ export function render(mountEl) {
   chooseRow.append(chooseAllLabel, chosenStatus);
   const groupsWrap = el('div', { class: 'list-groups' });
   const empty = el('p', { class: 'field-hint list-empty' });
-  mountEl.append(chooseRow, groupsWrap, empty);
+  mountEl.append(chooseRow, groupsWrap, empty, addForm);
 
   // ---- Act on the chosen ------------------------------------------------
   const actions = el('div', { class: 'list-actions', role: 'group', 'aria-label': 'With the chosen things' });
@@ -199,7 +200,7 @@ export function render(mountEl) {
       if (again) again.focus();
     }
 
-    empty.textContent = items.length ? '' : 'Nothing here yet. Add what you fancy above; it does not need a day.';
+    empty.textContent = items.length ? '' : 'Nothing here yet. Write what you fancy below; it does not need a day.';
     chooseRow.hidden = !items.length;
     chooseAll.checked = items.length > 0 && chosen.size === items.length;
     chooseAll.indeterminate = chosen.size > 0 && chosen.size < items.length;
@@ -251,7 +252,7 @@ export function render(mountEl) {
       const again = [...groupsWrap.querySelectorAll('[data-item]')].find((n) => n.dataset.item === focusedId);
       if (again) again.focus();
     }
-    empty.textContent = items.length ? '' : 'Nothing here yet. Add the first thing above.';
+    empty.textContent = items.length ? '' : 'Nothing here yet. Write the first thing below.';
   }
 
   function announceCount() {
@@ -646,7 +647,10 @@ export function render(mountEl) {
           window.location.hash = '#/plan-lists';
           showToast(`${theList.title} deleted.`);
         });
-        body.append(save, archive);
+        // v7: Use this list again lives here, with the list's other settings.
+        const again = el('button', { type: 'button', class: 'btn', text: 'Use this list again' });
+        again.addEventListener('click', () => { api.close(); reuse.click(); });
+        body.append(save, again, archive);
         title.focus();
       }
     });
@@ -661,7 +665,7 @@ export function render(mountEl) {
     openDetailSheet({
       title: 'Use this list again',
       subtitle: 'A copy with the same things, groups and recipes.',
-      returnFocusTo: reuse,
+      returnFocusTo: editList,
       build(body, api) {
         const title = el('input', { id: 'list-copy-title', type: 'text', maxlength: '80', value: theList.title, autocomplete: 'off' });
         const date = el('input', { id: 'list-copy-date', type: 'date', min: today, value: theList.occasion_date ? sameDayNextYear(theList.occasion_date) : '' });

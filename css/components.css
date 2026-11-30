@@ -4251,7 +4251,11 @@ body.sheet-open {
 .meal-drink { background: var(--meal-drink); color: var(--meal-drink-ink); }
 
 /* ---- Today, kitchen app (K7) ------------------------------------------ */
-.today-header { margin-bottom: var(--space-5); }
+.today-header { margin-bottom: var(--space-5); display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-3); align-items: start; }
+.today-header > :not(.today-settings) { grid-column: 1; }
+.today-settings { grid-column: 2; grid-row: 1 / span 2; width: var(--tap-min); height: var(--tap-min); border-radius: 999px; display: flex; align-items: center; justify-content: center; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-text-muted); }
+/* Wave 1: Today's one-line rows sit together as a group, not a page apart. */
+.today-nutrition-row, .today-soon-row { text-decoration: none; }
 .today-day {
   font-family: var(--font-display);
   font-size: var(--text-2xl);
@@ -4410,7 +4414,7 @@ body.sheet-open {
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-4);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-3);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);

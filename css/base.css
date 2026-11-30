@@ -133,6 +133,15 @@ button:focus, a:focus, input:focus, select:focus, textarea:focus, [tabindex]:foc
   outline-offset: 2px;
 }
 
+/* 30 Nov 2026 (quality review): a page moves focus to its title on arrival,
+   so a screen reader starts in the right place. That focus is not a control
+   and was drawing an orange box round every title for everyone. The ring now
+   shows on a title only when the browser says focus should be visible
+   (keyboard use); controls keep their ring whenever they have focus. */
+[tabindex="-1"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
 /* ---- Motion ---- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

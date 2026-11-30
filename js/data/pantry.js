@@ -393,12 +393,38 @@ function formatUseBy(iso) {
   return `${d} ${months[m - 1]} ${y}`;
 }
 
+// ---- Fresh food only (30 Nov 2026) -----------------------------------------
+// Graeme: Use soon nagged about flour "used by 31 October" and an avocado
+// "stocked 46 days ago". Neither helps: flour keeps, and the avocado was
+// eaten weeks ago. So Use soon speaks only about fresh food (a shelf life of
+// a month or less), and goes quiet a few days after the date: by then it has
+// been used or thrown away, and saying so again is nagging.
+export const FRESH_DAYS = 30;
+export const PAST_GRACE_DAYS = 3;
+
+/** Food that goes off within a month. Pure. */
+export function isFreshFood(row) {
+  const shelf = Number(row && row.shelf_life_days);
+  return Number.isFinite(shelf) && shelf > 0 && shelf <= FRESH_DAYS;
+}
+
 /** Stock worth using up soon, most urgent first. The Phase 7 "use soon" signal. */
 export function useSoon(rows, todayISO = todayIso()) {
   return (rows || [])
     .map((row) => ({ row, freshness: freshness(row, todayISO) }))
     .filter((entry) => entry.freshness.state === 'soon' || entry.freshness.state === 'past')
     .sort((a, b) => (a.freshness.daysLeft ?? 0) - (b.freshness.daysLeft ?? 0));
+}
+
+/**
+ * What Today and the reminder mention: fresh food only, and nothing more
+ * than a few days past its date. The Worth using up page keeps the full
+ * list for anyone who wants to go through the cupboards. Pure.
+ */
+export function useSoonFresh(rows, todayISO = todayIso()) {
+  return useSoon(rows, todayISO)
+    .filter((entry) => isFreshFood(entry.row))
+    .filter((entry) => entry.freshness.state !== 'past' || (entry.freshness.daysLeft ?? 0) >= -PAST_GRACE_DAYS);
 }
 
 

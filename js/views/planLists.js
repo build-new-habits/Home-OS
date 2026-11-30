@@ -1,4 +1,5 @@
-// js/views/planLists.js — 30 Nov 2026 v4
+// js/views/planLists.js — 30 Nov 2026 v5
+// v5: your lists first; New list is a button and a short sheet.
 // v4: a starter for a date shows only in the eight weeks before it.
 // v3: meals or things to tick off; a Presents starter; who can see each list.
 // v2: a way to the next seven days.
@@ -19,6 +20,7 @@ import { getHousehold } from '../data/household.js';
 import { nextDate, OCCASIONS } from '../lib/occasions.js';
 import { mayStartList } from '../data/planLists.js';
 import { showHearthCard } from '../components/hearthCard.js';
+import { openDetailSheet } from '../components/detailSheet.js';
 
 const LIST_ROUTE = '#/plan-list';
 export const LIST_HREF = `${LIST_ROUTE}?id=`;
@@ -48,34 +50,52 @@ export function render(mountEl) {
   let destroyed = false;
   const today = todayIso();
 
-  mountEl.appendChild(el('a', { class: 'back-link', href: '#/kitchen', text: 'Kitchen' }));
+  mountEl.appendChild(el('a', { class: 'back-link', href: '#/plan-this-week', text: 'Plan' }));
+  // v5 (quality review, wave 1): your lists first; starting one is a button
+  // beside the title that opens a short sheet, not a form across the page.
   const h1 = el('h1', { text: 'Lists', tabindex: '-1' });
-  mountEl.appendChild(h1);
-  mountEl.appendChild(el('p', { class: 'field-hint', text: 'Write down what you fancy. Put things on days when you are ready, one at a time or a group at once.' }));
-  mountEl.appendChild(el('a', { class: 'card-link', href: '#/plan-days', text: 'See the next seven days' }));
+  const newBtn = el('button', { type: 'button', class: 'btn btn-small list-edit', text: 'New list', 'aria-haspopup': 'dialog' });
+  mountEl.appendChild(el('div', { class: 'list-title-row' }, [h1, newBtn]));
 
-  // ---- Start a list: one field, one button ------------------------------
-  const form = el('form', { class: 'lists-new', novalidate: '' });
-  const nameInput = el('input', { id: 'list-new-name', type: 'text', maxlength: '80', autocomplete: 'off', enterkeyhint: 'done' });
-  const dateInput = el('input', { id: 'list-new-date', type: 'date' });
-  const dateHint = el('p', { class: 'field-hint', id: 'list-new-date-hint', text: 'Only if it is for a day, like Christmas or a birthday.' });
-  dateInput.setAttribute('aria-describedby', dateHint.id);
   let kind = 'food';
-  const kindSet = el('fieldset', { class: 'list-slots' }, [el('legend', { text: 'What kind' })]);
-  for (const [value, text] of [['food', 'Meals, to put on days'], ['things', 'Things to tick off']]) {
-    const rid = `list-kind-${value}`;
-    const radio = el('input', { type: 'radio', name: 'list-kind', id: rid, value });
-    radio.checked = value === kind;
-    radio.addEventListener('change', () => { kind = value; });
-    kindSet.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text })]));
-  }
-  form.append(
-    field('New list', nameInput),
-    kindSet,
-    field('Date (optional)', dateInput, dateHint),
-    el('button', { type: 'submit', class: 'btn btn-primary', text: 'Start the list' })
-  );
-  mountEl.appendChild(form);
+  let nameInput = null;
+  newBtn.addEventListener('click', () => {
+    kind = 'food';
+    openDetailSheet({
+      title: 'New list',
+      returnFocusTo: newBtn,
+      build(body, api) {
+        const form = el('form', { class: 'lists-new', novalidate: '' });
+        nameInput = el('input', { id: 'list-new-name', type: 'text', maxlength: '80', autocomplete: 'off', enterkeyhint: 'done' });
+        const dateInput = el('input', { id: 'list-new-date', type: 'date' });
+        const dateHint = el('p', { class: 'field-hint', id: 'list-new-date-hint', text: 'Only if it is for a day, like a birthday.' });
+        dateInput.setAttribute('aria-describedby', dateHint.id);
+        const kindSet = el('fieldset', { class: 'list-slots' }, [el('legend', { text: 'What kind' })]);
+        for (const [value, text] of [['food', 'Meals, to put on days'], ['things', 'Things to tick off']]) {
+          const rid = `list-kind-${value}`;
+          const radio = el('input', { type: 'radio', name: 'list-kind', id: rid, value });
+          radio.checked = value === kind;
+          radio.addEventListener('change', () => { kind = value; });
+          kindSet.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text })]));
+        }
+        form.append(
+          field('Name', nameInput),
+          kindSet,
+          field('Date (optional)', dateInput, dateHint),
+          el('button', { type: 'submit', class: 'btn btn-primary btn-block', text: 'Start the list' })
+        );
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const title = nameInput.value.trim();
+          if (!title) { announce('Give the list a name first.'); nameInput.focus(); return; }
+          api.close();
+          start(title, dateInput.value || null, kind);
+        });
+        body.appendChild(form);
+        nameInput.focus();
+      }
+    });
+  });
 
   const listsWrap = el('section', { class: 'lists-index', 'aria-labelledby': 'lists-yours' });
   mountEl.appendChild(listsWrap);
@@ -89,16 +109,9 @@ export function render(mountEl) {
     if (!room.ok) { await showHearthCard('lists', { limit: room.limit, fact: `Free keeps ${room.limit} lists at a time; deleting one makes room.` }); return; }
     const res = await createList({ title, occasion_date, kind: listKind });
     if (destroyed) return;
-    if (!res.ok) { showToast(res.error.message); announce(res.error.message); nameInput.focus(); return; }
+    if (!res.ok) { showToast(res.error.message); announce(res.error.message); newBtn.focus(); return; }
     window.location.hash = `${LIST_HREF}${encodeURIComponent(res.data.id)}`;
   }
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const title = nameInput.value.trim();
-    if (!title) { announce('Give the list a name first.'); nameInput.focus(); return; }
-    start(title, dateInput.value || null, kind);
-  });
 
   function paint({ lists, items }, from) {
     listsWrap.replaceChildren();

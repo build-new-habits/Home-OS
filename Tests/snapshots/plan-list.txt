@@ -3,8 +3,12 @@ div.list-title-row
   h1"This list has gone"
   button.btn.btn-small.list-edit[type=button][hidden=]"Edit"
 p.field-hint.list-meta
-div.list-add-buttons
-  button.btn.list-edit[type=button][hidden=]"Use this list again"
+div.list-choose-row[hidden=]
+  label.list-choose-all"Choose everything"
+    input[type=checkbox]
+  p.list-chosen[role=status]
+div.list-groups[hidden=]
+p.field-hint.list-empty
 form.list-add[hidden=]
   div.field
     label"Add to the list"
@@ -13,12 +17,6 @@ form.list-add[hidden=]
   div.list-add-buttons
     button.btn.btn-primary[type=submit]"Add"
     button.btn[type=button]"Add a recipe"
-div.list-choose-row[hidden=]
-  label.list-choose-all"Choose everything"
-    input[type=checkbox]
-  p.list-chosen[role=status]
-div.list-groups[hidden=]
-p.field-hint.list-empty
 div.list-actions[role=group][hidden=]
   button.btn[type=button]"Group"
   button.btn[type=button]"Take off days"
