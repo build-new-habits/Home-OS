@@ -1,4 +1,5 @@
-// js/views/kitchenToday.js — 30 Nov 2026 v19
+// js/views/kitchenToday.js — 30 Nov 2026 v20
+// v20: the Upkeep count follows chores moved on the week.
 // v19: Before your meals shows on Hearth only (Free sees a line on the next
 // seven days instead, not here: Today stays calm).
 // v18: Before your meals — today's jobs ahead of a meal (soak, defrost,
@@ -88,6 +89,8 @@ import { repairNutrition, unseenFixes } from '../data/nutritionRepair.js';
 import { looksAhead } from '../lib/foodWeek.js';
 import { loadPrepJobs } from '../data/prepJobs.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
+import { readMovesNow, movedForPlan } from '../data/upkeepMoves.js';
+import { shortDay } from '../data/planLists.js';
 import { prepList } from '../components/prepList.js';
 
 const DAY_VALUES = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -257,7 +260,7 @@ export function render(mountEl) {
     const day = todayIso();
     const c = todaysChoices(day);
     if (c.off) { upkeepCount.textContent = '0'; upkeepHint.textContent = 'Today’s off. Nothing piles up'; return; }
-    const plan = planDay(jobs, res.data.done, { todayIso: day, energy: c.energy, minutes: c.minutes, gentle: c.gentle });
+    const plan = planDay(jobs, res.data.done, { todayIso: day, energy: c.energy, minutes: c.minutes, gentle: c.gentle, moved: movedForPlan(readMovesNow(day), shortDay) });
     const left = plan.picked.filter((p) => !p.done);
     upkeepCount.textContent = String(left.length);
     if (left.length && !cookingHours(new Date())) {

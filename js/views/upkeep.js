@@ -1,4 +1,6 @@
-// js/views/upkeep.js — 29 Nov 2026 v5
+// js/views/upkeep.js — 30 Nov 2026 v6
+// v6: Today follows moves made on the week (data/upkeepMoves.js): a job
+// moved away waits ("Moved to Thu 3 Dec"); one moved onto today is in it.
 // v5: a week before a season starts, Today says so, with a way to plan its
 // jobs in Seasons (Graeme, 29 Nov 2026: "flag the task a week before the
 // season starts").
@@ -21,6 +23,8 @@
 // Rules, not AI (lib/choreCoach.js). The choices at the top are held in
 // memory only (components/upkeepParts.js) and never stored.
 
+import { syncMoves, readMovesNow, movedForPlan } from '../data/upkeepMoves.js';
+import { shortDay } from '../data/planLists.js';
 import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
@@ -132,7 +136,7 @@ export function render(mountEl) {
       ? kitchenLinks(jobs, done, { todayIso: today, yesterday: yesterdayMeals, shopToday: shopIsToday() })
       : { boost: {}, notes: [] };
     const plan = planDay(jobs, done, { todayIso: today, energy: choices.energy, minutes: choices.minutes, gentle: choices.gentle, boost: links.boost,
-      member: sharing && choices.who === 'mine' ? people.self.id : null });
+      member: sharing && choices.who === 'mine' ? people.self.id : null, moved: movedForPlan(moves, shortDay) });
 
     // ---- Your N minutes ----
     const head = el('div', { class: 'upkeep-plan-head' });
@@ -248,8 +252,10 @@ export function render(mountEl) {
     return (res.data || []).filter((e) => e.day_of_week === code && e.meals && e.meals.name && !e.is_leftover).map((e) => e.meals.name);
   }
 
-  Promise.all([loadUpkeep(), loadHearth(), readYesterday().catch(() => []), loadPeople(), loadContent().catch(() => ({ ok: false }))]).then(([res, , meals, who, content]) => {
+  let moves = readMovesNow(isoToday());
+  Promise.all([loadUpkeep(), loadHearth(), readYesterday().catch(() => []), loadPeople(), loadContent().catch(() => ({ ok: false })), syncMoves(isoToday()).catch(() => moves)]).then(([res, , meals, who, content, m]) => {
     if (destroyed) return;
+    moves = m || moves;
     jobs = res.data.jobs; done = res.data.done; yesterdayMeals = meals; people = who;
     packs = content && content.ok ? content.data.packs : [];
     if (!jobs.length) welcome(); else paint();

@@ -1,5 +1,5 @@
 # Home PWA: Schema (Canonical)
-30 Nov 2026 v36
+30 Nov 2026 v37
 
 **This is the single source of truth for the database.** Every phase reads
 this before writing code. If live code and this document disagree, stop and
@@ -11,6 +11,19 @@ policies**, 3 trigger functions, 25 update triggers.
 
 **No longer single-owner.** Revision 8 moved 13 tables to household
 ownership; 5 remain personal. See §0f and §4.
+
+---
+
+## 0ah. Revision 39 — moving a chore (30 Nov 2026)
+
+`upkeep_moves`: one row per job moved to another day (`job_id` references
+upkeep_jobs on delete cascade, `from_date`, `to_date`; `unique
+(household_id, job_id)`). The week and Today both follow it: a job moved
+away waits ("Moved to Thu 3 Dec"), one moved onto a day is in that day's
+plan. Once `to_date` has passed the row is ignored and the job comes round
+as normal. Household-scoped, standard policy.
+
+Migration: `migrations/039_upkeep_moves.sql`.
 
 ---
 
@@ -1622,6 +1635,16 @@ Revision 37. `unique (household_id, position)`.
 | trip | smallint | not null; check in (0, 1). Moved by hand to this trip |
 
 Revision 37. `unique (household_id, food_id)`.
+
+### upkeep_moves
+| Column | Type | Notes |
+|---|---|---|
+| household_id | uuid | not null, default my_household_id() |
+| job_id | uuid | not null, references upkeep_jobs, on delete cascade |
+| from_date | date | not null. The day it was on |
+| to_date | date | not null. The day it is on now |
+
+Revision 39. `unique (household_id, job_id)`.
 
 ### household_entitlements
 | Column | Type | Notes |

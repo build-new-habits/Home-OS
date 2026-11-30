@@ -1,4 +1,8 @@
-// js/views/upkeepWeek.js — 29 Nov 2026 v3
+// js/views/upkeepWeek.js — 30 Nov 2026 v4
+// v4: the planning model in Upkeep (revision 39). Each day's jobs are
+// things you can choose (tap, tick and bold, never colour alone), then Move
+// to another day, Next week, or Put back; Swap trades two days. Moves are
+// the household's (data/upkeepMoves.js) and Today follows them.
 // v3 (Graeme, 29 Nov 2026: "plan ahead further than next week… I'll need
 // dates on days too"): Earlier and Later move between weeks (this week and
 // next are free; further ahead, up to a year, is Hearth). Each day says its
@@ -28,7 +32,11 @@ import { createActionBar } from '../components/actionBar.js';
 import { showHearthCard } from '../components/hearthCard.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { loadUpkeep, readWeekTime, writeWeekTime, moveOneOff } from '../data/upkeep.js';
-import { shapeWeek, addDaysIso, weekdayOf, DAY_NAMES } from '../lib/choreCoach.js';
+import { shapeWeek, applyMoves, addDaysIso, weekdayOf, DAY_NAMES } from '../lib/choreCoach.js';
+import { openDaySheet } from '../components/daySheet.js';
+import { openDetailSheet } from '../components/detailSheet.js';
+import { readMovesNow, setMoves, syncMoves } from '../data/upkeepMoves.js';
+import { longDay } from '../data/planLists.js';
 import { ROUTES, upkeepTabs, isoToday } from '../components/upkeepParts.js';
 
 const LIGHT_KEY = 'home-os-upkeep-light-days';
@@ -78,12 +86,22 @@ export function render(mountEl) {
   let light = readLight();
   let times = readWeekTime();
   let timeOpen = false;
+  let moves = readMovesNow(today);
+  const chosen = new Set(); // 'jobId|iso'
 
   mountEl.appendChild(el('h1', { text: 'Upkeep' }));
   mountEl.appendChild(upkeepTabs('week'));
   const status = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
   const body = el('div', { class: 'upkeep' });
   mountEl.append(status, body);
+  // Moving chosen jobs.
+  const actions = el('div', { class: 'list-actions', role: 'group', 'aria-label': 'With the chosen jobs' });
+  const moveBtn = el('button', { type: 'button', class: 'btn', text: 'Move to another day', 'aria-haspopup': 'dialog' });
+  const nextBtn = el('button', { type: 'button', class: 'btn', text: 'Next week' });
+  const backBtn = el('button', { type: 'button', class: 'btn', text: 'Put back' });
+  actions.append(moveBtn, nextBtn, backBtn);
+  actions.hidden = true;
+  mountEl.appendChild(actions);
   const action = createActionBar({ label: 'Use this week', signal, onClick: () => {
     if (even && !isHearth()) { showHearthCard('upkeepWeek'); return; }
     showToast(even ? 'This week is set. Each day’s jobs show on Today.' : 'Each job shows on Today on the day it comes round.');
@@ -103,7 +121,7 @@ export function render(mountEl) {
     const asFalls = shapeWeek(jobs, done, { weekStartIso: monday, even: false, todayIso: today });
     // Your time each day is Hearth: without it the week is shaped as before.
     const capacity = isHearth() ? times : null;
-    const shaped = shapeWeek(jobs, done, { weekStartIso: monday, even, lightDays: even ? light : [], capacity, todayIso: today });
+    const shaped = applyMoves(shapeWeek(jobs, done, { weekStartIso: monday, even, lightDays: even ? light : [], capacity, todayIso: today }), moves, monday);
     const card = el('section', { class: 'card', 'aria-labelledby': 'upkeep-week-h' });
     const heavy = asFalls.days.reduce((a, d) => (d.minutes > a.minutes ? d : a), asFalls.days[0]);
     card.append(
@@ -139,7 +157,34 @@ export function render(mountEl) {
       const fill = el('span');
       fill.style.width = `${Math.round((d.minutes / max) * 100)}%`;
       bar.appendChild(fill);
-      day.append(head, bar, el('p', { class: 'field-hint', text: d.jobs.length ? d.jobs.map((j) => j.title).join(' · ') : 'Nothing due' }));
+      const swap = el('button', { type: 'button', class: 'btn btn-small days-swap', text: 'Swap', 'aria-haspopup': 'dialog',
+        'aria-label': `Swap ${d.name} ${dayMonth(d.iso)} with another day` });
+      swap.addEventListener('click', () => openSwap(d, shaped.days, swap), { signal });
+      head.appendChild(swap);
+      day.append(head, bar);
+      if (d.jobs.length) {
+        const ul = el('ul', { class: 'list-pills' });
+        for (const j of d.jobs) {
+          const key = `${j.id}|${d.iso}`;
+          const on = chosen.has(key);
+          const pill = el('button', { type: 'button', class: 'chip-toggle list-pill', 'aria-pressed': String(on), 'data-pick': key }, [
+            el('span', { class: 'list-pill-tick', 'aria-hidden': 'true', text: on ? '✓' : '' }),
+            el('span', { class: 'list-pill-name', text: j.title }),
+            el('span', { class: 'list-pill-note', text: `${j.minutes} min${j.moved ? ', moved here' : ''}` })
+          ]);
+          pill.addEventListener('click', () => {
+            if (chosen.has(key)) chosen.delete(key); else chosen.add(key);
+            paint();
+            const again = [...body.querySelectorAll('[data-pick]')].find((n) => n.dataset.pick === key);
+            if (again) again.focus();
+            say(chosen.size ? `${chosen.size} chosen.` : 'Nothing chosen.');
+          }, { signal });
+          ul.appendChild(el('li', {}, [pill]));
+        }
+        day.appendChild(ul);
+      } else {
+        day.appendChild(el('p', { class: 'field-hint', text: 'Nothing due' }));
+      }
       if (d.over) day.appendChild(el('p', { class: 'upkeep-day-over', text: `${d.over} min over your time: hygiene jobs that can’t wait.` }));
       if (even) {
         const wd = weekdayOf(d.iso);
@@ -161,11 +206,98 @@ export function render(mountEl) {
     if (shaped.later.length) {
       const nx = el('section', { class: 'card', 'aria-labelledby': 'upkeep-later-h' });
       nx.append(el('h2', { id: 'upkeep-later-h', text: `The week after · ${shaped.laterMinutes} min` }),
-        el('p', { class: 'field-hint', text: 'Didn’t fit this week. Nothing here is hygiene; each comes round again the week after.' }),
-        el('p', { text: shaped.later.map((j) => j.title).join(' · ') }));
+        el('p', { class: 'field-hint', text: 'Didn’t fit this week, or you moved it on. Each comes round again the week after.' }),
+        el('p', { text: shaped.later.map((j) => (j.moved ? `${j.title} (moved)` : j.title)).join(' · ') }));
       body.appendChild(nx);
     }
     body.appendChild(comingPanel());
+    // Chosen jobs no longer in the week (moved elsewhere) are let go.
+    const shown = new Set(shaped.days.flatMap((d) => d.jobs.map((j) => `${j.id}|${d.iso}`)));
+    for (const k of [...chosen]) if (!shown.has(k)) chosen.delete(k);
+    actions.hidden = !chosen.size;
+    backBtn.hidden = ![...chosen].some((k) => moves[k.split('|')[0]]);
+  }
+
+  // ---- Moving -------------------------------------------------------------
+  const pickedList = () => [...chosen].map((k) => { const [jobId, iso] = k.split('|'); return { jobId, iso, job: jobs.find((j) => j.id === jobId) }; }).filter((p) => p.job);
+
+  async function applyMoveList(list, words, undoList = null) {
+    const res = await setMoves(list);
+    if (destroyed) return;
+    moves = readMovesNow(today);
+    chosen.clear();
+    paint();
+    const msg = `${words}${res.where === 'phone' ? ' Kept on this phone until the database update (039) is in.' : ''}`;
+    showToast(msg, undoList ? { undo: async () => { await setMoves(undoList); moves = readMovesNow(today); paint(); say('Put back.'); } } : {});
+    say(msg);
+  }
+
+  const undoFor = (picked) => picked.map((p) => ({ jobId: p.jobId, from: moves[p.jobId] ? moves[p.jobId].from : p.iso, to: moves[p.jobId] ? moves[p.jobId].to : null }));
+  const originOf = (p) => (moves[p.jobId] ? moves[p.jobId].from : p.iso);
+
+  moveBtn.addEventListener('click', () => {
+    const picked = pickedList();
+    if (!picked.length) return;
+    openDaySheet({
+      opener: moveBtn,
+      title: 'Move to another day',
+      subtitle: picked.map((p) => p.job.title).join(', '),
+      todayIso: today,
+      iso: picked[0].iso,
+      askSlot: false,
+      async onChoose({ iso }) {
+        const undo = undoFor(picked);
+        await applyMoveList(picked.map((p) => ({ jobId: p.jobId, from: originOf(p), to: iso })), `Moved to ${longDay(iso)}. Today will show ${picked.length === 1 ? 'it' : 'them'} then.`, undo);
+        return true;
+      }
+    });
+  }, { signal });
+
+  nextBtn.addEventListener('click', async () => {
+    const picked = pickedList();
+    if (!picked.length) return;
+    const undo = undoFor(picked);
+    await applyMoveList(picked.map((p) => ({ jobId: p.jobId, from: originOf(p), to: addDaysIso(p.iso, 7) })), `Moved on a week: ${picked.map((p) => p.job.title).join(', ')}.`, undo);
+    action.element.querySelector('button').focus();
+  }, { signal });
+
+  backBtn.addEventListener('click', async () => {
+    const picked = pickedList().filter((p) => moves[p.jobId]);
+    if (!picked.length) return;
+    const undo = undoFor(picked);
+    await applyMoveList(picked.map((p) => ({ jobId: p.jobId, from: p.iso, to: null })), 'Back where it falls.', undo);
+    action.element.querySelector('button').focus();
+  }, { signal });
+
+  function openSwap(day, days, opener) {
+    openDetailSheet({
+      title: `Swap ${day.name} ${dayMonth(day.iso)}`,
+      subtitle: 'Its jobs trade places with the other day’s. Jobs on both stay put.',
+      returnFocusTo: opener,
+      build(sheet, api) {
+        const ul = el('ul', { class: 'days-swap-list' });
+        for (const other of days.filter((d) => d.iso !== day.iso)) {
+          const b = el('button', { type: 'button', class: 'btn days-swap-to' }, [
+            el('span', { text: `${other.name} ${dayMonth(other.iso)}` }),
+            el('span', { class: 'list-find-from', text: other.jobs.length ? `${other.minutes} min` : 'nothing due' })
+          ]);
+          b.addEventListener('click', async () => {
+            const a = new Set(day.jobs.map((j) => j.id));
+            const c = new Set(other.jobs.map((j) => j.id));
+            const list = [
+              ...day.jobs.filter((j) => !c.has(j.id)).map((j) => ({ jobId: j.id, from: moves[j.id] ? moves[j.id].from : day.iso, to: other.iso, iso: day.iso })),
+              ...other.jobs.filter((j) => !a.has(j.id)).map((j) => ({ jobId: j.id, from: moves[j.id] ? moves[j.id].from : other.iso, to: day.iso, iso: other.iso }))
+            ];
+            if (!list.length) { announce('Nothing to swap.'); return; }
+            const undo = undoFor(list);
+            api.close();
+            await applyMoveList(list.map(({ jobId, from, to }) => ({ jobId, from, to })), `${day.name} and ${other.name} swapped.`, undo);
+          }, { signal });
+          ul.appendChild(el('li', {}, [b]));
+        }
+        sheet.appendChild(ul);
+      }
+    });
   }
 
   /** "‹ Earlier · Week of Mon 1 Dec · Later ›". Beyond next week is Hearth. */
@@ -278,9 +410,10 @@ export function render(mountEl) {
     return sec;
   }
 
-  loadUpkeep().then((res) => {
+  Promise.all([loadUpkeep(), syncMoves(today).catch(() => moves)]).then(([res, m]) => {
     if (destroyed) return;
     jobs = res.data.jobs; done = res.data.done;
+    moves = m || moves;
     paint();
   });
 
