@@ -88,7 +88,7 @@ Status values are deliberately blunt:
 | 038_claim_jobs | APPLIED | 30 Nov 2026 | run against "Home OS" (screenshot 12:24), then VERIFY (12:25): two PASS. Claims are the household's |
 | 039_upkeep_moves | APPLIED | 30 Nov 2026 | verified from Graeme's screenshots (recorded with 040) |
 | 040_sharing | APPLIED | 30 Nov 2026 | verified from Graeme's screenshot: all five checks PASS |
-| 041_shopping_together | NOT YET RUN | — | written 30 Nov 2026. Until it runs, the list works as before and Split the list says it is waiting |
+| 041_shopping_together | APPLIED | 30 Nov 2026 | verified from Graeme's screenshot: all three checks PASS |
 
 ## The honest caveat
 
