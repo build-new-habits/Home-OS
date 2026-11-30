@@ -1,4 +1,8 @@
-// js/views/planList.js — 30 Nov 2026 v3
+// js/views/planList.js — 30 Nov 2026 v4
+// v4 (revision 37): things lists — presents, packing, school — ticked off
+// with real checkboxes, each with its own Edit; who can see a list, set by
+// whoever made it (everyone, only me, or everyone except some), enforced by
+// the database.
 // v3: Use this list again — a copy for next time; on Hearth, its things go
 // on the same days, moved to the new date.
 // v2: the day chooser is components/daySheet.js, shared with Days.
@@ -34,11 +38,12 @@ import { openDaySheet } from '../components/daySheet.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { showHearthCard } from '../components/hearthCard.js';
 import { listMeals } from '../data/meals.js';
+import { getHousehold } from '../data/household.js';
 import { loadAllRecipes } from '../data/recipeLibrary.js';
 import {
   loadLists, readListsNow, itemsOf, groupsOf, summaryOf, isPlaced, shortDay, longDay,
   addItems, updateItem, updateList, setGroup, removeItems, restoreItems, placeItems, takeOff, SLOTS, MAX_GROUP,
-  copyList, sameDayNextYear, copiedDays
+  copyList, sameDayNextYear, copiedDays, setItemsDone, canManage, myUserId, visibilityWords, VISIBILITY
 } from '../data/planLists.js';
 
 function todayIso(now = new Date()) {
@@ -74,11 +79,13 @@ export function render(mountEl) {
   const listId = new URLSearchParams(window.location.hash.split('?')[1] || '').get('id') || '';
   const chosen = new Set();
   let data = readListsNow();
+  let members = [];
+  let me = null;
 
   const back = el('a', { class: 'back-link', href: '#/plan-lists', text: 'Lists' });
   const h1 = el('h1', { tabindex: '-1' });
   const meta = el('p', { class: 'field-hint list-meta' });
-  const editList = el('button', { type: 'button', class: 'btn list-edit', text: 'Name and date' });
+  const editList = el('button', { type: 'button', class: 'btn list-edit', text: 'Name, date and who sees it' });
   const reuse = el('button', { type: 'button', class: 'btn list-edit', text: 'Use this list again', 'aria-haspopup': 'dialog' });
   mountEl.append(back, h1, meta, el('div', { class: 'list-add-buttons' }, [editList, reuse]));
 
@@ -132,7 +139,13 @@ export function render(mountEl) {
     const items = mine();
     for (const id of [...chosen]) if (!items.some((i) => i.id === id)) chosen.delete(id);
     h1.textContent = theList.title;
-    meta.textContent = [theList.occasion_date ? longDay(theList.occasion_date) : '', summaryOf(items)].filter(Boolean).join('. ');
+    const things = theList.kind === 'things';
+    const doneCount = items.filter((i) => i.done).length;
+    meta.textContent = [theList.occasion_date ? longDay(theList.occasion_date) : '',
+      things ? (items.length ? `${doneCount} of ${items.length} done` : 'Nothing written yet') : summaryOf(items),
+      visibilityWords(theList, members)].filter(Boolean).join('. ');
+    if (things) { paintThings(items); return; }
+    for (const node of [chooseRow, actions, bar.element]) node.hidden = false;
 
     const focusedId = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.item : null;
     groupsWrap.replaceChildren();
@@ -191,6 +204,48 @@ export function render(mountEl) {
     editBtn.hidden = picked.length !== 1;
     bar.setDisabled(!picked.length);
     bar.setLabel(picked.length && picked.every(isPlaced) ? 'Move to another day' : 'Put on a day');
+  }
+
+  // ---- Things lists: tick off ---------------------------------------------
+  function paintThings(items) {
+    const focusedId = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.item : null;
+    chooseRow.hidden = true;
+    actions.hidden = true;
+    bar.element.hidden = true;
+    groupsWrap.replaceChildren();
+    const groups = groupsOf(items);
+    const anyNamed = groups.some((g) => g.name);
+    groups.forEach((group, gi) => {
+      const section = el('section', { class: 'list-group' });
+      if (group.name || anyNamed) {
+        const headId = `list-group-${gi}`;
+        section.setAttribute('aria-labelledby', headId);
+        section.appendChild(el('h2', { id: headId, class: 'list-things-h', text: group.name || 'Not in a group' }));
+      }
+      const ul = el('ul', { class: 'list-things' });
+      for (const item of group.items) {
+        const id = `list-thing-${item.id}`;
+        const box = el('input', { type: 'checkbox', id, class: 'prep-box', 'data-item': item.id });
+        box.checked = item.done;
+        box.addEventListener('change', async () => {
+          await setItemsDone([item.id], box.checked);
+          refresh();
+          announce(box.checked ? `${item.name} done.` : `${item.name} not done.`);
+        });
+        const label = el('label', { for: id, class: 'prep-job' }, [box, el('span', { class: 'prep-words' }, [el('span', { class: 'prep-text', text: item.name })])]);
+        label.classList.toggle('is-done', item.done);
+        const edit = el('button', { type: 'button', class: 'btn btn-small list-thing-edit', text: 'Edit', 'aria-label': `Edit ${item.name}`, 'data-item': `edit-${item.id}` });
+        edit.addEventListener('click', () => openEdit(item, edit));
+        ul.appendChild(el('li', { class: 'list-thing' }, [label, edit]));
+      }
+      section.appendChild(ul);
+      groupsWrap.appendChild(section);
+    });
+    if (focusedId) {
+      const again = [...groupsWrap.querySelectorAll('[data-item]')].find((n) => n.dataset.item === focusedId);
+      if (again) again.focus();
+    }
+    empty.textContent = items.length ? '' : 'Nothing here yet. Add the first thing above.';
   }
 
   function announceCount() {
@@ -388,11 +443,15 @@ export function render(mountEl) {
 
   editBtn.addEventListener('click', () => {
     const [item] = chosenItems();
-    if (!item) return;
+    if (item) openEdit(item, editBtn);
+  });
+
+  function openEdit(item, opener) {
+    const things = (list() || {}).kind === 'things';
     openDetailSheet({
       title: 'Edit',
       subtitle: item.name,
-      returnFocusTo: editBtn,
+      returnFocusTo: opener,
       onClose: refresh,
       build(body, api) {
         const name = el('input', { id: 'list-item-name', type: 'text', maxlength: '120', value: item.name, autocomplete: 'off' });
@@ -407,6 +466,22 @@ export function render(mountEl) {
         });
         body.appendChild(save);
 
+        if (things) {
+          const group = el('input', { id: 'list-thing-group', type: 'text', maxlength: String(MAX_GROUP), value: item.group_name || '', autocomplete: 'off' });
+          const groupSave = el('button', { type: 'button', class: 'btn', text: 'Put in this group' });
+          groupSave.addEventListener('click', async () => { await setGroup([item.id], group.value); api.close(); announce(group.value.trim() ? `In ${group.value.trim()}.` : 'Out of the group.'); });
+          body.append(field('Group (optional)', group, el('p', { class: 'field-hint', text: 'Like a person’s name on a presents list.' })), groupSave);
+          const remove = el('button', { type: 'button', class: 'btn', text: 'Remove' });
+          remove.addEventListener('click', async () => {
+            await removeItems([item.id]);
+            api.close();
+            showToast(`Removed ${item.name}.`, { undo: async () => { await restoreItems([item.id]); refresh(); announce('Back on the list.'); } });
+            announce(`Removed ${item.name}.`);
+          });
+          body.appendChild(remove);
+          name.focus();
+          return;
+        }
         const recipe = el('section', { class: 'list-item-recipe', 'aria-labelledby': 'list-item-recipe-h' });
         recipe.appendChild(el('h3', { id: 'list-item-recipe-h', text: 'Recipe' }));
         if (item.meal_id || item.library_slug) {
@@ -446,7 +521,7 @@ export function render(mountEl) {
         name.focus();
       }
     });
-  });
+  }
 
   removeBtn.addEventListener('click', async () => {
     const picked = chosenItems();
@@ -477,16 +552,52 @@ export function render(mountEl) {
     const theList = list();
     if (!theList) return;
     openDetailSheet({
-      title: 'Name and date',
+      title: 'Name, date and who sees it',
       returnFocusTo: editList,
       onClose: refresh,
       build(body, api) {
         const title = el('input', { id: 'list-edit-title', type: 'text', maxlength: '80', value: theList.title, autocomplete: 'off' });
         const date = el('input', { id: 'list-edit-date', type: 'date', value: theList.occasion_date || '' });
         body.append(field('Name', title), field('Date (optional)', date));
+        // Who can see it: decided by whoever made the list.
+        let vis = theList.visibility;
+        const hidden = new Set(theList.hidden_from);
+        const others = members.filter((m) => m.user_id && m.user_id !== me);
+        if (canManage(theList, me)) {
+          const set = el('fieldset', { class: 'list-slots list-visibility' }, [el('legend', { text: 'Who can see it' })]);
+          const pick = el('div', { class: 'days-fill-set list-hidden-from' });
+          for (const v of VISIBILITY) {
+            if (v.value === 'hidden' && !others.length) continue;
+            const rid = `list-vis-${v.value}`;
+            const radio = el('input', { type: 'radio', name: 'list-vis', id: rid, value: v.value });
+            radio.checked = v.value === vis;
+            radio.addEventListener('change', () => { vis = v.value; pick.hidden = vis !== 'hidden'; });
+            set.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text: v.label })]));
+          }
+          for (const m of others) {
+            const id = `list-hide-${m.id}`;
+            const box = el('input', { type: 'checkbox', id });
+            box.checked = hidden.has(m.id);
+            box.addEventListener('change', () => { if (box.checked) hidden.add(m.id); else hidden.delete(m.id); });
+            pick.appendChild(el('label', { for: id, class: 'list-day-option days-fill-option' }, [box, el('span', { text: `Hide from ${m.display_name}` })]));
+          }
+          pick.hidden = vis !== 'hidden';
+          set.appendChild(pick);
+          set.appendChild(el('p', { class: 'field-hint', text: 'Hidden means hidden: their phone is never sent it. Anyone without a login never sees the app.' }));
+          body.appendChild(set);
+        } else {
+          const maker = members.find((m) => m.user_id === theList.user_id);
+          body.appendChild(el('p', { class: 'field-hint', text: `${maker ? maker.display_name : 'Someone else'} made this list. Only they can change who sees it.` }));
+        }
         const save = el('button', { type: 'button', class: 'btn btn-primary', text: 'Save' });
         save.addEventListener('click', async () => {
-          const res = await updateList(listId, { title: title.value, occasion_date: date.value || null });
+          if (vis === 'hidden' && !hidden.size) { announce('Tick who to hide it from, or choose Everyone.'); return; }
+          const patch = { title: title.value, occasion_date: date.value || null };
+          if (canManage(theList, me) && (vis !== theList.visibility || [...hidden].sort().join() !== [...theList.hidden_from].sort().join())) {
+            patch.visibility = vis;
+            patch.hidden_from = vis === 'hidden' ? [...hidden] : [];
+          }
+          const res = await updateList(listId, patch);
           if (!res.ok) { showToast(res.error.message); title.focus(); return; }
           showWhere(res);
           api.close();
@@ -577,8 +688,10 @@ export function render(mountEl) {
   });
 
   paint();
-  Promise.all([loadHearth().catch(() => null), loadLists()]).then(([, res]) => {
+  Promise.all([loadHearth().catch(() => null), loadLists(), getHousehold().catch(() => null), myUserId()]).then(([, res, household, id]) => {
     if (destroyed) return;
+    members = household && household.ok ? ((household.data && household.data.members) || []) : [];
+    me = id;
     data = { lists: res.data.lists, items: res.data.items };
     paint();
     if (res.data.from === 'phone') where.textContent = 'Kept on this phone for now. It joins your household when it can.';

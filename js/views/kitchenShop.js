@@ -1,4 +1,5 @@
-// js/views/kitchenShop.js — 30 Nov 2026 v14
+// js/views/kitchenShop.js — 30 Nov 2026 v15
+// v15: trips are the household's (data/shopTrips.js v3), read on each load.
 // v14: the fresh question and fresh things placed on the top-up by themselves
 // are Hearth's. Free sets trips and moves things by hand, and sees one quiet
 // line when Hearth would have spoken.
@@ -68,7 +69,7 @@
 
 import { el, field } from '../lib/dom.js';
 import { openDetailSheet } from '../components/detailSheet.js';
-import { readTrips, liveTrips, setTrips, clearTrips, moveFoods, declineFresh, wasDeclined, firstNeeds, freshFlags, topUpDay, tripOf, foodWords, needWords } from '../data/shopTrips.js';
+import { pullTrips, readTrips, liveTrips, setTrips, clearTrips, moveFoods, declineFresh, wasDeclined, firstNeeds, freshFlags, topUpDay, tripOf, foodWords, needWords } from '../data/shopTrips.js';
 import { shortDay, longDay, addDays } from '../data/planLists.js';
 import { listItems, setStatus, clearAll, restoreItems } from '../data/shopping.js';
 import { buildWeekIntoList } from '../data/planShopping.js';
@@ -908,6 +909,9 @@ export function render(mountEl) {
       stockByFood = new Map((stock.data || []).map((r) => [r.food_id, r]));
     }
     await loadShelfChoices();
+    if (destroyed) return;
+    // v15: the household's trips first, so everyone sees the same split.
+    await pullTrips().catch(() => null);
     if (destroyed) return;
     // v13: when each thing is first needed, read again only when the list's
     // things change (this load runs on a timer).

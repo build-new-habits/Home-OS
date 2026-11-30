@@ -6,6 +6,14 @@ form.lists-new
   div.field
     label"New list"
     input[type=text]
+  fieldset.list-slots
+    legend"What kind"
+    label.list-day-option"Meals, to put on days"
+      input[type=radio]
+      span
+    label.list-day-option"Things to tick off"
+      input[type=radio]
+      span
   div.field
     label"Date (optional)"
     input[type=date]
@@ -24,6 +32,10 @@ section.lists-index
         span.lists-starter-blurb
     li
       button.btn.lists-starter[type=button]"ChristmasEvery meal and treat for the holidays, placed when you are ready. <day>"
+        span.lists-starter-title
+        span.lists-starter-blurb
+    li
+      button.btn.lists-starter[type=button]"PresentsWho to buy for and what, ticked off as you go. Hide it from anyone it wo"
         span.lists-starter-title
         span.lists-starter-blurb
 p.field-hint.lists-where[role=status]

@@ -1,4 +1,5 @@
-// js/views/planLists.js — 30 Nov 2026 v2
+// js/views/planLists.js — 30 Nov 2026 v3
+// v3: meals or things to tick off; a Presents starter; who can see each list.
 // v2: a way to the next seven days.
 // v1: Lists (revision 35). The notebook the plan starts from.
 //
@@ -11,8 +12,9 @@ import { el, field } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import {
-  loadLists, readListsNow, createList, listOrder, itemsOf, summaryOf, shortDay, longDay, STARTERS
+  loadLists, readListsNow, createList, listOrder, itemsOf, summaryOf, shortDay, longDay, STARTERS, visibilityWords
 } from '../data/planLists.js';
+import { getHousehold } from '../data/household.js';
 import { nextDate, OCCASIONS } from '../lib/occasions.js';
 
 const LIST_ROUTE = '#/plan-list';
@@ -46,8 +48,18 @@ export function render(mountEl) {
   const dateInput = el('input', { id: 'list-new-date', type: 'date' });
   const dateHint = el('p', { class: 'field-hint', id: 'list-new-date-hint', text: 'Only if it is for a day, like Christmas or a birthday.' });
   dateInput.setAttribute('aria-describedby', dateHint.id);
+  let kind = 'food';
+  const kindSet = el('fieldset', { class: 'list-slots' }, [el('legend', { text: 'What kind' })]);
+  for (const [value, text] of [['food', 'Meals, to put on days'], ['things', 'Things to tick off']]) {
+    const rid = `list-kind-${value}`;
+    const radio = el('input', { type: 'radio', name: 'list-kind', id: rid, value });
+    radio.checked = value === kind;
+    radio.addEventListener('change', () => { kind = value; });
+    kindSet.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text })]));
+  }
   form.append(
     field('New list', nameInput),
+    kindSet,
     field('Date (optional)', dateInput, dateHint),
     el('button', { type: 'submit', class: 'btn btn-primary', text: 'Start the list' })
   );
@@ -58,8 +70,9 @@ export function render(mountEl) {
   const where = el('p', { class: 'field-hint lists-where', role: 'status' });
   mountEl.appendChild(where);
 
-  async function start(title, occasion_date) {
-    const res = await createList({ title, occasion_date });
+  let members = [];
+  async function start(title, occasion_date, listKind = 'food') {
+    const res = await createList({ title, occasion_date, kind: listKind });
     if (destroyed) return;
     if (!res.ok) { showToast(res.error.message); announce(res.error.message); nameInput.focus(); return; }
     window.location.hash = `${LIST_HREF}${encodeURIComponent(res.data.id)}`;
@@ -69,7 +82,7 @@ export function render(mountEl) {
     event.preventDefault();
     const title = nameInput.value.trim();
     if (!title) { announce('Give the list a name first.'); nameInput.focus(); return; }
-    start(title, dateInput.value || null);
+    start(title, dateInput.value || null, kind);
   });
 
   function paint({ lists, items }, from) {
@@ -84,7 +97,7 @@ export function render(mountEl) {
           el('span', { class: 'lists-starter-title', text: starter.title }),
           el('span', { class: 'lists-starter-blurb', text: date ? `${starter.blurb} ${longDay(date)}.` : starter.blurb })
         ]);
-        btn.addEventListener('click', () => start(starter.title, date));
+        btn.addEventListener('click', () => start(starter.title, date, starter.kind || 'food'));
         ul.appendChild(el('li', {}, [btn]));
       }
       listsWrap.appendChild(ul);
@@ -96,7 +109,10 @@ export function render(mountEl) {
         const link = el('a', { class: 'hub-link', href: `${LIST_HREF}${encodeURIComponent(list.id)}` });
         const text = el('span', { class: 'hub-text' });
         text.appendChild(el('span', { class: 'hub-title', text: list.title }));
-        text.appendChild(el('span', { class: 'hub-blurb', text: [list.occasion_date ? shortDay(list.occasion_date) : '', summaryOf(mine)].filter(Boolean).join('. ') }));
+        const count = list.kind === 'things'
+          ? (mine.length ? `${mine.filter((i) => i.done).length} of ${mine.length} done` : 'Nothing written yet')
+          : summaryOf(mine);
+        text.appendChild(el('span', { class: 'hub-blurb', text: [list.occasion_date ? shortDay(list.occasion_date) : '', count, visibilityWords(list, members)].filter(Boolean).join('. ') }));
         link.append(text, el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
         ul.appendChild(el('li', { class: 'hub-item' }, [link]));
       }
@@ -106,8 +122,9 @@ export function render(mountEl) {
   }
 
   paint(readListsNow(), 'household');
-  loadLists().then((res) => {
+  Promise.all([loadLists(), getHousehold().catch(() => null)]).then(([res, household]) => {
     if (destroyed) return;
+    members = household && household.ok ? ((household.data && household.data.members) || []) : [];
     paint(res.data, res.data.from);
   });
 

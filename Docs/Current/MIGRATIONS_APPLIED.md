@@ -84,6 +84,7 @@ Status values are deliberately blunt:
 | 034_upkeep_month_week | APPLIED | 29 Nov 2026 | run against "Home OS" (screenshot 14:20), then VERIFY: two PASS (column exists; limited to 1 to 5). Which week of the month now syncs to the household |
 | 035_plan_lists | APPLIED | 30 Nov 2026 | run against "Home OS" (screenshot 10:02), then VERIFY (10:20): five PASS. Lists sync to the household |
 | 036_cooked_portions | APPLIED | 30 Nov 2026 | run against "Home OS" (screenshot 10:21), then VERIFY (10:22): three PASS. Cooked food in the pool syncs |
+| 037_household_lists | NOT YET RUN | — | written 30 Nov 2026. Until it runs, lists that are not for everyone stay on the phone that made them; ticks and trips stay on each phone |
 
 ## The honest caveat
 

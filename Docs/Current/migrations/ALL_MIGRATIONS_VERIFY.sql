@@ -101,7 +101,13 @@ with expected(step, kind, obj, detail) as (values
   ('035 lists', 'table', 'plan_list_items', null),
   ('035 lists', 'column', 'plan_list_items', 'placed_entry_id'),
   ('036 cooked', 'column', 'plan_list_items', 'kept'),
-  ('036 cooked', 'column', 'plan_list_items', 'use_by')
+  ('036 cooked', 'column', 'plan_list_items', 'use_by'),
+  ('037 household', 'column', 'plan_lists', 'visibility'),
+  ('037 household', 'column', 'plan_list_items', 'done'),
+  ('037 household', 'function', 'can_see_plan_list', null),
+  ('037 household', 'table', 'prep_done', null),
+  ('037 household', 'table', 'shop_trips', null),
+  ('037 household', 'table', 'shop_trip_moves', null)
 ),
 found as (
   select e.*,

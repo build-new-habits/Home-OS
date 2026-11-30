@@ -1,4 +1,8 @@
-// js/data/shopTrips.js — 30 Nov 2026 v2
+// js/data/shopTrips.js — 30 Nov 2026 v3
+// v3 (revision 37): trips and moves are shared with the household
+// (shop_trips, shop_trip_moves), so whoever goes on the top-up sees the
+// same split. The phone keeps a copy; a change made with no signal is
+// marked dirty and sent on the next pullTrips().
 // v2: placing fresh things on the later trip by themselves is Hearth's
 // (auto); on Free, trips are set and filled by hand.
 // v1: shopping trips (step 5 of the new planning).
@@ -24,11 +28,18 @@ import { planForList } from './listWindow.js';
 import { ingredientsForEntries } from './plannedIngredients.js';
 import { keepsFor, entryIso } from '../lib/prepAhead.js';
 import { addDays, daysFrom, shortDay } from './planLists.js';
+import { supabase } from '../supabaseClient.js';
+import { isOffline } from '../lib/net.js';
+
+const TRIPS = 'shop_trips';
+const MOVES = 'shop_trip_moves';
+let tablesMissing = false;
+const missing = (e) => Boolean(e) && (e.code === '42P01' || e.code === 'PGRST205' || /does not exist|schema cache/i.test(e.message || ''));
 
 const KEY = 'home-os-shop-trips';
 export const MAX_TRIPS = 2;
 
-function empty() { return { trips: [], moved: {}, declined: [] }; }
+function empty() { return { trips: [], moved: {}, declined: [], dirty: false }; }
 
 export function readTrips() {
   try {
@@ -46,12 +57,60 @@ export function liveTrips(state, todayIso) {
   return (state.trips || []).filter((t) => t.on >= todayIso).sort((a, b) => a.on.localeCompare(b.on)).slice(0, MAX_TRIPS);
 }
 
+/** Writes the phone's trips and moves to the household. True when sent. */
+async function pushTrips(state) {
+  if (tablesMissing || isOffline()) return false;
+  try {
+    let { error } = await supabase.from(TRIPS).delete().gte('position', 0);
+    if (!error && state.trips.length) {
+      ({ error } = await supabase.from(TRIPS).insert(state.trips.slice(0, MAX_TRIPS).map((t, i) => ({ position: i, on_date: t.on, label: t.label }))));
+    }
+    if (!error) ({ error } = await supabase.from(MOVES).delete().gte('trip', 0));
+    const moves = Object.entries(state.moved || {}).map(([food_id, trip]) => ({ food_id, trip }));
+    if (!error && moves.length) ({ error } = await supabase.from(MOVES).insert(moves));
+    if (error) { if (missing(error)) tablesMissing = true; return false; }
+    return true;
+  } catch { return false; }
+}
+
+async function save(state) {
+  state.dirty = true;
+  write(state);
+  if (await pushTrips(state)) { state.dirty = false; write(state); }
+  return state;
+}
+
+/**
+ * The household's trips, folded into the phone's. A change made here with
+ * no signal goes up first.
+ */
+export async function pullTrips() {
+  const state = readTrips();
+  if (tablesMissing || isOffline()) return state;
+  if (state.dirty) {
+    if (await pushTrips(state)) { state.dirty = false; write(state); }
+    return state;
+  }
+  try {
+    const [t, m] = await Promise.all([
+      supabase.from(TRIPS).select('position, on_date, label').order('position', { ascending: true }),
+      supabase.from(MOVES).select('food_id, trip')
+    ]);
+    if (t.error || m.error) { if (missing(t.error) || missing(m.error)) tablesMissing = true; return state; }
+    state.trips = (t.data || []).map((r) => ({ on: r.on_date, label: r.label }));
+    state.moved = Object.fromEntries((m.data || []).map((r) => [r.food_id, r.trip]));
+    write(state);
+  } catch { /* keep the phone's */ }
+  return state;
+}
+
 /** Sets the trips: a big shop and a top-up. Moves made by hand are kept. */
 export function setTrips(bigIso, topUpIso) {
   const state = readTrips();
   state.trips = [{ on: bigIso, label: 'Big shop' }];
   if (topUpIso && topUpIso > bigIso) state.trips.push({ on: topUpIso, label: 'Top-up' });
   write(state);
+  save(state);
   return state;
 }
 
@@ -61,6 +120,7 @@ export function clearTrips() {
   state.trips = [];
   state.moved = {};
   write(state);
+  save(state);
   return state;
 }
 
@@ -69,6 +129,7 @@ export function moveFoods(foodIds = [], to = 0) {
   const state = readTrips();
   for (const id of foodIds) state.moved[id] = to;
   write(state);
+  save(state);
   return state;
 }
 
