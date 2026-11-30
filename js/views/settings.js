@@ -24,7 +24,7 @@
 // v3: adds a Change password form under Account. Requested out-of-band
 // during the Phase 5 session; logged in PHASE5_HANDOFF.md.
 import { loadHearth, isHearth } from '../data/hearth.js';
-import { upsertSettings, exportAllData, downloadJson, signOutUser, changePassword, sendPasswordReset, effectiveTextSize } from '../data/settings.js';
+import { upsertSettings, exportAllData, downloadJson, signOutUser, changePassword, sendPasswordReset, effectiveTextSize, readLetters, writeLetters } from '../data/settings.js';
 import { announce } from '../lib/a11y.js';
 import { permissionState, requestPermission, describePermission, describeDelivery } from '../lib/notify.js';
 import { el } from '../lib/dom.js';
@@ -733,6 +733,19 @@ export function render(mountEl) {
     textHint.textContent = 'Makes every word in the app bigger. Your phone\'s own text size still works too.';
     textGroup.appendChild(textHint);
     lookSection.appendChild(textGroup);
+
+    // 30 Nov 2026: letters, kept on this phone.
+    const lettersGroup = buildToggleGroup({
+      legend: 'Letters',
+      options: [{ value: 'standard', label: 'Standard' }, { value: 'easier', label: 'Easier to read' }],
+      current: readLetters(),
+      onChange: (value) => { writeLetters(value); announce('Letters updated'); renderBody(); }
+    });
+    const lettersHint = document.createElement('p');
+    lettersHint.className = 'field-hint';
+    lettersHint.textContent = 'Easier to read uses Atkinson Hyperlegible, drawn so that letters like I, l and 1 never look alike. Kept on this phone.';
+    lettersGroup.appendChild(lettersHint);
+    lookSection.appendChild(lettersGroup);
 
     lookSection.appendChild(buildToggleGroup({
       legend: 'Theme',

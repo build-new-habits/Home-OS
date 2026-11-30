@@ -50,6 +50,20 @@ const DEFAULT_SETTINGS = {
 
 // ---- Text size (revision 33) -------------------------------------------
 export const TEXT_SIZES = ['standard', 'large', 'largest'];
+
+// ---- Letters (30 Nov 2026, brand type) ------------------------------------
+// Inter by default; Atkinson Hyperlegible, drawn for low-vision readers, for
+// anyone who reads it more easily. Kept on this phone, like a font choice
+// should be: it is about the eyes reading, not the household.
+export const LETTERS = ['standard', 'easier'];
+const LETTERS_KEY = 'home-os-letters';
+export function readLetters() {
+  try { const v = localStorage.getItem(LETTERS_KEY); return LETTERS.includes(v) ? v : 'standard'; } catch { return 'standard'; }
+}
+export function writeLetters(value) {
+  try { if (LETTERS.includes(value)) localStorage.setItem(LETTERS_KEY, value); } catch { /* private mode */ }
+  try { document.documentElement.setAttribute('data-letters', LETTERS.includes(value) ? value : 'standard'); } catch { /* no document */ }
+}
 const TEXT_SIZE_KEY = 'home-os-text-size';
 
 /** The text size kept on this phone, or null. Never throws. */

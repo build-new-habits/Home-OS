@@ -69,6 +69,7 @@
 // screen comes back into view and every 20 seconds while it is showing,
 // which is fast enough for two people in two aisles.
 
+import { pageHead } from '../components/pageHead.js';
 import { el, field } from '../lib/dom.js';
 import { openDetailSheet } from '../components/detailSheet.js';
 import { setShopper, pullTrips, readTrips, liveTrips, setTrips, clearTrips, moveFoods, declineFresh, wasDeclined, firstNeeds, freshFlags, topUpDay, tripOf, foodWords, needWords } from '../data/shopTrips.js';
@@ -178,14 +179,16 @@ export function render(mountEl) {
   // already lives. Read once per load.
   let stockByFood = new Map();
 
-  const header = el('header', { class: 'shop-header' });
-  header.appendChild(el('h1', { class: 'shop-title', text: 'Shopping' }));
+  // 30 Nov 2026 (quality review, wave 2): the shared head, warm on Hearth.
   const summary = el('p', { class: 'shop-summary', text: 'Loading the list…' });
-  header.appendChild(summary);
   const progress = el('div', { class: 'shop-progress', 'aria-hidden': 'true' });
   const progressFill = el('span', { class: 'shop-progress-fill' });
   progress.appendChild(progressFill);
-  header.appendChild(progress);
+  const head = pageHead({ title: 'Shop', extra: el('div', { class: 'shop-head-extra' }, [summary, progress]) });
+  head.h1.classList.add('shop-title');
+  mountEl.appendChild(head.element);
+  loadHearth().catch(() => null).then(() => head.setHearth(isHearth()));
+  const header = el('div', { class: 'shop-header' });
 
   // ---- Phase 35: how the list is arranged --------------------------------
   // A two-option radio group, labelled, remembered on this phone. Changing

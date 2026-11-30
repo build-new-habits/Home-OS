@@ -893,15 +893,19 @@ const { KITCHEN_PAGES } = await import(pathToFileURL(path.join(REPO, 'js/navConf
 const { routes: allRoutes } = await import(pathToFileURL(path.join(REPO, 'js/routes.js')).href);
 const realPaths = new Set(allRoutes.map((r) => r.path));
 
-const kitLinks = [...kitMount.querySelectorAll('.hub-link')];
+// 30 Nov 2026: the hub is built from the shared rows (components/pageHead.js).
+const kitLinks = [...kitMount.querySelectorAll('.row-group:not(.is-hearth) .row-link')];
 check('kitchen: the hub links to every kitchen page',
   kitLinks.length === KITCHEN_PAGES.length,
   `${kitLinks.length} links for ${KITCHEN_PAGES.length} pages`);
 check('kitchen: every link points at a route that exists',
   kitLinks.every((a) => realPaths.has((a.getAttribute('href') || '').replace(/^#\//, ''))),
   kitLinks.map((a) => a.getAttribute('href')).join(' '));
-check('kitchen: shopping comes first — it is what you open in a shop',
-  (kitLinks[0] || {}).getAttribute && kitLinks[0].getAttribute('href') === '#/shopping');
+// 30 Nov 2026: the shopping list is its own tab (Shop); Kitchen is recipes
+// and what's in, so it leads with your own meals.
+check('kitchen: your own meals come first',
+  (kitLinks[0] || {}).getAttribute && kitLinks[0].getAttribute('href') === '#/meals-home');
+check('kitchen: no duplicate of the Shop tab', !kitLinks.some((a) => a.getAttribute('href') === '#/shopping'));
 check('kitchen: every link has an accessible name',
   kitLinks.every((a) => (a.getAttribute('aria-label') || a.textContent.trim()).length > 0));
 check('kitchen: exactly one h1', kitMount.querySelectorAll('h1').length === 1);

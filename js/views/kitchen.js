@@ -1,198 +1,130 @@
-// js/views/kitchen.js — 28 Nov 2026 v5
+// js/views/kitchen.js — 30 Nov 2026 v6
+// v6 (quality review, wave 2): rebuilt from the approved canvas, "Home: a
+// calmer design, Free and Hearth". Kitchen is recipes and what's in:
+//   • the shared head (components/pageHead.js), warm on Hearth;
+//   • Tonight: tonight's dinner as one card, with its photo when it has one;
+//   • one group of rows: Your meals, Community library, What can I make?,
+//     Pantry, each carrying the fact that is usually the reason to open it;
+//   • on Hearth, a second small group: Menus.
+// The shopping list is its own tab; lists, the week and future plans are on
+// Plan. Nothing here is a form or a wall of buttons.
 // v5: the Meals card opens the Meals hub (meals-home); Kitchen is in the bar.
-// v2: the shopping card carries a real count now the list exists.
-// Meals, pantry and shopping behind one entry.
-//
-// These three are not peers the way exercises, weight and water are. They
-// are one pipeline: plan a week, diff it against the cupboards, buy the
-// difference, stock the cupboards, cook. They already cross-reference each
-// other constantly, so three separate bottom-bar slots was describing the
-// implementation rather than the job.
-//
-// ---- A hub of three links is worse than three links ----
-// It costs a tap and returns nothing. So each card carries the fact that
-// was usually the REASON for opening the page: how much is still to buy,
-// what is on tonight, what is worth using up. If a card cannot say
-// anything useful it says so plainly rather than showing a hopeful blank.
 //
 // ---- Counts must never be guessed ----
 // A number here that turns out to be wrong is worse than no number: it gets
-// trusted at exactly the moment it matters, standing in a shop. Where the
-// data is not there yet — the shopping list is still a Phase 7 stub — the
-// card says what it is for and offers no count at all.
+// trusted at exactly the moment it matters. A row that cannot say anything
+// useful says what it is for, and offers no count.
 
-import { KITCHEN_PAGES } from '../navConfig.js';
+import { KITCHEN_PAGES, KITCHEN_HEARTH_PAGES } from '../navConfig.js';
 import { listPlan, DAYS } from '../data/mealPlan.js';
 import { listMeals } from '../data/meals.js';
-import { listStock, useSoon, needsAmount } from '../data/pantry.js';
-import { listItems as listShoppingItems } from '../data/shopping.js';
+import { listStock, useSoonFresh, needsAmount } from '../data/pantry.js';
+import { loadHearth, isHearth } from '../data/hearth.js';
+import { loadImages } from '../data/recipeImages.js';
+import { recipePhoto } from '../components/recipePhoto.js';
+import { pageHead, rowGroup, linkRow } from '../components/pageHead.js';
 import { icon } from '../lib/icons.js';
-
 import { el } from '../lib/dom.js';
-import { SLOTS } from '../data/mealPlan.js';
+
 /** Monday-first index of today, matching mealPlan.DAYS. */
 function todayDayIndex() {
   const day = new Date().getDay(); // 0 = Sunday
   return day === 0 ? 6 : day - 1;
 }
 
+const ICON_FOR = { 'meals-home': 'meal', library: 'search', tonight: 'timer', pantry: 'pantry', menus: 'meal' };
+
+/** The recipe address for a planned entry's meal, or null. Pure. */
+export function tonightHref(entry, meal) {
+  if (!entry || !meal) return null;
+  return meal.library_ref
+    ? `#/recipe?r=${encodeURIComponent(meal.library_ref)}&e=${encodeURIComponent(entry.id)}`
+    : `#/recipe?m=${encodeURIComponent(meal.id)}&e=${encodeURIComponent(entry.id)}`;
+}
+
 export function render(mountEl) {
-  const controller = new AbortController();
   let destroyed = false;
 
-  mountEl.appendChild(el('h1', { text: 'Kitchen' }));
-  mountEl.appendChild(el('p', {
-    class: 'field-hint',
-    text: 'Plan a week, check the cupboards, buy the difference.'
-  }));
+  const head = pageHead({ title: 'Kitchen', sub: 'Recipes and what’s in' });
+  mountEl.appendChild(head.element);
 
-  // ---- Today's meals, across the top ---------------------------------
-  // The Kitchen was six doors and nothing else, so the commonest question —
-  // what am I eating today — took two taps and a scroll. This answers it
-  // before you have decided where to go.
-  //
-  // It is a link, not a card with links inside it: one target, the whole
-  // thing, which is easier to hit than four small rows and behaves properly
-  // with a keyboard.
-  const todayCard = el('a', { class: 'today-meals', href: '#/plan-today' });
-  const todayHead = el('span', { class: 'today-meals-head' });
-  todayHead.appendChild(el('span', { class: 'today-meals-title', text: "Today's meals" }));
-  todayHead.appendChild(el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
-  todayCard.appendChild(todayHead);
-  const todayRows = el('span', { class: 'today-meals-rows' });
-  todayCard.appendChild(todayRows);
-  mountEl.appendChild(todayCard);
+  const tonightWrap = el('div');
+  mountEl.appendChild(tonightWrap);
 
-  const list = el('ul', { class: 'hub-list hub-grid' });
-  const cards = new Map();
-
+  const main = rowGroup();
+  const rows = new Map();
   for (const page of KITCHEN_PAGES) {
-    const item = el('li', { class: 'hub-item' });
-    const link = el('a', { class: 'hub-link', href: `#/${page.path}` });
-    const mark = icon(page.path === 'meal-plan' ? 'plan' : page.path, { size: 24 });
-    if (mark) link.appendChild(mark);
-
-    const text = el('span', { class: 'hub-text' });
-    text.appendChild(el('span', { class: 'hub-title', text: page.title }));
-    text.appendChild(el('span', { class: 'hub-blurb', text: page.blurb }));
-    const status = el('span', { class: 'hub-status' });
-    text.appendChild(status);
-    cards.set(page.path, { status, link, title: page.title });
-    link.append(text, el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
-    item.appendChild(link);
-    list.appendChild(item);
+    const r = linkRow({ href: `#/${page.path}`, title: page.title, sub: page.blurb, iconEl: icon(ICON_FOR[page.path] || 'meal', { size: 22 }) });
+    rows.set(page.path, r);
+    main.list.appendChild(r.element);
   }
-  mountEl.appendChild(list);
+  mountEl.appendChild(main.element);
 
-  /** The status goes into the accessible name too, or a screen reader
-   *  reading links out of context never hears it. */
-  function setStatus(path, text) {
-    const card = cards.get(path);
-    if (!card || !text) return;
-    card.status.textContent = text;
-    card.link.setAttribute('aria-label', `${card.title}. ${text}`);
+  const hearthGroup = rowGroup({ heading: 'From Hearth', hearth: true });
+  for (const page of KITCHEN_HEARTH_PAGES) {
+    hearthGroup.list.appendChild(linkRow({ href: `#/${page.path}`, title: page.title, sub: page.blurb, iconEl: icon(ICON_FOR[page.path] || 'meal', { size: 22 }) }).element);
   }
+  hearthGroup.element.hidden = true;
+  mountEl.appendChild(hearthGroup.element);
 
-  /**
-   * Every slot today, named. Empty slots are shown rather than hidden:
-   * "Lunch — nothing planned" is the line that makes you plan a lunch, and
-   * a card that silently omits it just looks like a shorter day.
-   */
-  function renderToday(entries, meals, today) {
-    todayRows.replaceChildren();
-    let any = false;
-    for (const slot of SLOTS) {
-      const here = (entries || []).filter((e) =>
-        e.day_of_week === today.value && e.slot === slot.value);
-      const row = el('span', { class: 'today-meals-row' });
-      row.appendChild(el('span', { class: 'today-meals-slot', text: slot.label }));
-      if (here.length === 0) {
-        row.appendChild(el('span', { class: 'today-meals-none', text: 'Nothing planned' }));
-      } else {
-        any = true;
-        const names = here
-          .map((e) => (meals.get(e.meal_id) || {}).name || 'A meal')
-          .join(', ');
-        row.appendChild(el('span', { class: 'today-meals-name', text: names }));
-      }
-      todayRows.appendChild(row);
-    }
-    todayCard.setAttribute('aria-label', any
-      ? `Today's meals. ${today.label}.`
-      : `Today's meals. Nothing planned for ${today.label} yet.`);
-  }
+  const setSub = (path, text) => { const r = rows.get(path); if (r && text) r.setSub(text); };
 
-  async function loadMeals() {
+  async function loadTonight() {
     const [planResult, mealResult] = await Promise.all([listPlan(), listMeals()]);
-    if (destroyed) return;
-    if (!mealResult.ok) return;
+    if (destroyed || !mealResult.ok) return;
     const meals = new Map((mealResult.data || []).map((m) => [m.id, m]));
-
-    if (!planResult.ok || (planResult.data || []).length === 0) {
-      setStatus('meals-home', meals.size === 0
-        ? 'No recipes yet'
-        : `${meals.size} recipe${meals.size === 1 ? '' : 's'}, nothing planned this week`);
-      return;
-    }
-
-    const entries = planResult.data;
+    const own = (mealResult.data || []).filter((m) => !m.library_ref).length;
+    setSub('meals-home', own ? `${own} recipe${own === 1 ? '' : 's'} of your own` : 'Add your own, or choose from the library');
     const today = DAYS[todayDayIndex()];
-    renderToday(entries, meals, today);
-    const tonight = entries.find((entry) =>
-      entry.day_of_week === today.value && entry.slot === 'dinner');
-
-    // Days with anything planned at all, so "unplanned" means genuinely
-    // empty rather than missing one slot.
-    const plannedDays = new Set(entries.map((entry) => entry.day_of_week)).size;
-    const bits = [];
-    if (tonight) {
-      const meal = meals.get(tonight.meal_id);
-      bits.push(`Tonight: ${meal ? meal.name : 'planned'}`);
+    const entry = planResult.ok ? (planResult.data || []).find((e) => e.day_of_week === today.value && e.slot === 'dinner') : null;
+    const meal = entry ? (entry.meals || meals.get(entry.meal_id)) : null;
+    tonightWrap.replaceChildren();
+    if (!entry || !meal) return;
+    const href = tonightHref(entry, meal);
+    const card = el(href ? 'a' : 'div', { class: 'kitchen-tonight', ...(href ? { href } : {}) });
+    const words = el('span', { class: 'kitchen-tonight-words' }, [
+      el('span', { class: 'kitchen-tonight-label', text: 'Tonight' }),
+      el('span', { class: 'kitchen-tonight-name', text: meal.name || 'Dinner' })
+    ]);
+    if (meal.prep_minutes || meal.cook_minutes) {
+      const mins = (Number(meal.prep_minutes) || 0) + (Number(meal.cook_minutes) || 0);
+      if (mins) words.appendChild(el('span', { class: 'kitchen-tonight-sub', text: `${mins} min` }));
     }
-    bits.push(`${plannedDays} of 7 days planned`);
-    setStatus('meals-home', bits.join(' · '));
+    card.appendChild(el('span', { class: 'kitchen-tonight-text' }, [words, ...(href ? [el('span', { class: 'row-chev', 'aria-hidden': 'true', text: '›' })] : [])]));
+    tonightWrap.appendChild(card);
+    if (meal.library_ref) {
+      loadImages().then((images) => {
+        const image = images.get(meal.library_ref);
+        if (!image || destroyed) return;
+        card.prepend(recipePhoto({ default_slot: 'dinner' }, image, 'hero'));
+      }).catch(() => {});
+    }
   }
 
   async function loadPantry() {
     const result = await listStock();
     if (destroyed || !result.ok) return;
-    const rows = result.data || [];
-    if (rows.length === 0) {
-      setStatus('pantry', 'Nothing captured yet');
-      return;
-    }
-    const bits = [`${rows.length} item${rows.length === 1 ? '' : 's'}`];
-    const soon = useSoon(rows).length;
-    if (soon > 0) bits.push(`${soon} worth using up`);
-    const missing = needsAmount(rows).length;
+    const stock = result.data || [];
+    if (!stock.length) { setSub('pantry', 'Nothing in it yet'); return; }
+    const bits = [`${stock.length} thing${stock.length === 1 ? '' : 's'}`];
+    const soon = useSoonFresh(stock).length;
+    if (soon) bits.push(`${soon} to use soon`);
+    const missing = needsAmount(stock).length;
     // Stated because it silently breaks the shortfall: no amount reads as
     // "you have none", and the shopping list would rebuy the lot.
-    if (missing > 0) bits.push(`${missing} still needs an amount`);
-    setStatus('pantry', bits.join(' · '));
+    if (missing) bits.push(`${missing} need${missing === 1 ? 's' : ''} an amount`);
+    setSub('pantry', bits.join(' · '));
   }
 
-  async function loadShopping() {
-    const result = await listShoppingItems();
-    if (destroyed || !result.ok) return;
-    const rows = result.data || [];
-    if (rows.length === 0) {
-      setStatus('shopping', 'Nothing on the list');
-      return;
-    }
-    const outstanding = rows.filter((row) => row.status === 'needed').length;
-    setStatus('shopping', outstanding === 0
-      ? `${rows.length} item${rows.length === 1 ? '' : 's'}, all got`
-      : `${outstanding} still to get`);
-  }
-
-  Promise.allSettled([loadShopping(), loadMeals(), loadPantry()]).then((results) => {
-    for (const result of results) {
-      if (result.status === 'rejected') console.error('Kitchen summary failed:', result.reason);
-    }
+  loadHearth().catch(() => null).then(() => {
+    if (destroyed) return;
+    head.setHearth(isHearth());
+    hearthGroup.element.hidden = !isHearth();
   });
 
-  return () => {
-    destroyed = true;
-    controller.abort();
-  };
+  Promise.allSettled([loadTonight(), loadPantry()]).then((results) => {
+    for (const r of results) if (r.status === 'rejected') console.error('Kitchen summary failed:', r.reason);
+  });
+
+  return () => { destroyed = true; };
 }

@@ -441,6 +441,7 @@ export function render(mountEl) {
         add('The whole week, with what is not on a day', () => { api.close(); navigate('plan-days'); });
         add('See as a grid, with nutrition', () => { api.close(); (window.location.hash = '#/plan-this-week?week=this'); });
         add('Weeks ahead', () => { api.close(); if (hearth()) navigate('plan-next-week'); else showHearthCard('planAhead'); }, hearth() ? '' : 'Hearth');
+        add('Future plans: Christmas, ideas with no date', () => { api.close(); navigate('plan-future'); });
         body.appendChild(ul);
       }
     });

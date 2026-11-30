@@ -1,65 +1,70 @@
-h1"Kitchen"
-p.field-hint
-a.today-meals"Today's meals›"
-  span.today-meals-head
-    span.today-meals-title
-    span.hub-chevron
-  span.today-meals-rows
-ul.hub-grid.hub-list
-  li.hub-item
-    a.hub-link"Shopping listWhat you still need to buy.Nothing on the list›"
-      svg.icon.icon-shopping
-        g
-          path
-          path
-      span.hub-text
-        span.hub-title
-        span.hub-blurb
-        span.hub-status
-      span.hub-chevron
-  li.hub-item
-    a.hub-link"What can I make?Meals from what is already in the house.›"
-      span.hub-text
-        span.hub-title
-        span.hub-blurb
-        span.hub-status
-      span.hub-chevron
-  li.hub-item
-    a.hub-link"ListsWrite down what you fancy, then put it on days.›"
-      span.hub-text
-        span.hub-title
-        span.hub-blurb
-        span.hub-status
-      span.hub-chevron
-  li.hub-item
-    a.hub-link"MealsYour recipes, and help choosing one.No recipes yet›"
-      span.hub-text
-        span.hub-title
-        span.hub-blurb
-        span.hub-status
-      span.hub-chevron
-  li.hub-item
-    a.hub-link"Community libraryRecipes that come with the app, ready to cook.›"
-      span.hub-text
-        span.hub-title
-        span.hub-blurb
-        span.hub-status
-      span.hub-chevron
-  li.hub-item
-    a.hub-link"PantryWhat is in your cupboards.Nothing captured yet›"
-      svg.icon.icon-pantry
-        g
-          rect
-          path
-      span.hub-text
-        span.hub-title
-        span.hub-blurb
-        span.hub-status
-      span.hub-chevron
-  li.hub-item
-    a.hub-link"Future plansWeeks ahead, Christmas, and ideas with no date yet.›"
-      span.hub-text
-        span.hub-title
-        span.hub-blurb
-        span.hub-status
-      span.hub-chevron
+header.is-hearth.page-head
+  div.page-head-row
+    div
+      h1.page-head-title"Kitchen"
+      p.page-head-sub
+        span.page-head-badge
+          svg
+            path
+        span
+div
+section.row-group
+  ul.row-group-list
+    li
+      a.row-link"Your mealsAdd your own, or choose from the library›"
+        span.row-icon
+          svg.icon.icon-meal
+            g
+              path
+              path
+        span.row-text
+          span.row-title
+          span.row-sub
+        span.row-chev
+    li
+      a.row-link"Community libraryRecipes that come with the app, ready to cook.›"
+        span.row-icon
+          svg.icon.icon-search
+            g
+              circle
+              path
+        span.row-text
+          span.row-title
+          span.row-sub
+        span.row-chev
+    li
+      a.row-link"What can I make?Meals from what is already in the house.›"
+        span.row-icon
+          svg.icon.icon-timer
+            g
+              circle
+              path
+        span.row-text
+          span.row-title
+          span.row-sub
+        span.row-chev
+    li
+      a.row-link"PantryNothing in it yet›"
+        span.row-icon
+          svg.icon.icon-pantry
+            g
+              rect
+              path
+        span.row-text
+          span.row-title
+          span.row-sub
+        span.row-chev
+section.is-hearth.row-group
+  h2.row-group-h"From Hearth"
+  ul.row-group-list
+    li
+      a.row-link"MenusChristmas, <day> lunch, a birthday: whole menus, drinks included.›"
+        span.row-icon
+          svg.icon.icon-meal
+            g
+              path
+              path
+        span.row-text
+          span.row-title
+          span.row-sub
+        span.row-chev

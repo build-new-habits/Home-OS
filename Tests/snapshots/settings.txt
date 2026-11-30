@@ -52,6 +52,12 @@ div
         button.toggle-option[type=button][aria-pressed=false]"Largest"
       p.field-hint
     fieldset
+      legend"Letters"
+      div.toggle-group[role=group]
+        button.toggle-option[type=button][aria-pressed=true]"Standard"
+        button.toggle-option[type=button][aria-pressed=false]"Easier to read"
+      p.field-hint
+    fieldset
       legend"Theme"
       div.toggle-group[role=group]
         button.toggle-option[type=button][aria-pressed=true]"Default"
