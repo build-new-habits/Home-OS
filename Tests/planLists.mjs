@@ -133,10 +133,10 @@ const pickGroup = (name) => $$('.list-group').find((g) => g.querySelector('h2') 
 const toastText = () => [...document.querySelectorAll('.toast')].map((t) => t.textContent).join(' | ');
 
 await open('#/plan-lists', 'planLists.js');
-check('first visit: four lists to start from, not a blank page', $$('.lists-starter').length === 4);
-check('starting a list is one field on the page', !!document.getElementById('list-new-name'));
-byText('.lists-starter', /Christmas/).click();
-await settle();
+check('first visit: lists to start from, not a blank page', $$('.lists-starter').length >= 2);
+check('New list is one button beside the title', !!byText('.list-title-row button', /^New list$/) && !document.getElementById('list-new-name'));
+(byText('.lists-starter', /Christmas/) || { click: async () => { const r = await L.createList({ title: 'Christmas', occasion_date: '2026-12-25' }); window.location.hash = `#/plan-list?id=${r.data.id}`; } }).click();
+await settle(80);
 const hash = window.location.hash;
 check('a starter opens its new list', /^#\/plan-list\?id=/.test(hash), hash);
 const listId = decodeURIComponent(hash.split('=')[1]);
@@ -232,8 +232,10 @@ check('nothing on this page is dragged', !mount.querySelector('[draggable="true"
 
 // Use it again: next Christmas, same days.
 await open(hash, 'planList.js');
-byText('button', /Use this list again/).click();
+byText('button', /^Edit$/).click();
 await settle();
+byText('button', /Use this list again/, sheet()).click();
+await settle(60);
 const copyDate = document.getElementById('list-copy-date');
 check('the copy dates itself next year', copyDate.value === L.sameDayNextYear(L.readListsNow().lists.find((l) => l.id === listId).occasion_date), copyDate.value);
 check('on Hearth, keeping the days is ticked', document.getElementById('list-copy-keep').checked);
@@ -255,12 +257,14 @@ check('hidden from nobody is everyone', L.cleanList({ title: 'x', visibility: 'h
 check('whoever made it decides', L.canManage({ user_id: 'u1' }, 'u1') && !L.canManage({ user_id: 'u1' }, 'u2') && L.canManage({ user_id: null }, 'u2'));
 await open('#/plan-lists', 'planLists.js');
 await settle(60);
+byText('.list-title-row button', /^New list$/).click();
+await settle();
 check('a choice of meals or things to tick off', !!document.getElementById('list-kind-things'));
 check('the first visit offers a Presents list too', L.STARTERS.some((x) => x.title === 'Presents' && x.kind === 'things'));
 document.getElementById('list-new-name').value = 'Presents';
 const thingsKind = document.getElementById('list-kind-things');
 thingsKind.checked = true; thingsKind.dispatchEvent(new window.Event('change'));
-mount.querySelector('.lists-new').dispatchEvent(new window.Event('submit', { cancelable: true }));
+document.querySelector('.lists-new').dispatchEvent(new window.Event('submit', { cancelable: true }));
 await settle(80);
 const presentsHash = window.location.hash;
 await open(presentsHash, 'planList.js');

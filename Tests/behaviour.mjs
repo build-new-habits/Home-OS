@@ -538,6 +538,18 @@ eq('only soon and past appear in the use-up list', soonList.length, 2);
 eq('most urgent first', soonList[0].row.id, 'c');
 check('an unknown row is NOT listed as needing using up',
   !soonList.some((e) => e.row.id === 'd'));
+// 30 Nov 2026: Today mentions fresh food only, and goes quiet a few days
+// after the date (Graeme: flour "use by 31 October", an avocado "46 days ago").
+{
+  const { useSoonFresh } = await import(pathToFileURL(path.join(REPO, 'js/data/pantry.js')).href);
+  const fresh = useSoonFresh([
+    { id: 'b', last_restocked: '2026-08-18', shelf_life_days: 5 },
+    { id: 'c', last_restocked: '2026-08-10', shelf_life_days: 5 },
+    { id: 'flour', use_by: '2026-08-01', shelf_life_days: 365 },
+    { id: 'tofu', last_restocked: '2026-05-01', shelf_life_days: 60 }
+  ], '2026-08-21');
+  eq('Today: fresh food near its date', fresh.map((e) => e.row.id).join(','), 'b');
+}
 
 eq('fresh food gets a short default shelf life', defaultShelfLife('food_fresh'), 5);
 eq('cupboard food gets a long one', defaultShelfLife('food_ambient'), 365);

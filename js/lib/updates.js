@@ -18,7 +18,20 @@ const QUIET_MS = 20000;
 const startedAt = Date.now();
 let interacted = false;
 
+// 30 Nov 2026 (quality review): say when the app has just updated, once, so
+// nobody tests an old version thinking it is the new one.
+const UPDATED_KEY = 'home-os-just-updated';
+function markUpdated() { try { sessionStorage.setItem(UPDATED_KEY, '1'); } catch { /* fine */ } }
+function sayIfUpdated() {
+  try {
+    if (sessionStorage.getItem(UPDATED_KEY) !== '1') return;
+    sessionStorage.removeItem(UPDATED_KEY);
+  } catch { return; }
+  setTimeout(() => showToast('Updated to the latest version.'), 600);
+}
+
 export function watchForUpdates() {
+  sayIfUpdated();
   if (!('serviceWorker' in navigator)) return;
   const hadController = Boolean(navigator.serviceWorker.controller);
   ['pointerdown', 'keydown'].forEach((type) => window.addEventListener(type, () => { interacted = true; }, { once: true, capture: true }));
@@ -35,12 +48,13 @@ export function watchForUpdates() {
     if (!hadController || reloading) return;
     if (!interacted && Date.now() - startedAt < QUIET_MS) {
       reloading = true;
+      markUpdated();
       window.location.reload();
       return;
     }
     showToast('A new version of the app is ready.', {
       duration: 60000,
-      undo: () => { reloading = true; window.location.reload(); },
+      undo: () => { reloading = true; markUpdated(); window.location.reload(); },
       undoLabel: 'Reload'
     });
   });

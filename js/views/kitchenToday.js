@@ -1,4 +1,11 @@
-// js/views/kitchenToday.js — 30 Nov 2026 v21
+// js/views/kitchenToday.js — 30 Nov 2026 v22
+// v22 (quality review, wave 1): Today fits in about two phone screens.
+// Kept: the next meal, the day's jobs (Hearth), the rest of today, tomorrow,
+// and three one-line rows (use soon, things to buy, Upkeep). Gone from here:
+// What can I make (Kitchen has it), Drinks (on the grid), the nutrition
+// bars (Hearth: one row to the day's figures on the grid), the "foods now
+// have their nutrition" housekeeping note, and Everything else (Settings is
+// the gear beside the date; Kitchen is in the bar).
 // v21 (Graeme, 30 Nov 2026: "I don't need two macro counts ... We are not
 // calorie counting for weight loss here"): no Eaten ticks and no "Eaten so
 // far today". One nutrition panel, for the day as planned. We cooked it
@@ -67,23 +74,20 @@ import { openSpareSheet } from '../components/spareSheet.js';
 import { openLeftoverSheet } from '../components/leftoverSheet.js';
 import { nextWeekStart, thisWeekStart } from '../lib/weeks.js';
 import { listDrinks, drinkNutritionItems } from '../data/drinks.js';
-import { drinksQuickAdd } from '../components/drinksQuickAdd.js';
 import { everydayName } from '../lib/foodNames.js';
 import { loadImages } from '../data/recipeImages.js';
 import { recipePhoto } from '../components/recipePhoto.js';
 import { groupByMeal, computeMacros } from '../data/meals.js';
 import { ingredientsForEntries } from '../data/plannedIngredients.js';
 import { dayNutrition } from '../data/nutrition.js';
-import { listStock, useSoon, describeFreshness } from '../data/pantry.js';
+import { listStock, useSoonFresh } from '../data/pantry.js';
 import { describeDepletion } from '../data/restock.js';
 import { openDetailSheet } from '../components/detailSheet.js';
 import { showToast } from '../components/toast.js';
 import { announce } from '../lib/a11y.js';
 import { listItems as listShoppingItems } from '../data/shopping.js';
 import { mealGlyph, mealIcon, MEAL_SLOTS } from '../components/mealGlyph.js';
-import { nutritionBars } from '../components/nutritionBars.js';
-import { openItemSheet } from '../components/itemSheet.js';
-import { dashboardLinks, FIRST_RUN_ACTION } from '../navConfig.js';
+import { FIRST_RUN_ACTION } from '../navConfig.js';
 import { getState } from '../lib/store.js';
 import { loadUpkeep } from '../data/upkeep.js';
 import { planDay } from '../lib/choreCoach.js';
@@ -98,7 +102,6 @@ import { shortDay } from '../data/planLists.js';
 import { prepList } from '../components/prepList.js';
 
 const DAY_VALUES = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-const TONIGHT_ROUTE = '#/tonight';
 
 /**
  * Which meal is "next" at this time of day. Fixed boundaries rather than a
@@ -154,6 +157,9 @@ export function render(mountEl) {
     class: 'today-date',
     text: now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
   }));
+  const gear = el('a', { class: 'today-settings', href: '#/settings', 'aria-label': 'Settings' });
+  gear.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+  header.appendChild(gear);
   mountEl.appendChild(header);
 
   // First run, offered not forced (Phase 27).
@@ -177,9 +183,10 @@ export function render(mountEl) {
     if (!now.length) return;
     prepSection.replaceChildren(
       el('h2', { id: 'today-prep-h', text: 'Before your meals' }),
-      prepList(now, { todayIso: today, idPrefix: 'today-prep', headingLevel: 3 }),
-      el('a', { class: 'card-link', href: '#/plan-days', text: 'The next seven days' })
+      prepList(now, { todayIso: today, idPrefix: 'today-prep', headingLevel: 3 })
     );
+    const dup = prepSection.querySelector('.prep-day');
+    if (dup) dup.remove();
     prepSection.hidden = false;
   });
 
@@ -187,8 +194,7 @@ export function render(mountEl) {
   // Nutrition filled in by itself (4 Oct 2026, data/nutritionRepair.js):
   // said once, with a way to see and change what was done.
   const fixesNote = el('p', { class: 'today-fixes' });
-  fixesNote.hidden = true;
-  mountEl.appendChild(fixesNote);
+  fixesNote.hidden = true; // v22: housekeeping is not Today's business; the note lives on Kitchen's nutrition fixes page.
   function paintFixesNote() {
     const n = unseenFixes();
     fixesNote.hidden = n === 0;
@@ -197,9 +203,6 @@ export function render(mountEl) {
   }
   paintFixesNote();
 
-  const tonightLink = el('p', { class: 'today-tonight' });
-  tonightLink.appendChild(el('a', { class: 'btn btn-block', href: TONIGHT_ROUTE, text: 'What can I make with what I have?' }));
-  mountEl.appendChild(tonightLink);
 
   const restSection = el('section', { class: 'today-section', 'aria-labelledby': 'today-rest-h' });
   const restHead = el('div', { class: 'today-section-head' });
@@ -211,13 +214,6 @@ export function render(mountEl) {
   mountEl.appendChild(restSection);
 
   // Drinks today (4 Oct 2026): a tap per drink, nothing to plan.
-  const drinksSection = el('section', { class: 'today-section', 'aria-labelledby': 'today-drinks-h' });
-  drinksSection.appendChild(el('h2', { id: 'today-drinks-h', text: 'Drinks today' }));
-  drinksSection.appendChild(drinksQuickAdd({
-    weekStart: thisWeekStart(), day: dayValue, signal: controller.signal, compact: true,
-    onChange: () => paintNutrition()
-  }));
-  mountEl.appendChild(drinksSection);
 
   // Tomorrow (4 Oct 2026): what is planned, and anything to take out of
   // the freezer tonight. Seeing tomorrow's dinner the night before is when
@@ -232,11 +228,13 @@ export function render(mountEl) {
   const nutritionWrap = el('div');
   mountEl.appendChild(nutritionWrap);
 
-  const soonSection = el('section', { class: 'today-section', 'aria-labelledby': 'today-soon-h' });
+  // v22: one row, only when fresh food is near its date (data/pantry.js useSoon).
+  const soonSection = el('a', { class: 'today-shop today-soon-row', href: '#/pantry-use-soon' });
   soonSection.hidden = true;
-  soonSection.appendChild(el('h2', { id: 'today-soon-h', text: 'Use soon' }));
-  const soonList = el('ul', { class: 'today-soon' });
-  soonSection.appendChild(soonList);
+  const soonCount = el('span', { class: 'today-shop-count' });
+  const soonTitle = el('span', { class: 'today-shop-title', text: 'Use soon' });
+  const soonHint = el('span', { class: 'today-shop-hint' });
+  soonSection.append(soonCount, el('span', { class: 'today-shop-text' }, [soonTitle, soonHint]), el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
   mountEl.appendChild(soonSection);
 
   const shopLink = el('a', { class: 'today-shop', href: '#/shopping' });
@@ -276,18 +274,6 @@ export function render(mountEl) {
       : (plan.picked.length ? 'That’s today done' : 'Nothing needs doing today');
   });
 
-  mountEl.appendChild(el('h2', { class: 'today-more-h', text: 'Everything else' }));
-  const links = el('ul', { class: 'hub-list' });
-  for (const entry of dashboardLinks()) {
-    const item = el('li', { class: 'hub-item' });
-    const link = el('a', { class: 'hub-link', href: `#/${entry.path}` });
-    const text = el('span', { class: 'hub-text' });
-    text.append(el('span', { class: 'hub-title', text: entry.title }), el('span', { class: 'hub-blurb', text: entry.blurb }));
-    link.append(text, el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
-    item.appendChild(link);
-    links.appendChild(item);
-  }
-  mountEl.appendChild(links);
 
   // ---------------------------------------------------------------- data
 
@@ -346,7 +332,17 @@ export function render(mountEl) {
       let note = 'An estimate for what is planned, one portion of each, against UK adult reference intakes.';
       note += drinkNote;
       if (skipped > 0) note += ` ${skipped} planned meal${skipped === 1 ? ' has' : 's have'} no ingredients yet, so ${skipped === 1 ? 'it is' : 'they are'} not counted.`;
-      nutritionWrap.appendChild(nutritionBars({ id: 'today-nutrition-h', title: "Today's nutrition", totals: day.totals, complete: day.complete, note }));
+      // v22: one row, not five bars: the figures are a tap away on the grid.
+      void note;
+      const kcal = Math.round(day.totals.calories || 0);
+      nutritionWrap.appendChild(el('a', { class: 'today-shop today-nutrition-row', href: '#/plan-this-week?week=this' }, [
+        el('span', { class: 'today-shop-count', text: kcal ? kcal.toLocaleString('en-GB') : '–' }),
+        el('span', { class: 'today-shop-text' }, [
+          el('span', { class: 'today-shop-title', text: 'kcal planned today' }),
+          el('span', { class: 'today-shop-hint', text: 'Carbs, fat, protein and fibre' })
+        ]),
+        el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' })
+      ]));
     }
   }
 
@@ -588,24 +584,12 @@ export function render(mountEl) {
     const result = await listStock();
     if (destroyed || !result.ok) return;
     const stock = result.data || [];
-    const soon = useSoon(stock, today);
-    soonList.replaceChildren();
+    const soon = useSoonFresh(stock, today);
     if (soon.length === 0) { soonSection.hidden = true; return; }
-    const places = [...new Set(stock.map((r) => r.default_location).filter(Boolean))];
-    for (const { row, freshness } of soon.slice(0, 4)) {
-      const li = el('li');
-      // A button: tapping a thing near its date is how you say a new one
-      // came in, that it went, or find a way to use it (itemSheet.js).
-      const name = (row.foods && row.foods.name) || 'Something';
-      const btn = el('button', { type: 'button', class: 'today-soon-item', 'aria-haspopup': 'dialog' });
-      btn.appendChild(el('span', { class: 'today-soon-name', text: everydayName(name) }));
-      btn.appendChild(el('span', { class: 'today-soon-when', text: describeFreshness(freshness) }));
-      btn.addEventListener('click', () => {
-        openItemSheet(row, { returnFocusTo: btn, places, onChanged: () => { if (!destroyed) loadUseSoon(); } });
-      }, { signal: controller.signal });
-      li.appendChild(btn);
-      soonList.appendChild(li);
-    }
+    const names = soon.slice(0, 3).map(({ row }) => everydayName((row.foods && row.foods.name) || 'something'));
+    soonCount.textContent = String(soon.length);
+    soonTitle.textContent = 'Use soon';
+    soonHint.textContent = names.join(', ') + (soon.length > 3 ? ` and ${soon.length - 3} more` : '');
     soonSection.hidden = false;
   }
 

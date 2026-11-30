@@ -1,4 +1,5 @@
-// service-worker.js — 30 Nov 2026 v179
+// service-worker.js — 30 Nov 2026 v180
+// v180: quality wave 1 — calm Today, lists first, fresh-only Use soon, title focus ring for keyboards only, updated notice. Shell v227.
 // v179: Plan one day at a time (views/planHome.js); Fill the week, day nutrition, hidden and 4th+ lists are Hearth. Shell v226.
 // v178: Edit beside a list name; dated starters near their date; no Eaten ticks. Shell v225.
 // v177: Plan opens on lists and the next seven days (planDays v7, planThisWeek v5). Shell v224.
@@ -323,7 +324,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v226';
+const CACHE_NAME = 'home-os-shell-v227';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -408,9 +409,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=226',
-  './css/base.css?v=226',
-  './css/components.css?v=226',
+  './css/tokens.css?v=227',
+  './css/base.css?v=227',
+  './css/components.css?v=227',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

@@ -1,24 +1,7 @@
-a.back-link"Kitchen"
-h1"Lists"
-p.field-hint
-a.card-link"See the next seven days"
-form.lists-new
-  div.field
-    label"New list"
-    input[type=text]
-  fieldset.list-slots
-    legend"What kind"
-    label.list-day-option"Meals, to put on days"
-      input[type=radio]
-      span
-    label.list-day-option"Things to tick off"
-      input[type=radio]
-      span
-  div.field
-    label"Date (optional)"
-    input[type=date]
-    p.field-hint
-  button.btn.btn-primary[type=submit]"Start the list"
+a.back-link"Plan"
+div.list-title-row
+  h1"Lists"
+  button.btn.btn-small.list-edit[type=button]"New list"
 section.lists-index
   h2"Start with one of these"
   ul.lists-starters

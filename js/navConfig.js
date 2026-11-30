@@ -179,13 +179,14 @@ export const PANTRY_PAGES = [
 ];
 
 export const KITCHEN_PAGES = [
+  // 30 Nov 2026 (quality review): from Today, which now stays short.
   { path: 'shopping', title: 'Shopping list', blurb: 'What you still need to buy.' },
+  { path: 'tonight', title: 'What can I make?', blurb: 'Meals from what is already in the house.' },
   // 30 Nov 2026 (Graeme): "What I do is write a list of meals I want to eat
   // ... Then I choose what days they go on." Lists come straight after the
   // shopping list (what you open in a shop) because planning starts there.
   { path: 'plan-lists', title: 'Lists', blurb: 'Write down what you fancy, then put it on days.' },
-  { path: 'plan-days', title: 'The next seven days', blurb: 'Day by day: move, swap, and fill from your lists.' },
-  { path: 'meal-plan', title: 'Weekly plan', blurb: 'What you are eating this week.' },
+  // 30 Nov 2026: the next seven days and the weekly plan live on Plan now.
   // v8: the blurb said "Recipes and the weekly plan", which describes the
   // wrong screen and never mentioned the hundred recipes that ship with the
   // app. Somebody looking for the library had no reason to tap here.

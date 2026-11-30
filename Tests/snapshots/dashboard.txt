@@ -1,6 +1,10 @@
 header.today-header
   h1.today-day"<day>"
   p.today-date
+  a.today-settings
+    svg
+      circle
+      path
 p.today-offer
   a.btn"Show me how this works"
 div
@@ -8,9 +12,6 @@ div
     h2"Nothing planned today"
     a.btn.btn-primary"Plan a meal"
 section.today-prep[hidden=]
-p.today-fixes[hidden=]
-p.today-tonight
-  a.btn.btn-block"What can I make with what I have?"
 section.today-section
   div.today-section-head
     h2"The rest of today"
@@ -48,69 +49,17 @@ section.today-section
         span.today-meal-slot
         span.today-meal-none
 section.today-section
-  h2"Drinks today"
-  div.drinks-quick
-    ul.drinks-tally[hidden=]
-    p.drinks-none.field-hint
-    p.drinks-add-title
-    ul.drinks-chips
-      li
-        button.chip-toggle.drinks-chip[type=button]"+ Water"
-      li
-        button.chip-toggle.drinks-chip[type=button]"+ Tea"
-      li
-        button.chip-toggle.drinks-chip[type=button]"+ Coffee"
-      li
-        button.chip-toggle.drinks-chip[type=button]"+ Juice"
-      li[hidden=]
-        button.chip-toggle.drinks-chip[type=button]"+ Milk"
-      li[hidden=]
-        button.chip-toggle.drinks-chip[type=button]"+ Smoothie"
-      li[hidden=]
-        button.chip-toggle.drinks-chip[type=button]"+ Squash"
-      li[hidden=]
-        button.chip-toggle.drinks-chip[type=button]"+ Fizzy drink"
-      li[hidden=]
-        button.chip-toggle.drinks-chip[type=button]"+ Beer or cider"
-      li[hidden=]
-        button.chip-toggle.drinks-chip[type=button]"+ Wine"
-      li[hidden=]
-        button.chip-toggle.drinks-chip[type=button]"+ Spirit"
-      li[hidden=]
-        button.chip-toggle.drinks-chip[type=button]"+ Cocktail"
-      li[hidden=]
-        button.chip-toggle.drinks-chip[type=button][aria-expanded=false]"+ Something else"
-      li
-        button.chip-toggle.drinks-more[type=button][aria-expanded=false]"More drinks"
-    div.drinks-other[hidden=]
-      label"What was it?"
-      input[type=text]
-      button.btn.btn-small[type=button]"Add it"
-    details.drinks-servings[hidden=]
-      summary"What each one counts as"
-      ul
-        li
-        li
-        li
-        li
-        li
-        li
-        li
-        li
-        li
-        li
-        li
-        li
-        li
-section.today-section
   h2"Tomorrow"
   div.today-tomorrow
     p.field-hint
       a"Plan tomorrow"
 div
-section.today-section[hidden=]
-  h2"Use soon"
-  ul.today-soon
+a.today-shop.today-soon-row[hidden=]"Use soon›"
+  span.today-shop-count
+  span.today-shop-text
+    span.today-shop-title
+    span.today-shop-hint
+  span.hub-chevron
 a.today-shop"0Things to buyThe list is clear›"
   span.today-shop-count
   span.today-shop-text
@@ -123,17 +72,3 @@ a.today-shop.today-upkeep"+UpkeepSet up your home in a minute›"
     span.today-shop-title
     span.today-shop-hint
   span.hub-chevron
-h2.today-more-h"Everything else"
-ul.hub-list
-  li.hub-item
-    a.hub-link"Your meals and things you buyYour own recipes, and everything that goes in the t"
-      span.hub-text
-        span.hub-title
-        span.hub-blurb
-      span.hub-chevron
-  li.hub-item
-    a.hub-link"SettingsThemes, text size and your account.›"
-      span.hub-text
-        span.hub-title
-        span.hub-blurb
-      span.hub-chevron
