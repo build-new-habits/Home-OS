@@ -1,4 +1,6 @@
-// js/views/kitchenShop.js — 30 Nov 2026 v15
+// js/views/kitchenShop.js — 30 Nov 2026 v16
+// v16: who's doing the shop. "I'll go" in one tap, or Change to anyone in
+// the household; with two trips, each has its own (data/claims.js words).
 // v15: trips are the household's (data/shopTrips.js v3), read on each load.
 // v14: the fresh question and fresh things placed on the top-up by themselves
 // are Hearth's. Free sets trips and moves things by hand, and sees one quiet
@@ -69,8 +71,10 @@
 
 import { el, field } from '../lib/dom.js';
 import { openDetailSheet } from '../components/detailSheet.js';
-import { pullTrips, readTrips, liveTrips, setTrips, clearTrips, moveFoods, declineFresh, wasDeclined, firstNeeds, freshFlags, topUpDay, tripOf, foodWords, needWords } from '../data/shopTrips.js';
-import { shortDay, longDay, addDays } from '../data/planLists.js';
+import { setShopper, pullTrips, readTrips, liveTrips, setTrips, clearTrips, moveFoods, declineFresh, wasDeclined, firstNeeds, freshFlags, topUpDay, tripOf, foodWords, needWords } from '../data/shopTrips.js';
+import { shortDay, longDay, addDays, myUserId } from '../data/planLists.js';
+import { getHousehold, findSelf } from '../data/household.js';
+import { shopperWords } from '../data/claims.js';
 import { listItems, setStatus, clearAll, restoreItems } from '../data/shopping.js';
 import { buildWeekIntoList } from '../data/planShopping.js';
 import { confirmDialog } from '../components/confirmDialog.js';
@@ -253,6 +257,8 @@ export function render(mountEl) {
   let needsFor = '';
   let whichTrip = 0;
   let forceTrips = false;
+  let members = [];
+  let self = null;
 
   const status = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
   mountEl.appendChild(status);
@@ -585,6 +591,7 @@ export function render(mountEl) {
     forceTrips = false;
     tripsWrap.replaceChildren();
     const today = todayIso();
+    if (members.length > 1 && needed.length) tripsWrap.appendChild(shopperRow(trips[whichTrip] || trips[0] || null, today));
     if (trips.length < 2) {
       const flags = freshFlags(needed, needs, today);
       const ids = flags.map((f) => f.item.food_id);
@@ -658,6 +665,59 @@ export function render(mountEl) {
     const change = el('button', { type: 'button', class: 'btn btn-small', text: 'Change trips', 'aria-haspopup': 'dialog' });
     change.addEventListener('click', () => openTrips(change));
     tripsWrap.appendChild(el('div', { class: 'list-add-buttons' }, [move, change]));
+  }
+
+  // ---- v16: who's doing the shop ------------------------------------------
+  function shopperRow(trip, today) {
+    const row = el('div', { class: 'shop-shopper' });
+    const who = trip ? trip.shopper : null;
+    const where = trip ? ` (${trip.label.toLowerCase()}, ${shortDay(trip.on)})` : '';
+    row.appendChild(el('p', { class: 'shop-shopper-words', text: `${shopperWords(who, members, self && self.id)}${who ? where : ''}` }));
+    const buttons = [];
+    if (self && who !== self.id) {
+      const mine = el('button', { type: 'button', class: 'btn btn-small', text: 'I’ll go' });
+      mine.addEventListener('click', () => {
+        setShopper(trip ? trip.on : today, self.id, today);
+        forceTrips = true; paint();
+        const words = `You’re doing the shop${where}. Everyone can see that.`;
+        showToast(words); announce(words);
+      });
+      buttons.push(mine);
+    }
+    const change = el('button', { type: 'button', class: 'btn btn-small', text: who ? 'Change' : 'Someone else', 'aria-haspopup': 'dialog',
+      'aria-label': `Who’s doing the shop${where}: change` });
+    change.addEventListener('click', () => {
+      openDetailSheet({
+        title: 'Who’s doing the shop?',
+        subtitle: trip ? `${trip.label}, ${longDay(trip.on)}` : 'Today',
+        returnFocusTo: change,
+        onClose: () => { forceTrips = true; paint(); },
+        build(body, api) {
+          const set = el('fieldset', { class: 'list-slots' }, [el('legend', { text: 'Going' })]);
+          for (const m of [...members, { id: '', display_name: 'Nobody yet' }]) {
+            const rid = `shop-shopper-${m.id || 'none'}`;
+            const radio = el('input', { type: 'radio', name: 'shop-shopper', id: rid, value: m.id });
+            radio.checked = (who || '') === m.id;
+            // Chosen, then saved: arrow keys move through radios and must
+            // not close the sheet on the way.
+            radio.addEventListener('change', () => { pick = m; });
+            set.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text: m.display_name })]));
+          }
+          let pick = members.find((m) => m.id === who) || { id: '', display_name: 'Nobody yet' };
+          body.appendChild(set);
+          const save = el('button', { type: 'button', class: 'btn btn-primary', text: 'Save' });
+          save.addEventListener('click', () => {
+            setShopper(trip ? trip.on : today, pick.id || null, today);
+            api.close();
+            announce(pick.id ? `${pick.display_name} is doing the shop.` : 'Nobody yet.');
+          });
+          body.appendChild(save);
+        }
+      });
+    });
+    buttons.push(change);
+    row.appendChild(el('div', { class: 'list-add-buttons' }, buttons));
+    return row;
   }
 
   function openTrips(opener) {
@@ -912,6 +972,10 @@ export function render(mountEl) {
     if (destroyed) return;
     // v15: the household's trips first, so everyone sees the same split.
     await pullTrips().catch(() => null);
+    if (!members.length) {
+      const [household, me] = await Promise.all([getHousehold().catch(() => null), myUserId()]);
+      if (household && household.ok) { members = household.data.members || []; self = findSelf(household.data, me); }
+    }
     if (destroyed) return;
     // v13: when each thing is first needed, read again only when the list's
     // things change (this load runs on a timer).

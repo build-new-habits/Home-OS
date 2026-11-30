@@ -86,6 +86,11 @@ check('a move by hand wins', T.tripOf(list[0], { moved: { f1: 0 } }, trips, need
 check('Free: nothing placed by itself, everything on the first trip', T.tripOf(list[0], { moved: {} }, trips, needs, { auto: false }) === 0);
 check('one trip: everything on it', T.tripOf(list[0], { moved: {} }, trips.slice(0, 1), needs) === 0);
 check('words', T.foodWords(flags) === 'coriander and salmon fillets');
+const W = await imp('js/data/claims.js');
+check('shopper words', W.shopperWords(null) === 'Nobody’s said yet' && W.shopperWords('p1', [], 'p1') === 'You’re going');
+T.setShopper(null, 'p1', TODAY);
+check('I\'ll do the shop with no trips makes one, today', T.readTrips().trips.length === 1 && T.readTrips().trips[0].shopper === 'p1' && T.readTrips().trips[0].on === TODAY);
+T.clearTrips();
 
 // ---- The page -------------------------------------------------------------------
 const mount = document.getElementById('app-main');

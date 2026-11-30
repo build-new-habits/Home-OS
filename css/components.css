@@ -1,4 +1,5 @@
-/* css/components.css — 30 Nov 2026 v124 */
+/* css/components.css — 30 Nov 2026 v125 */
+/* v125: who's cooking, who's doing the shop. */
 /* v124: things lists; who can see a list. */
 /* v123: who's in; use this list again. */
 /* v122: a quiet taste of Hearth. */
@@ -5527,3 +5528,8 @@ body.sheet-open {
 .list-things-h { margin: 0 0 var(--space-2); font-size: var(--text-base); }
 .list-visibility { margin-top: var(--space-3); }
 .list-hidden-from { margin-top: var(--space-2); }
+
+/* 30 Nov 2026: who's cooking, who's doing the shop. */
+.days-cook, .shop-shopper { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-2); }
+.days-cook-words, .shop-shopper-words { margin: 0; font-weight: 700; }
+.days-cook .btn-small, .shop-shopper .btn-small { min-height: var(--tap-min); }
