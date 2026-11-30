@@ -1,4 +1,7 @@
-// js/views/upkeep.js — 30 Nov 2026 v6
+// js/views/upkeep.js — 30 Nov 2026 v7
+// v7 (quality review, wave 2, from the canvas): the shared head; today's
+// jobs as one group of rows with a round tick each, the reason under the
+// job, and a chevron into Do it with me. Big cards and bars are gone.
 // v6: Today follows moves made on the week (data/upkeepMoves.js): a job
 // moved away waits ("Moved to Thu 3 Dec"); one moved onto today is in it.
 // v5: a week before a season starts, Today says so, with a way to plan its
@@ -30,7 +33,6 @@ import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
-import { showCompletionStamp } from '../components/completionStamp.js';
 import { loadUpkeep, markDone, undoDone, loadContent } from '../data/upkeep.js';
 import { planDay, kitchenLinks, groupWaiting, seasonSoon } from '../lib/choreCoach.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
@@ -38,7 +40,7 @@ import { listPlan, DAYS } from '../data/mealPlan.js';
 import { readBuild } from '../data/favourites.js';
 import { mondayOf } from '../lib/weeks.js';
 import {
-  ROUTES, todaysChoices, isoToday, upkeepTabs, freshnessBar, tierChip, choiceRow, switchRow, loadPeople, personName
+  ROUTES, todaysChoices, isoToday, upkeepTabs, choiceRow, switchRow, loadPeople, personName
 } from '../components/upkeepParts.js';
 
 const ENERGY = [{ value: 'low', label: 'Low' }, { value: 'steady', label: 'Steady' }, { value: 'full', label: 'Full' }];
@@ -142,37 +144,41 @@ export function render(mountEl) {
     const plan = planDay(jobs, done, { todayIso: today, energy: choices.energy, minutes: choices.minutes, gentle: choices.gentle, boost: links.boost,
       member: sharing && choices.who === 'mine' ? people.self.id : null, moved: movedForPlan(moves, shortDay) });
 
-    // ---- Your N minutes ----
-    const head = el('div', { class: 'upkeep-plan-head' });
-    head.append(el('h2', { text: `Your ${choices.minutes} minutes` }),
-      el('span', { class: 'field-hint', text: `${plan.picked.length} ${plan.picked.length === 1 ? 'job' : 'jobs'} · ${plan.used} min` }));
-    body.appendChild(head);
+    // ---- Today's jobs (wave 2, from the canvas) ----
+    // One white group of rows: a round tick to mark a job done, the job and
+    // why it is today, and a chevron into Do it with me when it has steps.
+    const jobsGroup = el('section', { class: 'row-group upkeep-today', 'aria-labelledby': 'upkeep-today-h' });
+    jobsGroup.appendChild(el('h2', { id: 'upkeep-today-h', class: 'row-group-h',
+      text: `Today · ${plan.picked.length} ${plan.picked.length === 1 ? 'job' : 'jobs'} · ${plan.used} min` }));
     if (!plan.picked.length) {
-      body.appendChild(el('p', { class: 'card', text: 'Nothing needs doing today, and that’s fine. Everything is listed below for another day.' }));
+      jobsGroup.appendChild(el('p', { class: 'upkeep-none', text: 'Nothing needs doing today, and that’s fine.' }));
     }
+    const jobList = el('ul', { class: 'row-group-list' });
     for (const p of plan.picked) {
-      const card = el('article', { class: 'card upkeep-job', 'aria-labelledby': `job-${p.job.id}` });
-      const top = el('div', { class: 'upkeep-job-top' });
-      const names = el('div', { class: 'upkeep-job-names' });
+      const li = el('li', { class: 'upkeep-job', 'aria-labelledby': `job-${p.job.id}` });
       const stepCount = (p.version === 'quick' && p.job.quick ? p.job.quick.steps : p.job.steps) || [];
       const who = personName(people.members, p.job.assignee_member_id);
-      names.append(el('h3', { id: `job-${p.job.id}`, text: p.title }),
-        el('span', { class: 'field-hint', text: `${p.minutes} min${stepCount.length ? ` · ${stepCount.length} steps` : ''}${who ? ` · ${who} is on it` : ''}` }));
-      top.append(names, tierChip(p.job.tier));
-      card.append(top, freshnessBar(p.done ? 0 : p.value, { guess: !p.done && p.guess, name: p.title }), el('p', { text: p.reason }));
-      const buttons = el('div', { class: 'upkeep-job-buttons' });
+      const tick = el('button', { type: 'button', class: 'btn-done upkeep-tick', 'aria-pressed': String(p.done),
+        'aria-label': p.done ? `Done today: ${p.title}` : `Mark done: ${p.title}` }, [
+        el('span', { class: 'visually-hidden', text: p.done ? 'Done today' : 'Mark done' })
+      ]);
+      if (p.done) tick.disabled = true;
+      else tick.addEventListener('click', () => record(p.job, p.title), { signal });
+      const names = el('div', { class: 'upkeep-job-names' }, [
+        el('h3', { id: `job-${p.job.id}`, text: p.title }),
+        el('p', { class: 'row-sub', text: p.reason })
+      ]);
+      const mins = el('span', { class: 'upkeep-job-mins', text: `${p.minutes} min` });
+      li.append(tick, names, mins);
       if (stepCount.length && !p.done) {
-        buttons.appendChild(el('a', { class: 'btn', href: `${ROUTES.guide}?job=${encodeURIComponent(p.job.id)}&v=${p.version}`, text: 'Do it with me' }));
+        li.appendChild(el('a', { class: 'upkeep-job-go', href: `${ROUTES.guide}?job=${encodeURIComponent(p.job.id)}&v=${p.version}`,
+          'aria-label': `Do it with me: ${p.title}${who ? `, ${who} is on it` : ''}` }, [el('span', { 'aria-hidden': 'true', text: '›' })]));
       }
-      const doneBtn = el('button', { type: 'button', class: 'btn btn-done', 'aria-pressed': String(p.done),
-        text: p.done ? 'Done today' : 'Mark done' });
-      if (p.done) doneBtn.disabled = true;
-      else doneBtn.addEventListener('click', () => record(p.job, p.title), { signal });
-      buttons.appendChild(doneBtn);
-      card.appendChild(buttons);
-      if (p.done) showCompletionStamp(card, { label: 'Complete' });
-      body.appendChild(card);
+      if (p.done) li.classList.add('is-complete');
+      jobList.appendChild(li);
     }
+    if (plan.picked.length) jobsGroup.appendChild(jobList);
+    body.appendChild(jobsGroup);
 
     // ---- These can wait (v4: folded groups, by when) ----
     const waitH = el('h2', { text: 'These can wait' });

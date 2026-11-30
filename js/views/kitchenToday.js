@@ -94,7 +94,6 @@ import { planDay } from '../lib/choreCoach.js';
 import { todaysChoices, cookingHours } from '../components/upkeepParts.js';
 import { setEaten } from '../data/eaten.js';
 import { repairNutrition, unseenFixes } from '../data/nutritionRepair.js';
-import { looksAhead } from '../lib/foodWeek.js';
 import { loadPrepJobs } from '../data/prepJobs.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { readMovesNow, movedForPlan } from '../data/upkeepMoves.js';
@@ -207,7 +206,8 @@ export function render(mountEl) {
   const restSection = el('section', { class: 'today-section', 'aria-labelledby': 'today-rest-h' });
   const restHead = el('div', { class: 'today-section-head' });
   restHead.appendChild(el('h2', { id: 'today-rest-h', text: 'The rest of today' }));
-  restHead.appendChild(el('a', { href: '#/plan-this-week?week=this', text: 'Change' }));
+  // Wave 2: Plan is the one planning screen; it opens on today.
+  restHead.appendChild(el('a', { href: '#/plan-this-week', text: 'Change' }));
   restSection.appendChild(restHead);
   const restList = el('ul', { class: 'today-meals' });
   restSection.appendChild(restList);
@@ -363,7 +363,8 @@ export function render(mountEl) {
       entries = next.ok ? next.data || [] : [];
     }
     // Which Plan page tomorrow is on depends on YOUR food week (lib/foodWeek.js).
-    const planHref = looksAhead(now) ? '#/plan-next-week' : '#/plan-this-week?week=this';
+    // Wave 2: Plan shows the next seven days from today, so tomorrow is always on it.
+    const planHref = '#/plan-this-week';
     const planned = entries.filter((e) => e.day_of_week === tomorrowValue);
     tomorrowBody.replaceChildren();
     tomorrowSection.hidden = false;
@@ -436,7 +437,7 @@ export function render(mountEl) {
     if (!entry) {
       const empty = el('section', { class: 'today-next today-next-empty', 'aria-labelledby': 'today-next-h' });
       empty.appendChild(el('h2', { id: 'today-next-h', text: anyToday ? 'Nothing else planned today' : 'Nothing planned today' }));
-      empty.appendChild(el('a', { class: 'btn btn-primary', href: '#/plan-this-week?week=this', text: 'Plan a meal' }));
+      empty.appendChild(el('a', { class: 'btn btn-primary', href: '#/plan-this-week', text: 'Plan a meal' }));
       nextWrap.appendChild(empty);
       return;
     }
