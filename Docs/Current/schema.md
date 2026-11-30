@@ -1,5 +1,5 @@
 # Home PWA: Schema (Canonical)
-30 Nov 2026 v34
+30 Nov 2026 v35
 
 **This is the single source of truth for the database.** Every phase reads
 this before writing code. If live code and this document disagree, stop and
@@ -11,6 +11,33 @@ policies**, 3 trigger functions, 25 update triggers.
 
 **No longer single-owner.** Revision 8 moved 13 tables to household
 ownership; 5 remain personal. See §0f and §4.
+
+---
+
+## 0af. Revision 37 — the household layer (30 Nov 2026)
+
+**Who can see a list, enforced by the database.** `plan_lists.visibility`
+(not null default 'household'; check in ('household','private','hidden'))
+and `plan_lists.hidden_from` (uuid[], household_members ids). The policy on
+`plan_lists` is now "household, and who may see it": household scope AND
+`can_see_plan_list(user_id, visibility, hidden_from)` — a security-definer
+function that is true for whoever made the list, for 'household', or for
+'hidden' unless the signed-in person's member id is in `hidden_from`.
+`plan_list_items` follows its list ("household, and its list": the list
+must be visible). A presents list hidden from someone never reaches their
+phone. Until 037 runs, the app keeps any list that is not for everyone on
+the phone that made it, and will not hide a list the household already has.
+
+**Things lists.** `plan_list_items.done` (boolean, not null default false):
+ticked off. `plan_lists.kind = 'things'` lists are not in the pool.
+
+**Shared ticks and trips.** `prep_done` (`unique (household_id, job_key)`):
+a job before a meal ticked done, for everyone. `shop_trips` (position 0 or
+1, `unique (household_id, position)`) and `shop_trip_moves` (`unique
+(household_id, food_id)`): the household's trips and what was moved
+between them. All three household-scoped with the standard policy.
+
+Migration: `migrations/037_household_lists.sql`.
 
 ---
 
@@ -1528,6 +1555,8 @@ harmless. Index on `(household_id, on_date)`.
 | kind | text | not null default 'food'; check in ('food','things'). Things lists (presents, packing) are for a later revision |
 | occasion_date | date | nullable. "Christmas" has a date; "Dinners to have soon" does not |
 | archived | boolean | not null default false. Put away, not deleted |
+| visibility | text | not null default 'household'; check in ('household','private','hidden'). Who can see it (revision 37) |
+| hidden_from | uuid[] | not null default '{}'. household_members ids it is hidden from, when visibility is 'hidden' (revision 37) |
 
 Revision 35. Index on `household_id`.
 
@@ -1548,8 +1577,37 @@ Revision 35. Index on `household_id`.
 | kept | text | nullable; check in ('fridge','freezer'). Set = cooked, not eaten yet (revision 36) |
 | portions | smallint | nullable; check 1–20 (revision 36) |
 | use_by | date | nullable. When to eat it by (revision 36) |
+| done | boolean | not null default false. Ticked off, on a things list (revision 37) |
 
 Revision 35. Indexes on `list_id` and `household_id`.
+
+### prep_done
+| Column | Type | Notes |
+|---|---|---|
+| household_id | uuid | not null, default my_household_id() |
+| job_key | text | not null; 1–200 characters. The job's key from lib/prepAhead.js |
+| on_date | date | not null. When it was ticked |
+
+Revision 37. `unique (household_id, job_key)`.
+
+### shop_trips
+| Column | Type | Notes |
+|---|---|---|
+| household_id | uuid | not null, default my_household_id() |
+| position | smallint | not null; check in (0, 1). The first trip or the second |
+| on_date | date | not null |
+| label | text | not null; 1–40 characters. "Big shop", "Top-up" |
+
+Revision 37. `unique (household_id, position)`.
+
+### shop_trip_moves
+| Column | Type | Notes |
+|---|---|---|
+| household_id | uuid | not null, default my_household_id() |
+| food_id | uuid | not null, references foods, on delete cascade |
+| trip | smallint | not null; check in (0, 1). Moved by hand to this trip |
+
+Revision 37. `unique (household_id, food_id)`.
 
 ### household_entitlements
 | Column | Type | Notes |

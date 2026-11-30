@@ -1,4 +1,5 @@
-// js/views/recipe.js — 30 Nov 2026 v21
+// js/views/recipe.js — 30 Nov 2026 v22
+// v22: Add to a list offers meal lists only, not things lists.
 // v21: Add to a list, beside Add to plan (Lists, revision 35): a recipe goes
 // into a list now and onto a day later.
 // v20: an ingredient the recipe gave no amount for ("raita, to serve",
@@ -1143,7 +1144,7 @@ function openAddToList(opener, meal) {
       }
       function paint({ lists }) {
         wrap.replaceChildren();
-        const ordered = listOrder(lists, today);
+        const ordered = listOrder(lists, today).filter((l) => l.kind !== 'things');
         if (ordered.length) {
           const ul = el('ul', { class: 'recipe-to-list-lists' });
           for (const list of ordered) {

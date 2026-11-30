@@ -1,4 +1,10 @@
-// js/data/planLists.js — 30 Nov 2026 v4
+// js/data/planLists.js — 30 Nov 2026 v5
+// v5 (revision 37, the household layer): who can see a list — everyone,
+// only whoever made it, or everyone except some members — enforced by the
+// database; things lists, ticked off (done); things lists stay out of the
+// pool. Until migration 037 runs, a list that is not for everyone is NEVER
+// sent to the household: it stays on this phone, so a presents list cannot
+// leak by arriving early.
 // v4: every change to the plan from here asks the shopping list to follow
 // (requestListSync, debounced) — before this, the list only caught up when
 // another screen changed the plan. placeItems says which plan entries it made; copyList (use a list
@@ -53,13 +59,27 @@ const LISTS = 'plan_lists';
 const ITEMS = 'plan_list_items';
 const LOCAL_KEY = 'home-os-plan-lists';
 
-const LIST_FIELDS = ['id', 'title', 'kind', 'occasion_date', 'archived', 'created_at'];
+const LIST_FIELDS = ['id', 'title', 'kind', 'occasion_date', 'archived', 'created_at', 'visibility', 'hidden_from'];
+// Read, never written: who made the list (the database fills it in).
+const LIST_READ = [...LIST_FIELDS, 'user_id'];
+const LIST_LATE = ['visibility', 'hidden_from'];
+let lateListColumns = true;
+const listFields = () => (lateListColumns ? LIST_READ : LIST_READ.filter((f) => !LIST_LATE.includes(f)));
+const stripListLate = (row) => { const out = { ...row }; for (const f of LIST_LATE) delete out[f]; return out; };
+function missingListColumn(error) {
+  return Boolean(error) && (error.code === '42703' || error.code === 'PGRST204' || LIST_LATE.some((f) => String(error.message || '').includes(f)));
+}
+export const VISIBILITY = Object.freeze([
+  { value: 'household', label: 'Everyone in the household' },
+  { value: 'private', label: 'Only me' },
+  { value: 'hidden', label: 'Everyone except…' }
+]);
 const ITEM_FIELDS = ['id', 'list_id', 'name', 'meal_id', 'library_slug', 'group_name', 'position',
-  'placed_entry_id', 'placed_on', 'placed_slot', 'removed', 'kept', 'portions', 'use_by'];
+  'placed_entry_id', 'placed_on', 'placed_slot', 'removed', 'kept', 'portions', 'use_by', 'done'];
 
 // v3: columns added after 035. Until 036 runs, the household copy is read
 // and written without them and the phone keeps them (the Upkeep pattern).
-const LATE_FIELDS = ['kept', 'portions', 'use_by'];
+const LATE_FIELDS = ['kept', 'portions', 'use_by', 'done'];
 let lateColumns = true;
 const itemFields = () => (lateColumns ? ITEM_FIELDS : ITEM_FIELDS.filter((f) => !LATE_FIELDS.includes(f)));
 const stripLate = (row) => { const out = { ...row }; for (const f of LATE_FIELDS) delete out[f]; return out; };
@@ -86,7 +106,8 @@ const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 export const STARTERS = Object.freeze([
   { title: 'Dinners to have soon', blurb: 'The meals you fancy over the next week or two.' },
   { title: 'Lunch options', blurb: 'A few lunches to choose from on the day.' },
-  { title: 'Christmas', blurb: 'Every meal and treat for the holidays, placed when you are ready.', occasion: 'christmas' }
+  { title: 'Christmas', blurb: 'Every meal and treat for the holidays, placed when you are ready.', occasion: 'christmas' },
+  { title: 'Presents', blurb: 'Who to buy for and what, ticked off as you go. Hide it from anyone it would spoil.', kind: 'things', occasion: 'christmas' }
 ]);
 
 // ---- Small pure helpers ---------------------------------------------------
@@ -163,7 +184,29 @@ export function cleanList(row) {
   out.kind = out.kind === 'things' ? 'things' : 'food';
   out.occasion_date = out.occasion_date || null;
   out.archived = Boolean(out.archived);
+  out.visibility = VISIBILITY.some((v) => v.value === out.visibility) ? out.visibility : 'household';
+  out.hidden_from = out.visibility === 'hidden' && Array.isArray(out.hidden_from) ? out.hidden_from.filter(Boolean) : [];
+  if (out.visibility === 'hidden' && !out.hidden_from.length) out.visibility = 'household';
+  out.user_id = out.user_id || null;
   return out;
+}
+
+/** Only sent once the database can keep it from the people it is not for. Pure. */
+export function isShared(list) {
+  return !list || list.visibility === 'household';
+}
+
+/** Whoever made a list decides who sees it. A list made on this phone is yours. Pure. */
+export function canManage(list, myId) {
+  return Boolean(list) && (!list.user_id || !myId || list.user_id === myId);
+}
+
+/** "Only you", "Hidden from Ellie", or '' for everyone. Pure. */
+export function visibilityWords(list, members = []) {
+  if (!list || list.visibility === 'household') return '';
+  if (list.visibility === 'private') return 'Only you';
+  const names = members.filter((m) => list.hidden_from.includes(m.id)).map((m) => m.display_name);
+  return names.length ? `Hidden from ${names.join(' and ')}` : 'Hidden from some';
 }
 
 export function cleanItem(row) {
@@ -182,6 +225,7 @@ export function cleanItem(row) {
   const portions = Number(out.portions);
   out.portions = out.kept && Number.isInteger(portions) && portions >= 1 && portions <= 20 ? portions : null;
   out.use_by = out.kept ? (out.use_by || null) : null;
+  out.done = Boolean(out.done);
   return out;
 }
 
@@ -308,16 +352,27 @@ async function upsertItem(input) {
 
 async function pushPending(state) {
   if (tablesMissing) return;
+  const heldBack = () => new Set(state.lists.filter((l) => !lateListColumns && !isShared(l)).map((l) => l.id));
   if (state.pendingLists.length) {
-    const rows = state.lists.filter((l) => state.pendingLists.includes(l.id)).map(cleanList);
+    const toRow = (l) => { const r = cleanList(l); delete r.user_id; return r; };
+    let held = heldBack();
+    let rows = state.lists.filter((l) => state.pendingLists.includes(l.id) && !held.has(l.id)).map(toRow);
     if (rows.length) {
-      const { error } = await supabase.from(LISTS).upsert(rows, { onConflict: 'id' });
+      let { error } = await supabase.from(LISTS).upsert(lateListColumns ? rows : rows.map(stripListLate), { onConflict: 'id' });
+      if (error && lateListColumns && missingListColumn(error)) {
+        // No 037 yet: send only the lists that are for everyone.
+        lateListColumns = false;
+        held = heldBack();
+        rows = rows.filter((r) => !held.has(r.id));
+        ({ error } = rows.length ? await supabase.from(LISTS).upsert(rows.map(stripListLate), { onConflict: 'id' }) : { error: null });
+      }
       if (error) { if (missingTable(error)) tablesMissing = true; return; }
     }
-    state.pendingLists = [];
+    state.pendingLists = state.pendingLists.filter((id) => held.has(id));
   }
   if (state.pendingItems.length) {
-    const rows = state.items.filter((i) => state.pendingItems.includes(i.id)).map(cleanItem);
+    const held = heldBack();
+    const rows = state.items.filter((i) => state.pendingItems.includes(i.id) && !held.has(i.list_id)).map(cleanItem);
     if (rows.length) {
       let { error } = await supabase.from(ITEMS).upsert(lateColumns ? rows : rows.map(stripLate), { onConflict: 'id' });
       if (error && lateColumns && missingColumn(error)) {
@@ -336,11 +391,11 @@ async function pushPending(state) {
             if (local) Object.assign(local, cleanItem({ ...local, ...out.row }));
           }
         }
-        state.pendingItems = keep;
+        state.pendingItems = [...keep, ...state.pendingItems.filter((id) => { const it = state.items.find((i) => i.id === id); return it && held.has(it.list_id); })];
         return;
       }
     }
-    state.pendingItems = [];
+    state.pendingItems = state.pendingItems.filter((id) => { const it = state.items.find((i) => i.id === id); return it && held.has(it.list_id); });
   }
 }
 
@@ -372,9 +427,13 @@ export async function loadLists() {
     await withTimeout(pushPending(state));
     if (tablesMissing) { writeLocal(state); return view(state, 'phone'); }
     let [listsRes, itemsRes] = await withTimeout(Promise.all([
-      supabase.from(LISTS).select(LIST_FIELDS.join(', ')),
+      supabase.from(LISTS).select(listFields().join(', ')),
       supabase.from(ITEMS).select(itemFields().join(', '))
     ]));
+    if (listsRes.error && lateListColumns && missingListColumn(listsRes.error)) {
+      lateListColumns = false;
+      listsRes = await withTimeout(supabase.from(LISTS).select(listFields().join(', ')));
+    }
     if (itemsRes.error && lateColumns && missingColumn(itemsRes.error)) {
       lateColumns = false;
       itemsRes = await withTimeout(supabase.from(ITEMS).select(itemFields().join(', ')));
@@ -384,7 +443,13 @@ export async function loadLists() {
       writeLocal(state);
       return view(state, 'phone');
     }
-    const remoteLists = (listsRes.data || []).map(cleanList);
+    // Without 037, the phone's choices about who sees a list are kept.
+    const localLists = new Map(state.lists.map((l) => [l.id, l]));
+    const remoteLists = (listsRes.data || []).map((r) => {
+      if (lateListColumns) return cleanList(r);
+      const mine = localLists.get(r.id) || {};
+      return cleanList({ ...r, visibility: mine.visibility, hidden_from: mine.hidden_from });
+    });
     if (!remoteLists.length && state.lists.length) {
       // 035 has just arrived: the phone's lists go up first.
       state.pendingLists = state.lists.map((l) => l.id);
@@ -425,11 +490,12 @@ export function readListsNow() {
 
 // ---- Lists ----------------------------------------------------------------
 
-export async function createList({ title, occasion_date = null, kind = 'food' } = {}) {
+export async function createList({ title, occasion_date = null, kind = 'food', visibility = 'household', hidden_from = [] } = {}) {
   const name = tidy(title, MAX_TITLE);
   if (!name) return { ok: false, error: new Error('Give the list a name.') };
   const state = readLocal();
-  const list = cleanList({ id: newId(), title: name, kind, occasion_date: occasion_date || null, archived: false, created_at: new Date().toISOString() });
+  const list = cleanList({ id: newId(), title: name, kind, occasion_date: occasion_date || null, archived: false,
+    created_at: new Date().toISOString(), visibility, hidden_from, user_id: await myUserId() });
   state.lists.push(list);
   const where = await mirror(state, { lists: [list.id] });
   return { ok: true, data: list, where };
@@ -446,6 +512,16 @@ export async function updateList(id, patch = {}) {
   }
   if (patch.occasion_date !== undefined) list.occasion_date = patch.occasion_date || null;
   if (patch.archived !== undefined) list.archived = Boolean(patch.archived);
+  if (patch.visibility !== undefined) {
+    // Without 037 the household copy cannot be hidden, so a list already
+    // there would stay visible: say so rather than pretend.
+    if (!lateListColumns && patch.visibility !== 'household' && !state.pendingLists.includes(id)) {
+      return { ok: false, error: new Error('Choosing who sees a list needs the latest database update (037). Until then, everyone in the household can see this one.') };
+    }
+    Object.assign(list, cleanList({ ...list, visibility: patch.visibility, hidden_from: patch.hidden_from || [] }));
+    // Its things go with it, so they are held back or sent together.
+    state.pendingItems = [...new Set([...state.pendingItems, ...state.items.filter((i) => i.list_id === id).map((i) => i.id)])];
+  }
   const where = await mirror(state, { lists: [id] });
   return { ok: true, data: cleanList(list), where };
 }
@@ -484,6 +560,26 @@ export async function updateItem(id, patch = {}) {
   if (patch.library_slug !== undefined) item.library_slug = patch.library_slug || null;
   const where = await mirror(state, { items: [id] });
   return { ok: true, data: cleanItem(item), where };
+}
+
+/** Ticks things off a things list, or back on. */
+export async function setItemsDone(ids = [], done = true) {
+  const state = readLocal();
+  const touched = state.items.filter((i) => ids.includes(i.id));
+  for (const item of touched) item.done = Boolean(done);
+  const where = await mirror(state, { items: touched.map((i) => i.id) });
+  return { ok: true, data: touched.map(cleanItem), where };
+}
+
+let me = undefined;
+/** The signed-in person's id, or null. Asked once. */
+export async function myUserId() {
+  if (me !== undefined) return me;
+  try {
+    const { data } = await supabase.auth.getSession();
+    me = (data && data.session && data.session.user && data.session.user.id) || null;
+  } catch { me = null; }
+  return me;
 }
 
 /** Puts items in a group, or takes them out of one (name empty). */
@@ -606,7 +702,7 @@ export const POOL_DAYS = 7;
 /** Items for the pool, by list: what is cooked first, soonest to eat first. Pure. */
 export function poolOf(lists = [], items = [], todayIso) {
   const until = addDays(todayIso, POOL_DAYS);
-  const live = lists.filter((l) => !l.archived && (!l.occasion_date || (l.occasion_date >= todayIso && l.occasion_date <= until)));
+  const live = lists.filter((l) => !l.archived && l.kind !== 'things' && (!l.occasion_date || (l.occasion_date >= todayIso && l.occasion_date <= until)));
   const groups = live.map((list) => ({ list, items: itemsOf(items, list.id).filter((i) => !isPlaced(i)) }))
     .filter((g) => g.items.length);
   for (const g of groups) {
@@ -802,5 +898,6 @@ export async function copyList(listId, { title, occasion_date = null, keepDays =
 /** For the gates: start from a clean phone. */
 export function resetPlanListsForTests() {
   tablesMissing = false;
+  me = undefined;
   try { globalThis.localStorage.removeItem(LOCAL_KEY); } catch { /* none */ }
 }

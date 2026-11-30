@@ -1,4 +1,5 @@
-// Tests/planLists.mjs — 30 Nov 2026 v5
+// Tests/planLists.mjs — 30 Nov 2026 v6
+// v6: things lists ticked off; who can see a list.
 // v5: use a list again (its days moved to next year); who's in per day; the
 // shopping list asked to follow.
 // v4: before your meals — soak, marinate, fresh, thaw; ticks kept.
@@ -59,10 +60,10 @@ function builder(table) {
   b.single = () => b; b.maybeSingle = () => b;
   b.then = (res, rej) => {
     let out = { data: [], error: null };
-    if (table.startsWith('plan_list')) out = missing;
+    if (table.startsWith('plan_list') || ['prep_done', 'shop_trips', 'shop_trip_moves'].includes(table)) out = missing;
     else if (table === 'households' && op === 'select') out = { data: [{ id: 'h1', name: 'Home' }], error: null };
     else if (table === 'household_members' && op === 'select') out = { data: [
-      { id: 'p1', display_name: 'Graeme', portion_factor: 1 }, { id: 'p2', display_name: 'Ellie', portion_factor: 0.5 }], error: null };
+      { id: 'p1', display_name: 'Graeme', portion_factor: 1 }, { id: 'p2', display_name: 'Ellie', portion_factor: 0.5, user_id: 'u2' }], error: null };
     else if (table === 'weekly_meal_plan') {
       if (op === 'insert') { const row = { id: nextId(), ...payload, meals: { id: payload.meal_id, ...(mealNames.get(payload.meal_id) || { name: 'A meal' }) } }; plan.push(row); out = { data: row, error: null }; }
       else if (op === 'update') { const row = plan.find((r) => r.id === eqs.id); out = row ? (Object.assign(row, payload), { data: row, error: null }) : { data: null, error: { code: 'PGRST116', message: 'no rows' } }; }
@@ -129,7 +130,7 @@ const pickGroup = (name) => $$('.list-group').find((g) => g.querySelector('h2') 
 const toastText = () => [...document.querySelectorAll('.toast')].map((t) => t.textContent).join(' | ');
 
 await open('#/plan-lists', 'planLists.js');
-check('first visit: three lists to start from, not a blank page', $$('.lists-starter').length === 3);
+check('first visit: four lists to start from, not a blank page', $$('.lists-starter').length === 4);
 check('starting a list is one field on the page', !!document.getElementById('list-new-name'));
 byText('.lists-starter', /Christmas/).click();
 await settle();
@@ -244,6 +245,50 @@ check('its two things on next year\'s days', copied.length === 2 && copied.every
 check('together still: same day and meal', new Set(copied.map((w) => w.a[0].week_start + w.a[0].day_of_week)).size === 1);
 await open(copyHash, 'planList.js');
 check('the copy has all four things', pills().length === 4);
+
+// ---- A things list: presents, ticked off, hidden from Ellie -------------------
+check('who sees it, in words', L.visibilityWords({ visibility: 'hidden', hidden_from: ['p2'] }, [{ id: 'p2', display_name: 'Ellie' }]) === 'Hidden from Ellie' && L.visibilityWords({ visibility: 'private' }) === 'Only you');
+check('hidden from nobody is everyone', L.cleanList({ title: 'x', visibility: 'hidden', hidden_from: [] }).visibility === 'household');
+check('whoever made it decides', L.canManage({ user_id: 'u1' }, 'u1') && !L.canManage({ user_id: 'u1' }, 'u2') && L.canManage({ user_id: null }, 'u2'));
+await open('#/plan-lists', 'planLists.js');
+await settle(60);
+check('a choice of meals or things to tick off', !!document.getElementById('list-kind-things'));
+check('the first visit offers a Presents list too', L.STARTERS.some((x) => x.title === 'Presents' && x.kind === 'things'));
+document.getElementById('list-new-name').value = 'Presents';
+const thingsKind = document.getElementById('list-kind-things');
+thingsKind.checked = true; thingsKind.dispatchEvent(new window.Event('change'));
+mount.querySelector('.lists-new').dispatchEvent(new window.Event('submit', { cancelable: true }));
+await settle(80);
+const presentsHash = window.location.hash;
+await open(presentsHash, 'planList.js');
+await settle(60);
+box.value = '';
+document.getElementById('list-add-text').value = 'Lego set\nBook';
+mount.querySelector('.list-add').dispatchEvent(new window.Event('submit', { cancelable: true }));
+await settle(60);
+const thingBoxes = () => $$('.list-things input[type="checkbox"]');
+check('things are real checkboxes, not pills', thingBoxes().length === 2 && !mount.querySelector('.list-pill'));
+check('no Put on a day for things', mount.querySelector('.action-bar').hidden);
+thingBoxes()[0].click();
+await settle(60);
+check('ticked off, and counted', /1 of 2 done/.test(mount.querySelector('.list-meta').textContent));
+byText('.list-thing-edit', /Edit/).click();
+await settle();
+document.getElementById('list-thing-group').value = 'Sam';
+byText('button', /Put in this group/, sheet()).click();
+await settle(60);
+check('grouped by person', !!byText('.list-things-h', /^Sam$/));
+byText('button', /Name, date and who sees it/).click();
+await settle();
+check('who can see it: three choices for whoever made it', !!document.getElementById('list-vis-private') && !!document.getElementById('list-vis-hidden'));
+const hid = document.getElementById('list-vis-hidden');
+hid.checked = true; hid.dispatchEvent(new window.Event('change'));
+const hideEllie = document.getElementById('list-hide-p2');
+hideEllie.checked = true; hideEllie.dispatchEvent(new window.Event('change'));
+byText('button', /^Save$/, sheet()).click();
+await settle(60);
+check('the list says who it is hidden from', /Hidden from Ellie/.test(mount.querySelector('.list-meta').textContent));
+check('a presents list is not a meal pool', !L.poolOf(L.readListsNow().lists, L.readListsNow().items, '2026-11-30').some((g) => g.list.kind === 'things'));
 
 // ---- Back on Lists -----------------------------------------------------------
 await open('#/plan-lists', 'planLists.js');

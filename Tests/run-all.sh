@@ -86,6 +86,7 @@ run "Upkeep — the coach, a day, a week, the seasons" upkeep.mjs
 run "Upkeep flow — set up, a low day, stop partway, undo" upkeepFlow.mjs
 run "Lists — write, choose, group, put on days, move, undo" planLists.mjs
 run "Shopping trips — fresh things later, move, send some" shopTrips.mjs
+run "List privacy — hidden lists never leak before 037" listPrivacy.mjs
 run "Live schema check — SCHEMA_VERIFY.sql in step with schema.md" schemaVerify.mjs
 run "Platform — what only breaks on a device"        platform.mjs
 run "Snapshots — every view's structure, frozen"      snapshot.mjs
