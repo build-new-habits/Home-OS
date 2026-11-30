@@ -1,5 +1,5 @@
 # Home PWA: Schema (Canonical)
-30 Nov 2026 v33
+30 Nov 2026 v34
 
 **This is the single source of truth for the database.** Every phase reads
 this before writing code. If live code and this document disagree, stop and
@@ -11,6 +11,22 @@ policies**, 3 trigger functions, 25 update triggers.
 
 **No longer single-owner.** Revision 8 moved 13 tables to household
 ownership; 5 remain personal. See §0f and §4.
+
+---
+
+## 0ae. Revision 36 — cooked, not eaten yet (30 Nov 2026)
+
+Three nullable columns on `plan_list_items`: `kept` (check in
+('fridge','freezer')), `portions` (smallint, check 1–20) and `use_by`
+(date). An item with `kept` set is food already cooked or bought ready:
+leftovers, a batch in the freezer, a ready meal. It leads the pool, soonest
+first, and goes on a day as a leftover (`weekly_meal_plan.is_leftover`), so
+it is never bought or cooked again. The app fills `use_by` in when nobody
+does: two days in the fridge (Food Standards Agency advice for leftovers),
+three months in the freezer. Until the migration runs, these three stay on
+the phone and the rest of the item still syncs.
+
+Migration: `migrations/036_cooked_portions.sql`.
 
 ---
 
@@ -1529,6 +1545,9 @@ Revision 35. Index on `household_id`.
 | placed_on | date | nullable. That day's date, for showing without reading the plan |
 | placed_slot | text | nullable; check in ('breakfast','lunch','dinner','snack') |
 | removed | boolean | not null default false. Taken off the list, not deleted, so an offline replay cannot bring it back |
+| kept | text | nullable; check in ('fridge','freezer'). Set = cooked, not eaten yet (revision 36) |
+| portions | smallint | nullable; check 1–20 (revision 36) |
+| use_by | date | nullable. When to eat it by (revision 36) |
 
 Revision 35. Indexes on `list_id` and `household_id`.
 

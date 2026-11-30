@@ -1,4 +1,5 @@
-// service-worker.js — 30 Nov 2026 v164
+// service-worker.js — 30 Nov 2026 v165
+// v165: cooked, not eaten yet — the fridge and freezer in the pool (data/planLists.js v3, views/planDays.js v2). Shell v212.
 // v164: The next seven days, day by day, with the pool (views/planDays.js v1 and components/daySheet.js v1, new; planLists v2; planList v2; planLists view v2; kitchenPlan; routes v21; navConfig v20). Shell v211.
 // v163: Lists — the notebook the plan starts from (data/planLists.js v1, views/planLists.js v1 and views/planList.js v1, new; routes v20; navConfig v19; recipe v21). Shell v210.
 // v162: the macro audit — raw chicken, meat on the bone, duck and goose, tins drained, tins read as tins (food_reference v7, ownRecipe v9, ingredientMatch v3, nutritionRepair v5, kitchenMeasures v2). Shell v209.
@@ -308,7 +309,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v211';
+const CACHE_NAME = 'home-os-shell-v212';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -386,9 +387,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=211',
-  './css/base.css?v=211',
-  './css/components.css?v=211',
+  './css/tokens.css?v=212',
+  './css/base.css?v=212',
+  './css/components.css?v=212',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

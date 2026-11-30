@@ -83,6 +83,7 @@ Status values are deliberately blunt:
 | 033_text_size | APPLIED | 28 Nov 2026 | run against "Home OS" (screenshot 21:52): "Success. No rows returned", then VERIFY: two PASS (column exists; limited to standard, large, largest) |
 | 034_upkeep_month_week | APPLIED | 29 Nov 2026 | run against "Home OS" (screenshot 14:20), then VERIFY: two PASS (column exists; limited to 1 to 5). Which week of the month now syncs to the household |
 | 035_plan_lists | APPLIED | 30 Nov 2026 | run against "Home OS" (screenshot 10:02: Success, no rows). 035_plan_lists_VERIFY.sql not yet seen. Lists now sync to the household |
+| 036_cooked_portions | NOT YET RUN | — | written 30 Nov 2026. Until it runs, where cooked food is kept, its portions and eat-by date stay on the phone |
 
 ## The honest caveat
 
