@@ -1,4 +1,7 @@
-// js/views/planHome.js — 30 Nov 2026 v1
+// js/views/planHome.js — 30 Nov 2026 v2
+// v2 (quality review, wave 3): Fill the open dinners opens here as a sheet
+// (components/fillSheet.js), and on Hearth the chosen day shows its
+// nutrition as one quiet strip, so nothing sends you off to the grid.
 // The Plan tab. One day at a time.
 //
 // Graeme, 30 Nov 2026, of the Plan page before this: "look how long that
@@ -53,6 +56,11 @@ import { isIdea } from '../data/mealIdeas.js';
 import { readDraft, writeDraft, clearDraft } from '../lib/planDraft.js';
 import { navigate } from '../router.js';
 import { daysFrom, entriesOn, entryWords, swapMoves } from './planDays.js';
+import { openFillSheet } from '../components/fillSheet.js';
+import { ingredientsForEntries } from '../data/plannedIngredients.js';
+import { groupByMeal, computeMacros } from '../data/meals.js';
+import { dayNutrition, nutritionRows } from '../data/nutrition.js';
+import { listDrinks, drinkNutritionItems } from '../data/drinks.js';
 
 const SLOT_WORDS = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack' };
 const HEARTH_SLOTS = ['breakfast', 'lunch', 'dinner'];
@@ -100,6 +108,8 @@ export function render(mountEl) {
   let members = [];
   let lists = readListsNow();
   let jobs = [];
+  let byMeal = new Map();
+  let openBefore = null; // open dinners at the last load, for the one small celebration
   const hearth = () => isHearth();
 
   // ---- Shell ----------------------------------------------------------------
@@ -123,7 +133,8 @@ export function render(mountEl) {
   const prepWrap = el('section', { class: 'plan-home-prep', 'aria-labelledby': 'plan-home-prep-h' });
   const listsWrap = el('section', { class: 'plan-home-lists', 'aria-label': 'Lists' });
   const status = el('p', { class: 'field-hint plan-home-status', role: 'status' });
-  page.append(top, status, daySection, prepWrap, listsWrap);
+  const nutriWrap = el('section', { class: 'plan-home-nutri', 'aria-label': 'Nutrition for the day' });
+  page.append(top, status, daySection, nutriWrap, prepWrap, listsWrap);
 
   const bar = createActionBar({ label: 'Add a meal', onClick: () => primaryAction && primaryAction() });
   mountEl.appendChild(bar.element);
@@ -271,7 +282,7 @@ export function render(mountEl) {
     const open = openDinners(days, entries);
     if (hearth() && open.length >= 2) {
       bar.setLabel(`Fill ${open.length} open dinners`);
-      primaryAction = () => (window.location.hash = '#/plan-this-week?week=this&fill=1');
+      primaryAction = () => fill(bar.element.querySelector('button'));
     } else if (!dinner) {
       bar.setLabel(`Add ${dayWord} dinner`);
       primaryAction = () => choose('dinner');
@@ -285,10 +296,34 @@ export function render(mountEl) {
     bar.setDisabled(false);
   }
 
+  // v2: the chosen day's figures, Hearth only. One portion of each, as the grid counts.
+  function paintNutri() {
+    nutriWrap.replaceChildren();
+    nutriWrap.hidden = !hearth();
+    if (!hearth()) return;
+    const day = selDay();
+    const on = entriesOn(entries, day).filter((e) => !isGoingOut(e.meals) && !isIdea(e.meals));
+    const items = on.map((e) => {
+      const rows = byMeal.get(e.meal_id) || [];
+      if (!rows.length) return null;
+      const m = computeMacros(rows, { serves: (e.meals && e.meals.default_serves) || 1 });
+      return { perServing: m.perServing, complete: m.complete };
+    }).filter(Boolean).concat(drinkNutritionItems(listDrinks(day.week_start, day.day_of_week)));
+    if (!items.length) { nutriWrap.hidden = true; return; }
+    const totals = dayNutrition(items);
+    const dl = el('dl', { class: 'plan-nutri-strip' });
+    for (const row of nutritionRows(totals.totals, totals.complete)) {
+      const value = row.amount === null ? '–' : (row.unit === 'kcal' ? row.amount.toLocaleString('en-GB') : `${row.percent}%`);
+      dl.appendChild(el('div', {}, [el('dt', { text: row.unit === 'kcal' ? 'kcal' : row.label }), el('dd', { text: value })]));
+    }
+    nutriWrap.append(dl, el('p', { class: 'field-hint', text: 'One portion of each, against UK reference intakes.' }));
+  }
+
   function paintAll() {
     paintHead();
     paintStrip();
     paintDay();
+    paintNutri();
     paintPrep();
     paintLists();
     paintPrimary();
@@ -301,6 +336,12 @@ export function render(mountEl) {
     writeDraft({ origin: 'home', day: day.day_of_week, slot, week_start: day.week_start, iso: day.iso,
       mealId: null, mealName: null, search: null, replaceEntryId: null });
     navigate('plan-choose');
+  }
+
+  function fill(opener) {
+    if (!hearth()) { showHearthCard('fillWeek'); return; }
+    openFillSheet({ days, entries, members, hearth: true, returnFocusTo: opener,
+      onAdded: (n) => { if (!destroyed && n) load(); } });
   }
 
   async function placeIdea(item, slot, button) {
@@ -437,7 +478,7 @@ export function render(mountEl) {
           const msg = n === 0 ? 'Nothing to buy for the plan.' : `Shopping list updated: ${n} thing${n === 1 ? '' : 's'}.`;
           api.close(); showToast(msg); announce(msg);
         });
-        add('Fill the open dinners', () => { api.close(); if (hearth()) (window.location.hash = '#/plan-this-week?week=this&fill=1'); else showHearthCard('fillWeek'); }, hearth() ? '' : 'Hearth');
+        add('Fill the open dinners', () => { api.close(); fill(more); }, hearth() ? '' : 'Hearth');
         add('The whole week, with what is not on a day', () => { api.close(); navigate('plan-days'); });
         add('See as a grid, with nutrition', () => { api.close(); (window.location.hash = '#/plan-this-week?week=this'); });
         add('Weeks ahead', () => { api.close(); if (hearth()) navigate('plan-next-week'); else showHearthCard('planAhead'); }, hearth() ? '' : 'Hearth');
@@ -458,6 +499,19 @@ export function render(mountEl) {
     } else {
       status.textContent = '';
       entries = results.flatMap((r) => r.data || []);
+    }
+    // v2: one small, quiet celebration. Never a streak, never a score: said
+    // once, at the moment the last open dinner is filled.
+    const openNow = openDinners(days, entries).length;
+    if (openBefore !== null && openBefore > 0 && openNow === 0) {
+      const msg = 'Every dinner for the next seven days is planned.';
+      showToast(msg); announce(msg);
+    }
+    openBefore = openNow;
+    if (hearth()) {
+      const ing = await ingredientsForEntries(entries).catch(() => null);
+      if (destroyed) return;
+      byMeal = ing && ing.ok ? groupByMeal(ing.data) : new Map();
     }
     if (hearth()) {
       const res = await loadPrepJobs(today, entries).catch(() => null);
