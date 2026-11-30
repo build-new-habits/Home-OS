@@ -1,4 +1,5 @@
-// service-worker.js — 30 Nov 2026 v173
+// service-worker.js — 30 Nov 2026 v174
+// v174: recipe photos, batch 002 — ten more Christmas dishes (data/recipe_images.json). Shell v221.
 // v173: recipe photos, batch 001 — ten Christmas mains (data/recipe_images.json; assets/recipes/*.webp are not precached). Shell v220.
 // v172: Upkeep, the planning way — choose chores on the week, move, next week, put back, swap; Today follows; a things-list item as a job (data/upkeepMoves.js v1, new; choreCoach v6; upkeepWeek; upkeep v6; kitchenToday v20; planList v5). Shell v219.
 // v171: sharing the work — who's cooking, who's doing the shop (data/claims.js v1, new; shopTrips v4; planDays v6; kitchenShop v16). Shell v218.
@@ -317,7 +318,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v220';
+const CACHE_NAME = 'home-os-shell-v221';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -401,9 +402,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=220',
-  './css/base.css?v=220',
-  './css/components.css?v=220',
+  './css/tokens.css?v=221',
+  './css/base.css?v=221',
+  './css/components.css?v=221',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',
