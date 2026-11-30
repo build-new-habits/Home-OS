@@ -1446,6 +1446,7 @@ apply immediately, no save step (principle 7).
 | Column | Type | Notes |
 |---|---|---|
 | name | text | not null, default 'My household' |
+| share_style | text | not null default 'board'; check in ('board','own','turns'). Revision 40: how the household shares jobs |
 
 No `user_id`. Membership is what grants access, and it lives in
 `household_members`. Access policy keys on `id in (select
@@ -1558,6 +1559,7 @@ Index on `(household_id, created_at)` for the monthly count.
 | archived | boolean | not null default false. Stopped, not deleted |
 | assignee_member_id | uuid | nullable, references household_members, on delete set null (Hearth) |
 | month_week | smallint | nullable; check 1–5. Which week of the month a monthly job comes round (5 = last). With `weekdays`, that day in that week (revision 34) |
+| turn_member_ids | uuid[] | not null default '{}'. Revision 40: who a job takes turns between (the 'turns' style) |
 
 Revision 32. Index on `household_id`.
 
@@ -1568,6 +1570,8 @@ Revision 32. Index on `household_id`.
 | job_id | uuid | not null, references upkeep_jobs, **on delete cascade** |
 | on_date | date | not null |
 | kind | text | not null default 'full'; check in ('full','part','setup','guess') |
+| done_by | uuid | references household_members, on delete set null. Revision 40: who ticked it |
+| done_at | timestamptz | Revision 40: when it was ticked |
 
 Revision 32. **`unique (job_id, on_date)`**: a part then the rest on the same
 day upgrades the row to `full`; a double tap or an offline replay is

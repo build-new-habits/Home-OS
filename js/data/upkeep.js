@@ -100,8 +100,15 @@ function cleanJob(job) {
   return out;
 }
 
-const toRow = (d) => ({ job_id: d.job_id, on_date: d.on, kind: d.kind });
-const fromRow = (r) => ({ job_id: r.job_id, on: r.on_date, kind: r.kind });
+// 30 Nov 2026 (migration 040): who ticked it and when, so a household can
+// see what is already done and work around it. Until 040 runs, ticks are
+// sent without them and the phone keeps its own.
+let doneByColumn = true;
+const isDoneByMissing = (e) => Boolean(e) && (e.code === '42703' || e.code === 'PGRST204' || /done_by|done_at/.test(String(e.message || '')));
+const toRow = (d) => (doneByColumn
+  ? { job_id: d.job_id, on_date: d.on, kind: d.kind, done_by: d.by || null, done_at: d.at || null }
+  : { job_id: d.job_id, on_date: d.on, kind: d.kind });
+const fromRow = (r) => ({ job_id: r.job_id, on: r.on_date, kind: r.kind, by: r.done_by || null, at: r.done_at || null });
 
 // ---- Content (shipped with the app) --------------------------------------
 
@@ -147,7 +154,11 @@ async function pushPending(state) {
       const q = p.remove
         ? supabase.from(DONE).delete().eq('job_id', p.job_id).eq('on_date', p.on)
         : supabase.from(DONE).upsert(toRow(p), { onConflict: 'job_id,on_date' });
-      const { error } = await q;
+      let { error } = await q;
+      if (error && !p.remove && doneByColumn && isDoneByMissing(error)) {
+        doneByColumn = false;
+        ({ error } = await supabase.from(DONE).upsert(toRow(p), { onConflict: 'job_id,on_date' }));
+      }
       if (error) { if (missingTable(error)) { tablesMissing = true; return; } keep.push(p); }
     }
     state.pendingDone = keep;
@@ -168,8 +179,12 @@ export async function loadUpkeep() {
     const since = new Date(Date.now() - 400 * 86400000).toISOString().slice(0, 10);
     let [jobsRes, doneRes] = await withTimeout(Promise.all([
       supabase.from(JOBS).select(jobFields().join(', ')),
-      supabase.from(DONE).select('job_id, on_date, kind').gte('on_date', since)
+      supabase.from(DONE).select(doneByColumn ? 'job_id, on_date, kind, done_by, done_at' : 'job_id, on_date, kind').gte('on_date', since)
     ]));
+    if (doneRes.error && doneByColumn && isDoneByMissing(doneRes.error)) {
+      doneByColumn = false;
+      doneRes = await withTimeout(supabase.from(DONE).select('job_id, on_date, kind').gte('on_date', since));
+    }
     if (jobsRes.error && lateColumns && missingColumn(jobsRes.error)) {
       lateColumns = false;
       jobsRes = await withTimeout(supabase.from(JOBS).select(jobFields().join(', ')));
@@ -198,7 +213,9 @@ export async function loadUpkeep() {
     }
     if (remoteJobs.length) {
       state.jobs = remoteJobs;
-      state.done = (doneRes.data || []).map(fromRow);
+      // Without 040, keep who-ticked-it from this phone's own records.
+      const mineBy = new Map(state.done.filter((d) => d.by).map((d) => [`${d.job_id}|${d.on}`, d]));
+      state.done = (doneRes.data || []).map(fromRow).map((d) => (d.by ? d : { ...d, by: (mineBy.get(`${d.job_id}|${d.on}`) || {}).by || null, at: (mineBy.get(`${d.job_id}|${d.on}`) || {}).at || null }));
       if (!state.setupOn) state.setupOn = since;
     }
     writeLocal(state);
@@ -281,11 +298,12 @@ const RANK = { guess: 0, setup: 1, part: 2, full: 3 };
  * @returns {{ ok, data: { previous: object|null, where } }} — previous is
  *   what Undo puts back.
  */
-export async function markDone(jobId, kind, onIso) {
+export async function markDone(jobId, kind, onIso, by = null) {
   const state = readLocal();
   const previous = state.done.find((d) => d.job_id === jobId && d.on === onIso) || null;
   const finalKind = previous && RANK[previous.kind] > RANK[kind] ? previous.kind : kind;
-  const entry = { job_id: jobId, on: onIso, kind: finalKind };
+  const entry = { job_id: jobId, on: onIso, kind: finalKind,
+    by: (previous && previous.by) || by || null, at: (previous && previous.at) || new Date().toISOString() };
   state.done = state.done.filter((d) => !(d.job_id === jobId && d.on === onIso)).concat(entry);
   const where = await mirrorDone(state, entry);
   return { ok: true, data: { previous, entry, done: state.done, where } };

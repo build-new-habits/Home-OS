@@ -385,9 +385,33 @@ check('and Do it with me is ready for it', /Do it with me is ready/.test(toastTe
   check('the job keeps who is on it', JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.id === sink.id).assignee_member_id === 'm-sam');
   await open('#/upkeep-room?room=kitchen', 'upkeepRoom.js');
   check('the room says Sam is on it', /Sam is on it/.test(text()));
+  // 30 Nov 2026: the first time Upkeep sees two people, it asks how the home shares jobs.
+  mem.delete('home-os-share-style');
   await open('#/upkeep', 'upkeep.js');
+  check('asked once: how does your home share jobs?', /How does your home share jobs\?/.test(text()) && !!document.getElementById('upkeep-share-board'));
+  check('a shared board is the default', document.getElementById('upkeep-share-board').checked);
+  const own = document.getElementById('upkeep-share-own');
+  own.checked = true; own.dispatchEvent(new window.Event('change')); await settle(60);
+  check('the choice is kept', mem.get('home-os-share-style') === 'own');
   check('Today offers Mine and anyone\'s, or Everyone\'s', !!byText('.upkeep-choice-row button', /^Mine and anyone’s$/));
   check('nothing keeps score', !/most|points|leader|score|streak/i.test(text()));
+  // The board: write a job, tick it, see who did it.
+  mem.set('home-os-share-style', 'board');
+  await open('#/upkeep', 'upkeep.js');
+  check('on the board style, Mine / Everyone\'s is not asked', !byText('.upkeep-choice-row button', /^Mine and anyone’s$/));
+  const boardIn = document.getElementById('upkeep-board-new');
+  check('the board: one line to write a job', !!boardIn);
+  boardIn.value = 'Fix the bathroom door';
+  boardIn.closest('form').dispatchEvent(new window.Event('submit', { cancelable: true })); await settle(80);
+  const boardRow = $$('.upkeep-board .upkeep-job').find((li) => /Fix the bathroom door/.test(li.textContent));
+  check('it is on the board, anyone’s', !!boardRow && /Anyone’s/.test(boardRow.textContent));
+  boardRow.querySelector('.upkeep-tick').click(); await settle(80);
+  const boardDone = $$('.upkeep-board .upkeep-job').find((li) => /Fix the bathroom door/.test(li.textContent));
+  check('ticked: crossed off, with who did it', !!boardDone && boardDone.classList.contains('is-complete') && /Done by you/.test(boardDone.textContent), boardDone && boardDone.textContent);
+  const tick = JSON.parse(mem.get('home-os-upkeep')).done.find((d) => d.by === 'm-me');
+  check('the tick keeps who and when', !!tick && !!tick.at);
+  const board = JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.title === 'Fix the bathroom door');
+  check('a board job never enters the day\'s fitting', !$$('.upkeep-today .upkeep-job h3').some((h) => h.textContent === 'Fix the bathroom door') && board.template_id === 'board');
   globalThis.__HOME_OS_SUPABASE_STUB__.from = realFrom;
   store.setSession(null);
 }

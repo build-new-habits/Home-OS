@@ -26,7 +26,7 @@ function dayWords(iso, todayIso) {
 /**
  * @param {{ job: object, todayIso: string, done?: boolean, version?: string, minutes?: number, onChanged: Function, returnFocusTo: HTMLElement }} o
  */
-export function openJobSheet({ job, todayIso, done = false, version = 'full', minutes = null, onChanged, returnFocusTo }) {
+export function openJobSheet({ job, todayIso, done = false, version = 'full', minutes = null, onChanged, returnFocusTo, people = null, by = null }) {
   const steps = (version === 'quick' && job.quick ? job.quick.steps : job.steps) || [];
   const mins = minutes || job.minutes;
   const changed = () => { if (typeof onChanged === 'function') onChanged(); };
@@ -59,6 +59,27 @@ export function openJobSheet({ job, todayIso, done = false, version = 'full', mi
         body.appendChild(often);
       }
 
+      // 30 Nov 2026: Who does it, when the household has each of us on our
+      // own jobs. On the shared board nobody is asked to choose.
+      if (people && people.style === 'own' && (people.members || []).length > 1) {
+        const whoSet = el('fieldset', { class: 'upkeep-often' }, [el('legend', { text: 'Who does it' })]);
+        const chips = el('div', { class: 'upkeep-often-chips' });
+        for (const [id, label] of [[null, 'Anyone'], ...people.members.map((m) => [m.id, people.self && m.id === people.self.id ? 'Me' : m.display_name])]) {
+          const b = el('button', { type: 'button', class: 'chip-toggle', 'aria-pressed': String((job.assignee_member_id || null) === id), text: label });
+          b.addEventListener('click', async () => {
+            const res = await saveJob({ ...job, assignee_member_id: id });
+            if (!res.ok) { showToast(res.error.message); return; }
+            job.assignee_member_id = id;
+            for (const c of chips.children) c.setAttribute('aria-pressed', String(c === b));
+            announce(id ? `${label === 'Me' ? 'Yours' : `${label}’s`} from now on.` : 'Anyone’s.');
+            changed();
+          });
+          chips.appendChild(b);
+        }
+        whoSet.append(chips, el('p', { class: 'field-hint', text: 'Their Today shows it. Nobody keeps score.' }));
+        body.appendChild(whoSet);
+      }
+
       const ul = el('ul', { class: 'plan-home-actions' });
       const action = (text, fn) => {
         const b = el('button', { type: 'button', class: 'plan-home-action', text });
@@ -67,7 +88,7 @@ export function openJobSheet({ job, todayIso, done = false, version = 'full', mi
       };
       if (!done) {
         action('Mark done', async () => {
-          const res = await markDone(job.id, 'full', todayIso);
+          const res = await markDone(job.id, 'full', todayIso, by);
           if (!res.ok) return;
           api.close();
           changed();

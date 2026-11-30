@@ -13,7 +13,7 @@
 
 import { el } from '../lib/dom.js';
 import { segments, stateLabel } from '../lib/choreCoach.js';
-import { getHousehold, findSelf } from '../data/household.js';
+import { getHousehold, findSelf, shareStyleOf } from '../data/household.js';
 import { getState } from '../lib/store.js';
 
 /**
@@ -24,11 +24,11 @@ import { getState } from '../lib/store.js';
 export async function loadPeople() {
   try {
     const res = await getHousehold();
-    if (!res.ok) return { members: [], self: null };
+    if (!res.ok) return { members: [], self: null, style: shareStyleOf(null) };
     const state = getState() || {};
     const userId = state.session && state.session.user && state.session.user.id;
-    return { members: res.data.members || [], self: findSelf(res.data, userId) };
-  } catch { return { members: [], self: null }; }
+    return { members: res.data.members || [], self: findSelf(res.data, userId), style: shareStyleOf(res.data) };
+  } catch { return { members: [], self: null, style: shareStyleOf(null) }; }
 }
 
 /** "Sam" for a member id, or '' when nobody is on it. */
