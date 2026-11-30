@@ -1,4 +1,5 @@
-// js/views/planLists.js — 30 Nov 2026 v3
+// js/views/planLists.js — 30 Nov 2026 v4
+// v4: a starter for a date shows only in the eight weeks before it.
 // v3: meals or things to tick off; a Presents starter; who can see each list.
 // v2: a way to the next seven days.
 // v1: Lists (revision 35). The notebook the plan starts from.
@@ -12,7 +13,7 @@ import { el, field } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import {
-  loadLists, readListsNow, createList, listOrder, itemsOf, summaryOf, shortDay, longDay, STARTERS, visibilityWords
+  loadLists, readListsNow, createList, listOrder, itemsOf, summaryOf, shortDay, longDay, STARTERS, STARTER_WEEKS, visibilityWords, daysFrom as daysBetween
 } from '../data/planLists.js';
 import { getHousehold } from '../data/household.js';
 import { nextDate, OCCASIONS } from '../lib/occasions.js';
@@ -30,6 +31,15 @@ export function starterDate(starter, today = todayIso()) {
   if (!starter.occasion) return null;
   const occasion = OCCASIONS.find((o) => o.id === starter.occasion);
   return occasion ? nextDate(occasion, today) : null;
+}
+
+/** The starters worth offering today: dated ones only when near. Pure apart from today. */
+export function startersFor(today = todayIso()) {
+  return STARTERS.filter((s) => {
+    const date = starterDate(s, today);
+    if (!s.occasion) return true;
+    return !!date && daysBetween(today, date) <= STARTER_WEEKS * 7;
+  });
 }
 
 export function render(mountEl) {
@@ -91,7 +101,7 @@ export function render(mountEl) {
     if (!ordered.length) {
       listsWrap.appendChild(el('h2', { id: 'lists-yours', text: 'Start with one of these' }));
       const ul = el('ul', { class: 'lists-starters' });
-      for (const starter of STARTERS) {
+      for (const starter of startersFor(today)) {
         const date = starterDate(starter, today);
         const btn = el('button', { type: 'button', class: 'btn lists-starter' }, [
           el('span', { class: 'lists-starter-title', text: starter.title }),

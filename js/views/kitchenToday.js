@@ -1,4 +1,9 @@
-// js/views/kitchenToday.js — 30 Nov 2026 v20
+// js/views/kitchenToday.js — 30 Nov 2026 v21
+// v21 (Graeme, 30 Nov 2026: "I don't need two macro counts ... We are not
+// calorie counting for weight loss here"): no Eaten ticks and no "Eaten so
+// far today". One nutrition panel, for the day as planned. We cooked it
+// still takes things out of the pantry, and still marks the meal behind
+// the scenes so the shopping list stops counting it.
 // v20: the Upkeep count follows chores moved on the week.
 // v19: Before your meals shows on Hearth only (Free sees a line on the next
 // seven days instead, not here: Today stays calm).
@@ -56,7 +61,6 @@ import { todayIso } from '../lib/dates.js';
 import { listPlan, servesFor, isLeftover, leftoversReady } from '../data/mealPlan.js';
 import { getHousehold } from '../data/household.js';
 import { portionsControl } from '../components/portionsControl.js';
-import { eatenTick } from '../components/eatenTick.js';
 import { wasTaken, planForEntry, takeForEntry, markTaken } from '../data/pantryTaken.js';
 import { sparePortions, entryPortions, portionWords } from '../data/portions.js';
 import { openSpareSheet } from '../components/spareSheet.js';
@@ -84,7 +88,7 @@ import { getState } from '../lib/store.js';
 import { loadUpkeep } from '../data/upkeep.js';
 import { planDay } from '../lib/choreCoach.js';
 import { todaysChoices, cookingHours } from '../components/upkeepParts.js';
-import { eatenOf, setEaten } from '../data/eaten.js';
+import { setEaten } from '../data/eaten.js';
 import { repairNutrition, unseenFixes } from '../data/nutritionRepair.js';
 import { looksAhead } from '../lib/foodWeek.js';
 import { loadPrepJobs } from '../data/prepJobs.js';
@@ -333,20 +337,13 @@ export function render(mountEl) {
     const drinkNote = drinks.length ? ` Includes ${drinks.length} drink${drinks.length === 1 ? '' : 's'}.` : '';
     const items = entries.map(itemFor).filter(Boolean).concat(drinkItems);
     nutritionWrap.replaceChildren();
-    const eaten = eatenOf(entries);
-    const eatenItems = eaten.map(itemFor).filter(Boolean);
-    if (eatenItems.length > 0) {
-      const day = dayNutrition(eatenItems.concat(drinkItems));
-      const note = `${eaten.length} of ${entries.length} planned meal${entries.length === 1 ? '' : 's'} ticked as eaten. One portion of each, against UK adult reference intakes.${drinkNote}`;
-      nutritionWrap.appendChild(nutritionBars({ id: 'today-eaten-h', title: 'Eaten so far today', totals: day.totals, complete: day.complete, note }));
-    }
     if (items.length > 0) {
       const day = dayNutrition(items);
       const skipped = entries.length - (items.length - drinkItems.length);
       let note = 'An estimate for what is planned, one portion of each, against UK adult reference intakes.';
       note += drinkNote;
       if (skipped > 0) note += ` ${skipped} planned meal${skipped === 1 ? ' has' : 's have'} no ingredients yet, so ${skipped === 1 ? 'it is' : 'they are'} not counted.`;
-      nutritionWrap.appendChild(nutritionBars({ id: 'today-nutrition-h', title: eatenItems.length ? 'Today as planned' : "Today's nutrition", totals: day.totals, complete: day.complete, note }));
+      nutritionWrap.appendChild(nutritionBars({ id: 'today-nutrition-h', title: "Today's nutrition", totals: day.totals, complete: day.complete, note }));
     }
   }
 
@@ -466,7 +463,6 @@ export function render(mountEl) {
     card.appendChild(facts);
     // v10: one line and a Change button, not nine controls on the card.
     if (!isLeftover(entry)) card.appendChild(portionsLine(entry));
-    card.appendChild(eatenTick(entry, tickOptions()));
     const buttons = el('div', { class: 'today-next-buttons' });
     buttons.appendChild(el('a', { class: 'btn today-next-open', href: recipeHref(meal, entry), text: 'Open recipe' }));
     const cooked = el('button', { type: 'button', class: 'btn today-next-cooked', text: 'We cooked it', 'aria-haspopup': 'dialog' });
@@ -488,14 +484,6 @@ export function render(mountEl) {
    * Cooking is the one moment the app knows what left the cupboard. Offer to
    * take it out, show exactly what will change, and never do it silently.
    */
-  function tickOptions() {
-    return {
-      signal: controller.signal, members, entries: weekEntries,
-      onChange: () => { paintNutrition(); loadUseSoon(); },
-      onLeftovers: () => { if (!destroyed) loadMeals(); }
-    };
-  }
-
   async function offerDepletion(entry, returnFocusTo) {
     const meal = entry.meals || {};
     if (wasTaken(entry.id)) {
@@ -582,7 +570,6 @@ export function render(mountEl) {
         for (const entry of here) {
           const one = el('span', { class: 'today-meal-entry' });
           one.appendChild(el('a', { href: recipeHref(entry.meals, entry), text: `${(entry.meals && entry.meals.name) || 'Planned'}${isLeftover(entry) ? ' (leftovers)' : ''}` }));
-          one.appendChild(eatenTick(entry, tickOptions()));
           names.appendChild(one);
         }
         text.appendChild(names);

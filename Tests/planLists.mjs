@@ -281,7 +281,7 @@ document.getElementById('list-thing-group').value = 'Sam';
 byText('button', /Put in this group/, sheet()).click();
 await settle(60);
 check('grouped by person', !!byText('.list-things-h', /^Sam$/));
-byText('button', /Name, date and who sees it/).click();
+byText('button', /^Edit$/).click();
 await settle();
 check('who can see it: three choices for whoever made it', !!document.getElementById('list-vis-private') && !!document.getElementById('list-vis-hidden'));
 const hid = document.getElementById('list-vis-hidden');
@@ -478,6 +478,14 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   check('seven days under Plan', $$('.days-week .days-day').length === 7);
   check('the shopping list and Fill the week are on Plan', !!byText('.days-jobs button', /Update shopping list/) && !!byText('.days-jobs a', /Fill the week for me/));
   check('and the grid is one link away', !!byText('a', /See as a grid/));
+}
+
+// ---- 30 Nov 2026: starters near their date; Edit beside the name ----------
+{
+  const V = await imp('js/views/planLists.js');
+  const titles = (d) => V.startersFor(d).map((x) => x.title);
+  check('Christmas is offered in the eight weeks before it', titles('2026-11-30').includes('Christmas') && titles('2026-11-30').includes('Presents'));
+  check('and not in the summer', !titles('2026-07-01').includes('Christmas') && !titles('2026-07-01').includes('Presents') && titles('2026-07-01').includes('Dinners to have soon'));
 }
 
 if (typeof cleanup === 'function') cleanup();

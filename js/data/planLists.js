@@ -103,6 +103,10 @@ export const SLOTS = Object.freeze([
 const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 
 /** Lists to start from, so the first visit is not a blank page. */
+// Starters for a date (Christmas, presents) are offered only in the eight
+// weeks before it (Graeme, 30 Nov 2026: "is it Christmas because the app is
+// being smart and knows?" It was not: it showed all year). See startersFor.
+export const STARTER_WEEKS = 8;
 export const STARTERS = Object.freeze([
   { title: 'Dinners to have soon', blurb: 'The meals you fancy over the next week or two.' },
   { title: 'Lunch options', blurb: 'A few lunches to choose from on the day.' },

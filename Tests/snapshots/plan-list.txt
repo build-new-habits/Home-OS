@@ -1,8 +1,9 @@
 a.back-link"Lists"
-h1"This list has gone"
+div.list-title-row
+  h1"This list has gone"
+  button.btn.btn-small.list-edit[type=button][hidden=]"Edit"
 p.field-hint.list-meta
 div.list-add-buttons
-  button.btn.list-edit[type=button][hidden=]"Name, date and who sees it"
   button.btn.list-edit[type=button][hidden=]"Use this list again"
 form.list-add[hidden=]
   div.field
