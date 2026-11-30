@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-# scripts/world_pantry.py — 29 Nov 2026 v2
+# scripts/world_pantry.py — 30 Nov 2026 v3
+# v3: the macro audit. Meat bought on the bone counted on the bone; duck
+# from labels for the cut (the old row was a whole duck's fat and skin);
+# goose as roasted, fat poured off; a boneless turkey breast and diced lamb
+# of their own; tins of beans, lentils, tuna and sweetcorn at their drained
+# weight; curry pastes and tuna by the names lines use. Reference v7.
+#   Graeme, 29 Nov 2026: "We need to ensure all recipes have accurate macros."
 # v2: whole fish (as bought: half the weight is flesh) and fresh plum
 # tomatoes; "plum tomatoes" no longer means a tin. Reference v6.
 #   Graeme, 29 Nov 2026: a whole sea bass recipe came out at 1,202 kcal.
@@ -43,14 +49,20 @@ LABEL = 'Typical of UK supermarket labels per 100 g; brands vary.'
 
 SPEC = [
   # ---------------- Meat and poultry ----------------
-  dict(slug='turkey-crown', name='Turkey crown', category='food_fresh', aliases=['turkey', 'turkey breast joint', 'turkey crown joint', 'whole turkey'],
+  # v3: a crown is bought on the bone; the boneless breast joint is its own food.
+  dict(slug='turkey-crown', name='Turkey crown', category='food_fresh', aliases=['turkey crown joint', 'whole turkey', 'turkey crown on the bone'],
+       src=('uk', 'Turkey, whole, raw, weighed with bone'),
+       basis_extra='Per 100 g as bought, on the bone. CoFID weighs a whole bird; a crown has a little less bone, so this may count slightly low.'),
+  dict(slug='turkey-breast', name='Turkey breast joint', category='food_fresh', aliases=['turkey', 'turkey breast', 'turkey breast joint', 'turkey breast fillet', 'turkey breast fillets', 'turkey steaks', 'boneless turkey breast'],
        src=('us', 'Turkey, all classes, breast, meat and skin, raw')),
   dict(slug='gammon-joint', name='Gammon joint', category='food_fresh', aliases=['gammon', 'ham joint', 'unsmoked gammon', 'smoked gammon'],
        src=('uk', 'Ham, gammon joint, raw')),
   dict(slug='beef-fillet', name='Beef fillet', category='food_fresh', aliases=['fillet steak', 'beef tenderloin', 'fillet of beef', 'tenderloin'],
        src=('uk', 'Beef, fillet steak, raw, lean and fat')),
-  dict(slug='duck-leg', name='Duck leg', category='food_fresh', aliases=['duck legs', 'duck'], grams_per_item=200, item_label='leg',
-       src=('us', 'Duck, domesticated, meat and skin, raw'), basis_extra='One leg is the meat and skin of a 300 g leg, about 200 g.'),
+  # v3: the USDA row was a whole duck's meat, fat and skin (404 kcal), far
+  # fattier than a leg or a breast. UK labels for the cut itself instead.
+  dict(slug='duck-leg', name='Duck leg', category='food_fresh', aliases=['duck legs', 'duck'], grams_per_item=230, item_label='leg',
+       src=('label', 263, 15.0, 22.5, 0.0, 0.0, 'Typical of UK supermarket labels for raw duck legs, skin on and bone in, per 100 g as sold (227 to 300 kcal). One leg is about 230 g.')),
   dict(slug='chicken-livers', name='Chicken livers', category='food_fresh', aliases=['chicken liver', 'livers'],
        src=('uk', 'Liver, chicken, raw')),
   dict(slug='bacon-streaky-raw', name='Streaky bacon', category='food_fresh', aliases=['streaky bacon rashers', 'smoked streaky bacon'], grams_per_item=18, item_label='rasher',
@@ -63,8 +75,13 @@ SPEC = [
        src=('uk', 'Sausages, pork, raw')),
   dict(slug='venison-diced', name='Venison', category='food_fresh', aliases=['diced venison', 'venison steak'],
        src=('uk', 'Venison, meat only, raw')),
-  dict(slug='lamb-leg', name='Leg of lamb', category='food_fresh', aliases=['lamb leg', 'lamb leg joint'],
-       src=('us', 'Lamb, leg, shank half, separable lean only, trimmed to 1/4" fat, choice, raw')),
+  # v3: a leg of lamb is bought on the bone, and its fat is eaten; the old
+  # figure was boneless lean only. Diced lamb is its own food.
+  dict(slug='lamb-leg', name='Leg of lamb', category='food_fresh', aliases=['lamb leg', 'lamb leg joint', 'whole leg of lamb', 'leg of lamb on the bone'],
+       src=('uk', 'Lamb, New Zealand, leg, whole, frozen, raw, lean and fat, weighed with bone'),
+       basis_extra='Per 100 g as bought, on the bone. The only raw leg-on-the-bone figure in CoFID is for New Zealand lamb.'),
+  dict(slug='lamb-diced', name='Diced lamb', category='food_fresh', aliases=['lamb, diced', 'diced lamb leg', 'boneless leg of lamb', 'lamb leg steaks', 'stewing lamb', 'lamb pieces'],
+       src=('uk', 'Lamb, average, raw, lean and fat')),
 
   # ---------------- Fish and shellfish ----------------
   dict(slug='hake-fillet', name='Hake fillet', category='food_fresh', aliases=['hake', 'white fish fillet'],
@@ -323,11 +340,17 @@ SPEC = [
        src=('label', 280, 0.3, 0.2, 69.0, 1.5, LABEL)),
 
   # ---------------- Christmas, second batch (27 Nov 2026) ----------------
-  dict(slug='goose', name='Goose', category='food_fresh', aliases=['whole goose', 'goose crown'], grams_per_item=1800, item_label='goose',
-       src=('uk', 'Goose, meat, raw, fat and skin'),
-       basis_extra='One goose is a 4.5 kg oven-ready bird: about 1.8 kg of meat and skin once the bones and the fat that runs off are taken away.'),
-  dict(slug='pheasant', name='Pheasant', category='food_fresh', aliases=['pheasant breasts', 'pheasant breast', 'brace of pheasant'],
+  # v3: counted as roasted, because the fat that runs out is spooned off.
+  # CoFID's raw and roasted rows keep the protein (16.5 g raw, 27.5 g roasted
+  # per 100 g), so 1.8 kg of raw meat, fat and skin roasts to about 1.08 kg.
+  dict(slug='goose', name='Goose', category='food_fresh', aliases=['whole goose', 'goose crown'], grams_per_item=1080, item_label='goose',
+       src=('uk', 'Goose, meat, roasted, fat and skin'),
+       basis_extra='One goose is a 4.5 kg oven-ready bird: about 1.8 kg of raw meat, fat and skin, which roasts to about 1.08 kg once the fat that runs out is poured off (estimated from the protein in the raw and roasted rows).'),
+  dict(slug='pheasant', name='Pheasant breast', category='food_fresh', aliases=['pheasant breasts', 'pheasant breast', 'pheasant meat'],
        src=('us', 'Pheasant, raw, meat and skin')),
+  # v3: a whole oven-ready pheasant, weighed on the bone.
+  dict(slug='pheasant-whole', name='Pheasant, whole', category='food_fresh', aliases=['pheasant', 'whole pheasant', 'oven-ready pheasant', 'pheasants', 'brace of pheasant'], grams_per_item=800, item_label='bird',
+       src=('label', 118, 14.8, 6.0, 0.0, 0.0, 'Estimated: USDA SR Legacy raw pheasant meat and skin, counted at 65% of the bird on the bone, the share CoFID gives for a whole chicken. One oven-ready pheasant is about 800 g.')),
   dict(slug='beef-topside', name='Beef topside joint', category='food_fresh', aliases=['topside', 'roast beef joint', 'beef roasting joint', 'silverside'],
        src=('uk', 'Beef, topside, raw, lean and fat')),
   dict(slug='pork-belly', name='Pork belly', category='food_fresh', aliases=['pork belly joint', 'pork belly slices'],
@@ -363,7 +386,7 @@ SPEC = [
   dict(slug='quail', name='Quail', category='food_fresh', aliases=['quails', 'whole quail'], grams_per_item=120, item_label='quail',
        src=('us', 'Quail, meat and skin, raw'), basis_extra='One quail is about 120 g of meat and skin.'),
   dict(slug='duck-breast', name='Duck breast', category='food_fresh', aliases=['duck breasts', 'magret'], grams_per_item=200, item_label='breast',
-       src=('us', 'Duck, domesticated, meat and skin, raw'), basis_extra='Raw, with its fat cap: some renders out in the pan.'),
+       src=('label', 165, 17.0, 10.0, 0.0, 0.0, 'Typical of UK supermarket labels for raw duck breast fillets, skin on, per 100 g. One breast is about 200 g.')),
   dict(slug='beef-ribeye', name='Ribeye steak', category='food_fresh', aliases=['rib eye', 'ribeye', 'rib-eye steak', 'rib of beef', 'cote de boeuf'], grams_per_item=250, item_label='steak',
        src=('us', 'Beef, rib, eye, small end (ribs 10-12), separable lean and fat, trimmed to 0" fat, choice, raw')),
   dict(slug='beef-sirloin', name='Sirloin steak', category='food_fresh', aliases=['sirloin', 'beef sirloin', 'striploin'], grams_per_item=225, item_label='steak',
@@ -371,7 +394,7 @@ SPEC = [
   dict(slug='beef-braising', name='Beef braising steak', category='food_fresh', aliases=['braising steak', 'beef cheeks', 'ox cheek', 'short ribs', 'beef shin', 'chuck steak'],
        src=('uk', 'Beef, braising steak, raw, lean and fat')),
   dict(slug='lamb-rack', name='Rack of lamb', category='food_fresh', aliases=['lamb rack', 'french-trimmed rack of lamb', 'lamb cutlets'],
-       src=('uk', 'Lamb, rack of, raw, lean and fat')),
+       src=('uk', 'Lamb, rack of, raw, lean and fat, weighed with bone'), basis_extra='Per 100 g as bought, on the bone.'),
   dict(slug='lamb-shank', name='Lamb shank', category='food_fresh', aliases=['lamb shanks'], grams_per_item=300, item_label='shank',
        src=('us', 'Lamb, foreshank, separable lean and fat, trimmed to 1/4" fat, choice, raw'), basis_extra='One shank is about 300 g of meat.'),
   dict(slug='pork-tenderloin', name='Pork fillet', category='food_fresh', aliases=['pork tenderloin', 'pork fillet'],
@@ -520,7 +543,71 @@ SPEC = [
   # ---------------- v2: fresh plum tomatoes ----------------
   dict(slug='tomato-plum', name='Plum tomato', category='food_fresh', aliases=['plum tomato', 'plum tomatoes', 'roma tomato', 'roma tomatoes', 'fresh plum tomatoes'], grams_per_item=65, item_label='tomato',
        src=('blend', {'tomato-medium': 1}, 'The same as any fresh tomato per 100 g; a plum tomato weighs about 65 g.')),
+  # ---------------- v3: the macro audit (30 Nov 2026) ----------------
+  dict(slug='chicken-thigh-bone-in', name='Chicken thigh, bone in, skin on', category='food_fresh',
+       aliases=['chicken thigh bone in', 'bone-in chicken thighs', 'skin-on chicken thighs', 'chicken thighs on the bone', 'bone in skin on chicken thighs'],
+       grams_per_item=130, item_label='thigh',
+       src=('uk', 'Chicken, leg quarter, raw, meat and skin, weighed with bone'),
+       basis_extra='A thigh is part of the leg; per 100 g as bought, on the bone. One thigh is about 130 g.'),
+  dict(slug='baguette', name='Baguette', category='food_fresh', aliases=['french stick', 'baguettes', 'french baguette'], grams_per_item=250, item_label='baguette',
+       src=('uk', 'Bread, white, French stick'), basis_extra='One baguette is about 250 g.'),
+  dict(slug='garlic-bulb', name='Garlic bulb', category='food_fresh', aliases=['garlic head', 'head of garlic', 'garlic bulbs', 'whole garlic bulb', 'bulb of garlic'], grams_per_item=50, item_label='bulb',
+       src=('uk', 'Garlic, raw'), basis_extra='One bulb is about 50 g of cloves.'),
+  dict(slug='mango-chutney', name='Mango chutney', category='food_ambient', aliases=['mango chutney', 'sweet mango chutney'], grams_per_ml=1.3,
+       src=('uk', 'Chutney, mango, sweet')),
+  dict(slug='mustard-english', name='English mustard', category='food_ambient', aliases=['english mustard', 'hot english mustard'], grams_per_ml=1.05,
+       src=('uk', 'Mustard, smooth')),
 ]
+
+# v3 (macro audit, 30 Nov 2026): a tin of beans, chickpeas, lentils, tuna or
+# sweetcorn is drained before it is eaten, and the figures are for the
+# drained food, so one tin counts its drained weight, not the weight on the
+# front of the tin. Typical of UK tin labels. Chopped tomatoes, coconut milk
+# and baked beans are eaten whole and stay at the full tin.
+DRAINED_TIN = {
+    'chickpeas-tinned': 240, 'kidney-beans-tinned': 240, 'cannellini-beans-tinned': 240,
+    'butter-beans-tinned': 240, 'black-beans-tinned': 240, 'lentils-tinned': 240,
+    'tuna-tinned-in-spring-water': 102, 'sweetcorn-tinned': 165,
+}
+DRAINED_NOTE = 'One tin is its drained weight (a 400 g tin of beans drains to about 240 g; a 145 g tin of tuna to about 102 g; a 198 g tin of sweetcorn to about 165 g), as UK tin labels give it.'
+
+# v3: older foods (from the original reference set) whose figures were for
+# the food COOKED, against recipes that weigh it raw. Re-figured in place,
+# keeping their names, aliases, weights and portions.
+#   chicken breast 165 kcal, 31 g protein: USDA roast breast meat
+#   chicken thigh 209 kcal, 26 g protein: roast thigh meat
+#   drumstick 172 kcal, 28.3 g protein: roast meat, no skin, no bone, for a
+#     drumstick weighed raw on the bone
+REFIGURE = {
+    'chicken-breast-skinless': dict(src=('uk', 'Chicken, light meat, raw'), basis_extra='Raw, skinless. One breast is about 180 g.'),
+    'chicken-thigh-boneless': dict(src=('uk', 'Chicken, dark meat, raw'), basis_extra='Raw, boneless and skinless. One thigh fillet is about 90 g.'),
+    'chicken-drumstick': dict(src=('uk', 'Chicken, leg quarter, raw, meat and skin, weighed with bone'),
+                              basis_extra='A drumstick is part of the leg; per 100 g as bought, on the bone. One drumstick is about 90 g.'),
+}
+
+# v3: names an ingredient line uses that found nothing, or found a fresh or
+# dry food when the tin was meant.
+ALIAS_ADD = {
+    'tuna-tinned-in-spring-water': ['tuna in spring water', 'tuna in brine', 'tinned tuna in spring water', 'tuna chunks'],
+    'curry-paste': ['tikka masala paste', 'tikka paste', 'korma paste', 'madras paste', 'balti paste', 'rogan josh paste', 'jalfrezi paste', 'indian curry paste'],
+    'lentils-tinned': ['canned lentils', 'tinned green lentils', 'tinned brown lentils'],
+    'penne-dry': ['dried pasta', 'fusilli', 'rigatoni', 'farfalle', 'macaroni', 'conchiglie', 'pasta shells', 'orecchiette'],
+    'stock-vegetable': ['stock', 'hot stock'],
+    'stock-cube': ['chicken stock cube', 'beef stock cube', 'vegetable stock cube', 'stock pot', 'stock pots'],
+    'cheddar-cheese': ['mature cheddar', 'extra mature cheddar', 'mild cheddar', 'grated cheddar'],
+    'fresh-parsley': ['flat-leaf parsley', 'flat leaf parsley', 'curly parsley', 'parsley leaves'],
+    'fresh-basil': ['basil leaves', 'fresh basil leaves'],
+    'sugar-soft-brown': ['light brown soft sugar', 'soft light brown sugar', 'light brown sugar', 'light muscovado sugar'],
+    'tomato-purée': ['tomato puree'],
+    'beef-braising': ['stewing beef', 'stewing steak', 'diced beef', 'beef stewing steak'],
+    'bacon-rasher-back': ['smoked back bacon', 'unsmoked back bacon', 'back bacon rashers'],
+    'egg-noodles-dry': ['egg noodle nests', 'dried egg noodles'],
+}
+
+# v3: older foods counted in pieces they had no weight for.
+WEIGHT_ADD = {
+    'egg-noodles-dry': (63, 'nest'),  # a 250 g pack is four nests
+}
 
 # Aliases that would now point two ways: the new, more exact food keeps them.
 ALIAS_DROPS = {
@@ -530,6 +617,8 @@ ALIAS_DROPS = {
     'bacon-streaky-grilled': ['streaky bacon', 'smoked streaky bacon'],
     'rose-water': ['orange blossom water', 'orange flower water'],
     'chicory': ['red chicory'],
+    # v3: a baguette is not a 60 g roll.
+    'bread-roll-white': ['baguette'],
 }
 
 # Older entries whose USDA carbohydrate included fibre but which a strict
@@ -670,8 +759,28 @@ def main():
                 if a not in f.setdefault('aliases', []):
                     f['aliases'].append(a)
 
-    doc['version'] = 6
-    doc['updated'] = '2026-11-29'
+    # v3: cooked figures replaced with raw ones, everything else kept.
+    for f in foods:
+        if f['slug'] in REFIGURE:
+            fig, basis = figures(dict(slug=f['slug'], **REFIGURE[f['slug']]), made, usda, cofid)
+            f.update(fig)
+            f['basis'] = basis
+
+    # v3: tins counted drained; names that found nothing or the wrong food.
+    for f in foods:
+        if f['slug'] in DRAINED_TIN:
+            f['grams_per_item'] = DRAINED_TIN[f['slug']]
+            f['item_label'] = 'tin'
+            if DRAINED_NOTE not in f.get('basis', ''):
+                f['basis'] = (f.get('basis', '') + ' ' + DRAINED_NOTE).strip()
+        for a in ALIAS_ADD.get(f['slug'], []):
+            if a not in f.setdefault('aliases', []):
+                f['aliases'].append(a)
+        if f['slug'] in WEIGHT_ADD and not f.get('grams_per_item'):
+            f['grams_per_item'], f['item_label'] = WEIGHT_ADD[f['slug']]
+
+    doc['version'] = 7
+    doc['updated'] = '2026-11-30'
     v4 = (" v4 (4 Oct 2026): everyday shop-bought and takeaway foods, generic, from CoFID 2019 (OGL v3.0) "
           "where it has them; portion_g is a typical adult portion.")
     note = doc['note']
@@ -685,6 +794,11 @@ def main():
           "'plum tomatoes' is no longer a tin.")
     if 'v6 (29 Nov 2026)' not in note:
         note += v6
+    v7 = (" v7 (30 Nov 2026): meat bought on the bone is counted on the bone (whole chicken, turkey crown, leg of "
+          "lamb, chops, wings, ribs, pheasant); duck from UK labels for the cut; goose as roasted with the fat poured "
+          "off; tinned beans, lentils, tuna and sweetcorn at their drained weight.")
+    if 'v7 (30 Nov 2026)' not in note:
+        note += v7
     doc['note'] = note
     with open(ref_path, 'w', encoding='utf-8') as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1)

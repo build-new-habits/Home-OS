@@ -1,4 +1,11 @@
-// js/data/ingredientMatch.js — 29 Nov 2026 v2
+// js/data/ingredientMatch.js — 30 Nov 2026 v3
+// v3 (the macro audit): "rasher" is dropped like a size ("smoked back bacon
+// rashers" is smoked back bacon); "skin on, bone in" after a comma is kept, so a
+// thigh on the bone is not matched as a boneless fillet; "tinned baked beans" also tries "baked beans" once
+// every name with "tinned" in it has been tried, and "dried red lentils"
+// tries "dry red lentils", the way the food list names dry foods.
+// FROM_A_TIN is exported so resolveName (data/ownRecipe.js) can refuse a
+// dry food for a tinned name: a tin of lentils is not 400 g of dry lentils.
 // v2: "whole" is kept when trying a name ("whole sea bass" is the whole fish); waxy and floury are dropped (potatoes).
 // Phase 34. Finding the food an ingredient line means, without asking.
 //
@@ -48,7 +55,7 @@ const PREP = new Set([
 ]);
 // "virgin" kept out of PREP on purpose: "extra virgin olive oil" → "virgin olive oil"
 // still finds olive oil (every word except virgin matches and virgin is dropped below).
-const DROP_TOO = new Set(['virgin', 'unsalted', 'salted', 'plain', 'whole', 'large', 'medium', 'small', 'big', 'baby', 'mini', 'jumbo', 'very', 'waxy', 'floury']);
+const DROP_TOO = new Set(['virgin', 'unsalted', 'salted', 'plain', 'whole', 'large', 'medium', 'small', 'big', 'baby', 'mini', 'jumbo', 'very', 'waxy', 'floury', 'rasher']);
 
 export const SIZES = ['small', 'medium', 'large'];
 
@@ -125,6 +132,12 @@ export function candidateKeys(rawName) {
   const size = sizeSaid(name);
   const core = wordsOf(clean).filter((w) => !DROP_TOO.has(w));
   add(full);
+  // v3: "chicken thighs, skin on, bone in" is the thigh on the bone, which
+  // the comma would otherwise cut away. Tried before the boneless name.
+  if (/\b(bone[- ]in|on the bone|skin[- ]on)\b/i.test(name)) {
+    const base = core.filter((w) => !BONE_WORDS.has(w));
+    if (base.length) add([...base, 'bone', 'in'].sort().join(' '));
+  }
   add(sortedKey(clean));
   if (size && core.length) add([...core, size].sort().join(' '));
   // v2 (29 Nov 2026): "large whole sea bass" is a whole fish, not a fillet.
@@ -132,7 +145,29 @@ export function candidateKeys(rawName) {
   if (wordsOf(clean).includes('whole') && core.length) add([...core, 'whole'].sort().join(' '));
   add(core.slice().sort().join(' '));
   if (core.length) add([...core, 'medium'].sort().join(' '));
+  // v3: dry foods are named "dry" in the food list; cooks write "dried".
+  if (core.includes('dried')) add(core.map((w) => (w === 'dried' ? 'dry' : w)).sort().join(' '));
+  // v3: "tinned baked beans" is baked beans. Tried last, after every key
+  // that keeps "tinned", so a tinned food always wins over a fresh one.
+  const untinned = core.filter((w) => !TIN_WORDS.has(w));
+  if (untinned.length && untinned.length < core.length) {
+    add(untinned.slice().sort().join(' '));
+    add([...untinned, 'medium'].sort().join(' '));
+  }
   return keys;
+}
+
+const TIN_WORDS = new Set(['tinned', 'canned']);
+const BONE_WORDS = new Set(['bone', 'in', 'on', 'skin', 'the', 'boneless', 'skinless']);
+
+/** True when a name says it came from a tin. */
+export function fromATin(name) {
+  return wordsOf(name).some((w) => TIN_WORDS.has(w));
+}
+
+/** A food that is sold dry, which a tinned name must never match. */
+export function isDryFood(entry) {
+  return Boolean(entry) && /\b(dry|dried|uncooked)\b/i.test(`${entry.name || ''} ${entry.slug || ''}`.replace(/-/g, ' '));
 }
 
 /** The cleaned words that must all be found for a table match to count. */

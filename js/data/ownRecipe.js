@@ -1,4 +1,10 @@
-// js/data/ownRecipe.js — 29 Nov 2026 v8
+// js/data/ownRecipe.js — 30 Nov 2026 v9
+// v9 (the macro audit): a tin is read as a tin. "1 tin lentils" was 400 g of
+// DRY red lentils (1,272 kcal); "1 tin tuna" was 400 g of tuna (a tin is
+// 145 g, 102 g drained); "400g tin of plum tomatoes" was fresh tomatoes; and
+// "2 x 400g tins chickpeas" matched nothing. Now the name says "tinned", a
+// food you drain (beans, chickpeas, lentils, tuna, sweetcorn) is counted in
+// tins so its drained weight is used, and "2 x 400g" is read.
 // v7: parseIngredientLine keeps the measure a cook wrote. "2 heaped tbsp
 // paste" is 2 tbsp (was 2 items of "heaped tbsp paste"); "2 cloves garlic"
 // is "garlic cloves" and "1 head cauliflower" "cauliflower head", so they
@@ -48,7 +54,7 @@ import { toStorage, ENTRY_UNITS } from '../lib/units.js';
 import { COURSES, isMissingColumnError } from './courses.js';
 import { ingredientLine } from '../lib/units.js';
 import { readAll } from '../lib/readAll.js';
-import { candidateKeys, sortedKey, cleanName } from './ingredientMatch.js';
+import { candidateKeys, sortedKey, cleanName, fromATin, isDryFood } from './ingredientMatch.js';
 import { measureWord, toMetric } from '../lib/kitchenMeasures.js';
 
 let courseColumn = null; // meals.course: null = not known yet (migration 026)
@@ -147,6 +153,11 @@ const SIZE_WORDS = /^(small|large|big|generous|good|heaped|level|rounded)$/i;
  * screen can show "1 cup → 125 g". Null when the word is not a measure.
  */
 function measured(amount, word, rest) {
+  // v9: "1 tin chickpeas", "a can of tuna": tins have their own rule.
+  if (measureWord(word) === 'tin') {
+    const tin = tinLine(amount, null, 'g', String(rest || '').replace(/^of\s+/i, ''), word);
+    if (tin) return tin;
+  }
   let w = word;
   let tail = String(rest || '').trim();
   // "1 small bunch coriander": the size belongs to the measure.
@@ -161,8 +172,58 @@ function measured(amount, word, rest) {
   const name = tail.replace(/^of\s+/i, '').trim();
   if (!name) return null;
   const metric = toMetric(amount, canon, name);
-  if (!metric) return { quantity: Number(amount) > 0 ? Number(amount) : '', unit: 'item', name, converted: '' };
-  return { quantity: metric.quantity, unit: metric.unit, name, converted: metric.converted };
+  // v9: whatever a tin holds, the name says it came from a tin.
+  const named = canon === 'tin' ? tinnedName(name) : name;
+  if (!metric) return { quantity: Number(amount) > 0 ? Number(amount) : '', unit: 'item', name: named, converted: '' };
+  return { quantity: metric.quantity, unit: metric.unit, name: named, converted: metric.converted };
+}
+
+// ---- v9: tins ---------------------------------------------------------------
+// The weight on a tin is the whole contents. Beans, chickpeas, lentils, tuna
+// and sweetcorn are drained first and their figures are for the drained food,
+// so they are counted in tins and the food's own tin weight (its drained
+// weight) is used. Tomatoes, coconut milk and soup are eaten whole, so the
+// weight on the tin is right.
+const DRAINED = /\b(beans?|chickpeas?|lentils?|tuna|sweetcorn|sardines?|peas|artichokes?|jackfruit|pulses|cannellini|borlotti|haricot|pinto|flageolet)\b/i;
+const TIN_WORD = /^(tins?|cans?)\s+(?:of\s+)?/i;
+
+/** "plum tomatoes" from a tin is "tinned plum tomatoes". */
+function tinnedName(name) {
+  const n = String(name || '').trim();
+  return /\b(tinned|canned)\b/i.test(n) ? n : `tinned ${n}`;
+}
+
+/**
+ * A line that counts tins. `weight` is the weight one tin says, or null.
+ * @returns the parsed line, or null to fall back to the general measures.
+ */
+function tinLine(count, weight, unit, name, said) {
+  const n = Number(count) > 0 ? Number(count) : 1;
+  const what = String(name || '').trim();
+  if (!what) return null;
+  const tinned = tidyName(tinnedName(what));
+  const words = `${n} ${n === 1 ? 'tin' : 'tins'}`;
+  const converted = weight ? `${n === 1 ? '' : `${n} x `}${weight} ${unit} ${n === 1 ? 'tin' : 'tins'}`.trim() : words;
+  if (DRAINED.test(what)) return { quantity: n, unit: 'item', name: tinned, converted };
+  if (weight) return { quantity: Math.round(n * weight * 100) / 100, unit, name: tinned, converted };
+  return null;
+}
+
+/** "2 x 400g tins chickpeas", "4 x 125g balls mozzarella", "2 x 400g chopped tomatoes". */
+const TIMES_WEIGHT = /^(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)\s*(g|kg|ml|l)\.?\s+(.+)$/i;
+function timesWeight(text) {
+  const m = String(text).match(TIMES_WEIGHT);
+  if (!m) return null;
+  const count = Number(m[1]);
+  const per = m[3].toLowerCase();
+  const unit = per === 'kg' || per === 'g' ? 'g' : 'ml';
+  const weight = Number(m[2]) * (per === 'kg' || per === 'l' ? 1000 : 1);
+  const rest = m[4].trim();
+  if (TIN_WORD.test(rest)) {
+    const tin = tinLine(count, weight, unit, rest.replace(TIN_WORD, ''), 'tin');
+    if (tin) return tin;
+  }
+  return { quantity: Math.round(count * weight * 100) / 100, unit, name: tidyName(rest, unit), converted: `${m[1]} x ${m[2]}${m[3]}` };
 }
 
 export function parseIngredientLine(line) {
@@ -180,6 +241,8 @@ export function parseIngredientLine(line) {
 const BRACKET_WEIGHT = /\(\s*(?:about|approx\.?|roughly|around|c\.)?\s*(\d+(?:\.\d+)?)\s*(?:[-–]|to)?\s*(\d+(?:\.\d+)?)?\s*(kg|g)\b([^)]*)\)/i;
 function withBracketWeight(out, line) {
   if (out.unit !== 'item' || out.quantity === '') return out;
+  // v9: "1 tin chickpeas (400g)": the tin's drained weight is the food's own.
+  if (/^tinned\b/i.test(out.name) && /\b(tins?|cans?)\b/i.test(String(line || ''))) return out;
   const m = String(line || '').match(BRACKET_WEIGHT);
   if (!m) return out;
   const low = Number(m[1]);
@@ -195,6 +258,10 @@ function withBracketWeight(out, line) {
 function parseLine(line) {
   let text = String(line || '').replace(/^\s*([-*•·]|\d+[.)])\s+/, '').trim();
   if (!text) return null;
+  // v9: "thumb-sized piece of ginger" is a knob of ginger (about 15 g).
+  text = text.replace(/^(a\s+)?thumb[- ]sized\s+(piece|knob|chunk)\b/i, 'a knob');
+  const times = timesWeight(text);
+  if (times) return times;
   // v6: "a handful of basil", "a small knob of butter", "one cup of milk"
   const worded = text.match(/^(a|an|one)\s+(\S+)\s+(.+)$/i);
   if (worded) {
@@ -209,6 +276,12 @@ function parseLine(line) {
   }
   const m = text.match(/^((?:\d+(?:\.\d+)?)?\s*[½¼¾⅓⅔]|\d+\/\d+|\d+(?:\.\d+)?)\s*([a-zA-Z]+)?\.?\s+(?:of\s+)?(.+)$/);
   if (!m) {
+    // v9: "handful basil leaves", "knob of butter": a measure with no number is one.
+    const bare = text.match(/^(\S+)\s+(.+)$/);
+    if (bare && measureWord(bare[1]) && !/^(pinch|dash)/i.test(bare[1])) {
+      const hit = measured(1, bare[1], bare[2]);
+      if (hit) return { ...hit, name: tidyName(hit.name) };
+    }
     const pinch = text.replace(/^(a\s+)?(pinch|handful|dash|splash|few)\s+(of\s+)?/i, '');
     return { quantity: '', unit: 'item', name: pinch };
   }
@@ -229,6 +302,11 @@ function parseLine(line) {
   }
   for (const [pattern, unit, factor] of UNIT_WORDS) {
     if (pattern.test(word)) {
+      // v9: "400g tin chickpeas", "400ml can of coconut milk".
+      if ((unit === 'g' || unit === 'ml') && qty !== null && TIN_WORD.test(rest)) {
+        const tin = tinLine(1, Math.round(qty * factor * 100) / 100, unit, rest.replace(TIN_WORD, ''), 'tin');
+        if (tin) return tin;
+      }
       const out = { quantity: qty === null ? '' : Math.round(qty * factor * 100) / 100, unit, name: tidyName(rest, unit) };
       if (said) out.converted = `${m[1].trim()} ${said}`;
       return out;
@@ -248,10 +326,11 @@ function parseLine(line) {
 }
 
 /** Words that count a thing; the food's own item label says them back. */
-const COUNT_WORDS = /^(cloves?|heads?|bulbs?)$/i;
+// v9: rashers and nests too: "6 rashers bacon", "2 nests egg noodles".
+const COUNT_WORDS = /^(cloves?|heads?|bulbs?|rashers?|nests?)$/i;
 
 /** Packaging after a weight: "500g carton passata" is passata. */
-const PACKAGING = /^(cartons?|tins?|cans?|jars?|pots?|packs?|packets?|bags?|bottles?|tubs?|punnets?|blocks?)\s+(?:of\s+)?/i;
+const PACKAGING = /^(cartons?|tins?|cans?|jars?|pots?|packs?|packets?|bags?|bottles?|tubs?|punnets?|blocks?|balls?)\s+(?:of\s+)?/i;
 
 /**
  * v7: the name a food is matched by. Packaging is dropped after a weight or
@@ -310,12 +389,21 @@ export function buildNameIndex(referenceFoods = [], ownFoods = []) {
       const k = normalise(alias);
       if (!byName.has(k)) byName.set(k, hit);
       if (!byKey.has(sortedKey(alias))) byKey.set(sortedKey(alias), hit);
-      // v8: "green and black olives" is also found as "black green olives",
-      // the way a line with "and" is cleaned before matching.
-      if (/\band\b/.test(alias)) {
-        const cleaned = sortedKey(cleanName(alias));
-        if (cleaned && !byKey.has(cleaned)) byKey.set(cleaned, hit);
-      }
+    }
+  }
+  // v8: "green and black olives" is also found as "black green olives",
+  // the way a line with "and" is cleaned before matching. v9: the same for
+  // "in" and "of" ("tuna in brine" as "brine tuna"), in a second pass so a
+  // cleaned alias never takes a key a real name or alias owns, and never
+  // for an alias whose cleaning drops the tin ("tins of plum tomatoes" must
+  // not become "plum tomatoes", which are fresh).
+  for (const food of referenceFoods) {
+    if (!food || !food.slug || !food.name) continue;
+    const hit = { key: food.slug, ref: food.slug, entry: food };
+    for (const alias of food.aliases || []) {
+      if (!/\b(and|in|of)\b/.test(alias) || /\b(tins?|cans?|jars?|packs?|packets?|bags?|tubs?)\b/i.test(alias)) continue;
+      const cleaned = sortedKey(cleanName(alias));
+      if (cleaned && !byKey.has(cleaned)) byKey.set(cleaned, hit);
     }
   }
   for (const food of ownFoods) {
@@ -343,9 +431,12 @@ export function resolveName(name, index) {
   const exact = index.byName.get(normalise(name));
   if (exact) return exact;
   if (!index.byKey) return null;
+  // v9: a tinned name never lands on a dry food ("tinned lentils" is not
+  // dry red lentils, which weigh in at three times the energy).
+  const tinned = fromATin(name);
   for (const key of candidateKeys(name)) {
     const hit = index.byKey.get(key);
-    if (hit) return hit;
+    if (hit && !(tinned && isDryFood(hit.entry))) return hit;
   }
   return null;
 }

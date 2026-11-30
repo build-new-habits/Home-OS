@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-# scripts/season_pantry.py — 27 Nov 2026 v1
+# scripts/season_pantry.py — 30 Nov 2026 v2
+# v2: the macro audit. Ribs, wings, a whole chicken and chops are weighed
+# on the bone, as they are bought and as recipes give them, so their
+# figures are CoFID's "weighed with bone" rows (or, for ribs, an estimate).
 # Phase 40. Foods the seasons and occasions need that the pantry lacked:
 # corn on the cob, ribs, wings and chops for the barbecue; asparagus, new
 # potatoes and broad beans for spring; peaches and watermelon for summer;
@@ -24,15 +27,16 @@ SPEC = [
   dict(slug='corn-on-the-cob', name='Corn on the cob', category='food_fresh', aliases=['corn cobs', 'sweetcorn cobs', 'corn on the cob', 'corn cob'],
        grams_per_item=150, item_label='cob', src=('us', 'Corn, sweet, yellow, raw'), basis_extra='One cob is about 150 g of kernels.'),
   dict(slug='pork-ribs', name='Pork spare ribs', category='food_fresh', aliases=['spare ribs', 'pork ribs', 'baby back ribs', 'rack of ribs'],
-       src=('us', 'Pork, fresh, spareribs, separable lean and fat, raw'), basis_extra='Weighed as meat off the bone, about 60% of the rack.'),
+       src=('label', 166, 9.3, 14.0, 0.0, 0.0, 'Estimated: USDA SR Legacy raw spareribs, separable lean and fat, counted at 60% of the rack as bought, the rest being bone. Per 100 g of rack.')),
   dict(slug='chicken-wings', name='Chicken wings', category='food_fresh', aliases=['chicken wing', 'wings'], grams_per_item=90, item_label='wing',
-       src=('uk', 'Chicken, wing quarter, raw, meat and skin')),
+       src=('uk', 'Chicken, wing quarter, raw, meat and skin, weighed with bone'), basis_extra='Per 100 g as bought, on the bone. One wing is about 90 g.'),
   dict(slug='chicken-whole', name='Whole chicken', category='food_fresh', aliases=['whole chicken', 'spatchcock chicken', 'roasting chicken'],
-       src=('uk', 'Chicken, whole, raw, meat and skin'), basis_extra='Weighed as meat and skin, about two thirds of the bird.'),
+       grams_per_item=1600, item_label='chicken',
+       src=('uk', 'Chicken, whole, raw, meat and skin, weighed with bone'), basis_extra='Per 100 g of the bird as bought, bone in. One chicken is about 1.6 kg.'),
   dict(slug='lamb-chops', name='Lamb loin chops', category='food_fresh', aliases=['lamb chops', 'lamb chop'], grams_per_item=90, item_label='chop',
-       src=('uk', 'Lamb, loin chops, raw, lean and fat')),
+       src=('uk', 'Lamb, loin chops, raw, lean and fat, weighed with bone'), basis_extra='Per 100 g as bought, on the bone. One chop is about 90 g.'),
   dict(slug='pork-chops', name='Pork loin chops', category='food_fresh', aliases=['pork chops', 'pork chop'], grams_per_item=170, item_label='chop',
-       src=('uk', 'Pork, loin chops, raw, lean and fat')),
+       src=('uk', 'Pork, loin chops, raw, lean and fat, weighed with bone'), basis_extra='Per 100 g as bought, on the bone. One chop is about 170 g.'),
   dict(slug='pork-shoulder', name='Pork shoulder', category='food_fresh', aliases=['pork shoulder joint', 'pork butt', 'pulled pork shoulder'],
        src=('us', 'Pork, fresh, shoulder, whole, separable lean and fat, raw')),
   dict(slug='beef-brisket', name='Beef brisket', category='food_fresh', aliases=['brisket', 'brisket joint'],
@@ -97,7 +101,7 @@ def main():
     v6 = " v6 (27 Nov 2026): seasons and occasions foods (barbecue cuts, spring and summer produce, pumpkin, marshmallows, sprinkles)."
     if 'v6 (27 Nov 2026)' not in note:
         doc['note'] = note + v6
-    # The version stays 5: no existing food changed, so saved foods need no refresh.
+    # v2: the version is set by scripts/world_pantry.py (7), which runs after this.
     with open(ref_path, 'w', encoding='utf-8') as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1)
         fh.write('\n')

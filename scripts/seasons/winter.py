@@ -1,4 +1,5 @@
-# scripts/seasons/winter.py — 27 Nov 2026 v1
+# scripts/seasons/winter.py — 30 Nov 2026 v2
+# v2: diced lamb for the broth and the hotpot (macro audit, 30 Nov 2026): "lamb-leg" is now the joint on the bone.
 # Winter (January to March, beyond Christmas): soups, stews and dumplings,
 # leeks, cabbage and roots, citrus, steamed and baked puddings.
 from build import Book
@@ -28,8 +29,8 @@ R('french-onion-soup', 'French onion soup with cheese toasts', 'starter',
   serves=6, tier='budget', swaps=[('gruyere', 'Most Gruyère is made with animal rennet; use a vegetarian Alpine-style cheese if that matters')])
 
 R('scotch-broth', 'Scotch broth', 'starter',
-  ['lamb-leg 300g', 'pearl-barley 80g', 'onion-medium 1', 'carrot-medium 2', 'swede 200g', 'leek 1', 'stock-cube 1', 'fresh-parsley 10g'],
-  ['Dice {lamb-leg}. Put in a large pan with 1.5 litres of water and {stock-cube}.',
+  ['lamb-diced 300g', 'pearl-barley 80g', 'onion-medium 1', 'carrot-medium 2', 'swede 200g', 'leek 1', 'stock-cube 1', 'fresh-parsley 10g'],
+  ['Put {lamb-diced} in a large pan with 1.5 litres of water and {stock-cube}.',
    'Rinse {pearl-barley}. Add. Simmer 40 minutes.',
    'Dice {onion-medium}, {carrot-medium}, {swede} and {leek}. Add.',
    'Simmer 30 minutes more, until the barley and vegetables are tender.',
@@ -106,8 +107,8 @@ R('toad-in-the-hole', 'Toad in the hole with onion gravy', 'main',
   serves=4, tier='budget', note='The fat must be smoking hot when the batter goes in, or it will not rise.')
 
 R('lancashire-hotpot', 'Lancashire hotpot', 'main',
-  ['lamb-leg 800g', 'olive-oil 2tbsp', 'onion-medium 2', 'carrot-medium 2', 'flour-plain 2tbsp', 'stock-cube 1', 'fresh-thyme 4', 'potato-large 3', 'butter-unsalted 25g'],
-  ['Heat the oven to 170C. Dice {lamb-leg}. Brown in {olive-oil}. Lift out.',
+  ['lamb-diced 800g', 'olive-oil 2tbsp', 'onion-medium 2', 'carrot-medium 2', 'flour-plain 2tbsp', 'stock-cube 1', 'fresh-thyme 4', 'potato-large 3', 'butter-unsalted 25g'],
+  ['Heat the oven to 170C. Brown {lamb-diced} in {olive-oil}. Lift out.',
    'Slice {onion-medium} and {carrot-medium}. Fry 8 minutes.',
    'Stir in {flour-plain}. Add {stock-cube} in 500 ml water and {fresh-thyme}.',
    'Return the lamb. Tip into a deep dish.',

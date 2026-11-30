@@ -1,4 +1,6 @@
-// Tests/import.mjs — 29 Nov 2026 v3
+// Tests/import.mjs — 30 Nov 2026 v7
+// v7: the macro audit. Tins read as tins (drained foods counted in tins),
+// "2 x 400g", meat on the bone, raw chicken, dried means dry.
 // v6: ready meals (a branded pack as a meal).
 // v5: weights in brackets, whole fish, plum tomatoes (sea bass, 29 Nov 2026).
 // v4: saved recipes tidied (data/recipeRepair.js).
@@ -188,7 +190,8 @@ const measures = [
   ['2 cups whole milk', 480, 'ml', 'whole milk'],
   ['a handful of fresh basil', 15, 'g', 'fresh basil'],
   ['a handful of almonds', 30, 'g', 'almonds'],
-  ['1 tin coconut milk', 400, 'g', 'coconut milk'],
+  // v7: the name says it came from a tin, so it finds the tinned food.
+  ['1 tin coconut milk', 400, 'g', 'tinned coconut milk'],
   ['1 small bunch coriander', 30, 'g', 'coriander'],
   ['a small knob of butter', 10, 'g', 'butter'],
   ['1 knob of ginger', 15, 'g', 'ginger'],
@@ -323,6 +326,56 @@ check('imported says where from', rows[0].origin === 'Imported from Pie Site', r
   check('it serves who the pack serves', d.serves === 2 && d.kind === 'dinner');
   check('its one step says piping hot', d.steps.length === 1 && /piping hot/.test(d.steps[0].instruction));
   check('the draft passes the recipe rules', own.validateDraft(d).length === 0, JSON.stringify(own.validateDraft(d)));
+}
+
+
+// ---- v7: the macro audit (30 Nov 2026) --------------------------------------
+// Each check is a line that used to count the wrong food or the wrong weight.
+{
+  const p = (line) => own.parseIngredientLine(line);
+  const ref = JSON.parse(readFileSync(path.join(REPO, 'data/food_reference.json'), 'utf8'));
+  const idx = own.buildNameIndex(ref.foods || ref, []);
+  const r = (line) => own.resolveName(p(line).name, idx)?.entry.slug;
+  // A tin of lentils was 400 g of DRY red lentils: 1,272 kcal instead of about 230.
+  const lentils = p('1 tin lentils');
+  check('a tin of lentils is tinned lentils, counted in tins', lentils.unit === 'item' && lentils.quantity === 1 && r('1 tin lentils') === 'lentils-tinned', JSON.stringify(lentils));
+  check('a tinned name never lands on a dry food', own.resolveName('tinned red lentils', idx)?.entry.slug !== 'lentils-red-dry');
+  // A tin of tuna was 400 g of tuna; a tin is 145 g, 102 g drained.
+  check('a tin of tuna is one tin', p('1 tin tuna').unit === 'item' && r('1 tin tuna') === 'tuna-tinned-in-spring-water');
+  check('"1 can tuna in brine" finds the tuna', r('1 can tuna in brine') === 'tuna-tinned-in-spring-water');
+  // The weight on a tin of beans is not what is eaten once it is drained.
+  const chick = p('400g tin chickpeas, drained and rinsed');
+  check('a 400 g tin of chickpeas is one tin, so its drained weight counts', chick.unit === 'item' && chick.quantity === 1 && r('400g tin chickpeas, drained and rinsed') === 'chickpeas-tinned', JSON.stringify(chick));
+  const two = p('2 x 400g tins kidney beans');
+  check('"2 x 400g tins" is two tins', two.unit === 'item' && two.quantity === 2 && r('2 x 400g tins kidney beans') === 'kidney-beans-tinned', JSON.stringify(two));
+  const toms = p('2 x 400g cans chopped tomatoes');
+  check('"2 x 400g cans" of tomatoes is 800 g, eaten whole', toms.unit === 'g' && toms.quantity === 800 && r('2 x 400g cans chopped tomatoes') === 'chopped-tomatoes-tinned', JSON.stringify(toms));
+  check('"2 x 125g balls mozzarella" is 250 g of mozzarella', p('2 x 125g balls mozzarella').quantity === 250 && r('2 x 125g balls mozzarella') === 'mozzarella');
+  // "400g tin of plum tomatoes" matched FRESH plum tomatoes once "plum tomatoes" meant fresh.
+  check('a tin of plum tomatoes is tinned', r('400g tin of plum tomatoes') === 'chopped-tomatoes-tinned' && r('2 tins plum tomatoes') === 'chopped-tomatoes-tinned');
+  check('fresh plum tomatoes stay fresh', r('7 plum tomatoes, cut into 5mm slices') === 'tomato-plum');
+  check('a tin of baked beans is still baked beans', r('1 tin baked beans') === 'baked-beans');
+  check('a tin of coconut milk is the whole 400 g', p('1 tin coconut milk').quantity === 400 && r('1 tin coconut milk') === 'coconut-milk-tinned');
+  // Cooks write "dried"; the food list says "dry".
+  check('dried red lentils are the dry ones', r('250g dried red lentils') === 'lentils-red-dry');
+  // "skin on, bone in" after a comma was cut away, and a boneless fillet matched.
+  check('chicken thighs, skin on, bone in, are on the bone', r('6 chicken thighs, skin on, bone in') === 'chicken-thigh-bone-in');
+  check('boneless thighs stay boneless', r('8 boneless skinless chicken thighs') === 'chicken-thigh-boneless');
+  // Names that matched the wrong thing or nothing.
+  check('a baguette is a baguette, not a 60 g roll', r('1 baguette') === 'baguette');
+  check('a head of garlic is a bulb, not a clove', r('1 head of garlic') === 'garlic-bulb');
+  check('rashers of back bacon are back bacon', r('6 rashers smoked back bacon') === 'bacon-rasher-back');
+  check('nests of noodles have a weight', r('2 nests egg noodles') === 'egg-noodles-dry' && Number((ref.foods || ref).find((f) => f.slug === 'egg-noodles-dry').grams_per_item) > 0);
+  for (const [line, slug] of [['1 tbsp tikka masala paste', 'curry-paste'], ['250g fusilli', 'penne-dry'], ['100g mature cheddar', 'cheddar-cheese'],
+    ['500g stewing beef', 'beef-braising'], ['1 chicken stock cube', 'stock-cube'], ['3 tbsp mango chutney', 'mango-chutney'],
+    ['1 tsp English mustard', 'mustard-english'], ['50g light brown soft sugar', 'sugar-soft-brown'], ['1 tbsp tomato puree', 'tomato-purée'],
+    ['600g diced lamb', 'lamb-diced'], ['1.5kg leg of lamb', 'lamb-leg'], ['2 pheasants', 'pheasant-whole'], ['handful basil leaves', 'fresh-basil']]) {
+    check(`"${line}" finds ${slug}`, r(line) === slug, r(line) || 'nothing');
+  }
+  // Measures with no number, and a bunch that is not herbs.
+  check('a bunch of spring onions is about 100 g', p('1 bunch spring onions').unit === 'g' && p('1 bunch spring onions').quantity === 100);
+  check('a thumb-sized piece of ginger is a knob', p('thumb-sized piece of ginger').unit === 'g' && p('thumb-sized piece of ginger').quantity === 15);
+  check('"handful basil leaves" is a handful', p('handful basil leaves').unit === 'g' && p('handful basil leaves').quantity > 0);
 }
 
 console.log(`  ${checks} checks`);
