@@ -99,7 +99,9 @@ with expected(step, kind, obj, detail) as (values
   ('033 text size', 'column', 'user_settings', 'text_size'),
   ('035 lists', 'table', 'plan_lists', null),
   ('035 lists', 'table', 'plan_list_items', null),
-  ('035 lists', 'column', 'plan_list_items', 'placed_entry_id')
+  ('035 lists', 'column', 'plan_list_items', 'placed_entry_id'),
+  ('036 cooked', 'column', 'plan_list_items', 'kept'),
+  ('036 cooked', 'column', 'plan_list_items', 'use_by')
 ),
 found as (
   select e.*,

@@ -1,4 +1,5 @@
-// Tests/planLists.mjs — 30 Nov 2026 v2
+// Tests/planLists.mjs — 30 Nov 2026 v3
+// v3: cooked, not eaten yet — some left over, the freezer, placed as a leftover.
 // v2: the next seven days — fill from the pool one a day, swap two days, back to the pool.
 // Gate 24. Lists (revision 35), walked through the real views in jsdom
 // before migration 035 has run: start a list from a starter → write three
@@ -267,6 +268,45 @@ check('one meal chosen: Move, Back to the pool, Open the recipe hidden for an id
 byText('.list-actions button', /Back to the pool/).click();
 await settle(100);
 check('back in the pool, off its day', /Fajitas/.test(mount.querySelector('.days-pool').textContent) && !/Fajitas/.test(dayEl(4).textContent));
+
+// ---- Cooked, not eaten yet ------------------------------------------------------
+check('fridge leftovers: two days', L.useByDefault('fridge', '2026-11-30') === '2026-12-02');
+check('freezer: three months', L.useByDefault('freezer', '2026-11-30') === '2027-02-28');
+check('eat today, in words', /eat today/.test(L.cookedNote({ kept: 'fridge', portions: 1, use_by: '2026-11-30' }, '2026-11-30')));
+check('a passed date is said plainly, not as a failure', /was .* check it first/.test(L.cookedNote({ kept: 'fridge', use_by: '2026-11-28' }, '2026-11-30')));
+check('a list item is not cooked', !L.isCooked({ name: 'x' }) && L.cleanItem({ name: 'x', portions: 3 }).portions === null);
+const risottoPill = byText('.days-day .list-pill', /Risotto/);
+risottoPill.click();
+await settle();
+check('a meal that was made offers Some left over', !byText('.list-actions button', /Some left over/).hidden);
+byText('.list-actions button', /Some left over/).click();
+await settle();
+check('eat-by filled in for the fridge', document.getElementById('cooked-use-by').value === L.useByDefault('fridge', TODAY));
+document.getElementById('cooked-portions').value = '2';
+byText('button', /Put it in the pool/, sheet()).click();
+await settle(80);
+const poolText = () => mount.querySelector('.days-pool').textContent;
+check('the leftovers lead the pool, in words', /^Not on a day yetAdd what’s cookedCooked, ready to eatRisotto/.test(poolText()) && /Fridge, 2 portions, eat by/.test(poolText()), poolText().slice(0, 160));
+byText('.days-add-cooked', /Add what/).click();
+await settle();
+document.getElementById('cooked-name').value = 'Lasagne';
+const freezer = document.getElementById('cooked-kept-freezer');
+freezer.checked = true; freezer.dispatchEvent(new window.Event('change'));
+check('the freezer changes the date', document.getElementById('cooked-use-by').value === L.useByDefault('freezer', TODAY));
+byText('button', /Put it in the pool/, sheet()).click();
+await settle(80);
+check('the soonest to eat comes first', poolText().indexOf('Risotto') < poolText().indexOf('Lasagne'));
+byText('.days-pool .list-pill', /Lasagne/).click();
+await settle();
+mount.querySelector('.action-bar button').click();
+await settle();
+const beforeLasagne = writes.length;
+byText('button', /^Put on /, sheet()).click();
+await settle(100);
+const lasagneEntry = writes.slice(beforeLasagne).find((w) => w.table === 'weekly_meal_plan' && w.m === 'insert');
+check('placed as a leftover: never bought or cooked again', lasagneEntry && lasagneEntry.a[0].is_leftover === true);
+check('and a word about the freezer', /out of the freezer the night before/.test(toastText()));
+check('it says leftovers on its day', /Lasagne.*leftovers/.test(dayEl(0).textContent), dayEl(0).textContent);
 
 if (typeof cleanup === 'function') cleanup();
 if (failures.length) {

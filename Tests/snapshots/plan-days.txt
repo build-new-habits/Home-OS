@@ -43,10 +43,12 @@ div.days-list
     p.days-empty.field-hint
 section.days-pool
   h2"Not on a day yet"
+  button.btn.btn-small.days-add-cooked[type=button]"Add what’s cooked"
   p.field-hint
     a"Write a list"
 div.list-actions[role=group][hidden=]
   button.btn[type=button]"Back to the pool"
+  button.btn[type=button][hidden=]"Some left over"
   a.btn[hidden=]"Open the recipe"
 div.action-bar
   button.action-bar__control.btn.btn-primary[type=button]"Choose meals to move them"

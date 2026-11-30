@@ -1,4 +1,8 @@
-// js/data/planLists.js — 30 Nov 2026 v2
+// js/data/planLists.js — 30 Nov 2026 v3
+// v3: cooked, not eaten yet (revision 36): kept (fridge or freezer),
+// portions and use_by on an item; addCooked; the pool leads with them,
+// soonest first; placed, they go on the plan as leftovers. Until migration
+// 036 runs those three stay on the phone and the rest still syncs.
 // v2: the pool (what is not on a day yet), and the plan's own moves kept
 // in step with the lists: moveEntries, backToPool.
 // v1: Lists, the notebook the plan starts from (revision 35).
@@ -46,9 +50,24 @@ const LOCAL_KEY = 'home-os-plan-lists';
 
 const LIST_FIELDS = ['id', 'title', 'kind', 'occasion_date', 'archived', 'created_at'];
 const ITEM_FIELDS = ['id', 'list_id', 'name', 'meal_id', 'library_slug', 'group_name', 'position',
-  'placed_entry_id', 'placed_on', 'placed_slot', 'removed'];
+  'placed_entry_id', 'placed_on', 'placed_slot', 'removed', 'kept', 'portions', 'use_by'];
+
+// v3: columns added after 035. Until 036 runs, the household copy is read
+// and written without them and the phone keeps them (the Upkeep pattern).
+const LATE_FIELDS = ['kept', 'portions', 'use_by'];
+let lateColumns = true;
+const itemFields = () => (lateColumns ? ITEM_FIELDS : ITEM_FIELDS.filter((f) => !LATE_FIELDS.includes(f)));
+const stripLate = (row) => { const out = { ...row }; for (const f of LATE_FIELDS) delete out[f]; return out; };
+function missingColumn(error) {
+  return Boolean(error) && (error.code === '42703' || error.code === 'PGRST204' || LATE_FIELDS.some((f) => String(error.message || '').includes(f)));
+}
 
 export const MAX_TITLE = 80;
+export const KEPT = Object.freeze([
+  { value: 'fridge', label: 'Fridge', days: 2 },
+  { value: 'freezer', label: 'Freezer', days: 90 }
+]);
+export const COOKED_TITLE = 'Cooked, ready to eat';
 export const MAX_NAME = 120;
 export const MAX_GROUP = 60;
 export const SLOTS = Object.freeze([
@@ -154,6 +173,10 @@ export function cleanItem(row) {
   out.placed_on = out.placed_entry_id ? (out.placed_on || null) : null;
   out.placed_slot = out.placed_entry_id && SLOTS.some((s) => s.value === out.placed_slot) ? out.placed_slot : null;
   out.removed = Boolean(out.removed);
+  out.kept = KEPT.some((k) => k.value === out.kept) ? out.kept : null;
+  const portions = Number(out.portions);
+  out.portions = out.kept && Number.isInteger(portions) && portions >= 1 && portions <= 20 ? portions : null;
+  out.use_by = out.kept ? (out.use_by || null) : null;
   return out;
 }
 
@@ -264,7 +287,8 @@ function missingTable(error) {
 // A plan entry or meal deleted elsewhere leaves a pointer the database will
 // refuse (23503). Clear the plan pointer first, then the meal, rather than
 // leaving the row pending for ever.
-async function upsertItem(row) {
+async function upsertItem(input) {
+  const row = lateColumns ? input : stripLate(input);
   let { error } = await supabase.from(ITEMS).upsert(row, { onConflict: 'id' });
   if (error && error.code === '23503' && row.placed_entry_id) {
     Object.assign(row, { placed_entry_id: null, placed_on: null, placed_slot: null });
@@ -290,7 +314,11 @@ async function pushPending(state) {
   if (state.pendingItems.length) {
     const rows = state.items.filter((i) => state.pendingItems.includes(i.id)).map(cleanItem);
     if (rows.length) {
-      const { error } = await supabase.from(ITEMS).upsert(rows, { onConflict: 'id' });
+      let { error } = await supabase.from(ITEMS).upsert(lateColumns ? rows : rows.map(stripLate), { onConflict: 'id' });
+      if (error && lateColumns && missingColumn(error)) {
+        lateColumns = false;
+        ({ error } = await supabase.from(ITEMS).upsert(rows.map(stripLate), { onConflict: 'id' }));
+      }
       if (error) {
         if (missingTable(error)) { tablesMissing = true; return; }
         // One at a time, so one bad row does not hold up the rest.
@@ -300,7 +328,7 @@ async function pushPending(state) {
           if (out.error) keep.push(row.id);
           else {
             const local = state.items.find((i) => i.id === row.id);
-            if (local) Object.assign(local, cleanItem(out.row));
+            if (local) Object.assign(local, cleanItem({ ...local, ...out.row }));
           }
         }
         state.pendingItems = keep;
@@ -338,10 +366,14 @@ export async function loadLists() {
   try {
     await withTimeout(pushPending(state));
     if (tablesMissing) { writeLocal(state); return view(state, 'phone'); }
-    const [listsRes, itemsRes] = await withTimeout(Promise.all([
+    let [listsRes, itemsRes] = await withTimeout(Promise.all([
       supabase.from(LISTS).select(LIST_FIELDS.join(', ')),
-      supabase.from(ITEMS).select(ITEM_FIELDS.join(', '))
+      supabase.from(ITEMS).select(itemFields().join(', '))
     ]));
+    if (itemsRes.error && lateColumns && missingColumn(itemsRes.error)) {
+      lateColumns = false;
+      itemsRes = await withTimeout(supabase.from(ITEMS).select(itemFields().join(', ')));
+    }
     if (listsRes.error || itemsRes.error) {
       if (missingTable(listsRes.error) || missingTable(itemsRes.error)) tablesMissing = true;
       writeLocal(state);
@@ -362,7 +394,16 @@ export async function loadLists() {
     const keepLists = state.lists.filter((l) => waitingLists.has(l.id));
     const keepItems = state.items.filter((i) => waitingItems.has(i.id));
     state.lists = [...remoteLists.filter((l) => !waitingLists.has(l.id)), ...keepLists];
-    state.items = [...(itemsRes.data || []).map(cleanItem).filter((i) => !waitingItems.has(i.id)), ...keepItems];
+    // Without 036, the phone's cooked details are kept on the rows it has.
+    const localById = new Map(state.items.map((i) => [i.id, i]));
+    const remoteItems = (itemsRes.data || []).map((r) => {
+      if (lateColumns) return cleanItem(r);
+      const mine = localById.get(r.id) || {};
+      const merged = { ...r };
+      for (const f of LATE_FIELDS) merged[f] = mine[f];
+      return cleanItem(merged);
+    });
+    state.items = [...remoteItems.filter((i) => !waitingItems.has(i.id)), ...keepItems];
     writeLocal(state);
     return view(state, 'household');
   } catch {
@@ -407,7 +448,7 @@ export async function updateList(id, patch = {}) {
 // ---- Items ----------------------------------------------------------------
 
 /** Adds one item per line, at the end, optionally into a group. */
-export async function addItems(listId, text, { group_name = null, meal = null } = {}) {
+export async function addItems(listId, text, { group_name = null, meal = null, extra = {} } = {}) {
   const names = meal ? [tidy(meal.name, MAX_NAME)] : namesFrom(text);
   if (!names.length) return { ok: false, error: new Error('Write something to add.') };
   const state = readLocal();
@@ -417,7 +458,8 @@ export async function addItems(listId, text, { group_name = null, meal = null } 
     id: newId(), list_id: listId, name, group_name,
     meal_id: meal && meal.id ? meal.id : null,
     library_slug: meal && meal.slug ? meal.slug : null,
-    position: position++
+    position: position++,
+    ...extra
   }));
   state.items.push(...made);
   const where = await mirror(state, { items: made.map((i) => i.id) });
@@ -514,7 +556,8 @@ export async function placeItems(ids = [], { iso, slot = 'dinner', spread = fals
       const meal = await mealFor(item, libraryBySlug);
       if (!meal.ok) { failed.push(item.name); continue; }
       item.meal_id = meal.id;
-      const added = await addPlanEntry({ meal_id: meal.id, ...keys, slot: s });
+      // Cooked already: a leftover, so it is not bought or cooked again.
+      const added = await addPlanEntry({ meal_id: meal.id, ...keys, slot: s, is_leftover: Boolean(item.kept) });
       if (!added.ok) { failed.push(item.name); continue; }
       entryId = added.data.id;
     }
@@ -551,12 +594,71 @@ export async function takeOff(ids = []) {
 export const POOL_TITLE = 'Not on a day yet';
 export const POOL_DAYS = 7;
 
-/** Items for the pool, by list. Pure. */
+/** Items for the pool, by list: what is cooked first, soonest to eat first. Pure. */
 export function poolOf(lists = [], items = [], todayIso) {
   const until = addDays(todayIso, POOL_DAYS);
   const live = lists.filter((l) => !l.archived && (!l.occasion_date || (l.occasion_date >= todayIso && l.occasion_date <= until)));
-  return live.map((list) => ({ list, items: itemsOf(items, list.id).filter((i) => !isPlaced(i)) }))
+  const groups = live.map((list) => ({ list, items: itemsOf(items, list.id).filter((i) => !isPlaced(i)) }))
     .filter((g) => g.items.length);
+  for (const g of groups) {
+    g.cooked = g.items.some(isCooked);
+    if (g.cooked) g.items.sort((a, b) => String(a.use_by || '9999').localeCompare(String(b.use_by || '9999')));
+  }
+  return [...groups.filter((g) => g.cooked), ...groups.filter((g) => !g.cooked)];
+}
+
+// ---- Cooked, not eaten yet (revision 36) -----------------------------------
+
+/** True for something already cooked or bought ready: it has a place it is kept. Pure. */
+export function isCooked(item) {
+  return Boolean(item && item.kept);
+}
+
+/**
+ * When to eat it by, if nobody says. Leftovers in the fridge: two days, the
+ * Food Standards Agency's advice. The freezer: three months, for best
+ * quality. Pure.
+ */
+export function useByDefault(kept, todayIso) {
+  const k = KEPT.find((x) => x.value === kept);
+  return k ? addDays(todayIso, k.days) : null;
+}
+
+/** "Fridge, 2 portions, eat by Wed 2 Dec". Plain words, no colour needed. Pure. */
+export function cookedNote(item, todayIso) {
+  if (!isCooked(item)) return '';
+  const where = (KEPT.find((k) => k.value === item.kept) || { label: '' }).label;
+  const portions = item.portions ? `${item.portions} ${item.portions === 1 ? 'portion' : 'portions'}` : '';
+  let when = '';
+  if (item.use_by) {
+    const n = daysFrom(todayIso, item.use_by);
+    if (n < 0) when = `eat-by date was ${shortDay(item.use_by)}, check it first`;
+    else if (n === 0) when = 'eat today';
+    else if (n === 1) when = 'eat by tomorrow';
+    else when = item.kept === 'freezer' ? `best by ${shortDay(item.use_by)}` : `eat by ${shortDay(item.use_by)}`;
+  }
+  return [where, portions, when].filter(Boolean).join(', ');
+}
+
+/**
+ * Puts something cooked in the pool: Tuesday's spare chilli, a lasagne in
+ * the freezer, a ready meal in the fridge.
+ */
+export async function addCooked({ name, meal_id = null, kept = 'fridge', portions = null, use_by = null } = {}, todayIso) {
+  const title = tidy(name, MAX_NAME);
+  if (!title) return { ok: false, error: new Error('Say what it is.') };
+  if (!KEPT.some((k) => k.value === kept)) return { ok: false, error: new Error('Fridge or freezer?') };
+  const state = readLocal();
+  let list = state.lists.find((l) => !l.archived && l.title === COOKED_TITLE);
+  if (!list) {
+    const made = await createList({ title: COOKED_TITLE });
+    if (!made.ok) return made;
+    list = made.data;
+  }
+  return addItems(list.id, '', {
+    meal: { id: meal_id, name: title },
+    extra: { kept, portions: portions ? Number(portions) : null, use_by: use_by || useByDefault(kept, todayIso) }
+  });
 }
 
 /** The list item a plan entry came from, if any. Pure. */

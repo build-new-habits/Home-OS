@@ -1,4 +1,7 @@
-// js/views/planDays.js — 30 Nov 2026 v1
+// js/views/planDays.js — 30 Nov 2026 v2
+// v2: cooked, not eaten yet. What is in the fridge or freezer leads the
+// pool, soonest to eat first, in words ("Fridge, 2 portions, eat by
+// tomorrow"); Add what's cooked; Some left over on a meal that was made.
 // v1: This week, day by day (step 2 of the new planning).
 //
 // Graeme, 30 Nov 2026: "I need to be able to edit the days too. Swap things
@@ -16,7 +19,7 @@
 // The grid (views/kitchenPlan.js) stays, one link away, for anyone who
 // prefers it; everything here writes the same plan entries.
 
-import { el } from '../lib/dom.js';
+import { el, field } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
@@ -30,7 +33,7 @@ import { isIdea } from '../data/mealIdeas.js';
 import { loadAllRecipes } from '../data/recipeLibrary.js';
 import {
   loadLists, readListsNow, poolOf, placeItems, moveEntries, backToPool, planKeys, addDays, longDay, shortDay,
-  SLOTS, POOL_DAYS
+  SLOTS, POOL_DAYS, KEPT, addCooked, cookedNote, isCooked, useByDefault
 } from '../data/planLists.js';
 
 const SLOT_ORDER = ['breakfast', 'lunch', 'dinner', 'snack'];
@@ -111,8 +114,9 @@ export function render(mountEl) {
 
   const actions = el('div', { class: 'list-actions', role: 'group', 'aria-label': 'With the chosen meals' });
   const poolBtn = el('button', { type: 'button', class: 'btn', text: 'Back to the pool' });
+  const leftBtn = el('button', { type: 'button', class: 'btn', text: 'Some left over' });
   const recipeLink = el('a', { class: 'btn', text: 'Open the recipe' });
-  actions.append(poolBtn, recipeLink);
+  actions.append(poolBtn, leftBtn, recipeLink);
   mountEl.appendChild(actions);
   const bar = createActionBar({ label: 'Move', onClick: () => primary(bar.element.querySelector('button')) });
   mountEl.appendChild(bar.element);
@@ -193,6 +197,10 @@ export function render(mountEl) {
 
     poolWrap.replaceChildren();
     poolWrap.appendChild(el('h2', { id: 'days-pool-h', text: 'Not on a day yet' }));
+    const addCookedBtn = el('button', { type: 'button', class: 'btn btn-small days-add-cooked', text: 'Add what’s cooked',
+      'aria-haspopup': 'dialog' });
+    addCookedBtn.addEventListener('click', () => openCooked(addCookedBtn, null));
+    poolWrap.appendChild(addCookedBtn);
     const groups = pool();
     if (!groups.length) {
       const p = el('p', { class: 'field-hint' });
@@ -204,7 +212,8 @@ export function render(mountEl) {
       poolWrap.appendChild(el('h3', { class: 'days-pool-list', text: g.list.title }));
       const ul = el('ul', { class: 'list-pills' });
       for (const item of g.items) {
-        ul.appendChild(pill({ id: item.id, name: item.name, note: item.meal_id || item.library_slug ? 'Recipe' : '', on: chosenPool.has(item.id), kind: 'p' }));
+        const note = isCooked(item) ? cookedNote(item, today) : (item.meal_id || item.library_slug ? 'Recipe' : '');
+        ul.appendChild(pill({ id: item.id, name: item.name, note, on: chosenPool.has(item.id), kind: 'p' }));
       }
       poolWrap.appendChild(ul);
     }
@@ -224,6 +233,7 @@ export function render(mountEl) {
       : null;
     recipeLink.hidden = !recipeHref;
     if (recipeHref) recipeLink.setAttribute('href', recipeHref);
+    leftBtn.hidden = !(one && meal && !isGoingOut(meal));
     poolBtn.textContent = pe.length && pe.every((e) => isGoingOut(e.meals)) ? 'Take off' : 'Back to the pool';
     bar.setLabel(pp.length ? `Put on a day (${pp.length})` : pe.length ? `Move (${pe.length})` : 'Choose meals to move them');
     bar.setDisabled(!pp.length && !pe.length);
@@ -283,7 +293,8 @@ export function render(mountEl) {
         const msg = res.data.failed.length
           ? `${res.data.placed} put on. ${res.data.failed.join(', ')} could not be added; try again.`
           : `${res.data.placed === 1 ? items[0].name : `${res.data.placed} things`} ${spread ? 'from' : 'on'} ${longDay(iso)}.`;
-        showToast(msg); announce(msg);
+        const thaw = items.some((i) => i.kept === 'freezer') ? ' Take it out of the freezer the night before.' : '';
+        showToast(msg + thaw); announce(msg + thaw);
         return true;
       }
     });
@@ -353,6 +364,65 @@ export function render(mountEl) {
       }
     });
   }
+
+  // ---- Cooked, not eaten yet -------------------------------------------
+  // From a meal that was made ("Some left over") or typed ("Add what's
+  // cooked": a lasagne in the freezer, a ready meal in the fridge).
+  function openCooked(opener, entry) {
+    const meal = entry ? entry.meals || {} : null;
+    openDetailSheet({
+      title: entry ? 'Some left over' : 'Add what’s cooked',
+      subtitle: entry ? (meal.name || '') : 'Leftovers, a batch in the freezer, a ready meal in the fridge.',
+      returnFocusTo: opener,
+      build(body, api) {
+        let name = null;
+        if (!entry) {
+          name = el('input', { id: 'cooked-name', type: 'text', maxlength: '120', autocomplete: 'off' });
+          body.appendChild(field('What is it?', name));
+        }
+        let kept = 'fridge';
+        const useBy = el('input', { id: 'cooked-use-by', type: 'date', min: today, value: useByDefault(kept, today) });
+        const where = el('fieldset', { class: 'list-slots' }, [el('legend', { text: 'Where is it?' })]);
+        for (const k of KEPT) {
+          const rid = `cooked-kept-${k.value}`;
+          const radio = el('input', { type: 'radio', name: 'cooked-kept', id: rid, value: k.value });
+          radio.checked = k.value === kept;
+          radio.addEventListener('change', () => { kept = k.value; useBy.value = useByDefault(kept, today); });
+          where.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text: k.label })]));
+        }
+        body.appendChild(where);
+        const portions = el('select', { id: 'cooked-portions' });
+        portions.appendChild(el('option', { value: '', text: 'Not sure' }));
+        for (let i = 1; i <= 8; i += 1) portions.appendChild(el('option', { value: String(i), text: String(i) }));
+        body.appendChild(field('How many portions?', portions));
+        const hint = el('p', { class: 'field-hint', id: 'cooked-use-by-hint',
+          text: 'Filled in for you: two days in the fridge, three months in the freezer. Change it to the date on a pack.' });
+        useBy.setAttribute('aria-describedby', hint.id);
+        body.appendChild(field('Eat by', useBy, hint));
+        const save = el('button', { type: 'button', class: 'btn btn-primary', text: 'Put it in the pool' });
+        save.addEventListener('click', async () => {
+          const res = await addCooked({
+            name: entry ? meal.name : name.value,
+            meal_id: entry ? meal.id : null,
+            kept, portions: portions.value || null, use_by: useBy.value || null
+          }, today);
+          if (!res.ok) { showToast(res.error.message); if (name) name.focus(); return; }
+          api.close();
+          chosenEntries.clear();
+          reloadLists();
+          paint();
+          const msg = `${res.data[0].name} is in the pool, ${cookedNote(res.data[0], today)}.`;
+          showToast(msg); announce(msg);
+        });
+        body.appendChild(save);
+        if (name) name.focus();
+      }
+    });
+  }
+  leftBtn.addEventListener('click', () => {
+    const [entry] = pickedEntries();
+    if (entry) openCooked(leftBtn, entry);
+  });
 
   poolBtn.addEventListener('click', async () => {
     const pe = pickedEntries();
