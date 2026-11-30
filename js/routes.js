@@ -1,4 +1,5 @@
-// js/routes.js — 30 Nov 2026 v20
+// js/routes.js — 30 Nov 2026 v21
+// v21: appends 'plan-days' (the next seven days, day by day).
 // v20: appends 'plan-lists' and 'plan-list' (Lists, revision 35).
 // v19: appends 'ready-meal' (a branded pack as a meal).
 // v18: appends 'upkeep-occasion' (planning ahead for Christmas, Easter, guests).
@@ -361,7 +362,9 @@ export const routes = [
   { path: 'ready-meal', title: 'Add a ready meal', load: () => import('./views/readyMeal.js') },
   // 30 Nov 2026. Appended: Lists, the notebook the plan starts from.
   { path: 'plan-lists', title: 'Lists', load: () => import('./views/planLists.js') },
-  { path: 'plan-list', title: 'A list', load: () => import('./views/planList.js') }
+  { path: 'plan-list', title: 'A list', load: () => import('./views/planList.js') },
+  // 30 Nov 2026. Appended: the next seven days, day by day.
+  { path: 'plan-days', title: 'The next seven days', load: () => import('./views/planDays.js') }
 ];
 
 export function findRoute(path) {

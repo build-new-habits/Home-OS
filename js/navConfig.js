@@ -1,4 +1,5 @@
-// js/navConfig.js — 30 Nov 2026 v19
+// js/navConfig.js — 30 Nov 2026 v20
+// v20: Kitchen hub: The next seven days, after Lists.
 // v19: Kitchen hub: Lists, after the shopping list (revision 35).
 // v18: Kitchen hub: Future plans in place of Things you buy (now on Shopping).
 // v17: Kitchen in the bar, where Meals was. The Kitchen's Meals card now
@@ -183,6 +184,7 @@ export const KITCHEN_PAGES = [
   // ... Then I choose what days they go on." Lists come straight after the
   // shopping list (what you open in a shop) because planning starts there.
   { path: 'plan-lists', title: 'Lists', blurb: 'Write down what you fancy, then put it on days.' },
+  { path: 'plan-days', title: 'The next seven days', blurb: 'Day by day: move, swap, and fill from your lists.' },
   { path: 'meal-plan', title: 'Weekly plan', blurb: 'What you are eating this week.' },
   // v8: the blurb said "Recipes and the weekly plan", which describes the
   // wrong screen and never mentioned the hundred recipes that ship with the

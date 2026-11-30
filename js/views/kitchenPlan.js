@@ -1,4 +1,5 @@
-// js/views/kitchenPlan.js — 29 Nov 2026 v18
+// js/views/kitchenPlan.js — 30 Nov 2026 v19
+// v19: See as a list of days (views/planDays.js).
 // v18 (Graeme, 29 Nov 2026: "I need to put ideas down for foods even if I
 // don't have a recipe"): Write in an idea for any meal (Hearth), with what
 // it needs if you know. Ideas are marked on the panel, never counted in
@@ -205,6 +206,7 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
   // v17: Earlier and Later, a week at a time, as far as a year ahead.
   if (offset > 0) weekNav.appendChild(el('a', { class: 'btn btn-small', href: weekHref(offset - 1), text: '‹ Earlier week' }));
   if (offset < MAX_AHEAD) weekNav.appendChild(el('a', { class: 'btn btn-small', href: weekHref(offset + 1), text: 'Later week ›' }));
+  weekNav.appendChild(el('a', { class: 'btn btn-small', href: '#/plan-days', text: 'See as a list of days' }));
   header.appendChild(weekNav);
   // v18: this week and next say how many meals are still ideas.
   const ideasNote = el('p', { class: 'field-hint plan-ideas-left', role: 'status' });

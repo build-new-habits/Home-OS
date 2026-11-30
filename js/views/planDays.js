@@ -1,0 +1,387 @@
+// js/views/planDays.js — 30 Nov 2026 v1
+// v1: This week, day by day (step 2 of the new planning).
+//
+// Graeme, 30 Nov 2026: "I need to be able to edit the days too. Swap things
+// around." And: "It's more 7 meals, 7 lunch options, not necessarily a day."
+//
+// ---- What this page is ----
+// The coming seven days, from today, each with its date and what is on it,
+// read straight down like a page of a diary — no grid to pan around on a
+// phone. Below them, the pool: everything on your lists that is not on a
+// day yet. Two moves cover nearly every change of plan:
+//   • choose meals → Move (another day or meal) or Back to the pool;
+//   • Swap on a day → swap everything on it with another day.
+// Choosing from the pool → Put on a day. An empty day offers the pool.
+//
+// The grid (views/kitchenPlan.js) stays, one link away, for anyone who
+// prefers it; everything here writes the same plan entries.
+
+import { el } from '../lib/dom.js';
+import { announce } from '../lib/a11y.js';
+import { showToast } from '../components/toast.js';
+import { createActionBar } from '../components/actionBar.js';
+import { openDetailSheet } from '../components/detailSheet.js';
+import { openDaySheet } from '../components/daySheet.js';
+import { loadHearth, isHearth } from '../data/hearth.js';
+import { showHearthCard } from '../components/hearthCard.js';
+import { listPlan, removePlanEntry, isLeftover } from '../data/mealPlan.js';
+import { isGoingOut } from '../data/goingOut.js';
+import { isIdea } from '../data/mealIdeas.js';
+import { loadAllRecipes } from '../data/recipeLibrary.js';
+import {
+  loadLists, readListsNow, poolOf, placeItems, moveEntries, backToPool, planKeys, addDays, longDay, shortDay,
+  SLOTS, POOL_DAYS
+} from '../data/planLists.js';
+
+const SLOT_ORDER = ['breakfast', 'lunch', 'dinner', 'snack'];
+const SLOT_WORDS = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack' };
+const MAX_AHEAD = 52;
+const DAYS_ROUTE = '#/plan-days';
+
+function todayIso(now = new Date()) {
+  const p = (n) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
+}
+
+/** The seven days shown, from a start date. Pure. */
+export function daysFrom(startIso) {
+  return Array.from({ length: 7 }, (_, i) => {
+    const iso = addDays(startIso, i);
+    return { iso, ...planKeys(iso) };
+  });
+}
+
+/** A day's entries, breakfast to snack, in the order they were planned. Pure. */
+export function entriesOn(entries = [], day) {
+  return entries.filter((e) => e.week_start === day.week_start && e.day_of_week === day.day_of_week)
+    .sort((a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot));
+}
+
+/** Swapping two days: every entry on each goes to the other, same meal. Pure. */
+export function swapMoves(entries = [], a, b) {
+  return [
+    ...entriesOn(entries, a).map((e) => ({ entry_id: e.id, iso: b.iso })),
+    ...entriesOn(entries, b).map((e) => ({ entry_id: e.id, iso: a.iso }))
+  ];
+}
+
+/** What a planned meal is called, and the words beside it. Pure. */
+export function entryWords(entry) {
+  const meal = entry.meals || {};
+  const notes = [SLOT_WORDS[entry.slot] || ''];
+  if (isLeftover(entry)) notes.push('leftovers');
+  if (isIdea(meal)) notes.push('idea, no recipe yet');
+  if (entry.eaten_at) notes.push('eaten');
+  return { name: meal.name || 'A meal', note: notes.filter(Boolean).join(', ') };
+}
+
+export function render(mountEl) {
+  let destroyed = false;
+  const today = todayIso();
+  const params = new URLSearchParams(window.location.hash.split('?')[1] || '');
+  const offset = Math.max(0, Math.min(MAX_AHEAD, Number(params.get('w')) || 0));
+  const start = addDays(today, offset * 7);
+  const days = daysFrom(start);
+  const chosenEntries = new Set();
+  const chosenPool = new Set();
+  let entries = [];
+  let lists = readListsNow();
+
+  mountEl.appendChild(el('a', { class: 'back-link', href: '#/kitchen', text: 'Kitchen' }));
+  const h1 = el('h1', { tabindex: '-1', text: offset === 0 ? 'The next seven days' : `${shortDay(days[0].iso)} to ${shortDay(days[6].iso)}` });
+  mountEl.appendChild(h1);
+  const nav = el('p', { class: 'plan-week-switch' });
+  if (offset > 0) nav.appendChild(el('a', { class: 'btn btn-small', href: offset === 1 ? DAYS_ROUTE : `${DAYS_ROUTE}?w=${offset - 1}`, text: '‹ Earlier' }));
+  if (offset < MAX_AHEAD) {
+    const later = el('a', { class: 'btn btn-small', href: `${DAYS_ROUTE}?w=${offset + 1}`, text: 'Later ›' });
+    later.addEventListener('click', (event) => {
+      if (!isHearth()) { event.preventDefault(); showHearthCard('planAhead'); }
+    });
+    nav.appendChild(later);
+  }
+  nav.appendChild(el('a', { class: 'btn btn-small', href: '#/plan-this-week?week=this', text: 'See as a grid' }));
+  nav.appendChild(el('a', { class: 'btn btn-small', href: '#/plan-lists', text: 'Lists' }));
+  mountEl.appendChild(nav);
+  const status = el('p', { class: 'field-hint days-status', role: 'status' });
+  mountEl.appendChild(status);
+
+  const daysWrap = el('div', { class: 'days-list' });
+  const poolWrap = el('section', { class: 'days-pool', 'aria-labelledby': 'days-pool-h' });
+  mountEl.append(daysWrap, poolWrap);
+
+  const actions = el('div', { class: 'list-actions', role: 'group', 'aria-label': 'With the chosen meals' });
+  const poolBtn = el('button', { type: 'button', class: 'btn', text: 'Back to the pool' });
+  const recipeLink = el('a', { class: 'btn', text: 'Open the recipe' });
+  actions.append(poolBtn, recipeLink);
+  mountEl.appendChild(actions);
+  const bar = createActionBar({ label: 'Move', onClick: () => primary(bar.element.querySelector('button')) });
+  mountEl.appendChild(bar.element);
+
+  const pool = () => poolOf(lists.lists, lists.items, start);
+  const poolItems = () => pool().flatMap((g) => g.items);
+  const pickedEntries = () => entries.filter((e) => chosenEntries.has(e.id));
+  const pickedPool = () => poolItems().filter((i) => chosenPool.has(i.id));
+
+  async function load() {
+    const mondays = [...new Set(days.map((d) => d.week_start))];
+    const results = await Promise.all(mondays.map((m) => listPlan(m)));
+    if (destroyed) return;
+    if (results.some((r) => !r.ok)) {
+      status.textContent = 'The plan could not be read just now. Check your signal and try again.';
+      entries = [];
+    } else {
+      entries = results.flatMap((r) => r.data || []);
+      status.textContent = '';
+    }
+    paint();
+  }
+
+  function pill({ id, name, note, on, kind }) {
+    const b = el('button', { type: 'button', class: 'chip-toggle list-pill', 'aria-pressed': String(on), 'data-pick': `${kind}:${id}` }, [
+      el('span', { class: 'list-pill-tick', 'aria-hidden': 'true', text: on ? '✓' : '' }),
+      el('span', { class: 'list-pill-name', text: name })
+    ]);
+    if (note) b.appendChild(el('span', { class: 'list-pill-note', text: note }));
+    b.addEventListener('click', () => {
+      // One kind at a time: meals on days, or things in the pool.
+      const mine = kind === 'e' ? chosenEntries : chosenPool;
+      const other = kind === 'e' ? chosenPool : chosenEntries;
+      if (other.size) other.clear();
+      if (mine.has(id)) mine.delete(id); else mine.add(id);
+      paint();
+      const n = mine.size;
+      announce(n ? `${n} chosen.` : 'Nothing chosen.');
+    });
+    return el('li', {}, [b]);
+  }
+
+  function paint() {
+    const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.pick : null;
+    for (const id of [...chosenEntries]) if (!entries.some((e) => e.id === id)) chosenEntries.delete(id);
+    for (const id of [...chosenPool]) if (!poolItems().some((i) => i.id === id)) chosenPool.delete(id);
+
+    daysWrap.replaceChildren();
+    days.forEach((day) => {
+      const headId = `days-${day.iso}`;
+      const section = el('section', { class: 'days-day', 'aria-labelledby': headId });
+      const isToday = day.iso === today;
+      const title = isToday ? `Today, ${longDay(day.iso)}` : longDay(day.iso);
+      const swap = el('button', { type: 'button', class: 'btn btn-small days-swap', text: 'Swap',
+        'aria-label': `Swap ${longDay(day.iso)} with another day` });
+      swap.addEventListener('click', () => openSwap(day, swap));
+      section.appendChild(el('div', { class: 'list-group-head' }, [el('h2', { id: headId, text: title }), swap]));
+      const on = entriesOn(entries, day);
+      if (on.length) {
+        const ul = el('ul', { class: 'list-pills' });
+        for (const entry of on) {
+          const { name, note } = entryWords(entry);
+          ul.appendChild(pill({ id: entry.id, name, note, on: chosenEntries.has(entry.id), kind: 'e' }));
+        }
+        section.appendChild(ul);
+      } else {
+        section.appendChild(el('p', { class: 'field-hint days-empty', text: 'Nothing planned.' }));
+        swap.hidden = !days.some((d) => entriesOn(entries, d).length);
+      }
+      if (poolItems().length) {
+        const fill = el('button', { type: 'button', class: 'btn btn-small days-fill', text: on.length ? 'Add from the pool' : 'Fill from the pool',
+          'aria-label': `Add to ${longDay(day.iso)} from the pool` });
+        fill.addEventListener('click', () => openFill(day, fill));
+        section.appendChild(fill);
+      }
+      daysWrap.appendChild(section);
+    });
+
+    poolWrap.replaceChildren();
+    poolWrap.appendChild(el('h2', { id: 'days-pool-h', text: 'Not on a day yet' }));
+    const groups = pool();
+    if (!groups.length) {
+      const p = el('p', { class: 'field-hint' });
+      p.append('Nothing waiting. ', el('a', { href: '#/plan-lists', text: 'Write a list' }),
+        ` of what you fancy and it shows here: anything with no date, or a date in the next ${POOL_DAYS} days.`);
+      poolWrap.appendChild(p);
+    }
+    for (const g of groups) {
+      poolWrap.appendChild(el('h3', { class: 'days-pool-list', text: g.list.title }));
+      const ul = el('ul', { class: 'list-pills' });
+      for (const item of g.items) {
+        ul.appendChild(pill({ id: item.id, name: item.name, note: item.meal_id || item.library_slug ? 'Recipe' : '', on: chosenPool.has(item.id), kind: 'p' }));
+      }
+      poolWrap.appendChild(ul);
+    }
+
+    if (focused) {
+      const again = [...mountEl.querySelectorAll('[data-pick]')].find((n) => n.dataset.pick === focused);
+      if (again) again.focus();
+    }
+
+    const pe = pickedEntries();
+    const pp = pickedPool();
+    actions.hidden = !pe.length;
+    const one = pe.length === 1 ? pe[0] : null;
+    const meal = one && one.meals;
+    const recipeHref = meal && !isGoingOut(meal) && !isIdea(meal)
+      ? (meal.library_ref ? `#/recipe?r=${encodeURIComponent(meal.library_ref)}&e=${encodeURIComponent(one.id)}` : `#/recipe?m=${encodeURIComponent(meal.id)}&e=${encodeURIComponent(one.id)}`)
+      : null;
+    recipeLink.hidden = !recipeHref;
+    if (recipeHref) recipeLink.setAttribute('href', recipeHref);
+    poolBtn.textContent = pe.length && pe.every((e) => isGoingOut(e.meals)) ? 'Take off' : 'Back to the pool';
+    bar.setLabel(pp.length ? `Put on a day (${pp.length})` : pe.length ? `Move (${pe.length})` : 'Choose meals to move them');
+    bar.setDisabled(!pp.length && !pe.length);
+  }
+
+  function reloadLists() { lists = readListsNow(); }
+
+  async function primary(opener) {
+    const pe = pickedEntries();
+    const pp = pickedPool();
+    if (pp.length) return openPutOn(pp, opener, null);
+    if (!pe.length) return;
+    const first = pe[0];
+    const firstDay = days.find((d) => d.week_start === first.week_start && d.day_of_week === first.day_of_week);
+    openDaySheet({
+      opener,
+      title: 'Move',
+      subtitle: pe.map((e) => entryWords(e).name).join(', '),
+      todayIso: today,
+      iso: firstDay ? firstDay.iso : today,
+      slot: first.slot,
+      async onChoose({ iso, slot }) {
+        const res = await moveEntries(pe.map((e) => ({ entry_id: e.id, iso, slot })));
+        if (destroyed) return false;
+        if (!res.ok) { showToast(res.error.message); return false; }
+        chosenEntries.clear();
+        reloadLists();
+        await load();
+        const msg = `Moved to ${longDay(iso)}, ${(SLOTS.find((s) => s.value === slot) || {}).label.toLowerCase()}.`;
+        showToast(msg); announce(msg);
+        return true;
+      }
+    });
+  }
+
+  function openPutOn(items, opener, day) {
+    openDaySheet({
+      opener,
+      title: 'Put on a day',
+      subtitle: items.map((i) => i.name).join(', '),
+      todayIso: today,
+      iso: day ? day.iso : (start > today ? start : today),
+      slot: /lunch/i.test((lists.lists.find((l) => l.id === items[0].list_id) || {}).title || '') ? 'lunch' : 'dinner',
+      count: items.length,
+      async onChoose({ iso, slot, spread }) {
+        let bySlug = null;
+        if (items.some((i) => i.library_slug && !i.meal_id)) {
+          const lib = await loadAllRecipes().catch(() => null);
+          bySlug = new Map(((lib && lib.ok && lib.data) || []).map((r) => [r.slug, r]));
+        }
+        const res = await placeItems(items.map((i) => i.id), { iso, slot, spread }, bySlug);
+        if (destroyed) return false;
+        if (!res.ok) { showToast(res.error.message); return false; }
+        chosenPool.clear();
+        reloadLists();
+        await load();
+        const msg = res.data.failed.length
+          ? `${res.data.placed} put on. ${res.data.failed.join(', ')} could not be added; try again.`
+          : `${res.data.placed === 1 ? items[0].name : `${res.data.placed} things`} ${spread ? 'from' : 'on'} ${longDay(iso)}.`;
+        showToast(msg); announce(msg);
+        return true;
+      }
+    });
+  }
+
+  function openFill(day, opener) {
+    const items = poolItems();
+    const picked = new Set();
+    openDetailSheet({
+      title: `Add to ${longDay(day.iso)}`,
+      subtitle: 'Choose from what is not on a day yet.',
+      returnFocusTo: opener,
+      build(body, api) {
+        const set = el('fieldset', { class: 'days-fill-set' }, [el('legend', { text: 'From the pool' })]);
+        for (const item of items) {
+          const id = `days-fill-${item.id}`;
+          const box = el('input', { type: 'checkbox', id });
+          box.addEventListener('change', () => { if (box.checked) picked.add(item.id); else picked.delete(item.id); });
+          set.appendChild(el('label', { for: id, class: 'list-day-option days-fill-option' }, [box, el('span', { text: item.name })]));
+        }
+        body.appendChild(set);
+        const next = el('button', { type: 'button', class: 'btn btn-primary', text: 'Next: which meal' });
+        next.addEventListener('click', () => {
+          const chosen = items.filter((i) => picked.has(i.id));
+          if (!chosen.length) { announce('Tick something first.'); return; }
+          api.close();
+          openPutOn(chosen, opener, day);
+        });
+        body.appendChild(next);
+      }
+    });
+  }
+
+  function openSwap(day, opener) {
+    const others = days.filter((d) => d.iso !== day.iso);
+    openDetailSheet({
+      title: `Swap ${longDay(day.iso)}`,
+      subtitle: 'Everything on it trades places with everything on the other day.',
+      returnFocusTo: opener,
+      build(body, api) {
+        const ul = el('ul', { class: 'days-swap-list' });
+        for (const other of others) {
+          const n = entriesOn(entries, other).length;
+          const b = el('button', { type: 'button', class: 'btn days-swap-to' }, [
+            el('span', { text: longDay(other.iso) }),
+            el('span', { class: 'list-find-from', text: n ? `${n} planned` : 'nothing planned' })
+          ]);
+          b.addEventListener('click', async () => {
+            const moves = swapMoves(entries, day, other);
+            if (!moves.length) { announce('Both days are empty.'); return; }
+            b.disabled = true;
+            const res = await moveEntries(moves);
+            if (destroyed) return;
+            b.disabled = false;
+            if (!res.ok) { showToast(res.error.message); return; }
+            api.close();
+            chosenEntries.clear();
+            reloadLists();
+            await load();
+            const msg = `${shortDay(day.iso)} and ${shortDay(other.iso)} swapped.`;
+            showToast(msg, { undo: async () => { await moveEntries(swapMoves(entries, day, other)); reloadLists(); await load(); announce('Swapped back.'); } });
+            announce(msg);
+          });
+          ul.appendChild(el('li', {}, [b]));
+        }
+        body.appendChild(ul);
+      }
+    });
+  }
+
+  poolBtn.addEventListener('click', async () => {
+    const pe = pickedEntries();
+    if (!pe.length) return;
+    const out = pe.filter((e) => isGoingOut(e.meals));
+    const back = pe.filter((e) => !isGoingOut(e.meals));
+    for (const e of out) {
+      const res = await removePlanEntry(e.id);
+      if (!res.ok) { showToast(res.error.message); return; }
+    }
+    if (back.length) {
+      const res = await backToPool(back);
+      if (!res.ok) { showToast(res.error.message); return; }
+    }
+    if (destroyed) return;
+    chosenEntries.clear();
+    reloadLists();
+    await load();
+    const msg = back.length ? `${back.map((e) => entryWords(e).name).join(', ')} back in the pool.` : 'Taken off.';
+    showToast(msg); announce(msg);
+    bar.element.querySelector('button').focus();
+  });
+
+  paint();
+  Promise.all([loadHearth().catch(() => null), loadLists()]).then(([, res]) => {
+    if (destroyed) return;
+    lists = { lists: res.data.lists, items: res.data.items };
+    return load();
+  });
+
+  return () => { destroyed = true; };
+}
