@@ -1,4 +1,15 @@
-// js/views/upkeep.js — 30 Nov 2026 v7
+// js/views/upkeep.js — 30 Nov 2026 v8
+// v8 (Graeme, 30 Nov 2026: "I can't decide what is fine for each room or
+// how often ... I can't swap days, or hybrid between do x, and y for the
+// remaining time"). From the canvas, "Upkeep: your say, its help":
+//   • + Choose a job for today: what you pick comes first and stays, and
+//     Upkeep fills the rest of your minutes (choreCoach.planDay, chosen);
+//   • tap a job: How often, Move to another day, Not today, Mark done, Do
+//     it with me (components/upkeepJobSheet.js);
+//   • each room's How clean is fine spaces its jobs out or brings them
+//     closer (data/upkeepRooms.js), applied before the day is planned;
+//   • Rooms and The week are two plain rows at the foot, saying what they
+//     are for, instead of tabs.
 // v7 (quality review, wave 2, from the canvas): the shared head; today's
 // jobs as one group of rows with a round tick each, the reason under the
 // job, and a chevron into Do it with me. Big cards and bars are gone.
@@ -26,21 +37,24 @@
 // Rules, not AI (lib/choreCoach.js). The choices at the top are held in
 // memory only (components/upkeepParts.js) and never stored.
 
-import { pageHead } from '../components/pageHead.js';
-import { syncMoves, readMovesNow, movedForPlan } from '../data/upkeepMoves.js';
+import { openJobSheet } from '../components/upkeepJobSheet.js';
+import { applyStandards } from '../data/upkeepRooms.js';
+import { pageHead, linkRow } from '../components/pageHead.js';
+import { openDetailSheet } from '../components/detailSheet.js';
+import { syncMoves, readMovesNow, movedForPlan, setMoves } from '../data/upkeepMoves.js';
 import { shortDay } from '../data/planLists.js';
 import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
-import { loadUpkeep, markDone, undoDone, loadContent } from '../data/upkeep.js';
-import { planDay, kitchenLinks, groupWaiting, seasonSoon } from '../lib/choreCoach.js';
+import { loadUpkeep, markDone, undoDone, loadContent, ROOM_LABELS } from '../data/upkeep.js';
+import { planDay, kitchenLinks, groupWaiting, seasonSoon, addDaysIso } from '../lib/choreCoach.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { listPlan, DAYS } from '../data/mealPlan.js';
 import { readBuild } from '../data/favourites.js';
 import { mondayOf } from '../lib/weeks.js';
 import {
-  ROUTES, todaysChoices, isoToday, upkeepTabs, choiceRow, switchRow, loadPeople, personName
+  ROUTES, todaysChoices, isoToday, choiceRow, switchRow, loadPeople, personName
 } from '../components/upkeepParts.js';
 
 const ENERGY = [{ value: 'low', label: 'Low' }, { value: 'steady', label: 'Steady' }, { value: 'full', label: 'Full' }];
@@ -64,7 +78,6 @@ export function render(mountEl) {
   const head = pageHead({ title: 'Upkeep', sub: 'Jobs that fit today' });
   mountEl.appendChild(head.element);
   loadHearth().catch(() => null).then(() => head.setHearth(isHearth()));
-  mountEl.appendChild(upkeepTabs('today'));
   const status = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
   const body = el('div', { class: 'upkeep' });
   body.appendChild(el('p', { class: 'field-hint', text: 'Looking at the house…' }));
@@ -141,7 +154,8 @@ export function render(mountEl) {
     const links = isHearth()
       ? kitchenLinks(jobs, done, { todayIso: today, yesterday: yesterdayMeals, shopToday: shopIsToday() })
       : { boost: {}, notes: [] };
-    const plan = planDay(jobs, done, { todayIso: today, energy: choices.energy, minutes: choices.minutes, gentle: choices.gentle, boost: links.boost,
+    const rawById = new Map(jobs.map((j) => [j.id, j]));
+    const plan = planDay(applyStandards(jobs), done, { todayIso: today, energy: choices.energy, minutes: choices.minutes, gentle: choices.gentle, boost: links.boost,
       member: sharing && choices.who === 'mine' ? people.self.id : null, moved: movedForPlan(moves, shortDay) });
 
     // ---- Today's jobs (wave 2, from the canvas) ----
@@ -164,21 +178,31 @@ export function render(mountEl) {
       ]);
       if (p.done) tick.disabled = true;
       else tick.addEventListener('click', () => record(p.job, p.title), { signal });
+      const open = el('button', { type: 'button', class: 'upkeep-job-open', 'aria-haspopup': 'dialog', text: p.title });
+      open.addEventListener('click', () => openJobSheet({ job: rawById.get(p.job.id) || p.job, todayIso: today, done: p.done,
+        version: p.version, minutes: p.minutes, returnFocusTo: open, onChanged: refresh }), { signal });
       const names = el('div', { class: 'upkeep-job-names' }, [
-        el('h3', { id: `job-${p.job.id}`, text: p.title }),
+        el('h3', { id: `job-${p.job.id}` }, [open]),
+        ...(p.chosen ? [el('span', { class: 'upkeep-chosen', text: 'Your choice' })] : []),
         el('p', { class: 'row-sub', text: p.reason })
       ]);
       const mins = el('span', { class: 'upkeep-job-mins', text: `${p.minutes} min` });
       li.append(tick, names, mins);
-      if (stepCount.length && !p.done) {
-        li.appendChild(el('a', { class: 'upkeep-job-go', href: `${ROUTES.guide}?job=${encodeURIComponent(p.job.id)}&v=${p.version}`,
-          'aria-label': `Do it with me: ${p.title}${who ? `, ${who} is on it` : ''}` }, [el('span', { 'aria-hidden': 'true', text: '›' })]));
-      }
+      void stepCount; void who;
       if (p.done) li.classList.add('is-complete');
       jobList.appendChild(li);
     }
     if (plan.picked.length) jobsGroup.appendChild(jobList);
+    // v8: you choose, Upkeep fills the rest.
+    const chooseBtn = el('button', { type: 'button', class: 'shop-add-row upkeep-choose', 'aria-haspopup': 'dialog', text: '+ Choose a job for today' });
+    chooseBtn.addEventListener('click', () => openChoose(plan, chooseBtn), { signal });
+    jobsGroup.appendChild(chooseBtn);
     body.appendChild(jobsGroup);
+    const places = el('section', { class: 'row-group' }, [el('ul', { class: 'row-group-list' }, [
+      linkRow({ href: ROUTES.rooms, title: 'Rooms', sub: 'How clean is fine, and how often each job comes round' }).element,
+      linkRow({ href: ROUTES.week, title: 'The week', sub: 'Move jobs, or swap two days' }).element
+    ])]);
+    body.appendChild(places);
 
     // ---- These can wait (v4: folded groups, by when) ----
     const waitH = el('h2', { text: 'These can wait' });
@@ -260,6 +284,51 @@ export function render(mountEl) {
     const res = await listPlan(mondayOf(d));
     if (!res.ok) return [];
     return (res.data || []).filter((e) => e.day_of_week === code && e.meals && e.meals.name && !e.is_leftover).map((e) => e.meals.name);
+  }
+
+  // v8: choose jobs for today. What you tick goes on today, first.
+  function openChoose(plan, opener) {
+    const open = plan.waiting.filter((w) => !w.done && !w.job.due_on);
+    openDetailSheet({
+      title: 'Choose a job for today',
+      subtitle: 'What you choose comes first. Upkeep fills the rest of your time.',
+      returnFocusTo: opener,
+      build(sheetBody, api) {
+        const picked = new Set();
+        const byRoom = new Map();
+        for (const w of open) { const r = w.job.room || 'whole_house'; if (!byRoom.has(r)) byRoom.set(r, []); byRoom.get(r).push(w); }
+        if (!open.length) sheetBody.appendChild(el('p', { text: 'Everything is already on today.' }));
+        for (const [room, list] of byRoom) {
+          const set = el('fieldset', { class: 'days-fill-set' }, [el('legend', { text: ROOM_LABELS[room] || room })]);
+          for (const w of list) {
+            const id = `upkeep-choose-${w.job.id}`;
+            const box = el('input', { type: 'checkbox', id });
+            box.addEventListener('change', () => { if (box.checked) picked.add(w.job.id); else picked.delete(w.job.id); });
+            set.appendChild(el('label', { for: id, class: 'list-day-option days-fill-option' }, [box,
+              el('span', { text: `${w.job.title} · ${w.job.minutes} min` })]));
+          }
+          sheetBody.appendChild(set);
+        }
+        const go = el('button', { type: 'button', class: 'btn btn-primary btn-block', text: 'Put on today' });
+        go.addEventListener('click', async () => {
+          if (!picked.size) { announce('Tick a job first.'); return; }
+          const yesterday = addDaysIso(today, -1);
+          await setMoves([...picked].map((jobId) => ({ jobId, from: yesterday, to: today })));
+          api.close();
+          await refresh();
+          say(`${picked.size === 1 ? 'It’s' : `${picked.size} jobs are`} on today, first. Upkeep fills the rest of your time.`);
+        });
+        if (open.length) sheetBody.appendChild(go);
+      }
+    });
+  }
+
+  async function refresh() {
+    const [res, m] = await Promise.all([loadUpkeep(), syncMoves(isoToday()).catch(() => readMovesNow(isoToday()))]);
+    if (destroyed) return;
+    moves = m || readMovesNow(isoToday());
+    jobs = res.data.jobs; done = res.data.done;
+    if (!jobs.length) welcome(); else paint();
   }
 
   let moves = readMovesNow(isoToday());

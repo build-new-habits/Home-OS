@@ -1,10 +1,19 @@
 a.back-link"Rooms"
-h1.upkeep-room-head"Kitchen"
-  span.upkeep-room-icon
-    svg
-      rect
-      path
-div.upkeep
-  p.card
-div.action-bar
-  a.action-bar__control.btn.btn-primary"Add a job to kitchen"
+header.page-head.upkeep-room-page-head
+  div.page-head-row
+    div
+      h1.page-head-title"Kitchen"
+      p.page-head-sub
+  fieldset.upkeep-standard
+    legend"How clean is fine in here?"
+    div.upkeep-standard-seg[role=group]
+      button.upkeep-standard-opt[type=button][aria-pressed=false]"Lived-in"
+      button.upkeep-standard-opt[type=button][aria-pressed=true]"Just right"
+      button.upkeep-standard-opt[type=button][aria-pressed=false]"Spotless"
+    p.field-hint.upkeep-standard-words[role=status]
+section.row-group
+  h2.row-group-h"Jobs in here"
+  ul.row-group-list
+    li
+      p.upkeep-none
+a.shop-add-row"+ Add a job to kitchen"

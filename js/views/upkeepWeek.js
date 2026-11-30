@@ -25,6 +25,7 @@
 // Same minutes either way: nothing is dropped. Shown, never applied until
 // Use this week. Evening out and lighter days are Hearth.
 
+import { applyStandards } from '../data/upkeepRooms.js';
 import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
@@ -118,10 +119,10 @@ export function render(mountEl) {
       body.appendChild(el('p', { class: 'card', text: 'No jobs yet. Set up your home from Today and the week fills itself.' }));
       return;
     }
-    const asFalls = shapeWeek(jobs, done, { weekStartIso: monday, even: false, todayIso: today });
+    const asFalls = shapeWeek(applyStandards(jobs), done, { weekStartIso: monday, even: false, todayIso: today });
     // Your time each day is Hearth: without it the week is shaped as before.
     const capacity = isHearth() ? times : null;
-    const shaped = applyMoves(shapeWeek(jobs, done, { weekStartIso: monday, even, lightDays: even ? light : [], capacity, todayIso: today }), moves, monday);
+    const shaped = applyMoves(shapeWeek(applyStandards(jobs), done, { weekStartIso: monday, even, lightDays: even ? light : [], capacity, todayIso: today }), moves, monday);
     const card = el('section', { class: 'card', 'aria-labelledby': 'upkeep-week-h' });
     const heavy = asFalls.days.reduce((a, d) => (d.minutes > a.minutes ? d : a), asFalls.days[0]);
     card.append(
@@ -384,7 +385,7 @@ export function render(mountEl) {
         const b = el('button', { type: 'button', class: 'btn btn-small', text: 'Move to this week', 'aria-label': `Move to the week of ${shortDate(monday)}: ${j.title}` });
         b.addEventListener('click', async () => {
           // Onto the day this week with the most room.
-          const week = shapeWeek(jobs, done, { weekStartIso: monday, even: true, capacity: isHearth() ? times : null, todayIso: today });
+          const week = shapeWeek(applyStandards(jobs), done, { weekStartIso: monday, even: true, capacity: isHearth() ? times : null, todayIso: today });
           const roomy = week.days.reduce((a, d) => ((d.cap ?? 600) - d.minutes > (a.cap ?? 600) - a.minutes ? d : a), week.days[0]);
           const out = await moveOneOff(j.id, roomy.iso);
           if (destroyed || !out.ok) return;

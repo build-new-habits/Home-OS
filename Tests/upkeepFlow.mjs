@@ -271,7 +271,35 @@ check('Rooms shows each room as a card that opens a page', roomLinks.length >= 6
 check('room icons are decorative, names are text', $$('.upkeep-room-icon').every((i) => i.getAttribute('aria-hidden') === 'true'));
 check('guesses are said in words', /is a guess|are guesses/.test(text()));
 await open('#/upkeep-room?room=kitchen', 'upkeepRoom.js');
-check('a room lists its jobs, each with Change and Mark done', $$('.upkeep-job').length >= 5 && $$('.upkeep-job a').every((a) => /^Change: /.test(a.getAttribute('aria-label'))));
+check('a room lists its jobs, each one row that opens its choices', $$('.upkeep-job button.upkeep-room-job').length >= 5 && $$('.upkeep-job button.upkeep-room-job').every((b) => /Change$/.test(b.getAttribute('aria-label'))));
+// ---- 30 Nov 2026: how clean is fine, and how often --------------------------------
+{
+  const R = await imp('js/data/upkeepRooms.js');
+  check('a room says how clean is fine, Just right to start', byText('.upkeep-standard-opt', /^Just right$/).getAttribute('aria-pressed') === 'true');
+  byText('.upkeep-standard-opt', /^Lived-in$/).click(); await settle(30);
+  check('Lived-in is kept for the room', R.readStandards().kitchen === 'lived' && byText('.upkeep-standard-opt', /^Lived-in$/).getAttribute('aria-pressed') === 'true');
+  check('Lived-in spaces a job out', R.applyStandards([{ room: 'kitchen', tier: 'comfort', interval_days: 14 }], { kitchen: 'lived' })[0].interval_days === 21);
+  check('but cleaning that keeps you healthy never gets less often', R.applyStandards([{ room: 'kitchen', tier: 'hygiene', interval_days: 2 }], { kitchen: 'lived' })[0].interval_days === 2);
+  check('Spotless brings a job closer', R.applyStandards([{ room: 'kitchen', tier: 'hygiene', interval_days: 8 }], { kitchen: 'spotless' })[0].interval_days === 6);
+  byText('.upkeep-standard-opt', /^Just right$/).click(); await settle(30);
+  const firstJob = $('.upkeep-room-job');
+  const jobTitle = firstJob.querySelector('.row-title').textContent;
+  firstJob.click(); await settle(40);
+  check('tapping a job opens its choices', !!document.querySelector('.sheet') && /How often/.test(document.querySelector('.sheet').textContent) && /Move to another day/.test(document.querySelector('.sheet').textContent));
+  const monthly = [...document.querySelectorAll('.sheet .chip-toggle')].find((b) => b.textContent === 'Monthly');
+  monthly.click(); await settle(60);
+  const saved = JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.title === jobTitle);
+  check('How often is one tap, kept for good', saved && saved.interval_days === 30, saved && saved.interval_days);
+  const closeBtn = document.querySelector('.sheet .sheet-close'); if (closeBtn) closeBtn.click(); await settle();
+  // You choose, Upkeep fills the rest.
+  const C = await imp('js/lib/choreCoach.js');
+  const day = C.planDay([
+    { id: 'a', title: 'Big one', room: 'living', tier: 'comfort', minutes: 45, energy: 'low', body_demand: 'gentle', interval_days: 30 },
+    { id: 'b', title: 'Quick wipe', room: 'kitchen', tier: 'hygiene', minutes: 5, energy: 'low', body_demand: 'gentle', interval_days: 1 }
+  ], [{ job_id: 'a', on: TODAY, kind: 'setup' }, { job_id: 'b', on: C.addDaysIso(TODAY, -3), kind: 'full' }], { todayIso: TODAY, minutes: 20, moved: { a: { from: C.addDaysIso(TODAY, -1), to: TODAY } } });
+  check('a job you choose comes first and stays, even past your minutes', day.picked[0] && day.picked[0].job.id === 'a' && day.picked[0].chosen === true);
+  check('and Upkeep still fills what it can', day.picked.some((p) => p.job.id === 'b') || day.used >= 45, JSON.stringify(day.picked.map((p) => p.job.id)));
+}
 await open('#/upkeep-job?room=living', 'upkeepJob.js');
 check('Add a job starts in the room it came from', document.getElementById('job-room').value === 'living');
 check('every field on the job form has a label', $$('input, select').every((n) => mount.querySelector(`label[for="${n.id}"]`)));
