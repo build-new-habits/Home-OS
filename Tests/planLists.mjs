@@ -312,8 +312,8 @@ await settle(80);
 const sections = () => $$('.days-day');
 const TODAY = L.dayChoices(new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), 1)[0].iso;
 const dayEl = (i) => sections()[i];
-check('seven days, each a section with its date', sections().length === 7 && sections().every((sec) => sec.querySelector('h2')));
-check('today is named', /^Today/.test(dayEl(0).querySelector('h2').textContent));
+check('seven days, each a section with its date', sections().length === 7 && sections().every((sec) => sec.querySelector('h3')));
+check('today is named', /^Today/.test(dayEl(0).querySelector('h3').textContent));
 check('the Christmas dinner sits on its day', /Roast potatoes/.test(dayEl(4).textContent) && /Sprouts/.test(dayEl(4).textContent), dayEl(4).textContent);
 check('the pool has the dinners, not Christmas', /Fajitas/.test(mount.querySelector('.days-pool').textContent) && !/Turkey/.test(mount.querySelector('.days-pool').textContent));
 for (const name of [/Fajitas/, /Risotto/]) byText('.days-pool .list-pill', name).click();
@@ -455,6 +455,30 @@ await settle(150);
 const tick = mount.querySelector('.days-prep .prep-box');
 if (tick) { tick.click(); await settle(); }
 check('ticked stays ticked when the page comes back', (await (async () => { await open('#/plan-days', 'planDays.js'); await settle(150); const b = mount.querySelector('.days-prep .prep-box'); return b && b.checked; })()));
+
+// ---- Plan opens here (30 Nov 2026) ----------------------------------------
+// Graeme, of the Plan tab: "this hasn't changed at all". The tab now opens
+// on lists, the days and the pool; the grid only when asked for by name.
+{
+  const P = await imp('js/views/planThisWeek.js');
+  check('the Plan tab opens on the days', P.planPageFor('#/plan-this-week', {}) === 'days');
+  check('the grid when asked for by name', P.planPageFor('#/plan-this-week?week=this', {}) === 'grid-this' && P.planPageFor('#/plan-this-week?week=next&fill=1', {}) === 'grid-next');
+  check('a meal chosen for a grid square goes back to the grid', P.planPageFor('#/plan-this-week', { mealId: 'm1', origin: 'week' }) === 'grid-this');
+  check('Fill the week for me reaches the grid', P.planPageFor('#/plan-this-week?week=this&fill=1', {}) === 'grid-this');
+  const D3 = await imp('js/views/planDays.js');
+  check('week addresses: Plan, then ?w=', D3.daysHref(0) === '#/plan-this-week' && D3.daysHref(2) === '#/plan-days?w=2');
+  await open('#/plan-this-week', 'planThisWeek.js');
+  await settle(150);
+  check('Plan is called Plan', $('h1') && $('h1').textContent === 'Plan', $('h1') && $('h1').textContent);
+  check('no back link on the tab itself', !$('.back-link'));
+  const order = $$('section').map((n) => n.className.split(' ')[0]).filter((c) => ['days-lists', 'days-week', 'days-pool', 'days-jobs'].includes(c));
+  check('lists, then the days, then the pool, then the week\'s jobs', JSON.stringify(order) === '["days-lists","days-week","days-pool","days-jobs"]', JSON.stringify(order));
+  check('your lists are on Plan, each one a link', $$('.days-lists a.hub-link').length >= 1 && $$('.days-lists a.hub-link').length <= 3);
+  check('a way to every list', !!byText('.days-lists a', /All lists|Start a list/));
+  check('seven days under Plan', $$('.days-week .days-day').length === 7);
+  check('the shopping list and Fill the week are on Plan', !!byText('.days-jobs button', /Update shopping list/) && !!byText('.days-jobs a', /Fill the week for me/));
+  check('and the grid is one link away', !!byText('a', /See as a grid/));
+}
 
 if (typeof cleanup === 'function') cleanup();
 if (failures.length) {

@@ -1,196 +1,65 @@
-header.plan-header
-  h1.plan-title"This week"
-  p.plan-range
-  p.plan-week-switch
-    a.btn.btn-small"Later week ›"
-    a.btn.btn-small"See as a list of days"
-  p.field-hint.plan-ideas-left[role=status][hidden=]
-  p.plan-week-start
-    a"Change the day"
-p.visually-hidden[role=status]
-div.plan-view-switch[role=group]
-  button.chip-toggle[type=button][aria-pressed=true]"Grid"
-  button.chip-toggle[type=button][aria-pressed=false]"Day by day"
-div.plan-board-wrap
-  p.visually-hidden
-  table.plan-board
-    caption.visually-hidden"Meals planned, <day> <n> <month> to <day> <n> <month>"
-    thead
-      tr
-        td.plan-corner
-        th[scope=col]
-          span.plan-day-short
-          span.plan-day-date
-          span.visually-hidden
-        th[scope=col]
-          span.plan-day-short
-          span.plan-day-date
-          span.visually-hidden
-        th[scope=col]
-          span.plan-day-short
-          span.plan-day-date
-          span.visually-hidden
-        th[scope=col]
-          span.plan-day-short
-          span.plan-day-date
-          span.visually-hidden
-        th[scope=col]
-          span.plan-day-short
-          span.plan-day-date
-          span.visually-hidden
-        th[scope=col]
-          span.plan-day-short
-          span.plan-day-date
-          span.visually-hidden
-        th[scope=col]
-          span.plan-day-short
-          span.plan-day-date
-          span.visually-hidden
-    tbody
-      tr
-        th.plan-row-head[scope=row]
-          svg
-            path
-            path
-          span.visually-hidden
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-      tr
-        th.plan-row-head[scope=row]
-          svg
-            circle
-            path
-          span.visually-hidden
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-      tr
-        th.plan-row-head[scope=row]
-          svg
-            path
-          span.visually-hidden
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=true]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-      tr
-        th.plan-row-head[scope=row]
-          svg
-            path
-            path
-          span.visually-hidden
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-      tr
-        th.plan-row-head[scope=row]
-          svg
-            path
-            path
-          span.visually-hidden
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-        td
-          button.plan-cell.plan-cell-open[type=button][aria-pressed=false]
-  ul.plan-legend
-    li
-      span.meal-breakfast.plan-legend-swatch
-    li
-      span.meal-lunch.plan-legend-swatch
-    li
-      span.meal-dinner.plan-legend-swatch
-    li
-      span.meal-snack.plan-legend-swatch
-    li
-      span.meal-drink.plan-legend-swatch
-    li
-      span.plan-legend-open.plan-legend-swatch
-div.plan-list[hidden=]
-section.plan-day-nutrition
-  div.plan-nutri-head
-    h2"<day>’s nutrition"
-    span.field-hint
+h1"Plan"
+p.plan-week-switch
+  a.btn.btn-small"Later ›"
+  a.btn.btn-small"See as a grid"
+p.days-status.field-hint[role=status]
+section.days-lists
+  div.list-group-head
+    h2"Your lists"
+    a.btn.btn-small"Start a list"
   p.field-hint
-section.plan-detail
-  div.plan-detail-head
-    span.meal-dinner.meal-glyph
-      svg
-        path
-    h2"<day> dinner"
-    button.btn[type=button]"Choose"
-  p.plan-detail-open
-  div.plan-going-out
-    div.field
-      label"Going out? Where (optional)"
-      input[type=text]
-      p.field-hint
-    button.btn.btn-block[type=button]"Plan going out"
-  details.plan-write-idea
-    summary"Write in an idea"
-    p.field-error[role=alert]
-    div.field
-      label"The idea"
-      input[type=text]
-    div.field
-      label"What it needs (optional)"
-      textarea
-      p.field-hint
-    button.btn.btn-block[type=button]"Add the idea"
-div.plan-actions
-  a.btn.btn-block"Shape my week"
-  button.btn.btn-block[type=button]"Fill the week for me"
-  button.btn.btn-block.btn-primary[type=button]"Update shopping list"
+section.days-prep[hidden=]
+section.days-week
+  h2"The next seven days"
+  div.days-list
+    section.days-day
+      div.list-group-head
+        h3"Today, <day> <n> <month>"
+        button.btn.btn-small.days-swap[type=button][hidden=]"Swap"
+      p.days-empty.field-hint
+    section.days-day
+      div.list-group-head
+        h3"<day> <n> <month>"
+        button.btn.btn-small.days-swap[type=button][hidden=]"Swap"
+      p.days-empty.field-hint
+    section.days-day
+      div.list-group-head
+        h3"<day> <n> <month>"
+        button.btn.btn-small.days-swap[type=button][hidden=]"Swap"
+      p.days-empty.field-hint
+    section.days-day
+      div.list-group-head
+        h3"<day> <n> <month>"
+        button.btn.btn-small.days-swap[type=button][hidden=]"Swap"
+      p.days-empty.field-hint
+    section.days-day
+      div.list-group-head
+        h3"<day> <n> <month>"
+        button.btn.btn-small.days-swap[type=button][hidden=]"Swap"
+      p.days-empty.field-hint
+    section.days-day
+      div.list-group-head
+        h3"<day> <n> <month>"
+        button.btn.btn-small.days-swap[type=button][hidden=]"Swap"
+      p.days-empty.field-hint
+    section.days-day
+      div.list-group-head
+        h3"<day> <n> <month>"
+        button.btn.btn-small.days-swap[type=button][hidden=]"Swap"
+      p.days-empty.field-hint
+section.days-pool
+  h2"Not on a day yet"
+  button.btn.btn-small.days-add-cooked[type=button]"Add what’s cooked"
+  p.field-hint
+    a"Write a list"
+section.days-jobs
+  h2"For the week"
+  button.btn.btn-block[type=button]"Update shopping list"
+  a.btn.btn-block"Fill the week for me"
+  a.btn.btn-block"Nutrition, and the week as a grid"
+div.list-actions[role=group][hidden=]
+  button.btn[type=button]"Back to the pool"
+  button.btn[type=button][hidden=]"Some left over"
+  a.btn[hidden=]"Open the recipe"
+div.action-bar
+  button.action-bar__control.btn.btn-primary[type=button]"Choose meals to move them"
