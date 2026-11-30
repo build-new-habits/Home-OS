@@ -1,4 +1,6 @@
-// js/data/shopTrips.js — 30 Nov 2026 v1
+// js/data/shopTrips.js — 30 Nov 2026 v2
+// v2: placing fresh things on the later trip by themselves is Hearth's
+// (auto); on Free, trips are set and filled by hand.
 // v1: shopping trips (step 5 of the new planning).
 //
 // Graeme, 30 Nov 2026: "cooking with fresh herbs later in the week, don't
@@ -148,10 +150,11 @@ export function topUpDay(flags = [], todayIso) {
  * Which trip a thing is on: 0 the first, 1 the second. A move by hand
  * wins; then a fresh thing needed after the top-up goes on it. Pure.
  */
-export function tripOf(item, state, trips, needs = new Map()) {
+export function tripOf(item, state, trips, needs = new Map(), { auto = true } = {}) {
   if (trips.length < 2) return 0;
   const moved = (state.moved || {})[item.food_id];
   if (moved === 0 || moved === 1) return moved;
+  if (!auto) return 0;
   const need = needs.get(item.food_id);
   const keeps = keepsFor(nameOf(item));
   if (need && keeps && need >= trips[1].on && daysFrom(trips[0].on, need) > keeps) return 1;
