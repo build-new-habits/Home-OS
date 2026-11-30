@@ -1,4 +1,7 @@
-// js/views/kitchenShop.js — 30 Nov 2026 v13
+// js/views/kitchenShop.js — 30 Nov 2026 v14
+// v14: the fresh question and fresh things placed on the top-up by themselves
+// are Hearth's. Free sets trips and moves things by hand, and sees one quiet
+// line when Hearth would have spoken.
 // v13 (step 5 of the new planning): trips and sending part of the list.
 // Graeme, 30 Nov 2026: "do you want to buy these nearer the time? They might
 // not be at their best by the time you plan to use them (only if in a plan)"
@@ -324,7 +327,7 @@ export function render(mountEl) {
           const id = `shop-send-${line.id}`;
           const box = el('input', { type: 'checkbox', id });
           const amount = amountOf(line);
-          const trip = trips.length > 1 ? ` (${trips[tripOf(line, readTrips(), trips, needs)].label.toLowerCase()})` : '';
+          const trip = trips.length > 1 ? ` (${trips[tripOf(line, readTrips(), trips, needs, { auto: isHearth() })].label.toLowerCase()})` : '';
           box.addEventListener('change', () => {
             if (box.checked) chosen.add(line.id); else chosen.delete(line.id);
             allBox.checked = chosen.size === needed.length;
@@ -510,7 +513,7 @@ export function render(mountEl) {
     const trips = liveTrips(tripState, todayIso());
     if (whichTrip >= trips.length) whichTrip = 0;
     paintTrips(needed, trips, tripState);
-    const onTrip = trips.length > 1 ? allToBuy.filter((i) => tripOf(i, tripState, trips, needs) === whichTrip) : allToBuy;
+    const onTrip = trips.length > 1 ? allToBuy.filter((i) => tripOf(i, tripState, trips, needs, { auto: isHearth() }) === whichTrip) : allToBuy;
     const toBuy = threeLists ? onTrip.filter((i) => listKind(i) === whichList) : onTrip;
 
     summary.textContent = total === 0
@@ -584,6 +587,22 @@ export function render(mountEl) {
     if (trips.length < 2) {
       const flags = freshFlags(needed, needs, today);
       const ids = flags.map((f) => f.item.food_id);
+      if (flags.length && !wasDeclined(tripState, ids) && !isHearth()) {
+        // Free: one quiet line, once per set of things; Not now ends it.
+        const line = el('p', { class: 'field-hint shop-hearth-taste' });
+        const more = el('button', { type: 'button', class: 'btn btn-small', text: 'What Hearth adds' });
+        more.addEventListener('click', () => showHearthCard('freshTrips', { fact: `${foodWords(flags).replace(/^./, (c) => c.toUpperCase())} ${flags.length === 1 ? 'is' : 'are'} for later in the week.` }));
+        const hide = el('button', { type: 'button', class: 'btn btn-small btn-quiet', text: 'Not now' });
+        hide.addEventListener('click', () => { declineFresh(ids); forceTrips = true; paint(); shareBtn.focus(); });
+        line.append(`Hearth spotted ${flags.length} fresh ${flags.length === 1 ? 'thing' : 'things'} best bought nearer the day. `);
+        tripsWrap.append(line, el('div', { class: 'list-add-buttons' }, [more, hide]));
+        if (needed.length) {
+          const split = el('button', { type: 'button', class: 'btn btn-small', text: 'Shopping more than once? Split into two trips', 'aria-haspopup': 'dialog' });
+          split.addEventListener('click', () => openTrips(split));
+          tripsWrap.appendChild(split);
+        }
+        return;
+      }
       if (flags.length && !wasDeclined(tripState, ids)) {
         const day = topUpDay(flags, today);
         const card = el('div', { class: 'shop-fresh' });
@@ -617,7 +636,7 @@ export function render(mountEl) {
     group.appendChild(el('legend', { class: 'shop-sort__legend', text: 'Which trip' }));
     const options = el('div', { class: 'shop-sort__options' });
     trips.forEach((trip, i) => {
-      const n = needed.filter((x) => buyOf(x).kind !== 'check' && tripOf(x, tripState, trips, needs) === i).length;
+      const n = needed.filter((x) => buyOf(x).kind !== 'check' && tripOf(x, tripState, trips, needs, { auto: isHearth() }) === i).length;
       const id = `shop-trip-${i}`;
       const input = el('input', { type: 'radio', name: 'shop-trip', id, value: String(i), class: 'shop-sort__input' });
       input.checked = i === whichTrip;
@@ -673,7 +692,7 @@ export function render(mountEl) {
 
   function openMove(opener, needed, trips) {
     const state = readTrips();
-    const here = needed.filter((x) => buyOf(x).kind !== 'check' && tripOf(x, state, trips, needs) === whichTrip);
+    const here = needed.filter((x) => buyOf(x).kind !== 'check' && tripOf(x, state, trips, needs, { auto: isHearth() }) === whichTrip);
     const to = whichTrip === 0 ? 1 : 0;
     openDetailSheet({
       title: `Move to the ${trips[to].label.toLowerCase()}`,

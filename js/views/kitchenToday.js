@@ -1,4 +1,6 @@
-// js/views/kitchenToday.js — 30 Nov 2026 v18
+// js/views/kitchenToday.js — 30 Nov 2026 v19
+// v19: Before your meals shows on Hearth only (Free sees a line on the next
+// seven days instead, not here: Today stays calm).
 // v18: Before your meals — today's jobs ahead of a meal (soak, defrost,
 // marinate, buy fresh), from data/prepJobs.js. Says nothing when there are none.
 // v17: a planned idea (data/mealIdeas.js) isn't counted in nutrition.
@@ -85,6 +87,7 @@ import { eatenOf, setEaten } from '../data/eaten.js';
 import { repairNutrition, unseenFixes } from '../data/nutritionRepair.js';
 import { looksAhead } from '../lib/foodWeek.js';
 import { loadPrepJobs } from '../data/prepJobs.js';
+import { loadHearth, isHearth } from '../data/hearth.js';
 import { prepList } from '../components/prepList.js';
 
 const DAY_VALUES = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -161,8 +164,8 @@ export function render(mountEl) {
   const prepSection = el('section', { class: 'today-prep', 'aria-labelledby': 'today-prep-h' });
   prepSection.hidden = true;
   mountEl.appendChild(prepSection);
-  loadPrepJobs(today).then((res) => {
-    if (destroyed || !res.ok) return;
+  Promise.all([loadHearth().catch(() => null), loadPrepJobs(today)]).then(([, res]) => {
+    if (destroyed || !res.ok || !isHearth()) return;
     const now = res.data.filter((j) => j.iso === today);
     if (!now.length) return;
     prepSection.replaceChildren(

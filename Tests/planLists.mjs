@@ -337,7 +337,15 @@ await settle(150);
 const prep = mount.querySelector('.days-prep');
 check('the freezer lasagne asks to be taken out', prep && !prep.hidden && /Lasagne out of the freezer/.test(prep.textContent), prep && prep.textContent);
 check('as a real, labelled checkbox', prep && $$('.prep-job input[type="checkbox"]', prep).every((b) => mount.querySelector(`label[for="${b.id}"]`)));
-const tick = prep && prep.querySelector('.prep-box');
+hearth.setHearthForTests(false);
+await open('#/plan-days', 'planDays.js');
+await settle(150);
+const freePrep = mount.querySelector('.days-prep');
+check('Free: one quiet line about Hearth, no jobs listed', freePrep && /Hearth spotted 1 thing to do ahead/.test(freePrep.textContent) && !freePrep.querySelector('.prep-box'), freePrep && freePrep.textContent);
+hearth.setHearthForTests(true);
+await open('#/plan-days', 'planDays.js');
+await settle(150);
+const tick = mount.querySelector('.days-prep .prep-box');
 if (tick) { tick.click(); await settle(); }
 check('ticked stays ticked when the page comes back', (await (async () => { await open('#/plan-days', 'planDays.js'); await settle(150); const b = mount.querySelector('.days-prep .prep-box'); return b && b.checked; })()));
 

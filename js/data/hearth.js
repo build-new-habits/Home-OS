@@ -1,4 +1,6 @@
-// js/data/hearth.js — 29 Nov 2026 v5
+// js/data/hearth.js — 30 Nov 2026 v6
+// v6: Free is a good notebook; Hearth is a second pair of eyes (Graeme, 30 Nov
+// 2026). prepAhead and freshTrips: the app thinking ahead for you.
 // v5: upkeepOccasion card; the Upkeep week card says Hearth fits the week to your time each day.
 // v4: the price comment matches the decision of 27 Nov.
 // v3: aiImport — reading photos and captions with AI (Phase 45).
@@ -57,6 +59,8 @@ export const WHAT_HEARTH_ADDS = {
   upkeepWeek: 'Hearth fits your week to the time you have each day, evens it out so no day gets heavy, and makes any day lighter when you need it.',
   upkeepOccasion: 'Hearth plans ahead for Christmas, Easter, guests or a party: the jobs before it, each on its own day, weeks ahead.',
   upkeepSupplies: 'Hearth puts cleaning supplies that are running low on the household part of your shopping list.',
+  prepAhead: 'Hearth works out what to do before each meal — soak, marinate, defrost, and when to buy fresh things — and puts it on the right day.',
+  freshTrips: 'Hearth spots fresh things bought too early for their meal, asks if you want them later, and puts them on a top-up shop for you.',
   aiImport: 'Hearth reads a recipe from a photo of a cookbook page or card, or from a messy caption, and rewrites the steps plainly, with vegetarian and vegan swaps.'
 };
 

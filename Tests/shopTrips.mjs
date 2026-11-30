@@ -1,4 +1,5 @@
-// Tests/shopTrips.mjs — 30 Nov 2026 v1
+// Tests/shopTrips.mjs — 30 Nov 2026 v2
+// v2: Free sees one quiet line; the question and automatic placing are Hearth's.
 // Gate 25. Shopping trips and Send to someone, through the real Shop page
 // in jsdom: a plan with a curry five days off → the list asks about the
 // coriander and salmon, not the onions → Yes makes a top-up → each trip
@@ -70,6 +71,7 @@ globalThis.__HOME_OS_SUPABASE_STUB__ = { from: builder, auth: { getSession: asyn
 
 const imp = (p) => import(pathToFileURL(path.join(REPO, p)).href);
 const T = await imp('js/data/shopTrips.js');
+const H = await imp('js/data/hearth.js');
 
 // ---- Pure ---------------------------------------------------------------------
 const needs = new Map([['f1', plus(5)], ['f2', plus(5)], ['f3', plus(5)]]);
@@ -81,6 +83,7 @@ check('top-up late enough for both, before the meal', top === plus(3) && top < p
 const trips = [{ on: TODAY, label: 'Big shop' }, { on: top, label: 'Top-up' }];
 check('fresh things go on the top-up; onions on the big shop', T.tripOf(list[0], { moved: {} }, trips, needs) === 1 && T.tripOf(list[1], { moved: {} }, trips, needs) === 0);
 check('a move by hand wins', T.tripOf(list[0], { moved: { f1: 0 } }, trips, needs) === 0);
+check('Free: nothing placed by itself, everything on the first trip', T.tripOf(list[0], { moved: {} }, trips, needs, { auto: false }) === 0);
 check('one trip: everything on it', T.tripOf(list[0], { moved: {} }, trips.slice(0, 1), needs) === 0);
 check('words', T.foodWords(flags) === 'coriander and salmon fillets');
 
@@ -92,7 +95,16 @@ const byText = (sel, re, root = mount) => $$(sel, root).find((n) => re.test(n.te
 const sheet = () => document.querySelector('.sheet');
 const listText = () => mount.querySelector('.shop-groups').textContent;
 const mod = await imp('js/views/kitchenShop.js');
-const cleanup = mod.render(mount, {});
+// Free first: one quiet line, no question, no trips made for you.
+H.setHearthForTests(false);
+let cleanup = mod.render(mount, {});
+await settle(300);
+check('Free: a quiet line, not the question', /Hearth spotted 2 fresh things best bought nearer the day/.test(mount.querySelector('.shop-trips').textContent) && !mount.querySelector('.shop-fresh'));
+check('Free: trips by hand are still there', !!byText('.shop-trips button', /Split into two trips/));
+if (typeof cleanup === 'function') cleanup();
+mount.replaceChildren();
+H.setHearthForTests(true);
+cleanup = mod.render(mount, {});
 await settle(300);
 
 const card = mount.querySelector('.shop-fresh');

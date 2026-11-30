@@ -1,4 +1,6 @@
-// js/views/planDays.js — 30 Nov 2026 v3
+// js/views/planDays.js — 30 Nov 2026 v4
+// v4: Before your meals is Hearth's. Free sees one quiet line when there is
+// something to do ahead, and what Hearth adds.
 // v3: Before your meals — soak, defrost, marinate, buy fresh — by day, above
 // the days (lib/prepAhead.js). Quiet when there is nothing to do ahead.
 // v2: cooked, not eaten yet. What is in the fridge or freezer leads the
@@ -155,6 +157,16 @@ export function render(mountEl) {
     const jobs = res.ok ? res.data : [];
     prepWrap.hidden = !jobs.length;
     if (!jobs.length) { prepWrap.replaceChildren(); return; }
+    if (!isHearth()) {
+      const more = el('button', { type: 'button', class: 'btn btn-small', text: 'What Hearth adds' });
+      more.addEventListener('click', () => showHearthCard('prepAhead', { fact: `There ${jobs.length === 1 ? 'is 1 thing' : `are ${jobs.length} things`} to do before your meals this week.` }));
+      prepWrap.replaceChildren(
+        el('h2', { id: 'days-prep-h', text: 'Before your meals' }),
+        el('p', { class: 'field-hint', text: `Hearth spotted ${jobs.length} ${jobs.length === 1 ? 'thing' : 'things'} to do ahead, like soaking, defrosting or buying something fresh nearer the day. Your recipes say when.` }),
+        more
+      );
+      return;
+    }
     prepWrap.replaceChildren(
       el('h2', { id: 'days-prep-h', text: 'Before your meals' }),
       el('p', { class: 'field-hint', text: 'Worked out from your recipes: soaking, defrosting, marinating, and fresh things bought close to the day.' }),
