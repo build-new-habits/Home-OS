@@ -1,0 +1,136 @@
+// Tests/shopTrips.mjs — 30 Nov 2026 v1
+// Gate 25. Shopping trips and Send to someone, through the real Shop page
+// in jsdom: a plan with a curry five days off → the list asks about the
+// coriander and salmon, not the onions → Yes makes a top-up → each trip
+// shows its own things → Move things → Send just one thing. Plus the pure
+// helpers.
+
+import { JSDOM } from 'jsdom';
+import path from 'node:path';
+import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+const REPO = process.env.GATE_REPO || process.cwd();
+const failures = [];
+let checks = 0;
+function check(label, ok, detail = '') { checks += 1; if (!ok) failures.push(`${label}${detail ? ` — ${detail}` : ''}`); }
+
+const dom = new JSDOM('<!doctype html><html><body><main id="app-main"></main></body></html>', {
+  url: 'https://example.github.io/Home-OS/#/shopping', pretendToBeVisual: true
+});
+const { window } = dom;
+global.window = window;
+global.document = window.document;
+Object.defineProperty(global, 'navigator', { value: window.navigator, configurable: true, writable: true });
+for (const k of ['HTMLElement', 'Node', 'CustomEvent', 'Event', 'KeyboardEvent', 'URLSearchParams', 'AbortController']) global[k] = window[k];
+global.requestAnimationFrame = (fn) => setTimeout(fn, 0);
+global.indexedDB = undefined;
+window.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+const mem = new Map();
+global.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+global.sessionStorage = global.localStorage;
+global.fetch = async () => ({ ok: false, status: 404, json: async () => ({}) });
+let shared = null;
+Object.defineProperty(window.navigator, 'share', { value: async (data) => { shared = data; }, configurable: true });
+
+const p2 = (n) => String(n).padStart(2, '0');
+const isoOf = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const now = new Date();
+const TODAY = isoOf(now);
+const plus = (n) => isoOf(new Date(now.getFullYear(), now.getMonth(), now.getDate() + n));
+// The food week starts today, so a meal five days off is in it whatever day the gate runs.
+const DAY = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+mem.set('home-os-food-week-start', DAY[now.getDay()]);
+const curryDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 5);
+const monday = (d) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)); return isoOf(x); };
+const entry = { id: 'e1', meal_id: 'm1', week_start: monday(curryDay), day_of_week: DAY[curryDay.getDay()], slot: 'dinner', member_ids: [], meals: { id: 'm1', name: 'Fish curry' } };
+const food = (id, name, category) => ({ id, name, category, item_label: null, grams_per_item: null });
+const list = [
+  { id: 's1', food_id: 'f1', qty_needed: 1, unit: 'item', source: 'meal_plan', status: 'needed', foods: food('f1', 'Coriander', 'veg') },
+  { id: 's2', food_id: 'f2', qty_needed: 2, unit: 'item', source: 'meal_plan', status: 'needed', foods: food('f2', 'Onions', 'veg') },
+  { id: 's3', food_id: 'f3', qty_needed: 2, unit: 'item', source: 'meal_plan', status: 'needed', foods: food('f3', 'Salmon fillets', 'fish') }
+];
+const ingredients = ['f1', 'f2', 'f3'].map((f, i) => ({ id: `i${i}`, meal_id: 'm1', food_id: f, quantity_g: 100, unit: 'g', foods: list[i].foods }));
+
+function builder(table) {
+  const b = {}; const eqs = {};
+  for (const m of ['select', 'insert', 'update', 'delete', 'upsert', 'neq', 'gt', 'gte', 'lt', 'lte', 'order', 'limit', 'range', 'in', 'is', 'not', 'or', 'match', 'filter', 'ilike']) b[m] = () => b;
+  b.eq = (k, v) => { eqs[k] = v; return b; };
+  b.single = () => b; b.maybeSingle = () => b;
+  b.then = (res, rej) => {
+    let data = [];
+    if (table === 'shopping_list_items') data = list;
+    else if (table === 'weekly_meal_plan') data = eqs.week_start === entry.week_start ? [entry] : [];
+    else if (table === 'meal_ingredients') data = ingredients;
+    return Promise.resolve({ data, error: null }).then(res, rej);
+  };
+  return b;
+}
+globalThis.__HOME_OS_SUPABASE_STUB__ = { from: builder, auth: { getSession: async () => ({ data: { session: null }, error: null }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } };
+
+const imp = (p) => import(pathToFileURL(path.join(REPO, p)).href);
+const T = await imp('js/data/shopTrips.js');
+
+// ---- Pure ---------------------------------------------------------------------
+const needs = new Map([['f1', plus(5)], ['f2', plus(5)], ['f3', plus(5)]]);
+const flags = T.freshFlags(list, needs, TODAY);
+check('only fresh things the plan needs later than they keep', flags.map((f) => f.item.food_id).join() === 'f1,f3', flags.map((f) => f.item.food_id).join());
+check('needed tomorrow: no question', T.freshFlags(list, new Map([['f1', plus(1)]]), TODAY).length === 0);
+const top = T.topUpDay(flags, TODAY);
+check('top-up late enough for both, before the meal', top === plus(3) && top < plus(5), top);
+const trips = [{ on: TODAY, label: 'Big shop' }, { on: top, label: 'Top-up' }];
+check('fresh things go on the top-up; onions on the big shop', T.tripOf(list[0], { moved: {} }, trips, needs) === 1 && T.tripOf(list[1], { moved: {} }, trips, needs) === 0);
+check('a move by hand wins', T.tripOf(list[0], { moved: { f1: 0 } }, trips, needs) === 0);
+check('one trip: everything on it', T.tripOf(list[0], { moved: {} }, trips.slice(0, 1), needs) === 0);
+check('words', T.foodWords(flags) === 'coriander and salmon fillets');
+
+// ---- The page -------------------------------------------------------------------
+const mount = document.getElementById('app-main');
+const settle = (ms = 120) => new Promise((r) => setTimeout(r, ms));
+const $$ = (sel, root = mount) => [...root.querySelectorAll(sel)];
+const byText = (sel, re, root = mount) => $$(sel, root).find((n) => re.test(n.textContent));
+const sheet = () => document.querySelector('.sheet');
+const listText = () => mount.querySelector('.shop-groups').textContent;
+const mod = await imp('js/views/kitchenShop.js');
+const cleanup = mod.render(mount, {});
+await settle(300);
+
+const card = mount.querySelector('.shop-fresh');
+check('asks about the fresh things, in Graeme\'s words', card && /Buy these nearer the time\?/.test(card.textContent) && /Coriander and salmon fillets are for meals on/.test(card.textContent) && /might not be at their best/.test(card.textContent), card && card.textContent);
+check('not about the onions', card && !/onion/i.test(card.textContent));
+byText('.shop-fresh button', /^Yes, a top-up/).click();
+await settle();
+const radios = $$('input[name="shop-trip"]');
+check('two trips, a labelled radio group', radios.length === 2 && radios.every((r) => mount.querySelector(`label[for="${r.id}"]`)));
+check('the counts are right', /Big shop, .*\(1\)/.test(mount.querySelector('label[for="shop-trip-0"]').textContent) && /Top-up, .*\(2\)/.test(mount.querySelector('label[for="shop-trip-1"]').textContent));
+check('the big shop shows the onions, not the coriander', /Onions/.test(listText()) && !/Coriander/.test(listText()));
+radios[1].checked = true; radios[1].dispatchEvent(new window.Event('change'));
+await settle();
+check('the top-up shows the fresh things', /Coriander/.test(listText()) && /Salmon/.test(listText()) && !/Onions/.test(listText()));
+
+byText('.shop-trips button', /Move things/).click();
+await settle();
+check('Move things lists this trip\'s things', sheet() && /Coriander/.test(sheet().textContent) && !/Onions/.test(sheet().textContent));
+const coriander = $$('input[type="checkbox"]', sheet()).find((b) => /Coriander/.test(sheet().querySelector(`label[for="${b.id}"]`).textContent));
+coriander.checked = true; coriander.dispatchEvent(new window.Event('change'));
+byText('button', /^Move to the big shop/, sheet()).click();
+await settle();
+check('moved: the top-up keeps the salmon only', !/Coriander/.test(listText()) && /Salmon/.test(listText()), listText());
+
+byText('button', /Send to someone/).click();
+await settle();
+check('Send asks what to send', sheet() && document.getElementById('shop-send-all'));
+const salmonBox = $$('input[type="checkbox"]', sheet()).find((b) => b.id !== 'shop-send-all' && /Salmon/.test(sheet().querySelector(`label[for="${b.id}"]`).textContent));
+salmonBox.checked = true; salmonBox.dispatchEvent(new window.Event('change'));
+byText('button', /^Send 1$/, sheet()).click();
+await settle();
+check('sends just that, asking nicely', shared && /^Could you get these\?/.test(shared.text) && /Salmon/.test(shared.text) && !/Onions/.test(shared.text), shared && shared.text);
+
+if (typeof cleanup === 'function') cleanup();
+if (failures.length) {
+  console.log(`FAIL — ${failures.length} of ${checks} checks`);
+  for (const f of failures) console.log(`  ✗ ${f}`);
+  process.exit(1);
+}
+console.log(`PASS — ${checks} checks`);
+process.exit(0);

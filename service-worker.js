@@ -1,4 +1,5 @@
-// service-worker.js — 30 Nov 2026 v166
+// service-worker.js — 30 Nov 2026 v167
+// v167: shopping trips and Send to someone (data/shopTrips.js v1, new; kitchenShop v13). Shell v214.
 // v166: Before your meals — soak, defrost, marinate, buy fresh (lib/prepAhead.js v1, data/prepJobs.js v1, components/prepList.js v1, new; planDays v3; kitchenToday v18). Shell v213.
 // v165: cooked, not eaten yet — the fridge and freezer in the pool (data/planLists.js v3, views/planDays.js v2). Shell v212.
 // v164: The next seven days, day by day, with the pool (views/planDays.js v1 and components/daySheet.js v1, new; planLists v2; planList v2; planLists view v2; kitchenPlan; routes v21; navConfig v20). Shell v211.
@@ -310,7 +311,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v213';
+const CACHE_NAME = 'home-os-shell-v214';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -361,6 +362,7 @@ const SHELL_FILES = [
   './js/lib/prepAhead.js',
   './js/data/prepJobs.js',
   './js/components/prepList.js',
+  './js/data/shopTrips.js',
   './js/data/ingredientMatch.js',
   './js/lib/kitchenMeasures.js',
   './share.html',
@@ -391,9 +393,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=213',
-  './css/base.css?v=213',
-  './css/components.css?v=213',
+  './css/tokens.css?v=214',
+  './css/base.css?v=214',
+  './css/components.css?v=214',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

@@ -1,4 +1,13 @@
-// js/views/kitchenShop.js — 29 Nov 2026 v12
+// js/views/kitchenShop.js — 30 Nov 2026 v13
+// v13 (step 5 of the new planning): trips and sending part of the list.
+// Graeme, 30 Nov 2026: "do you want to buy these nearer the time? They might
+// not be at their best by the time you plan to use them (only if in a plan)"
+// and "send shopping list or element of a shopping list (so not all of it)
+// to someone else, like a partner". Fresh things for meals further off than
+// they keep are asked about once; Yes makes a top-up trip and they go on it.
+// With two trips, a radio group shows one at a time; Move things and Change
+// trips sit beside it. Share the list becomes Send to someone, which asks
+// what to send: everything or just some (data/shopTrips.js).
 // v12 (Graeme, 29 Nov 2026: "In shopping we need to add Favourites and
 // Usuals"): both at the top of the list, one tap to add each (Hearth, as
 // favourites already were); "regulars" are called Usuals. Things you buy
@@ -54,7 +63,10 @@
 // screen comes back into view and every 20 seconds while it is showing,
 // which is fast enough for two people in two aisles.
 
-import { el } from '../lib/dom.js';
+import { el, field } from '../lib/dom.js';
+import { openDetailSheet } from '../components/detailSheet.js';
+import { readTrips, liveTrips, setTrips, clearTrips, moveFoods, declineFresh, wasDeclined, firstNeeds, freshFlags, topUpDay, tripOf, foodWords, needWords } from '../data/shopTrips.js';
+import { shortDay, longDay, addDays } from '../data/planLists.js';
 import { listItems, setStatus, clearAll, restoreItems } from '../data/shopping.js';
 import { buildWeekIntoList } from '../data/planShopping.js';
 import { confirmDialog } from '../components/confirmDialog.js';
@@ -230,6 +242,14 @@ export function render(mountEl) {
   mountEl.appendChild(quick);
   let favourites = null; // null until read; [] when there are none
 
+  // v13: trips. Asked about fresh things, or a choice of trip.
+  const tripsWrap = el('section', { class: 'shop-trips', 'aria-label': 'Shopping trips' });
+  mountEl.appendChild(tripsWrap);
+  let needs = new Map();
+  let needsFor = '';
+  let whichTrip = 0;
+  let forceTrips = false;
+
   const status = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
   mountEl.appendChild(status);
 
@@ -266,24 +286,71 @@ export function render(mountEl) {
   // 3 Oct 2026: send the list anywhere — a partner, WhatsApp, Notes, or
   // pasted into a supermarket's own list. The phone's share sheet where
   // there is one; copied to the clipboard where there is not.
-  const shareBtn = el('button', { type: 'button', class: 'btn btn-block', text: 'Share the list' });
-  shareBtn.addEventListener('click', async () => {
-    const text = listAsText(items);
-    if (!text) { showToast('Nothing left to buy, so nothing to share.'); return; }
+  // v13: Send to someone — all of it, or just some.
+  const shareBtn = el('button', { type: 'button', class: 'btn btn-block', text: 'Send to someone', 'aria-haspopup': 'dialog' });
+  async function sendText(text) {
     try {
       if ('share' in navigator) {
         await navigator.share({ title: 'Shopping list', text });
-        return;
+        return true;
       }
       await navigator.clipboard.writeText(text);
-      const words = 'List copied. Paste it wherever you need it.';
+      const words = 'Copied. Paste it into a message.';
       showToast(words);
       announce(words);
+      return true;
     } catch (error) {
       // Closing the share sheet is a choice, not a failure.
-      if (error && error.name === 'AbortError') return;
-      showToast('The list could not be shared from here. Try again.');
+      if (error && error.name === 'AbortError') return false;
+      showToast('The list could not be sent from here. Try again.');
+      return false;
     }
+  }
+  shareBtn.addEventListener('click', () => {
+    const needed = items.filter((i) => i.status === 'needed');
+    if (!needed.length) { showToast('Nothing left to buy, so nothing to send.'); return; }
+    const trips = liveTrips(readTrips(), todayIso());
+    openDetailSheet({
+      title: 'Send to someone',
+      subtitle: 'All of it, or just the things you want them to get.',
+      returnFocusTo: shareBtn,
+      build(body, api) {
+        const chosen = new Set();
+        const allBox = el('input', { type: 'checkbox', id: 'shop-send-all' });
+        body.appendChild(el('label', { for: 'shop-send-all', class: 'list-choose-all' }, [allBox, document.createTextNode('Everything on the list')]));
+        const set = el('fieldset', { class: 'days-fill-set' }, [el('legend', { text: 'Or choose' })]);
+        const boxes = [];
+        for (const line of needed.slice().sort((a, b) => nameOf(a).localeCompare(nameOf(b)))) {
+          const id = `shop-send-${line.id}`;
+          const box = el('input', { type: 'checkbox', id });
+          const amount = amountOf(line);
+          const trip = trips.length > 1 ? ` (${trips[tripOf(line, readTrips(), trips, needs)].label.toLowerCase()})` : '';
+          box.addEventListener('change', () => {
+            if (box.checked) chosen.add(line.id); else chosen.delete(line.id);
+            allBox.checked = chosen.size === needed.length;
+            allBox.indeterminate = chosen.size > 0 && chosen.size < needed.length;
+            go.textContent = chosen.size ? `Send ${chosen.size}` : 'Send';
+          });
+          boxes.push([box, line]);
+          set.appendChild(el('label', { for: id, class: 'list-day-option days-fill-option' }, [box,
+            el('span', { text: `${nameOf(line)}${amount ? `, ${amount}` : ''}${trip}` })]));
+        }
+        allBox.addEventListener('change', () => {
+          chosen.clear();
+          for (const [box, line] of boxes) { box.checked = allBox.checked; if (allBox.checked) chosen.add(line.id); }
+          go.textContent = chosen.size ? `Send ${chosen.size}` : 'Send';
+        });
+        body.appendChild(set);
+        const go = el('button', { type: 'button', class: 'btn btn-primary', text: 'Send' });
+        go.addEventListener('click', async () => {
+          const pick = needed.filter((i) => chosen.has(i.id));
+          if (!pick.length) { announce('Tick what to send first.'); return; }
+          const text = listAsText(pick, { title: pick.length === needed.length ? 'Shopping list' : 'Could you get these?' });
+          if (await sendText(text)) api.close();
+        });
+        body.appendChild(go);
+      }
+    });
   }, { signal });
   // 3 Oct 2026: a delivery arrived, or one big shop. Every line still on
   // the list goes in the basket and the pantry at once, rather than forty
@@ -438,7 +505,13 @@ export function render(mountEl) {
         listLabels.get(option.value).textContent = `${option.label} (${n})`;
       }
     }
-    const toBuy = threeLists ? allToBuy.filter((i) => listKind(i) === whichList) : allToBuy;
+    // v13: with two trips, one trip at a time.
+    const tripState = readTrips();
+    const trips = liveTrips(tripState, todayIso());
+    if (whichTrip >= trips.length) whichTrip = 0;
+    paintTrips(needed, trips, tripState);
+    const onTrip = trips.length > 1 ? allToBuy.filter((i) => tripOf(i, tripState, trips, needs) === whichTrip) : allToBuy;
+    const toBuy = threeLists ? onTrip.filter((i) => listKind(i) === whichList) : onTrip;
 
     summary.textContent = total === 0
       ? 'Nothing to buy.'
@@ -498,6 +571,137 @@ export function render(mountEl) {
     cupboardList.replaceChildren(...have.map(haveRow));
 
     doneBtn.hidden = bought.length === 0;
+  }
+
+  // ---- v13: trips ---------------------------------------------------------
+  function paintTrips(needed, trips, tripState) {
+    // A refresh on the timer never rebuilds this under a finger; a choice
+    // made here (forceTrips) always does.
+    if (!forceTrips && tripsWrap.contains(document.activeElement) && document.activeElement.type !== 'radio') return;
+    forceTrips = false;
+    tripsWrap.replaceChildren();
+    const today = todayIso();
+    if (trips.length < 2) {
+      const flags = freshFlags(needed, needs, today);
+      const ids = flags.map((f) => f.item.food_id);
+      if (flags.length && !wasDeclined(tripState, ids)) {
+        const day = topUpDay(flags, today);
+        const card = el('div', { class: 'shop-fresh' });
+        card.appendChild(el('h2', { class: 'shop-fresh-h', text: 'Buy these nearer the time?' }));
+        card.appendChild(el('p', { text: `${foodWords(flags).replace(/^./, (c) => c.toUpperCase())} ${flags.length === 1 ? 'is' : 'are'} for meals on ${needWords(flags)}. Bought today, ${flags.length === 1 ? 'it' : 'they'} might not be at ${flags.length === 1 ? 'its' : 'their'} best by then.` }));
+        const yes = el('button', { type: 'button', class: 'btn btn-primary', text: `Yes, a top-up shop on ${shortDay(day)}` });
+        yes.addEventListener('click', () => {
+          setTrips(today, day);
+          whichTrip = 0;
+          forceTrips = true;
+          paint();
+          const words = `Two trips: today and ${longDay(day)}. ${foodWords(flags).replace(/^./, (c) => c.toUpperCase())} ${flags.length === 1 ? 'is' : 'are'} on the top-up.`;
+          showToast(words); announce(words);
+          const first = tripsWrap.querySelector('input[type="radio"]');
+          if (first) first.focus();
+        });
+        const no = el('button', { type: 'button', class: 'btn', text: 'No, buy them now' });
+        no.addEventListener('click', () => { declineFresh(ids); forceTrips = true; paint(); announce('They stay on today’s list.'); shareBtn.focus(); });
+        card.appendChild(el('div', { class: 'list-add-buttons' }, [yes, no]));
+        tripsWrap.appendChild(card);
+        return;
+      }
+      if (needed.length) {
+        const split = el('button', { type: 'button', class: 'btn btn-small', text: 'Shopping more than once? Split into two trips', 'aria-haspopup': 'dialog' });
+        split.addEventListener('click', () => openTrips(split));
+        tripsWrap.appendChild(split);
+      }
+      return;
+    }
+    const group = el('fieldset', { class: 'shop-sort shop-trip-choice' });
+    group.appendChild(el('legend', { class: 'shop-sort__legend', text: 'Which trip' }));
+    const options = el('div', { class: 'shop-sort__options' });
+    trips.forEach((trip, i) => {
+      const n = needed.filter((x) => buyOf(x).kind !== 'check' && tripOf(x, tripState, trips, needs) === i).length;
+      const id = `shop-trip-${i}`;
+      const input = el('input', { type: 'radio', name: 'shop-trip', id, value: String(i), class: 'shop-sort__input' });
+      input.checked = i === whichTrip;
+      input.addEventListener('change', () => {
+        if (!input.checked) return;
+        whichTrip = i;
+        paint();
+        status.textContent = `${trip.label}, ${longDay(trip.on)}.`;
+        const again = document.getElementById(id);
+        if (again) again.focus();
+      });
+      options.append(input, el('label', { for: id, class: 'shop-sort__label', text: `${trip.label}, ${shortDay(trip.on)} (${n})` }));
+    });
+    group.appendChild(options);
+    tripsWrap.appendChild(group);
+    const move = el('button', { type: 'button', class: 'btn btn-small', text: 'Move things', 'aria-haspopup': 'dialog' });
+    move.addEventListener('click', () => openMove(move, needed, trips));
+    const change = el('button', { type: 'button', class: 'btn btn-small', text: 'Change trips', 'aria-haspopup': 'dialog' });
+    change.addEventListener('click', () => openTrips(change));
+    tripsWrap.appendChild(el('div', { class: 'list-add-buttons' }, [move, change]));
+  }
+
+  function openTrips(opener) {
+    const today = todayIso();
+    const current = liveTrips(readTrips(), today);
+    openDetailSheet({
+      title: 'Two trips',
+      subtitle: 'A big shop, and a top-up for fresh things nearer the day.',
+      returnFocusTo: opener,
+      onClose: () => { forceTrips = true; paint(); },
+      build(body, api) {
+        const big = el('input', { type: 'date', id: 'shop-trip-big', min: today, value: (current[0] && current[0].on) || today });
+        const top = el('input', { type: 'date', id: 'shop-trip-top', min: today, value: (current[1] && current[1].on) || addDays(today, 3) });
+        body.append(field('Big shop', big), field('Top-up', top));
+        const save = el('button', { type: 'button', class: 'btn btn-primary', text: 'Save the trips' });
+        save.addEventListener('click', () => {
+          if (!big.value || !top.value || top.value <= big.value) { announce('The top-up needs to be after the big shop.'); top.focus(); return; }
+          setTrips(big.value, top.value);
+          whichTrip = 0;
+          api.close();
+          announce(`Big shop ${longDay(big.value)}, top-up ${longDay(top.value)}.`);
+        });
+        body.appendChild(save);
+        if (current.length) {
+          const one = el('button', { type: 'button', class: 'btn', text: 'Back to one list' });
+          one.addEventListener('click', () => { clearTrips(); whichTrip = 0; api.close(); announce('One list again.'); });
+          body.appendChild(one);
+        }
+        big.focus();
+      }
+    });
+  }
+
+  function openMove(opener, needed, trips) {
+    const state = readTrips();
+    const here = needed.filter((x) => buyOf(x).kind !== 'check' && tripOf(x, state, trips, needs) === whichTrip);
+    const to = whichTrip === 0 ? 1 : 0;
+    openDetailSheet({
+      title: `Move to the ${trips[to].label.toLowerCase()}`,
+      subtitle: `${trips[to].label}, ${longDay(trips[to].on)}.`,
+      returnFocusTo: opener,
+      onClose: () => { forceTrips = true; paint(); },
+      build(body, api) {
+        if (!here.length) { body.appendChild(el('p', { class: 'field-hint', text: 'Nothing on this trip to move.' })); return; }
+        const set = el('fieldset', { class: 'days-fill-set' }, [el('legend', { text: `From the ${trips[whichTrip].label.toLowerCase()}` })]);
+        const picked = new Set();
+        for (const line of here) {
+          const id = `shop-move-${line.id}`;
+          const box = el('input', { type: 'checkbox', id });
+          box.addEventListener('change', () => { if (box.checked) picked.add(line.food_id); else picked.delete(line.food_id); });
+          set.appendChild(el('label', { for: id, class: 'list-day-option days-fill-option' }, [box, el('span', { text: nameOf(line) })]));
+        }
+        body.appendChild(set);
+        const go = el('button', { type: 'button', class: 'btn btn-primary', text: `Move to the ${trips[to].label.toLowerCase()}` });
+        go.addEventListener('click', () => {
+          if (!picked.size) { announce('Tick what to move first.'); return; }
+          moveFoods([...picked], to);
+          api.close();
+          const words = `${picked.size} moved to the ${trips[to].label.toLowerCase()}.`;
+          showToast(words); announce(words);
+        });
+        body.appendChild(go);
+      }
+    });
   }
 
   function neededRow(line) {
@@ -686,6 +890,14 @@ export function render(mountEl) {
     }
     await loadShelfChoices();
     if (destroyed) return;
+    // v13: when each thing is first needed, read again only when the list's
+    // things change (this load runs on a timer).
+    const sig = items.filter((i) => i.status === 'needed').map((i) => i.food_id).sort().join(',');
+    if (sig !== needsFor) {
+      const got = await firstNeeds().catch(() => ({ ok: false }));
+      if (destroyed) return;
+      if (got.ok) { needs = got.data; needsFor = sig; }
+    }
     // Never repaint under someone typing where a thing goes: the refresh
     // would wipe what they are typing. The next refresh picks it up.
     if (basket.contains(document.activeElement)) return;

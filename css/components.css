@@ -1,4 +1,5 @@
-/* css/components.css — 30 Nov 2026 v120 */
+/* css/components.css — 30 Nov 2026 v121 */
+/* v121: shopping trips. */
 /* v120: before your meals. */
 /* v119: cooked, not eaten yet. */
 /* v118: The next seven days. */
@@ -5502,3 +5503,12 @@ body.sheet-open {
 .prep-for { font-size: var(--text-sm); }
 .prep-job.is-done .prep-text { text-decoration: line-through; }
 .prep-list { display: block; }
+
+/* 30 Nov 2026: shopping trips and Send to someone. */
+.shop-trips { margin: var(--space-3) 0; }
+.shop-trips:empty { display: none; }
+.shop-trips .btn-small { min-height: var(--tap-min); }
+.shop-fresh { padding: var(--space-3); border: 2px solid var(--color-text); border-radius: var(--radius-lg); }
+.shop-fresh-h { margin: 0 0 var(--space-2); font-size: var(--text-base); }
+.shop-fresh p { margin: 0 0 var(--space-3); }
+.shop-trip-choice { margin-bottom: var(--space-2); }
