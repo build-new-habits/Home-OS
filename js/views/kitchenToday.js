@@ -322,6 +322,9 @@ export function render(mountEl) {
   // Once anything is ticked as eaten, what has been eaten so far comes
   // first, then the day as planned.
   function paintNutrition() {
+    // 30 Nov 2026: the day's totals are Hearth's. Free's Today stays calm:
+    // no panel and no advert in its place. Each recipe still shows its own.
+    if (!isHearth()) { nutritionWrap.replaceChildren(); return; }
     const entries = todayEntries;
     const itemFor = (entry) => {
       const meal = entry.meals || {};
@@ -346,6 +349,8 @@ export function render(mountEl) {
       nutritionWrap.appendChild(nutritionBars({ id: 'today-nutrition-h', title: "Today's nutrition", totals: day.totals, complete: day.complete, note }));
     }
   }
+
+  loadHearth().then(() => { if (!destroyed) paintNutrition(); }).catch(() => {});
 
   function byMealFor(ingredients) {
     return ingredients && ingredients.ok ? groupByMeal(ingredients.data) : new Map();

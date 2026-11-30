@@ -1,4 +1,5 @@
-// service-worker.js — 30 Nov 2026 v178
+// service-worker.js — 30 Nov 2026 v179
+// v179: Plan one day at a time (views/planHome.js); Fill the week, day nutrition, hidden and 4th+ lists are Hearth. Shell v226.
 // v178: Edit beside a list name; dated starters near their date; no Eaten ticks. Shell v225.
 // v177: Plan opens on lists and the next seven days (planDays v7, planThisWeek v5). Shell v224.
 // v176: recipe photos, batch 004 — ten Christmas dishes (data/recipe_images.json). Shell v223.
@@ -322,7 +323,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v225';
+const CACHE_NAME = 'home-os-shell-v226';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -369,6 +370,7 @@ const SHELL_FILES = [
   './js/views/planLists.js',
   './js/views/planList.js',
   './js/views/planDays.js',
+  './js/views/planHome.js',
   './js/components/daySheet.js',
   './js/lib/prepAhead.js',
   './js/data/prepJobs.js',
@@ -406,9 +408,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=225',
-  './css/base.css?v=225',
-  './css/components.css?v=225',
+  './css/tokens.css?v=226',
+  './css/base.css?v=226',
+  './css/components.css?v=226',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

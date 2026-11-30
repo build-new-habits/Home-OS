@@ -456,28 +456,73 @@ const tick = mount.querySelector('.days-prep .prep-box');
 if (tick) { tick.click(); await settle(); }
 check('ticked stays ticked when the page comes back', (await (async () => { await open('#/plan-days', 'planDays.js'); await settle(150); const b = mount.querySelector('.days-prep .prep-box'); return b && b.checked; })()));
 
-// ---- Plan opens here (30 Nov 2026) ----------------------------------------
-// Graeme, of the Plan tab: "this hasn't changed at all". The tab now opens
-// on lists, the days and the pool; the grid only when asked for by name.
+// ---- Plan, one day at a time (30 Nov 2026) ---------------------------------
+// Graeme: "look how long that is. Not an apple design." The tab opens on
+// one day at a time (views/planHome.js); the grid only when asked for by
+// name; the whole week with the pool from the ••• menu.
 {
   const P = await imp('js/views/planThisWeek.js');
-  check('the Plan tab opens on the days', P.planPageFor('#/plan-this-week', {}) === 'days');
+  check('the Plan tab opens on the day view', P.planPageFor('#/plan-this-week', {}) === 'days');
   check('the grid when asked for by name', P.planPageFor('#/plan-this-week?week=this', {}) === 'grid-this' && P.planPageFor('#/plan-this-week?week=next&fill=1', {}) === 'grid-next');
   check('a meal chosen for a grid square goes back to the grid', P.planPageFor('#/plan-this-week', { mealId: 'm1', origin: 'week' }) === 'grid-this');
-  check('Fill the week for me reaches the grid', P.planPageFor('#/plan-this-week?week=this&fill=1', {}) === 'grid-this');
+  check('a meal chosen from Plan comes back to Plan', P.planPageFor('#/plan-this-week', { mealId: 'm1', origin: 'home' }) === 'days');
+  const Dr = await imp('js/lib/planDraft.js');
+  check('and the chooser knows where Plan is', Dr.returnPathFor({ origin: 'home' }) === 'plan-this-week');
   const D3 = await imp('js/views/planDays.js');
-  check('week addresses: Plan, then ?w=', D3.daysHref(0) === '#/plan-this-week' && D3.daysHref(2) === '#/plan-days?w=2');
+  check('whole-week addresses', D3.daysHref(0) === '#/plan-days' && D3.daysHref(2) === '#/plan-days?w=2');
+  const H = await imp('js/views/planHome.js');
+  check('Free: dinners, and any meal already planned', JSON.stringify(H.slotsFor([], false)) === '["dinner"]' && JSON.stringify(H.slotsFor([{ slot: 'lunch' }], false)) === '["lunch","dinner"]');
+  check('Hearth: breakfast, lunch and dinner', JSON.stringify(H.slotsFor([], true)) === '["breakfast","lunch","dinner"]');
+  check('the app\'s own lists do not count against Free', L.countedLists([{ title: 'A' }, { title: 'Cooked, ready to eat' }, { title: 'Not on a day yet' }, { title: 'B', archived: true }]) === 1);
+
+  hearth.setHearthForTests(true);
   await open('#/plan-this-week', 'planThisWeek.js');
-  await settle(150);
-  check('Plan is called Plan', $('h1') && $('h1').textContent === 'Plan', $('h1') && $('h1').textContent);
+  await settle(200);
+  check('Plan is called Plan', $('h1') && $('h1').textContent === 'Plan');
   check('no back link on the tab itself', !$('.back-link'));
-  const order = $$('section').map((n) => n.className.split(' ')[0]).filter((c) => ['days-lists', 'days-week', 'days-pool', 'days-jobs'].includes(c));
-  check('lists, then the days, then the pool, then the week\'s jobs', JSON.stringify(order) === '["days-lists","days-week","days-pool","days-jobs"]', JSON.stringify(order));
-  check('your lists are on Plan, each one a link', $$('.days-lists a.hub-link').length >= 1 && $$('.days-lists a.hub-link').length <= 3);
-  check('a way to every list', !!byText('.days-lists a', /All lists|Start a list/));
-  check('seven days under Plan', $$('.days-week .days-day').length === 7);
-  check('the shopping list and Fill the week are on Plan', !!byText('.days-jobs button', /Update shopping list/) && !!byText('.days-jobs a', /Fill the week for me/));
-  check('and the grid is one link away', !!byText('a', /See as a grid/));
+  check('Hearth looks like Hearth', !!$('.plan-home.is-hearth') && /Hearth/.test($('.plan-home-badge').textContent));
+  const dayBtns = $$('.plan-home-daybtn');
+  check('seven days across, today first and pressed', dayBtns.length === 7 && dayBtns[0].getAttribute('aria-current') === 'date' && dayBtns[0].getAttribute('aria-pressed') === 'true');
+  check('each day says whether anything is planned', dayBtns.every((b) => /planned/.test(b.getAttribute('aria-label'))));
+  check('one day shown: Today', $('#plan-home-day-h').textContent === 'Today');
+  check('Hearth plans breakfast, lunch and dinner', ['Breakfast', 'Lunch', 'Dinner'].every((w) => $$('.plan-home-day .plan-home-slot').some((n) => n.textContent === w)));
+  dayBtns[1].click();
+  await settle();
+  check('tapping a day shows that day', $('#plan-home-day-h').textContent === 'Tomorrow' && $$('.plan-home-daybtn')[1].getAttribute('aria-pressed') === 'true');
+  check('focus stays on the day tapped', document.activeElement && document.activeElement.dataset.iso === $$('.plan-home-daybtn')[1].dataset.iso);
+  check('Lists is one row', $$('.plan-home-lists a').length === 1 && $('.plan-home-lists a').getAttribute('href') === '#/plan-lists');
+  check('one primary action', $$('.action-bar button, .action-bar a').length === 1);
+  const withMeal = $$('.plan-home-daybtn').findIndex((b) => !/nothing planned/.test(b.getAttribute('aria-label')));
+  if (withMeal >= 0) {
+    $$('.plan-home-daybtn')[withMeal].click();
+    await settle();
+    const row = $('.plan-home-day button.plan-home-row:not(.plan-home-add)');
+    row.click();
+    await settle();
+    check('a meal opens one sheet of choices', !!sheet() && ['Move to another day', 'Swap with another day', 'Take off the plan'].every((t) => !!byText('button', new RegExp(t), sheet())));
+    const close = sheet().querySelector('.sheet-close, [aria-label="Close"]');
+    if (close) close.click();
+    await settle();
+  }
+  $('.plan-home-more').click();
+  await settle();
+  check('the rest is under •••', ['Update the shopping list', 'The whole week', 'See as a grid', 'Weeks ahead'].every((t) => !!byText('button', new RegExp(t), sheet())));
+  const close2 = sheet().querySelector('.sheet-close, [aria-label="Close"]');
+  if (close2) close2.click();
+  await settle();
+
+  hearth.setHearthForTests(false);
+  await open('#/plan-this-week', 'planThisWeek.js');
+  await settle(200);
+  check('Free looks like Free', !$('.plan-home.is-hearth') && !$('.plan-home-badge'));
+  check('Free says what Hearth adds, once, quietly', $$('.plan-home-free').length === 1);
+  check('Free never sees a Hearth suggestion or jobs', !$('.plan-home-suggest') && $('.plan-home-prep').hidden);
+  const room = await L.mayStartList();
+  check('Free keeps three lists at a time', room.limit === 3 && room.ok === (room.used < 3), JSON.stringify(room));
+  hearth.setHearthForTests(true);
+  check('Hearth keeps any number', (await L.mayStartList()).ok);
+  const hc = await imp('js/data/hearth.js');
+  check('every new Hearth line has its words', ['fillWeek', 'dayNutrition', 'hiddenLists', 'lists'].every((k) => typeof hc.WHAT_HEARTH_ADDS[k] === 'string'));
 }
 
 // ---- 30 Nov 2026: starters near their date; Edit beside the name ----------

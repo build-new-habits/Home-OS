@@ -17,6 +17,8 @@ import {
 } from '../data/planLists.js';
 import { getHousehold } from '../data/household.js';
 import { nextDate, OCCASIONS } from '../lib/occasions.js';
+import { mayStartList } from '../data/planLists.js';
+import { showHearthCard } from '../components/hearthCard.js';
 
 const LIST_ROUTE = '#/plan-list';
 export const LIST_HREF = `${LIST_ROUTE}?id=`;
@@ -82,6 +84,9 @@ export function render(mountEl) {
 
   let members = [];
   async function start(title, occasion_date, listKind = 'food') {
+    const room = await mayStartList();
+    if (destroyed) return;
+    if (!room.ok) { await showHearthCard('lists', { limit: room.limit, fact: `Free keeps ${room.limit} lists at a time; deleting one makes room.` }); return; }
     const res = await createList({ title, occasion_date, kind: listKind });
     if (destroyed) return;
     if (!res.ok) { showToast(res.error.message); announce(res.error.message); nameInput.focus(); return; }
