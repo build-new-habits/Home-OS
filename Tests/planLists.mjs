@@ -1,4 +1,5 @@
-// Tests/planLists.mjs — 30 Nov 2026 v3
+// Tests/planLists.mjs — 30 Nov 2026 v4
+// v4: before your meals — soak, marinate, fresh, thaw; ticks kept.
 // v3: cooked, not eaten yet — some left over, the freezer, placed as a leftover.
 // v2: the next seven days — fill from the pool one a day, swap two days, back to the pool.
 // Gate 24. Lists (revision 35), walked through the real views in jsdom
@@ -307,6 +308,38 @@ const lasagneEntry = writes.slice(beforeLasagne).find((w) => w.table === 'weekly
 check('placed as a leftover: never bought or cooked again', lasagneEntry && lasagneEntry.a[0].is_leftover === true);
 check('and a word about the freezer', /out of the freezer the night before/.test(toastText()));
 check('it says leftovers on its day', /Lasagne.*leftovers/.test(dayEl(0).textContent), dayEl(0).textContent);
+
+// ---- Before your meals ------------------------------------------------------------
+const P = await imp('js/lib/prepAhead.js');
+check('fresh coriander keeps 3 days', P.keepsFor('Coriander') === 3);
+check('ground coriander, seeds, smoked salmon keep longer', P.keepsFor('ground coriander') === null && P.keepsFor('coriander seeds') === null && P.keepsFor('smoked salmon') === null);
+check('fish keeps 2 days; an onion is not flagged', P.keepsFor('salmon fillets') === 2 && P.keepsFor('onion') === null);
+check('soak overnight: the day before', JSON.stringify(P.ruleFor('Soak the chickpeas overnight.')) === '{"label":"Soak","before":1}');
+check('a 20-minute soak is not a job ahead', P.ruleFor('Soak the rice for 20 minutes.') === null);
+check('marinate: earlier the same day; overnight: the day before', P.ruleFor('Marinate the chicken for 2 hours.').before === 0 && P.ruleFor('Marinate overnight in the fridge.').before === 1);
+check('library tokens read as words', P.stepWords('Soak {{ing:chickpeas-dried}} overnight') === 'Soak chickpeas overnight');
+const curry = { id: 'e1', meal_id: 'm1', week_start: '2026-11-30', day_of_week: 'fri', slot: 'dinner', meals: { name: 'Chana masala' } };
+const jobs = P.prepJobs({
+  entries: [curry, { id: 'e2', meal_id: 'm1', week_start: '2026-11-30', day_of_week: 'sat', slot: 'lunch', is_leftover: true, meals: { name: 'Chana masala' } }],
+  stepsByMeal: new Map([['m1', [{ instruction: 'Soak the chickpeas overnight.' }, { instruction: 'Fry the onion.' }]]]),
+  foodsByMeal: new Map([['m1', ['Coriander', 'Onion']]]),
+  todayIso: '2026-11-30', dayWord: L.shortDay
+});
+check('soak on Thursday for Friday', jobs.some((j) => j.kind === 'prep' && j.iso === '2026-12-03' && /Soak: Soak the chickpeas overnight/.test(j.text)));
+check('coriander from Tuesday, three days before', jobs.some((j) => j.kind === 'fresh' && j.iso === '2026-12-01' && /coriander/.test(j.text)));
+check('leftovers ask for nothing', jobs.length === 2, String(jobs.length));
+check('every job says what it is for', jobs.every((j) => /for Chana masala, Fri 4 Dec dinner/.test(j.forText)));
+const lateJobs = P.prepJobs({ entries: [{ ...curry, week_start: '2026-11-30', day_of_week: 'mon' }], stepsByMeal: new Map([['m1', [{ instruction: 'Soak overnight.' }]]]), todayIso: '2026-11-30' });
+check('a job whose day has gone shows today, marked late, not as a failure', lateJobs[0].iso === '2026-11-30' && lateJobs[0].late);
+
+await open('#/plan-days', 'planDays.js');
+await settle(150);
+const prep = mount.querySelector('.days-prep');
+check('the freezer lasagne asks to be taken out', prep && !prep.hidden && /Lasagne out of the freezer/.test(prep.textContent), prep && prep.textContent);
+check('as a real, labelled checkbox', prep && $$('.prep-job input[type="checkbox"]', prep).every((b) => mount.querySelector(`label[for="${b.id}"]`)));
+const tick = prep && prep.querySelector('.prep-box');
+if (tick) { tick.click(); await settle(); }
+check('ticked stays ticked when the page comes back', (await (async () => { await open('#/plan-days', 'planDays.js'); await settle(150); const b = mount.querySelector('.days-prep .prep-box'); return b && b.checked; })()));
 
 if (typeof cleanup === 'function') cleanup();
 if (failures.length) {

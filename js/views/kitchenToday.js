@@ -1,4 +1,6 @@
-// js/views/kitchenToday.js — 29 Nov 2026 v17
+// js/views/kitchenToday.js — 30 Nov 2026 v18
+// v18: Before your meals — today's jobs ahead of a meal (soak, defrost,
+// marinate, buy fresh), from data/prepJobs.js. Says nothing when there are none.
 // v17: a planned idea (data/mealIdeas.js) isn't counted in nutrition.
 // v16 (46b): outside tea time (4pm–8pm), when there are jobs left, the
 // Upkeep card leads the page, straight under the date. At tea time the
@@ -82,6 +84,8 @@ import { todaysChoices, cookingHours } from '../components/upkeepParts.js';
 import { eatenOf, setEaten } from '../data/eaten.js';
 import { repairNutrition, unseenFixes } from '../data/nutritionRepair.js';
 import { looksAhead } from '../lib/foodWeek.js';
+import { loadPrepJobs } from '../data/prepJobs.js';
+import { prepList } from '../components/prepList.js';
 
 const DAY_VALUES = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const TONIGHT_ROUTE = '#/tonight';
@@ -152,6 +156,22 @@ export function render(mountEl) {
 
   const nextWrap = el('div');
   mountEl.appendChild(nextWrap);
+
+  // v18: what needs doing today for a meal still to come. Quiet when empty.
+  const prepSection = el('section', { class: 'today-prep', 'aria-labelledby': 'today-prep-h' });
+  prepSection.hidden = true;
+  mountEl.appendChild(prepSection);
+  loadPrepJobs(today).then((res) => {
+    if (destroyed || !res.ok) return;
+    const now = res.data.filter((j) => j.iso === today);
+    if (!now.length) return;
+    prepSection.replaceChildren(
+      el('h2', { id: 'today-prep-h', text: 'Before your meals' }),
+      prepList(now, { todayIso: today, idPrefix: 'today-prep', headingLevel: 3 }),
+      el('a', { class: 'card-link', href: '#/plan-days', text: 'The next seven days' })
+    );
+    prepSection.hidden = false;
+  });
 
   // What could be cooked from what is here (3 Oct 2026).
   // Nutrition filled in by itself (4 Oct 2026, data/nutritionRepair.js):

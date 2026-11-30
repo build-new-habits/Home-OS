@@ -82,8 +82,8 @@ Status values are deliberately blunt:
 | 032_upkeep | APPLIED | 28 Nov 2026 | run against "Home OS" (screenshot 19:48): "Success. No rows returned", then VERIFY: six PASS (both tables, row level security on both, one record per job per day, done rows go with their job, kinds limited to full/part/setup/guess). Upkeep now mirrors the phone to the household |
 | 033_text_size | APPLIED | 28 Nov 2026 | run against "Home OS" (screenshot 21:52): "Success. No rows returned", then VERIFY: two PASS (column exists; limited to standard, large, largest) |
 | 034_upkeep_month_week | APPLIED | 29 Nov 2026 | run against "Home OS" (screenshot 14:20), then VERIFY: two PASS (column exists; limited to 1 to 5). Which week of the month now syncs to the household |
-| 035_plan_lists | APPLIED | 30 Nov 2026 | run against "Home OS" (screenshot 10:02: Success, no rows). 035_plan_lists_VERIFY.sql not yet seen. Lists now sync to the household |
-| 036_cooked_portions | NOT YET RUN | — | written 30 Nov 2026. Until it runs, where cooked food is kept, its portions and eat-by date stay on the phone |
+| 035_plan_lists | APPLIED | 30 Nov 2026 | run against "Home OS" (screenshot 10:02), then VERIFY (10:20): five PASS. Lists sync to the household |
+| 036_cooked_portions | APPLIED | 30 Nov 2026 | run against "Home OS" (screenshot 10:21), then VERIFY (10:22): three PASS. Cooked food in the pool syncs |
 
 ## The honest caveat
 

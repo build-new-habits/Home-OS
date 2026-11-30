@@ -1,4 +1,6 @@
-// js/views/planDays.js — 30 Nov 2026 v2
+// js/views/planDays.js — 30 Nov 2026 v3
+// v3: Before your meals — soak, defrost, marinate, buy fresh — by day, above
+// the days (lib/prepAhead.js). Quiet when there is nothing to do ahead.
 // v2: cooked, not eaten yet. What is in the fridge or freezer leads the
 // pool, soonest to eat first, in words ("Fridge, 2 portions, eat by
 // tomorrow"); Add what's cooked; Some left over on a meal that was made.
@@ -31,6 +33,8 @@ import { listPlan, removePlanEntry, isLeftover } from '../data/mealPlan.js';
 import { isGoingOut } from '../data/goingOut.js';
 import { isIdea } from '../data/mealIdeas.js';
 import { loadAllRecipes } from '../data/recipeLibrary.js';
+import { loadPrepJobs } from '../data/prepJobs.js';
+import { prepList } from '../components/prepList.js';
 import {
   loadLists, readListsNow, poolOf, placeItems, moveEntries, backToPool, planKeys, addDays, longDay, shortDay,
   SLOTS, POOL_DAYS, KEPT, addCooked, cookedNote, isCooked, useByDefault
@@ -108,6 +112,9 @@ export function render(mountEl) {
   const status = el('p', { class: 'field-hint days-status', role: 'status' });
   mountEl.appendChild(status);
 
+  const prepWrap = el('section', { class: 'days-prep', 'aria-labelledby': 'days-prep-h' });
+  prepWrap.hidden = true;
+  mountEl.appendChild(prepWrap);
   const daysWrap = el('div', { class: 'days-list' });
   const poolWrap = el('section', { class: 'days-pool', 'aria-labelledby': 'days-pool-h' });
   mountEl.append(daysWrap, poolWrap);
@@ -138,6 +145,21 @@ export function render(mountEl) {
       status.textContent = '';
     }
     paint();
+    paintPrep();
+  }
+
+  async function paintPrep() {
+    if (offset !== 0) { prepWrap.hidden = true; return; }
+    const res = await loadPrepJobs(today, entries);
+    if (destroyed) return;
+    const jobs = res.ok ? res.data : [];
+    prepWrap.hidden = !jobs.length;
+    if (!jobs.length) { prepWrap.replaceChildren(); return; }
+    prepWrap.replaceChildren(
+      el('h2', { id: 'days-prep-h', text: 'Before your meals' }),
+      el('p', { class: 'field-hint', text: 'Worked out from your recipes: soaking, defrosting, marinating, and fresh things bought close to the day.' }),
+      prepList(jobs, { todayIso: today, idPrefix: 'days-prep', headingLevel: 3 })
+    );
   }
 
   function pill({ id, name, note, on, kind }) {
