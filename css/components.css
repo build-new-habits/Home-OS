@@ -5481,7 +5481,15 @@ body.sheet-open {
 /* 30 Nov 2026: the next seven days, day by day, and the pool. */
 .days-list { display: grid; gap: var(--space-3); margin: var(--space-4) 0; }
 .days-day { padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
-.days-day .list-group-head h2 { font-size: var(--text-base); }
+.days-day .list-group-head h2, .days-day .list-group-head h3 { margin: 0; font-size: var(--text-base); }
+/* Plan home (30 Nov 2026): lists first, then the days, then the week's jobs. */
+.days-lists { margin: var(--space-4) 0; }
+.days-lists .list-group-head h2, .days-week > h2, .days-jobs > h2 { margin: 0; font-size: var(--text-lg); }
+.days-week { margin: var(--space-4) 0; }
+.days-week > h2 { margin-bottom: var(--space-2); }
+.days-week .days-list { margin-top: var(--space-2); }
+.days-jobs { display: grid; gap: var(--space-2); margin: var(--space-4) 0 var(--space-6); }
+.days-lists .btn-small { min-height: var(--tap-min); }
 .days-empty { margin: 0 0 var(--space-2); }
 .days-fill, .days-swap { min-height: var(--tap-min); }
 .days-fill { margin-top: var(--space-2); }

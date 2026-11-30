@@ -25,7 +25,7 @@ export function render(mountEl) {
       return;
     }
     mountEl.append(
-      el('a', { class: 'back-link', href: '#/plan-this-week', text: 'This week' }),
+      el('a', { class: 'back-link', href: '#/plan-this-week', text: 'Plan' }),
       el('h1', { text: 'Weeks ahead' }),
       el('p', { text: `Free plans this week. ${WHAT_HEARTH_ADDS.planAhead}` }),
       el('a', { class: 'btn btn-primary', href: '#/hearth', text: 'See Hearth' })
