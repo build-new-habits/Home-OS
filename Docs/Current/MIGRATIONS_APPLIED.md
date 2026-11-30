@@ -82,6 +82,7 @@ Status values are deliberately blunt:
 | 032_upkeep | APPLIED | 28 Nov 2026 | run against "Home OS" (screenshot 19:48): "Success. No rows returned", then VERIFY: six PASS (both tables, row level security on both, one record per job per day, done rows go with their job, kinds limited to full/part/setup/guess). Upkeep now mirrors the phone to the household |
 | 033_text_size | APPLIED | 28 Nov 2026 | run against "Home OS" (screenshot 21:52): "Success. No rows returned", then VERIFY: two PASS (column exists; limited to standard, large, largest) |
 | 034_upkeep_month_week | APPLIED | 29 Nov 2026 | run against "Home OS" (screenshot 14:20), then VERIFY: two PASS (column exists; limited to 1 to 5). Which week of the month now syncs to the household |
+| 035_plan_lists | NOT YET RUN | — | written 30 Nov 2026. Lists work on the phone until it runs; then they join the household and sync |
 
 ## The honest caveat
 

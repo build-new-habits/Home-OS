@@ -1,4 +1,6 @@
-// js/views/recipe.js — 29 Nov 2026 v20
+// js/views/recipe.js — 30 Nov 2026 v21
+// v21: Add to a list, beside Add to plan (Lists, revision 35): a recipe goes
+// into a list now and onto a day later.
 // v20: an ingredient the recipe gave no amount for ("raita, to serve",
 // "small bunch coriander") is stored as 1 item; it now reads "As needed"
 // instead of scaling to a bare "¼". Graeme, 29 Nov 2026: "1/4 of what?"
@@ -93,6 +95,7 @@ import { overridesFor, setOverride } from '../data/plannedHave.js';
 import { computeShortfall } from '../lib/shortfall.js';
 import { todayIso } from '../lib/dates.js';
 import { onListSync, describeListSync } from '../data/listSync.js';
+import { readListsNow, loadLists, listOrder, createList, addItems } from '../data/planLists.js';
 
 const SLOT_WORDS = {
   breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack', drink: 'Drink'
@@ -535,6 +538,16 @@ export function render(mountEl) {
     const add = el('button', { type: 'button', class: 'btn btn-primary', text: 'Add to plan', 'aria-haspopup': 'dialog' });
     const fav = el('button', { type: 'button', class: 'btn' });
     actions.append(add, fav);
+    // A recipe of yours, or one from the library; a phone-only draft has no
+    // id the household can see yet, so it is linked once it has synced.
+    const listMeal = ownMeal ? { id: ownMeal.id, name: recipe.name }
+      : (kept ? (kept.draft && kept.draft.syncedMealId ? { id: kept.draft.syncedMealId, name: recipe.name } : null)
+        : { slug: (original && original.slug) || recipe.source_slug || recipe.slug, name: recipe.name });
+    if (listMeal) {
+      const toList = el('button', { type: 'button', class: 'btn', text: 'Add to a list', 'aria-haspopup': 'dialog' });
+      toList.addEventListener('click', () => openAddToList(toList, listMeal), { signal });
+      actions.appendChild(toList);
+    }
     if (ownMeal) {
       // Your own recipe is yours to change: ingredients, steps, swaps.
       actions.appendChild(el('a', { class: 'btn', href: `#/recipe-edit?m=${encodeURIComponent(ownMeal.id)}`, text: 'Change this recipe' }));
@@ -1106,4 +1119,57 @@ export function render(mountEl) {
     destroyed = true;
     controller.abort();
   };
+}
+
+/**
+ * Add to a list: choose one of your lists, or start one, and the recipe
+ * goes in it. No day yet — that is the list's job.
+ */
+function openAddToList(opener, meal) {
+  const today = todayIso();
+  openDetailSheet({
+    title: 'Add to a list',
+    subtitle: meal.name,
+    returnFocusTo: opener,
+    build(body, api) {
+      const wrap = el('div', { class: 'recipe-to-list' });
+      body.appendChild(wrap);
+      async function put(listId, title) {
+        const res = await addItems(listId, '', { meal });
+        if (!res.ok) { showToast(res.error.message); return; }
+        api.close();
+        showToast(`${meal.name} is on ${title}.`);
+        announce(`${meal.name} added to ${title}.`);
+      }
+      function paint({ lists }) {
+        wrap.replaceChildren();
+        const ordered = listOrder(lists, today);
+        if (ordered.length) {
+          const ul = el('ul', { class: 'recipe-to-list-lists' });
+          for (const list of ordered) {
+            const b = el('button', { type: 'button', class: 'btn', text: list.title });
+            b.addEventListener('click', () => put(list.id, list.title));
+            ul.appendChild(el('li', {}, [b]));
+          }
+          wrap.appendChild(ul);
+        }
+        const name = el('input', { id: 'recipe-new-list', type: 'text', maxlength: '80', autocomplete: 'off' });
+        const start = el('button', { type: 'button', class: 'btn btn-primary', text: 'Start a list with it' });
+        start.addEventListener('click', async () => {
+          const title = name.value.trim();
+          if (!title) { announce('Give the list a name first.'); name.focus(); return; }
+          const made = await createList({ title });
+          if (!made.ok) { showToast(made.error.message); return; }
+          await put(made.data.id, made.data.title);
+        });
+        const label = el('label', { for: 'recipe-new-list', text: ordered.length ? 'Or a new list' : 'New list' });
+        wrap.append(el('div', { class: 'field' }, [label, name]), start);
+      }
+      const first = readListsNow();
+      paint(first);
+      // Repainted only if the household's lists differ, so focus is not lost.
+      const key = (lists) => lists.filter((l) => !l.archived).map((l) => `${l.id}:${l.title}`).sort().join('|');
+      loadLists().then((res) => { if (wrap.isConnected && key(res.data.lists) !== key(first.lists)) paint(res.data); });
+    }
+  });
 }

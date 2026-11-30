@@ -1,0 +1,547 @@
+// js/data/planLists.js — 30 Nov 2026 v1
+// v1: Lists, the notebook the plan starts from (revision 35).
+//
+// Graeme, 30 Nov 2026: "What I do is write a list of meals I want to eat
+// over Christmas time, Easter or holidays. Then I choose what days they go
+// on. The notes in a book should be quick and easy, not necessarily
+// assigned — yet." And later: "Select the pills I want, then add those."
+//
+// ---- What a list is ----
+// A title, an optional date ("Christmas", 25 Dec), and items. An item is a
+// name first. It may be linked to one of your meals or a library recipe,
+// may sit in a group ("Christmas dinner": turkey, roast potatoes, sprouts),
+// and may be on a day. Being on a day is a real weekly_meal_plan entry, so
+// it shows on the plan, Today and the shopping list like any other meal;
+// the item remembers which entry, so it can be moved or taken off again.
+// An item with no recipe goes on the plan as an idea (data/mealIdeas.js).
+//
+// ---- The phone first, the household second ----
+// The same shape as data/upkeep.js. Writing a list is a notebook action and
+// must work with no signal and before migration 035 has run: every change
+// lands on the phone (localStorage), then is mirrored to plan_lists and
+// plan_list_items. Ids are made on the phone, so a replay is an upsert.
+// Nothing is deleted: a list is archived and an item marked removed, so an
+// offline phone replaying later cannot bring back what someone else took
+// away.
+//
+// Putting items on days is the exception: it writes weekly_meal_plan, which
+// needs a signal, and says so plainly when there isn't one.
+//
+// ---- Contract ----
+// { ok, data|error } returns, nothing thrown at views, no user_id or
+// household_id on writes (the columns default; RLS scopes them).
+
+import { supabase } from '../supabaseClient.js';
+import { attemptWrite, isOffline, withTimeout } from '../lib/net.js';
+import { mondayOf } from '../lib/weeks.js';
+import { addPlanEntry, updatePlanEntry, removePlanEntry } from './mealPlan.js';
+import { createIdea } from './mealIdeas.js';
+import { addLibraryRecipe } from './recipeLibrary.js';
+
+const LISTS = 'plan_lists';
+const ITEMS = 'plan_list_items';
+const LOCAL_KEY = 'home-os-plan-lists';
+
+const LIST_FIELDS = ['id', 'title', 'kind', 'occasion_date', 'archived', 'created_at'];
+const ITEM_FIELDS = ['id', 'list_id', 'name', 'meal_id', 'library_slug', 'group_name', 'position',
+  'placed_entry_id', 'placed_on', 'placed_slot', 'removed'];
+
+export const MAX_TITLE = 80;
+export const MAX_NAME = 120;
+export const MAX_GROUP = 60;
+export const SLOTS = Object.freeze([
+  { value: 'breakfast', label: 'Breakfast' },
+  { value: 'lunch', label: 'Lunch' },
+  { value: 'dinner', label: 'Dinner' }
+]);
+const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+
+/** Lists to start from, so the first visit is not a blank page. */
+export const STARTERS = Object.freeze([
+  { title: 'Dinners to have soon', blurb: 'The meals you fancy over the next week or two.' },
+  { title: 'Lunch options', blurb: 'A few lunches to choose from on the day.' },
+  { title: 'Christmas', blurb: 'Every meal and treat for the holidays, placed when you are ready.', occasion: 'christmas' }
+]);
+
+// ---- Small pure helpers ---------------------------------------------------
+
+function newId() {
+  try { if (globalThis.crypto && globalThis.crypto.randomUUID) return globalThis.crypto.randomUUID(); } catch { /* fall through */ }
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (ch) => {
+    const r = Math.floor(Math.random() * 16);
+    return (ch === 'x' ? r : (r % 4) + 8).toString(16);
+  });
+}
+
+const tidy = (text, max) => String(text || '').replace(/\s+/g, ' ').trim().slice(0, max);
+
+/** A local date from 'YYYY-MM-DD', at midday so no clock change moves it. Pure. */
+export function dateOf(iso) {
+  const [y, m, d] = String(iso || '').split('-').map(Number);
+  if (!y || !m || !d) return null;
+  return new Date(y, m - 1, d, 12);
+}
+
+/** 'YYYY-MM-DD' for a Date, in local time. Pure. */
+export function isoOf(date) {
+  const p = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}`;
+}
+
+/** iso plus n days. Pure. */
+export function addDays(iso, n) {
+  const d = dateOf(iso);
+  if (!d) return null;
+  d.setDate(d.getDate() + n);
+  return isoOf(d);
+}
+
+/** Whole days from a to b (b later is positive). Pure. */
+export function daysFrom(aIso, bIso) {
+  const a = dateOf(aIso); const b = dateOf(bIso);
+  if (!a || !b) return null;
+  return Math.round((b - a) / 86400000);
+}
+
+/** The plan's keys for a date: the Monday of its week and its weekday. Pure. */
+export function planKeys(iso) {
+  const d = dateOf(iso);
+  if (!d) return null;
+  return { week_start: mondayOf(d), day_of_week: DAY_KEYS[d.getDay()] };
+}
+
+/** "Thu 3 Dec". Pure. */
+export function shortDay(iso) {
+  const d = dateOf(iso);
+  return d ? d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : '';
+}
+
+/** "Thursday 3 December". Pure. */
+export function longDay(iso) {
+  const d = dateOf(iso);
+  return d ? d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+}
+
+/** The days to offer, from today: [{ iso, short, long, isToday }]. Pure. */
+export function dayChoices(todayIso, count = 14) {
+  return Array.from({ length: count }, (_, i) => {
+    const iso = addDays(todayIso, i);
+    return { iso, short: i === 0 ? 'Today' : shortDay(iso), long: i === 0 ? `Today, ${longDay(iso)}` : longDay(iso), isToday: i === 0 };
+  });
+}
+
+export function cleanList(row) {
+  const out = {};
+  for (const f of LIST_FIELDS) if (row[f] !== undefined) out[f] = row[f];
+  out.title = tidy(out.title, MAX_TITLE) || 'List';
+  out.kind = out.kind === 'things' ? 'things' : 'food';
+  out.occasion_date = out.occasion_date || null;
+  out.archived = Boolean(out.archived);
+  return out;
+}
+
+export function cleanItem(row) {
+  const out = {};
+  for (const f of ITEM_FIELDS) if (row[f] !== undefined) out[f] = row[f];
+  out.name = tidy(out.name, MAX_NAME) || 'Item';
+  out.meal_id = out.meal_id || null;
+  out.library_slug = out.library_slug || null;
+  out.group_name = tidy(out.group_name, MAX_GROUP) || null;
+  out.position = Number.isInteger(out.position) ? out.position : 0;
+  out.placed_entry_id = out.placed_entry_id || null;
+  out.placed_on = out.placed_entry_id ? (out.placed_on || null) : null;
+  out.placed_slot = out.placed_entry_id && SLOTS.some((s) => s.value === out.placed_slot) ? out.placed_slot : null;
+  out.removed = Boolean(out.removed);
+  return out;
+}
+
+/** True when the item is on a day. Pure. */
+export function isPlaced(item) {
+  return Boolean(item && item.placed_entry_id && item.placed_on);
+}
+
+/** A list's items, in the order they were written. Pure. */
+export function itemsOf(items = [], listId) {
+  return items.filter((i) => i.list_id === listId && !i.removed)
+    .sort((a, b) => (a.position - b.position) || String(a.name).localeCompare(String(b.name)));
+}
+
+/**
+ * Items as they are shown: loose ones first, then each group in the order
+ * it was started. Pure.
+ * @returns {{ name: string|null, items: object[] }[]}
+ */
+export function groupsOf(items = []) {
+  const loose = items.filter((i) => !i.group_name);
+  const named = new Map();
+  for (const item of items) {
+    if (!item.group_name) continue;
+    if (!named.has(item.group_name)) named.set(item.group_name, []);
+    named.get(item.group_name).push(item);
+  }
+  const out = [];
+  if (loose.length) out.push({ name: null, items: loose });
+  for (const [name, list] of named) out.push({ name, items: list });
+  return out;
+}
+
+/** "8 things, 3 on days". Pure. */
+export function summaryOf(items = []) {
+  const n = items.length;
+  if (!n) return 'Nothing written yet';
+  const placed = items.filter(isPlaced).length;
+  const things = `${n} ${n === 1 ? 'thing' : 'things'}`;
+  if (!placed) return `${things}, none on a day yet`;
+  if (placed === n) return `${things}, all on days`;
+  return `${things}, ${placed} on ${placed === 1 ? 'a day' : 'days'}`;
+}
+
+/**
+ * Lists in the order that matters: dated ones still to come, soonest first;
+ * then undated, newest first; then dated ones that have passed. Archived
+ * lists are left out. Pure.
+ */
+export function listOrder(lists = [], todayIso) {
+  const live = lists.filter((l) => !l.archived);
+  const coming = live.filter((l) => l.occasion_date && l.occasion_date >= todayIso)
+    .sort((a, b) => a.occasion_date.localeCompare(b.occasion_date));
+  const undated = live.filter((l) => !l.occasion_date)
+    .sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+  const past = live.filter((l) => l.occasion_date && l.occasion_date < todayIso)
+    .sort((a, b) => b.occasion_date.localeCompare(a.occasion_date));
+  return [...coming, ...undated, ...past];
+}
+
+/** Lines typed or pasted into the notebook: one item per line. Pure. */
+export function namesFrom(text) {
+  return String(text || '').split(/\n+/).map((t) => tidy(t.replace(/^[-*••]\s*/, ''), MAX_NAME)).filter(Boolean).slice(0, 40);
+}
+
+/**
+ * Where each chosen item goes. All on one day (they make the meal together)
+ * or one a day from that day (a list of dinners across the week). Pure.
+ * @returns {{ item, iso: string, slot: string }[]}
+ */
+export function placementPlan(items = [], { iso, slot = 'dinner', spread = false } = {}) {
+  return items.map((item, i) => ({ item, iso: spread ? addDays(iso, i) : iso, slot }));
+}
+
+/** The furthest day ahead Free can place on: the coming week, as the plan (FREE_LIMITS.planWeeksAhead 0). */
+export const FREE_DAYS_AHEAD = 6;
+
+/** True when a date is beyond Free's reach. Pure. */
+export function needsHearth(iso, todayIso) {
+  const n = daysFrom(todayIso, iso);
+  return n !== null && n > FREE_DAYS_AHEAD;
+}
+
+// ---- The phone's copy -----------------------------------------------------
+
+function emptyState() { return { lists: [], items: [], pendingLists: [], pendingItems: [] }; }
+
+function readLocal() {
+  try {
+    const raw = JSON.parse(globalThis.localStorage.getItem(LOCAL_KEY) || 'null');
+    if (!raw || typeof raw !== 'object') return emptyState();
+    return { ...emptyState(), ...raw };
+  } catch { return emptyState(); }
+}
+
+function writeLocal(state) {
+  try { globalThis.localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch { /* storage full or blocked */ }
+}
+
+// ---- Mirroring ------------------------------------------------------------
+
+let tablesMissing = false;
+
+function missingTable(error) {
+  return Boolean(error) && (error.code === '42P01' || error.code === 'PGRST205' || /does not exist|schema cache/i.test(error.message || ''));
+}
+
+// A plan entry or meal deleted elsewhere leaves a pointer the database will
+// refuse (23503). Clear the plan pointer first, then the meal, rather than
+// leaving the row pending for ever.
+async function upsertItem(row) {
+  let { error } = await supabase.from(ITEMS).upsert(row, { onConflict: 'id' });
+  if (error && error.code === '23503' && row.placed_entry_id) {
+    Object.assign(row, { placed_entry_id: null, placed_on: null, placed_slot: null });
+    ({ error } = await supabase.from(ITEMS).upsert(row, { onConflict: 'id' }));
+  }
+  if (error && error.code === '23503' && row.meal_id) {
+    row.meal_id = null;
+    ({ error } = await supabase.from(ITEMS).upsert(row, { onConflict: 'id' }));
+  }
+  return { error, row };
+}
+
+async function pushPending(state) {
+  if (tablesMissing) return;
+  if (state.pendingLists.length) {
+    const rows = state.lists.filter((l) => state.pendingLists.includes(l.id)).map(cleanList);
+    if (rows.length) {
+      const { error } = await supabase.from(LISTS).upsert(rows, { onConflict: 'id' });
+      if (error) { if (missingTable(error)) tablesMissing = true; return; }
+    }
+    state.pendingLists = [];
+  }
+  if (state.pendingItems.length) {
+    const rows = state.items.filter((i) => state.pendingItems.includes(i.id)).map(cleanItem);
+    if (rows.length) {
+      const { error } = await supabase.from(ITEMS).upsert(rows, { onConflict: 'id' });
+      if (error) {
+        if (missingTable(error)) { tablesMissing = true; return; }
+        // One at a time, so one bad row does not hold up the rest.
+        const keep = [];
+        for (const row of rows) {
+          const out = await upsertItem(row);
+          if (out.error) keep.push(row.id);
+          else {
+            const local = state.items.find((i) => i.id === row.id);
+            if (local) Object.assign(local, cleanItem(out.row));
+          }
+        }
+        state.pendingItems = keep;
+        return;
+      }
+    }
+    state.pendingItems = [];
+  }
+}
+
+async function mirror(state, { lists = [], items = [] } = {}) {
+  state.pendingLists = [...new Set([...state.pendingLists, ...lists])];
+  state.pendingItems = [...new Set([...state.pendingItems, ...items])];
+  writeLocal(state);
+  if (tablesMissing || isOffline()) return 'phone';
+  try {
+    await attemptWrite(async () => {
+      await pushPending(state);
+      return { data: null, error: null };
+    });
+  } catch { /* stays pending */ }
+  writeLocal(state);
+  return state.pendingLists.length || state.pendingItems.length ? 'phone' : 'household';
+}
+
+const view = (state, from) => ({ ok: true, data: { lists: state.lists, items: state.items, from } });
+
+/**
+ * Every list and item, from the household when it can, else the phone.
+ * @returns {{ ok: true, data: { lists, items, from: 'household'|'phone' } }}
+ */
+export async function loadLists() {
+  const state = readLocal();
+  if (isOffline()) return view(state, 'phone');
+  try {
+    await withTimeout(pushPending(state));
+    if (tablesMissing) { writeLocal(state); return view(state, 'phone'); }
+    const [listsRes, itemsRes] = await withTimeout(Promise.all([
+      supabase.from(LISTS).select(LIST_FIELDS.join(', ')),
+      supabase.from(ITEMS).select(ITEM_FIELDS.join(', '))
+    ]));
+    if (listsRes.error || itemsRes.error) {
+      if (missingTable(listsRes.error) || missingTable(itemsRes.error)) tablesMissing = true;
+      writeLocal(state);
+      return view(state, 'phone');
+    }
+    const remoteLists = (listsRes.data || []).map(cleanList);
+    if (!remoteLists.length && state.lists.length) {
+      // 035 has just arrived: the phone's lists go up first.
+      state.pendingLists = state.lists.map((l) => l.id);
+      state.pendingItems = state.items.map((i) => i.id);
+      await pushPending(state);
+      writeLocal(state);
+      return view(state, 'household');
+    }
+    // Anything still waiting to go up stays as the phone has it.
+    const waitingLists = new Set(state.pendingLists);
+    const waitingItems = new Set(state.pendingItems);
+    const keepLists = state.lists.filter((l) => waitingLists.has(l.id));
+    const keepItems = state.items.filter((i) => waitingItems.has(i.id));
+    state.lists = [...remoteLists.filter((l) => !waitingLists.has(l.id)), ...keepLists];
+    state.items = [...(itemsRes.data || []).map(cleanItem).filter((i) => !waitingItems.has(i.id)), ...keepItems];
+    writeLocal(state);
+    return view(state, 'household');
+  } catch {
+    writeLocal(state);
+    return view(state, 'phone');
+  }
+}
+
+/** The phone's copy, at once, with no network. For a first paint. */
+export function readListsNow() {
+  const state = readLocal();
+  return { lists: state.lists, items: state.items };
+}
+
+// ---- Lists ----------------------------------------------------------------
+
+export async function createList({ title, occasion_date = null, kind = 'food' } = {}) {
+  const name = tidy(title, MAX_TITLE);
+  if (!name) return { ok: false, error: new Error('Give the list a name.') };
+  const state = readLocal();
+  const list = cleanList({ id: newId(), title: name, kind, occasion_date: occasion_date || null, archived: false, created_at: new Date().toISOString() });
+  state.lists.push(list);
+  const where = await mirror(state, { lists: [list.id] });
+  return { ok: true, data: list, where };
+}
+
+export async function updateList(id, patch = {}) {
+  const state = readLocal();
+  const list = state.lists.find((l) => l.id === id);
+  if (!list) return { ok: false, error: new Error('That list has gone.') };
+  if (patch.title !== undefined) {
+    const name = tidy(patch.title, MAX_TITLE);
+    if (!name) return { ok: false, error: new Error('Give the list a name.') };
+    list.title = name;
+  }
+  if (patch.occasion_date !== undefined) list.occasion_date = patch.occasion_date || null;
+  if (patch.archived !== undefined) list.archived = Boolean(patch.archived);
+  const where = await mirror(state, { lists: [id] });
+  return { ok: true, data: cleanList(list), where };
+}
+
+// ---- Items ----------------------------------------------------------------
+
+/** Adds one item per line, at the end, optionally into a group. */
+export async function addItems(listId, text, { group_name = null, meal = null } = {}) {
+  const names = meal ? [tidy(meal.name, MAX_NAME)] : namesFrom(text);
+  if (!names.length) return { ok: false, error: new Error('Write something to add.') };
+  const state = readLocal();
+  if (!state.lists.some((l) => l.id === listId)) return { ok: false, error: new Error('That list has gone.') };
+  let position = Math.max(-1, ...state.items.filter((i) => i.list_id === listId).map((i) => i.position)) + 1;
+  const made = names.map((name) => cleanItem({
+    id: newId(), list_id: listId, name, group_name,
+    meal_id: meal && meal.id ? meal.id : null,
+    library_slug: meal && meal.slug ? meal.slug : null,
+    position: position++
+  }));
+  state.items.push(...made);
+  const where = await mirror(state, { items: made.map((i) => i.id) });
+  return { ok: true, data: made, where };
+}
+
+export async function updateItem(id, patch = {}) {
+  const state = readLocal();
+  const item = state.items.find((i) => i.id === id);
+  if (!item) return { ok: false, error: new Error('That has gone from the list.') };
+  if (patch.name !== undefined) {
+    const name = tidy(patch.name, MAX_NAME);
+    if (!name) return { ok: false, error: new Error('Give it a name.') };
+    item.name = name;
+  }
+  if (patch.meal_id !== undefined) item.meal_id = patch.meal_id || null;
+  if (patch.library_slug !== undefined) item.library_slug = patch.library_slug || null;
+  const where = await mirror(state, { items: [id] });
+  return { ok: true, data: cleanItem(item), where };
+}
+
+/** Puts items in a group, or takes them out of one (name empty). */
+export async function setGroup(ids = [], name = '') {
+  const group = tidy(name, MAX_GROUP) || null;
+  const state = readLocal();
+  const touched = state.items.filter((i) => ids.includes(i.id));
+  for (const item of touched) item.group_name = group;
+  const where = await mirror(state, { items: touched.map((i) => i.id) });
+  return { ok: true, data: touched.map(cleanItem), where };
+}
+
+/** Takes items off the list. Off the plan too, if they were on a day. */
+export async function removeItems(ids = []) {
+  const state = readLocal();
+  const touched = state.items.filter((i) => ids.includes(i.id));
+  const off = touched.filter(isPlaced);
+  if (off.length) {
+    const res = await takeOff(off.map((i) => i.id));
+    if (!res.ok) return res;
+  }
+  const fresh = readLocal();
+  for (const item of fresh.items.filter((i) => ids.includes(i.id))) item.removed = true;
+  const where = await mirror(fresh, { items: ids });
+  return { ok: true, data: { removed: ids.length }, where };
+}
+
+/** Brings removed items back (Undo). */
+export async function restoreItems(ids = []) {
+  const state = readLocal();
+  for (const item of state.items.filter((i) => ids.includes(i.id))) item.removed = false;
+  const where = await mirror(state, { items: ids });
+  return { ok: true, data: { restored: ids.length }, where };
+}
+
+// ---- Days -----------------------------------------------------------------
+
+/** The meal an item goes on the plan as: its own, a library one, or an idea. */
+async function mealFor(item, libraryBySlug) {
+  if (item.meal_id) return { ok: true, id: item.meal_id };
+  if (item.library_slug && libraryBySlug && libraryBySlug.has(item.library_slug)) {
+    const res = await addLibraryRecipe(libraryBySlug.get(item.library_slug));
+    const meal = res.ok ? res.data : res.existing;
+    if (meal && meal.id) return { ok: true, id: meal.id };
+    return { ok: false, error: res.error || new Error(`Could not add ${item.name}.`) };
+  }
+  const idea = await createIdea(item.name);
+  if (!idea.ok) return idea;
+  return { ok: true, id: idea.data.id };
+}
+
+/**
+ * Puts items on days. An item already on a day is moved, not doubled.
+ * Needs a signal: these are real plan entries.
+ * @param ids   items, in the order they should go
+ * @param where { iso, slot, spread }
+ * @param libraryBySlug Map of library recipes, for items linked to one
+ * @returns {{ ok, data: { placed: number, failed: string[] } }}
+ */
+export async function placeItems(ids = [], { iso, slot = 'dinner', spread = false } = {}, libraryBySlug = null) {
+  if (isOffline()) return { ok: false, error: new Error('Putting things on days needs a signal. Your list is safe on this phone.') };
+  if (!planKeys(iso)) return { ok: false, error: new Error('Choose a day first.') };
+  const state = readLocal();
+  const chosen = ids.map((id) => state.items.find((i) => i.id === id)).filter(Boolean);
+  const failed = [];
+  let placed = 0;
+  for (const { item, iso: day, slot: s } of placementPlan(chosen, { iso, slot, spread })) {
+    const keys = planKeys(day);
+    let entryId = null;
+    if (item.placed_entry_id) {
+      const moved = await updatePlanEntry(item.placed_entry_id, { ...keys, slot: s });
+      if (moved.ok) entryId = item.placed_entry_id;
+    }
+    if (!entryId) {
+      const meal = await mealFor(item, libraryBySlug);
+      if (!meal.ok) { failed.push(item.name); continue; }
+      item.meal_id = meal.id;
+      const added = await addPlanEntry({ meal_id: meal.id, ...keys, slot: s });
+      if (!added.ok) { failed.push(item.name); continue; }
+      entryId = added.data.id;
+    }
+    Object.assign(item, { placed_entry_id: entryId, placed_on: day, placed_slot: s });
+    placed += 1;
+  }
+  await mirror(state, { items: chosen.map((i) => i.id) });
+  return { ok: true, data: { placed, failed } };
+}
+
+/** Takes items off their days. They stay on the list. */
+export async function takeOff(ids = []) {
+  if (isOffline()) return { ok: false, error: new Error('Taking things off days needs a signal.') };
+  const state = readLocal();
+  const chosen = state.items.filter((i) => ids.includes(i.id) && i.placed_entry_id);
+  for (const item of chosen) {
+    const res = await removePlanEntry(item.placed_entry_id);
+    // Already gone from the plan is fine: the aim is that it is not there.
+    if (!res.ok && !/not found|no rows/i.test(String(res.error && res.error.message))) {
+      return { ok: false, error: res.error };
+    }
+    Object.assign(item, { placed_entry_id: null, placed_on: null, placed_slot: null });
+  }
+  await mirror(state, { items: chosen.map((i) => i.id) });
+  return { ok: true, data: { taken: chosen.length } };
+}
+
+/** For the gates: start from a clean phone. */
+export function resetPlanListsForTests() {
+  tablesMissing = false;
+  try { globalThis.localStorage.removeItem(LOCAL_KEY); } catch { /* none */ }
+}
