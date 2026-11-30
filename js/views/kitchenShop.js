@@ -1,4 +1,8 @@
-// js/views/kitchenShop.js — 30 Nov 2026 v16
+// js/views/kitchenShop.js — 30 Nov 2026 v17
+// v17 (quality review, wave 2, from the canvas): the shared head with a To
+// buy / What we have switch; + Add something above the list; round ticks;
+// only Done shopping on the page; the rest under •••. Free sees no
+// Favourites advert.
 // v16: who's doing the shop. "I'll go" in one tap, or Change to anyone in
 // the household; with two trips, each has its own (data/claims.js words).
 // v15: trips are the household's (data/shopTrips.js v3), read on each load.
@@ -184,7 +188,15 @@ export function render(mountEl) {
   const progress = el('div', { class: 'shop-progress', 'aria-hidden': 'true' });
   const progressFill = el('span', { class: 'shop-progress-fill' });
   progress.appendChild(progressFill);
-  const head = pageHead({ title: 'Shop', extra: el('div', { class: 'shop-head-extra' }, [summary, progress]) });
+  // v17: To buy and What we have
+  // as one switch in the head; everything else that is not shopping itself
+  // sits under ••• (send, add from the plan, arrange, clear).
+  const switcher = el('nav', { class: 'shop-switch', 'aria-label': 'Shop' }, [
+    el('a', { class: 'shop-switch-on', href: '#/shopping', 'aria-current': 'page', text: 'To buy' }),
+    el('a', { href: '#/pantry', text: 'What we have' })
+  ]);
+  const head = pageHead({ title: 'Shop', more: { label: 'More: send the list, add from the plan, arrange', onClick: (b) => openMenu(b) },
+    extra: el('div', { class: 'shop-head-extra' }, [summary, progress, switcher]) });
   head.h1.classList.add('shop-title');
   mountEl.appendChild(head.element);
   loadHearth().catch(() => null).then(() => head.setHearth(isHearth()));
@@ -211,7 +223,6 @@ export function render(mountEl) {
     sortOptions.append(input, el('label', { for: id, class: 'shop-sort__label', text: option.label }));
   }
   sortGroup.appendChild(sortOptions);
-  header.appendChild(sortGroup);
 
   // ---- Phase 36b (Hearth): three lists ------------------------------------
   // Groceries, Household, Toiletries, by each thing's kind. Free keeps one
@@ -246,7 +257,6 @@ export function render(mountEl) {
   pantryText.append(el('span', { class: 'hub-title', text: 'What we have' }),
     el('span', { class: 'hub-blurb', text: 'The pantry: what’s in the cupboards, fridge and freezer.' }));
   pantryCard.append(pantryText, el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
-  mountEl.appendChild(pantryCard);
 
   // v12: Favourites and Usuals, one tap each, above the list they feed.
   const quick = el('section', { class: 'shop-quick', 'aria-labelledby': 'shop-quick-h' });
@@ -441,18 +451,54 @@ export function render(mountEl) {
     fromPlanBtn.focus();
   }, { signal });
 
-  actions.append(doneBtn, allBtn, fromPlanBtn, favLink, foodsLink, shareBtn, addLink, clearBtn);
+  actions.append(doneBtn);
   mountEl.appendChild(actions);
+  addLink.className = 'shop-add-row';
+  addLink.textContent = '+ Add something';
+  listWrap.before(addLink);
+
+  // ---- ••• : the rest, in one sheet (v17) ----------------------------------
+  function openMenu(opener) {
+    openDetailSheet({
+      title: 'Shop',
+      returnFocusTo: opener,
+      build(body, api) {
+        const sortRow = el('div', { class: 'shop-menu-sort', role: 'group', 'aria-label': 'Arrange the list' });
+        for (const option of SORTS) {
+          const b = el('button', { type: 'button', class: 'btn', 'aria-pressed': String(option.value === sort), text: option.label });
+          b.addEventListener('click', () => {
+            const input = sortGroup.querySelector(`#shop-sort-${option.value}`);
+            if (input) { input.checked = true; input.dispatchEvent(new Event('change')); }
+            api.close();
+          });
+          sortRow.appendChild(b);
+        }
+        // Each row closes this sheet, then does what the old button did, so
+        // a second sheet (Send to someone) never opens on top of this one.
+        const ul = el('ul', { class: 'plan-home-actions' });
+        for (const original of [fromPlanBtn, shareBtn, allBtn, foodsLink, favLink, clearBtn]) {
+          if (original.hidden) continue;
+          const b = el('button', { type: 'button', class: 'plan-home-action', text: original.textContent });
+          b.addEventListener('click', () => { api.close(); setTimeout(() => original.click(), 0); });
+          ul.appendChild(el('li', {}, [b]));
+        }
+        const plan = el('a', { class: 'plan-home-action', href: '#/plan-this-week', text: 'Change the plan' });
+        ul.appendChild(el('li', {}, [plan]));
+        body.append(el('p', { class: 'shop-sort__legend', text: 'Arrange the list' }), sortRow, ul);
+      }
+    });
+  }
 
   const buildLink = el('p', { class: 'shop-build' });
   buildLink.appendChild(document.createTextNode('The list follows your plan. '));
   buildLink.appendChild(el('a', { href: '#/plan-this-week', text: 'Change the plan' }));
-  mountEl.appendChild(buildLink);
 
   // ------------------------------------------------------------- paint
   /** v12: Favourites and Usuals, each with Add. Hearth; Free sees one line. */
   function paintQuick() {
     quick.replaceChildren(el('h2', { id: 'shop-quick-h', text: 'Favourites and usuals' }));
+    // v17: Free sees nothing here, not an advert; the ••• menu says what Hearth adds.
+    quick.hidden = !isHearth();
     if (!isHearth()) {
       const b = el('button', { type: 'button', class: 'btn btn-block', text: 'About favourites and usuals' });
       b.addEventListener('click', () => showHearthCard('favourites'), { signal });

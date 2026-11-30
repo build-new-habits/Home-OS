@@ -134,8 +134,11 @@ byText('button', /^Move to the big shop/, sheet()).click();
 await settle();
 check('moved: the top-up keeps the salmon only', !/Coriander/.test(listText()) && /Salmon/.test(listText()), listText());
 
-byText('button', /Send to someone/).click();
+// 30 Nov 2026: Send to someone lives under Shop's ••• menu.
+mount.querySelector('.page-head-more').click();
 await settle();
+byText('button', /Send to someone/, sheet()).click();
+await settle(80);
 check('Send asks what to send', sheet() && document.getElementById('shop-send-all'));
 const salmonBox = $$('input[type="checkbox"]', sheet()).find((b) => b.id !== 'shop-send-all' && /Salmon/.test(sheet().querySelector(`label[for="${b.id}"]`).textContent));
 salmonBox.checked = true; salmonBox.dispatchEvent(new window.Event('change'));

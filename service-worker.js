@@ -1,4 +1,5 @@
-// service-worker.js — 30 Nov 2026 v181
+// service-worker.js — 30 Nov 2026 v182
+// v182: wave 2 part 2 — Shop to buy switch, + Add, round ticks, extras under •••; Upkeep jobs as tick rows. Shell v229.
 // v181: wave 2 — brand type (Newsreader, Inter, Easier-to-read letters), shared head and rows, Kitchen rebuilt, Shop and Upkeep heads. Shell v228.
 // v180: quality wave 1 — calm Today, lists first, fresh-only Use soon, title focus ring for keyboards only, updated notice. Shell v227.
 // v179: Plan one day at a time (views/planHome.js); Fill the week, day nutrition, hidden and 4th+ lists are Hearth. Shell v226.
@@ -325,7 +326,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v228';
+const CACHE_NAME = 'home-os-shell-v229';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -411,9 +412,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=228',
-  './css/base.css?v=228',
-  './css/components.css?v=228',
+  './css/tokens.css?v=229',
+  './css/base.css?v=229',
+  './css/components.css?v=229',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

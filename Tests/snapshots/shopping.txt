@@ -7,18 +7,16 @@ header.is-hearth.page-head
           svg
             path
         span
+    button.page-head-more[type=button]"•••"
+      span
   div.shop-head-extra
     p.shop-summary
     div.shop-progress
       span.shop-progress-fill
+    nav.shop-switch
+      a.shop-switch-on"To buy"
+      a"What we have"
 div.shop-header
-  fieldset.shop-sort
-    legend.shop-sort__legend"Arrange the list"
-    div.shop-sort__options
-      input.shop-sort__input[type=radio]
-      label.shop-sort__label"Where it goes"
-      input.shop-sort__input[type=radio]
-      label.shop-sort__label"Aisle order"
   fieldset.shop-lists.shop-sort
     legend.shop-sort__legend"Which list"
     div.shop-sort__options
@@ -28,17 +26,13 @@ div.shop-header
       label.shop-sort__label"Household (<n>)"
       input.shop-sort__input[type=radio]
       label.shop-sort__label"Toiletries (<n>)"
-a.hub-link.shop-pantry-link"What we haveThe pantry: what’s in the cupboards, fridge and freezer.›"
-  span.hub-text
-    span.hub-title
-    span.hub-blurb
-  span.hub-chevron
 section.shop-quick
   h2"Favourites and usuals"
   p.field-hint
   a.btn.btn-block"Add favourites and usuals"
 section.shop-trips
 p.visually-hidden[role=status]
+a.shop-add-row"+ Add something"
 div.shop-groups
   div.shop-empty
     p.shop-empty-title
@@ -51,12 +45,3 @@ details.shop-fold[hidden=]
   ul.shop-fold-list
 div.shop-actions
   button.btn.btn-block.btn-primary[type=button][hidden=]"Done shopping"
-  button.btn.btn-block[type=button][hidden=]"Bought everything"
-  button.btn.btn-block.shop-from-plan[type=button]"Add everything from the plan"
-  a.btn.btn-block"Change favourites and usuals"
-  a.btn.btn-block"Things you buy"
-  button.btn.btn-block[type=button]"Send to someone"
-  a.btn.btn-block"Add something to the list"
-  button.btn.btn-block.btn-quiet.shop-clear[type=button]"Clear the list"
-p.shop-build
-  a"Change the plan"
