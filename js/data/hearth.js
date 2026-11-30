@@ -60,6 +60,7 @@ export const WHAT_HEARTH_ADDS = {
   upkeepOccasion: 'Hearth plans ahead for Christmas, Easter, guests or a party: the jobs before it, each on its own day, weeks ahead.',
   upkeepSupplies: 'Hearth puts cleaning supplies that are running low on the household part of your shopping list.',
   prepAhead: 'Hearth works out what to do before each meal — soak, marinate, defrost, and when to buy fresh things — and puts it on the right day.',
+  reuseDays: 'Hearth copies a list onto the same days next time — Christmas Eve on next Christmas Eve — so last year’s plan is this year’s start.',
   freshTrips: 'Hearth spots fresh things bought too early for their meal, asks if you want them later, and puts them on a top-up shop for you.',
   aiImport: 'Hearth reads a recipe from a photo of a cookbook page or card, or from a messy caption, and rewrites the steps plainly, with vegetarian and vegan swaps.'
 };

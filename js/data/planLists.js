@@ -1,4 +1,8 @@
-// js/data/planLists.js — 30 Nov 2026 v3
+// js/data/planLists.js — 30 Nov 2026 v4
+// v4: every change to the plan from here asks the shopping list to follow
+// (requestListSync, debounced) — before this, the list only caught up when
+// another screen changed the plan. placeItems says which plan entries it made; copyList (use a list
+// again, its days moved to the new date if you like).
 // v3: cooked, not eaten yet (revision 36): kept (fridge or freezer),
 // portions and use_by on an item; addCooked; the pool leads with them,
 // soonest first; placed, they go on the plan as leftovers. Until migration
@@ -43,6 +47,7 @@ import { mondayOf } from '../lib/weeks.js';
 import { addPlanEntry, updatePlanEntry, removePlanEntry } from './mealPlan.js';
 import { createIdea } from './mealIdeas.js';
 import { addLibraryRecipe } from './recipeLibrary.js';
+import { requestListSync } from './listSync.js';
 
 const LISTS = 'plan_lists';
 const ITEMS = 'plan_list_items';
@@ -544,6 +549,7 @@ export async function placeItems(ids = [], { iso, slot = 'dinner', spread = fals
   const state = readLocal();
   const chosen = ids.map((id) => state.items.find((i) => i.id === id)).filter(Boolean);
   const failed = [];
+  const made = [];
   let placed = 0;
   for (const { item, iso: day, slot: s } of placementPlan(chosen, { iso, slot, spread })) {
     const keys = planKeys(day);
@@ -562,10 +568,12 @@ export async function placeItems(ids = [], { iso, slot = 'dinner', spread = fals
       entryId = added.data.id;
     }
     Object.assign(item, { placed_entry_id: entryId, placed_on: day, placed_slot: s });
+    made.push({ id: entryId, iso: day, slot: s });
     placed += 1;
   }
   await mirror(state, { items: chosen.map((i) => i.id) });
-  return { ok: true, data: { placed, failed } };
+  if (placed) requestListSync();
+  return { ok: true, data: { placed, failed, entries: made } };
 }
 
 /** Takes items off their days. They stay on the list. */
@@ -582,6 +590,7 @@ export async function takeOff(ids = []) {
     Object.assign(item, { placed_entry_id: null, placed_on: null, placed_slot: null });
   }
   await mirror(state, { items: chosen.map((i) => i.id) });
+  if (chosen.length) requestListSync();
   return { ok: true, data: { taken: chosen.length } };
 }
 
@@ -685,6 +694,7 @@ export async function moveEntries(moves = []) {
     if (item) { item.placed_on = m.iso; if (m.slot) item.placed_slot = m.slot; touched.push(item.id); }
   }
   if (touched.length) await mirror(state, { items: touched });
+  if (moved) requestListSync();
   return { ok: true, data: { moved } };
 }
 
@@ -716,7 +726,77 @@ export async function backToPool(entries = []) {
     const meal = entry.meals || { id: entry.meal_id, name: 'A meal' };
     await addItems(pool.id, '', { meal: { id: meal.id, name: meal.name } });
   }
+  requestListSync();
   return { ok: true, data: { pooled: entries.length } };
+}
+
+// ---- Use a list again ---------------------------------------------------------
+// Graeme, 30 Nov 2026: reuse what worked — "copy last Christmas". A copy has
+// the same things, groups and recipes, and none of them on a day. With
+// keepDays (Hearth), each thing that was on a day goes on the same day
+// relative to the list's date: Christmas Eve's dinner on next Christmas Eve.
+
+/** Next year's date for an occasion, or null. Pure. */
+export function sameDayNextYear(iso) {
+  const d = dateOf(iso);
+  if (!d) return null;
+  const next = new Date(d.getFullYear() + 1, d.getMonth(), d.getDate(), 12);
+  // 29 February has no twin: the 28th.
+  if (next.getMonth() !== d.getMonth()) next.setDate(0);
+  return isoOf(next);
+}
+
+/** Where each placed thing goes on the copy: [{ name, iso, slot }]. Pure. */
+export function copiedDays(items = [], fromIso, toIso) {
+  const shift = daysFrom(fromIso, toIso);
+  if (shift === null) return [];
+  return items.filter(isPlaced).map((i) => ({ name: i.name, iso: addDays(i.placed_on, shift), slot: i.placed_slot || 'dinner' }));
+}
+
+/**
+ * Copies a list.
+ * @returns {{ ok, data: { list, placed, failed } }}
+ */
+export async function copyList(listId, { title, occasion_date = null, keepDays = false } = {}, libraryBySlug = null, todayIso = isoOf(new Date())) {
+  const state = readLocal();
+  const from = state.lists.find((l) => l.id === listId);
+  if (!from) return { ok: false, error: new Error('That list has gone.') };
+  const made = await createList({ title: title || from.title, occasion_date, kind: from.kind });
+  if (!made.ok) return made;
+  const source = itemsOf(readLocal().items, listId);
+  const fresh = readLocal();
+  const pairs = source.map((item, i) => {
+    const copy = cleanItem({
+      id: newId(), list_id: made.data.id, name: item.name, meal_id: item.meal_id, library_slug: item.library_slug,
+      group_name: item.group_name, position: i
+    });
+    return { item, copy };
+  });
+  fresh.items.push(...pairs.map((p) => p.copy));
+  await mirror(fresh, { items: pairs.map((p) => p.copy.id) });
+  let placed = 0;
+  const failed = [];
+  if (keepDays && from.occasion_date && occasion_date) {
+    const shift = daysFrom(from.occasion_date, occasion_date);
+    // One call per day and meal, so things that were together stay together.
+    const byDay = new Map();
+    for (const { item, copy } of pairs) {
+      if (!isPlaced(item)) continue;
+      const iso = addDays(item.placed_on, shift);
+      if (iso < todayIso) { failed.push(item.name); continue; }
+      const key = `${iso}|${item.placed_slot || 'dinner'}`;
+      if (!byDay.has(key)) byDay.set(key, []);
+      byDay.get(key).push(copy.id);
+    }
+    for (const [key, ids] of byDay) {
+      const [iso, slot] = key.split('|');
+      const res = await placeItems(ids, { iso, slot }, libraryBySlug);
+      if (!res.ok) return { ok: true, data: { list: made.data, placed, failed: [...failed, ...ids.map(() => '')], error: res.error } };
+      placed += res.data.placed;
+      failed.push(...res.data.failed);
+    }
+  }
+  return { ok: true, data: { list: made.data, placed, failed } };
 }
 
 /** For the gates: start from a clean phone. */

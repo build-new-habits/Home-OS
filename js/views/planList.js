@@ -1,4 +1,6 @@
-// js/views/planList.js — 30 Nov 2026 v2
+// js/views/planList.js — 30 Nov 2026 v3
+// v3: Use this list again — a copy for next time; on Hearth, its things go
+// on the same days, moved to the new date.
 // v2: the day chooser is components/daySheet.js, shared with Days.
 // v1: one list (revision 35).
 //
@@ -29,12 +31,14 @@ import { createActionBar } from '../components/actionBar.js';
 import { openDetailSheet } from '../components/detailSheet.js';
 import { confirmDialog } from '../components/confirmDialog.js';
 import { openDaySheet } from '../components/daySheet.js';
-import { loadHearth } from '../data/hearth.js';
+import { loadHearth, isHearth } from '../data/hearth.js';
+import { showHearthCard } from '../components/hearthCard.js';
 import { listMeals } from '../data/meals.js';
 import { loadAllRecipes } from '../data/recipeLibrary.js';
 import {
   loadLists, readListsNow, itemsOf, groupsOf, summaryOf, isPlaced, shortDay, longDay,
-  addItems, updateItem, updateList, setGroup, removeItems, restoreItems, placeItems, takeOff, SLOTS, MAX_GROUP
+  addItems, updateItem, updateList, setGroup, removeItems, restoreItems, placeItems, takeOff, SLOTS, MAX_GROUP,
+  copyList, sameDayNextYear, copiedDays
 } from '../data/planLists.js';
 
 function todayIso(now = new Date()) {
@@ -75,7 +79,8 @@ export function render(mountEl) {
   const h1 = el('h1', { tabindex: '-1' });
   const meta = el('p', { class: 'field-hint list-meta' });
   const editList = el('button', { type: 'button', class: 'btn list-edit', text: 'Name and date' });
-  mountEl.append(back, h1, meta, editList);
+  const reuse = el('button', { type: 'button', class: 'btn list-edit', text: 'Use this list again', 'aria-haspopup': 'dialog' });
+  mountEl.append(back, h1, meta, el('div', { class: 'list-add-buttons' }, [editList, reuse]));
 
   // ---- Write ----------------------------------------------------------
   const addForm = el('form', { class: 'list-add', novalidate: '' });
@@ -121,7 +126,7 @@ export function render(mountEl) {
     if (!theList || theList.archived) {
       h1.textContent = 'This list has gone';
       meta.textContent = 'It may have been archived on another phone.';
-      for (const node of [editList, addForm, chooseRow, groupsWrap, actions, bar.element]) node.hidden = true;
+      for (const node of [editList, reuse, addForm, chooseRow, groupsWrap, actions, bar.element]) node.hidden = true;
       return;
     }
     const items = mine();
@@ -502,6 +507,70 @@ export function render(mountEl) {
           showToast(`${theList.title} put away.`);
         });
         body.append(save, archive);
+        title.focus();
+      }
+    });
+  });
+
+  // ---- Use this list again ------------------------------------------------
+  reuse.addEventListener('click', () => {
+    const theList = list();
+    if (!theList) return;
+    const items = mine();
+    const placedCount = items.filter(isPlaced).length;
+    openDetailSheet({
+      title: 'Use this list again',
+      subtitle: 'A copy with the same things, groups and recipes.',
+      returnFocusTo: reuse,
+      build(body, api) {
+        const title = el('input', { id: 'list-copy-title', type: 'text', maxlength: '80', value: theList.title, autocomplete: 'off' });
+        const date = el('input', { id: 'list-copy-date', type: 'date', min: today, value: theList.occasion_date ? sameDayNextYear(theList.occasion_date) : '' });
+        body.append(field('Name', title), field('Date (optional)', date));
+        let keep = null;
+        const preview = el('p', { class: 'field-hint', id: 'list-copy-days', 'aria-live': 'polite' });
+        if (placedCount && theList.occasion_date) {
+          keep = el('input', { type: 'checkbox', id: 'list-copy-keep' });
+          keep.checked = isHearth();
+          keep.setAttribute('aria-describedby', preview.id);
+          body.appendChild(el('label', { for: 'list-copy-keep', class: 'list-choose-all' }, [keep,
+            document.createTextNode(`Put the ${placedCount} things on the same days${isHearth() ? '' : ' (Hearth)'}`)]));
+          const say = () => {
+            if (!date.value) { preview.textContent = 'Give the copy a date to move the days to it.'; return; }
+            const first = copiedDays(items, theList.occasion_date, date.value).sort((a, b) => a.iso.localeCompare(b.iso))[0];
+            preview.textContent = first ? `For example, ${first.name} on ${longDay(first.iso)}.` : '';
+          };
+          date.addEventListener('change', say);
+          say();
+          body.appendChild(preview);
+        }
+        const go = el('button', { type: 'button', class: 'btn btn-primary', text: 'Make the copy' });
+        go.addEventListener('click', async () => {
+          const keepDays = Boolean(keep && keep.checked);
+          if (keepDays && !isHearth()) { await showHearthCard('reuseDays'); return; }
+          if (keepDays && !date.value) { announce('Give the copy a date first.'); date.focus(); return; }
+          go.disabled = true;
+          go.textContent = keepDays ? 'Copying and putting on days…' : 'Copying…';
+          let bySlug = null;
+          if (keepDays && items.some((i) => i.library_slug && !i.meal_id)) {
+            const lib = await loadAllRecipes().catch(() => null);
+            bySlug = new Map(((lib && lib.ok && lib.data) || []).map((r) => [r.slug, r]));
+          }
+          const res = await copyList(listId, { title: title.value, occasion_date: date.value || null, keepDays }, bySlug, today);
+          if (destroyed) return;
+          go.disabled = false;
+          go.textContent = 'Make the copy';
+          if (!res.ok) { showToast(res.error.message); return; }
+          api.close();
+          const { list: made, placed, failed } = res.data;
+          const notOn = failed.filter(Boolean).length;
+          const msg = keepDays
+            ? `${made.title} copied, ${placed} on their days.${notOn ? ` ${notOn} could not go on: their day has passed or the signal dropped.` : ''}`
+            : `${made.title} copied. Nothing is on a day yet.`;
+          window.location.hash = `#/plan-list?id=${encodeURIComponent(made.id)}`;
+          showToast(msg);
+          announce(msg);
+        });
+        body.appendChild(go);
         title.focus();
       }
     });
