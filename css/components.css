@@ -5480,6 +5480,54 @@ body.sheet-open {
 
 /* 30 Nov 2026: the next seven days, day by day, and the pool. */
 .days-list { display: grid; gap: var(--space-3); margin: var(--space-4) 0; }
+/* ---- Plan, one day at a time (planHome.js, 30 Nov 2026) ----------------
+   From the approved canvas. Grouped rows on white, generous space, one
+   primary action. Hearth: a warm band and badge, and the jobs card. */
+.plan-home { --ph-warm: #FBF0E8; --ph-ember: #8A3E17; display: flex; flex-direction: column; gap: var(--space-5); padding-bottom: var(--space-4); }
+[data-theme="dusk"] .plan-home { --ph-warm: #3A2A20; --ph-ember: #F2B48C; }
+[data-contrast="high"] .plan-home { --ph-warm: #FFFFFF; --ph-ember: #5C2408; }
+.plan-home-top { margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-4)) 0; padding: var(--space-5) var(--space-4) var(--space-2); border-radius: 0 0 24px 24px; }
+.plan-home.is-hearth .plan-home-top { background: var(--ph-warm); }
+.plan-home-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
+.plan-home-title { margin: 0; font-size: var(--text-2xl); line-height: 1.05; }
+.plan-home-sub { margin: var(--space-2) 0 0; display: flex; align-items: center; gap: var(--space-2); color: var(--color-text-muted); }
+.plan-home-badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border-radius: 999px; background: var(--ph-ember); color: #FFFFFF; font-size: var(--text-sm); font-weight: 700; }
+[data-theme="dusk"] .plan-home-badge { color: #1B1E19; }
+.plan-home-more { flex: none; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--color-text-muted); background: var(--color-surface); color: var(--color-text); font-size: var(--text-xs); letter-spacing: 1px; cursor: pointer; }
+.plan-home-strip { margin-top: var(--space-3); }
+.plan-home-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-1); }
+.plan-home-daybtn { min-height: 64px; border: 0; border-radius: 16px; background: transparent; color: var(--color-text); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; font: inherit; }
+.plan-home-daybtn[aria-pressed="true"] { background: var(--color-accent); color: var(--color-accent-contrast); }
+.plan-home-wd { font-size: var(--text-sm); font-weight: 600; }
+.plan-home-daybtn[aria-pressed="false"] .plan-home-wd { color: var(--color-text-muted); }
+.plan-home-dn { font-size: var(--text-lg); font-weight: 700; }
+.plan-home-dot { width: 6px; height: 6px; border-radius: 9px; }
+.plan-home-dot.has { background: var(--color-accent); }
+.plan-home-daybtn[aria-pressed="true"] .plan-home-dot.has { background: var(--color-accent-contrast); }
+.plan-home-day h2, .plan-home-prep h2 { margin: 0 0 var(--space-2); font-size: var(--text-xl); }
+.plan-home-meals, .plan-home-actions { list-style: none; margin: 0; padding: 0; background: var(--color-surface); border-radius: 20px; overflow: hidden; }
+.plan-home-meals > li + li, .plan-home-actions > li + li { border-top: 1px solid var(--color-border); }
+.plan-home-row, .plan-home-action, .plan-home-suggest, .plan-home-card { width: 100%; min-height: 64px; padding: var(--space-2) var(--space-4); box-sizing: border-box; border: 0; background: transparent; display: flex; align-items: center; gap: var(--space-3); text-align: left; color: var(--color-text); font: inherit; text-decoration: none; cursor: pointer; }
+.plan-home-action { min-height: 56px; justify-content: space-between; font-size: var(--text-lg); }
+.plan-home-slot { flex: none; width: 5.2rem; color: var(--color-text-muted); font-size: var(--text-sm); }
+.plan-home-name { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.plan-home-meal { font-size: var(--text-lg); font-weight: 700; overflow-wrap: anywhere; }
+.plan-home-note { font-size: var(--text-sm); color: var(--color-text-muted); font-weight: 400; }
+.plan-home-chev { color: var(--color-text-muted); font-size: var(--text-xl); }
+.plan-home-add .plan-home-meal { color: var(--color-accent); }
+.plan-home-suggest .plan-home-meal { color: var(--ph-ember); }
+.plan-home-suggest-add { flex: none; min-height: 44px; padding: 0 var(--space-3); border-radius: 999px; border: 1px solid var(--ph-ember); background: transparent; color: var(--ph-ember); font: inherit; font-weight: 700; cursor: pointer; }
+.plan-home-free { margin: var(--space-2) var(--space-1) 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+.plan-home-why { border: 0; padding: 0; background: none; color: var(--color-accent); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; min-height: 24px; }
+.plan-home-prep { padding: var(--space-3) var(--space-4); background: var(--ph-warm); border-radius: 20px; }
+.plan-home-prep h2 { color: var(--ph-ember); font-size: var(--text-base); }
+.plan-home-card { background: var(--color-surface); border-radius: 20px; min-height: 72px; }
+.plan-home-icon { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--color-neutral-chip); color: var(--color-accent); display: flex; align-items: center; justify-content: center; }
+.plan-home-status:empty { display: none; }
+.plan-home-dots { line-height: 1; }
+.plan-home-lists { margin: 0; }
+.plan-home-portions { margin-bottom: var(--space-3); }
+.plan-home-actions { margin: var(--space-3) 0; border: 1px solid var(--color-border); }
 /* List page (30 Nov 2026): Edit beside the name, as on a phone. */
 .list-title-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .list-title-row h1 { margin: 0; min-width: 0; overflow-wrap: anywhere; }

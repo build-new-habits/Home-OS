@@ -1,8 +1,6 @@
-// js/views/planDays.js — 30 Nov 2026 v7
-// v7 (Graeme, 30 Nov 2026, of the Plan tab: "this hasn't changed at all"):
-// this page IS Plan now. The Plan tab opens here: your lists at the top,
-// then the next seven days, then what is not on a day yet, then the week's
-// shopping list and Fill the week for me. The grid is one link away.
+// js/views/planDays.js — 30 Nov 2026 v8
+// v8: Plan opens on views/planHome.js (one day at a time). This page is
+// the whole week with the pool, from Plan's ••• menu; it links back to Plan.
 // v6: who's cooking, per day (households of more than one): "I'll cook" in
 // one tap, or Change; for every meal that day that needs cooking.
 // v5: Who's in, per day (households of more than one): who is eating at
@@ -48,9 +46,6 @@ import { requestListSync } from '../data/listSync.js';
 import { isGoingOut } from '../data/goingOut.js';
 import { isIdea } from '../data/mealIdeas.js';
 import { loadAllRecipes } from '../data/recipeLibrary.js';
-import { buildWeekIntoList } from '../data/planShopping.js';
-import { looksAhead } from '../lib/foodWeek.js';
-import { listOrder, itemsOf, summaryOf } from '../data/planLists.js';
 import { loadPrepJobs } from '../data/prepJobs.js';
 import { prepList } from '../components/prepList.js';
 import {
@@ -64,17 +59,12 @@ const MAX_AHEAD = 52;
 const DAYS_ROUTE = '#/plan-days';
 // v7: the Plan tab's own address. Week 0 lives here; later weeks at ?w=.
 const PLAN_ROUTE = '#/plan-this-week';
-const LISTS_SHOWN = 3;
 
 /** Where a week of days lives. Pure. */
 export function daysHref(offset) {
-  return offset <= 0 ? PLAN_ROUTE : `${DAYS_ROUTE}?w=${offset}`;
+  return offset <= 0 ? DAYS_ROUTE : `${DAYS_ROUTE}?w=${offset}`;
 }
 
-/** The lists shown on Plan: the next few, soonest first. Pure apart from today. */
-export function listsForPlan(lists = [], today) {
-  return listOrder(lists, today).slice(0, LISTS_SHOWN);
-}
 
 function todayIso(now = new Date()) {
   const p = (n) => String(n).padStart(2, '0');
@@ -156,8 +146,8 @@ export function render(mountEl) {
   let cooks = new Map();
   let lists = readListsNow();
 
-  if (offset > 0) mountEl.appendChild(el('a', { class: 'back-link', href: PLAN_ROUTE, text: 'Plan' }));
-  const h1 = el('h1', { tabindex: '-1', text: offset === 0 ? 'Plan' : `${shortDay(days[0].iso)} to ${shortDay(days[6].iso)}` });
+  mountEl.appendChild(el('a', { class: 'back-link', href: PLAN_ROUTE, text: 'Plan' }));
+  const h1 = el('h1', { tabindex: '-1', text: offset === 0 ? 'The next seven days' : `${shortDay(days[0].iso)} to ${shortDay(days[6].iso)}` });
   mountEl.appendChild(h1);
   const nav = el('p', { class: 'plan-week-switch' });
   if (offset > 0) nav.appendChild(el('a', { class: 'btn btn-small', href: daysHref(offset - 1), text: '‹ Earlier' }));
@@ -173,10 +163,6 @@ export function render(mountEl) {
   const status = el('p', { class: 'field-hint days-status', role: 'status' });
   mountEl.appendChild(status);
 
-  // ---- v7: your lists, first. Where planning starts. ----
-  const listsWrap = el('section', { class: 'days-lists', 'aria-labelledby': 'days-lists-h' });
-  if (offset === 0) mountEl.appendChild(listsWrap);
-
   const prepWrap = el('section', { class: 'days-prep', 'aria-labelledby': 'days-prep-h' });
   prepWrap.hidden = true;
   mountEl.appendChild(prepWrap);
@@ -187,38 +173,6 @@ export function render(mountEl) {
   daysSection.appendChild(daysWrap);
   const poolWrap = el('section', { class: 'days-pool', 'aria-labelledby': 'days-pool-h' });
   mountEl.append(daysSection, poolWrap);
-
-  // ---- v7: the week's other jobs, once the days are as you want them ----
-  const weekJobs = el('section', { class: 'days-jobs', 'aria-labelledby': 'days-jobs-h' });
-  if (offset === 0) {
-    const shopWeek = looksAhead() ? 'next' : 'this';
-    const shopBtn = el('button', { type: 'button', class: 'btn btn-block', text: 'Update shopping list' });
-    shopBtn.addEventListener('click', async () => {
-      shopBtn.disabled = true;
-      shopBtn.textContent = 'Updating…';
-      const result = await buildWeekIntoList(shopWeek);
-      if (destroyed) return;
-      shopBtn.disabled = false;
-      shopBtn.textContent = 'Update shopping list';
-      if (!result.ok) {
-        showToast(result.stage === 'insert'
-          ? 'The old list was cleared but the new one failed to save. Try again.'
-          : 'The list could not be updated. Nothing was changed.');
-        return;
-      }
-      const n = result.data.items.length;
-      const msg = n === 0 ? 'Nothing to buy for the plan.' : `Shopping list updated: ${n} thing${n === 1 ? '' : 's'} from the plan.`;
-      status.textContent = msg;
-      showToast(msg);
-    });
-    weekJobs.append(
-      el('h2', { id: 'days-jobs-h', text: 'For the week' }),
-      shopBtn,
-      el('a', { class: 'btn btn-block', href: `${PLAN_ROUTE}?week=${shopWeek}&fill=1`, text: 'Fill the week for me' }),
-      el('a', { class: 'btn btn-block', href: `${PLAN_ROUTE}?week=this`, text: 'Nutrition, and the week as a grid' })
-    );
-    mountEl.appendChild(weekJobs);
-  }
 
   const actions = el('div', { class: 'list-actions', role: 'group', 'aria-label': 'With the chosen meals' });
   const poolBtn = el('button', { type: 'button', class: 'btn', text: 'Back to the pool' });
@@ -387,38 +341,7 @@ export function render(mountEl) {
     bar.setDisabled(!pp.length && !pe.length);
   }
 
-  function reloadLists() { lists = readListsNow(); paintLists(); }
-
-  // v7: the next few lists, each a card to open, and a way to start one.
-  function paintLists() {
-    if (offset !== 0) return;
-    const shown = listsForPlan(lists.lists || [], today);
-    const head = el('div', { class: 'list-group-head' }, [
-      el('h2', { id: 'days-lists-h', text: 'Your lists' }),
-      el('a', { class: 'btn btn-small', href: '#/plan-lists', text: shown.length ? 'All lists' : 'Start a list' })
-    ]);
-    listsWrap.replaceChildren(head);
-    if (!shown.length) {
-      listsWrap.appendChild(el('p', { class: 'field-hint', text: 'Write down what you fancy, like dinners for soon or Christmas, then put them on days below.' }));
-      return;
-    }
-    const ul = el('ul', { class: 'hub-list' });
-    for (const list of shown) {
-      const mine = itemsOf(lists.items || [], list.id);
-      const count = list.kind === 'things'
-        ? (mine.length ? `${mine.filter((i) => i.done).length} of ${mine.length} done` : 'Nothing written yet')
-        : summaryOf(mine);
-      const link = el('a', { class: 'hub-link', href: `#/plan-list?id=${encodeURIComponent(list.id)}` }, [
-        el('span', { class: 'hub-text' }, [
-          el('span', { class: 'hub-title', text: list.title }),
-          el('span', { class: 'hub-blurb', text: [list.occasion_date ? shortDay(list.occasion_date) : '', count].filter(Boolean).join('. ') })
-        ]),
-        el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' })
-      ]);
-      ul.appendChild(el('li', { class: 'hub-item' }, [link]));
-    }
-    listsWrap.appendChild(ul);
-  }
+  function reloadLists() { lists = readListsNow(); }
 
   async function primary(opener) {
     const pe = pickedEntries();
@@ -730,13 +653,11 @@ export function render(mountEl) {
   });
 
   paint();
-  paintLists();
   Promise.all([loadHearth().catch(() => null), loadLists(), getHousehold().catch(() => null), myUserId()]).then(([, res, household, me]) => {
     if (destroyed) return;
     members = household && household.ok ? ((household.data && household.data.members) || []) : [];
     self = household && household.ok ? findSelf(household.data, me) : null;
     lists = { lists: res.data.lists, items: res.data.items };
-    paintLists();
     return load();
   });
 

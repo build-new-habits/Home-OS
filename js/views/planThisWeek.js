@@ -1,4 +1,5 @@
-// js/views/planThisWeek.js — 30 Nov 2026 v5
+// js/views/planThisWeek.js — 30 Nov 2026 v6
+// v6: the Plan tab opens on views/planHome.js, one day at a time.
 // v5 (Graeme, 30 Nov 2026, of the Plan tab: "this hasn't changed at all"):
 // the Plan tab opens on the new planning (views/planDays.js): your lists,
 // the next seven days, and what is not on a day yet. The grid is still
@@ -13,7 +14,7 @@
 // v2: kitchen-only mode shows the week board (views/kitchenPlan.js, K6).
 import { render as renderPlan } from './mealPlan.js';
 import { render as renderBoard } from './kitchenPlan.js';
-import { render as renderDays } from './planDays.js';
+import { render as renderHome } from './planHome.js';
 import { KITCHEN_ONLY } from '../navConfig.js';
 import { readDraft } from '../lib/planDraft.js';
 
@@ -31,5 +32,5 @@ export function render(mountEl) {
   const page = planPageFor(window.location.hash || '', readDraft());
   if (page === 'grid-this') return renderBoard(mountEl, { week: 'this' });
   if (page === 'grid-next') return renderBoard(mountEl, { week: 'next' });
-  return renderDays(mountEl);
+  return renderHome(mountEl);
 }

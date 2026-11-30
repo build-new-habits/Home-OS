@@ -96,7 +96,7 @@ import { overridesFor, setOverride } from '../data/plannedHave.js';
 import { computeShortfall } from '../lib/shortfall.js';
 import { todayIso } from '../lib/dates.js';
 import { onListSync, describeListSync } from '../data/listSync.js';
-import { readListsNow, loadLists, listOrder, createList, addItems } from '../data/planLists.js';
+import { readListsNow, loadLists, listOrder, createList, addItems, mayStartList } from '../data/planLists.js';
 
 const SLOT_WORDS = {
   breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack', drink: 'Drink'
@@ -1159,6 +1159,8 @@ function openAddToList(opener, meal) {
         start.addEventListener('click', async () => {
           const title = name.value.trim();
           if (!title) { announce('Give the list a name first.'); name.focus(); return; }
+          const room = await mayStartList();
+          if (!room.ok) { await showHearthCard('lists', { fact: `Free keeps ${room.limit} lists at a time; deleting one makes room.` }); return; }
           const made = await createList({ title });
           if (!made.ok) { showToast(made.error.message); return; }
           await put(made.data.id, made.data.title);

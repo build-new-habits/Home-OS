@@ -41,7 +41,8 @@ export const FREE_LIMITS = {
   pantryItems: 30,
   libraryPerMonth: 10,  // Community library recipes shown each month
   planWeeksAhead: 0,    // this week only
-  planSlots: ['dinner'] // dinners only
+  planSlots: ['dinner'], // dinners only
+  lists: 3              // lists at a time (30 Nov 2026); the app's own Cooked and pool lists do not count
 };
 
 /** What each limit unlocks, in one sentence, for the Hearth card. */
@@ -62,6 +63,10 @@ export const WHAT_HEARTH_ADDS = {
   prepAhead: 'Hearth works out what to do before each meal — soak, marinate, defrost, and when to buy fresh things — and puts it on the right day.',
   reuseDays: 'Hearth copies a list onto the same days next time — Christmas Eve on next Christmas Eve — so last year’s plan is this year’s start.',
   freshTrips: 'Hearth spots fresh things bought too early for their meal, asks if you want them later, and puts them on a top-up shop for you.',
+  fillWeek: 'Hearth fills the open meals for you: ideas from your recipes and the library, suited to your household, using up what needs using. You choose which to keep.',
+  dayNutrition: 'Hearth adds up the whole day for you: energy, carbs, fat, protein and fibre, against UK reference intakes. Every recipe still shows its own.',
+  hiddenLists: 'Hearth keeps a list from someone in the house, like presents, so their phone is never sent it.',
+  lists: 'Hearth keeps as many lists as you like: Christmas, birthdays, holidays, presents, all at once.',
   aiImport: 'Hearth reads a recipe from a photo of a cookbook page or card, or from a messy caption, and rewrites the steps plainly, with vegetarian and vegan swaps.'
 };
 

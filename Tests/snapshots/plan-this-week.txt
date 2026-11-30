@@ -1,65 +1,75 @@
-h1"Plan"
-p.plan-week-switch
-  a.btn.btn-small"Later ›"
-  a.btn.btn-small"See as a grid"
-p.days-status.field-hint[role=status]
-section.days-lists
-  div.list-group-head
-    h2"Your lists"
-    a.btn.btn-small"Start a list"
-  p.field-hint
-section.days-prep[hidden=]
-section.days-week
-  h2"The next seven days"
-  div.days-list
-    section.days-day
-      div.list-group-head
-        h3"Today, <day> <n> <month>"
-        button.btn.btn-small.days-swap[type=button][hidden=]"Swap"
-      p.days-empty.field-hint
-    section.days-day
-      div.list-group-head
-        h3"<day> <n> <month>"
-        button.btn.btn-small.days-swap[type=button][hidden=]"Swap"
-      p.days-empty.field-hint
-    section.days-day
-      div.list-group-head
-        h3"<day> <n> <month>"
-        button.btn.btn-small.days-swap[type=button][hidden=]"Swap"
-      p.days-empty.field-hint
-    section.days-day
-      div.list-group-head
-        h3"<day> <n> <month>"
-        button.btn.btn-small.days-swap[type=button][hidden=]"Swap"
-      p.days-empty.field-hint
-    section.days-day
-      div.list-group-head
-        h3"<day> <n> <month>"
-        button.btn.btn-small.days-swap[type=button][hidden=]"Swap"
-      p.days-empty.field-hint
-    section.days-day
-      div.list-group-head
-        h3"<day> <n> <month>"
-        button.btn.btn-small.days-swap[type=button][hidden=]"Swap"
-      p.days-empty.field-hint
-    section.days-day
-      div.list-group-head
-        h3"<day> <n> <month>"
-        button.btn.btn-small.days-swap[type=button][hidden=]"Swap"
-      p.days-empty.field-hint
-section.days-pool
-  h2"Not on a day yet"
-  button.btn.btn-small.days-add-cooked[type=button]"Add what’s cooked"
-  p.field-hint
-    a"Write a list"
-section.days-jobs
-  h2"For the week"
-  button.btn.btn-block[type=button]"Update shopping list"
-  a.btn.btn-block"Fill the week for me"
-  a.btn.btn-block"Nutrition, and the week as a grid"
-div.list-actions[role=group][hidden=]
-  button.btn[type=button]"Back to the pool"
-  button.btn[type=button][hidden=]"Some left over"
-  a.btn[hidden=]"Open the recipe"
+div.is-hearth.plan-home
+  div.plan-home-top
+    header.plan-home-head
+      div
+        h1.plan-home-title"Plan"
+        p.plan-home-sub
+          span.plan-home-badge
+            svg
+              path
+      button.plan-home-more[type=button]"•••"
+        span.plan-home-dots
+    nav.plan-home-strip
+      div.plan-home-days
+        button.plan-home-daybtn[type=button][aria-pressed=true]"Mon7"
+          span.plan-home-wd
+          span.plan-home-dn
+          span.plan-home-dot
+        button.plan-home-daybtn[type=button][aria-pressed=false]"Tue8"
+          span.plan-home-wd
+          span.plan-home-dn
+          span.plan-home-dot
+        button.plan-home-daybtn[type=button][aria-pressed=false]"Wed9"
+          span.plan-home-wd
+          span.plan-home-dn
+          span.plan-home-dot
+        button.plan-home-daybtn[type=button][aria-pressed=false]"Thu10"
+          span.plan-home-wd
+          span.plan-home-dn
+          span.plan-home-dot
+        button.plan-home-daybtn[type=button][aria-pressed=false]"Fri11"
+          span.plan-home-wd
+          span.plan-home-dn
+          span.plan-home-dot
+        button.plan-home-daybtn[type=button][aria-pressed=false]"Sat12"
+          span.plan-home-wd
+          span.plan-home-dn
+          span.plan-home-dot
+        button.plan-home-daybtn[type=button][aria-pressed=false]"Sun13"
+          span.plan-home-wd
+          span.plan-home-dn
+          span.plan-home-dot
+  p.field-hint.plan-home-status[role=status]
+  section.plan-home-day
+    h2"Today"
+    ul.plan-home-meals
+      li
+        button.plan-home-add.plan-home-row[type=button]"Breakfast+ Add breakfast"
+          span.plan-home-slot
+          span.plan-home-name
+            span.plan-home-meal
+      li
+        button.plan-home-add.plan-home-row[type=button]"Lunch+ Add lunch"
+          span.plan-home-slot
+          span.plan-home-name
+            span.plan-home-meal
+      li
+        button.plan-home-add.plan-home-row[type=button]"Dinner+ Add dinner"
+          span.plan-home-slot
+          span.plan-home-name
+            span.plan-home-meal
+  section.plan-home-prep[hidden=]
+  section.plan-home-lists
+    a.plan-home-card"ListsWrite down what you fancy›"
+      span.plan-home-icon
+        svg
+          path
+          circle
+          circle
+          circle
+      span.plan-home-name
+        span.plan-home-meal
+        span.plan-home-note
+      span.plan-home-chev
 div.action-bar
-  button.action-bar__control.btn.btn-primary[type=button]"Choose meals to move them"
+  button.action-bar__control.btn.btn-primary[type=button]"Fill <n> open dinners"

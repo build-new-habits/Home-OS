@@ -54,6 +54,7 @@ import { addPlanEntry, updatePlanEntry, removePlanEntry } from './mealPlan.js';
 import { createIdea } from './mealIdeas.js';
 import { addLibraryRecipe } from './recipeLibrary.js';
 import { requestListSync } from './listSync.js';
+import { loadHearth, isHearth, FREE_LIMITS } from './hearth.js';
 
 const LISTS = 'plan_lists';
 const ITEMS = 'plan_list_items';
@@ -93,6 +94,22 @@ export const KEPT = Object.freeze([
   { value: 'freezer', label: 'Freezer', days: 90 }
 ]);
 export const COOKED_TITLE = 'Cooked, ready to eat';
+
+/**
+ * May this household start one more list? Free keeps FREE_LIMITS.lists at a
+ * time; Hearth any number. Nothing made is ever taken away.
+ * @returns {Promise<{ ok: boolean, used: number, limit: number }>}
+ */
+export async function mayStartList() {
+  await loadHearth().catch(() => null);
+  const used = countedLists(readListsNow().lists);
+  return { ok: isHearth() || used < FREE_LIMITS.lists, used, limit: FREE_LIMITS.lists };
+}
+
+/** Lists that count against Free's limit: yours, live, not the app's own. Pure. */
+export function countedLists(lists = []) {
+  return lists.filter((l) => !l.archived && l.title !== COOKED_TITLE && l.title !== 'Not on a day yet').length;
+}
 export const MAX_NAME = 120;
 export const MAX_GROUP = 60;
 export const SLOTS = Object.freeze([

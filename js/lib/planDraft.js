@@ -35,6 +35,8 @@ const KEY = 'home-os-plan-draft';
 export const PLAN_RETURN_PAGES = {
   today: 'plan-today',
   week: 'plan-this-week',
+  // 30 Nov 2026: the Plan tab's own page (views/planHome.js).
+  home: 'plan-this-week',
   next: 'plan-next-week',
   // 10 Sep 2026. A future plan borrows the same chooser: it is the same
   // question ("which meal?") asked by a different screen, and a second

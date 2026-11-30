@@ -308,6 +308,8 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
   // Ideas from your own meals and the library together, chosen by
   // data/weekIdeas.js. Nothing is added until you say so.
   fillBtn.addEventListener('click', async () => {
+    // 30 Nov 2026: the app choosing meals is doing it for you, so it is Hearth's.
+    if (!isHearth()) { showHearthCard('fillWeek'); return; }
     const fromIndex = todayValue ? days.findIndex((d) => d.value === todayValue) : 0;
     let lib = libraryRecipes;
     if (!lib.length) {
@@ -621,6 +623,9 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
   // ------------------------------------------------------- day nutrition
   function paintDayNutrition() {
     dayNutri.replaceChildren();
+    // 30 Nov 2026: the day's totals are Hearth's; each recipe still shows its own.
+    dayNutri.hidden = !isHearth();
+    if (!isHearth()) return;
     const dayLabel = (days.find((d) => d.value === sel.day) || {}).label || '';
     const head = el('div', { class: 'plan-nutri-head' });
     head.appendChild(el('h2', { id: 'plan-nutri-h', text: `${dayLabel}’s nutrition` }));

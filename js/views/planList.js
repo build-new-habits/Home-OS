@@ -49,7 +49,7 @@ import { loadAllRecipes } from '../data/recipeLibrary.js';
 import {
   loadLists, readListsNow, itemsOf, groupsOf, summaryOf, isPlaced, shortDay, longDay,
   addItems, updateItem, updateList, setGroup, removeItems, restoreItems, placeItems, takeOff, SLOTS, MAX_GROUP,
-  copyList, sameDayNextYear, copiedDays, setItemsDone, canManage, myUserId, visibilityWords, VISIBILITY
+  copyList, sameDayNextYear, copiedDays, setItemsDone, canManage, myUserId, visibilityWords, VISIBILITY, mayStartList
 } from '../data/planLists.js';
 
 function todayIso(now = new Date()) {
@@ -599,7 +599,7 @@ export function render(mountEl) {
             const radio = el('input', { type: 'radio', name: 'list-vis', id: rid, value: v.value });
             radio.checked = v.value === vis;
             radio.addEventListener('change', () => { vis = v.value; pick.hidden = vis !== 'hidden'; });
-            set.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text: v.label })]));
+            set.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text: v.value === 'hidden' && !isHearth() ? `${v.label} (Hearth)` : v.label })]));
           }
           for (const m of others) {
             const id = `list-hide-${m.id}`;
@@ -619,6 +619,8 @@ export function render(mountEl) {
         const save = el('button', { type: 'button', class: 'btn btn-primary', text: 'Save' });
         save.addEventListener('click', async () => {
           if (vis === 'hidden' && !hidden.size) { announce('Tick who to hide it from, or choose Everyone.'); return; }
+          // 30 Nov 2026: hiding a list from someone is Hearth's. A list hidden before stays hidden.
+          if (vis === 'hidden' && theList.visibility !== 'hidden' && !isHearth()) { await showHearthCard('hiddenLists'); return; }
           const patch = { title: title.value, occasion_date: date.value || null };
           if (canManage(theList, me) && (vis !== theList.visibility || [...hidden].sort().join() !== [...theList.hidden_from].sort().join())) {
             patch.visibility = vis;
@@ -693,6 +695,8 @@ export function render(mountEl) {
             const lib = await loadAllRecipes().catch(() => null);
             bySlug = new Map(((lib && lib.ok && lib.data) || []).map((r) => [r.slug, r]));
           }
+          const room = await mayStartList();
+          if (!room.ok) { await showHearthCard('lists', { fact: `Free keeps ${room.limit} lists at a time; deleting one makes room.` }); return; }
           const res = await copyList(listId, { title: title.value, occasion_date: date.value || null, keepDays }, bySlug, today);
           if (destroyed) return;
           go.disabled = false;
