@@ -5603,6 +5603,9 @@ body.sheet-open {
 .plan-home-dots { line-height: 1; }
 .plan-home-lists { margin: 0; }
 .plan-home-portions { margin-bottom: var(--space-3); }
+.plan-home-nutri { padding: var(--space-3) var(--space-4); background: var(--color-surface); border-radius: 20px; }
+.plan-home-nutri .plan-nutri-strip { margin: 0; }
+.plan-home-nutri .field-hint { margin: var(--space-2) 0 0; }
 .plan-home-actions { margin: var(--space-3) 0; border: 1px solid var(--color-border); }
 /* List page (30 Nov 2026): Edit beside the name, as on a phone. */
 .list-title-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
@@ -5670,3 +5673,23 @@ body.sheet-open {
 .days-cook, .shop-shopper { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-2); }
 .days-cook-words, .shop-shopper-words { margin: 0; font-weight: 700; }
 .days-cook .btn-small, .shop-shopper .btn-small { min-height: var(--tap-min); }
+
+
+/* ---- Gentle motion (quality review, wave 3, 30 Nov 2026) ----------------
+   Short and quiet: things arrive from where they come from and settle. It
+   explains a change (a sheet rises from the bottom, a new day's meals settle
+   in, a tick lands) and never decorates. base.css switches all of it off
+   for anyone who asks their phone for reduced motion. */
+@keyframes home-rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes home-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes home-settle { from { transform: translateY(6px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@keyframes home-pop { 0% { transform: translateY(-2px) rotate(-45deg) scale(0.4); } 70% { transform: translateY(-2px) rotate(-45deg) scale(1.15); } 100% { transform: translateY(-2px) rotate(-45deg) scale(1); } }
+@keyframes home-ring { 0% { transform: scale(0.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.sheet { animation: home-rise var(--motion-normal) var(--motion-ease); }
+.sheet-backdrop, .dialog-backdrop { animation: home-fade var(--motion-normal) var(--motion-ease); }
+.dialog { animation: home-rise var(--motion-normal) var(--motion-ease); }
+.toast { animation: home-rise var(--motion-normal) var(--motion-ease); }
+.plan-home-meals, .plan-home-nutri, .plan-home-prep { animation: home-settle var(--motion-normal) var(--motion-ease); }
+.shop-check:checked::after { animation: home-pop var(--motion-normal) var(--motion-ease); }
+.shop-check:checked, .upkeep-tick[aria-pressed="true"]::before { animation: home-ring var(--motion-normal) var(--motion-ease); }
+.plan-home-daybtn { transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease); }

@@ -515,6 +515,20 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   if (close2) close2.click();
   await settle();
 
+  // Wave 3: Fill opens on Plan itself, as a sheet.
+  const FS = await imp('js/components/fillSheet.js');
+  const sevenDays = D3.daysFrom('2026-11-30');
+  check('Fill reads Plan\'s days as the picker needs them', FS.pickerDays(sevenDays)[0].value === 'mon' && FS.pickerDays(sevenDays)[0].weekStart === '2026-11-30');
+  check('and only the meals on those days', FS.entriesIn(sevenDays, [{ week_start: '2026-11-30', day_of_week: 'tue' }, { week_start: '2026-11-23', day_of_week: 'tue' }]).length === 1);
+  $('.plan-home-more').click();
+  await settle();
+  byText('button', /Fill the open dinners/, sheet()).click();
+  await settle(200);
+  check('Fill the open dinners opens here, not on the grid', !!sheet() && /Fill the open dinners/.test(sheet().textContent) && !/week=this/.test(window.location.hash), window.location.hash);
+  const close3 = sheet() && sheet().querySelector('.sheet-close');
+  if (close3) close3.click();
+  await settle();
+
   hearth.setHearthForTests(false);
   await open('#/plan-this-week', 'planThisWeek.js');
   await settle(200);
