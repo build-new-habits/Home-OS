@@ -1,4 +1,5 @@
-// js/views/planLists.js — 30 Nov 2026 v1
+// js/views/planLists.js — 30 Nov 2026 v2
+// v2: a way to the next seven days.
 // v1: Lists (revision 35). The notebook the plan starts from.
 //
 // Graeme, 30 Nov 2026: "The notes in a book should be quick and easy, not
@@ -37,6 +38,7 @@ export function render(mountEl) {
   const h1 = el('h1', { text: 'Lists', tabindex: '-1' });
   mountEl.appendChild(h1);
   mountEl.appendChild(el('p', { class: 'field-hint', text: 'Write down what you fancy. Put things on days when you are ready, one at a time or a group at once.' }));
+  mountEl.appendChild(el('a', { class: 'card-link', href: '#/plan-days', text: 'See the next seven days' }));
 
   // ---- Start a list: one field, one button ------------------------------
   const form = el('form', { class: 'lists-new', novalidate: '' });

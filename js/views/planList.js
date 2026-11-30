@@ -1,4 +1,5 @@
-// js/views/planList.js — 30 Nov 2026 v1
+// js/views/planList.js — 30 Nov 2026 v2
+// v2: the day chooser is components/daySheet.js, shared with Days.
 // v1: one list (revision 35).
 //
 // Graeme, 30 Nov 2026: "What if my list had lots of meals and elements,
@@ -27,14 +28,13 @@ import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
 import { openDetailSheet } from '../components/detailSheet.js';
 import { confirmDialog } from '../components/confirmDialog.js';
-import { showHearthCard } from '../components/hearthCard.js';
-import { loadHearth, isHearth } from '../data/hearth.js';
+import { openDaySheet } from '../components/daySheet.js';
+import { loadHearth } from '../data/hearth.js';
 import { listMeals } from '../data/meals.js';
 import { loadAllRecipes } from '../data/recipeLibrary.js';
 import {
-  loadLists, readListsNow, itemsOf, groupsOf, summaryOf, isPlaced, shortDay, longDay, dayChoices,
-  addItems, updateItem, updateList, setGroup, removeItems, restoreItems, placeItems, takeOff,
-  needsHearth, SLOTS, FREE_DAYS_AHEAD, MAX_GROUP
+  loadLists, readListsNow, itemsOf, groupsOf, summaryOf, isPlaced, shortDay, longDay,
+  addItems, updateItem, updateList, setGroup, removeItems, restoreItems, placeItems, takeOff, SLOTS, MAX_GROUP
 } from '../data/planLists.js';
 
 function todayIso(now = new Date()) {
@@ -281,99 +281,39 @@ export function render(mountEl) {
   async function openPlace(opener) {
     const picked = chosenItems();
     if (!picked.length) { announce('Choose something first.'); return; }
-    const hearth = isHearth();
-    const days = dayChoices(today, hearth ? 14 : FREE_DAYS_AHEAD + 1);
-    let iso = picked.length && isPlaced(picked[0]) && days.some((d) => d.iso === picked[0].placed_on) ? picked[0].placed_on : days[0].iso;
-    let slot = suggestSlot(picked, list().title);
     const sameGroup = picked.length > 1 && picked.every((i) => i.group_name && i.group_name === picked[0].group_name);
-    // A group goes on together; a handful of loose dinners usually spread.
-    let spread = picked.length > 1 && !sameGroup && picked.every((i) => !i.group_name) && /dinner/i.test(list().title);
-
-    openDetailSheet({
+    openDaySheet({
+      opener,
       title: 'Put on a day',
       subtitle: namesWords(picked),
-      returnFocusTo: opener,
+      todayIso: today,
+      iso: isPlaced(picked[0]) ? picked[0].placed_on : today,
+      slot: suggestSlot(picked, list().title),
+      count: picked.length,
+      // A group goes on together; a handful of loose dinners usually spread.
+      spread: picked.length > 1 && !sameGroup && picked.every((i) => !i.group_name) && /dinner/i.test(list().title),
       onClose: refresh,
-      build(body, api) {
-        const dayField = el('fieldset', { class: 'list-days' }, [el('legend', { text: 'Which day' })]);
-        const dayList = el('div', { class: 'list-day-options' });
-        for (const d of days) {
-          const rid = `list-day-${d.iso}`;
-          const radio = el('input', { type: 'radio', name: 'list-day', id: rid, value: d.iso });
-          if (d.iso === iso) radio.checked = true;
-          radio.addEventListener('change', () => { iso = d.iso; other.value = ''; label(); });
-          dayList.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text: d.short })]));
+      async onChoose({ iso, slot, spread }) {
+        const needLibrary = picked.some((i) => i.library_slug && !i.meal_id);
+        let bySlug = null;
+        if (needLibrary) {
+          const lib = await loadAllRecipes().catch(() => null);
+          bySlug = new Map(((lib && lib.ok && lib.data) || []).map((r) => [r.slug, r]));
         }
-        dayField.appendChild(dayList);
-        const other = el('input', { type: 'date', id: 'list-day-other', min: today });
-        const otherHint = el('p', { class: 'field-hint', id: 'list-day-other-hint',
-          text: hearth ? 'Any day ahead: Christmas, Easter, the summer.' : `Free plans the next ${FREE_DAYS_AHEAD + 1} days. Hearth plans any day ahead.` });
-        other.setAttribute('aria-describedby', otherHint.id);
-        other.addEventListener('change', () => {
-          if (!other.value) return;
-          iso = other.value;
-          for (const r of dayList.querySelectorAll('input')) r.checked = r.value === iso;
-          label();
+        const res = await placeItems(picked.map((i) => i.id), { iso, slot, spread }, bySlug);
+        if (destroyed) return false;
+        if (!res.ok) { showToast(res.error.message); announce(res.error.message); return false; }
+        const { placed, failed } = res.data;
+        const when = spread ? `from ${longDay(iso)}` : `on ${longDay(iso)}`;
+        const msg = failed.length
+          ? `${placed} put ${when}. ${namesWords(failed.map((name) => ({ name })))} could not be added; try again.`
+          : `${placed === 1 ? namesWords(picked) : `${placed} things`} ${placed === 1 ? 'is' : 'are'} ${when}, ${slotWord(slot)}.`;
+        chosen.clear();
+        showToast(msg, failed.length ? {} : {
+          undo: async () => { await takeOff(picked.map((i) => i.id)); refresh(); announce('Taken off again.'); }
         });
-        dayField.appendChild(field('Another day', other, otherHint));
-        body.appendChild(dayField);
-
-        const slotField = el('fieldset', { class: 'list-slots' }, [el('legend', { text: 'Which meal' })]);
-        for (const s of SLOTS) {
-          const rid = `list-slot-${s.value}`;
-          const radio = el('input', { type: 'radio', name: 'list-slot', id: rid, value: s.value });
-          if (s.value === slot) radio.checked = true;
-          radio.addEventListener('change', () => { slot = s.value; });
-          slotField.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text: s.label })]));
-        }
-        body.appendChild(slotField);
-
-        if (picked.length > 1) {
-          const howField = el('fieldset', { class: 'list-how' }, [el('legend', { text: `These ${picked.length}` })]);
-          for (const [value, text] of [[false, 'All on that day, as one meal'], [true, 'One a day, starting that day']]) {
-            const rid = `list-how-${value ? 'spread' : 'together'}`;
-            const radio = el('input', { type: 'radio', name: 'list-how', id: rid });
-            radio.checked = spread === value;
-            radio.addEventListener('change', () => { spread = value; label(); });
-            howField.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text })]));
-          }
-          body.appendChild(howField);
-        }
-
-        const go = el('button', { type: 'button', class: 'btn btn-primary list-place-go' });
-        function label() { go.textContent = spread ? `Start on ${longDay(iso)}` : `Put on ${longDay(iso)}`; }
-        label();
-        body.appendChild(go);
-
-        go.addEventListener('click', async () => {
-          if (!hearth && needsHearth(iso, today)) { await showHearthCard('planAhead'); return; }
-          if (!hearth && slot !== 'dinner') { await showHearthCard('planSlots'); return; }
-          if (iso < today) { announce('Choose today or a day ahead.'); return; }
-          go.disabled = true;
-          go.textContent = 'Putting them on…';
-          const needLibrary = picked.some((i) => i.library_slug && !i.meal_id);
-          let bySlug = null;
-          if (needLibrary) {
-            const lib = await loadAllRecipes().catch(() => null);
-            bySlug = new Map(((lib && lib.ok && lib.data) || []).map((r) => [r.slug, r]));
-          }
-          const res = await placeItems(picked.map((i) => i.id), { iso, slot, spread }, bySlug);
-          if (destroyed) return;
-          go.disabled = false;
-          label();
-          if (!res.ok) { showToast(res.error.message); announce(res.error.message); return; }
-          const { placed, failed } = res.data;
-          const when = spread ? `from ${longDay(iso)}` : `on ${longDay(iso)}`;
-          const msg = failed.length
-            ? `${placed} put ${when}. ${namesWords(failed.map((name) => ({ name })))} could not be added; try again.`
-            : `${placed === 1 ? namesWords(picked) : `${placed} things`} ${placed === 1 ? 'is' : 'are'} ${when}, ${slotWord(slot)}.`;
-          chosen.clear();
-          api.close();
-          showToast(msg, failed.length ? {} : {
-            undo: async () => { await takeOff(picked.map((i) => i.id)); refresh(); announce('Taken off again.'); }
-          });
-          announce(msg);
-        });
+        announce(msg);
+        return true;
       }
     });
   }

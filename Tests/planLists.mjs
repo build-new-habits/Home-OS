@@ -1,4 +1,5 @@
-// Tests/planLists.mjs — 30 Nov 2026 v1
+// Tests/planLists.mjs — 30 Nov 2026 v2
+// v2: the next seven days — fill from the pool one a day, swap two days, back to the pool.
 // Gate 24. Lists (revision 35), walked through the real views in jsdom
 // before migration 035 has run: start a list from a starter → write three
 // things in one go → choose them all → group them → put the group on a day
@@ -38,21 +39,33 @@ global.fetch = async (url) => {
 // Before 035: the list tables are missing. Meals and the plan answer.
 const missing = { data: null, error: { code: '42P01', message: 'relation does not exist' } };
 const writes = [];
+const plan = [];            // a working weekly_meal_plan
+const mealNames = new Map();
 let n = 0;
+const nextId = () => { n += 1; return `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`; };
 function builder(table) {
-  const b = {}; let op = 'select'; let payload = null;
-  for (const m of ['select', 'insert', 'update', 'delete', 'upsert', 'eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'order', 'limit', 'range', 'in', 'is', 'not', 'or', 'match', 'filter', 'ilike']) {
+  const b = {}; let op = 'select'; let payload = null; const eqs = {};
+  for (const m of ['select', 'insert', 'update', 'delete', 'upsert', 'neq', 'gt', 'gte', 'lt', 'lte', 'order', 'limit', 'range', 'in', 'is', 'not', 'or', 'match', 'filter', 'ilike']) {
     b[m] = (...a) => {
       if (['insert', 'upsert', 'update', 'delete'].includes(m)) { op = m; payload = a[0]; writes.push({ table, m, a }); }
       return b;
     };
   }
+  b.eq = (k, v) => { eqs[k] = v; return b; };
   b.single = () => b; b.maybeSingle = () => b;
   b.then = (res, rej) => {
     let out = { data: [], error: null };
     if (table.startsWith('plan_list')) out = missing;
-    else if (op === 'insert' || op === 'update') { n += 1; out = { data: { id: `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`, ...(payload || {}) }, error: null }; }
-    else if (op === 'delete') out = { data: null, error: null };
+    else if (table === 'weekly_meal_plan') {
+      if (op === 'insert') { const row = { id: nextId(), ...payload, meals: { id: payload.meal_id, ...(mealNames.get(payload.meal_id) || { name: 'A meal' }) } }; plan.push(row); out = { data: row, error: null }; }
+      else if (op === 'update') { const row = plan.find((r) => r.id === eqs.id); out = row ? (Object.assign(row, payload), { data: row, error: null }) : { data: null, error: { code: 'PGRST116', message: 'no rows' } }; }
+      else if (op === 'delete') { const i = plan.findIndex((r) => r.id === eqs.id); if (i >= 0) plan.splice(i, 1); out = { data: null, error: null }; }
+      else out = { data: plan.filter((r) => !eqs.week_start || r.week_start === eqs.week_start), error: null };
+    } else if (op === 'insert' || op === 'update') {
+      const row = { id: nextId(), ...(payload || {}) };
+      if (table === 'meals' && payload && payload.name) mealNames.set(row.id, { name: payload.name, method_note: payload.method_note || null });
+      out = { data: row, error: null };
+    } else if (op === 'delete') out = { data: null, error: null };
     return Promise.resolve(out).then(res, rej);
   };
   return b;
@@ -96,6 +109,7 @@ async function open(hash, file) {
   cleanup = mod.render(mount, {});
   await settle();
 }
+const $ = (sel) => mount.querySelector(sel);
 const $$ = (sel, root = mount) => [...root.querySelectorAll(sel)];
 const byText = (sel, re, root = mount) => $$(sel, root).find((node) => re.test(node.textContent));
 const sheet = () => document.querySelector('.sheet');
@@ -152,7 +166,7 @@ mount.querySelector('.action-bar button').click();
 await settle();
 check('Put on a day asks the day, the meal, and together or apart', !!sheet() && sheet().querySelectorAll('fieldset').length === 3);
 check('a group defaults to together', document.getElementById('list-how-together').checked);
-const day = $$('input[name="list-day"]', sheet())[2];
+const day = $$('input[name^="day-"]', sheet())[2];
 day.checked = true; day.dispatchEvent(new window.Event('change'));
 const before = writes.length;
 byText('button', /^Put on /, sheet()).click();
@@ -171,7 +185,7 @@ await settle();
 check('all on days: the action says Move', /Move to another day/.test(mount.querySelector('.action-bar button').textContent));
 mount.querySelector('.action-bar button').click();
 await settle();
-const later = $$('input[name="list-day"]', sheet())[4];
+const later = $$('input[name^="day-"]', sheet())[4];
 later.checked = true; later.dispatchEvent(new window.Event('change'));
 const beforeMove = writes.length;
 byText('button', /^Put on /, sheet()).click();
@@ -204,6 +218,55 @@ check('nothing on this page is dragged', !mount.querySelector('[draggable="true"
 // ---- Back on Lists -----------------------------------------------------------
 await open('#/plan-lists', 'planLists.js');
 check('the list is listed with what is on days', /2 on days/.test(mount.textContent), mount.textContent.slice(0, 200));
+
+// ---- The next seven days -----------------------------------------------------
+const D = await imp('js/views/planDays.js');
+const week = D.daysFrom('2026-11-30');
+check('seven days from a date, with the plan\'s keys', week.length === 7 && week[6].iso === '2026-12-06' && week[6].day_of_week === 'sun' && week[6].week_start === '2026-11-30');
+const fake = [{ id: 'x', week_start: '2026-11-30', day_of_week: 'mon', slot: 'dinner' }, { id: 'y', week_start: '2026-11-30', day_of_week: 'wed', slot: 'lunch' }];
+check('a swap trades both days, each way', JSON.stringify(D.swapMoves(fake, week[0], week[2])) === '[{"entry_id":"x","iso":"2026-12-02"},{"entry_id":"y","iso":"2026-11-30"}]');
+check('the pool leaves out lists dated further off', L.poolOf([{ id: 'a' }, { id: 'b', occasion_date: '2026-12-25' }], [{ id: 1, list_id: 'a', name: 'x' }, { id: 2, list_id: 'b', name: 'y' }], '2026-11-30').length === 1);
+
+const soon = await L.createList({ title: 'Dinners to have soon' });
+await L.addItems(soon.data.id, 'Fajitas\nRisotto');
+await open('#/plan-days', 'planDays.js');
+await settle(80);
+const sections = () => $$('.days-day');
+const TODAY = L.dayChoices(new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), 1)[0].iso;
+const dayEl = (i) => sections()[i];
+check('seven days, each a section with its date', sections().length === 7 && sections().every((sec) => sec.querySelector('h2')));
+check('today is named', /^Today/.test(dayEl(0).querySelector('h2').textContent));
+check('the Christmas dinner sits on its day', /Roast potatoes/.test(dayEl(4).textContent) && /Sprouts/.test(dayEl(4).textContent), dayEl(4).textContent);
+check('the pool has the dinners, not Christmas', /Fajitas/.test(mount.querySelector('.days-pool').textContent) && !/Turkey/.test(mount.querySelector('.days-pool').textContent));
+for (const name of [/Fajitas/, /Risotto/]) byText('.days-pool .list-pill', name).click();
+await settle();
+check('choosing from the pool: Put on a day', /Put on a day \(2\)/.test(mount.querySelector('.action-bar button').textContent));
+mount.querySelector('.action-bar button').click();
+await settle();
+const d1 = $$('input[type="radio"]', sheet()).find((r) => r.value === L.addDays(TODAY, 1));
+d1.checked = true; d1.dispatchEvent(new window.Event('change'));
+const spreadBox = document.getElementById('list-how-spread');
+spreadBox.checked = true; spreadBox.dispatchEvent(new window.Event('change'));
+byText('button', /^Start on /, sheet()).click();
+await settle(100);
+check('one a day: Fajitas tomorrow, Risotto the day after', /Fajitas/.test(dayEl(1).textContent) && /Risotto/.test(dayEl(2).textContent), dayEl(1).textContent + ' / ' + dayEl(2).textContent);
+check('and out of the pool', !/Fajitas|Risotto/.test(mount.querySelector('.days-pool').textContent));
+
+dayEl(1).querySelector('.days-swap').click();
+await settle();
+byText('.days-swap-to', new RegExp(L.longDay(L.addDays(TODAY, 4))), sheet()).click();
+await settle(100);
+check('swapped: Fajitas moved to the Christmas dinner\'s day', /Fajitas/.test(dayEl(4).textContent) && /Roast potatoes/.test(dayEl(1).textContent));
+const potatoes = L.readListsNow().items.find((i) => i.name === 'Roast potatoes');
+check('the list knows where its things went', potatoes.placed_on === L.addDays(TODAY, 1), potatoes.placed_on);
+check('Undo on the swap', /Undo/.test(toastText()));
+
+byText('.days-day .list-pill', /Fajitas/).click();
+await settle();
+check('one meal chosen: Move, Back to the pool, Open the recipe hidden for an idea', /Move \(1\)/.test(mount.querySelector('.action-bar button').textContent) && $('.list-actions a').hidden);
+byText('.list-actions button', /Back to the pool/).click();
+await settle(100);
+check('back in the pool, off its day', /Fajitas/.test(mount.querySelector('.days-pool').textContent) && !/Fajitas/.test(dayEl(4).textContent));
 
 if (typeof cleanup === 'function') cleanup();
 if (failures.length) {

@@ -1,4 +1,6 @@
-// js/data/planLists.js — 30 Nov 2026 v1
+// js/data/planLists.js — 30 Nov 2026 v2
+// v2: the pool (what is not on a day yet), and the plan's own moves kept
+// in step with the lists: moveEntries, backToPool.
 // v1: Lists, the notebook the plan starts from (revision 35).
 //
 // Graeme, 30 Nov 2026: "What I do is write a list of meals I want to eat
@@ -538,6 +540,81 @@ export async function takeOff(ids = []) {
   }
   await mirror(state, { items: chosen.map((i) => i.id) });
   return { ok: true, data: { taken: chosen.length } };
+}
+
+// ---- The pool -------------------------------------------------------------
+// Graeme, 30 Nov 2026: "It's more 7 meals, 7 lunch options, not necessarily
+// a day." The pool is everything on a list that is not on a day yet, from
+// lists with no date (Dinners to have soon, Lunch options) or a date in the
+// coming week. Christmas stays in its own list until it is close.
+
+export const POOL_TITLE = 'Not on a day yet';
+export const POOL_DAYS = 7;
+
+/** Items for the pool, by list. Pure. */
+export function poolOf(lists = [], items = [], todayIso) {
+  const until = addDays(todayIso, POOL_DAYS);
+  const live = lists.filter((l) => !l.archived && (!l.occasion_date || (l.occasion_date >= todayIso && l.occasion_date <= until)));
+  return live.map((list) => ({ list, items: itemsOf(items, list.id).filter((i) => !isPlaced(i)) }))
+    .filter((g) => g.items.length);
+}
+
+/** The list item a plan entry came from, if any. Pure. */
+export function itemForEntry(items = [], entryId) {
+  return items.find((i) => i.placed_entry_id === entryId && !i.removed) || null;
+}
+
+/**
+ * Moves plan entries, keeping any list item that put them there in step.
+ * @param moves [{ entry_id, iso, slot }]
+ */
+export async function moveEntries(moves = []) {
+  if (isOffline()) return { ok: false, error: new Error('Moving meals needs a signal.') };
+  const state = readLocal();
+  const touched = [];
+  let moved = 0;
+  for (const m of moves) {
+    const keys = planKeys(m.iso);
+    if (!keys) continue;
+    const res = await updatePlanEntry(m.entry_id, { ...keys, ...(m.slot ? { slot: m.slot } : {}) });
+    if (!res.ok) return { ok: false, error: res.error, data: { moved } };
+    moved += 1;
+    const item = itemForEntry(state.items, m.entry_id);
+    if (item) { item.placed_on = m.iso; if (m.slot) item.placed_slot = m.slot; touched.push(item.id); }
+  }
+  if (touched.length) await mirror(state, { items: touched });
+  return { ok: true, data: { moved } };
+}
+
+/**
+ * Takes plan entries off their days and puts them in the pool: back on the
+ * list they came from, or onto "Not on a day yet" if they never had one.
+ * @param entries plan entries with their meals embedded
+ */
+export async function backToPool(entries = []) {
+  if (isOffline()) return { ok: false, error: new Error('Taking meals off days needs a signal.') };
+  let state = readLocal();
+  const fromLists = entries.filter((e) => itemForEntry(state.items, e.id));
+  if (fromLists.length) {
+    const res = await takeOff(fromLists.map((e) => itemForEntry(state.items, e.id).id));
+    if (!res.ok) return res;
+  }
+  const loose = entries.filter((e) => !fromLists.includes(e));
+  if (!loose.length) return { ok: true, data: { pooled: entries.length } };
+  state = readLocal();
+  let pool = state.lists.find((l) => !l.archived && l.title === POOL_TITLE);
+  if (!pool) {
+    const made = await createList({ title: POOL_TITLE });
+    if (!made.ok) return made;
+    pool = made.data;
+  }
+  for (const entry of loose) {
+    const res = await removePlanEntry(entry.id);
+    if (!res.ok) return { ok: false, error: res.error };
+    const meal = entry.meals || { id: entry.meal_id, name: 'A meal' };
+    await addItems(pool.id, '', { meal: { id: meal.id, name: meal.name } });
+  }
+  return { ok: true, data: { pooled: entries.length } };
 }
 
 /** For the gates: start from a clean phone. */
