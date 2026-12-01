@@ -9,3 +9,4 @@ Procedure: RUNBOOK.md.
 | 1 Dec 2026, afternoon | 25 | chef-beetroot-goats-cheese-tatin … lux-beef-wellington-classic | 35 of 2,285 | Second batch, in the chat. Gate fix: chilli powder and ground ginger need no prep note |
 | 1 Dec 2026, afternoon | 25 | xmas-classic-nut-loaf … chef-king-prawn-laksa | 60 of 2,285 | Third batch, in the chat. A recipe started the day before may name its first stage "Get ready (the day before)"; the gate accepts any stage name starting "Get ready" |
 | 1 Dec 2026, afternoon | 25 | lux-korean-short-ribs … chef-pork-saltimbocca-tenderloin | 85 of 2,285 | Fourth batch, in the chat |
+| 1 Dec 2026, afternoon | 25 | chef-cataplana-clams-prawns-hake … chef-espresso-martini | 110 of 2,285 | Fifth batch, in the chat. First drinks: same standard, cook time 0 where nothing is cooked. Gate fix: orange liqueur, ginger beer need no prep note |
