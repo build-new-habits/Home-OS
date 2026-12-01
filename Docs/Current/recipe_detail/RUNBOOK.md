@@ -1,5 +1,8 @@
 # Home-OS: Recipe Detail Rewrite — Runbook
-01 Dec 2026 v1
+01 Dec 2026 v2
+
+v2: runs every 3 hours (8 a day). Chat batches take from the back of the
+queue (`--from-end`).
 
 How one batch of library recipes is rewritten to the full-detail standard.
 Written for the scheduled overnight runs, which start with no memory of the
@@ -30,7 +33,10 @@ ls /tmp/h/node_modules/jsdom >/dev/null 2>&1 || (mkdir -p /tmp/h && cd /tmp/h &&
 node scripts/detail_queue.mjs 25          # the next 25, photos first
 python3 scripts/show_recipes.py <slug> ...  # each one, compactly
 ```
-Do the 25 listed, in order. If the queue is empty, write "Queue empty" in
+Do the 25 listed, in order. Scheduled runs always take from the **front**
+of the queue. A batch done in the chat with Graeme uses
+`node scripts/detail_queue.mjs 25 --from-end`, so the two never pick the
+same recipes. If the queue is empty, write "Queue empty" in
 the log (step 6) and stop.
 
 ## 3. Write the rewrites
