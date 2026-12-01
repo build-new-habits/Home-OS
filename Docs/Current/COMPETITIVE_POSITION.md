@@ -1,5 +1,15 @@
 # Home-OS: Competitive Position
-26 Nov 2026 v3
+29 Nov 2026 v5
+
+v5: Free and Hearth reframed: Free helps with today, Hearth helps with the
+bigger picture (Graeme, 29 Nov 2026: the app is not a robot, so "Hearth
+does it for you" was wrong). Founder price decided: £29.99 a year. Upkeep
+added to the Free and Hearth table. The repo copy (was v3) now matches the
+project copy.
+
+v4: Hearth price raised to £3.99 a month or £34.99 a year (Graeme, 27 Nov
+2026), with an optional founder price and a later Alongside bundle. Home is
+now Alongside: Home (see `00_vision.md` v2). Paprika added to the snapshot.
 
 v3: Free and Hearth decided (name, price, the tighter Free tier, AI for
 import only). Supersedes v2's pricing section.
@@ -26,20 +36,31 @@ because its positioning still holds.
   and AI generation behind its paid plan "because they are costly to run".
 - **Prices settled around $40–60 a year in the US** for full-featured
   recipe and planning apps, with cheap list-first apps far lower.
+- **Paprika 4 went free on 6 Nov 2026** (was $4.99 once) and now sells
+  Premium at $14.99 a year (seen discounted to $9.99).
 
-## Price and rating snapshot (US list prices, checked 25 Nov 2026)
+## Price and rating snapshot (US list prices, checked 25–27 Nov 2026)
 
 | App | Free tier | Paid | Rating | Notes |
 |---|---|---|---|---|
 | ReciMe | Yes, 5 smart imports a week | Plus $39.99/yr (seen from $34.99 to $119.99 in tests); student and 60+ discount 30% | 4.7 on Google Play (32k reviews); ~4.8 App Store | Social/photo import, plan, list. A paid-user import bug in May 2026 sank that version's reviews to ~2.5 stars until fixed |
 | Samsung Food | Yes, with ads | Food+ $59.99/yr or $6.99/mo | — | 240,000 public recipes; AI plans in Food+ |
-| Plan to Eat | No (14-day trial) | $49/yr or $5.95/mo | 4.8 App Store, 4.7 Google Play | Own-recipe cooks; one plan, every feature |
+| Plan to Eat | No (14-day trial) | $49/yr or $5.95/mo ($54.99/yr through Apple) | 4.8 App Store, 4.7 Google Play | Own-recipe cooks; one plan, every feature |
+| Paprika 4 | Yes (free since 6 Nov 2026) | Premium $14.99/yr | 4.9 App Store (Paprika 3) | Organiser; per-platform history |
 | AnyList | Yes | $9.99/yr individual, $14.99/yr household | — | List-first; household pricing |
 | BigOven | Yes, with ads | Pro $24.99/yr | — | |
 | Tiimo (ND planner) | Yes | ~$48–80/yr; family plan reported | iPhone App of the Year 2025 | No kitchen features |
+| Sweepy (cleaning) | Yes | $3.99/mo or $19.99/yr | 4.7 App Store | Checked 28 Nov 2026 |
+| Tody (cleaning) | Yes | Solo $9.99, Duo $17.99, Family $29.99, Team $59.99 a year | 4.8 | Checked 28 Nov 2026 |
 
 Ratings for the big apps sit at **4.7–4.8**. That is the bar a new app is
 measured against in the store, not 5.0.
+
+The market has two price bands: **list and organiser apps at $10–25 a
+year**, and **import-and-plan apps at $40–60 a year**. Hearth does what the
+second band does, so it is priced just under it. With Upkeep (28 Nov 2026)
+Hearth also covers what the cleaning apps charge $20–30 a year for, so the
+price holds and the value story gets stronger.
 
 ## Where Home-OS stands against ReciMe (after Phases 33–34)
 
@@ -58,17 +79,32 @@ cookbook import (all Phase 17, now unparked for Premium); shopping list
 sections (Phase 35, next); iPhone share menu (native app needed); in-app
 grocery ordering; sharing collections with friends; recipe volume.
 
-## Free and Hearth (decided 26 Nov 2026)
+## Free and Hearth (decided 26 Nov 2026, price revised 27 Nov 2026)
 
 **Hearth** is the paid tier: Hestia's domain, the hearth, in plain English.
 "Hestia" itself was checked and is crowded (an iPhone recipe app in Food &
 Drink and an AI planner already use it). Check UK trademarks and both
 stores before launch.
 
-**£2.99 a month or £24.99 a year, per household. 14-day Hearth trial.**
+**£3.99 a month or £34.99 a year, per household. 14-day Hearth trial.**
+
+Why (27 Nov 2026): £2.99 / £24.99 priced Hearth with the list apps while it
+does what ReciMe ($39.99) and Plan to Eat ($49) do. At £2.99 a household
+brings in about £29 a year; at £3.99 / £34.99 about £40. In the forecast's
+Realistic case that moves Home's 2031 profit from about £3,800 to £5,800,
+and £3.99 needs only ~75% of the payers to earn the same. No price fixes
+the Low case: that is reach, not price.
+
+- **Founder price (decided 29 Nov 2026):** £29.99 a year, kept while the
+  subscription stays active, for the first users. Rewards early users
+  without fixing the price low for everyone. Opening and closing dates
+  still to decide.
+- **Alongside bundle (later):** Move and Home together for about £9.99 a
+  month (Move alone is £7.99).
 
 Graeme, 26 Nov 2026: Free was "insanely easy" and gave no reason to pay.
-Free now shows what the app does; Hearth does it for you.
+Free helps with today; Hearth helps with the bigger picture: the whole
+week, the year ahead, and everyone in the house (29 Nov 2026).
 
 | | Free | Hearth |
 |---|---|---|
@@ -79,6 +115,7 @@ Free now shows what the app does; Hearth does it for you.
 | Your recipes | Up to 10 | Unlimited |
 | Import | 3 a month, link or caption | Unlimited, plus AI import (Instagram, TikTok, photos, cookbook pages; fair use ~100 a month) |
 | Community library | 10 recipes this month | Full library |
+| Upkeep | Today's jobs, fitted to energy and time; Do it with me | Seasonal jobs over Saturdays; an even week with lighter days; jobs shared; cleaning supplies to your list; jobs linked to your cooking |
 | Nutrition | Calories per serving | Full macros, daily %, per person |
 | Household | One phone | The whole family, synced |
 | Cook mode | ✓ | ✓ |
@@ -90,13 +127,19 @@ out (principle 9). Charging for being usable is what costs trust and stars.
 
 **AI is used for one thing only: importing recipes** (Phase 17). Week
 Shaper is rules and filters, no AI (Graeme, 26 Nov 2026: "an unnecessary
-use of AI"). That keeps Hearth's running cost to the import fair use.
+use of AI"). That keeps Hearth's running cost to the import fair use
+(Claude Haiku: about 0.1p per photo import; 10–20p a month for a heavy user).
 
-**Store maths.** Google Play and the App Store take 15% on subscriptions
-for small developers in their reduced-fee programmes. Inside a store app,
+**Store maths.** UK store prices include 20% VAT, which Apple and Google
+keep and pay to HMRC (a sixth of the price). They then take 15% of what is
+left on subscriptions for small developers in their reduced-fee programmes,
+so a £3.99 store subscription leaves about £2.83. Inside a store app,
 digital features generally have to be sold through the store's own billing;
 selling on the website as well is allowed in more places than before but
 varies by country and store. Decide per store at submission.
+
+**Forecast.** The Alongside 5-year forecast Sheet has Home Low, Realistic
+and Good sheets beside Move's, Home's extra costs, and a combined Summary.
 
 ## Getting onto Google Play and the App Store
 
