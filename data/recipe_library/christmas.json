@@ -1691,6 +1691,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a kettle",
+    "a small cup",
+    "a wide pan or casserole with a lid (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a wooden spoon",
+    "four warm bowls"
+   ],
    "method_note": "Add the fish at the end and let it poach gently, so it stays in large pieces.",
    "course": "main",
    "ingredients": [
@@ -1702,7 +1714,8 @@
     {
      "ref": "water",
      "quantity": 500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot from the kettle"
     },
     {
      "ref": "olive-oil",
@@ -1712,12 +1725,14 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "smoked-paprika",
@@ -1742,7 +1757,8 @@
     {
      "ref": "hake-fillet",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "in 5 cm chunks"
     },
     {
      "ref": "king-prawns-raw",
@@ -1757,47 +1773,91 @@
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Soak {{ing:saffron}} in 3 tbsp of hot water from the kettle."
+     "step_group": "Get ready",
+     "instruction": "Boil the kettle. Soak {{ing:saffron}} in 3 tbsp of the hot water in a cup.",
+     "about_min": 1,
+     "note": "It soaks while you chop. The water turns deep orange."
     },
     {
-     "instruction": "Put a wide pan on a medium heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}.",
+     "about_min": 3,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Slice {{ing:garlic-clove}}. Add with {{ing:smoked-paprika}}. Stir 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:hake-fillet}} into large chunks, about 5 cm. Keep them cold.",
+     "about_min": 3
     },
     {
-     "instruction": "Pour in {{ing:wine-white}}. Bubble 2 minutes.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-parsley}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, the saffron and {{ing:water}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:wine-white}}. Measure {{ing:water}} into a jug.",
+     "about_min": 1
     },
     {
-     "instruction": "Crumble in {{ing:stock-cube}}. Simmer 15 minutes.",
-     "duration_min": 15
+     "step_group": "The base",
+     "instruction": "On a medium heat, fry the onion in {{ing:olive-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Soft, see-through and lightly golden.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Cut {{ing:hake-fillet}} into large chunks. Lay them in the sauce."
+     "step_group": "The base",
+     "instruction": "Add the garlic and {{ing:smoked-paprika}}. Stir for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells smoky and sweet, garlic still pale. Burnt paprika tastes bitter."
     },
     {
-     "instruction": "Add {{ing:king-prawns-raw}} and {{ing:mussels-cooked}}. Cover."
+     "step_group": "The base",
+     "instruction": "Pour in the wine. Let it bubble for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Reduced by about a third, with no sharp smell of alcohol left."
     },
     {
-     "instruction": "Cook 5 minutes, until the prawns are pink and the fish flakes.",
-     "duration_min": 5
+     "step_group": "The sauce",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, the saffron with its water, and the hot water.",
+     "about_min": 1
     },
     {
-     "instruction": "Scatter chopped {{ing:fresh-parsley}}. Serve with crusty bread."
+     "step_group": "The sauce",
+     "instruction": "Crumble in {{ing:stock-cube}}. Simmer on a medium-low heat for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "A little thicker, glossy and orange-red.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the hake in the sauce. Add {{ing:king-prawns-raw}} and {{ing:mussels-cooked}}. Cover.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "On a low heat, cook for 5 minutes, until the prawns are pink and the fish flakes.",
+     "duration_min": 5,
+     "how": "Do not stir. Tilt the pan gently instead, so the fish stays in large pieces.",
+     "look_for": "Fish white all through and flaking when pressed, prawns pink, mussels hot.",
+     "note": "Add the fish at the end and let it poach gently, so it stays in large pieces."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the parsley. Serve with crusty bread.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -4626,6 +4686,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 22,
+   "equipment": [
+    "a large saucepan (at least 3 litres)",
+    "a sharp knife and chopping board",
+    "a wooden spoon",
+    "a small cup",
+    "a ladle",
+    "eight heatproof glasses"
+   ],
    "method_note": "Keep it hot, never boiling. Boiling drives off the alcohol and turns the spices bitter.",
    "ingredients": [
     {
@@ -4636,7 +4707,8 @@
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced into rounds"
     },
     {
      "ref": "sugar-demerara",
@@ -4666,29 +4738,58 @@
     {
      "ref": "spirit-40",
      "quantity": 100,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "brandy"
     }
    ],
    "steps": [
     {
-     "instruction": "Pour {{ing:wine-red}} into a large pan."
+     "step_group": "Get ready",
+     "instruction": "Get out a large saucepan, a knife, a board, a spoon, a ladle and eight heatproof glasses.",
+     "about_min": 1
     },
     {
-     "instruction": "Slice {{ing:orange}}. Add with {{ing:sugar-demerara}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:orange}} into thin rounds.",
+     "about_min": 2,
+     "look_for": "Slices about 5 mm thick. Thinner ones break up in the pan."
     },
     {
-     "instruction": "Add {{ing:cinnamon-stick}}, {{ing:cloves}}, {{ing:star-anise}} and {{ing:nutmeg}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:spirit-40}} into a small cup and set it aside for the end.",
+     "about_min": 1,
+     "note": "The brandy goes in last so the heat does not drive it off."
     },
     {
-     "instruction": "Warm on a low heat, stirring, until the sugar dissolves."
+     "step_group": "Warm",
+     "instruction": "Pour {{ing:wine-red}} into the pan. Add the orange and {{ing:sugar-demerara}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Keep it steaming gently for 15 minutes.",
-     "note": "Small wisps of steam, no bubbles.",
-     "duration_min": 15
+     "step_group": "Warm",
+     "instruction": "Add {{ing:cinnamon-stick}}, {{ing:cloves}}, {{ing:star-anise}} and {{ing:nutmeg}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in {{ing:spirit-40}} (brandy). Ladle into heatproof glasses."
+     "step_group": "Warm",
+     "instruction": "On a low heat, stir for 5 minutes, until the sugar dissolves.",
+     "duration_min": 5,
+     "how": "Stir slowly and scrape the bottom of the pan, where the sugar settles.",
+     "look_for": "No gritty crunch under the spoon and the first wisps of steam. Bubbles at the edge mean it is too hot: turn it down."
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "Keep it steaming gently on the lowest heat for 15 minutes.",
+     "duration_min": 15,
+     "how": "Half-cover with a lid. It holds happily on the lowest heat for an hour.",
+     "look_for": "Small wisps of steam, no bubbles, smelling of orange and clove.",
+     "note": "Keep it hot, never boiling. Boiling drives off the alcohol and turns the spices bitter."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir in the brandy. Ladle into the glasses, about 2 minutes.",
+     "about_min": 2,
+     "how": "Leave the cloves and star anise behind in the pan as you ladle; a slice of orange in each glass looks lovely."
     }
    ],
    "swaps": [
@@ -5274,6 +5375,16 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 15,
+   "equipment": [
+    "a medium saucepan",
+    "a vegetable peeler",
+    "a whisk",
+    "a mixing bowl",
+    "four mugs"
+   ],
    "method_note": "Real chocolate, melted in, makes it rich enough to be pudding.",
    "ingredients": [
     {
@@ -5284,12 +5395,14 @@
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zest only, in 4 wide strips"
     },
     {
      "ref": "dark-chocolate",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into squares"
     },
     {
      "ref": "maple-syrup",
@@ -5304,25 +5417,67 @@
     {
      "ref": "double-cream",
      "quantity": 100,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "cold"
     }
    ],
    "steps": [
     {
-     "instruction": "Warm {{ing:milk-whole}} in a pan with strips of zest from {{ing:orange}}."
+     "step_group": "Get ready",
+     "instruction": "Get out a saucepan, a peeler, a whisk, a mixing bowl and four mugs.",
+     "about_min": 1
     },
     {
-     "instruction": "Bring almost to the boil. Take off the heat. Leave 5 minutes.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Peel 4 wide strips of zest from {{ing:orange}}.",
+     "about_min": 1,
+     "how": "Press lightly so the peeler takes only the orange skin.",
+     "look_for": "Very little white on the back of each strip. The white pith tastes bitter."
     },
     {
-     "instruction": "Lift out the zest. Break in {{ing:dark-chocolate}}. Whisk until melted."
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:dark-chocolate}} into squares.",
+     "about_min": 1
     },
     {
-     "instruction": "Whisk in {{ing:maple-syrup}} and {{ing:cinnamon-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Pour {{ing:double-cream}} into the bowl, ready to whip later.",
+     "about_min": 1
     },
     {
-     "instruction": "Whip {{ing:double-cream}} lightly. Spoon onto each mug."
+     "step_group": "Infuse",
+     "instruction": "On a medium heat, warm {{ing:milk-whole}} with the zest for 5 minutes, until steaming.",
+     "duration_min": 5,
+     "how": "Stir now and then so the milk does not catch on the bottom of the pan.",
+     "look_for": "Steam rising and tiny bubbles round the edge. If the milk starts to climb the pan, lift it off the heat at once."
+    },
+    {
+     "step_group": "Infuse",
+     "instruction": "Take the pan off the heat. Leave the zest in for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The milk smells clearly of orange."
+    },
+    {
+     "step_group": "Chocolate",
+     "instruction": "Lift out the zest. Whisk in the chocolate for about 2 minutes, until melted.",
+     "about_min": 2,
+     "look_for": "Smooth and glossy, with no flecks of chocolate left. If it has cooled too much, warm it on a low heat for a minute."
+    },
+    {
+     "step_group": "Chocolate",
+     "instruction": "Whisk in {{ing:maple-syrup}} and {{ing:cinnamon-ground}}, about 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Whisk the cream for about 2 minutes, until it holds soft folds.",
+     "about_min": 2,
+     "look_for": "Thick enough to sit on a spoon but still soft and floppy. Stiff, grainy cream has gone too far."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour the hot chocolate into the mugs. Spoon the cream on top.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -5345,22 +5500,33 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 0,
+   "equipment": [
+    "four tall glasses",
+    "a sharp knife and chopping board",
+    "a teaspoon"
+   ],
    "method_note": "Sharp, spicy and festive red. No alcohol.",
    "ingredients": [
     {
      "ref": "pomegranate-juice",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 4 wedges"
     },
     {
      "ref": "ginger-beer",
      "quantity": 600,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "pomegranate-seeds",
@@ -5370,24 +5536,48 @@
     {
      "ref": "fresh-mint",
      "quantity": 5,
-     "unit": "g"
+     "unit": "g",
+     "prep": "4 small sprigs"
     }
    ],
    "steps": [
     {
-     "instruction": "Fill four glasses with ice."
+     "step_group": "Get ready",
+     "instruction": "Get out four tall glasses, a knife, a board and a teaspoon.",
+     "about_min": 1
     },
     {
-     "instruction": "Pour 75 ml of {{ing:pomegranate-juice}} into each."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lime}} into 4 wedges.",
+     "about_min": 1
     },
     {
-     "instruction": "Squeeze in a wedge of {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Fill the four glasses with ice.",
+     "about_min": 1
     },
     {
-     "instruction": "Top up with {{ing:ginger-beer}}."
+     "step_group": "Mix",
+     "instruction": "Divide {{ing:pomegranate-juice}} between the glasses.",
+     "about_min": 1
     },
     {
-     "instruction": "Spoon in {{ing:pomegranate-seeds}}. Add a sprig of {{ing:fresh-mint}}."
+     "step_group": "Mix",
+     "instruction": "Squeeze a lime wedge into each glass. Drop it in.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Top up slowly with {{ing:ginger-beer}}.",
+     "about_min": 1,
+     "how": "Tilt the glass and pour down the side so it keeps its fizz.",
+     "look_for": "Deep red at the bottom fading to pale gold on top."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon in {{ing:pomegranate-seeds}}. Add a sprig of {{ing:fresh-mint}} to each.",
+     "about_min": 1,
+     "how": "Clap the mint between your palms first to wake up its smell."
     }
    ]
   },
@@ -9579,6 +9769,20 @@
    "default_slot": "dinner",
    "default_serves": 6,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 55,
+   "equipment": [
+    "a large frying pan",
+    "a sieve",
+    "a mixing bowl",
+    "a fine grater",
+    "a sharp knife and chopping board",
+    "a large baking tray lined with baking paper",
+    "a pastry brush",
+    "a cup and fork",
+    "a teaspoon"
+   ],
    "method_note": "Assemble the night before and keep it chilled. Bake on the day.",
    "course": "main",
    "ingredients": [
@@ -9595,12 +9799,14 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested"
     },
     {
      "ref": "fresh-dill",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chopped"
     },
     {
      "ref": "nutmeg",
@@ -9610,48 +9816,101 @@
     {
      "ref": "puff-pastry",
      "quantity": 640,
-     "unit": "g"
+     "unit": "g",
+     "prep": "2 ready-rolled sheets, chilled"
     },
     {
      "ref": "salmon-fillet",
      "quantity": 800,
-     "unit": "g"
+     "unit": "g",
+     "prep": "one piece, skinned, pin bones out"
     },
     {
      "ref": "egg-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     }
    ],
    "steps": [
     {
-     "instruction": "Wilt {{ing:spinach}} in a dry pan. Squeeze out every drop of water. Chop."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Line a large baking tray with baking paper.",
+     "about_min": 2
     },
     {
-     "instruction": "Mix with {{ing:creme-fraiche}}, the zest of {{ing:lemon}}, {{ing:fresh-dill}} and {{ing:nutmeg}}. Season."
+     "step_group": "Get ready",
+     "instruction": "Zest {{ing:lemon}}. Chop {{ing:fresh-dill}}. Measure out {{ing:nutmeg}}.",
+     "about_min": 3
     },
     {
-     "instruction": "Heat the oven to 200C. Lay one sheet of {{ing:puff-pastry}} on a lined tray."
+     "step_group": "Get ready",
+     "instruction": "Skin {{ing:salmon-fillet}} if needed. Pat dry and check for bones.",
+     "about_min": 4,
+     "how": "Run a fingertip along the flesh. Pull out any bones you feel with tweezers."
     },
     {
-     "instruction": "Lay {{ing:salmon-fillet}} on it. Spread the spinach mix over the top."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in a cup with a fork.",
+     "about_min": 1
     },
     {
-     "instruction": "Beat {{ing:egg-medium}}. Brush the pastry edge."
+     "step_group": "The filling",
+     "instruction": "Wilt {{ing:spinach}} in the dry frying pan on a medium heat for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Collapsed and dark green."
     },
     {
-     "instruction": "Cover with the second sheet. Press to seal. Trim."
+     "step_group": "The filling",
+     "instruction": "Tip into the sieve and cool for 5 minutes. Squeeze out every drop of water.",
+     "duration_min": 5,
+     "how": "Press it hard with a spoon, or squeeze it in a clean tea towel.",
+     "look_for": "A tight, dry ball. Wet spinach makes a soggy base."
     },
     {
-     "instruction": "Brush with egg. Score a fish-scale pattern with a teaspoon edge."
+     "step_group": "The filling",
+     "instruction": "Chop the spinach. Mix with {{ing:creme-fraiche}}, the zest, dill and nutmeg. Season.",
+     "about_min": 3
     },
     {
-     "instruction": "Bake 35 minutes, until deep golden.",
-     "duration_min": 35
+     "step_group": "Build",
+     "instruction": "Lay one sheet of {{ing:puff-pastry}} on the tray. Lay the salmon in the middle.",
+     "about_min": 2
     },
     {
-     "instruction": "Rest 5 minutes before slicing.",
-     "duration_min": 5
+     "step_group": "Build",
+     "instruction": "Spread the spinach mix over the top of the salmon.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Brush the pastry edge with egg. Lay over the second sheet and press to seal.",
+     "about_min": 3,
+     "how": "Smooth the top sheet down round the fish to push out air pockets."
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Trim to leave a 2 cm border. Crimp the edge with a fork.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Brush with egg. Mark fish scales with the edge of a teaspoon, about 3 minutes.",
+     "about_min": 3,
+     "how": "Press the tip of the spoon in at an angle, in overlapping rows. Mark the pastry, do not cut through it."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 35 minutes, until deep golden.",
+     "duration_min": 35,
+     "look_for": "Puffed and deep golden, sides included. Pale pastry underneath needs a few minutes more.",
+     "note": "It can be assembled the night before and kept chilled. Bake on the day."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 5 minutes before slicing.",
+     "duration_min": 5,
+     "look_for": "Slices cleanly with a serrated knife, with the filling holding in place and the salmon flaking."
     }
    ],
    "swaps": [
@@ -18829,6 +19088,19 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 50,
+   "equipment": [
+    "a kettle",
+    "a large, heavy casserole or stockpot (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a vegetable peeler",
+    "a small bowl and spoon",
+    "a toaster or grill",
+    "a ladle",
+    "six warm bowls"
+   ],
    "method_note": "A celebration fish stew from Marseille. The rouille is a garlic and saffron mayonnaise.",
    "course": "main",
    "ingredients": [
@@ -18840,17 +19112,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "fennel-bulb",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and thinly sliced"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "1 crushed, the rest thinly sliced"
     },
     {
      "ref": "saffron",
@@ -18860,7 +19135,8 @@
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "one wide strip of peel"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -18875,17 +19151,20 @@
     {
      "ref": "water",
      "quantity": 1200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "boiling"
     },
     {
      "ref": "monkfish",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed, in 4 cm chunks"
     },
     {
      "ref": "sea-bream",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "filleted, in 4 cm chunks"
     },
     {
      "ref": "king-prawns-raw",
@@ -18905,36 +19184,101 @@
     {
      "ref": "sourdough",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "slices"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat {{ing:olive-oil}}. Fry sliced {{ing:onion-medium}} and {{ing:fennel-bulb}} 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Boil a kettle. Get out a large casserole, a peeler and a small bowl.",
+     "about_min": 1
     },
     {
-     "instruction": "Add 3 sliced {{ing:garlic-clove}}, most of the {{ing:saffron}} and a strip of {{ing:orange}} peel."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:onion-medium}}. Halve, core and thinly slice {{ing:fennel-bulb}}.",
+     "about_min": 5,
+     "look_for": "Slices about 3 mm thick, so they soften evenly."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, {{ing:water}} and {{ing:stock-cube}}. Simmer 25 minutes.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Crush one of {{ing:garlic-clove}} into the small bowl. Thinly slice the rest.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cut {{ing:monkfish}} and {{ing:sea-bream}} into chunks. Add. Simmer 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Peel one wide strip of peel from {{ing:orange}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:king-prawns-raw}} and {{ing:mussels-cooked}}. Cook 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Set out {{ing:saffron}}. Put a small pinch of it in the small bowl for the rouille.",
+     "about_min": 1
     },
     {
-     "instruction": "Mix {{ing:mayonnaise}} with the last garlic clove, crushed, and the rest of the saffron.",
-     "step_group": "Rouille"
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:monkfish}} and {{ing:sea-bream}} into 4 cm chunks. Keep them cold.",
+     "about_min": 8,
+     "how": "Peel off any grey membrane from the monkfish. Run a finger along the bream to find pin bones and pull them out.",
+     "look_for": "Large, even pieces. Small ones fall apart in the stew."
     },
     {
-     "instruction": "Toast {{ing:sourdough}}. Spread with rouille. Float on the stew.",
-     "step_group": "To serve"
+     "step_group": "The base",
+     "instruction": "On a medium heat, soften the onion and fennel in {{ing:olive-oil}} for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Soft, see-through and barely golden. Dark edges mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the sliced garlic, the rest of the saffron and the orange peel. Stir for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The garlic smells sweet and the oil turns orange-gold."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:water}}. Crumble in {{ing:stock-cube}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Bring to the boil, then simmer on a low heat for 25 minutes.",
+     "duration_min": 25,
+     "look_for": "Rich orange-red, a little reduced, smelling of fennel and orange.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Rouille",
+     "instruction": "Mix {{ing:mayonnaise}} into the crushed garlic and saffron, about 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pale orange and speckled. The colour deepens as it stands.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Add the fish chunks. Simmer gently for 4 minutes without stirring.",
+     "duration_min": 4,
+     "how": "Push the pieces under the liquid with the spoon. Stirring breaks them up.",
+     "look_for": "Turning white at the edges but still holding their shape."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Add {{ing:king-prawns-raw}} and {{ing:mussels-cooked}}. Simmer for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Prawns pink all over, fish white and flaking when pressed, mussels hot through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Toast {{ing:sourdough}} in a toaster or under a hot grill for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Crisp right through and golden. It needs to hold up in the broth."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle the stew into bowls. Spread the toast with rouille and float one on each.",
+     "about_min": 3,
+     "how": "Fish out the orange peel as you ladle."
     }
    ],
    "swaps": [
@@ -18956,13 +19300,30 @@
    "default_slot": "dinner",
    "default_serves": 8,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 30,
+   "cook_minutes": 105,
+   "equipment": [
+    "a medium saucepan with a lid",
+    "a small saucepan",
+    "a large frying pan",
+    "a sieve",
+    "a large bowl",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a large baking tray lined with baking paper",
+    "a pastry brush",
+    "a cup and fork",
+    "a serrated knife"
+   ],
    "method_note": "A Russian centrepiece: salmon, rice, egg and dill inside golden pastry.",
    "course": "main",
    "ingredients": [
     {
      "ref": "rice-basmati-dry",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "butter-block",
@@ -18972,27 +19333,32 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "mushroom-chestnut",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-dill",
      "quantity": 60,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chopped"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested"
     },
     {
      "ref": "egg-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "3 hard-boiled, 1 beaten"
     },
     {
      "ref": "spinach",
@@ -19002,45 +19368,136 @@
     {
      "ref": "puff-pastry",
      "quantity": 640,
-     "unit": "g"
+     "unit": "g",
+     "prep": "2 ready-rolled sheets, chilled"
     },
     {
      "ref": "salmon-fillet",
      "quantity": 800,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skinned, pin bones out"
     }
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}}. Cool.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Get out two saucepans, a frying pan, a sieve, a large bowl and a lined baking tray.",
+     "about_min": 2
     },
     {
-     "instruction": "Hard-boil 3 of {{ing:egg-medium}} for 9 minutes. Cool. Quarter.",
-     "duration_min": 9
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in the sieve until the water runs clear.",
+     "about_min": 2
     },
     {
-     "instruction": "Fry chopped {{ing:onion-medium}} and {{ing:mushroom-chestnut}} in {{ing:butter-block}} 10 minutes, until dry.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}} and {{ing:mushroom-chestnut}}.",
+     "about_min": 6,
+     "look_for": "Mushroom pieces about the size of a pea, so the filling packs neatly."
     },
     {
-     "instruction": "Mix rice, mushrooms, {{ing:fresh-dill}} and lemon zest. Season."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-dill}}. Zest {{ing:lemon}}.",
+     "about_min": 3
     },
     {
-     "instruction": "Wilt {{ing:spinach}}. Squeeze dry."
+     "step_group": "Get ready",
+     "instruction": "Skin {{ing:salmon-fillet}} if needed. Pat dry and check for bones.",
+     "about_min": 4,
+     "how": "Run a fingertip along the flesh. Pull out any bones you feel with tweezers."
     },
     {
-     "instruction": "Heat the oven to 200C. Lay one sheet of {{ing:puff-pastry}} on a tray."
+     "step_group": "The filling",
+     "instruction": "In the medium pan, cook the rice in boiling salted water on a medium heat for 12 minutes.",
+     "duration_min": 12,
+     "look_for": "Tender with a slight bite in the middle.",
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Layer half the rice, the spinach, {{ing:salmon-fillet}}, eggs and the rest of the rice."
+     "step_group": "The filling",
+     "instruction": "Drain the rice. Spread it on a plate to cool for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Cool to the touch, with the grains separate. Warm rice melts the pastry."
     },
     {
-     "instruction": "Cover with the second sheet. Seal. Brush with the last egg, beaten."
+     "step_group": "The filling",
+     "instruction": "In the small pan, boil 3 of {{ing:egg-medium}} on a medium heat for 9 minutes.",
+     "duration_min": 9,
+     "how": "Lower them into water that is already boiling. Keep the last egg back for glazing.",
+     "look_for": "Firm yolks right through.",
+     "while_waiting": true
     },
     {
-     "instruction": "Bake 40 minutes, until deep golden. Rest 10 minutes.",
-     "duration_min": 50
+     "step_group": "The filling",
+     "instruction": "Cool the eggs in cold water for 5 minutes. Peel and quarter them.",
+     "duration_min": 5,
+     "look_for": "Cool enough to hold, and the shells come away cleanly.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "On a medium heat, fry the onion and mushrooms in {{ing:butter-block}} for 10 minutes, until dry.",
+     "duration_min": 10,
+     "how": "Stir every minute or two. The mushrooms give off water first, then it evaporates.",
+     "look_for": "Browned, with no liquid left in the pan. Wet mushrooms make soggy pastry.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Mix the cooled rice, mushrooms, dill and lemon zest in the bowl. Season well.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Wilt {{ing:spinach}} in the dry frying pan on a medium heat for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Collapsed and dark green."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Tip the spinach into the sieve. Once cool, squeeze out all the water.",
+     "about_min": 3,
+     "how": "Press it hard with a spoon, or squeeze it in a clean tea towel.",
+     "look_for": "A tight, dry ball."
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Heat the oven to 200C. Lay one sheet of {{ing:puff-pastry}} on the tray.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Spread half the rice down the middle of the pastry, leaving a 3 cm border.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Layer the spinach, salmon, eggs and the rest of the rice on top.",
+     "about_min": 3,
+     "how": "Press each layer down gently so it holds a neat loaf shape."
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Beat the last egg. Brush the border, lay over the second sheet and press to seal.",
+     "about_min": 3,
+     "how": "Smooth out air pockets, trim the excess pastry and crimp the edges with a fork."
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Brush all over with the egg. Cut two small steam holes in the top.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 40 minutes, until deep golden.",
+     "duration_min": 40,
+     "look_for": "Puffed and deep golden-brown all over, sides included. Pale pastry is undercooked. If the top browns too fast, lay foil loosely over it."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 10 minutes. Slice thickly with a serrated knife.",
+     "duration_min": 10,
+     "look_for": "Holds together when sliced, with the salmon pale pink and flaking."
     }
    ],
    "swaps": [
@@ -19346,13 +19803,27 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 30,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a potato masher or fork",
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "a citrus juicer",
+    "a large, heavy frying pan or griddle",
+    "a tablespoon"
+   ],
    "method_note": "Sear hard, serve rare in the middle.",
    "course": "main",
    "ingredients": [
     {
      "ref": "potato-medium",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved if large, skin on"
     },
     {
      "ref": "olive-oil",
@@ -19362,61 +19833,116 @@
     {
      "ref": "tuna-steak",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, patted dry"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "capers",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained and chopped"
     },
     {
      "ref": "anchovy-fillet",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Boil {{ing:potato-medium}} 18 minutes. Crush with 2 tbsp of {{ing:olive-oil}}.",
-     "duration_min": 18
+     "step_group": "Get ready",
+     "instruction": "Put a large pan of salted water on to boil. Get out a colander and a masher.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}}, {{ing:fresh-basil}}, {{ing:capers}}, {{ing:anchovy-fillet}} and {{ing:garlic-clove}}.",
-     "step_group": "Salsa verde"
+     "step_group": "Get ready",
+     "instruction": "Wash {{ing:potato-medium}}. Halve any large ones, leaving the skins on.",
+     "about_min": 3,
+     "look_for": "Pieces about the same size, so they cook evenly."
     },
     {
-     "instruction": "Mix with 3 tbsp oil and the juice of {{ing:lemon}}.",
-     "step_group": "Salsa verde"
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}}, {{ing:fresh-basil}}, {{ing:capers}}, {{ing:anchovy-fillet}} and {{ing:garlic-clove}} together.",
+     "about_min": 6,
+     "how": "Chop the herbs first, then add the rest and keep chopping, gathering it into a pile.",
+     "look_for": "A fine, even green mix with no whole leaves. Put it in the small bowl."
     },
     {
-     "instruction": "Rub {{ing:tuna-steak}} with the last oil and salt."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Measure out {{ing:olive-oil}}.",
+     "about_min": 1,
+     "note": "2 tbsp of the oil for the potatoes, 3 for the salsa verde, the rest for the tuna."
     },
     {
-     "instruction": "Sear in a smoking pan 90 seconds a side.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:tuna-steak}} out of the fridge. Pat dry.",
+     "about_min": 1
     },
     {
-     "instruction": "Slice. Serve on the potatoes with the salsa."
+     "step_group": "Potatoes",
+     "instruction": "On a medium-high heat, boil the potatoes for 18 minutes, until tender.",
+     "duration_min": 18,
+     "look_for": "A knife slides in with no push. Splitting and falling apart means they are overdone."
+    },
+    {
+     "step_group": "Salsa verde",
+     "instruction": "Mix the chopped herbs with 3 tbsp of the oil and the lemon juice. Season.",
+     "about_min": 2,
+     "look_for": "Loose, glossy and spoonable. It should taste salty and sharp.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "Drain. Crush roughly with 2 tbsp of the oil and some salt.",
+     "about_min": 2,
+     "how": "Press each potato once or twice with the masher. You want rough chunks, not mash."
+    },
+    {
+     "step_group": "Tuna",
+     "instruction": "Rub the tuna with the last of the oil and some salt.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Tuna",
+     "instruction": "Put the frying pan on a high heat for 3 minutes, until smoking.",
+     "duration_min": 3,
+     "look_for": "The first wisps of smoke rising from the pan."
+    },
+    {
+     "step_group": "Tuna",
+     "instruction": "Sear the tuna for 90 seconds a side.",
+     "duration_min": 3,
+     "look_for": "A brown crust, a thin pale band at the edges and deep pink in the middle. Grey all the way through has gone too far."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Slice the tuna. Serve on the potatoes with the salsa verde.",
+     "about_min": 2
     }
    ],
    "swaps": [
@@ -21242,13 +21768,27 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 25,
+   "equipment": [
+    "a small saucepan",
+    "a medium saucepan",
+    "a colander",
+    "a large non-stick frying pan",
+    "a fish slice",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "four warm shallow bowls"
+   ],
    "method_note": "A Michelin-style plate made simple.",
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bass-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "skin scored"
     },
     {
      "ref": "olive-oil",
@@ -21258,7 +21798,8 @@
     {
      "ref": "shallot",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "wine-white",
@@ -21283,7 +21824,8 @@
     {
      "ref": "green-beans",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed"
     },
     {
      "ref": "butter-block",
@@ -21293,30 +21835,79 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Simmer chopped {{ing:shallot}} and {{ing:saffron}} in {{ing:wine-white}} until halved."
+     "step_group": "Get ready",
+     "instruction": "Put a medium pan of salted water on to boil. Get out a small pan and a frying pan.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:double-cream}}. Simmer 3 minutes. Add {{ing:mussels-cooked}}. Keep warm.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:shallot}}. Trim {{ing:green-beans}}.",
+     "about_min": 5
     },
     {
-     "instruction": "Boil {{ing:green-beans}} 3 minutes. Toss with {{ing:butter-block}} and lemon.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Score the skin of {{ing:sea-bass-fillet}}. Season."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bass-fillet}} dry. Score the skin 3 times. Season.",
+     "about_min": 3,
+     "how": "Shallow cuts with a sharp knife, through the skin but not deep into the flesh. It stops the fillets curling."
     },
     {
-     "instruction": "Fry skin down in {{ing:olive-oil}} 3 minutes, pressing flat. Turn for 30 seconds.",
-     "duration_min": 4
+     "step_group": "The sauce",
+     "instruction": "Put the shallot, {{ing:saffron}} and {{ing:wine-white}} in the small pan. Simmer on medium for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Liquid reduced by half and golden-orange.",
+     "technique": "reduce"
     },
     {
-     "instruction": "Spoon the mussel cream into bowls. Add the beans and fish."
+     "step_group": "The sauce",
+     "instruction": "Add {{ing:double-cream}}. Simmer for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Thick enough to coat a spoon and a deep yellow."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Stir in {{ing:mussels-cooked}}. Keep warm on the lowest heat.",
+     "about_min": 1,
+     "note": "Do not let it boil again, or the mussels turn rubbery."
+    },
+    {
+     "step_group": "Beans",
+     "instruction": "Boil the beans for 3 minutes. Drain. Toss with {{ing:butter-block}} and half the lemon juice.",
+     "duration_min": 3,
+     "look_for": "Bright green and tender with a slight snap."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "On a medium-high heat, fry the fish skin down in {{ing:olive-oil}} for 3 minutes.",
+     "duration_min": 3,
+     "how": "Press each fillet flat with the fish slice for the first 30 seconds so the skin stays in contact with the pan.",
+     "look_for": "Skin crisp and golden; the flesh has turned white most of the way up."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fish. Cook for 30 seconds more.",
+     "duration_min": 1,
+     "look_for": "White all through and flaking when pressed."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the mussel cream into bowls. Add the beans and fish, skin up.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze over the rest of the lemon juice.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -21592,23 +22183,41 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 40,
+   "equipment": [
+    "a baking tray lined with baking paper",
+    "a medium saucepan for the stock",
+    "a wide, heavy pan for the risotto",
+    "a ladle",
+    "a wooden spoon",
+    "a large frying pan",
+    "a fine grater",
+    "kitchen paper",
+    "tongs",
+    "four warm bowls"
+   ],
    "method_note": "Creamy risotto, sweet scallops seared at the last moment.",
    "course": "main",
    "ingredients": [
     {
      "ref": "stock-chicken",
      "quantity": 1000,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "butter-block",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved"
     },
     {
      "ref": "shallot",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "rice-arborio-dry",
@@ -21628,12 +22237,14 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested"
     },
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     },
     {
      "ref": "prosciutto",
@@ -21643,7 +22254,8 @@
     {
      "ref": "scallops",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -21653,29 +22265,100 @@
    ],
    "steps": [
     {
-     "instruction": "Bake {{ing:prosciutto}} at 200C 8 minutes, until crisp.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Line a baking tray with baking paper.",
+     "about_min": 1
     },
     {
-     "instruction": "Fry chopped {{ing:shallot}} in half of {{ing:butter-block}}. Stir in {{ing:rice-arborio-dry}}."
+     "step_group": "Get ready",
+     "instruction": "Pour {{ing:stock-chicken}} into the saucepan. Keep it hot on a low heat.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:wine-white}}, then hot {{ing:stock-chicken}} a ladle at a time, 18 minutes.",
-     "duration_min": 18
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:shallot}}.",
+     "about_min": 3,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:peas-frozen}}. Cook 2 minutes.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. Zest {{ing:lemon}}.",
+     "about_min": 3
     },
     {
-     "instruction": "Stir in {{ing:parmesan}}, the rest of the butter and the zest of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-block}} in half. Measure {{ing:wine-white}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Sear {{ing:scallops}} in very hot {{ing:olive-oil}} 90 seconds a side.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:scallops}} dry on kitchen paper. Keep them in the fridge.",
+     "about_min": 2,
+     "how": "Pull off the small tough muscle on the side of any that have one.",
+     "look_for": "Dry surfaces. Wet scallops steam instead of browning."
     },
     {
-     "instruction": "Serve on the risotto with shards of prosciutto."
+     "step_group": "Prosciutto",
+     "instruction": "Lay {{ing:prosciutto}} on the tray. Bake at 200C for 8 minutes, until crisp.",
+     "duration_min": 8,
+     "look_for": "Darker red and rippled. It crisps more as it cools. Black edges mean it has burnt."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "On a medium-low heat, soften the shallot in half the butter for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Soft and see-through, not browned.",
+     "technique": "sweat-onions",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Stir in {{ing:rice-arborio-dry}} for 2 minutes, until glassy at the edges.",
+     "duration_min": 2,
+     "look_for": "Shiny grains, see-through at the edges with a white dot in the middle."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Pour in the wine. Stir for 1 minute, until absorbed.",
+     "duration_min": 1,
+     "look_for": "No liquid sloshing round the pan and no sharp smell of alcohol."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "On a medium heat, add the hot stock a ladle at a time, stirring, for 18 minutes.",
+     "duration_min": 18,
+     "how": "Add the next ladle when the last is almost absorbed. Stir often; it releases the starch that makes it creamy.",
+     "look_for": "Rice tender with a slight bite in the middle, loose enough to flow slowly across the pan."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Stir in {{ing:peas-frozen}}. Cook for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Peas bright green and hot through."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Off the heat, stir in the parmesan, the rest of the butter and the lemon zest. Cover.",
+     "about_min": 1,
+     "look_for": "Glossy and oozy. If it has stiffened, loosen with a splash of stock."
+    },
+    {
+     "step_group": "Scallops",
+     "instruction": "Put the frying pan on a high heat with {{ing:olive-oil}} for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and gives off the first wisp of smoke."
+    },
+    {
+     "step_group": "Scallops",
+     "instruction": "Sear the scallops for 90 seconds a side.",
+     "duration_min": 3,
+     "how": "Lay them in clockwise and leave them be. Turn them over in the same order.",
+     "look_for": "A deep golden crust, springy to the touch, still a little see-through in the centre. Firm and rubbery has gone too far."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the risotto into bowls. Top with the scallops and broken prosciutto.",
+     "about_min": 2
     }
    ],
    "swaps": [
@@ -26024,12 +26707,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 0,
+   "equipment": [
+    "four wine glasses",
+    "a jigger or measuring spoons",
+    "a sharp knife and chopping board",
+    "a long spoon"
+   ],
    "method_note": "Bittersweet, ruby red and festive.",
    "ingredients": [
     {
      "ref": "pomegranate-juice",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "orange-liqueur",
@@ -26039,12 +26732,14 @@
     {
      "ref": "sparkling-wine",
      "quantity": 400,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "4 thin slices"
     },
     {
      "ref": "pomegranate-seeds",
@@ -26054,16 +26749,37 @@
    ],
    "steps": [
     {
-     "instruction": "Fill four wine glasses with ice."
+     "step_group": "Get ready",
+     "instruction": "Get out four wine glasses, a jigger, a long spoon, a knife and a board.",
+     "about_min": 1
     },
     {
-     "instruction": "Add 50 ml of {{ing:pomegranate-juice}} and 15 ml of {{ing:orange-liqueur}} to each."
+     "step_group": "Get ready",
+     "instruction": "Cut 4 thin slices from {{ing:orange}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Top up with {{ing:sparkling-wine}}."
+     "step_group": "Get ready",
+     "instruction": "Fill the glasses with ice.",
+     "about_min": 1
     },
     {
-     "instruction": "Add a slice of {{ing:orange}} and a few {{ing:pomegranate-seeds}}."
+     "step_group": "Mix",
+     "instruction": "Divide {{ing:pomegranate-juice}} and {{ing:orange-liqueur}} between the glasses.",
+     "about_min": 1,
+     "how": "A quarter of each in each glass. The jigger keeps them even."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Top up slowly with {{ing:sparkling-wine}}. Stir once.",
+     "about_min": 1,
+     "how": "Pour down the side of the tilted glass so it keeps its bubbles.",
+     "look_for": "Ruby red with a fine fizz on top."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Add an orange slice and a few {{ing:pomegranate-seeds}} to each glass.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -26351,22 +27067,37 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "equipment": [
+    "two martini or coupe glasses",
+    "a cocktail shaker (or a jar with a tight lid)",
+    "a small strainer",
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "a citrus juicer",
+    "two shot glasses"
+   ],
    "method_note": "Tropical and glamorous, with a shot of fizz on the side.",
    "ingredients": [
     {
      "ref": "passion-fruit",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "spirit-40",
      "quantity": 80,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "vanilla vodka"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sugar-caster",
@@ -26376,21 +27107,49 @@
     {
      "ref": "sparkling-wine",
      "quantity": 100,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Scoop out {{ing:passion-fruit}}, keeping two halves to float."
+     "step_group": "Get ready",
+     "instruction": "Put two martini glasses in the freezer to chill while you prepare.",
+     "about_min": 1
     },
     {
-     "instruction": "Shake the pulp, {{ing:spirit-40}} (vanilla vodka), lime juice and {{ing:sugar-caster}} with ice."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:passion-fruit}}. Scoop four halves into the shaker; keep two halves for the top.",
+     "about_min": 2,
+     "how": "Scrape round the inside of each shell with a teaspoon.",
+     "look_for": "Pulp and seeds in the shaker; two full halves set aside to float."
     },
     {
-     "instruction": "Strain into two chilled glasses. Float a passion fruit half on each."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Serve {{ing:sparkling-wine}} in a shot glass alongside."
+     "step_group": "Shake",
+     "instruction": "Add {{ing:spirit-40}}, the lime juice and {{ing:sugar-caster}} to the shaker.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Shake",
+     "instruction": "Fill the shaker with ice. Shake hard for 20 seconds.",
+     "about_min": 1,
+     "look_for": "The outside of the shaker is frosty and almost too cold to hold."
+    },
+    {
+     "step_group": "Shake",
+     "instruction": "Strain into the cold glasses. Float a passion fruit half on each.",
+     "about_min": 1,
+     "how": "Pour through the small strainer to catch ice shards. Push some seeds through with a spoon if you like them."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour {{ing:sparkling-wine}} into the two shot glasses to serve alongside.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -28497,6 +29256,15 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 0,
+   "equipment": [
+    "two short tumblers",
+    "a jigger or measuring spoons",
+    "a long spoon",
+    "a sharp knife and chopping board"
+   ],
    "method_note": "The \"mistaken\" negroni: sparkling wine in place of gin. Lighter and festive.",
    "ingredients": [
     {
@@ -28512,26 +29280,50 @@
     {
      "ref": "sparkling-wine",
      "quantity": 100,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "two thin slices"
     }
    ],
    "steps": [
     {
-     "instruction": "Fill two glasses with ice."
+     "step_group": "Get ready",
+     "instruction": "Get out two tumblers, a jigger, a long spoon, a knife and a board.",
+     "about_min": 1,
+     "note": "Have the sparkling wine in the fridge well ahead."
     },
     {
-     "instruction": "Pour in {{ing:vermouth}} and {{ing:bitter-aperitivo}}. Stir."
+     "step_group": "Get ready",
+     "instruction": "Cut two thin slices from {{ing:orange}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Top with {{ing:sparkling-wine}}."
+     "step_group": "Get ready",
+     "instruction": "Fill the two glasses with ice.",
+     "about_min": 1,
+     "how": "Fill them right up. Plenty of ice melts more slowly than a little."
     },
     {
-     "instruction": "Add a slice of {{ing:orange}}."
+     "step_group": "Mix",
+     "instruction": "Divide {{ing:vermouth}} and {{ing:bitter-aperitivo}} between the glasses. Stir for 20 seconds.",
+     "about_min": 1,
+     "look_for": "The glass feels cold on the outside and the drink is an even, deep red."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Top up each glass slowly with half of {{ing:sparkling-wine}}.",
+     "about_min": 1,
+     "how": "Pour down the side of the glass or over the back of the spoon so it keeps its bubbles. One gentle lift with the spoon, no more stirring."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tuck an orange slice into each glass. Serve straight away.",
+     "about_min": 1
     }
    ]
   },
@@ -29722,12 +30514,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 5,
+   "wait_minutes": 20,
+   "equipment": [
+    "a small saucepan",
+    "a citrus juicer",
+    "a jug",
+    "a small sieve",
+    "four tall glasses"
+   ],
    "method_note": "Bitter-sweet and herbal: a grown-up soft drink.",
    "ingredients": [
     {
      "ref": "grapefruit",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sugar-caster",
@@ -29737,27 +30541,60 @@
     {
      "ref": "fresh-rosemary",
      "quantity": 3,
-     "unit": "g"
+     "unit": "g",
+     "prep": "whole sprigs"
     },
     {
      "ref": "sparkling-water",
      "quantity": 600,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Simmer {{ing:sugar-caster}}, {{ing:fresh-rosemary}} and 80 ml water 3 minutes. Cool.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Get out a small saucepan, a juicer, a jug, a small sieve and four tall glasses.",
+     "about_min": 1
     },
     {
-     "instruction": "Squeeze {{ing:grapefruit}}."
+     "step_group": "Get ready",
+     "instruction": "Halve and juice {{ing:grapefruit}} into the jug.",
+     "about_min": 3,
+     "how": "Press and twist each half firmly. Pick out any pips."
     },
     {
-     "instruction": "Mix the juice and syrup. Pour over ice."
+     "step_group": "Rosemary syrup",
+     "instruction": "Put {{ing:sugar-caster}}, {{ing:fresh-rosemary}} and 80 ml water in the pan.",
+     "about_min": 1
     },
     {
-     "instruction": "Top with {{ing:sparkling-water}}."
+     "step_group": "Rosemary syrup",
+     "instruction": "On a medium heat, simmer for 3 minutes, until the sugar dissolves.",
+     "duration_min": 3,
+     "look_for": "A clear syrup with small bubbles, smelling of pine. If it starts to turn golden it is beginning to caramelise: take it off."
+    },
+    {
+     "step_group": "Rosemary syrup",
+     "instruction": "Leave the syrup to cool for 20 minutes, rosemary still in.",
+     "duration_min": 20,
+     "look_for": "Cool to the touch and smelling strongly of rosemary."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Sieve the syrup into the grapefruit juice. Stir.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fill the glasses with ice. Divide the grapefruit mix between them.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up with {{ing:sparkling-water}}. Give one gentle stir.",
+     "about_min": 1,
+     "note": "A sprig of the rosemary from the sieve looks good in each glass."
     }
    ]
   },
@@ -30036,27 +30873,40 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 0,
+   "equipment": [
+    "a large jug",
+    "a wooden spoon",
+    "a citrus juicer",
+    "four glasses"
+   ],
    "method_note": "Tart, ruby and refreshing.",
    "ingredients": [
     {
      "ref": "pomegranate-juice",
      "quantity": 400,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "sparkling-water",
      "quantity": 400,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "pomegranate-seeds",
@@ -30066,13 +30916,36 @@
    ],
    "steps": [
     {
-     "instruction": "Bruise {{ing:fresh-mint}} in a jug."
+     "step_group": "Get ready",
+     "instruction": "Get out a large jug, a wooden spoon, a juicer and four glasses.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:pomegranate-juice}}, the juice of {{ing:lime}} and ice."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Top with {{ing:sparkling-water}}. Add {{ing:pomegranate-seeds}}."
+     "step_group": "Mix",
+     "instruction": "Put {{ing:fresh-mint}} in the jug. Bruise it with the spoon for 30 seconds.",
+     "about_min": 1,
+     "how": "Press and twist gently with the end of the spoon. You want to crush the leaves, not shred them.",
+     "look_for": "Leaves darkened and smelling strongly of mint. Torn green shreds have gone too far and can taste bitter."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Add {{ing:pomegranate-juice}}, the lime juice and two handfuls of ice. Stir.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Top with {{ing:sparkling-water}}. Stir once, gently.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour into the glasses. Spoon {{ing:pomegranate-seeds}} into each.",
+     "about_min": 1
     }
    ]
   },
@@ -30826,22 +31699,37 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "a large sharp knife and chopping board",
+    "a blender",
+    "a sieve",
+    "a large punch bowl",
+    "a ladle",
+    "a citrus juicer",
+    "eight glasses"
+   ],
    "method_note": "Sunny and spicy, for a party bowl.",
    "ingredients": [
     {
      "ref": "pineapple",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cored; half chopped, half diced (1 cm)"
     },
     {
      "ref": "ginger-beer",
      "quantity": 1000,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "orange-juice",
@@ -30851,21 +31739,55 @@
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     }
    ],
    "steps": [
     {
-     "instruction": "Blend half of {{ing:pineapple}} with {{ing:orange-juice}}. Sieve."
+     "step_group": "Get ready",
+     "instruction": "Get out a large knife, a board, a blender, a sieve, a punch bowl and a ladle.",
+     "about_min": 1
     },
     {
-     "instruction": "Dice the rest of the pineapple."
+     "step_group": "Get ready",
+     "instruction": "Cut the top, base and skin off {{ing:pineapple}}. Cut out the woody core.",
+     "about_min": 5,
+     "how": "Stand it on the board and slice down the sides, following the curve. Quarter it lengthways and slice off the hard centre strip.",
+     "look_for": "Only yellow flesh left, with no brown eyes."
     },
     {
-     "instruction": "Mix in a bowl with the juice of {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop half the pineapple. Dice the other half into 1 cm pieces.",
+     "about_min": 3
     },
     {
-     "instruction": "Add ice and {{ing:ginger-beer}}. Scatter {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. Pick the leaves from {{ing:fresh-mint}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The punch",
+     "instruction": "Blend the chopped pineapple with {{ing:orange-juice}} for 1 minute, until smooth.",
+     "duration_min": 1,
+     "look_for": "Completely smooth and frothy, with no lumps of fruit."
+    },
+    {
+     "step_group": "The punch",
+     "instruction": "Pour through the sieve into the punch bowl, pressing with the ladle, about 2 minutes.",
+     "about_min": 2,
+     "look_for": "Only dry fibres left in the sieve."
+    },
+    {
+     "step_group": "The punch",
+     "instruction": "Stir in the diced pineapple and the lime juice.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Add two handfuls of ice. Pour in {{ing:ginger-beer}}. Scatter over the mint.",
+     "about_min": 1,
+     "note": "Add the ginger beer at the last minute so it stays fizzy."
     }
    ]
   },
@@ -31182,23 +32104,36 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 15,
+   "equipment": [
+    "a large steamer (or a wok with a rack and lid)",
+    "a small saucepan",
+    "a sharp knife and chopping board",
+    "a small cup",
+    "a warm serving platter"
+   ],
    "method_note": "A Cantonese finish: hot oil poured over ginger and onion at the table.",
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bass-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled, cut into fine matchsticks"
     },
     {
      "ref": "spring-onion",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shredded into thin strips"
     },
     {
      "ref": "soy-sauce",
@@ -31218,34 +32153,88 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "pak-choi",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved lengthways"
     }
    ],
    "steps": [
     {
-     "instruction": "Steam {{ing:sea-bass-fillet}} over simmering water for 6 minutes.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Get out a steamer, a small saucepan, a cup and a warm serving platter.",
+     "about_min": 1
     },
     {
-     "instruction": "Steam halved {{ing:pak-choi}} alongside for 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}}. Cut it into fine matchsticks.",
+     "about_min": 5,
+     "how": "Slice it thinly, stack the slices and cut them into thin strips.",
+     "look_for": "Strips about as thin as a matchstick."
     },
     {
-     "instruction": "Lay on a warm plate. Pour over {{ing:soy-sauce}} and {{ing:sesame-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Shred {{ing:spring-onion}} into thin strips, about 5 cm long.",
+     "about_min": 3
     },
     {
-     "instruction": "Pile shredded {{ing:ginger-fresh}} and {{ing:spring-onion}} on the fish."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:pak-choi}} lengthways. Rinse out any grit.",
+     "about_min": 2
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} until smoking. Pour over to sizzle."
+     "step_group": "Get ready",
+     "instruction": "Pick {{ing:fresh-coriander}} leaves. Mix {{ing:soy-sauce}} and {{ing:sesame-oil}} in the cup.",
+     "about_min": 2
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bass-fillet}} dry. Line everything up by the hob.",
+     "about_min": 1,
+     "note": "The finish happens fast, so have it all ready."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "On a medium-high heat, bring the water under the steamer to a simmer, about 5 minutes.",
+     "about_min": 5
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Steam the fish for 6 minutes, adding the pak choi for the last 4.",
+     "duration_min": 6,
+     "look_for": "Fish white all through and flaking when pressed. Pak choi stalks tender but still bright green."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lay the fish and pak choi on the platter. Pour over the soy mix.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pile the ginger and spring onion on top of the fish.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "On a high heat, heat {{ing:vegetable-oil}} in the small pan for 2 minutes, until smoking.",
+     "duration_min": 2,
+     "look_for": "Shimmering, with the first wisps of smoke. A shred of spring onion dropped in fizzes at once.",
+     "note": "Very hot oil: keep children and pets well away."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Carefully pour the hot oil over the ginger and spring onion.",
+     "about_min": 1,
+     "look_for": "A loud sizzle and a burst of ginger smell."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve straight away.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -32116,13 +33105,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 15,
+   "equipment": [
+    "a medium saucepan",
+    "a sieve",
+    "a small blender or food processor",
+    "a large, heavy frying pan or griddle",
+    "a sharp knife and chopping board",
+    "a citrus juicer",
+    "a tablespoon"
+   ],
    "method_note": "Rare tuna, sharp herbs and creamy beans.",
    "course": "main",
    "ingredients": [
     {
      "ref": "tuna-steak",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, patted dry"
     },
     {
      "ref": "olive-oil",
@@ -32132,51 +33134,101 @@
     {
      "ref": "cannellini-beans-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "fresh-rosemary",
      "quantity": 3,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves finely chopped"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 25,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "capers",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Warm drained {{ing:cannellini-beans-tinned}} with 2 tbsp {{ing:olive-oil}}, {{ing:garlic-clove}} and {{ing:fresh-rosemary}} for 5 minutes.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:tuna-steak}} out of the fridge. Pat dry.",
+     "about_min": 1,
+     "note": "Tuna that is not fridge-cold sears more evenly."
     },
     {
-     "instruction": "Blend {{ing:fresh-parsley}}, {{ing:capers}}, {{ing:lemon}} juice and 2 tbsp oil."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:cannellini-beans-tinned}} in the sieve.",
+     "about_min": 2
     },
     {
-     "instruction": "Rub {{ing:tuna-steak}} with the rest of the oil and salt."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. Finely chop the leaves of {{ing:fresh-rosemary}}.",
+     "about_min": 3
     },
     {
-     "instruction": "Sear in a very hot pan 90 seconds a side.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-parsley}}. Drain {{ing:capers}}. Juice {{ing:lemon}}.",
+     "about_min": 3
     },
     {
-     "instruction": "Slice. Serve on the beans with the green sauce."
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:olive-oil}}: 2 tbsp for the beans, 2 for the sauce, the rest for the tuna.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Beans",
+     "instruction": "On a low heat, warm the beans, garlic and rosemary in 2 tbsp of the oil for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Beans hot through, garlic soft but not browned, smelling of rosemary. Season to taste."
+    },
+    {
+     "step_group": "Salsa verde",
+     "instruction": "Blend the parsley, capers, lemon juice and 2 tbsp of the oil, about 1 minute.",
+     "about_min": 1,
+     "how": "Pulse rather than run the blender, so it keeps some texture.",
+     "look_for": "Bright green and spoonable, flecked rather than smooth."
+    },
+    {
+     "step_group": "Tuna",
+     "instruction": "Rub the tuna with the rest of the oil and some salt.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Tuna",
+     "instruction": "Put the frying pan on a high heat for 3 minutes, until very hot.",
+     "duration_min": 3,
+     "look_for": "The first wisps of smoke rising from the pan."
+    },
+    {
+     "step_group": "Tuna",
+     "instruction": "Sear the tuna for 90 seconds a side.",
+     "duration_min": 3,
+     "look_for": "A brown crust, a thin pale band at the edges and deep pink in the middle. Grey all the way through has gone too far."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Slice the tuna thickly. Serve on the beans with the green sauce.",
+     "about_min": 2
     }
    ]
   },
@@ -32649,28 +33701,42 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 20,
+   "equipment": [
+    "baking paper and scissors",
+    "a large baking tray",
+    "a sharp knife and chopping board",
+    "a tablespoon",
+    "four warm plates"
+   ],
    "method_note": "Steamed in paper parcels, opened at the table.",
    "course": "main",
    "ingredients": [
     {
      "ref": "fennel-bulb",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and very thinly sliced"
     },
     {
      "ref": "salmon-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "olive-oil",
@@ -32685,25 +33751,71 @@
     {
      "ref": "fresh-dill",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "small sprigs"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C. Cut four large squares of baking paper."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Cut four 35 cm squares of baking paper.",
+     "about_min": 3
     },
     {
-     "instruction": "Shave {{ing:fennel-bulb}}. Divide between the papers."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:fennel-bulb}}, cut out the core and slice as thinly as you can.",
+     "about_min": 4,
+     "look_for": "Slices thin enough to see light through, so they soften in the steam."
     },
     {
-     "instruction": "Lay {{ing:salmon-fillet}} on top with slices of {{ing:orange}} and {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:orange}} and {{ing:lemon}} into rounds.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:olive-oil}}, {{ing:wine-white}} and {{ing:fresh-dill}}. Fold the paper into sealed parcels."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:salmon-fillet}} dry. Season with salt and pepper.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 15 minutes.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Pick {{ing:fresh-dill}} into small sprigs.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Parcels",
+     "instruction": "Pile the fennel in the middle of each paper. Lay a salmon fillet on top.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Parcels",
+     "instruction": "Top each fillet with orange and lemon slices and the dill.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Parcels",
+     "instruction": "Spoon {{ing:olive-oil}} and {{ing:wine-white}} over the four fillets.",
+     "about_min": 1,
+     "how": "Share them evenly, a quarter on each."
+    },
+    {
+     "step_group": "Parcels",
+     "instruction": "Fold the paper into sealed parcels. Put them on the tray.",
+     "about_min": 4,
+     "how": "Bring two sides together over the fish and fold down tightly twice. Twist or tuck the ends under. Leave some air above the fish.",
+     "look_for": "No gaps where steam could escape."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Parcels puffed. Peek into one: the salmon is pale pink and flakes at the thickest part. Dark and glassy? Reseal and give it 3 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Put a parcel on each plate. Open them at the table, about 1 minute.",
+     "about_min": 1,
+     "note": "Mind the steam as you open them."
     }
    ]
   },
@@ -33387,13 +34499,28 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 30,
+   "equipment": [
+    "a medium saucepan with a lid",
+    "a stick blender or jug blender",
+    "a large frying pan",
+    "a small bowl",
+    "a fine grater",
+    "a citrus juicer",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "four warm plates"
+   ],
    "method_note": "A restaurant classic: sweet, salty, creamy.",
    "course": "main",
    "ingredients": [
     {
      "ref": "cauliflower-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets"
     },
     {
      "ref": "milk-whole",
@@ -33403,12 +34530,14 @@
     {
      "ref": "butter-block",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved"
     },
     {
      "ref": "scallops",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -33418,7 +34547,8 @@
     {
      "ref": "capers",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained"
     },
     {
      "ref": "sultanas",
@@ -33428,33 +34558,92 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Simmer {{ing:cauliflower-head}} florets in {{ing:milk-whole}} 15 minutes. Blend with half of {{ing:butter-block}}.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cauliflower-head}} into small florets.",
+     "about_min": 5,
+     "look_for": "Pieces about 3 cm, so they cook evenly."
     },
     {
-     "instruction": "Soak {{ing:sultanas}} in lemon juice."
+     "step_group": "Get ready",
+     "instruction": "Zest {{ing:lemon}} into a cup. Juice it into the small bowl.",
+     "about_min": 2
     },
     {
-     "instruction": "Pat {{ing:scallops}} dry. Sear in {{ing:olive-oil}} 90 seconds a side."
+     "step_group": "Get ready",
+     "instruction": "Soak {{ing:sultanas}} in the lemon juice.",
+     "about_min": 1,
+     "note": "They plump up while everything else cooks."
     },
     {
-     "instruction": "Add the rest of the butter, {{ing:capers}} and the sultanas. Sizzle 30 seconds."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:capers}}. Finely chop {{ing:fresh-parsley}}.",
+     "about_min": 3
     },
     {
-     "instruction": "Spoon purée onto plates. Top with scallops and the sauce. Scatter {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:scallops}} dry on kitchen paper. Season with salt.",
+     "about_min": 2,
+     "look_for": "Dry surfaces. Wet scallops steam instead of browning."
     },
     {
-     "instruction": "Zest over the {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-block}} in half.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The purée",
+     "instruction": "Cover the florets with {{ing:milk-whole}}. On a medium-low heat, simmer covered for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "So soft a knife slides in with no push. Watch that the milk does not boil over.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The purée",
+     "instruction": "Blend with half the butter for about 2 minutes, until silky. Season. Cover to keep warm.",
+     "about_min": 2,
+     "how": "Add the milk from the pan a little at a time. You may not need all of it.",
+     "look_for": "Smooth and thick, like soft mashed potato."
+    },
+    {
+     "step_group": "Scallops",
+     "instruction": "Put the frying pan on a high heat with {{ing:olive-oil}} for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and gives off the first wisp of smoke."
+    },
+    {
+     "step_group": "Scallops",
+     "instruction": "Sear the scallops for 90 seconds a side. Lift onto a plate.",
+     "duration_min": 3,
+     "how": "Lay them in clockwise and leave them be. Turn them over in the same order.",
+     "look_for": "A deep golden crust, springy to the touch. Firm and rubbery has gone too far."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn to medium. Add the rest of the butter, the capers and sultanas. Sizzle for 30 seconds.",
+     "duration_min": 1,
+     "look_for": "Butter foaming and smelling nutty. Black flecks mean it has burnt: wipe the pan and start the butter again."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the purée onto the plates. Top with the scallops and the butter sauce.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the parsley and lemon zest.",
+     "about_min": 1
     }
    ]
   },
@@ -33654,6 +34843,16 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 45,
+   "equipment": [
+    "a paella pan or the widest frying pan you have (about 34 cm)",
+    "a saucepan for the stock",
+    "a sharp knife and chopping board",
+    "a wooden spoon",
+    "foil"
+   ],
    "method_note": "Do not stir once the stock is in: the crust on the bottom is the prize.",
    "course": "main",
    "ingredients": [
@@ -33665,17 +34864,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (1 cm)"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "smoked-paprika",
@@ -33685,7 +34887,8 @@
     {
      "ref": "saffron",
      "quantity": 0.5,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "rice-arborio-dry",
@@ -33700,12 +34903,14 @@
     {
      "ref": "stock-chicken",
      "quantity": 1200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "squid",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cleaned, in 1 cm rings"
     },
     {
      "ref": "king-prawns-raw",
@@ -33725,31 +34930,85 @@
     {
      "ref": "lemon",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Soften chopped {{ing:onion-medium}}, {{ing:pepper-bell}} and {{ing:garlic-clove}} in {{ing:olive-oil}} in a wide pan, 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Get out the widest pan you have, a saucepan, a wooden spoon and foil.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:smoked-paprika}}, {{ing:saffron}}, {{ing:rice-arborio-dry}} and {{ing:chopped-tomatoes-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Pour {{ing:stock-chicken}} into the saucepan. Crumble in {{ing:saffron}}. Keep hot on a low heat.",
+     "about_min": 2
     },
     {
-     "instruction": "Pour in {{ing:stock-chicken}}. Simmer 15 minutes without stirring.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}} and {{ing:garlic-clove}}. Dice {{ing:pepper-bell}}.",
+     "about_min": 6,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Push in {{ing:squid}} rings, {{ing:king-prawns-raw}}, {{ing:mussels-cooked}} and {{ing:peas-frozen}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:squid}} into 1 cm rings.",
+     "about_min": 3
     },
     {
-     "instruction": "Cook 8 minutes more, until the rice is tender and crusty underneath.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges.",
+     "about_min": 1
     },
     {
-     "instruction": "Cover with foil. Rest 5 minutes. Serve with {{ing:lemon}}.",
-     "duration_min": 5
+     "step_group": "The base",
+     "instruction": "On a medium heat, soften the onion, pepper and garlic in {{ing:olive-oil}} for 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Soft and sweet-smelling, barely coloured.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in {{ing:smoked-paprika}}, {{ing:rice-arborio-dry}} and {{ing:chopped-tomatoes-tinned}} for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Rice coated red and glossy, smelling smoky."
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Pour in the hot saffron stock. Shake the pan to level the rice.",
+     "about_min": 1,
+     "note": "Do not stir once the stock is in: the crust on the bottom is the prize."
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "On a medium heat, simmer for 15 minutes without stirring.",
+     "duration_min": 15,
+     "how": "Turn the pan now and then so it cooks evenly over the burner.",
+     "look_for": "Liquid dropping and little craters showing in the rice. A burning smell means the heat is too high."
+    },
+    {
+     "step_group": "Seafood",
+     "instruction": "Push in the squid, {{ing:king-prawns-raw}}, {{ing:mussels-cooked}} and {{ing:peas-frozen}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Seafood",
+     "instruction": "Cook for 8 minutes more, until the rice is tender and crusty underneath.",
+     "duration_min": 8,
+     "how": "For the last minute, turn the heat up a little and listen.",
+     "look_for": "Liquid gone, prawns pink, and a gentle crackle with a toasty smell from the bottom. A sharp burnt smell has gone too far."
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Cover with foil. Rest off the heat for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Rice settled and steaming, with no liquid pooling."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve from the pan with the lemon wedges.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -34472,33 +35731,54 @@
    "default_slot": "dinner",
    "default_serves": 8,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 125,
+   "wait_minutes": 30,
+   "equipment": [
+    "a large, sturdy roasting tin",
+    "a meat thermometer",
+    "foil",
+    "a sharp knife and chopping board",
+    "a small bowl and a fork",
+    "a large spoon for basting",
+    "a carving board",
+    "a whisk",
+    "a sieve",
+    "a gravy jug"
+   ],
    "method_note": "A classic, done carefully: butter under the skin, a long rest, a proper gravy.",
    "course": "main",
    "ingredients": [
     {
      "ref": "turkey-crown",
      "quantity": 2500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "out of the fridge 30 minutes, patted dry"
     },
     {
      "ref": "butter-block",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "fresh-sage",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into thick chunks, skin on"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into thick chunks"
     },
     {
      "ref": "flour-plain",
@@ -34508,7 +35788,8 @@
     {
      "ref": "stock-chicken",
      "quantity": 600,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "port",
@@ -34518,29 +35799,88 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C. Mash {{ing:butter-block}} with chopped {{ing:fresh-sage}}."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:turkey-crown}} out of the fridge 30 minutes before roasting.",
+     "about_min": 1,
+     "note": "It roasts more evenly when it is not fridge-cold."
     },
     {
-     "instruction": "Push the butter under the skin of {{ing:turkey-crown}}."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get out a roasting tin, a thermometer and foil.",
+     "about_min": 1
     },
     {
-     "instruction": "Sit the crown on chunks of {{ing:onion-medium}} and {{ing:carrot-medium}} in a tin."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-sage}}. Mash it into {{ing:butter-block}} with a fork. Season.",
+     "about_min": 4,
+     "look_for": "Evenly flecked with green and soft enough to spread. Hard butter will tear the skin."
     },
     {
-     "instruction": "Roast 90 minutes, basting often.",
-     "note": "70C in the thickest part.",
-     "duration_min": 90
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:onion-medium}} and {{ing:carrot-medium}} into thick chunks. Spread them in the tin.",
+     "about_min": 3,
+     "how": "Leave the onion skins on; they colour the gravy.",
+     "look_for": "Chunks about 3 cm, so they last the whole roast without burning."
     },
     {
-     "instruction": "Lift onto a board. Rest 30 minutes under foil.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Pat the crown dry. Push the sage butter under the skin with your fingers.",
+     "about_min": 5,
+     "how": "Slide your fingers under the skin from the neck end, gently, so it does not tear. Spread the butter by pressing on the outside of the skin.",
+     "look_for": "An even layer of butter over both breasts, skin still whole."
     },
     {
-     "instruction": "Stir {{ing:flour-plain}} into the tin juices on the hob."
+     "step_group": "Roast",
+     "instruction": "Sit the crown on the vegetables. Roast at 190C for 90 minutes, basting every 30 minutes.",
+     "duration_min": 90,
+     "how": "Tip the tin and spoon the buttery juices over the top. If the skin browns too fast, lay foil loosely over it.",
+     "look_for": "Deep golden skin, juices running clear with no pink, and 75C in the thickest part of the breast.",
+     "note": "Crowns vary in size: start checking at 75 minutes.",
+     "technique": "check-chicken"
     },
     {
-     "instruction": "Whisk in {{ing:stock-chicken}} and {{ing:port}}. Simmer 10 minutes. Sieve.",
-     "duration_min": 10
+     "step_group": "Rest",
+     "instruction": "Lift the crown onto a board. Cover loosely with foil and rest for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "The juices settle back into the meat, so it stays moist when carved. Foil wrapped tight steams the skin soft.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "Gravy",
+     "instruction": "Spoon most of the fat off the juices in the tin, about 2 minutes.",
+     "about_min": 2,
+     "how": "Tilt the tin; the fat floats to the top. Leave about 2 tablespoons in with the juices.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Gravy",
+     "instruction": "Set the tin on a medium heat. Stir in {{ing:flour-plain}} and cook for 1 minute.",
+     "duration_min": 1,
+     "look_for": "A smooth brown paste round the vegetables, with no dry flour left.",
+     "technique": "roux"
+    },
+    {
+     "step_group": "Gravy",
+     "instruction": "Whisk in {{ing:stock-chicken}} and {{ing:port}} a little at a time, about 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the sticky bits off the bottom of the tin as you go. That is where the flavour is."
+    },
+    {
+     "step_group": "Gravy",
+     "instruction": "Keep on a medium heat and simmer for 10 minutes, until it coats a spoon.",
+     "duration_min": 10,
+     "look_for": "Glossy and the thickness of single cream. Too thick: add a splash of water. Too thin: give it a few minutes more.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Gravy",
+     "instruction": "Pour through the sieve into the jug, pressing the vegetables. Taste for salt.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Carve the turkey into thick slices. Serve with the hot gravy, about 5 minutes.",
+     "about_min": 5
     }
    ]
   },
@@ -35608,13 +36948,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 195,
+   "equipment": [
+    "a large, heavy casserole with a lid that can go in the oven",
+    "tongs",
+    "a sharp knife and chopping board",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon"
+   ],
    "method_note": "Sweet-sour, fragrant and falling off the bone.",
    "course": "main",
    "ingredients": [
     {
      "ref": "lamb-shank",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -35624,12 +36976,14 @@
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "turmeric-ground",
@@ -35644,12 +36998,14 @@
     {
      "ref": "saffron",
      "quantity": 0.5,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "stock-chicken",
      "quantity": 800,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "sour-cherries-dried",
@@ -35664,35 +37020,92 @@
     {
      "ref": "pistachios",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked and torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 160C. Brown {{ing:lamb-shank}} in {{ing:olive-oil}}, 10 minutes."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 160C. Get out a large ovenproof casserole with a lid, and tongs.",
+     "about_min": 1
     },
     {
-     "instruction": "Soften sliced {{ing:onion-large}} and {{ing:garlic-clove}} in the pan for 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:lamb-shank}} dry. Season all over with salt and pepper.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:turmeric-ground}}, {{ing:cinnamon-stick}} and {{ing:saffron}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:onion-large}} and {{ing:garlic-clove}}.",
+     "about_min": 6
     },
     {
-     "instruction": "Return the shanks. Add {{ing:stock-chicken}}. Cover. Bake 2 hours 30 minutes.",
-     "duration_min": 150
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:saffron}} into a cup. Measure {{ing:stock-chicken}} into a jug.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:sour-cherries-dried}} and {{ing:pomegranate-molasses}}. Bake 20 minutes uncovered.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:pistachios}}. Pick and tear the leaves of {{ing:fresh-mint}}.",
+     "about_min": 3,
+     "note": "These are for the end. Keep them aside."
     },
     {
-     "instruction": "Scatter with chopped {{ing:pistachios}} and {{ing:fresh-mint}}."
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, brown the shanks in {{ing:olive-oil}} for 10 minutes, turning.",
+     "duration_min": 10,
+     "how": "Brown two at a time if they do not fit with space round them. Turn with tongs every couple of minutes.",
+     "look_for": "Deep brown on all sides with a steady sizzle. Grey and steaming means the pan is crowded.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Lift the shanks onto a plate.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Turn to medium. Soften the onion and garlic in the pan for 8 minutes.",
+     "duration_min": 8,
+     "how": "Stir and scrape up the brown bits from the bottom as the onion lets out its juice.",
+     "look_for": "Soft and golden.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in {{ing:turmeric-ground}}, {{ing:cinnamon-stick}} and the saffron for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The onion turns golden-yellow and smells warm and spicy."
+    },
+    {
+     "step_group": "Braise",
+     "instruction": "Put the shanks back. Pour in the stock and bring to a simmer, about 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Braise",
+     "instruction": "Cover. Bake at 160C for 2 hours 30 minutes.",
+     "duration_min": 150,
+     "look_for": "The meat has shrunk back from the bone and is soft when pushed with a fork. Still firm? Give it 20 minutes more.",
+     "note": "Check halfway. If it looks dry, add a splash of water."
+    },
+    {
+     "step_group": "Finish",
+     "instruction": "Stir in {{ing:sour-cherries-dried}} and {{ing:pomegranate-molasses}}. Bake uncovered for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "A glossy, slightly thicker sauce and meat falling off the bone. It should taste sweet and sour together; add salt if flat."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift out the cinnamon stick. Scatter with the pistachios and mint.",
+     "about_min": 2
     }
    ]
   },
@@ -36016,6 +37429,18 @@
    "default_slot": "dinner",
    "default_serves": 8,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 55,
+   "equipment": [
+    "a frying pan",
+    "a mixing bowl",
+    "a sharp knife and chopping board",
+    "a large baking tray lined with baking paper",
+    "a pastry brush",
+    "a cup and fork",
+    "a teaspoon"
+   ],
    "method_note": "A sharing centrepiece for Christmas Eve or a buffet.",
    "course": "main",
    "ingredients": [
@@ -36027,12 +37452,14 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-sage",
      "quantity": 8,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "cranberry-sauce",
@@ -36042,12 +37469,14 @@
     {
      "ref": "puff-pastry",
      "quantity": 320,
-     "unit": "g"
+     "unit": "g",
+     "prep": "1 ready-rolled sheet, chilled"
     },
     {
      "ref": "egg-yolk",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "sesame-seeds",
@@ -36062,24 +37491,82 @@
    ],
    "steps": [
     {
-     "instruction": "Soften chopped {{ing:onion-medium}} in {{ing:olive-oil}} for 8 minutes. Cool.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Get out a frying pan, a mixing bowl and a lined baking tray.",
+     "about_min": 1
     },
     {
-     "instruction": "Mix with {{ing:sausagemeat}} and chopped {{ing:fresh-sage}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}} and {{ing:fresh-sage}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Heat the oven to 200C. Unroll {{ing:puff-pastry}}. Cut into 16 strips."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-yolk}} in a cup with a fork.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a sausage ball and a little {{ing:cranberry-sauce}} on each. Fold to make 16 rolls."
+     "step_group": "The filling",
+     "instruction": "On a medium-low heat, soften the onion in {{ing:olive-oil}} for 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Soft and see-through, not browned.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Arrange in a ring on a tray, touching. Brush with {{ing:egg-yolk}}. Scatter {{ing:sesame-seeds}}."
+     "step_group": "The filling",
+     "instruction": "Tip the onion into the bowl. Cool for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Cool to the touch. Warm onion softens the pastry."
     },
     {
-     "instruction": "Bake 30 minutes, until golden.",
-     "duration_min": 30
+     "step_group": "The filling",
+     "instruction": "Heat the oven to 200C. Mix {{ing:sausagemeat}} into the onion with the sage. Season.",
+     "about_min": 3,
+     "how": "Use your hands and mix until the onion and sage are spread evenly."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Roll the mix into 16 balls, about the size of a walnut.",
+     "about_min": 5,
+     "how": "Wet hands stop it sticking.",
+     "look_for": "Even sizes, so they cook at the same rate."
+    },
+    {
+     "step_group": "The pastry",
+     "instruction": "Unroll {{ing:puff-pastry}}. Cut it into 16 equal strips.",
+     "about_min": 3,
+     "how": "Cut it in half lengthways, then each half across into 8."
+    },
+    {
+     "step_group": "The pastry",
+     "instruction": "Put a ball and a little {{ing:cranberry-sauce}} on each strip. Fold over to enclose.",
+     "about_min": 8,
+     "how": "About half a teaspoon of cranberry on each ball. Fold the pastry round and press the edges together.",
+     "look_for": "Each one sealed, with no filling showing."
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Arrange in a ring on the tray, touching, seams underneath.",
+     "about_min": 3,
+     "how": "Use a dinner plate as a guide for the circle."
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Brush with the egg yolk. Scatter {{ing:sesame-seeds}} over the top.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 30 minutes, until golden.",
+     "duration_min": 30,
+     "look_for": "Deep golden and puffed. Cut into one: no pink inside, juices clear, 70C in the middle."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cool on the tray for 5 minutes. Serve warm.",
+     "duration_min": 5,
+     "look_for": "Firm enough to lift without breaking apart."
     }
    ]
   },
@@ -39684,13 +41171,25 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 25,
+   "equipment": [
+    "a large, deep frying pan or wok",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a slotted spoon",
+    "a plate lined with kitchen paper",
+    "a stick blender"
+   ],
    "method_note": "Spinach and golden cheese, gently spiced.",
    "course": "main",
    "ingredients": [
     {
      "ref": "paneer",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm cubes"
     },
     {
      "ref": "vegetable-oil",
@@ -39705,22 +41204,26 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garam-masala",
@@ -39730,32 +41233,95 @@
     {
      "ref": "spinach",
      "quantity": 500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed"
     },
     {
      "ref": "natural-yoghurt",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "at room temperature"
     }
    ],
    "steps": [
     {
-     "instruction": "Fry cubed {{ing:paneer}} in {{ing:vegetable-oil}} 5 minutes. Set aside.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Get out a large deep frying pan, a slotted spoon, a lined plate and a stick blender.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:cumin-ground}}, chopped {{ing:onion-medium}}, {{ing:garlic-clove}}, {{ing:ginger-fresh}} and {{ing:chilli-fresh}}. Cook 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:paneer}} into 2 cm cubes. Pat dry.",
+     "about_min": 3,
+     "look_for": "Even cubes, so they brown at the same rate."
     },
     {
-     "instruction": "Add {{ing:garam-masala}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}.",
+     "about_min": 3,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:spinach}} in handfuls until wilted. Blend roughly.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Grate {{ing:ginger-fresh}}. Finely chop {{ing:chilli-fresh}}.",
+     "about_min": 4,
+     "how": "Scrape out the chilli seeds for a milder dish.",
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Stir in {{ing:natural-yoghurt}} and the paneer. Warm through."
+     "step_group": "Get ready",
+     "instruction": "Wash {{ing:spinach}} and shake off most of the water.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:natural-yoghurt}} smooth in a cup and leave it out.",
+     "about_min": 1,
+     "note": "Fridge-cold yoghurt can split in a hot pan."
+    },
+    {
+     "step_group": "Paneer",
+     "instruction": "On a medium-high heat, fry the paneer in {{ing:vegetable-oil}} for 5 minutes, turning.",
+     "duration_min": 5,
+     "how": "Turn the cubes every minute or so. It spits a little; that is normal.",
+     "look_for": "Golden on most sides and still soft inside."
+    },
+    {
+     "step_group": "Paneer",
+     "instruction": "Lift the paneer onto the lined plate with the slotted spoon.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Turn to medium. Add {{ing:cumin-ground}}, then the onion, garlic, ginger and chilli. Cook for 8 minutes.",
+     "duration_min": 8,
+     "how": "Stir often and scrape the bottom of the pan.",
+     "look_for": "Onion soft and golden. If the garlic starts to brown, turn the heat down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in {{ing:garam-masala}} for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty. It should not smoke."
+    },
+    {
+     "step_group": "Spinach",
+     "instruction": "Add the spinach a handful at a time, stirring, for 5 minutes, until wilted.",
+     "duration_min": 5,
+     "look_for": "Dark green, collapsed and much smaller. A little liquid in the pan is fine."
+    },
+    {
+     "step_group": "Spinach",
+     "instruction": "Off the heat, blend roughly with the stick blender, about 30 seconds.",
+     "about_min": 1,
+     "look_for": "A rough purée with some texture left, not a smooth soup."
+    },
+    {
+     "step_group": "To finish",
+     "instruction": "On a low heat, stir in the yoghurt and paneer. Warm for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Steaming, creamy and green, with the paneer hot through. If it boils, the yoghurt may split."
     }
    ]
   },
