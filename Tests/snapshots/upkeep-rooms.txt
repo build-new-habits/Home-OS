@@ -1,46 +1,12 @@
-h1"Upkeep"
-nav.upkeep-tabs
-  a.upkeep-tab"Today"
-  a.upkeep-tab"Week"
-  a.upkeep-tab"Rooms"
-  a.upkeep-tab"Seasons"
-section.card
-  h2"How the bars work"
-  p
-  div.upkeep-legend
-    div.is-compact.upkeep-bar-row
-      div.upkeep-bar[role=img]
-        span.is-on
+a.back-link"Upkeep"
+header.page-head
+  div.page-head-row
+    div
+      h1.page-head-title"Your rooms"
+      p.page-head-sub
+        span.page-head-badge[hidden=]
+          svg
+            path
         span
-        span
-        span
-        span
-      span.upkeep-bar-words
-    div.is-compact.upkeep-bar-row
-      div.upkeep-bar[role=img]
-        span.is-on
-        span.is-on
-        span.is-on
-        span
-        span
-      span.upkeep-bar-words
-    div.is-compact.upkeep-bar-row
-      div.upkeep-bar[role=img]
-        span.is-on
-        span.is-on
-        span.is-on
-        span.is-on
-        span
-      span.upkeep-bar-words
-    div.is-compact.upkeep-bar-row
-      div.upkeep-bar[role=img]
-        span.is-on
-        span.is-on
-        span.is-on
-        span.is-on
-        span.is-on
-      span.upkeep-bar-words
 div.upkeep
   p.card
-div.action-bar
-  a.action-bar__control.btn.btn-primary"Add a job"

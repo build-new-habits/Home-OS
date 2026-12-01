@@ -1,16 +1,30 @@
 # Home PWA: Schema (Canonical)
-30 Nov 2026 v37
+1 Dec 2026 v38
 
 **This is the single source of truth for the database.** Every phase reads
 this before writing code. If live code and this document disagree, stop and
 reconcile before writing anything (PROJECT_BLUEPRINT.md §3). No field is
 added, renamed, or removed anywhere without changing it here first.
 
-Backend: Supabase (PostgreSQL, **EU region**). **25 tables, 25 RLS
-policies**, 3 trigger functions, 25 update triggers.
+Backend: Supabase (PostgreSQL, **EU region**). **26 tables, 26 RLS
+policies**, 3 trigger functions, 26 update triggers.
 
 **No longer single-owner.** Revision 8 moved 13 tables to household
 ownership; 5 remain personal. See §0f and §4.
+
+---
+
+## 0ai. Revision 42 — your home, your way (1 Dec 2026)
+
+`upkeep_jobs.room` takes any room key of 1–40 characters: the built-in
+ones, or a room you named (`r-…`). `upkeep_home`: one row per household
+(`household_id` is the primary key) with `rooms` (jsonb: a built-in room
+renamed or removed, `{key: {name?, hidden?}}`), `custom_rooms` (jsonb:
+`[{key, name}]`) and `pets` (text[]: dog, cat, guinea_pig, rabbit, fish,
+other). Read and written by `js/data/homeRooms.js`; the phone keeps a copy
+and sends it when it can. Household-scoped, standard policy.
+
+Migration: `migrations/042_your_home.sql`.
 
 ---
 
@@ -1543,7 +1557,7 @@ Index on `(household_id, created_at)` for the monthly count.
 | household_id | uuid | not null, default my_household_id() |
 | template_id | text | nullable; the shipped template it came from (`data/upkeep/templates.json`). Not a foreign key |
 | title | text | not null; 1–120 characters |
-| room | text | not null default 'whole_house'; check in ('kitchen','bathroom','bedrooms','living','utility','hall','outside','whole_house') |
+| room | text | not null default 'whole_house'; check 1–40 characters (revision 42). A built-in room ('kitchen','bathroom','bedrooms','living','utility','hall','outside','whole_house','pets') or one you named ('r-…') |
 | tier | text | not null default 'comfort'; check in ('hygiene','comfort','tidy') |
 | minutes | int | not null default 10; check 1–240 |
 | energy | text | not null default 'low'; check in ('low','steady','full') |
@@ -1652,6 +1666,17 @@ Revision 37. `unique (household_id, food_id)`.
 | to_date | date | not null. The day it is on now |
 
 Revision 39. `unique (household_id, job_id)`.
+
+### upkeep_home
+| Column | Type | Notes |
+|---|---|---|
+| household_id | uuid | primary key, default my_household_id(), references households |
+| updated_at | timestamptz | not null default now() |
+| rooms | jsonb | not null default '{}'. A built-in room renamed or removed: `{"utility": {"hidden": true}, "outside": {"name": "Garden"}}` |
+| custom_rooms | jsonb | not null default '[]'. Rooms you added: `[{"key": "r-1a2b3c4d", "name": "Snug"}]` |
+| pets | text[] | not null default '{}'. Who lives with you: dog, cat, guinea_pig, rabbit, fish, other |
+
+Revision 42. One row per household.
 
 ### household_entitlements
 | Column | Type | Notes |

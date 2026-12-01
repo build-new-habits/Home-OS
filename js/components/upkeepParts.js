@@ -49,7 +49,9 @@ export const ROUTES = Object.freeze({
   room: '#/upkeep-room',
   job: '#/upkeep-job',
   steps: '#/upkeep-steps',
-  occasion: '#/upkeep-occasion'
+  occasion: '#/upkeep-occasion',
+  pets: '#/upkeep-pets',
+  year: '#/upkeep-year'
 });
 
 /** In memory only. Resets with the day, or when the app is closed. */
@@ -118,11 +120,13 @@ const ROOM_PATHS = {
   utility: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M8 6.5h2"/>',
   hall: '<path d="M4 21V9h4V5h4v4h4v4h4v8"/><path d="M4 21h16"/>',
   outside: '<path d="M12 21v-7"/><path d="M12 14c-4 0-6-3-6-6a6 6 0 0 1 12 0c0 3-2 6-6 6z"/><path d="M4 21h16"/>',
-  whole_house: '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>'
+  whole_house: '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+  pets: '<circle cx="7" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="17" cy="9" r="1.8"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 3-4 3s-4-1-4-3z"/>',
+  custom: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 20v-6h6v6"/>'
 };
 export function roomIcon(room) {
   const span = el('span', { class: 'upkeep-room-icon', 'aria-hidden': 'true' });
-  span.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ROOM_PATHS[room] || ROOM_PATHS.whole_house}</svg>`;
+  span.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ROOM_PATHS[room] || (String(room).startsWith('r-') ? ROOM_PATHS.custom : ROOM_PATHS.whole_house)}</svg>`;
   return span;
 }
 

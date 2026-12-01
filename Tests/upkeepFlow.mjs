@@ -307,6 +307,75 @@ check('a room lists its jobs, each one row that opens its choices', $$('.upkeep-
   check('a job you choose comes first and stays, even past your minutes', day.picked[0] && day.picked[0].job.id === 'a' && day.picked[0].chosen === true);
   check('and Upkeep still fills what it can', day.picked.some((p) => p.job.id === 'b') || day.used >= 45, JSON.stringify(day.picked.map((p) => p.job.id)));
 }
+// ---- 1 Dec 2026: your rooms, your pets, times of year ---------------------------
+{
+  const H = await imp('js/data/homeRooms.js');
+  const inDoc2 = (sel, re) => [...document.querySelectorAll(sel)].find((n) => re.test(n.textContent));
+  await open('#/upkeep-rooms', 'upkeepRooms.js');
+  check('Your rooms leads with pets and times of year', !!byText('a', /Your pets/) && !!byText('a', /Times of year/));
+  check('each room says how tidy', /How tidy: /.test(text()));
+  // Rename a room
+  await open('#/upkeep-room?room=outside', 'upkeepRoom.js');
+  byText('button', /^Edit$/).click(); await settle();
+  const nameIn = document.getElementById('room-name');
+  check('Edit offers the room’s name to change', !!nameIn && nameIn.value === 'Outside');
+  nameIn.value = 'Garden';
+  nameIn.closest('form').dispatchEvent(new window.Event('submit', { cancelable: true })); await settle(40);
+  check('renamed: the page and every list say Garden', $('h1').textContent === 'Garden' && H.roomName('outside') === 'Garden');
+  // Remove the utility room, then undo
+  const utilJobs = () => JSON.parse(mem.get('home-os-upkeep')).jobs.filter((j) => j.room === 'utility');
+  check('the test home has a utility room with jobs', utilJobs().some((j) => !j.archived));
+  await open('#/upkeep-room?room=utility', 'upkeepRoom.js');
+  byText('button', /^Edit$/).click(); await settle();
+  inDoc2('.sheet button', /^Remove this room$/).click(); await settle(80);
+  check('removed: off your list, its jobs stop coming round', !H.myRooms().some((r) => r.key === 'utility') && utilJobs().every((j) => j.archived));
+  check('it says so, with Undo', /Utility removed/.test(toastText()) && !!inDoc2('.toast button', /Undo/));
+  [...document.querySelectorAll('.toast')].filter((t) => /Utility removed/.test(t.textContent)).pop().querySelector('button').click(); await settle(120);
+  check('Undo brings the room and its jobs back', H.myRooms().some((r) => r.key === 'utility') && utilJobs().some((j) => !j.archived));
+  await H.removeRoom('utility');
+  // Add a room of your own
+  await open('#/upkeep-rooms', 'upkeepRooms.js');
+  byText('button', /Add a room/).click(); await settle();
+  const newIn = document.getElementById('new-room-name');
+  newIn.closest('form').dispatchEvent(new window.Event('submit', { cancelable: true })); await settle(30);
+  check('a room needs a name, said plainly', /needs a name/.test(document.querySelector('.sheet').textContent) && newIn.getAttribute('aria-invalid') === 'true');
+  newIn.value = 'Snug';
+  newIn.closest('form').dispatchEvent(new window.Event('submit', { cancelable: true })); await settle(30);
+  const snug = H.myRooms().find((r) => r.name === 'Snug');
+  check('a room of your own, then straight to it', !!snug && /^r-/.test(snug.key) && window.location.hash.includes(snug.key));
+  await open(window.location.hash, 'upkeepRoom.js');
+  check('its page has its name and a way to add jobs', $('h1').textContent === 'Snug' && /Add a job to snug/.test(text()));
+  await open(`#/upkeep-job?room=${snug.key}`, 'upkeepJob.js');
+  check('the job form offers your room', document.getElementById('job-room').value === snug.key);
+  // Pets: a guinea pig, its jobs ticked, the cat-and-dog ones stopped
+  await open('#/upkeep-pets', 'upkeepPets.js');
+  check('Pets asks who lives with you', /Who lives with you\?/.test(text()) && !!byText('.upkeep-chip', /^Guinea pig$/));
+  byText('.upkeep-chip', /^Guinea pig$/).click(); await settle(40);
+  check('the guinea pig’s jobs, none ticked until you choose', /Guinea pig jobs/.test(text()) && $$('.upkeep-pet-job input').length >= 5 && $$('.upkeep-pet-job input').every((b) => !b.checked));
+  const hay = $$('.upkeep-pet-job label').find((l) => /Fresh hay and water/.test(l.textContent)).querySelector('input');
+  hay.checked = true; hay.dispatchEvent(new window.Event('change')); await settle(60);
+  const hayJob = JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.template_id === 'pet-gp-hay');
+  check('ticked: hay and water comes round every day, in Pets', hayJob && !hayJob.archived && hayJob.interval_days === 1 && hayJob.room === 'pets');
+  check('the setup’s pet bowls are listed, to stop', /Other pet jobs you have/.test(text()) && !!byText('button', /^Stop$/));
+  $$('.upkeep-list-row').find((r) => /pet bowls/i.test(r.textContent)).querySelector('button').click(); await settle(60);
+  check('stopped: no more washing pet bowls', JSON.parse(mem.get('home-os-upkeep')).jobs.filter((j) => j.template_id === 'p-bowls').every((j) => j.archived));
+  // Times of year
+  await open('#/upkeep-year', 'upkeepYear.js');
+  const Y = await imp('js/views/upkeepYear.js');
+  check('months in words', Y.monthWords([3, 4]) === 'March to April' && Y.monthWords([4, 9]) === 'April and September' && Y.monthWords([11]) === 'November');
+  byText('button', /Add a job for a time of year/).click(); await settle();
+  document.getElementById('yr-name').value = 'Power-wash the patio';
+  document.getElementById('yr-name').closest('form').dispatchEvent(new window.Event('submit', { cancelable: true })); await settle(30);
+  check('a time-of-year job needs its months', /Choose at least one month/.test(document.querySelector('.sheet').textContent));
+  inDoc2('.sheet .upkeep-chip', /^Apr$/).click(); inDoc2('.sheet .upkeep-chip', /^May$/).click();
+  document.getElementById('yr-where').value = 'outside';
+  document.getElementById('yr-name').closest('form').dispatchEvent(new window.Event('submit', { cancelable: true })); await settle(60);
+  const patio = JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.title === 'Power-wash the patio');
+  check('added: April and May, once a year, in the garden', patio && patio.months.join() === '4,5' && patio.interval_days === 365 && patio.room === 'outside');
+  check('listed under Spring, with its months and room', /Spring/.test(text()) && /April to May · Garden/.test(text()));
+  const C2 = await imp('js/lib/choreCoach.js');
+  check('it sits quietly out of its months', !C2.planDay([patio], [], { todayIso: '2026-12-01', minutes: 600, energy: 'full' }).picked.some((p) => p.job.id === patio.id));
+}
 await open('#/upkeep-job?room=living', 'upkeepJob.js');
 check('Add a job starts in the room it came from', document.getElementById('job-room').value === 'living');
 check('every field on the job form has a label', $$('input, select').every((n) => mount.querySelector(`label[for="${n.id}"]`)));

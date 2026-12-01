@@ -65,7 +65,8 @@ import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
-import { loadUpkeep, markDone, undoDone, loadContent, ROOM_LABELS, addOneOff } from '../data/upkeep.js';
+import { loadUpkeep, markDone, undoDone, loadContent, addOneOff } from '../data/upkeep.js';
+import { roomName, syncRooms } from '../data/homeRooms.js';
 import { planDay, kitchenLinks, groupWaiting, seasonSoon, addDaysIso } from '../lib/choreCoach.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { listPlan, DAYS } from '../data/mealPlan.js';
@@ -229,7 +230,7 @@ export function render(mountEl) {
       const names = el('div', { class: 'upkeep-job-names' }, [
         el('h3', { id: `job-${p.job.id}` }, [open]),
         ...(p.chosen ? [el('span', { class: 'upkeep-chosen', text: 'Your choice' })] : []),
-        el('p', { class: 'row-sub', text: [ROOM_LABELS[p.job.room] || '', PLAIN_REASONS.has(p.reason) ? '' : p.reason].filter(Boolean).join(' · ') }),
+        el('p', { class: 'row-sub', text: [roomName(p.job.room), PLAIN_REASONS.has(p.reason) ? '' : p.reason].filter(Boolean).join(' · ') }),
         ...(turnsOn && (rawById.get(p.job.id) || {}).turn_member_ids && rawById.get(p.job.id).turn_member_ids.length
           ? [el('span', { class: 'upkeep-chosen', text: whoseTurn(rawById.get(p.job.id), today) === (people.self && people.self.id) ? 'Your turn this week' : `${personName(people.members, whoseTurn(rawById.get(p.job.id), today))}’s turn` })] : [])
       ]);
@@ -248,7 +249,7 @@ export function render(mountEl) {
     paintBoard();
     paintDoneToday();
     const placeRows = [
-      linkRow({ href: ROUTES.rooms, title: 'Rooms', sub: 'How tidy each room should be, and how often each job comes round' }).element,
+      linkRow({ href: ROUTES.rooms, title: 'Your rooms', sub: 'Rooms, pets and times of year: how tidy, and each job’s pace' }).element,
       linkRow({ href: ROUTES.week, title: 'The week', sub: 'Move jobs, or swap two days' }).element
     ];
     body.appendChild(el('section', { class: 'row-group' }, [el('ul', { class: 'row-group-list' }, placeRows)]));
@@ -475,7 +476,7 @@ export function render(mountEl) {
         for (const w of open) { const r = w.job.room || 'whole_house'; if (!byRoom.has(r)) byRoom.set(r, []); byRoom.get(r).push(w); }
         if (!open.length) sheetBody.appendChild(el('p', { text: 'Everything is already on today.' }));
         for (const [room, list] of byRoom) {
-          const set = el('fieldset', { class: 'days-fill-set' }, [el('legend', { text: ROOM_LABELS[room] || room })]);
+          const set = el('fieldset', { class: 'days-fill-set' }, [el('legend', { text: roomName(room) })]);
           for (const w of list) {
             const id = `upkeep-choose-${w.job.id}`;
             const box = el('input', { type: 'checkbox', id });
@@ -508,7 +509,7 @@ export function render(mountEl) {
   }
 
   let moves = readMovesNow(isoToday());
-  Promise.all([loadUpkeep(), loadHearth(), readYesterday().catch(() => []), loadPeople(), loadContent().catch(() => ({ ok: false })), syncMoves(isoToday()).catch(() => moves)]).then(([res, , meals, who, content, m]) => {
+  Promise.all([loadUpkeep(), loadHearth(), readYesterday().catch(() => []), loadPeople(), loadContent().catch(() => ({ ok: false })), syncMoves(isoToday()).catch(() => moves), syncRooms().catch(() => null)]).then(([res, , meals, who, content, m]) => {
     if (destroyed) return;
     moves = m || moves;
     jobs = res.data.jobs; done = res.data.done; yesterdayMeals = meals; people = who;

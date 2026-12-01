@@ -17,7 +17,8 @@ import { el, field } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
-import { loadUpkeep, saveJob, archiveJob, addOneOff, ROOM_LABELS, ROOM_ORDER } from '../data/upkeep.js';
+import { loadUpkeep, saveJob, archiveJob, addOneOff } from '../data/upkeep.js';
+import { myRooms, isRoom } from '../data/homeRooms.js';
 import { DAY_NAMES } from '../lib/choreCoach.js';
 import { ONE_OFF_IDEAS } from '../lib/occasions.js';
 import { ROUTES, loadPeople } from '../components/upkeepParts.js';
@@ -61,7 +62,7 @@ export function render(mountEl) {
   const sp = new URLSearchParams(window.location.hash.split('?')[1] || '');
   const editId = sp.get('job');
   const startOnce = sp.get('once') === '1';
-  const startRoom = ROOM_LABELS[sp.get('room')] ? sp.get('room') : 'kitchen';
+  const startRoom = isRoom(sp.get('room')) ? sp.get('room') : 'kitchen';
 
   mountEl.appendChild(startOnce
     ? el('a', { class: 'back-link', href: ROUTES.week, text: 'Week' })
@@ -80,7 +81,7 @@ export function render(mountEl) {
       interval_days: 7, slack_days: 2, schedule_mode: 'rolling', steps: [] };
 
     const name = el('input', { id: 'job-name', type: 'text', maxlength: '120', autocomplete: 'off', value: base.title });
-    const room = select('job-room', ROOM_ORDER.map((r) => [r, ROOM_LABELS[r]]), base.room);
+    const room = select('job-room', myRooms().concat(myRooms().some((r) => r.key === base.room) ? [] : [{ key: base.room, name: 'Removed room' }]).map((r) => [r.key, r.name]), base.room);
     const isOnce = Boolean(base.due_on) || (!job && startOnce);
     const every = select('job-every', [['once', 'Once, on a date'], ...EVERY], isOnce ? 'once' : base.interval_days);
     const when = el('input', { id: 'job-when', type: 'date', min: new Date().toISOString().slice(0, 10), value: base.due_on || '' });

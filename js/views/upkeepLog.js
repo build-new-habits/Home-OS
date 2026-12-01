@@ -8,7 +8,8 @@
 import { el } from '../lib/dom.js';
 import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
-import { loadUpkeep, markDone, undoDone, ROOM_LABELS, ROOM_ORDER } from '../data/upkeep.js';
+import { loadUpkeep, markDone, undoDone } from '../data/upkeep.js';
+import { myRooms, roomName } from '../data/homeRooms.js';
 import { ROUTES, isoToday } from '../components/upkeepParts.js';
 
 export function render(mountEl) {
@@ -33,10 +34,10 @@ export function render(mountEl) {
       body.appendChild(el('p', { class: 'card', text: 'No jobs yet. Set up your home from Today, or add a job.' }));
       return;
     }
-    for (const room of ROOM_ORDER) {
+    for (const room of myRooms().map((r) => r.key)) {
       const inRoom = live.filter((j) => j.room === room).sort((a, b) => a.title.localeCompare(b.title));
       if (!inRoom.length) continue;
-      body.appendChild(el('h2', { text: ROOM_LABELS[room] }));
+      body.appendChild(el('h2', { text: roomName(room) }));
       const list = el('ul', { class: 'upkeep-list' });
       for (const job of inRoom) {
         const li = el('li', { class: 'upkeep-list-row' });

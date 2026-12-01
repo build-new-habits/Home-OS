@@ -14,7 +14,10 @@
 
 import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
-import { loadUpkeep, ROOM_LABELS } from '../data/upkeep.js';
+import { loadUpkeep } from '../data/upkeep.js';
+import { isRoom, roomName, renameRoom, removeRoom, restoreRoom } from '../data/homeRooms.js';
+import { openDetailSheet } from '../components/detailSheet.js';
+import { showToast } from '../components/toast.js';
 import { freshness, fineUntil } from '../lib/choreCoach.js';
 import { ROUTES, isoToday, loadPeople, personName } from '../components/upkeepParts.js';
 import { readStandards, writeStandard, STANDARDS, applyStandards, everyWords } from '../data/upkeepRooms.js';
@@ -22,7 +25,7 @@ import { openJobSheet } from '../components/upkeepJobSheet.js';
 
 function roomParam() {
   const v = new URLSearchParams(window.location.hash.split('?')[1] || '').get('room');
-  return ROOM_LABELS[v] ? v : 'kitchen';
+  return isRoom(v) ? v : 'kitchen';
 }
 
 const STANDARD_WORDS = {
@@ -45,9 +48,12 @@ export function render(mountEl) {
 
   mountEl.appendChild(el('a', { class: 'back-link', href: ROUTES.rooms, text: 'Rooms' }));
   const head = el('header', { class: 'page-head upkeep-room-page-head' });
-  const h1 = el('h1', { class: 'page-head-title', tabindex: '-1', text: ROOM_LABELS[room] });
+  const h1 = el('h1', { class: 'page-head-title', tabindex: '-1', text: roomName(room) });
   const sub = el('p', { class: 'page-head-sub' });
-  head.append(el('div', { class: 'page-head-row' }, [el('div', {}, [h1, sub])]));
+  // 1 Dec 2026: Edit, beside the name — rename the room, or remove it.
+  const editBtn = el('button', { type: 'button', class: 'btn btn-small upkeep-room-edit', 'aria-haspopup': 'dialog', text: 'Edit', 'aria-label': `Edit ${roomName(room)}` });
+  editBtn.addEventListener('click', () => openEdit());
+  head.append(el('div', { class: 'page-head-row' }, [el('div', {}, [h1, sub]), editBtn]));
 
   const fine = el('fieldset', { class: 'upkeep-standard' }, [el('legend', { text: 'How tidy do you like it in here?' })]);
   const seg = el('div', { class: 'upkeep-standard-seg', role: 'group', 'aria-label': 'How tidy' });
@@ -60,7 +66,38 @@ export function render(mountEl) {
   const ul = el('ul', { class: 'row-group-list' });
   list.appendChild(ul);
   mountEl.appendChild(list);
-  mountEl.appendChild(el('a', { class: 'shop-add-row', href: `${ROUTES.job}?room=${room}`, text: `+ Add a job to ${ROOM_LABELS[room].toLowerCase()}` }));
+  const addLink = el('a', { class: 'shop-add-row', href: `${ROUTES.job}?room=${room}`, text: `+ Add a job to ${roomName(room).toLowerCase()}` });
+  mountEl.appendChild(addLink);
+
+  function openEdit() {
+    openDetailSheet({ title: `Edit ${roomName(room)}`, returnFocusTo: editBtn, build(sheet, api) {
+      const form = el('form', { class: 'upkeep-room-form', novalidate: '' });
+      const input = el('input', { id: 'room-name', type: 'text', value: roomName(room), maxlength: '40', autocomplete: 'off' });
+      const err = el('p', { id: 'room-name-err', class: 'field-error', role: 'alert' });
+      form.append(el('div', { class: 'field' }, [el('label', { for: 'room-name', text: 'Name' }), input, err]),
+        el('button', { type: 'submit', class: 'btn btn-primary btn-block', text: 'Save the name' }));
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const res = await renameRoom(room, input.value);
+        if (!res.ok) { err.textContent = res.error.message; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', 'room-name-err'); input.focus(); return; }
+        api.close();
+        h1.textContent = roomName(room);
+        editBtn.setAttribute('aria-label', `Edit ${roomName(room)}`);
+        addLink.textContent = `+ Add a job to ${roomName(room).toLowerCase()}`;
+        announce(`Renamed to ${roomName(room)}.`);
+      });
+      const remove = el('button', { type: 'button', class: 'btn btn-quiet btn-block upkeep-room-remove', text: 'Remove this room' });
+      remove.addEventListener('click', async () => {
+        const name = roomName(room);
+        const res = await removeRoom(room);
+        api.close();
+        window.location.hash = ROUTES.rooms;
+        const n = res.data.jobIds.length;
+        showToast(`${name} removed${n ? `, and its ${n} ${n === 1 ? 'job' : 'jobs'}` : ''}.`, { undo: async () => { await restoreRoom(room, res.data.jobIds); announce(`${name} is back.`); window.location.hash = `${ROUTES.room}?room=${room}`; } });
+      });
+      sheet.append(form, el('p', { class: 'field-hint', text: 'Removing a room stops its jobs coming round. You can undo straight after.' }), remove);
+    } });
+  }
 
   function paintStandard() {
     const current = standards[room] || 'usual';

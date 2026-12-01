@@ -1,4 +1,5 @@
-// service-worker.js — 1 Dec 2026 v189
+// service-worker.js — 1 Dec 2026 v190
+// v190: Upkeep, your home your way — rooms you name, add and remove; your pets and their jobs; times-of-year jobs (data/upkeep/extras.json, migration 042). Shell v237.
 // v189: Upkeep Today built to the canvas; every fold starts folded. Shell v236.
 // v188: Upkeep — Start at the top; week days fold, today marked; "How tidy" named plainly; each job's pace shown in its room. Shell v235.
 // v187: fix — the Seasons job list was squashed by a tick style meant for Today. Shell v234.
@@ -333,7 +334,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v236';
+const CACHE_NAME = 'home-os-shell-v237';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -354,6 +355,7 @@ const SHELL_FILES = [
   './js/views/upkeepSteps.js',
   './data/upkeep/templates.json',
   './data/upkeep/packs.json',
+  './data/upkeep/extras.json',
   './js/data/cookingMethods.js',
   './js/data/seasons.js',
   './js/views/occasions.js',
@@ -385,6 +387,9 @@ const SHELL_FILES = [
   './js/components/fillSheet.js',
   './js/components/upkeepJobSheet.js',
   './js/data/upkeepRooms.js',
+  './js/data/homeRooms.js',
+  './js/views/upkeepPets.js',
+  './js/views/upkeepYear.js',
   './js/data/upkeepShare.js',
   './js/components/daySheet.js',
   './js/lib/prepAhead.js',
@@ -423,9 +428,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=236',
-  './css/base.css?v=236',
-  './css/components.css?v=236',
+  './css/tokens.css?v=237',
+  './css/base.css?v=237',
+  './css/components.css?v=237',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

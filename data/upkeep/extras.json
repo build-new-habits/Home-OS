@@ -1,0 +1,589 @@
+{
+ "version": 1,
+ "about": "Pet care jobs by pet, and jobs that come round at a time of year. Added 1 Dec 2026.",
+ "pets": {
+  "dog": [
+   {
+    "id": "pet-dog-bowls",
+    "title": "Wash the dog’s bowls",
+    "minutes": 5,
+    "interval_days": 1,
+    "slack_days": 1,
+    "tier": "hygiene",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-dog-walk",
+    "title": "Walk the dog",
+    "minutes": 30,
+    "interval_days": 1,
+    "slack_days": 1,
+    "tier": "comfort",
+    "energy": "steady",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-dog-bed",
+    "title": "Wash the dog’s bed",
+    "minutes": 10,
+    "interval_days": 14,
+    "slack_days": 1,
+    "tier": "comfort",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-dog-brush",
+    "title": "Brush the dog",
+    "minutes": 10,
+    "interval_days": 7,
+    "slack_days": 1,
+    "tier": "comfort",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-dog-flea",
+    "title": "Flea and worm treatment",
+    "minutes": 5,
+    "interval_days": 30,
+    "slack_days": 5,
+    "tier": "hygiene",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   }
+  ],
+  "cat": [
+   {
+    "id": "pet-cat-bowls",
+    "title": "Wash the cat’s bowls",
+    "minutes": 5,
+    "interval_days": 1,
+    "slack_days": 1,
+    "tier": "hygiene",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-cat-tray",
+    "title": "Clean the litter tray",
+    "minutes": 5,
+    "interval_days": 1,
+    "slack_days": 1,
+    "tier": "hygiene",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-cat-tray-full",
+    "title": "Change all the litter",
+    "minutes": 15,
+    "interval_days": 7,
+    "slack_days": 1,
+    "tier": "hygiene",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-cat-bed",
+    "title": "Wash the cat’s bed",
+    "minutes": 10,
+    "interval_days": 14,
+    "slack_days": 1,
+    "tier": "comfort",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-cat-flea",
+    "title": "Flea and worm treatment",
+    "minutes": 5,
+    "interval_days": 30,
+    "slack_days": 5,
+    "tier": "hygiene",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   }
+  ],
+  "guinea_pig": [
+   {
+    "id": "pet-gp-hay",
+    "title": "Fresh hay and water",
+    "minutes": 5,
+    "interval_days": 1,
+    "slack_days": 1,
+    "tier": "hygiene",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": [
+     {
+      "text": "Tip out yesterday’s water and rinse the bottle.",
+      "done_when": "it’s clean"
+     },
+     {
+      "text": "Fill it with fresh water.",
+      "done_when": "the bottle is full and dripping"
+     },
+     {
+      "text": "Pile in fresh hay.",
+      "done_when": "they have a big heap"
+     }
+    ]
+   },
+   {
+    "id": "pet-gp-veg",
+    "title": "Fresh veg",
+    "minutes": 5,
+    "interval_days": 1,
+    "slack_days": 1,
+    "tier": "hygiene",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": [
+     {
+      "text": "Wash a handful of leafy veg.",
+      "done_when": "it’s rinsed"
+     },
+     {
+      "text": "Take out yesterday’s leftovers.",
+      "done_when": "the bowl is empty"
+     },
+     {
+      "text": "Put the fresh veg in.",
+      "done_when": "they’re eating"
+     }
+    ]
+   },
+   {
+    "id": "pet-gp-spot",
+    "title": "Spot-clean the hutch",
+    "minutes": 5,
+    "interval_days": 1,
+    "slack_days": 1,
+    "tier": "hygiene",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": [
+     {
+      "text": "Scoop the wet and dirty bedding.",
+      "done_when": "the wet patches are gone"
+     },
+     {
+      "text": "Top up with fresh bedding.",
+      "done_when": "the floor is covered"
+     }
+    ]
+   },
+   {
+    "id": "pet-gp-full",
+    "title": "Full hutch clean",
+    "minutes": 25,
+    "interval_days": 7,
+    "slack_days": 1,
+    "tier": "hygiene",
+    "energy": "steady",
+    "body_demand": "gentle",
+    "steps": [
+     {
+      "text": "Move them somewhere safe.",
+      "done_when": "they’re settled"
+     },
+     {
+      "text": "Empty all the bedding.",
+      "done_when": "the floor is bare"
+     },
+     {
+      "text": "Wipe it down with pet-safe spray.",
+      "done_when": "it’s clean and drying"
+     },
+     {
+      "text": "Put in fresh bedding and hay.",
+      "done_when": "it’s cosy"
+     },
+     {
+      "text": "Put them back.",
+      "done_when": "they’re home"
+     }
+    ]
+   },
+   {
+    "id": "pet-gp-check",
+    "title": "Check nails and teeth",
+    "minutes": 10,
+    "interval_days": 30,
+    "slack_days": 5,
+    "tier": "comfort",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-gp-run",
+    "title": "Run time on the lawn",
+    "minutes": 20,
+    "interval_days": 3,
+    "slack_days": 2,
+    "tier": "comfort",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   }
+  ],
+  "rabbit": [
+   {
+    "id": "pet-rab-hay",
+    "title": "Fresh hay and water",
+    "minutes": 5,
+    "interval_days": 1,
+    "slack_days": 1,
+    "tier": "hygiene",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-rab-veg",
+    "title": "Fresh greens",
+    "minutes": 5,
+    "interval_days": 1,
+    "slack_days": 1,
+    "tier": "hygiene",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-rab-spot",
+    "title": "Spot-clean the hutch",
+    "minutes": 5,
+    "interval_days": 1,
+    "slack_days": 1,
+    "tier": "hygiene",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-rab-full",
+    "title": "Full hutch clean",
+    "minutes": 25,
+    "interval_days": 7,
+    "slack_days": 1,
+    "tier": "hygiene",
+    "energy": "steady",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-rab-check",
+    "title": "Check nails and teeth",
+    "minutes": 10,
+    "interval_days": 30,
+    "slack_days": 5,
+    "tier": "comfort",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   }
+  ],
+  "fish": [
+   {
+    "id": "pet-fish-feed",
+    "title": "Feed the fish",
+    "minutes": 2,
+    "interval_days": 1,
+    "slack_days": 1,
+    "tier": "hygiene",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-fish-water",
+    "title": "Change some of the tank water",
+    "minutes": 20,
+    "interval_days": 14,
+    "slack_days": 3,
+    "tier": "hygiene",
+    "energy": "steady",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-fish-glass",
+    "title": "Clean the tank glass",
+    "minutes": 10,
+    "interval_days": 14,
+    "slack_days": 3,
+    "tier": "comfort",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-fish-filter",
+    "title": "Rinse the filter",
+    "minutes": 10,
+    "interval_days": 30,
+    "slack_days": 5,
+    "tier": "hygiene",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   }
+  ],
+  "other": [
+   {
+    "id": "pet-other-food",
+    "title": "Fresh food and water",
+    "minutes": 5,
+    "interval_days": 1,
+    "slack_days": 1,
+    "tier": "hygiene",
+    "energy": "low",
+    "body_demand": "gentle",
+    "steps": []
+   },
+   {
+    "id": "pet-other-clean",
+    "title": "Clean their home",
+    "minutes": 20,
+    "interval_days": 7,
+    "slack_days": 1,
+    "tier": "hygiene",
+    "energy": "steady",
+    "body_demand": "gentle",
+    "steps": []
+   }
+  ]
+ },
+ "yearly": [
+  {
+   "id": "yr-overseed",
+   "title": "Grass seed on the bare patches",
+   "minutes": 30,
+   "interval_days": 365,
+   "slack_days": 14,
+   "tier": "comfort",
+   "energy": "steady",
+   "body_demand": "demanding",
+   "steps": [
+    {
+     "text": "Rake out the bare patches.",
+     "done_when": "the soil is loose"
+    },
+    {
+     "text": "Scatter the seed thinly.",
+     "done_when": "the patch is lightly covered"
+    },
+    {
+     "text": "Water it gently.",
+     "done_when": "the soil is damp"
+    }
+   ],
+   "room": "outside",
+   "months": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "yr-patio",
+   "title": "Power-wash the patio",
+   "minutes": 90,
+   "interval_days": 365,
+   "slack_days": 14,
+   "tier": "comfort",
+   "energy": "full",
+   "body_demand": "demanding",
+   "steps": [],
+   "room": "outside",
+   "months": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "yr-feed-lawn",
+   "title": "Feed the lawn",
+   "minutes": 20,
+   "interval_days": 180,
+   "slack_days": 14,
+   "tier": "comfort",
+   "energy": "steady",
+   "body_demand": "demanding",
+   "steps": [],
+   "room": "outside",
+   "months": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "yr-fence",
+   "title": "Treat the fence",
+   "minutes": 120,
+   "interval_days": 365,
+   "slack_days": 14,
+   "tier": "comfort",
+   "energy": "full",
+   "body_demand": "demanding",
+   "steps": [],
+   "room": "outside",
+   "months": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "yr-hedge",
+   "title": "Trim the hedges",
+   "minutes": 60,
+   "interval_days": 180,
+   "slack_days": 14,
+   "tier": "comfort",
+   "energy": "full",
+   "body_demand": "demanding",
+   "steps": [],
+   "room": "outside",
+   "months": [
+    6,
+    8
+   ]
+  },
+  {
+   "id": "yr-leaves",
+   "title": "Rake leaves off the lawn",
+   "minutes": 30,
+   "interval_days": 365,
+   "slack_days": 14,
+   "tier": "comfort",
+   "energy": "steady",
+   "body_demand": "demanding",
+   "steps": [],
+   "room": "outside",
+   "months": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "yr-gutters",
+   "title": "Clear the gutters",
+   "minutes": 45,
+   "interval_days": 365,
+   "slack_days": 14,
+   "tier": "comfort",
+   "energy": "full",
+   "body_demand": "demanding",
+   "steps": [],
+   "room": "whole_house",
+   "months": [
+    11
+   ]
+  },
+  {
+   "id": "yr-radiators",
+   "title": "Bleed the radiators",
+   "minutes": 20,
+   "interval_days": 365,
+   "slack_days": 14,
+   "tier": "comfort",
+   "energy": "low",
+   "body_demand": "gentle",
+   "steps": [],
+   "room": "whole_house",
+   "months": [
+    10
+   ]
+  },
+  {
+   "id": "yr-boiler",
+   "title": "Book the boiler service",
+   "minutes": 5,
+   "interval_days": 365,
+   "slack_days": 14,
+   "tier": "comfort",
+   "energy": "low",
+   "body_demand": "gentle",
+   "steps": [],
+   "room": "whole_house",
+   "months": [
+    9
+   ]
+  },
+  {
+   "id": "yr-windows-out",
+   "title": "Clean the outside of the windows",
+   "minutes": 60,
+   "interval_days": 180,
+   "slack_days": 14,
+   "tier": "comfort",
+   "energy": "full",
+   "body_demand": "demanding",
+   "steps": [],
+   "room": "whole_house",
+   "months": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "yr-alarms",
+   "title": "Test the smoke alarms",
+   "minutes": 5,
+   "interval_days": 180,
+   "slack_days": 14,
+   "tier": "hygiene",
+   "energy": "low",
+   "body_demand": "gentle",
+   "steps": [],
+   "room": "whole_house",
+   "months": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "yr-garden-furniture",
+   "title": "Clean and put out the garden furniture",
+   "minutes": 40,
+   "interval_days": 365,
+   "slack_days": 14,
+   "tier": "comfort",
+   "energy": "steady",
+   "body_demand": "demanding",
+   "steps": [],
+   "room": "outside",
+   "months": [
+    4
+   ]
+  },
+  {
+   "id": "yr-garden-away",
+   "title": "Put the garden furniture away",
+   "minutes": 30,
+   "interval_days": 365,
+   "slack_days": 14,
+   "tier": "comfort",
+   "energy": "steady",
+   "body_demand": "demanding",
+   "steps": [],
+   "room": "outside",
+   "months": [
+    10
+   ]
+  }
+ ]
+}

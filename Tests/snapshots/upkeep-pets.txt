@@ -1,0 +1,22 @@
+a.back-link"Your rooms"
+header.page-head
+  div.page-head-row
+    div
+      h1.page-head-title"Your pets"
+      p.page-head-sub
+        span.page-head-badge[hidden=]
+          svg
+            path
+        span
+p.visually-hidden[role=status]
+div.upkeep
+  fieldset.upkeep-pet-types
+    legend"Who lives with you?"
+    div.upkeep-chips
+      button.upkeep-chip[type=button][aria-pressed=false]"Dog"
+      button.upkeep-chip[type=button][aria-pressed=false]"Cat"
+      button.upkeep-chip[type=button][aria-pressed=false]"Guinea pig"
+      button.upkeep-chip[type=button][aria-pressed=false]"Rabbit"
+      button.upkeep-chip[type=button][aria-pressed=false]"Fish"
+      button.upkeep-chip[type=button][aria-pressed=false]"Something else"
+  a.shop-add-row"+ Add your own pet job"

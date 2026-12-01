@@ -89,6 +89,7 @@ Status values are deliberately blunt:
 | 039_upkeep_moves | APPLIED | 30 Nov 2026 | verified from Graeme's screenshots (recorded with 040) |
 | 040_sharing | APPLIED | 30 Nov 2026 | verified from Graeme's screenshot: all five checks PASS |
 | 041_shopping_together | APPLIED | 30 Nov 2026 | verified from Graeme's screenshot: all three checks PASS |
+| 042_your_home | PENDING | 1 Dec 2026 | written; to run against "Home OS", then VERIFY (four PASS) |
 
 ## The honest caveat
 
