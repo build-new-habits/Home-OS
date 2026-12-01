@@ -1,4 +1,5 @@
-// service-worker.js — 1 Dec 2026 v202
+// service-worker.js — 1 Dec 2026 v203
+// v203: recipe photos, set 03 — 40 Christmas starters (data/recipe_images.json). Shell v250.
 // v202: recipe photos, set 02 — 40 Christmas mains and starters (data/recipe_images.json). Shell v249.
 // v201: recipe photos, set 01 — 40 Christmas mains (data/recipe_images.json). Shell v248.
 // v200: recipe photos, set 11 — 40 Christmas drinks (data/recipe_images.json). Shell v247.
@@ -346,7 +347,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v249';
+const CACHE_NAME = 'home-os-shell-v250';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -440,9 +441,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=249',
-  './css/base.css?v=249',
-  './css/components.css?v=249',
+  './css/tokens.css?v=250',
+  './css/base.css?v=250',
+  './css/components.css?v=250',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',
