@@ -1,4 +1,5 @@
-// service-worker.js — 1 Dec 2026 v212
+// service-worker.js — 1 Dec 2026 v213
+// v213: recipe detail batch 2 (25 recipes); mealSteps.js v7 — "2 tbsp of the 60 ml olive oil". Shell v260.
 // v212: recipe photos, set 10 — 40 sides and drinks (data/recipe_images.json). Shell v259.
 // v211: full-detail recipes — lib/recipeDetail.js, data/techniques.json; recipe page, cook mode, settings, recipeLibrary. Shell v258.
 // v210: recipe photos, set 09 — 40 Christmas sides (data/recipe_images.json). Shell v257.
@@ -356,7 +357,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v259';
+const CACHE_NAME = 'home-os-shell-v260';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -452,9 +453,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=259',
-  './css/base.css?v=259',
-  './css/components.css?v=259',
+  './css/tokens.css?v=260',
+  './css/base.css?v=260',
+  './css/components.css?v=260',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

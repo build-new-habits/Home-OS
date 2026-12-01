@@ -1,4 +1,5 @@
-// js/data/mealSteps.js — 04 Oct 2026 v6
+// js/data/mealSteps.js — 01 Dec 2026 v7
+// v7: a spoon measure of an amount takes "the": "2 tbsp of the 60 ml olive oil".
 // v6: oven temperatures read with fan and gas (lib/oven.js).
 // v5: counted things name themselves: "2 anchovy fillets", "½ tin of chopped tomatoes".
 // v4: "half of {{ing:x}}" reads "half of the 50 g butter".
@@ -237,7 +238,8 @@ export function resolveTokens(instruction, ingredients = [], scale = 1) {
   return ovenWords(String(instruction || '').replace(/\{\{ing:([a-z0-9-]+)\}\}/gi, (_match, slug, offset, whole) => {
     // "half of {{ing:butter}}" reads "half of the 50 g butter": a share of
     // an amount takes "the" (3 Oct 2026). "Juice of 1 lemon" does not.
-    const share = /\b(half|rest|some|little|third|thirds|quarter|most) of $/i.test(whole.slice(0, offset));
+    // v7: "2 tbsp of {{ing:olive-oil}}" reads "2 tbsp of the 60 ml olive oil" too.
+    const share = /\b(half|rest|some|little|third|thirds|quarter|most|\d+\s*(?:tbsp|tsp)) of $/i.test(whole.slice(0, offset));
     return (share ? 'the ' : '') + resolveOne(slug);
   }));
 
