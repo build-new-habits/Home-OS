@@ -124,33 +124,37 @@ check('and says how many jobs, and that guesses are guesses', /Your \d+ jobs are
 
 // ---- Today on a low day -------------------------------------------------------
 await open('#/upkeep', 'upkeep.js');
-check('Today asks how the day is looking', /How’s today looking\?/.test(text()));
-const energyLow = byText('.upkeep-choice-row button', /^Low$/);
+check('Today asks how the day feels, in two chip rows', !!$('[role=group][aria-label="Today feels"]') && !!$('[role=group][aria-label="Minutes"]'));
+const energyLow = byText('.upkeep-chips button', /^Low$/);
 check('energy starts at Low', energyLow && energyLow.getAttribute('aria-pressed') === 'true');
 const picked = $$('.upkeep-job h3').map((h) => h.textContent);
 check('a low 20 minutes picks the quick bathroom, not the full clean', picked.includes('Toilet and sink') && !picked.includes('Clean the bathroom'), picked.join(' / '));
 check('the plan fits in 20 minutes', /· (\d+) min/.test(text()) && Number(text().match(/jobs? · (\d+) min/)[1]) <= 20);
-check('every picked job says why', $$('.upkeep-job').every((c) => c.querySelector('p') && c.querySelector('p').textContent.length > 10));
+check('every picked job says its room', $$('.upkeep-job').every((c) => c.querySelector('p') && c.querySelector('p').textContent.length > 2));
+check('no generic why-line repeated down the list', !/Hygiene first: this one keeps/.test(text()));
+check('These can wait starts folded', !!$('.upkeep-wait-all') && !$('.upkeep-wait-all').open && $$('.upkeep-wait-fold').every((f) => !f.open));
 check('every bar has words for screen readers', $$('.upkeep-bar').every((b) => /of 5$/.test(b.getAttribute('aria-label'))));
 check('nothing says overdue or missed', !/overdue|missed/i.test(text()));
 const startLink = document.querySelector('.action-bar a');
 check('Start sits at the top, before the jobs', !!startLink && !!document.querySelector('.upkeep-tickbtn, .upkeep-job') && (startLink.compareDocumentPosition(document.querySelector('.upkeep-tickbtn, .upkeep-job')) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0);
 check('the one primary action starts the first job', /^Start with toilet and sink/.test(startLink.textContent) && /upkeep-guide\?job=/.test(startLink.getAttribute('href')), startLink.textContent);
 
-// Go gently on my body
-document.getElementById('upkeep-gentle').click(); await settle();
-check('Go gently switches on', document.getElementById('upkeep-gentle').getAttribute('aria-checked') === 'true');
-byText('.upkeep-choice-row button', /^Full$/).click(); await settle();
-byText('.upkeep-choice-row button', /^60 min$/).click(); await settle();
+// Go gently on my body (under •••)
+const inDoc = (sel, re) => [...document.querySelectorAll(sel)].find((n) => re.test(n.textContent));
+const fromMore = async (re) => { $('.page-head-more').click(); await settle(); inDoc('.plan-home-action', re).click(); await settle(30); };
+await fromMore(/^Go gently on my body$/);
+check('Go gently switches on, and says so', /Going gently/.test($('.upkeep-head-chips').textContent));
+byText('.upkeep-chips button', /^Good$/).click(); await settle();
+byText('.upkeep-chips button', /^60$/).click(); await settle();
 const store = JSON.parse(mem.get('home-os-upkeep'));
 const gentleTitles = $$('.upkeep-job h3').map((h) => h.textContent);
 const demanding = store.jobs.filter((j) => j.body_demand === 'demanding').map((j) => j.title);
 check('Go gently picks nothing that kneels, lifts or climbs', !gentleTitles.some((t) => demanding.includes(t)), gentleTitles.join(' / '));
 check('a demanding job waits for a day your body is up to it', /For a day your body’s up to it/.test(text()));
 check('energy, time and Go gently are never stored', !/gentle|energy/.test(mem.get('home-os-upkeep').replace(/"body_demand":"[a-z]+"|"energy":"[a-z]+"|"quick":\{[^}]*\}/g, '')));
-document.getElementById('upkeep-gentle').click(); await settle();
-byText('.upkeep-choice-row button', /^Low$/).click(); await settle();
-byText('.upkeep-choice-row button', /^20 min$/).click(); await settle();
+await fromMore(/^Go gently: on/);
+byText('.upkeep-chips button', /^Low$/).click(); await settle();
+byText('.upkeep-chips button', /^20$/).click(); await settle();
 
 // ---- Do it with me, stop partway, undo ------------------------------------------
 const bathJob = store.jobs.find((j) => j.template_id === 'b-clean');
@@ -208,10 +212,10 @@ already.click(); await settle(40);
 check('Already done names the job for screen readers', /^Already done: /.test(alreadyName));
 
 // Take today off
-byText('button', /^Take today off$/).click(); await settle();
+await fromMore(/^Take today off$/);
 check('Take today off clears the day, calmly', /Today’s off/.test(text()) && /Nothing piles up/.test(text()));
 byText('button', /^Bring today back$/).click(); await settle();
-check('and the day comes back', /How’s today looking\?/.test(text()));
+check('and the day comes back', !!$('[role=group][aria-label="Today feels"]'));
 
 // ---- Did something else ---------------------------------------------------------------
 await open('#/upkeep-log', 'upkeepLog.js');
@@ -396,12 +400,12 @@ check('and Do it with me is ready for it', /Do it with me is ready/.test(toastTe
   const own = document.getElementById('upkeep-share-own');
   own.checked = true; own.dispatchEvent(new window.Event('change')); await settle(60);
   check('the choice is kept', mem.get('home-os-share-style') === 'own');
-  check('Today offers Mine and anyone\'s, or Everyone\'s', !!byText('.upkeep-choice-row button', /^Mine and anyone’s$/));
+  check('Today offers Mine and anyone\'s, or Everyone\'s', !!byText('.upkeep-chips button', /^Mine$/));
   check('nothing keeps score', !/most|points|leader|score|streak/i.test(text()));
   // The board: write a job, tick it, see who did it.
   mem.set('home-os-share-style', 'board');
   await open('#/upkeep', 'upkeep.js');
-  check('on the board style, Mine / Everyone\'s is not asked', !byText('.upkeep-choice-row button', /^Mine and anyone’s$/));
+  check('on the board style, Mine / Everyone\'s is not asked', !byText('.upkeep-chips button', /^Mine$/));
   const boardIn = document.getElementById('upkeep-board-new');
   check('the board: one line to write a job', !!boardIn);
   boardIn.value = 'Fix the bathroom door';
@@ -420,7 +424,9 @@ check('and Do it with me is ready for it', /Do it with me is ready/.test(toastTe
   check('turns: a week each, then round again', T.whoseTurn(bins, '2026-11-30') !== T.whoseTurn(bins, '2026-12-07') && T.whoseTurn(bins, '2026-11-30') === T.whoseTurn(bins, '2026-12-14'));
   check('turns: the same all week', T.whoseTurn(bins, '2026-11-30') === T.whoseTurn(bins, '2026-12-06'));
   check('turns: a job that takes turns is this week\'s person\'s', T.withTurns([{ id: 'x', ...bins }], '2026-11-30')[0].assignee_member_id === T.whoseTurn(bins, '2026-11-30'));
-  check('the question offers taking turns too', !!document.getElementById('upkeep-share-turns') || !!byText('button', /How we share jobs/));
+  $('.page-head-more').click(); await settle();
+  check('the question offers taking turns too', !!document.getElementById('upkeep-share-turns') || !!inDoc('.plan-home-action', /How we share jobs/));
+  document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await settle();
   check('a board job never enters the day\'s fitting', !$$('.upkeep-today .upkeep-job h3').some((h) => h.textContent === 'Fix the bathroom door') && board.template_id === 'board');
   globalThis.__HOME_OS_SUPABASE_STUB__.from = realFrom;
   store.setSession(null);

@@ -181,7 +181,7 @@ function renderLibrary() {
   const activeCount = ['cuisine', 'budget_tier', 'default_slot', 'course', 'method'].filter((k) => libraryFilters[k]).length
     + ((libraryFilters.dietary || []).length ? 1 : 0);
   const more = el('details', { class: 'library-more' });
-  if (activeCount) more.open = true;
+  // 1 Dec 2026: folds start folded; the summary says how many filters are on.
   more.appendChild(el('summary', { text: activeCount ? `More filters (${activeCount} on)` : 'More filters' }));
   const moreRow = el('div', { class: 'library-filters' });
   more.appendChild(moreRow);

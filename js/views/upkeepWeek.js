@@ -157,7 +157,7 @@ export function render(mountEl) {
       const isToday = d.iso === today;
       const isPast = d.iso < today;
       const day = el('details', { class: `card upkeep-day${isToday ? ' is-today' : ''}${isPast ? ' is-past' : ''}`, 'data-iso': d.iso });
-      day.open = openDays.has(d.iso) ? openDays.get(d.iso) : !isPast;
+      day.open = openDays.has(d.iso) ? openDays.get(d.iso) : false; // 1 Dec 2026: folds start folded; today is marked, not opened
       day.addEventListener('toggle', () => openDays.set(d.iso, day.open), { signal });
       const summary = el('summary', { class: 'upkeep-day-summary' }, [
         el('h3', { id: `day-${d.index}` }, [

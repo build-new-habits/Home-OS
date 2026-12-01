@@ -1475,7 +1475,7 @@ console.log('\nRecipes page quick filters');
   await settle(50);
   const puds = m.querySelectorAll('.library-row').length;
   check('Puddings narrows the list to puddings', puds > 0 && puds < all && chip('Puddings').getAttribute('aria-pressed') === 'true', `${puds} of ${all}`);
-  check('and the folded filters open, saying one is on', /More filters \(1 on\)/.test(m.querySelector('.library-more summary')?.textContent || '') && m.querySelector('.library-more').open);
+  check('the filters stay folded, saying one is on', /More filters \(1 on\)/.test(m.querySelector('.library-more summary')?.textContent || '') && !m.querySelector('.library-more').open);
   check('focus stays on the chip that was pressed', window.document.activeElement === chip('Puddings'));
   click(chip('Puddings'));
   await settle(50);

@@ -179,7 +179,7 @@ export function render(mountEl) {
   let destroyed = false;
   let items = [];
   // Open by default: the basket is where things get put away.
-  let basketOpen = true;
+  let basketOpen = false; // 1 Dec 2026: folds start folded
   let timer = null;
   // Pantry rows by food, so the put-away fields start from where a thing
   // already lives. Read once per load.
@@ -581,7 +581,7 @@ export function render(mountEl) {
     for (const [id, title, list] of groups) {
       if (!list.length) continue;
       const fold = el('details', { class: 'shop-fold shop-quick-fold' });
-      fold.open = id === 'shop-usuals';
+      fold.open = false; // 1 Dec 2026: folds start folded
       fold.appendChild(el('summary', { text: `${title} · ${list.length}` }));
       const ul = el('ul', { class: 'shop-fold-list' });
       for (const fav of list) {
