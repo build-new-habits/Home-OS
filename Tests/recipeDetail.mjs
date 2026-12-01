@@ -27,7 +27,7 @@ const BANNED = ['simply', 'just', 'obviously', 'quickly', 'easy', 'easily', 'mer
 const words = (t) => String(t || '').trim().split(/\s+/).filter(Boolean).length;
 const TIME_WORDS = /\b(\d+|a|one|two|few)\b[^.]*\b(minutes?|mins?|hours?|hrs?|seconds?|overnight)\b|\bovernight\b/i;
 // Ingredients that are always cut, crushed, drained or juiced before use.
-const NEEDS_PREP = /^(onion|red-onion|shallot|spring-onion|garlic|carrot|celery|leek|ginger|chilli|pepper-(red|green|yellow)|courgette|aubergine|mushroom|potato|sweet-potato|parsnip|butternut|squash|lemon|lime|orange|chickpeas-tinned|butter-beans-tinned|kidney-beans|black-beans|cannellini|parsley|coriander|basil|mint|dill|chives|rosemary|thyme|sage|tomato(?!-pur|-paste|-ketchup)|cherry-tomato|cabbage|kale|cavolo-nero|fennel|beetroot|apple|pear|swede|turnip|celeriac|red-cabbage|brussels)/;
+const NEEDS_PREP = /^(onion|red-onion|shallot|spring-onion|garlic|carrot|celery|leek|ginger(?!-ground)|chilli(?!-powder|-flakes|-sauce|-paste)|pepper-(red|green|yellow)|courgette|aubergine|mushroom|potato|sweet-potato|parsnip|butternut|squash|lemon|lime|orange|chickpeas-tinned|butter-beans-tinned|kidney-beans|black-beans|cannellini|parsley|coriander|basil|mint|dill|chives|rosemary|thyme|sage|tomato(?!-pur|-paste|-ketchup)|cherry-tomato|cabbage|kale|cavolo-nero|fennel|beetroot|apple|pear|swede|turnip|celeriac|red-cabbage|brussels)/;
 
 // ---- techniques.json ---------------------------------------------------
 const tech = JSON.parse(await readFile(path.join(REPO, 'data', 'techniques.json'), 'utf8'));
