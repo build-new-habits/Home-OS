@@ -1,4 +1,5 @@
-// js/components/cookMode.js — 03 Oct 2026 v3
+// js/components/cookMode.js — 01 Dec 2026 v4
+// v4: the full-detail standard — Full shows how and what to look for under each step (lib/recipeDetail.js).
 // v3 (kitchen rebuild, "at the hob"):
 //   * Timers keep running when you move on. Before, moving to the next step
 //     stopped the timer — so the 25-minute simmer died the moment you went
@@ -21,6 +22,7 @@
 // must not lose your place — or your timers. Held in localStorage: it is
 // device state, not data. Anything older than six hours is discarded.
 
+import { stepParts, readDetailLevel } from '../lib/recipeDetail.js';
 import { resolveTokens, slugifyFoodName } from '../data/mealSteps.js';
 import { announce } from '../lib/a11y.js';
 
@@ -132,9 +134,13 @@ export function openCookMode({ meal, steps = [], ingredients = [], scale = 1 } =
     body.setAttribute('role', 'status');
     body.setAttribute('aria-live', 'polite');
     const instruction = el('p', 'cook-instruction');
+    // v (1 Dec 2026): the full-detail standard. Full shows how and what
+    // you're looking for under the line; Simple shows the line alone.
+    const how = el('p', 'cook-how');
+    const lookFor = el('p', 'cook-look-for');
     const note = el('p', 'cook-note');
     const parallel = el('p', 'cook-parallel');
-    body.append(instruction, note, parallel);
+    body.append(instruction, how, lookFor, note, parallel);
 
     const timerWrap = el('div', 'cook-timer');
     const timerButton = el('button', 'btn cook-timer-start');
@@ -229,8 +235,13 @@ export function openCookMode({ meal, steps = [], ingredients = [], scale = 1 } =
       groupLabel.hidden = !step.step_group;
 
       instruction.textContent = resolveTokens(step.instruction, ingredients, scale);
-      note.textContent = step.note || '';
-      note.hidden = !step.note;
+      const parts = stepParts(step, readDetailLevel());
+      how.textContent = parts.how ? resolveTokens(parts.how, ingredients, scale) : '';
+      how.hidden = !parts.how;
+      lookFor.textContent = parts.lookFor ? `Look for: ${resolveTokens(parts.lookFor, ingredients, scale)}` : '';
+      lookFor.hidden = !parts.lookFor;
+      note.textContent = parts.note || (readDetailLevel() === 'simple' ? '' : step.note || '');
+      note.hidden = !note.textContent;
 
       // A while_waiting step is shown beside the timer it runs alongside.
       const upcoming = steps[index + 1];

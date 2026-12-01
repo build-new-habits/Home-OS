@@ -1,4 +1,5 @@
-// js/views/settings.js — 28 Nov 2026 v24
+// js/views/settings.js — 01 Dec 2026 v25
+// v25: Recipe steps — Full detail or Simple, kept on this phone (lib/recipeDetail.js).
 // v24: Text size, first in How it looks, which now names it (revision 33).
 // v23: a Hearth line under the heading: which tier, and what it adds (Phase 36a).
 // v22: Your food week — the day it starts.
@@ -24,6 +25,7 @@
 // v3: adds a Change password form under Account. Requested out-of-band
 // during the Phase 5 session; logged in PHASE5_HANDOFF.md.
 import { loadHearth, isHearth } from '../data/hearth.js';
+import { readDetailLevel, writeDetailLevel } from '../lib/recipeDetail.js';
 import { upsertSettings, exportAllData, downloadJson, signOutUser, changePassword, sendPasswordReset, effectiveTextSize, readLetters, writeLetters } from '../data/settings.js';
 import { announce } from '../lib/a11y.js';
 import { permissionState, requestPermission, describePermission, describeDelivery } from '../lib/notify.js';
@@ -746,6 +748,19 @@ export function render(mountEl) {
     lettersHint.textContent = 'Easier to read uses Atkinson Hyperlegible, drawn so that letters like I, l and 1 never look alike. Kept on this phone.';
     lettersGroup.appendChild(lettersHint);
     lookSection.appendChild(lettersGroup);
+
+    // 1 Dec 2026: how much each recipe step says, kept on this phone.
+    const detailGroup = buildToggleGroup({
+      legend: 'Recipe steps',
+      options: [{ value: 'full', label: 'Full detail' }, { value: 'simple', label: 'Simple' }],
+      current: readDetailLevel(),
+      onChange: (value) => { writeDetailLevel(value); announce('Recipe steps updated'); renderBody(); }
+    });
+    const detailHint = document.createElement('p');
+    detailHint.className = 'field-hint';
+    detailHint.textContent = 'Full detail says how to do each step and what it should look like. Simple shows each step on one line, with its time. You can switch on any recipe too. Kept on this phone.';
+    detailGroup.appendChild(detailHint);
+    lookSection.appendChild(detailGroup);
 
     lookSection.appendChild(buildToggleGroup({
       legend: 'Theme',

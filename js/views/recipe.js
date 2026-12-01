@@ -1,4 +1,7 @@
-// js/views/recipe.js — 30 Nov 2026 v22
+// js/views/recipe.js — 01 Dec 2026 v23
+// v23: the full-detail standard (RECIPE_STEP_STYLE.md v2) — prep, cook and
+// total at the top, What you need, how each ingredient is cut, the method in
+// its stages with Simple / Full, and How to … for a technique.
 // v22: Add to a list offers meal lists only, not things lists.
 // v21: Add to a list, beside Add to plan (Lists, revision 35): a recipe goes
 // into a list now and onto a day later.
@@ -58,7 +61,7 @@ import { el } from '../lib/dom.js';
 import { toSpoons } from '../lib/units.js';
 import { courseOf, courseLabel } from '../data/courses.js';
 import { everydayName, countedName } from '../lib/foodNames.js';
-import { loadAllRecipes, existingLibraryRefs, addLibraryRecipe, addMissingToList } from '../data/recipeLibrary.js';
+import { loadAllRecipes, existingLibraryRefs, addLibraryRecipe, addMissingToList, useRewrittenMethod } from '../data/recipeLibrary.js';
 import { loadHearth, libraryOpen } from '../data/hearth.js';
 import { showHearthCard } from '../components/hearthCard.js';
 import { listStock } from '../data/pantry.js';
@@ -75,11 +78,12 @@ import { recipeNutrition } from '../data/nutrition.js';
 import { nutritionBars } from '../components/nutritionBars.js';
 import { describeRecipeTime } from '../lib/recipeTime.js';
 import { describeEquipment } from '../lib/recipeEquipment.js';
+import { timeFacts, isFullDetail, authoredEquipment, prepWords, stepParts, groupSteps, readDetailLevel, writeDetailLevel, loadTechniques } from '../lib/recipeDetail.js';
 import { getRecipeNote, setFavourite } from '../data/recipeNotes.js';
 import { listMeals, listIngredients, updateIngredient, setFavourite as setMealFavourite } from '../data/meals.js';
 import { lookup as lookupReference } from '../data/foodReference.js';
 import { cleanFoodName } from '../data/nutritionRepair.js';
-import { listSteps, slugifyFoodName } from '../data/mealSteps.js';
+import { listSteps, slugifyFoodName, resolveTokens } from '../data/mealSteps.js';
 import { showToast } from '../components/toast.js';
 import { localIdFromHash, getLocal, linkLocal, deleteLocal } from '../data/localRecipes.js';
 import { buildNameIndex, draftToRecipe, saveDraft, measuredOnly } from '../data/ownRecipe.js';
@@ -175,7 +179,7 @@ export function ownMealAsRecipe(meal, ingredientRows = [], stepRows = []) {
     const food = row.foods || {};
     const ref = slugifyFoodName(food.name) || `food-${row.food_id}`;
     refMap.set(ref, food);
-    ingredients.push({ ref, name: food.name, quantity: row.quantity_g, unit: row.unit || 'g', rowId: row.id, unmeasured: isUnmeasured(row) });
+    ingredients.push({ ref, name: food.name, quantity: row.quantity_g, unit: row.unit || 'g', rowId: row.id, unmeasured: isUnmeasured(row), prep: row.prep || null });
   }
   const recipe = {
     slug: null,
@@ -187,11 +191,14 @@ export function ownMealAsRecipe(meal, ingredientRows = [], stepRows = []) {
     budget_tier: meal.budget_tier || null,
     dietary_tags: meal.dietary_tags || [],
     method_note: meal.method_note || null,
+    prep_minutes: meal.prep_minutes || null,
+    cook_minutes: meal.cook_minutes || null,
     ingredients,
     swaps,
     steps: stepRows.map((st) => ({
       instruction: st.instruction, note: st.note, duration_min: st.duration_min,
-      step_group: st.step_group, while_waiting: st.while_waiting
+      step_group: st.step_group, while_waiting: st.while_waiting,
+      about_min: st.about_min, how: st.how, look_for: st.look_for, technique: st.technique
     }))
   };
   return { recipe, refMap };
@@ -331,7 +338,11 @@ function pluralWord(label) {
 }
 
 function stepText(step, refMap) {
-  return ovenWords(String(step.instruction || '').replace(/\{\{ing:([a-z0-9-]+)\}\}/gi, (_, slug) => {
+  return tokenText(step.instruction, refMap);
+}
+
+function tokenText(text, refMap) {
+  return ovenWords(String(text || '').replace(/\{\{ing:([a-z0-9-]+)\}\}/gi, (_, slug) => {
     const entry = refMap.get(slug);
     return entry ? cookingName(entry.name).toLowerCase() : slug.replace(/-/g, ' ');
   }));
@@ -366,6 +377,7 @@ export function render(mountEl) {
     let ownMeal = null;
     let kept = null;     // a recipe kept on this phone
     let original = null; // a library recipe before any diet switch
+    let rewrittenSource = null; // 1 Dec 2026: a saved copy whose library recipe has been rewritten
     let libraryLocked = false; // Phase 36a: a library recipe outside Free's ten this month
     let nameIndex = null;
     if (localId) {
@@ -402,6 +414,13 @@ export function render(mountEl) {
           if (source) {
             if (!recipe.swaps.length && Array.isArray(source.swaps)) recipe.swaps = source.swaps;
             if (!recipe.course && source.course) recipe.course = source.course;
+            // 1 Dec 2026: the full-detail standard. Kit comes from the
+            // library; a copy saved with detail reads in full.
+            if (isFullDetail(source)) {
+              if (!recipe.equipment && Array.isArray(source.equipment)) recipe.equipment = source.equipment;
+              if ((recipe.steps || []).some((st) => st.how || st.look_for)) recipe.detail = 2;
+              else rewrittenSource = source;
+            }
           }
         }
       }
@@ -483,7 +502,9 @@ export function render(mountEl) {
 
     // ---- Facts -----------------------------------------------------------
     const facts = el('ul', { class: 'recipe-facts' });
-    const time = describeRecipeTime(recipe);
+    // A recipe written to the full standard states its own times.
+    const authoredTimes = isFullDetail(recipe) ? timeFacts(recipe) : [];
+    const time = authoredTimes.length ? null : describeRecipeTime(recipe);
     const seen = new Set();
     for (const fact of [
       time,
@@ -502,6 +523,17 @@ export function render(mountEl) {
       facts.appendChild(el('li', { class: 'chip', text: fact.replace(/\.$/, '') }));
     }
     body.appendChild(facts);
+    if (authoredTimes.length) {
+      const times = el('ul', { class: 'recipe-times', 'aria-label': 'How long it takes' });
+      for (const t of authoredTimes) {
+        const li = el('li', { class: 'recipe-time' });
+        li.appendChild(el('span', { class: 'recipe-time-label', text: t.label }));
+        li.appendChild(document.createTextNode(' '));
+        li.appendChild(el('span', { class: 'recipe-time-value', text: t.value }));
+        times.appendChild(li);
+      }
+      body.appendChild(times);
+    }
 
     // ---- Make it vegetarian / vegan (3 Oct 2026) -------------------------
     // Radio buttons, not a menu: three short choices, all visible. Changing
@@ -839,6 +871,18 @@ export function render(mountEl) {
     ingSection.appendChild(ingHead);
     const list = el('ul', { class: 'recipe-ingredients' });
     ingSection.appendChild(list);
+    // ---- What you need (1 Dec 2026) -----------------------------------
+    // Authored kit goes at the top, before the ingredients: you get it out
+    // first. A recipe not yet rewritten keeps the hint read from its method.
+    const kitList = authoredEquipment(recipe);
+    if (kitList) {
+      const kitSection = el('section', { class: 'recipe-page-section recipe-kit', 'aria-labelledby': 'recipe-kit-h' });
+      kitSection.appendChild(el('h2', { id: 'recipe-kit-h', text: 'What you need' }));
+      const kitUl = el('ul', { class: 'recipe-kit-list' });
+      for (const item of kitList) kitUl.appendChild(el('li', { text: item }));
+      kitSection.appendChild(kitUl);
+      body.appendChild(kitSection);
+    }
     body.appendChild(ingSection);
 
     const baseServes = Number(recipe.default_serves) || 1;
@@ -860,7 +904,9 @@ export function render(mountEl) {
       servesNote.textContent = `Set for your household (${whole}). The recipe is written for ${baseServes}.`;
       paintIngredients();
     }).catch(() => {});
+    let repaintMethod = null; // set once the method is drawn; amounts in its steps follow the servings
     const paintIngredients = () => {
+      if (repaintMethod) repaintMethod();
       if (plannedActive) return;
       count.textContent = `${serves} ${serves === 1 ? 'serving' : 'servings'}`;
       minus.disabled = serves <= 1;
@@ -872,7 +918,7 @@ export function render(mountEl) {
         const one = ing.unit === 'item' && (ing.unmeasured || amount === '1' || /^[¼½¾]$/.test(amount));
         const li = el('li', { class: 'recipe-ingredient' });
         li.appendChild(el('span', { class: 'recipe-ingredient-amount', text: amount }));
-        li.appendChild(el('span', { class: 'recipe-ingredient-name', text: ingredientName(ing, entry, one) }));
+        li.appendChild(el('span', { class: 'recipe-ingredient-name', text: `${ingredientName(ing, entry, one)}${prepWords(ing)}` }));
         list.appendChild(li);
       }
     };
@@ -1077,7 +1123,7 @@ export function render(mountEl) {
       ingSection.append(el('h3', { text: 'Swaps' }), swapList);
     }
 
-    const kit = describeEquipment(recipe);
+    const kit = kitList ? '' : describeEquipment(recipe);
     if (kit) {
       ingSection.appendChild(el('p', { class: 'field-hint', text: `You will probably need: ${kit}` }));
     }
@@ -1102,11 +1148,99 @@ export function render(mountEl) {
     }, { signal });
     methodHead.appendChild(cookBtn);
     method.appendChild(methodHead);
-    const steps = el('ol', { class: 'recipe-method' });
-    for (const step of recipe.steps || []) {
-      steps.appendChild(el('li', { class: 'recipe-step', text: stepText(step, refMap) }));
+    // ---- Simple / Full (1 Dec 2026) ----------------------------------
+    // Only for a recipe written to the full standard: on any other the two
+    // would look the same, and a switch that does nothing is a broken one.
+    const fullDetail = isFullDetail(recipe);
+    let level = readDetailLevel();
+    const stepsWrap = el('div', { class: 'recipe-method-wrap' });
+    if (fullDetail) {
+      const levelGroup = el('div', { class: 'toggle-group recipe-detail-toggle', role: 'group', 'aria-label': 'How much detail' });
+      const levelButtons = [['simple', 'Simple'], ['full', 'Full detail']].map(([value, label]) => {
+        const b = el('button', { type: 'button', class: 'toggle-option', text: label });
+        b.setAttribute('aria-pressed', String(level === value));
+        b.addEventListener('click', () => {
+          level = value;
+          writeDetailLevel(value);
+          for (const [v, btn] of levelButtons) btn.setAttribute('aria-pressed', String(v === value));
+          paintMethod();
+    if (fullDetail) repaintMethod = paintMethod;
+    if (rewrittenSource && ownMeal) {
+      const offer = el('div', { class: 'recipe-rewritten' });
+      offer.appendChild(el('p', { text: 'This recipe has been rewritten in full detail: how long each step takes, how to do it, and what to look for. Your ingredients stay as they are.' }));
+      const use = el('button', { type: 'button', class: 'btn', text: 'Use the new method' });
+      use.addEventListener('click', async () => {
+        use.disabled = true;
+        const result = await useRewrittenMethod(ownMeal.id, rewrittenSource);
+        if (destroyed) return;
+        if (!result.ok) { use.disabled = false; showToast('That did not save. Check your connection and try again.'); return; }
+        showToast('The new method is in.');
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      }, { signal });
+      offer.appendChild(use);
+      method.appendChild(offer);
     }
-    method.appendChild(steps);
+          announce(value === 'full' ? 'Showing full detail' : 'Showing simple steps');
+        }, { signal });
+        levelGroup.appendChild(b);
+        return [value, b];
+      });
+      method.appendChild(levelGroup);
+    }
+    method.appendChild(stepsWrap);
+    // Full-detail steps restate their amounts, scaled, as cook mode does
+    // (rule 3). Other recipes keep the names only, as they always have.
+    const amountRows = (recipe.ingredients || []).map((ing) => ({
+      quantity_g: ing.quantity, unit: ing.unit, foods: refMap.get(ing.ref) || { name: ing.ref }
+    }));
+    const detailText = (text) => resolveTokens(text, amountRows, serves / baseServes);
+    const paintMethod = () => {
+      stepsWrap.replaceChildren();
+      let n = 1;
+      const groups = fullDetail ? groupSteps(recipe.steps || []) : [{ name: '', steps: recipe.steps || [] }];
+      groups.forEach((group, gi) => {
+        if (group.name && groups.length > 1) {
+          stepsWrap.appendChild(el('h3', { class: 'recipe-step-group', id: `recipe-group-${gi}`, text: group.name }));
+        }
+        const ol = el('ol', { class: 'recipe-method' });
+        if (n > 1) ol.setAttribute('start', String(n));
+        for (const step of group.steps) {
+          n += 1;
+          if (!fullDetail) {
+            ol.appendChild(el('li', { class: 'recipe-step', text: stepText(step, refMap) }));
+            continue;
+          }
+          const parts = stepParts(step, level);
+          const li = el('li', { class: 'recipe-step recipe-step-full' });
+          const line = el('p', { class: 'recipe-step-line' });
+          line.appendChild(document.createTextNode(detailText(step.instruction)));
+          if (parts.time) line.appendChild(el('span', { class: 'recipe-step-time', text: ` ${parts.time}` }));
+          li.appendChild(line);
+          if (parts.how) li.appendChild(el('p', { class: 'recipe-step-how', text: detailText(parts.how) }));
+          if (parts.lookFor) {
+            const look = el('p', { class: 'recipe-step-look' });
+            look.appendChild(el('strong', { text: 'Look for: ' }));
+            look.appendChild(document.createTextNode(detailText(parts.lookFor)));
+            li.appendChild(look);
+          }
+          if (parts.note) li.appendChild(el('p', { class: 'recipe-step-note', text: detailText(parts.note) }));
+          if (parts.technique) {
+            const slot = el('p', { class: 'recipe-step-technique' });
+            li.appendChild(slot);
+            loadTechniques().then((map) => {
+              const t = map.get(parts.technique);
+              if (!t || destroyed) { slot.remove(); return; }
+              const b = el('button', { type: 'button', class: 'btn btn-small', text: `How to: ${t.name.charAt(0).toLowerCase()}${t.name.slice(1)}`, 'aria-haspopup': 'dialog' });
+              b.addEventListener('click', () => openTechnique(t, b), { signal });
+              slot.appendChild(b);
+            }).catch(() => slot.remove());
+          }
+          ol.appendChild(li);
+        }
+        stepsWrap.appendChild(ol);
+      });
+    };
+    paintMethod();
     if (recipe.method_note) method.appendChild(el('p', { class: 'field-hint', text: recipe.method_note }));
     body.appendChild(method);
   })().catch((error) => {
@@ -1173,6 +1307,28 @@ function openAddToList(opener, meal) {
       // Repainted only if the household's lists differ, so focus is not lost.
       const key = (lists) => lists.filter((l) => !l.archived).map((l) => `${l.id}:${l.title}`).sort().join('|');
       loadLists().then((res) => { if (wrap.isConnected && key(res.data.lists) !== key(first.lists)) paint(res.data); });
+    }
+  });
+}
+
+/** A technique's written how-to, in the slide-out sheet. */
+export function openTechnique(t, returnFocusTo) {
+  openDetailSheet({
+    title: t.name,
+    subtitle: t.what || '',
+    returnFocusTo,
+    build: (body) => {
+      const ol = el('ol', { class: 'technique-steps' });
+      for (const line of t.steps || []) ol.appendChild(el('li', { text: line }));
+      body.appendChild(ol);
+      if (t.look_for) {
+        body.appendChild(el('h3', { text: 'What you are looking for' }));
+        body.appendChild(el('p', { text: t.look_for }));
+      }
+      if (t.if_wrong) {
+        body.appendChild(el('h3', { text: 'If it goes wrong' }));
+        body.appendChild(el('p', { text: t.if_wrong }));
+      }
     }
   });
 }

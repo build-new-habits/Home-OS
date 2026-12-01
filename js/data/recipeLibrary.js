@@ -1,4 +1,8 @@
-// js/data/recipeLibrary.js — 27 Nov 2026 v10
+// js/data/recipeLibrary.js — 01 Dec 2026 v11
+// v11: the full-detail standard — saved recipes keep how, look_for,
+//      technique, about_min and each ingredient's prep (migration 043), and
+//      their prep and cook minutes. Saves without them until 043 is applied.
+//      useRewrittenMethod() swaps a saved copy's method for the rewritten one.
 // v10: filterRecipes takes `method` (roast, one pot, traybake, microwave...),
 // read from each recipe's method by data/cookingMethods.js (Phase 43).
 // v9: prosciutto, salami, 'nduja, quail and porchetta count as meat; turbot,
@@ -41,6 +45,46 @@ const INDEX_URL = new URL('../../data/recipe_library/index.json', import.meta.ur
 
 let indexCache = null;
 let courseColumn = null; // meals.course: null = not known yet (migration 026)
+let detailColumns = null; // migration 043: null = not known yet
+
+const DETAIL_STEP_COLUMNS = ['how', 'look_for', 'technique', 'about_min'];
+
+/** One meal_steps row from a library step. `rich` adds the 043 columns. */
+export function stepRow(mealId, step, i, rich = true) {
+  const row = {
+    meal_id: mealId,
+    step_number: i + 1,
+    instruction: step.instruction,
+    note: step.note || null,
+    duration_min: step.duration_min || null,
+    step_group: step.step_group || null,
+    while_waiting: Boolean(step.while_waiting)
+  };
+  if (rich) {
+    row.how = step.how || null;
+    row.look_for = step.look_for || null;
+    row.technique = step.technique || null;
+    row.about_min = step.about_min || null;
+  }
+  return row;
+}
+
+function missingDetail(error) {
+  return DETAIL_STEP_COLUMNS.some((c) => isMissingColumnError(error, c)) || isMissingColumnError(error, 'prep');
+}
+
+/** Inserts step rows, with the 043 columns while they may exist. */
+async function insertSteps(mealId, steps = []) {
+  if (!steps.length) return { error: null };
+  let written = await supabase.from('meal_steps').insert(steps.map((st, i) => stepRow(mealId, st, i, detailColumns !== false)));
+  if (written.error && detailColumns !== false && missingDetail(written.error)) {
+    detailColumns = false;
+    written = await supabase.from('meal_steps').insert(steps.map((st, i) => stepRow(mealId, st, i, false)));
+  } else if (!written.error && detailColumns === null) {
+    detailColumns = true;
+  }
+  return written;
+}
 const fileCache = new Map();
 
 function normalise(value) {
@@ -258,7 +302,7 @@ async function writeIngredients(mealId, recipe, existingFoods) {
     if (resolved.created) created += 1; else reused += 1;
     const stored = toStorage(seed.quantity, seed.unit) || { value: seed.quantity, unit: seed.unit };
     order += 1;
-    const row = await supabase.from('meal_ingredients').insert({
+    const base = {
       meal_id: mealId,
       food_id: resolved.food.id,
       quantity_g: stored.value,
@@ -268,7 +312,13 @@ async function writeIngredients(mealId, recipe, existingFoods) {
       option_group: seed.option_group || null,
       option_label: seed.option_label || null,
       is_selected: seed.option_group ? Boolean(seed.default) : true
-    });
+    };
+    const withPrep = detailColumns !== false && Boolean(seed.prep);
+    let row = await supabase.from('meal_ingredients').insert({ ...base, display_text: base.display_text, ...(withPrep ? { prep: seed.prep } : {}) });
+    if (row.error && withPrep && missingDetail(row.error)) {
+      detailColumns = false;
+      row = await supabase.from('meal_ingredients').insert({ ...base, display_text: base.display_text });
+    }
     if (row.error) return { ok: false, error: row.error };
   }
   return { ok: true, reused, created };
@@ -295,15 +345,7 @@ export async function reseedLibraryIngredients(mealId, recipe) {
   // Steps too, if they went missing with the ingredients.
   const steps = await supabase.from('meal_steps').select('id', { count: 'exact', head: true }).eq('meal_id', mealId);
   if (!steps.error && (steps.count || 0) === 0 && (recipe.steps || []).length) {
-    await supabase.from('meal_steps').insert((recipe.steps || []).map((step, i) => ({
-      meal_id: mealId,
-      step_number: i + 1,
-      instruction: step.instruction,
-      note: step.note || null,
-      duration_min: step.duration_min || null,
-      step_group: step.step_group || null,
-      while_waiting: Boolean(step.while_waiting)
-    })));
+    await insertSteps(mealId, recipe.steps || []);
   }
   return { ok: true, ...written };
 }
@@ -363,6 +405,8 @@ export async function addLibraryRecipe(recipe) {
     meal_type: recipe.default_slot || null,
     dietary_tags: recipe.dietary_tags || [],
     method_note: recipe.method_note || null,
+    prep_minutes: recipe.prep_minutes || null,
+    cook_minutes: recipe.cook_minutes || null,
     library_ref: recipe.slug
   };
   // meals.course arrives with migration 026. Sent while it may not exist,
@@ -389,17 +433,9 @@ export async function addLibraryRecipe(recipe) {
   }
   const { reused, created } = written;
 
-  const steps = (recipe.steps || []).map((step, i) => ({
-    meal_id: meal.data.id,
-    step_number: i + 1,
-    instruction: step.instruction,
-    note: step.note || null,
-    duration_min: step.duration_min || null,
-    step_group: step.step_group || null,
-    while_waiting: Boolean(step.while_waiting)
-  }));
+  const steps = recipe.steps || [];
   if (steps.length > 0) {
-    const written = await supabase.from('meal_steps').insert(steps);
+    const written = await insertSteps(meal.data.id, steps);
     if (written.error) return { ok: false, error: written.error };
   }
 
@@ -457,4 +493,28 @@ export async function addMissingToList(missing = []) {
     added += 1;
   }
   return { ok: true, added, skipped };
+}
+
+/**
+ * A saved copy of a library recipe has the method it was saved with. When
+ * the library recipe has since been rewritten in full detail, this swaps
+ * the copy's method for the new one, on your say-so only (principle 9:
+ * your data). Ingredients and amounts are left alone.
+ */
+export async function useRewrittenMethod(mealId, recipe) {
+  const steps = recipe.steps || [];
+  if (!mealId || !steps.length) return { ok: false, error: new Error('Nothing to use.') };
+  const old = await supabase.from('meal_steps').select('*').eq('meal_id', mealId);
+  if (old.error) return { ok: false, error: old.error };
+  const removed = await supabase.from('meal_steps').delete().eq('meal_id', mealId);
+  if (removed.error) return { ok: false, error: removed.error };
+  const written = await insertSteps(mealId, steps);
+  if (written.error) {
+    // Put the old method back rather than leave the meal with none.
+    const back = (old.data || []).map(({ id, created_at, updated_at, ...rest }) => rest);
+    if (back.length) await supabase.from('meal_steps').insert(back);
+    return { ok: false, error: written.error };
+  }
+  await supabase.from('meals').update({ prep_minutes: recipe.prep_minutes || null, cook_minutes: recipe.cook_minutes || null }).eq('id', mealId);
+  return { ok: true, steps: steps.length };
 }

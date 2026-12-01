@@ -90,6 +90,7 @@ Status values are deliberately blunt:
 | 040_sharing | APPLIED | 30 Nov 2026 | verified from Graeme's screenshot: all five checks PASS |
 | 041_shopping_together | APPLIED | 30 Nov 2026 | verified from Graeme's screenshot: all three checks PASS |
 | 042_your_home | APPLIED | 1 Dec 2026 | run against "Home OS" (screenshot 10:53), then VERIFY (10:53): four PASS. Rooms and pets sync to the household |
+| 043_recipe_detail | NOT YET RUN | — | written 1 Dec 2026 (full-detail recipes). meal_steps how, look_for, technique, about_min; meal_ingredients prep. The app saves without them until it is run |
 
 ## The honest caveat
 
