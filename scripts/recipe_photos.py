@@ -323,8 +323,21 @@ def split_grid(im, count):
         for c in range(ncol):
             box = (xs[c] + (pad if c else 0), ys[r] + (pad if r else 0),
                    xs[c + 1] - (pad if c < ncol - 1 else 0), ys[r + 1] - (pad if r < nrow - 1 else 0))
-            tiles.append(im.crop(box))
+            tiles.append(_trim_white(im.crop(box)))
     return tiles[:count]
+
+
+def _trim_white(t):
+    """Drop any plain white border left on a tile's outer edges."""
+    import numpy as np
+    a = np.asarray(t.convert('L'), dtype=float)
+    plain = lambda v: v.mean() > 235 and v.std() < 10
+    top, bot, lef, rig = 0, a.shape[0], 0, a.shape[1]
+    while top < bot // 4 and plain(a[top, :]): top += 1
+    while bot > a.shape[0] * 3 // 4 and plain(a[bot - 1, :]): bot -= 1
+    while lef < rig // 4 and plain(a[:, lef]): lef += 1
+    while rig > a.shape[1] * 3 // 4 and plain(a[:, rig - 1]): rig -= 1
+    return t.crop((lef, top, rig, bot))
 
 
 def add_photos(folder):
