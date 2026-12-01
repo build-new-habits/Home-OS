@@ -91,7 +91,7 @@ Status values are deliberately blunt:
 | 041_shopping_together | APPLIED | 30 Nov 2026 | verified from Graeme's screenshot: all three checks PASS |
 | 042_your_home | APPLIED | 1 Dec 2026 | run against "Home OS" (screenshot 10:53), then VERIFY (10:53): four PASS. Rooms and pets sync to the household |
 | 043_recipe_detail | APPLIED | 1 Dec 2026 | run against "Home OS", then VERIFY (screenshot 14:42): three PASS. Saved recipes now keep how, look_for, technique, about_min and ingredient prep |
-| 044_upkeep_pace | NOT YET RUN | — | written 1 Dec 2026. `upkeep_jobs.max_days`, the top of a "roughly every" range. Until it runs the range is kept on the phone |
+| 044_upkeep_pace | APPLIED | 1 Dec 2026 | run against "Home OS" (screenshot 22:28), then VERIFY (22:28): two PASS. Ranges like "Every 5–7 days" now sync to the household |
 
 ## The honest caveat
 
