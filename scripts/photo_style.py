@@ -1,4 +1,7 @@
-# scripts/photo_style.py — 1 Dec 2026 v3
+# scripts/photo_style.py — 1 Dec 2026 v4
+# v4 (Graeme, 1 Dec 2026): in a grid, each photo is its own set-up, a
+# different angle, framing and prop, so four plates never look like one shot
+# repeated. One shoot day (table, light, background) per set of ten grids.
 # v3: grid_style() and grid_plate() for prompts that make four photos at once.
 # A grid is one shoot day (the batch's day), one angle for all its photos:
 # grid 1 at the day's 45-degree height, grid 2 overhead, grid 3 at 45 again,
@@ -129,13 +132,46 @@ def grid_plate(r):
     return f"on a {PLATES[plate(r)]} plate or bowl"
 
 
-def grid_style(b, gi):
-    surface, light, blur, tilt = day(b)
-    view = ("Every photo shot from directly overhead, showing only the table top"
-            if gi == 2 else f"Every photo shot from {tilt}, as if seated at the table, with behind it only a soft, plain blur of {blur}")
-    return (f"All the photos are shot the same way, as one shoot. {view}. Set on {surface}, lit by {light}. "
-            "No walls, corners, windows, cabinets or other room details can be made out. "
-            "Close crop: the food fills most of each photo. Real home-cooked food, generous but realistic portions, "
-            "like phone photos taken in a real home: natural perspective, slightly imperfect, everything the right size. "
-            "No hands, no people, no text, no logos, no packaging, no other food or dishes in any photo. "
-            "Colours fresh and vivid but true to life.")
+SHOTS = {
+    'overhead': "shot from directly overhead, only the table top in the frame",
+    'seated': "shot from {tilt}, as if seated at the table",
+    'low': "shot low, almost at table height, so its height shows",
+    'close': "a tight close-up from about 30 degrees, the plate running off the edges, shallow focus",
+}
+ROTATION = ['seated', 'overhead', 'close', 'low']
+PROPS_GRID = ["a folded linen napkin beside it", "a fork resting on the plate edge", "nothing else in shot",
+              "a serving spoon beside it", "a glass of water out of focus", "the corner of a wooden board under it"]
+
+
+def set_day(s):
+    """One shoot day per set of ten grids; set 1 starts on the walnut table."""
+    return DAYS[(s - 1) % (len(DAYS) - 1) + 1]
+
+
+def shot_for(r, g, k):
+    """Each photo in a grid is its own set-up: a different angle and prop."""
+    name = r['name'].lower()
+    if r.get('default_slot') == 'drink' or TALL.search(name):
+        kind = 'low'
+    else:
+        kind = ROTATION[(g + k) % len(ROTATION)]
+    prop = PROPS_GRID[_h(r['slug'], 'gprop') % len(PROPS_GRID)]
+    return kind, prop
+
+
+def shot_words(kind, tilt, blur):
+    words = SHOTS[kind].format(tilt=tilt)
+    if kind != 'overhead':
+        words += f", behind it only a soft blur of {blur}"
+    return words
+
+
+def grid_style(s):
+    surface, light, blur, tilt = set_day(s)
+    return (f"These are four different set-ups from one shoot on the same day, not the same shot repeated: "
+            f"each photo has its own angle, framing and props, as a food photographer would vary them. "
+            f"All set on {surface}, lit by {light}. No walls, corners, windows, cabinets or other room details "
+            "can be made out. The food fills most of each photo. Real home-cooked food, generous but realistic "
+            "portions, like phone photos taken in a real home: natural perspective, slightly imperfect, everything "
+            "the right size. No hands, no people, no text, no logos, no packaging, no other food or dishes in any "
+            "photo. Colours fresh and vivid but true to life.")
