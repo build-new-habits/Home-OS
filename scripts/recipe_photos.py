@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-# scripts/recipe_photos.py — 1 Dec 2026 v6
+# scripts/recipe_photos.py — 1 Dec 2026 v7
+# v7: grids of four across the whole list, in sets of ten prompts (40 dishes
+# a set). Grids are fixed once made, in Docs/Current/photo_grids.json, so a
+# saved set-02/07.jpg always means grid 17. Each photo in a grid gets its own
+# angle and prop (photo_style.shot_for). Single photos named by batch still work.
 # v6: grids. Graeme, 1 Dec 2026: one dish per prompt was too slow. A batch of
 # ten is now three prompts: four dishes in a 2x2 grid (01-04), four more
 # (05-08), and two side by side (09-10). Grid membership is fixed by position
@@ -46,7 +50,7 @@
 import json, sys, os, re
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from photo_style import style, grid_style, grid_plate  # noqa: E402
+from photo_style import style, grid_style, grid_plate, shot_for, shot_words, set_day  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.join(REPO, 'data', 'recipe_library')
@@ -182,15 +186,29 @@ GRID_POSITIONS = {
 }
 
 
-def grids_of(batch):
-    # Fixed by position: 01-04, 05-08, 09-10 (a short last batch keeps the same rule).
-    return [batch[i:i + 4] for i in range(0, len(batch), 4)]
+GRIDS = os.path.join(REPO, 'Docs', 'Current', 'photo_grids.json')
 
 
-def dish_line(pos, r, ref):
+def fixed_grids(batches, have):
+    """Grids of four, fixed once made. New dishes without a photo join the end."""
+    grids = json.load(open(GRIDS))['grids'] if os.path.exists(GRIDS) else []
+    placed = {x for g in grids for x in g}
+    queue = [x for b in batches for x in b if x not in placed and x not in have]
+    if grids and len(grids[-1]) < 4:
+        last = grids.pop()
+        queue = last + queue
+    grids += [queue[i:i + 4] for i in range(0, len(queue), 4)]
+    json.dump({'note': 'Grid n is set (n-1)//10+1, photo ((n-1)%10)+1, saved as set-SS/NN.jpg. Do not reorder.',
+               'grids': grids}, open(GRIDS, 'w'), indent=1)
+    return grids
+
+
+def dish_line(pos, r, ref, g=0, k=0, s=1):
     names = visible(r, ref)
     meatless = not any(MEAT_FISH.search(i['ref']) and i['ref'] not in PLANT and not i['ref'].startswith('stock-') for i in r['ingredients'])
-    line = f"{pos}: {r['name']}, served {grid_plate(r)}."
+    _, _, blur, tilt = set_day(s)
+    kind, prop = shot_for(r, g, k)
+    line = f"{pos}: {r['name']}, served {grid_plate(r)}; {shot_words(kind, tilt, blur)}; {prop}."
     if names:
         line += f" Made with: {', '.join(names)}."
     if meatless:
@@ -198,15 +216,16 @@ def dish_line(pos, r, ref):
     return line
 
 
-def grid_prompt(rs, ref, b, gi):
+def grid_prompt(rs, ref, gnum):
+    sset = (gnum - 1) // 10 + 1
     if len(rs) == 1:
-        return copilot_prompt(rs[0], ref, 1, b)
-    layout, positions = GRID_POSITIONS[len(rs)]
-    shape = {'2x2': 'a 2×2 grid of four', '1x3': 'a row of three', '1x2': 'two side-by-side'}[layout]
+        rs = rs  # a lone last dish still goes through the grid wording
+    layout, positions = GRID_POSITIONS.get(len(rs), ('1x1', ['The photo']))
+    shape = {'2x2': 'a 2×2 grid of four', '1x3': 'a row of three', '1x2': 'two side-by-side', '1x1': 'one'}[layout]
     head = (f"Create an image: {shape} separate food photographs, each the same size, divided by a thin white line, "
             "with no text or labels anywhere. Each photo is its own dish on its own plate, and nothing crosses between photos.")
-    dishes = ' '.join(dish_line(p, r, ref) for p, r in zip(positions, rs))
-    return f"{head} {dishes} {grid_style(b, gi)}"
+    dishes = ' '.join(dish_line(p, r, ref, gnum, k, sset) for k, (p, r) in enumerate(zip(positions, rs)))
+    return f"{head} {dishes} {grid_style(sset)}"
 
 
 def copilot_prompt(r, ref, n=1, b=1):
@@ -254,25 +273,21 @@ def write_prompts():
             out.append('```')
             out.append('')
     page = []
-    gout = ['# Recipe photo prompts: grids', '',
-            'Each prompt makes up to four photos at once. Save each picture as the name above its prompt,',
-            'for example `batch-011/g2.jpg`, in a folder per batch, and drop the folders into a Home OS chat.', '']
-    for i, batch in enumerate(batches, start=1):
-        first = by.get(batch[0]) if batch else None
-        c = (first.get('cuisine') if first else '') or ''
+    gout = ['# Recipe photo prompts: grids of four', '',
+            'Each prompt makes four photos in one picture. Ten prompts make a set (40 dishes).',
+            'Save each picture as the name above its prompt, for example `set-02/07.jpg`, and drop them into a Home OS chat.', '']
+    for gnum, grid in enumerate(fixed_grids(batches, have), start=1):
+        rs = [by[x] for x in grid if x in by]
+        if not rs or all(r['slug'] in have for r in rs):
+            continue
+        sset, n = (gnum - 1) // 10 + 1, (gnum - 1) % 10 + 1
+        c = rs[0].get('cuisine') or ''
         g = 'Shop-bought' if c == 'Grab and go' else c if c in SEASON_ORDER else 'Everyday cooking'
-        for gi, grid in enumerate(grids_of(batch), start=1):
-            rs = [by[s] for s in grid if s in by]
-            if not rs or all(r['slug'] in have for r in rs):
-                continue
-            start = (gi - 1) * 4 + 1
-            nums = f'{start:02d}' if len(rs) == 1 else f'{start:02d}–{start + len(rs) - 1:02d}'
-            name = ' · '.join(r['name'] for r in rs)
-            prompt = grid_prompt(rs, ref, i, gi)
-            save = f'batch-{i:03d}/g{gi}.jpg'
-            page.append({'b': i, 'n': gi, 'slug': f'grid-{i:03d}-{gi}', 'label': f'G{gi}', 'save': save,
-                         'name': f'{nums}: {name}', 'g': g, 'p': prompt})
-            gout += [f'**Batch {i:03d} · grid {gi} ({nums})** — save as `{save}`', '', '```text', prompt, '```', '']
+        prompt = grid_prompt(rs, ref, gnum)
+        save = f'set-{sset:02d}/{n:02d}.jpg'
+        page.append({'b': sset, 'n': n, 'slug': f'grid-{gnum:03d}', 'save': save,
+                     'name': ' · '.join(r['name'] for r in rs), 'g': g, 'p': prompt})
+        gout += [f'**Set {sset:02d} · {n:02d}** — save as `{save}`', '', '```text', prompt, '```', '']
     open(os.path.join(REPO, 'Docs', 'Current', 'PHOTO_GRID_PROMPTS.md'), 'w').write('\n'.join(gout))
     json.dump(page, open(os.path.join(REPO, 'Docs', 'Current', 'photo_prompts.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     path = os.path.join(REPO, 'Docs', 'Current', 'PHOTO_PROMPTS.md')
@@ -326,18 +341,19 @@ def add_photos(folder):
         k = int(m.group(1))
         batch = all_b[k - 1] if 0 < k <= len(all_b) else []
     work = []
+    sm = re.search(r'set-(\d+)', os.path.basename(os.path.normpath(folder)))
+    grids = json.load(open(GRIDS))['grids'] if sm and os.path.exists(GRIDS) else []
     for fname in sorted(os.listdir(folder)):
         stem, ext = os.path.splitext(fname)
-        gm = re.fullmatch(r'g(\d)', stem.lower())
-        if gm and batch and ext.lower() in ('.png', '.jpg', '.jpeg', '.webp'):
-            grids = grids_of(batch)
-            gi = int(gm.group(1))
-            if not 0 < gi <= len(grids):
+        if sm and stem.isdigit() and ext.lower() in ('.png', '.jpg', '.jpeg', '.webp'):
+            gnum = (int(sm.group(1)) - 1) * 10 + int(stem)
+            if not 0 < gnum <= len(grids):
                 skipped.append(fname)
                 continue
-            members = grids[gi - 1]
-            tiles = split_grid(Image.open(os.path.join(folder, fname)).convert('RGB'), len(members))
-            work += [(f'{fname}[{k + 1}]', s, t) for k, (s, t) in enumerate(zip(members, tiles))]
+            members = grids[gnum - 1]
+            im0 = Image.open(os.path.join(folder, fname)).convert('RGB')
+            tiles = split_grid(im0, len(members)) if len(members) > 1 else [im0]
+            work += [(f'{fname}[{k + 1}]', x, t) for k, (x, t) in enumerate(zip(members, tiles))]
         else:
             work.append((fname, None, None))
     for fname, gslug, gimg in work:
