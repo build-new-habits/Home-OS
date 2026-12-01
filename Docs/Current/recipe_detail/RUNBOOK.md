@@ -1,5 +1,13 @@
 # Home-OS: Recipe Detail Rewrite — Runbook
-01 Dec 2026 v2
+01 Dec 2026 v3
+
+v3: scheduled runs claim the work with a branch named
+`recipe-detail-run-YYYYMMDD-HHMM` (UTC) pushed before writing anything. A
+run that finds such a branch under 3 hours old steps aside; one older than
+3 hours is a dead run, and its branch is deleted. The branch is deleted
+after the merge. When the queue is empty, the run turns the scheduled task
+off (trig_018fZzMfk9sHgoN7KEiJuhyo). Chat batches use
+`recipe-detail-batch-NNN` and `--from-end`, and never block a run.
 
 v2: runs every 3 hours (8 a day). Chat batches take from the back of the
 queue (`--from-end`).
@@ -92,11 +100,12 @@ does each step say how long, on what heat, and what to look for?
 
 ## 5. Commit, PR, merge
 ```bash
-git checkout -b recipe-detail-$(date +%Y%m%d-%H%M)
+# Scheduled runs: you are already on your recipe-detail-run-… branch (claimed
+# at the start). Chat batches: git checkout -b recipe-detail-batch-NNN
 git add -A && git commit -m "Recipe detail: <n> recipes to the full standard (<first slug> … <last slug>)"
 git push -q origin HEAD
 gh pr create --fill --base main   # or the GitHub API with the token
-gh pr merge --merge --delete-branch
+gh pr merge --merge --delete-branch   # a run deletes its run branch even if this fails
 git fetch -q origin && git log --oneline origin/main -1
 ```
 If `gh` is not signed in, use the REST API with the token
