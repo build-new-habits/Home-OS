@@ -1,7 +1,10 @@
-// scripts/detail_queue.mjs — 01 Dec 2026 v1
+// scripts/detail_queue.mjs — 01 Dec 2026 v2
+// v2: --from-end takes the batch from the BACK of the queue. Batches done
+//     in the chat use it, so they never pick the same recipes as a
+//     scheduled run, which always takes from the front.
 // What to rewrite next to the full-detail standard (RECIPE_STEP_STYLE.md v2).
 //
-//   node scripts/detail_queue.mjs [count]
+//   node scripts/detail_queue.mjs [count] [--from-end]
 //
 // Prints the next recipes not yet marked "detail": 2, in this order:
 //   1. Recipes with a photo (data/recipe_images.json order) — the photo
@@ -15,7 +18,9 @@ import path from 'node:path';
 
 const REPO = process.env.GATE_REPO || process.cwd();
 const LIB = path.join(REPO, 'data', 'recipe_library');
-const count = Number(process.argv[2]) || 20;
+const args = process.argv.slice(2);
+const fromEnd = args.includes('--from-end');
+const count = Number(args.find((a) => /^\d+$/.test(a))) || 20;
 
 const images = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'recipe_images.json'), 'utf8')).images || {};
 const all = new Map();
@@ -34,7 +39,8 @@ for (const slug of all.keys()) push(slug);
 
 const todo = order.filter((s) => all.get(s).r.detail !== 2);
 const done = order.length - todo.length;
-for (const slug of todo.slice(0, count)) {
+const pick = fromEnd ? todo.slice(-count).reverse() : todo.slice(0, count);
+for (const slug of pick) {
   const { file, r } = all.get(slug);
   console.log(`${file}\t${slug}\t${r.name}${images[slug] ? '\t(photo)' : ''}`);
 }
