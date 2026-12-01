@@ -1,4 +1,6 @@
-# scripts/photo_style.py — 1 Dec 2026 v4
+# scripts/photo_style.py — 1 Dec 2026 v5
+# v5: drinks and tall food vary between low, seated and close-up (set 11
+# came back all side-on and looked repeated).
 # v4 (Graeme, 1 Dec 2026): in a grid, each photo is its own set-up, a
 # different angle, framing and prop, so four plates never look like one shot
 # repeated. One shoot day (table, light, background) per set of ten grids.
@@ -152,7 +154,8 @@ def shot_for(r, g, k):
     """Each photo in a grid is its own set-up: a different angle and prop."""
     name = r['name'].lower()
     if r.get('default_slot') == 'drink' or TALL.search(name):
-        kind = 'low'
+        # Tall food and drinks: never straight down, but still varied.
+        kind = ['low', 'seated', 'close'][(g + k) % 3]
     else:
         kind = ROTATION[(g + k) % len(ROTATION)]
     prop = PROPS_GRID[_h(r['slug'], 'gprop') % len(PROPS_GRID)]
