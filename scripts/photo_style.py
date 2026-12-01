@@ -1,4 +1,8 @@
-# scripts/photo_style.py — 30 Nov 2026 v2
+# scripts/photo_style.py — 1 Dec 2026 v3
+# v3: grid_style() and grid_plate() for prompts that make four photos at once.
+# A grid is one shoot day (the batch's day), one angle for all its photos:
+# grid 1 at the day's 45-degree height, grid 2 overhead, grid 3 at 45 again,
+# so a batch still mixes views.
 # v2: shoot days (Graeme, 30 Nov 2026: "the images where the corner can be
 # seen are starting to look the same... like a new set and a new day for
 # photographing the food"). Each batch is one shoot day: its own table, light
@@ -117,3 +121,21 @@ def style(r, n, b=1):
                if _h(r['slug'], 'napkin') % 3 == 0 else "Nothing else on the table.")
     out.append(TAIL)
     return ' '.join(out)
+
+
+def grid_plate(r):
+    if r.get('default_slot') == 'drink':
+        return 'in a clear glass'
+    return f"on a {PLATES[plate(r)]} plate or bowl"
+
+
+def grid_style(b, gi):
+    surface, light, blur, tilt = day(b)
+    view = ("Every photo shot from directly overhead, showing only the table top"
+            if gi == 2 else f"Every photo shot from {tilt}, as if seated at the table, with behind it only a soft, plain blur of {blur}")
+    return (f"All the photos are shot the same way, as one shoot. {view}. Set on {surface}, lit by {light}. "
+            "No walls, corners, windows, cabinets or other room details can be made out. "
+            "Close crop: the food fills most of each photo. Real home-cooked food, generous but realistic portions, "
+            "like phone photos taken in a real home: natural perspective, slightly imperfect, everything the right size. "
+            "No hands, no people, no text, no logos, no packaging, no other food or dishes in any photo. "
+            "Colours fresh and vivid but true to life.")
