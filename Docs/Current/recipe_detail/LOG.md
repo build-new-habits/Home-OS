@@ -10,3 +10,4 @@ Procedure: RUNBOOK.md.
 | 1 Dec 2026, afternoon | 25 | xmas-classic-nut-loaf … chef-king-prawn-laksa | 60 of 2,285 | Third batch, in the chat. A recipe started the day before may name its first stage "Get ready (the day before)"; the gate accepts any stage name starting "Get ready" |
 | 1 Dec 2026, afternoon | 25 | lux-korean-short-ribs … chef-pork-saltimbocca-tenderloin | 85 of 2,285 | Fourth batch, in the chat |
 | 1 Dec 2026, afternoon | 25 | chef-cataplana-clams-prawns-hake … chef-espresso-martini | 110 of 2,285 | Fifth batch, in the chat. First drinks: same standard, cook time 0 where nothing is cooked. Gate fix: orange liqueur, ginger beer need no prep note |
+| 1 Dec 2026, 17:13 UTC (scheduled run) | 25 | lux-espresso-tonic … chef-mulled-white-wine-pear | 135 of 2,285 | All drinks. Nothing left out. Raw egg white note added to the maple whisky sour; per-glass amounts now say "half in each" so they scale |
