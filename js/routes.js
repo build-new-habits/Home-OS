@@ -352,6 +352,9 @@ export const routes = [
   { path: 'upkeep-week', title: 'Upkeep: week', load: () => import('./views/upkeepWeek.js') },
   { path: 'upkeep-rooms', title: 'Upkeep: rooms', load: () => import('./views/upkeepRooms.js') },
   { path: 'upkeep-room', title: 'A room', load: () => import('./views/upkeepRoom.js') },
+  // 1 Dec 2026: your pets' jobs, and jobs for a time of year.
+  { path: 'upkeep-pets', title: 'Your pets', load: () => import('./views/upkeepPets.js') },
+  { path: 'upkeep-year', title: 'Times of year', load: () => import('./views/upkeepYear.js') },
   { path: 'upkeep-seasons', title: 'Upkeep: seasons', load: () => import('./views/upkeepSeasons.js') },
   { path: 'upkeep-job', title: 'A job', load: () => import('./views/upkeepJob.js') },
   // 28 Nov 2026. Appended (Phase 46b): a job's steps, for Do it with me.

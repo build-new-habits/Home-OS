@@ -248,6 +248,8 @@ export const UPKEEP_PAGES = [
   { path: 'upkeep-week', title: 'Week', blurb: 'The week as it falls, or evened out.' },
   { path: 'upkeep-rooms', title: 'Rooms', blurb: 'How each room is doing.' },
   { path: 'upkeep-room', title: 'A room', blurb: 'One room’s jobs.' },
+  { path: 'upkeep-pets', title: 'Your pets', blurb: 'Who lives with you, and the jobs you do for them.' },
+  { path: 'upkeep-year', title: 'Times of year', blurb: 'Garden and house jobs that come round once or twice a year.' },
   { path: 'upkeep-seasons', title: 'Seasons', blurb: 'The bigger jobs, spread over Saturdays.' },
   { path: 'upkeep-setup', title: 'Set up your home', blurb: 'Rooms and who lives here, in a minute.' },
   { path: 'upkeep-last', title: 'When did you last…?', blurb: 'So the bars start honest.' },

@@ -1,65 +1,100 @@
-// js/views/upkeepRooms.js — 28 Nov 2026 v1
-// Phase 46. Upkeep › Rooms (#/upkeep-rooms). How each room is doing.
-//
-// How the bars work, then one card per room: its icon, its name, the bar of
-// its most-ready job, and what's next. Each card opens the room's jobs.
+// js/views/upkeepRooms.js — 1 Dec 2026 v2
+// v2 (Graeme: "I need to be able to edit rooms ... I also have extra rooms
+// ... and we call it different names"). From the canvas, "Your rooms":
+//   • Your pets and Times of year, first;
+//   • one row per room you have: its name (yours), how tidy, how many jobs.
+//     Tap a room, then Edit, to rename or remove it;
+//   • + Add a room, a name, and it's yours to fill.
+// Phase 46. Upkeep › Rooms (#/upkeep-rooms).
 
 import { readStandards, applyStandards, STANDARDS } from '../data/upkeepRooms.js';
 import { el } from '../lib/dom.js';
-import { createActionBar } from '../components/actionBar.js';
-import { loadUpkeep, ROOM_LABELS, ROOM_ORDER } from '../data/upkeep.js';
-import { freshness, stateLabel } from '../lib/choreCoach.js';
-import { ROUTES, upkeepTabs, freshnessBar, roomIcon, isoToday } from '../components/upkeepParts.js';
+import { announce } from '../lib/a11y.js';
+import { loadUpkeep } from '../data/upkeep.js';
+import { myRooms, addRoom, syncRooms, readPets, PET_TYPES } from '../data/homeRooms.js';
+import { freshness } from '../lib/choreCoach.js';
+import { ROUTES, roomIcon, isoToday } from '../components/upkeepParts.js';
+import { pageHead, linkRow } from '../components/pageHead.js';
+import { openDetailSheet } from '../components/detailSheet.js';
 
 export function render(mountEl) {
   const controller = new AbortController();
   const { signal } = controller;
   let destroyed = false;
   const today = isoToday();
+  let jobs = []; let done = [];
 
-  mountEl.appendChild(el('h1', { text: 'Upkeep' }));
-  mountEl.appendChild(upkeepTabs('rooms'));
-  const key = el('section', { class: 'card', 'aria-labelledby': 'upkeep-key-h' });
-  key.append(el('h2', { id: 'upkeep-key-h', text: 'How the bars work' }),
-    el('p', { text: 'Tap a room to choose how tidy you like it, and the pace of each job in it. A bar fills as time passes since a job was done. Full means ready when you are. A dashed bar is a guess until you next do the job. Nothing turns red, and nothing counts against you.' }));
-  const legend = el('div', { class: 'upkeep-legend', 'aria-hidden': 'true' });
-  for (const v of [0.1, 0.6, 0.85, 1]) legend.appendChild(freshnessBar(v, { compact: true }));
-  key.appendChild(legend);
+  mountEl.appendChild(el('a', { class: 'back-link', href: ROUTES.today, text: 'Upkeep' }));
+  const head = pageHead({ title: 'Your rooms', sub: 'Name them your way. Each room has its own jobs.' });
+  mountEl.appendChild(head.element);
   const body = el('div', { class: 'upkeep' });
-  mountEl.append(key, body);
-  mountEl.appendChild(createActionBar({ label: 'Add a job', href: ROUTES.job, signal }).element);
+  mountEl.appendChild(body);
 
-  loadUpkeep().then((res) => {
-    if (destroyed) return;
-    // 30 Nov 2026: bars follow each room's How clean is fine.
+  function paint() {
+    body.replaceChildren();
+    const pets = readPets();
+    const petWords = pets.length ? pets.map((p) => (PET_TYPES.find((t) => t.value === p) || {}).label).filter(Boolean).join(', ') : 'Who lives with you, and what they need';
+    const yearCount = jobs.filter((j) => !j.archived && !j.due_on && Array.isArray(j.months) && j.months.length && j.interval_days >= 150).length;
+    body.appendChild(el('section', { class: 'row-group' }, [el('ul', { class: 'row-group-list' }, [
+      linkRow({ href: ROUTES.pets, title: 'Your pets', sub: petWords }).element,
+      linkRow({ href: ROUTES.year, title: 'Times of year', sub: yearCount ? `${yearCount} garden and house ${yearCount === 1 ? 'job' : 'jobs'} through the year` : 'Garden and house jobs that come round once a year' }).element
+    ])]));
+
     const standards = readStandards();
-    const jobs = applyStandards(res.data.jobs.filter((j) => !j.archived && !j.due_on), standards);
-    const done = res.data.done;
+    const live = applyStandards(jobs.filter((j) => !j.archived && !j.due_on), standards);
+    const section = el('section', { class: 'row-group', 'aria-labelledby': 'rooms-h' }, [el('h2', { id: 'rooms-h', class: 'row-group-h', text: 'Rooms' })]);
+    const list = el('ul', { class: 'row-group-list' });
+    for (const r of myRooms()) {
+      const inRoom = live.filter((j) => j.room === r.key);
+      // A built-in room you have no jobs in stays out of the way; yours always shows.
+      if (!inRoom.length && !r.custom) continue;
+      const guesses = inRoom.filter((j) => freshness(j, done, today).guess).length;
+      const tidy = (STANDARDS.find((s) => s.value === (standards[r.key] || 'usual')) || {}).label;
+      const sub = [`How tidy: ${tidy}`, `${inRoom.length} ${inRoom.length === 1 ? 'job' : 'jobs'}`,
+        guesses ? `${guesses} ${guesses === 1 ? 'is a guess' : 'are guesses'}` : ''].filter(Boolean).join(' · ');
+      const a = el('a', { class: 'row-link upkeep-room-link', href: `${ROUTES.room}?room=${encodeURIComponent(r.key)}` }, [
+        roomIcon(r.key),
+        el('span', { class: 'row-text' }, [el('span', { class: 'row-title', text: r.name }), el('span', { class: 'row-sub', text: sub })]),
+        el('span', { class: 'row-chev', 'aria-hidden': 'true', text: '›' })
+      ]);
+      list.appendChild(el('li', {}, [a]));
+    }
+    section.appendChild(list);
+    body.appendChild(section);
+
+    const add = el('button', { type: 'button', class: 'shop-add-row upkeep-add-room', 'aria-haspopup': 'dialog', text: '+ Add a room' });
+    add.addEventListener('click', () => openAdd(add), { signal });
+    body.append(add, el('p', { class: 'field-hint', text: 'Tap a room, then Edit, to rename it or remove it. No utility room? Remove it, and its jobs go with it.' }));
+  }
+
+  function openAdd(opener) {
+    openDetailSheet({ title: 'Add a room', returnFocusTo: opener, build(sheet, api) {
+      const form = el('form', { class: 'upkeep-room-form', novalidate: '' });
+      const input = el('input', { id: 'new-room-name', type: 'text', maxlength: '40', autocomplete: 'off', placeholder: 'Snug, Study, Garden room…' });
+      const err = el('p', { id: 'new-room-err', class: 'field-error', role: 'alert' });
+      form.append(el('div', { class: 'field' }, [el('label', { for: 'new-room-name', text: 'What do you call it?' }), input, err]),
+        el('button', { type: 'submit', class: 'btn btn-primary btn-block', text: 'Add the room' }));
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const res = await addRoom(input.value);
+        if (!res.ok) { err.textContent = res.error.message; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', 'new-room-err'); input.focus(); return; }
+        api.close();
+        announce(`${res.data.name} added. Add its jobs next.`);
+        window.location.hash = `${ROUTES.room}?room=${encodeURIComponent(res.data.key)}`;
+      });
+      sheet.appendChild(form);
+      setTimeout(() => input.focus(), 0);
+    } });
+  }
+
+  Promise.all([loadUpkeep(), syncRooms()]).then(([res]) => {
+    if (destroyed) return;
+    jobs = res.data.jobs; done = res.data.done;
     if (!jobs.length) {
       body.appendChild(el('p', { class: 'card', text: 'No rooms yet. Set up your home from Today.' }));
       return;
     }
-    body.appendChild(el('h2', { text: 'Your rooms' }));
-    const list = el('ul', { class: 'hub-list' });
-    for (const room of ROOM_ORDER) {
-      const inRoom = jobs.filter((j) => j.room === room);
-      if (!inRoom.length) continue;
-      const rows = inRoom.map((j) => ({ job: j, f: freshness(j, done, today) }))
-        .sort((a, b) => (b.f.value ?? -1) - (a.f.value ?? -1));
-      const top = rows[0];
-      const guesses = rows.filter((r) => r.f.guess).length;
-      const li = el('li', { class: 'hub-item' });
-      const a = el('a', { class: 'hub-link upkeep-room-link', href: `${ROUTES.room}?room=${room}` });
-      const text = el('span', { class: 'hub-text' });
-      const head = el('span', { class: 'upkeep-room-head' });
-      head.append(roomIcon(room), el('span', { class: 'hub-title', text: ROOM_LABELS[room] }));
-      text.append(head, freshnessBar(top.f.value, { guess: top.f.guess, name: ROOM_LABELS[room] }),
-        el('span', { class: 'hub-blurb', text: `How tidy: ${(STANDARDS.find((s) => s.value === (standards[room] || 'usual')) || {}).label} · ${inRoom.length} ${inRoom.length === 1 ? 'job' : 'jobs'} · next: ${top.job.title.toLowerCase()}, ${stateLabel(top.f.value).toLowerCase()}${guesses ? ` · ${guesses} ${guesses === 1 ? 'is a guess' : 'are guesses'}` : ''}` }));
-      a.append(text, el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
-      li.appendChild(a);
-      list.appendChild(li);
-    }
-    body.appendChild(list);
+    paint();
   });
 
   return () => { destroyed = true; controller.abort(); };

@@ -12,7 +12,8 @@ import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from './toast.js';
 import { openDetailSheet } from './detailSheet.js';
-import { saveJob, markDone, undoDone, ROOM_LABELS } from '../data/upkeep.js';
+import { saveJob, markDone, undoDone } from '../data/upkeep.js';
+import { roomName } from '../data/homeRooms.js';
 import { setMoves } from '../data/upkeepMoves.js';
 import { addDaysIso } from '../lib/choreCoach.js';
 import { OFTEN, everyWords } from '../data/upkeepRooms.js';
@@ -34,7 +35,7 @@ export function openJobSheet({ job, todayIso, done = false, version = 'full', mi
   const changed = () => { if (typeof onChanged === 'function') onChanged(); };
   openDetailSheet({
     title: version === 'quick' && job.quick ? job.quick.title : job.title,
-    subtitle: [ROOM_LABELS[job.room], `${mins} min`, steps.length ? `${steps.length} steps` : '', everyWords(job)].filter(Boolean).join(' · '),
+    subtitle: [roomName(job.room), `${mins} min`, steps.length ? `${steps.length} steps` : '', everyWords(job)].filter(Boolean).join(' · '),
     returnFocusTo,
     build(body, api) {
       if (steps.length && !done) {

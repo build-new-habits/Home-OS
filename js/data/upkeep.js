@@ -118,12 +118,13 @@ let content = null;
 export async function loadContent() {
   if (content) return { ok: true, data: content };
   try {
-    const [t, p] = await Promise.all(['templates', 'packs'].map(async (name) => {
+    const [t, p, x] = await Promise.all(['templates', 'packs', 'extras'].map(async (name) => {
       const res = await fetch(new URL(`../../data/upkeep/${name}.json`, import.meta.url).href);
       if (!res.ok) throw new Error(`data/upkeep/${name}.json returned ${res.status}`);
       return res.json();
     }));
-    content = { templates: t.templates || [], packs: p.packs || [] };
+    // 1 Dec 2026: extras.json — pet care by pet, and times-of-year jobs.
+    content = { templates: t.templates || [], packs: p.packs || [], pets: x.pets || {}, yearly: x.yearly || [] };
     return { ok: true, data: content };
   } catch (error) {
     console.error('Upkeep content unavailable:', error);
