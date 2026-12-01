@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-# scripts/recipe_photos.py — 1 Dec 2026 v7
+# scripts/recipe_photos.py — 1 Dec 2026 v8
+# v8: ingredient notes go in brackets and the prompt says never to write them on
+# the picture (set 09 came back with "Made with:" captions printed on photos).
 # v7: grids of four across the whole list, in sets of ten prompts (40 dishes
 # a set). Grids are fixed once made, in Docs/Current/photo_grids.json, so a
 # saved set-02/07.jpg always means grid 17. Each photo in a grid gets its own
@@ -210,9 +212,9 @@ def dish_line(pos, r, ref, g=0, k=0, s=1):
     kind, prop = shot_for(r, g, k)
     line = f"{pos}: {r['name']}, served {grid_plate(r)}; {shot_words(kind, tilt, blur)}; {prop}."
     if names:
-        line += f" Made with: {', '.join(names)}."
+        line += f" (cooked with {', '.join(names)})"
     if meatless:
-        line += ' No meat or fish in this one.'
+        line += ' (no meat or fish)'
     return line
 
 
@@ -223,7 +225,8 @@ def grid_prompt(rs, ref, gnum):
     layout, positions = GRID_POSITIONS.get(len(rs), ('1x1', ['The photo']))
     shape = {'2x2': 'a 2×2 grid of four', '1x3': 'a row of three', '1x2': 'two side-by-side', '1x1': 'one'}[layout]
     head = (f"Create an image: {shape} separate food photographs, each the same size, divided by a thin white line, "
-            "with no text or labels anywhere. Each photo is its own dish on its own plate, and nothing crosses between photos.")
+            "with no text or labels anywhere. Each photo is its own dish on its own plate, and nothing crosses between photos. "
+            "The notes in brackets are only for you: never write them, or any captions, labels, ingredient lists or other words, on the picture.")
     dishes = ' '.join(dish_line(p, r, ref, gnum, k, sset) for k, (p, r) in enumerate(zip(positions, rs)))
     return f"{head} {dishes} {grid_style(sset)}"
 
