@@ -1,4 +1,4 @@
-// js/views/upkeepWeek.js — 30 Nov 2026 v4
+// js/views/upkeepWeek.js — 1 Dec 2026 v5 (days fold; today marked)
 // v4: the planning model in Upkeep (revision 39). Each day's jobs are
 // things you can choose (tap, tick and bold, never colour alone), then Move
 // to another day, Next week, or Put back; Swap trades two days. Moves are
@@ -76,11 +76,12 @@ export function render(mountEl) {
   const { signal } = controller;
   let destroyed = false;
   const today = isoToday();
+  const openDays = new Map(); // iso → open, while on this page
   const thisMonday = addDaysIso(today, -weekdayOf(today));
   const wParam = new URLSearchParams((window.location.hash.split('?')[1]) || '').get('w');
   const asked = wParam === null || wParam === '' ? NaN : Number(wParam);
-  // No ?w= means next week, as before.
-  let offset = Number.isInteger(asked) && asked >= 0 && asked <= MAX_WEEKS ? asked : 1;
+  // No ?w= means this week (1 Dec 2026: "highlight the day I'm on").
+  let offset = Number.isInteger(asked) && asked >= 0 && asked <= MAX_WEEKS ? asked : 0;
   let monday = addDaysIso(thisMonday, offset * 7);
   let jobs = []; let done = [];
   let even = true;
@@ -149,11 +150,28 @@ export function render(mountEl) {
 
     const max = Math.max(1, ...asFalls.days.map((d) => d.minutes), ...shaped.days.map((d) => d.cap || 0));
     for (const d of shaped.days) {
-      const day = el('article', { class: 'card upkeep-day', 'aria-labelledby': `day-${d.index}` });
+      // 1 Dec 2026 (Graeme: "I need each day collapsible. And highlight the
+      // day I'm on"): each day folds; today is open and marked Today; a
+      // day already gone starts folded. The fold remembers itself while
+      // you stay on the page.
+      const isToday = d.iso === today;
+      const isPast = d.iso < today;
+      const day = el('details', { class: `card upkeep-day${isToday ? ' is-today' : ''}${isPast ? ' is-past' : ''}`, 'data-iso': d.iso });
+      day.open = openDays.has(d.iso) ? openDays.get(d.iso) : !isPast;
+      day.addEventListener('toggle', () => openDays.set(d.iso, day.open), { signal });
+      const summary = el('summary', { class: 'upkeep-day-summary' }, [
+        el('h3', { id: `day-${d.index}` }, [
+          ...(isToday ? [el('span', { class: 'upkeep-today-badge', text: 'Today' })] : []),
+          el('span', { text: `${d.name} ${dayMonth(d.iso)}` }),
+          ...(d.light ? [el('span', { class: 'field-hint', text: ' · light day' })] : [])
+        ]),
+        el('span', { class: 'upkeep-day-meta' }, [
+        el('span', { class: 'upkeep-day-count', text: `${d.jobs.length} ${d.jobs.length === 1 ? 'job' : 'jobs'} · ` }),
+        el('span', { class: 'upkeep-day-mins', text: d.cap == null ? `${d.minutes} min` : `${d.minutes} of ${d.cap} min` })
+      ])
+      ]);
+      day.appendChild(summary);
       const head = el('div', { class: 'upkeep-plan-head' });
-      const h = el('h3', { id: `day-${d.index}`, text: `${d.name} ${dayMonth(d.iso)}` });
-      if (d.light) h.appendChild(el('span', { class: 'field-hint', text: ' · light day' }));
-      head.append(h, el('span', { class: 'upkeep-day-mins', text: d.cap == null ? `${d.minutes} min` : `${d.minutes} of ${d.cap} min` }));
       const bar = el('div', { class: 'upkeep-daybar', 'aria-hidden': 'true' });
       const fill = el('span');
       fill.style.width = `${Math.round((d.minutes / max) * 100)}%`;

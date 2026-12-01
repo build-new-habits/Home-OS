@@ -49,8 +49,8 @@ export function render(mountEl) {
   const sub = el('p', { class: 'page-head-sub' });
   head.append(el('div', { class: 'page-head-row' }, [el('div', {}, [h1, sub])]));
 
-  const fine = el('fieldset', { class: 'upkeep-standard' }, [el('legend', { text: 'How clean is fine in here?' })]);
-  const seg = el('div', { class: 'upkeep-standard-seg', role: 'group', 'aria-label': 'How clean is fine' });
+  const fine = el('fieldset', { class: 'upkeep-standard' }, [el('legend', { text: 'How tidy do you like it in here?' })]);
+  const seg = el('div', { class: 'upkeep-standard-seg', role: 'group', 'aria-label': 'How tidy' });
   const segWords = el('p', { class: 'field-hint upkeep-standard-words', role: 'status' });
   fine.append(seg, segWords);
   head.appendChild(fine);
@@ -95,11 +95,13 @@ export function render(mountEl) {
       const btn = el('button', { type: 'button', class: 'row-link upkeep-room-job', 'aria-haspopup': 'dialog' }, [
         el('span', { class: 'row-text' }, [
           el('span', { class: 'row-title', text: job.title }),
-          el('span', { class: 'row-sub', text: [everyWords(original), `${job.minutes} min`, who ? `${who} is on it` : '', when].filter(Boolean).join(' · ') })
+          el('span', { class: 'row-sub', text: [`${job.minutes} min`, who ? `${who} is on it` : '', when].filter(Boolean).join(' · ') })
         ]),
+        // 1 Dec 2026: the pace is on show, so it is plain you can change it.
+        el('span', { class: 'row-pace', 'aria-hidden': 'true', text: everyWords(original) }),
         el('span', { class: 'row-chev', 'aria-hidden': 'true', text: '›' })
       ]);
-      btn.setAttribute('aria-label', `${job.title}. ${everyWords(original)}, ${job.minutes} minutes. ${when}. Change`);
+      btn.setAttribute('aria-label', `${job.title}. Pace: ${everyWords(original)}. ${job.minutes} minutes. ${when}. Change pace or job`);
       btn.addEventListener('click', () => openJobSheet({ job: original, todayIso: today, done: doneToday.has(job.id), returnFocusTo: btn, onChanged: reload }));
       ul.appendChild(el('li', { class: 'upkeep-job' }, [btn]));
     }

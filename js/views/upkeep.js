@@ -96,9 +96,11 @@ export function render(mountEl) {
   const status = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
   const body = el('div', { class: 'upkeep' });
   body.appendChild(el('p', { class: 'field-hint', text: 'Looking at the house…' }));
-  mountEl.append(status, body);
   const action = createActionBar({ label: 'Start', href: ROUTES.today, signal });
-  mountEl.appendChild(action.element);
+  // 1 Dec 2026 (Graeme: "I need the start button to come at the top"):
+  // Start sits under the head, the first thing you can do, not at the foot.
+  action.element.classList.add('action-bar--top');
+  mountEl.append(status, action.element, body);
   const actionLink = action.element.querySelector('a');
 
   const say = (words) => { status.textContent = words; announce(words); };
@@ -227,7 +229,7 @@ export function render(mountEl) {
     body.appendChild(jobsGroup);
     paintDoneToday();
     const placeRows = [
-      linkRow({ href: ROUTES.rooms, title: 'Rooms', sub: 'How clean is fine, and how often each job comes round' }).element,
+      linkRow({ href: ROUTES.rooms, title: 'Rooms', sub: 'How tidy each room should be, and how often each job comes round' }).element,
       linkRow({ href: ROUTES.week, title: 'The week', sub: 'Move jobs, or swap two days' }).element
     ];
     if (people.members.length > 1) {
