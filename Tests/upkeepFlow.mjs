@@ -134,6 +134,7 @@ check('every picked job says why', $$('.upkeep-job').every((c) => c.querySelecto
 check('every bar has words for screen readers', $$('.upkeep-bar').every((b) => /of 5$/.test(b.getAttribute('aria-label'))));
 check('nothing says overdue or missed', !/overdue|missed/i.test(text()));
 const startLink = document.querySelector('.action-bar a');
+check('Start sits at the top, before the jobs', !!startLink && !!document.querySelector('.upkeep-tickbtn, .upkeep-job') && (startLink.compareDocumentPosition(document.querySelector('.upkeep-tickbtn, .upkeep-job')) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0);
 check('the one primary action starts the first job', /^Start with toilet and sink/.test(startLink.textContent) && /upkeep-guide\?job=/.test(startLink.getAttribute('href')), startLink.textContent);
 
 // Go gently on my body
@@ -223,6 +224,8 @@ check('a logged job reads Done today', byText('.upkeep-list-row', new RegExp(`${
 // ---- The week ----------------------------------------------------------------------
 await open('#/upkeep-week', 'upkeepWeek.js');
 check('the week shows seven days', $$('.upkeep-day').length === 7);
+check('each day folds (details with a summary)', $$('.upkeep-day').every((d) => d.tagName === 'DETAILS' && d.querySelector(':scope > summary')));
+check('today is marked, once', $$('.upkeep-day.is-today').length === 1 && /Today/.test($$('.upkeep-day.is-today')[0].querySelector('summary').textContent));
 const evenTotal = $$('.upkeep-day-mins').reduce((s, n) => s + Number(n.textContent.replace(/\D/g, '')), 0);
 byText('button', /^As it falls$/).click(); await settle();
 const fallTotal = $$('.upkeep-day-mins').reduce((s, n) => s + Number(n.textContent.replace(/\D/g, '')), 0);
@@ -271,7 +274,7 @@ check('Rooms shows each room as a card that opens a page', roomLinks.length >= 6
 check('room icons are decorative, names are text', $$('.upkeep-room-icon').every((i) => i.getAttribute('aria-hidden') === 'true'));
 check('guesses are said in words', /is a guess|are guesses/.test(text()));
 await open('#/upkeep-room?room=kitchen', 'upkeepRoom.js');
-check('a room lists its jobs, each one row that opens its choices', $$('.upkeep-job button.upkeep-room-job').length >= 5 && $$('.upkeep-job button.upkeep-room-job').every((b) => /Change$/.test(b.getAttribute('aria-label'))));
+check('a room lists its jobs, each one row that opens its choices', $$('.upkeep-job button.upkeep-room-job').length >= 5 && $$('.upkeep-job button.upkeep-room-job').every((b) => /Change pace or job$/.test(b.getAttribute('aria-label')) && b.querySelector('.row-pace')));
 // ---- 30 Nov 2026: how clean is fine, and how often --------------------------------
 {
   const R = await imp('js/data/upkeepRooms.js');
