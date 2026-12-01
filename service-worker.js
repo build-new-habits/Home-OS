@@ -360,7 +360,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v263';
+const CACHE_NAME = 'home-os-shell-v264';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -417,6 +417,8 @@ const SHELL_FILES = [
   './js/data/upkeepRooms.js',
   './js/data/homeRooms.js',
   './js/views/upkeepPets.js',
+  './js/views/upkeepStopped.js',
+  './js/components/upkeepPace.js',
   './js/views/upkeepYear.js',
   './js/data/upkeepShare.js',
   './js/components/daySheet.js',
@@ -456,9 +458,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=263',
-  './css/base.css?v=263',
-  './css/components.css?v=263',
+  './css/tokens.css?v=264',
+  './css/base.css?v=264',
+  './css/components.css?v=264',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

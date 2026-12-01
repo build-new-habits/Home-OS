@@ -1,4 +1,5 @@
-// Tests/upkeepFlow.mjs — 28 Nov 2026 v1
+// Tests/upkeepFlow.mjs — 1 Dec 2026 v2
+// v2: how often (ranges, set days, Undo), Change on pet jobs, Jobs you’ve stopped.
 // Gate 22. Phase 46: Upkeep, walked end to end through the real views in
 // jsdom, the way it's used on a phone, before migration 032 has run:
 // set up the home → Today on a low day → Do it with me → stop partway →
@@ -293,10 +294,28 @@ check('a room lists its jobs, each one row that opens its choices', $$('.upkeep-
   const jobTitle = firstJob.querySelector('.row-title').textContent;
   firstJob.click(); await settle(40);
   check('tapping a job opens its choices', !!document.querySelector('.sheet') && /How often/.test(document.querySelector('.sheet').textContent) && /Move to another day/.test(document.querySelector('.sheet').textContent));
-  const monthly = [...document.querySelectorAll('.sheet .chip-toggle')].find((b) => b.textContent === 'Monthly');
+  const monthly = [...document.querySelectorAll('.sheet .chip-toggle')].find((b) => b.textContent === 'Every month');
   monthly.click(); await settle(60);
   const saved = JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.title === jobTitle);
   check('How often is one tap, kept for good', saved && saved.interval_days === 30, saved && saved.interval_days);
+  // 1 Dec 2026 (Graeme: "maybe 5-7 days or every 3-5 days or every week (then choose which day)").
+  [...document.querySelectorAll('.sheet .chip-toggle')].find((b) => b.textContent === 'Every 5–7 days').click(); await settle(60);
+  const ranged = JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.title === jobTitle);
+  check('a range: soonest 5, latest 7, the coach may slip it 2', ranged.interval_days === 5 && ranged.max_days === 7 && ranged.slack_days === 2 && ranged.schedule_mode === 'rolling', JSON.stringify(ranged));
+  check('a change says what it is, with Undo', /every 5–7 days from now on/.test(toastText()) && [...document.querySelectorAll('.toast button')].some((b) => /Undo/.test(b.textContent)), toastText());
+  [...document.querySelectorAll('.sheet .upkeep-standard-opt')].find((b) => b.textContent === 'On set days').click(); await settle(30);
+  check('set days asks for a day before saving anything', /Pick at least one day/.test(document.querySelector('.sheet').textContent)
+    && JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.title === jobTitle).schedule_mode === 'rolling');
+  [...document.querySelectorAll('.sheet .upkeep-pace-days .chip-toggle')].find((b) => b.getAttribute('aria-label') === 'Saturday').click(); await settle(60);
+  const sat = JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.title === jobTitle);
+  check('every week, on Saturday', sat.schedule_mode === 'fixed' && JSON.stringify(sat.weekdays) === '[5]' && sat.max_days == null, JSON.stringify(sat));
+  [...document.querySelectorAll('.toast')].filter((t) => /every saturday/i.test(t.textContent)).pop().querySelector('button').click(); await settle(80);
+  const back = JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.title === jobTitle);
+  check('Undo puts the range back', back.schedule_mode === 'rolling' && back.interval_days === 5 && back.max_days === 7, JSON.stringify(back));
+  const R2 = await imp('js/data/upkeepRooms.js');
+  check('pace in words', R2.everyWords({ interval_days: 3, max_days: 5 }) === 'Every 3–5 days' && R2.everyWords({ interval_days: 7, max_days: 14 }) === 'Every 1–2 weeks'
+    && R2.everyWords({ schedule_mode: 'fixed', weekdays: [5] }) === 'Every Saturday' && R2.everyWords({ schedule_mode: 'fixed', weekdays: [0, 3] }) === 'Every Mon and Thu');
+  check('a room’s standard scales the whole range', R2.applyStandards([{ room: 'kitchen', tier: 'comfort', interval_days: 4, max_days: 6 }], { kitchen: 'lived' })[0].max_days === 9);
   const closeBtn = document.querySelector('.sheet .sheet-close'); if (closeBtn) closeBtn.click(); await settle();
   // You choose, Upkeep fills the rest.
   const C = await imp('js/lib/choreCoach.js');
@@ -357,8 +376,36 @@ check('a room lists its jobs, each one row that opens its choices', $$('.upkeep-
   const hayJob = JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.template_id === 'pet-gp-hay');
   check('ticked: hay and water comes round every day, in Pets', hayJob && !hayJob.archived && hayJob.interval_days === 1 && hayJob.room === 'pets');
   check('the setup’s pet bowls are listed, to stop', /Other pet jobs you have/.test(text()) && !!byText('button', /^Stop$/));
-  $$('.upkeep-list-row').find((r) => /pet bowls/i.test(r.textContent)).querySelector('button').click(); await settle(60);
+  [...$$('.upkeep-list-row').find((r) => /pet bowls/i.test(r.textContent)).querySelectorAll('button')].find((b) => b.textContent === 'Stop').click(); await settle(60);
   check('stopped: no more washing pet bowls', JSON.parse(mem.get('home-os-upkeep')).jobs.filter((j) => j.template_id === 'p-bowls').every((j) => j.archived));
+  // 1 Dec 2026 (Graeme: "I can't edit. I can remove but not change ... I accidentally removed something I can't undo").
+  await open('#/upkeep-pets', 'upkeepPets.js');
+  const hayRow = $$('.upkeep-pet-job').find((l) => /Fresh hay and water/.test(l.textContent));
+  check('a ticked pet job has Change', !!hayRow.querySelector('.upkeep-pet-change') && /Change Fresh hay and water/.test(hayRow.querySelector('.upkeep-pet-change').getAttribute('aria-label')));
+  hayRow.querySelector('.upkeep-pet-change').click(); await settle(40);
+  [...document.querySelectorAll('.sheet .chip-toggle')].find((b) => b.textContent === 'Every 2–3 days').click(); await settle(60);
+  check('a pet job’s pace changes', JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.template_id === 'pet-gp-hay').max_days === 3);
+  { const c = document.querySelector('.sheet .sheet-close'); if (c) c.click(); await settle(40); }
+  check('the list shows your pace, not the starter one', /Every 2–3 days/.test($$('.upkeep-pet-job').find((l) => /Fresh hay and water/.test(l.textContent)).textContent));
+  const hay2 = $$('.upkeep-pet-job label').find((l) => /Fresh hay and water/.test(l.textContent)).querySelector('input');
+  hay2.checked = false; hay2.dispatchEvent(new window.Event('change')); await settle(60);
+  check('unticking says so, with Undo', /Stopped: Fresh hay and water/.test(toastText()) && [...document.querySelectorAll('.toast button')].some((b) => /Undo/.test(b.textContent)), toastText());
+  check('stopped pet jobs can be found again', !!byText('a', /Pet jobs you’ve stopped/));
+  await open('#/upkeep-stopped?room=pets', 'upkeepStopped.js');
+  check('Jobs you’ve stopped lists them', /Fresh hay and water/.test(text()) && /pet bowls/i.test(text()), text().slice(0, 300));
+  $$('.upkeep-list-row').find((r) => /Fresh hay and water/.test(r.textContent)).querySelector('.upkeep-bring-back').click(); await settle(80);
+  const hayBack = JSON.parse(mem.get('home-os-upkeep')).jobs.find((j) => j.template_id === 'pet-gp-hay');
+  check('Bring back: it comes round again, its pace kept', !hayBack.archived && hayBack.max_days === 3 && /is back/.test(toastText()));
+  await open('#/upkeep-stopped', 'upkeepStopped.js');
+  check('a removed room’s job comes back in Whole house', (() => {
+    const row = $$('.upkeep-list-row').find((r) => r.closest('section') && /removed/.test(r.closest('section').querySelector('h2').textContent));
+    if (!row) return false;
+    const title = row.querySelector('.upkeep-list-title').textContent;
+    row.querySelector('.upkeep-bring-back').click();
+    return title;
+  })());
+  await settle(80);
+  check('and says where it went', /in Whole house now/.test(toastText()));
   // Times of year
   await open('#/upkeep-year', 'upkeepYear.js');
   const Y = await imp('js/views/upkeepYear.js');

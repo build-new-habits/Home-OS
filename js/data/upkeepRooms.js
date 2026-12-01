@@ -1,4 +1,6 @@
-// js/data/upkeepRooms.js — 30 Nov 2026 v1
+// js/data/upkeepRooms.js — 1 Dec 2026 v2
+// v2: everyWords says a range ("Every 5–7 days") and set days ("Every
+// Saturday"); a room's standard scales the top of a range too.
 // How clean is fine, room by room (Graeme, 30 Nov 2026: "I can't decide
 // what is fine for each room or how often I would like to do it").
 //
@@ -53,22 +55,47 @@ export function applyStandards(jobs = [], standards = readStandards()) {
     if (!job || job.due_on || job.schedule_mode === 'fixed' || !Number(job.interval_days)) return job;
     const f = factorFor(job, standards);
     if (f === 1) return job;
-    return { ...job, interval_days: Math.max(1, Math.round(Number(job.interval_days) * f)) };
+    const top = Number(job.max_days) ? Math.max(1, Math.round(Number(job.max_days) * f)) : null;
+    return { ...job, interval_days: Math.max(1, Math.round(Number(job.interval_days) * f)), max_days: top };
   });
 }
 
-/** "Every week", "Every 3 days". Pure. */
+const SHORT_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const LONG_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+/** "Every day", "Every 3 days", "Every 5–7 days", "Every 1–2 weeks". Pure. */
+export function daysWords(low, high = null) {
+  const a = Math.max(1, Number(low) || 7);
+  const b = Number(high) > a ? Number(high) : null;
+  if (b) {
+    if (a % 7 === 0 && b % 7 === 0) return `Every ${a / 7}–${b / 7} weeks`;
+    if (a % 30 === 0 && b % 30 === 0) return `Every ${a / 30}–${b / 30} months`;
+    return `Every ${a}–${b} days`;
+  }
+  if (a === 1) return 'Every day';
+  if (a === 7) return 'Every week';
+  if (a === 14) return 'Every fortnight';
+  if (a === 365) return 'Once a year';
+  if (a % 30 === 0) return a === 30 ? 'Every month' : `Every ${a / 30} months`;
+  return `Every ${a} days`;
+}
+
+/** "Every Saturday", "Every Mon and Thu", "Every day". 0 = Monday. Pure. */
+export function setDaysWords(weekdays = []) {
+  const d = [...new Set(weekdays.map(Number))].filter((x) => x >= 0 && x <= 6).sort();
+  if (!d.length) return 'Set day not chosen yet';
+  if (d.length === 7) return 'Every day';
+  if (d.length === 1) return `Every ${LONG_DAYS[d[0]]}`;
+  const names = d.map((x) => SHORT_DAYS[x]);
+  return `Every ${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+}
+
+/** How often a job comes round, in words. Pure. */
 export function everyWords(job) {
   if (!job) return '';
   if (job.due_on) return 'Once';
-  if (job.schedule_mode === 'fixed') return job.weekdays && job.weekdays.length ? 'On a set day each week' : 'Set day not chosen yet';
-  const d = Number(job.interval_days) || 7;
-  if (d === 1) return 'Every day';
-  if (d === 7) return 'Every week';
-  if (d === 14) return 'Every fortnight';
-  if (d === 365) return 'Once a year';
-  if (d % 30 === 0) return d === 30 ? 'Every month' : `Every ${d / 30} months`;
-  return `Every ${d} days`;
+  if (job.schedule_mode === 'fixed') return setDaysWords(job.weekdays || []);
+  return daysWords(job.interval_days, job.max_days);
 }
 
 /** The "how often" choices offered on a job, as chips. */

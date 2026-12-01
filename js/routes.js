@@ -1,4 +1,5 @@
-// js/routes.js — 30 Nov 2026 v21
+// js/routes.js — 1 Dec 2026 v22
+// v22: appends 'upkeep-stopped' (Jobs you’ve stopped: bring them back).
 // v21: appends 'plan-days' (the next seven days, day by day).
 // v20: appends 'plan-lists' and 'plan-list' (Lists, revision 35).
 // v19: appends 'ready-meal' (a branded pack as a meal).
@@ -354,6 +355,7 @@ export const routes = [
   { path: 'upkeep-room', title: 'A room', load: () => import('./views/upkeepRoom.js') },
   // 1 Dec 2026: your pets' jobs, and jobs for a time of year.
   { path: 'upkeep-pets', title: 'Your pets', load: () => import('./views/upkeepPets.js') },
+  { path: 'upkeep-stopped', title: 'Jobs you’ve stopped', load: () => import('./views/upkeepStopped.js') },
   { path: 'upkeep-year', title: 'Times of year', load: () => import('./views/upkeepYear.js') },
   { path: 'upkeep-seasons', title: 'Upkeep: seasons', load: () => import('./views/upkeepSeasons.js') },
   { path: 'upkeep-job', title: 'A job', load: () => import('./views/upkeepJob.js') },
