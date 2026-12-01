@@ -1,5 +1,5 @@
 # Home PWA: Schema (Canonical)
-1 Dec 2026 v38
+1 Dec 2026 v39
 
 **This is the single source of truth for the database.** Every phase reads
 this before writing code. If live code and this document disagree, stop and
@@ -11,6 +11,20 @@ policies**, 3 trigger functions, 26 update triggers.
 
 **No longer single-owner.** Revision 8 moved 13 tables to household
 ownership; 5 remain personal. See §0f and §4.
+
+---
+
+## 0aj. Revision 43 — recipe detail (1 Dec 2026)
+
+The full-detail recipe standard (`RECIPE_STEP_STYLE.md` v2). A library
+recipe saved to your meals keeps its detail. `meal_steps` gains `how`
+(text, 1–400), `look_for` (text, 1–400), `technique` (text, 1–60, a slug in
+`data/techniques.json`) and `about_min` (int, 1–240: rough hands-on minutes
+with no timer). `meal_ingredients` gains `prep` (text, 1–80: "finely
+chopped"). All nullable. The app saves without them until 043 is applied
+(`isMissingColumnError`), and nothing reads them as required.
+
+Migration: `migrations/043_recipe_detail.sql`.
 
 ---
 
@@ -1305,6 +1319,7 @@ migrations are what have kept this app safe. Read `unit` before using it.
 | display_text | text | **not null** (13 Sep 2026). The line as a person reads it, "250 g dried chickpeas". Every insert must send it |
 | sort_order | int | not null default 0 (13 Sep 2026). Order in the recipe |
 | component_meal_id | uuid | nullable (13 Sep 2026); references meals(id) on delete restrict. A sub-recipe (a dressing) used as one line; never equal to meal_id |
+| prep | text | nullable; check length 1–80 (revision 43). How it goes in: "finely chopped". Never on the shopping list |
 
 #### Revision 26 — the columns the app did not know about (4 Oct 2026)
 
@@ -1515,6 +1530,10 @@ Redemption is **not** a direct insert. It goes through
 | duration_min | int | nullable; check 1–1440. Drives the timer button |
 | step_group | text | nullable — 'Prep', 'Sauce', 'To serve' |
 | while_waiting | boolean | not null default false — rule 2, no "meanwhile" |
+| how | text | nullable; check length 1–400 (revision 43). Full detail: how to do it |
+| look_for | text | nullable; check length 1–400 (revision 43). What success looks like |
+| technique | text | nullable; check length 1–60 (revision 43). Slug in `data/techniques.json` |
+| about_min | int | nullable; check 1–240 (revision 43). Rough hands-on minutes, no timer |
 
 Style is canonical in `RECIPE_STEP_STYLE.md` and applies to every recipe in
 the app, seeded or typed.

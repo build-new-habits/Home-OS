@@ -1,4 +1,5 @@
-/* css/components.css — 30 Nov 2026 v125 */
+/* css/components.css — 01 Dec 2026 v126 */
+/* v126: full-detail recipes — times, What you need, stages, how, look for, How to. */
 /* v125: who's cooking, who's doing the shop. */
 /* v124: things lists; who can see a list. */
 /* v123: who's in; use this list again. */
@@ -5757,3 +5758,105 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .shop-check:checked::after { animation: home-pop var(--motion-normal) var(--motion-ease); }
 .shop-check:checked, .upkeep-tickbtn[aria-pressed="true"]::before { animation: home-ring var(--motion-normal) var(--motion-ease); }
 .plan-home-daybtn { transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease); }
+
+
+/* ---- Full-detail recipes (1 Dec 2026, RECIPE_STEP_STYLE.md v2) --------
+   Prep, cook and total at the top; kit before the ingredients; the method
+   in its stages, one number running through them; how and what to look for
+   under each line in Full. Tokens only. */
+.recipe-times {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+.recipe-time {
+  display: flex;
+  flex-direction: column;
+}
+.recipe-time-label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.recipe-time-value {
+  font-weight: 600;
+}
+.recipe-kit {
+  max-width: 68ch;
+}
+.recipe-kit-list {
+  margin: 0;
+  padding-left: var(--space-5);
+  line-height: var(--leading-relaxed);
+  max-width: 68ch;
+}
+.recipe-detail-toggle {
+  margin: 0 0 var(--space-3);
+}
+.recipe-method-wrap {
+  counter-reset: step;
+}
+.recipe-method-wrap .recipe-method {
+  counter-reset: none;
+}
+.recipe-step-group {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-lg);
+}
+.recipe-step-group:first-child {
+  margin-top: 0;
+}
+.recipe-step-full p {
+  margin: 0;
+}
+.recipe-step-full p + p {
+  margin-top: var(--space-2);
+}
+.recipe-step-line {
+  font-weight: 600;
+}
+.recipe-step-time {
+  font-weight: 400;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.recipe-step-how,
+.recipe-step-note {
+  color: var(--color-text-muted);
+}
+.recipe-step-technique {
+  margin-top: var(--space-2);
+}
+.recipe-step-look {
+  padding-left: var(--space-2);
+  border-left: 3px solid var(--color-accent);
+}
+.recipe-rewritten {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  max-width: 68ch;
+}
+.recipe-rewritten p {
+  margin: 0 0 var(--space-2);
+}
+.technique-steps {
+  margin: 0 0 var(--space-3);
+  padding-left: var(--space-5);
+  line-height: var(--leading-relaxed);
+}
+.cook-how {
+  margin: 0 0 var(--space-2);
+  line-height: 1.5;
+}
+.cook-look-for {
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-2);
+  border-left: 3px solid var(--color-accent);
+  line-height: 1.5;
+}
