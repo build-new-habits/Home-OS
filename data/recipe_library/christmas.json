@@ -4715,6 +4715,15 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 24,
+   "equipment": [
+    "a large saucepan (about 3 litres)",
+    "a sharp knife and chopping board",
+    "a ladle",
+    "six heatproof glasses or mugs"
+   ],
    "method_note": "Apple and ginger keep it bright. Lovely with gammon.",
    "ingredients": [
     {
@@ -4725,17 +4734,20 @@
     {
      "ref": "apple-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and thinly sliced"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced into rounds"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thinly sliced, skin on"
     },
     {
      "ref": "cinnamon-stick",
@@ -4760,20 +4772,61 @@
    ],
    "steps": [
     {
-     "instruction": "Pour {{ing:cider-dry}} into a large pan."
+     "step_group": "Get ready",
+     "instruction": "Get out a large saucepan, a knife, a board, a ladle and six heatproof glasses.",
+     "about_min": 1
     },
     {
-     "instruction": "Slice {{ing:apple-medium}}, {{ing:orange}} and {{ing:ginger-fresh}}. Add them."
+     "step_group": "Get ready",
+     "instruction": "Core {{ing:apple-medium}} and cut into thin slices.",
+     "about_min": 2,
+     "look_for": "Slices about 5 mm thick, so they float and soften a little."
     },
     {
-     "instruction": "Add {{ing:cinnamon-stick}}, {{ing:cloves}} and {{ing:star-anise}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:orange}} into thin rounds, flicking out the pips.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm on a low heat for 15 minutes, without boiling.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:ginger-fresh}}, skin on.",
+     "about_min": 1
     },
     {
-     "instruction": "Sweeten with {{ing:maple-syrup}} to taste. Ladle into glasses."
+     "step_group": "Warm",
+     "instruction": "Pour {{ing:cider-dry}} into the pan. Add the apple, orange and ginger.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "Add {{ing:cinnamon-stick}}, {{ing:cloves}} and {{ing:star-anise}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "On a medium-low heat, warm it for 5 minutes, until steaming.",
+     "duration_min": 5,
+     "how": "Stir once or twice so nothing catches on the bottom.",
+     "look_for": "Steam rising and tiny bubbles at the edge of the pan. Big rolling bubbles mean it is too hot: turn it down."
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "Turn the heat to low and keep it warm for 15 minutes, without boiling.",
+     "duration_min": 15,
+     "how": "Half-cover the pan with a lid so it does not reduce. It will hold on the lowest heat for up to an hour.",
+     "look_for": "Barely trembling, never bubbling, and smelling of apple and spice. Boiling drives off the alcohol and makes it taste flat."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir in {{ing:maple-syrup}} a spoonful at a time, tasting, about 1 minute.",
+     "about_min": 1,
+     "look_for": "Sweet enough to round off the sharpness, but still tasting of apple."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into the glasses with a slice of apple in each, about 2 minutes.",
+     "about_min": 2,
+     "how": "Ladle from the top so the cloves stay behind."
     }
    ],
    "swaps": [
@@ -5000,12 +5053,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 22,
+   "equipment": [
+    "a large saucepan (about 3 litres)",
+    "a sharp knife and chopping board",
+    "a ladle",
+    "eight heatproof mugs"
+   ],
    "method_note": "Everything you love about mulled wine, with no alcohol. Children love it.",
    "ingredients": [
     {
      "ref": "apple-juice",
      "quantity": 1000,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "cloudy or clear"
     },
     {
      "ref": "cranberry-juice",
@@ -5015,12 +5078,14 @@
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced into rounds"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thinly sliced, skin on"
     },
     {
      "ref": "cinnamon-stick",
@@ -5040,20 +5105,51 @@
    ],
    "steps": [
     {
-     "instruction": "Pour {{ing:apple-juice}} and {{ing:cranberry-juice}} into a large pan."
+     "step_group": "Get ready",
+     "instruction": "Get out a large saucepan, a knife, a board, a ladle and eight mugs.",
+     "about_min": 1
     },
     {
-     "instruction": "Slice {{ing:orange}} and {{ing:ginger-fresh}}. Add them."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:orange}} into thin rounds, flicking out the pips.",
+     "about_min": 1,
+     "look_for": "Rounds about 5 mm thick."
     },
     {
-     "instruction": "Add {{ing:cinnamon-stick}}, {{ing:cloves}} and {{ing:star-anise}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:ginger-fresh}}, skin on.",
+     "about_min": 1,
+     "look_for": "Coin-thin slices, about 2 mm."
     },
     {
-     "instruction": "Warm on a low heat for 15 minutes, without boiling.",
-     "duration_min": 15
+     "step_group": "Warm",
+     "instruction": "Pour {{ing:apple-juice}} and {{ing:cranberry-juice}} into the pan.",
+     "about_min": 1
     },
     {
-     "instruction": "Ladle into mugs, leaving the spices behind."
+     "step_group": "Warm",
+     "instruction": "Add the orange, ginger, {{ing:cinnamon-stick}}, {{ing:cloves}} and {{ing:star-anise}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "On a medium-low heat, warm it for 5 minutes, until steaming.",
+     "duration_min": 5,
+     "how": "Stir once or twice so nothing catches on the bottom.",
+     "look_for": "Steam rising and tiny bubbles at the edge of the pan. Big rolling bubbles mean it is too hot: turn it down."
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "Turn the heat to low and keep it warm for 15 minutes, without boiling.",
+     "duration_min": 15,
+     "how": "Half-cover the pan with a lid so it does not reduce. It will hold on the lowest heat for up to an hour.",
+     "look_for": "Deep pink, barely trembling and smelling of spice. Boiling makes the cranberry taste harsh."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into the mugs, leaving the spices behind, about 2 minutes.",
+     "about_min": 2,
+     "how": "Ladle from the top. Star anise and cloves are not for eating, so check children's mugs."
     }
    ]
   },
@@ -5070,6 +5166,15 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 17,
+   "equipment": [
+    "a large saucepan",
+    "a sharp knife and chopping board",
+    "a sieve and a jug",
+    "eight heatproof glasses"
+   ],
    "method_note": "A soft drink with the weight of red wine, for the main course.",
    "ingredients": [
     {
@@ -5080,7 +5185,8 @@
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced into rounds"
     },
     {
      "ref": "cinnamon-stick",
@@ -5100,25 +5206,60 @@
     {
      "ref": "ginger-fresh",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thinly sliced, skin on"
     }
    ],
    "steps": [
     {
-     "instruction": "Pour {{ing:grape-juice-red}} into a pan."
+     "step_group": "Get ready",
+     "instruction": "Get out a large saucepan, a knife, a board, a sieve, a jug and eight glasses.",
+     "about_min": 1
     },
     {
-     "instruction": "Slice {{ing:orange}} and {{ing:ginger-fresh}}. Add them."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:orange}} into thin rounds, flicking out the pips.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:cinnamon-stick}}, {{ing:cloves}} and {{ing:star-anise}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:ginger-fresh}}, skin on.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm on a low heat for 10 minutes, without boiling.",
-     "duration_min": 10
+     "step_group": "Warm",
+     "instruction": "Pour {{ing:grape-juice-red}} into the pan. Add the orange and ginger.",
+     "about_min": 1
     },
     {
-     "instruction": "Strain into glasses. Serve warm."
+     "step_group": "Warm",
+     "instruction": "Add {{ing:cinnamon-stick}}, {{ing:cloves}} and {{ing:star-anise}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "On a medium-low heat, warm it for 5 minutes, until steaming.",
+     "duration_min": 5,
+     "how": "Stir once or twice so nothing catches on the bottom.",
+     "look_for": "Steam rising and tiny bubbles at the edge of the pan. Big rolling bubbles mean it is too hot: turn it down."
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "Turn the heat to low and keep it warm for 10 minutes, without boiling.",
+     "duration_min": 10,
+     "how": "Half-cover the pan with a lid so it does not reduce. It will hold on the lowest heat for up to an hour.",
+     "look_for": "Deep purple, barely trembling, and smelling of spice. Boiling makes it taste stewed and jammy."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Strain into the jug, about 1 minute.",
+     "about_min": 1,
+     "how": "Throw away the spices; keep a few orange slices for the glasses if you like."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour into the glasses and serve warm.",
+     "about_min": 1
     }
    ]
   },
@@ -5345,22 +5486,37 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 8,
+   "wait_minutes": 30,
+   "equipment": [
+    "a small saucepan",
+    "a sharp knife and chopping board",
+    "a rolling pin",
+    "a citrus squeezer and small bowl",
+    "a sieve and a jug",
+    "four tall glasses"
+   ],
    "method_note": "A Thai-style syrup that keeps a week in the fridge. Made for spicy food.",
    "ingredients": [
     {
      "ref": "ginger-fresh",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thinly sliced, skin on"
     },
     {
      "ref": "lemongrass",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "bashed and cut into 2 cm pieces"
     },
     {
      "ref": "lime-leaves",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn in half"
     },
     {
      "ref": "sugar-caster",
@@ -5375,30 +5531,88 @@
     {
      "ref": "lime",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sparkling-water",
      "quantity": 600,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:ginger-fresh}}. Bash {{ing:lemongrass}} with a rolling pin. Chop it."
+     "step_group": "Get ready",
+     "instruction": "Get out a small saucepan, a knife, a board, a rolling pin, a squeezer, a sieve and a jug.",
+     "about_min": 1
     },
     {
-     "instruction": "Put them in a pan with {{ing:lime-leaves}}, {{ing:sugar-caster}} and {{ing:water}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:ginger-fresh}}, skin on.",
+     "about_min": 2,
+     "look_for": "Coin-thin slices, about 2 mm."
     },
     {
-     "instruction": "Simmer 5 minutes. Cool. Strain.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Bash {{ing:lemongrass}} along its length with the rolling pin. Cut into 2 cm pieces.",
+     "about_min": 2,
+     "how": "Bashing splits the fibres so the flavour comes out in a short simmer.",
+     "look_for": "Stalks split and fraying, and a strong lemony smell."
     },
     {
-     "instruction": "Squeeze the juice of {{ing:lime}} into the syrup."
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:lime-leaves}} in half.",
+     "about_min": 1,
+     "how": "Tearing releases their scent. If the tough central stalk pulls away, throw it out."
     },
     {
-     "instruction": "Divide between four glasses of ice. Top up with {{ing:sparkling-water}}."
+     "step_group": "Get ready",
+     "instruction": "Squeeze the juice from {{ing:lime}} into the small bowl.",
+     "about_min": 3,
+     "how": "Roll each lime hard on the board first. Pick out any pips."
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Put the ginger, lemongrass, lime leaves, {{ing:sugar-caster}} and {{ing:water}} in the pan.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "On a medium heat, stir for 2 minutes, until the sugar dissolves.",
+     "duration_min": 2,
+     "look_for": "Clear liquid, with no grit when you drag the spoon across the bottom."
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Turn the heat to low and simmer for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Small bubbles and a pale gold syrup smelling of lemongrass. If it starts to thicken or colour at the edges, take it off.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Off the heat, leave the syrup to cool for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Room temperature. Warm syrup melts the ice and flattens the fizz.",
+     "note": "The strained syrup keeps for a week in a jar in the fridge."
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Strain the syrup into the jug. Stir in the lime juice, about 1 minute.",
+     "about_min": 1,
+     "how": "Press the bits in the sieve with a spoon, then throw them away."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fill four glasses with ice. Share the syrup between them, about 30 seconds.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up each glass with {{ing:sparkling-water}}. Stir once, about 1 minute in all.",
+     "about_min": 1,
+     "look_for": "Pale, cloudy gold and fizzing. Taste one: add more water if it is too sweet."
     }
    ]
   },
@@ -13556,6 +13770,15 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 22,
+   "equipment": [
+    "a large saucepan (about 3 litres)",
+    "a sharp knife and chopping board",
+    "a ladle",
+    "eight heatproof glasses"
+   ],
    "method_note": "Lighter and fruitier than the red. Good with fish.",
    "ingredients": [
     {
@@ -13571,12 +13794,14 @@
     {
      "ref": "apple-juice",
      "quantity": 250,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "cloudy or clear"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced into rounds"
     },
     {
      "ref": "star-anise",
@@ -13591,22 +13816,55 @@
     {
      "ref": "ginger-fresh",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thinly sliced, skin on"
     }
    ],
    "steps": [
     {
-     "instruction": "Pour {{ing:wine-white}}, {{ing:apple-juice}} and {{ing:elderflower-cordial}} into a large pan."
+     "step_group": "Get ready",
+     "instruction": "Get out a large saucepan, a knife, a board, a ladle and eight glasses.",
+     "about_min": 1
     },
     {
-     "instruction": "Add sliced {{ing:orange}} and {{ing:ginger-fresh}}, {{ing:star-anise}} and {{ing:cinnamon-stick}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:orange}} into thin rounds, flicking out the pips.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm on a low heat 15 minutes, without boiling.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:ginger-fresh}}, skin on.",
+     "about_min": 1
     },
     {
-     "instruction": "Ladle into heatproof glasses."
+     "step_group": "Warm",
+     "instruction": "Pour {{ing:wine-white}}, {{ing:apple-juice}} and {{ing:elderflower-cordial}} into the pan.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "Add the orange, ginger, {{ing:star-anise}} and {{ing:cinnamon-stick}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "On a medium-low heat, warm it for 5 minutes, until steaming.",
+     "duration_min": 5,
+     "how": "Stir once or twice so nothing catches on the bottom.",
+     "look_for": "Steam rising and tiny bubbles at the edge of the pan. Big rolling bubbles mean it is too hot: turn it down."
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "Turn the heat to low and keep it warm for 15 minutes, without boiling.",
+     "duration_min": 15,
+     "how": "Half-cover the pan with a lid so it does not reduce. It will hold on the lowest heat for up to an hour.",
+     "look_for": "Pale gold, barely trembling and smelling of elderflower and spice. Boiling drives off the alcohol and dulls the flowers."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into the heatproof glasses, about 2 minutes.",
+     "about_min": 2,
+     "how": "Ladle from the top so the star anise stays in the pan."
     }
    ],
    "swaps": [
@@ -13756,6 +14014,16 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 3,
+   "equipment": [
+    "a kettle",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "two heatproof mugs or glasses",
+    "a teaspoon"
+   ],
    "method_note": "A soothing nightcap.",
    "ingredients": [
     {
@@ -13771,7 +14039,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "two slices cut, the rest juiced"
     },
     {
      "ref": "cloves",
@@ -13781,21 +14050,49 @@
     {
      "ref": "cinnamon-stick",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "snapped in half"
     }
    ],
    "steps": [
     {
-     "instruction": "Stud two slices of {{ing:lemon}} with {{ing:cloves}}."
+     "step_group": "Get ready",
+     "instruction": "Put the kettle on. Get out two mugs, a knife, a board and a jug.",
+     "about_min": 1
     },
     {
-     "instruction": "Put one in each mug with {{ing:honey}}, half of {{ing:cinnamon-stick}} and the rest of the lemon juice."
+     "step_group": "Get ready",
+     "instruction": "Cut two round slices from the middle of {{ing:lemon}}. Squeeze the rest for juice.",
+     "about_min": 2,
+     "look_for": "Slices about 5 mm thick, pips flicked out."
     },
     {
-     "instruction": "Add 25 ml of {{ing:spirit-40}} (whisky) to each."
+     "step_group": "Get ready",
+     "instruction": "Push {{ing:cloves}} into the lemon slices, two in each.",
+     "about_min": 1,
+     "how": "Push them into the white pith near the skin, where they hold best."
     },
     {
-     "instruction": "Top up with 200 ml hot water. Stir."
+     "step_group": "Get ready",
+     "instruction": "Snap {{ing:cinnamon-stick}} in half.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Put a lemon slice and half the cinnamon in each mug. Share {{ing:honey}} and the lemon juice between them.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Pour {{ing:spirit-40}} (whisky) into the mugs, half in each.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Top each mug with 200 ml hot water from the kettle. Stir for 30 seconds.",
+     "about_min": 1,
+     "how": "Let the kettle stand a minute off the boil first; boiling water flattens the whisky.",
+     "look_for": "Honey dissolved, with no sticky layer at the bottom. Taste and add more honey to suit."
     }
    ],
    "swaps": [
@@ -13815,6 +14112,16 @@
    "dietary_tags": [
     "vegetarian",
     "gluten_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 7,
+   "equipment": [
+    "an espresso machine, stovetop pot or cafetière",
+    "a small saucepan",
+    "a milk frother or balloon whisk",
+    "a small bowl and whisk for the cream",
+    "two large mugs"
    ],
    "method_note": "A coffee-shop Christmas drink, made at home.",
    "ingredients": [
@@ -13836,7 +14143,8 @@
     {
      "ref": "coffee-ground",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "ground for espresso"
     },
     {
      "ref": "milk-whole",
@@ -13846,24 +14154,57 @@
     {
      "ref": "double-cream",
      "quantity": 50,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Make two shots of espresso from {{ing:coffee-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Get out a small saucepan, a frother or whisk, a small bowl and two large mugs.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in {{ing:golden-syrup}}, {{ing:ginger-ground}} and {{ing:cinnamon-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Whisk {{ing:double-cream}} in the small bowl for about 2 minutes, to soft peaks.",
+     "about_min": 2,
+     "how": "A cold bowl and a balloon whisk work best. Stop as soon as it holds a soft shape.",
+     "look_for": "Soft peaks that flop over at the tip. Stiff and grainy means it has gone too far; fold in a spoonful of the milk."
     },
     {
-     "instruction": "Heat and froth {{ing:milk-whole}}."
+     "step_group": "Get ready",
+     "instruction": "Make two shots of espresso from {{ing:coffee-ground}}, about 3 minutes.",
+     "about_min": 3,
+     "how": "No machine? Use a cafetière with half the usual water and leave it 4 minutes before plunging."
     },
     {
-     "instruction": "Pour the coffee into two mugs. Top with the milk."
+     "step_group": "The coffee",
+     "instruction": "Stir {{ing:golden-syrup}}, {{ing:ginger-ground}} and {{ing:cinnamon-ground}} into the hot espresso for 30 seconds.",
+     "about_min": 1,
+     "look_for": "Syrup fully dissolved, and the coffee smelling of gingerbread."
     },
     {
-     "instruction": "Whip {{ing:double-cream}} lightly. Spoon on top."
+     "step_group": "The milk",
+     "instruction": "On a medium heat, warm {{ing:milk-whole}} in the pan for 4 minutes, until steaming.",
+     "duration_min": 4,
+     "look_for": "Steam and small bubbles at the edge. Boiled milk tastes cooked and will not froth well."
+    },
+    {
+     "step_group": "The milk",
+     "instruction": "Froth the milk for about 1 minute, until foamy.",
+     "about_min": 1,
+     "how": "Use a frother, or whisk hard with the pan tipped to one side. A cafetière works too: pump the plunger about 20 times.",
+     "look_for": "Milk risen by about half, with fine bubbles."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Share the spiced coffee between the mugs. Pour in the milk, holding back the foam.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the foam and the whipped cream on top, about 1 minute. Serve straight away.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -14013,6 +14354,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 10,
+   "equipment": [
+    "a kettle",
+    "a heatproof jug (about 1 litre)",
+    "a vegetable peeler",
+    "a sieve",
+    "a medium saucepan",
+    "four mugs"
+   ],
    "method_note": "Warming and caffeine-light.",
    "ingredients": [
     {
@@ -14023,7 +14375,8 @@
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zest peeled into 4 wide strips"
     },
     {
      "ref": "cloves",
@@ -14048,17 +14401,46 @@
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:tea-bags}}, {{ing:cloves}}, {{ing:cinnamon-stick}} and strips of zest from {{ing:orange}} in a jug."
+     "step_group": "Get ready",
+     "instruction": "Put the kettle on. Get out a jug, a peeler, a sieve, a saucepan and four mugs.",
+     "about_min": 1
     },
     {
-     "instruction": "Pour over 700 ml boiling water. Brew 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Peel 4 wide strips of zest from {{ing:orange}}.",
+     "about_min": 1,
+     "how": "Press lightly with the peeler so you take only the orange skin.",
+     "look_for": "Thin strips with almost no white pith; pith makes the tea bitter.",
+     "note": "Eat the peeled orange, or squeeze it into the pan with the juice."
     },
     {
-     "instruction": "Strain into a pan. Add {{ing:orange-juice}} and {{ing:honey}}."
+     "step_group": "Brew",
+     "instruction": "Put {{ing:tea-bags}}, {{ing:cloves}}, {{ing:cinnamon-stick}} and the zest in the jug.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm through. Pour into mugs."
+     "step_group": "Brew",
+     "instruction": "Pour over 700 ml boiling water. Brew for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Deep amber and smelling of orange and clove. Past 5 minutes the tea turns harsh."
+    },
+    {
+     "step_group": "Brew",
+     "instruction": "Strain into the saucepan, about 1 minute.",
+     "about_min": 1,
+     "how": "Press the tea bags gently against the sieve, then throw the bits away."
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "Add {{ing:orange-juice}} and {{ing:honey}}. On a medium-low heat, warm for 3 minutes.",
+     "duration_min": 3,
+     "how": "Stir until the honey dissolves.",
+     "look_for": "Steaming, with no honey left on the bottom. Do not let it boil; it dulls the orange."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour into the four mugs and serve hot.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -25702,6 +26084,14 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 0,
+   "equipment": [
+    "two short tumblers",
+    "a small bowl and whisk",
+    "a teaspoon"
+   ],
    "method_note": "Creamy, spiced and very festive.",
    "ingredients": [
     {
@@ -25717,7 +26107,8 @@
     {
      "ref": "double-cream",
      "quantity": 60,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "golden-syrup",
@@ -25732,21 +26123,50 @@
     {
      "ref": "ginger-nut-biscuits",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed to crumbs"
     }
    ],
    "steps": [
     {
-     "instruction": "Fill two tumblers with ice."
+     "step_group": "Get ready",
+     "instruction": "Get out two short tumblers, a small bowl, a whisk and a teaspoon.",
+     "about_min": 1
     },
     {
-     "instruction": "Add 30 ml of {{ing:spirit-40}} (vodka) and 20 ml of {{ing:orange-liqueur}} (coffee liqueur) to each."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:ginger-nut-biscuits}} to crumbs with the back of the spoon, about 30 seconds.",
+     "about_min": 1,
+     "look_for": "Fine crumbs with a few bigger bits for crunch."
     },
     {
-     "instruction": "Whisk {{ing:double-cream}}, {{ing:golden-syrup}} and {{ing:ginger-ground}}. Float on top."
+     "step_group": "Get ready",
+     "instruction": "Whisk {{ing:double-cream}}, {{ing:golden-syrup}} and {{ing:ginger-ground}} for about 1 minute, until slightly thick.",
+     "about_min": 1,
+     "how": "You want it thick enough to float, not whipped.",
+     "look_for": "It coats the whisk but still pours, like melted ice cream. If it holds peaks, loosen it with a teaspoon of water."
     },
     {
-     "instruction": "Crumble over {{ing:ginger-nut-biscuits}}."
+     "step_group": "Build",
+     "instruction": "Fill both tumblers with ice.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Pour {{ing:spirit-40}} (vodka) and {{ing:orange-liqueur}} (coffee liqueur) over the ice, half in each.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Pour the cream slowly over the back of the spoon so it floats, about 1 minute.",
+     "about_min": 1,
+     "how": "Hold the spoon upside down a little above the drink and pour a slow, thin stream onto it.",
+     "look_for": "A pale layer sitting on the dark spirit. If some sinks, it still tastes the same."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the biscuit crumbs over the cream and serve.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -25767,12 +26187,24 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 3,
+   "wait_minutes": 30,
+   "equipment": [
+    "a kettle",
+    "a small bowl and fork",
+    "two heatproof mugs",
+    "a measuring jug",
+    "a teaspoon"
+   ],
    "method_note": "A warming fireside drink.",
    "ingredients": [
     {
      "ref": "butter-block",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "sugar-muscovado",
@@ -25802,16 +26234,39 @@
    ],
    "steps": [
     {
-     "instruction": "Mash {{ing:butter-block}} with {{ing:sugar-muscovado}}, {{ing:cinnamon-ground}} and {{ing:nutmeg}}."
+     "step_group": "Get ready",
+     "instruction": "Leave {{ing:butter-block}} out of the fridge for 30 minutes to soften.",
+     "duration_min": 30,
+     "look_for": "A fingertip pressed in leaves a dent with no effort.",
+     "note": "In a hurry? Cut it into small cubes and mash harder."
     },
     {
-     "instruction": "Divide between two mugs with {{ing:cloves}}."
+     "step_group": "Get ready",
+     "instruction": "Put the kettle on. Get out two mugs, a small bowl, a fork and a jug.",
+     "about_min": 1
     },
     {
-     "instruction": "Add 50 ml of {{ing:spirit-40}} (dark rum) to each."
+     "step_group": "Get ready",
+     "instruction": "Mash the butter with {{ing:sugar-muscovado}}, {{ing:cinnamon-ground}} and {{ing:nutmeg}} for about 1 minute.",
+     "about_min": 1,
+     "look_for": "A soft, even brown paste with no streaks of plain butter."
     },
     {
-     "instruction": "Top up with 150 ml hot water. Stir until melted."
+     "step_group": "Build",
+     "instruction": "Share the spiced butter between the mugs. Add {{ing:cloves}}, one in each.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Pour {{ing:spirit-40}} (dark rum) over the butter, half in each mug.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Top each mug with 150 ml freshly boiled water. Stir for about 1 minute, until melted.",
+     "about_min": 1,
+     "how": "Measure the water in the jug so the drink is not too weak.",
+     "look_for": "Butter melted into golden pools and the sugar dissolved. Drink it hot; it turns greasy as it cools."
     }
    ],
    "swaps": [
@@ -26149,43 +26604,101 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 0,
+   "equipment": [
+    "a jug blender, or a stick blender and tall jug",
+    "a fine sieve and a bowl",
+    "a fine grater",
+    "a citrus squeezer",
+    "four tall glasses"
+   ],
    "method_note": "Floral and fresh: a soft drink worth dressing up for.",
    "ingredients": [
     {
      "ref": "lychees",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and stoned (or tinned, drained)"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "ginger-ale",
      "quantity": 600,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "fresh-mint",
      "quantity": 5,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     }
    ],
    "steps": [
     {
-     "instruction": "Blend {{ing:lychees}} with grated {{ing:ginger-fresh}} and the juice of {{ing:lime}}. Strain."
+     "step_group": "Get ready",
+     "instruction": "Get out the blender, a sieve, a bowl, a grater, a squeezer and four glasses.",
+     "about_min": 1
     },
     {
-     "instruction": "Divide between four glasses of ice."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:lychees}}. Split each one and pull out the stone.",
+     "about_min": 6,
+     "how": "Crack the shell at the stalk end with a thumbnail and it peels off. Tinned lychees only need draining.",
+     "look_for": "Clean white fruit, no brown skin left from around the stone."
     },
     {
-     "instruction": "Top up with {{ing:ginger-ale}}. Add {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon.",
+     "look_for": "A wet, pale paste."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Squeeze the juice from {{ing:lime}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The juice",
+     "instruction": "Blend the lychees, ginger and lime juice for about 1 minute, until smooth.",
+     "about_min": 1,
+     "look_for": "Smooth and pale, with no whole pieces of fruit."
+    },
+    {
+     "step_group": "The juice",
+     "instruction": "Push the purée through the sieve into the bowl, about 2 minutes.",
+     "about_min": 2,
+     "how": "Stir and press with a spoon, and scrape the underside of the sieve too. Throw away the pulp."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fill the four glasses with ice. Share the lychee juice between them.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up slowly with {{ing:ginger-ale}}. Add the mint leaves, about 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy, pale and fizzing. Stir once, gently; more stirring flattens it."
     }
    ]
   },
@@ -26202,6 +26715,15 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 17,
+   "equipment": [
+    "a medium saucepan",
+    "a sharp knife and chopping board",
+    "a ladle",
+    "six small heatproof glasses"
+   ],
    "method_note": "Small glasses only: rich and strong.",
    "ingredients": [
     {
@@ -26217,7 +26739,8 @@
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced into rounds"
     },
     {
      "ref": "star-anise",
@@ -26237,17 +26760,45 @@
    ],
    "steps": [
     {
-     "instruction": "Pour {{ing:port}} and {{ing:grape-juice-red}} into a pan."
+     "step_group": "Get ready",
+     "instruction": "Get out a medium saucepan, a knife, a board, a ladle and six small glasses.",
+     "about_min": 1
     },
     {
-     "instruction": "Add sliced {{ing:orange}}, {{ing:star-anise}}, {{ing:cinnamon-stick}} and {{ing:cloves}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:orange}} into thin rounds, flicking out the pips.",
+     "about_min": 1,
+     "look_for": "Rounds about 5 mm thick."
     },
     {
-     "instruction": "Warm 10 minutes without boiling.",
-     "duration_min": 10
+     "step_group": "Warm",
+     "instruction": "Pour {{ing:port}} and {{ing:grape-juice-red}} into the pan.",
+     "about_min": 1
     },
     {
-     "instruction": "Serve in small glasses."
+     "step_group": "Warm",
+     "instruction": "Add the orange, {{ing:star-anise}}, {{ing:cinnamon-stick}} and {{ing:cloves}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "On a medium-low heat, warm it for 5 minutes, until steaming.",
+     "duration_min": 5,
+     "how": "Stir once or twice so nothing catches on the bottom.",
+     "look_for": "Steam rising and tiny bubbles at the edge of the pan. Big rolling bubbles mean it is too hot: turn it down."
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "Turn the heat to low and keep it warm for 10 minutes, without boiling.",
+     "duration_min": 10,
+     "how": "Half-cover the pan with a lid so it does not reduce. It will hold on the lowest heat for up to an hour.",
+     "look_for": "Dark, glossy and barely trembling, smelling of orange and anise. Boiling burns off the port and leaves it tasting sharp."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into the small glasses, about 2 minutes. Serve warm.",
+     "about_min": 2,
+     "how": "Small glasses only: it is rich and strong."
     }
    ],
    "swaps": [
@@ -26270,36 +26821,79 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 5,
+   "wait_minutes": 10,
+   "equipment": [
+    "an espresso machine, stovetop pot or cafetière",
+    "a sharp knife and chopping board",
+    "two tall glasses",
+    "a teaspoon"
+   ],
    "method_note": "Bitter, bright and fizzy. A grown-up soft drink.",
    "ingredients": [
     {
      "ref": "coffee-ground",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "ground for espresso"
     },
     {
      "ref": "tonic-water",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "two thin round slices"
     }
    ],
    "steps": [
     {
-     "instruction": "Make two shots of espresso from {{ing:coffee-ground}}. Cool."
+     "step_group": "Get ready",
+     "instruction": "Put out two tall glasses, a teaspoon, a knife and a board. Keep the tonic in the fridge.",
+     "about_min": 1
     },
     {
-     "instruction": "Fill two glasses with ice and {{ing:tonic-water}}."
+     "step_group": "Get ready",
+     "instruction": "Cut two thin round slices from the middle of {{ing:orange}}.",
+     "about_min": 1,
+     "look_for": "Slices about 5 mm thick, pips flicked out. Thin enough to bend a little against the glass."
     },
     {
-     "instruction": "Pour the espresso slowly over the back of a spoon so it floats."
+     "step_group": "Get ready",
+     "instruction": "Make two shots of espresso from {{ing:coffee-ground}}, about 3 minutes.",
+     "about_min": 3,
+     "how": "No machine? Use a cafetière with half the usual water and leave it 4 minutes before plunging."
     },
     {
-     "instruction": "Add a slice of {{ing:orange}}."
+     "step_group": "Get ready",
+     "instruction": "Leave the coffee to cool for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Cool to the touch. Hot coffee melts the ice and makes the tonic foam up and over the glass."
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Fill both glasses with ice. Pour in {{ing:tonic-water}}, about 30 seconds.",
+     "about_min": 1,
+     "how": "Pour slowly down the inside of the glass to keep the bubbles.",
+     "look_for": "Each glass about three-quarters full, leaving room for the coffee."
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Pour the espresso slowly over the back of a spoon so it floats, about 1 minute.",
+     "about_min": 1,
+     "how": "Hold the spoon upside down, its tip touching the tonic, and pour a slow, thin stream onto it. Do one glass, then the other.",
+     "look_for": "A dark layer sitting on the pale tonic, with a little tan foam. It blurs as you drink; that is fine."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tuck an orange slice into each glass. Serve straight away.",
+     "about_min": 1
     }
    ]
   },
@@ -26316,6 +26910,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 0,
+   "wait_minutes": 10,
+   "equipment": [
+    "a jug or mixing glass",
+    "a long spoon",
+    "a strainer",
+    "a vegetable peeler",
+    "two short tumblers",
+    "two large ice cubes"
+   ],
    "method_note": "Stirred, not shaken: strong and smooth.",
    "ingredients": [
     {
@@ -26331,21 +26937,52 @@
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "two wide strips of peel"
     }
    ],
    "steps": [
     {
-     "instruction": "Stir {{ing:spirit-40}} (bourbon or whisky) and {{ing:maple-syrup}} with ice for 30 seconds."
+     "step_group": "Get ready",
+     "instruction": "Chill two tumblers in the freezer for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The glasses frosted on the outside."
     },
     {
-     "instruction": "Add a few drops of bitters, if you have them."
+     "step_group": "Get ready",
+     "instruction": "Peel two wide strips from {{ing:orange}}, about 5 cm long.",
+     "about_min": 1,
+     "how": "Press lightly with the peeler.",
+     "look_for": "Bright orange strips with very little white pith; pith is bitter."
     },
     {
-     "instruction": "Strain over a large ice cube in each glass."
+     "step_group": "Stir",
+     "instruction": "Fill the jug with ice. Add {{ing:spirit-40}} (bourbon or whisky) and {{ing:maple-syrup}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Twist a strip of {{ing:orange}} peel over the top."
+     "step_group": "Stir",
+     "instruction": "Add a few drops of bitters, if you have them.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Stir",
+     "instruction": "Stir for 30 seconds.",
+     "about_min": 1,
+     "how": "Stir smoothly round the edge of the jug with the long spoon, without splashing.",
+     "look_for": "The jug cold and misted outside. Stirring chills it and adds a little water without clouding it."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Put a large ice cube in each glass. Strain the drink over, about 30 seconds.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Twist an orange strip over each glass, skin side down, then drop it in.",
+     "about_min": 1,
+     "how": "Hold the strip by its ends and pinch it over the drink.",
+     "look_for": "A fine mist of oil on the surface and a strong smell of orange."
     }
    ],
    "swaps": [
@@ -26368,6 +27005,15 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 22,
+   "equipment": [
+    "a large saucepan (about 3 litres)",
+    "a sharp knife and chopping board",
+    "a ladle",
+    "eight heatproof mugs"
+   ],
    "method_note": "Deep red and spiced: the soft drink for the main course.",
    "ingredients": [
     {
@@ -26383,7 +27029,8 @@
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced into rounds"
     },
     {
      "ref": "cinnamon-stick",
@@ -26403,22 +27050,56 @@
     {
      "ref": "ginger-fresh",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thinly sliced, skin on"
     }
    ],
    "steps": [
     {
-     "instruction": "Pour {{ing:cranberry-juice}} and {{ing:pomegranate-juice}} into a pan."
+     "step_group": "Get ready",
+     "instruction": "Get out a large saucepan, a knife, a board, a ladle and eight mugs.",
+     "about_min": 1
     },
     {
-     "instruction": "Add sliced {{ing:orange}} and {{ing:ginger-fresh}}, {{ing:cinnamon-stick}}, {{ing:cloves}} and {{ing:star-anise}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:orange}} into thin rounds, flicking out the pips.",
+     "about_min": 1,
+     "look_for": "Rounds about 5 mm thick."
     },
     {
-     "instruction": "Warm 15 minutes without boiling.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:ginger-fresh}}, skin on.",
+     "about_min": 1
     },
     {
-     "instruction": "Ladle into mugs."
+     "step_group": "Warm",
+     "instruction": "Pour {{ing:cranberry-juice}} and {{ing:pomegranate-juice}} into the pan.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "Add the orange, ginger, {{ing:cinnamon-stick}}, {{ing:cloves}} and {{ing:star-anise}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "On a medium-low heat, warm it for 5 minutes, until steaming.",
+     "duration_min": 5,
+     "how": "Stir once or twice so nothing catches on the bottom.",
+     "look_for": "Steam rising and tiny bubbles at the edge of the pan. Big rolling bubbles mean it is too hot: turn it down."
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "Turn the heat to low and keep it warm for 15 minutes, without boiling.",
+     "duration_min": 15,
+     "how": "Half-cover the pan with a lid so it does not reduce. It will hold on the lowest heat for up to an hour.",
+     "look_for": "Deep ruby, barely trembling and smelling of orange and spice. Boiling makes cranberry taste harsh and sour."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into the mugs, leaving the spices behind, about 2 minutes.",
+     "about_min": 2,
+     "how": "Ladle from the top. Cloves and star anise are not for eating."
     }
    ]
   },
@@ -27918,6 +28599,16 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 22,
+   "equipment": [
+    "a large saucepan",
+    "a sharp knife and chopping board",
+    "a vegetable peeler",
+    "a ladle",
+    "six heatproof glasses"
+   ],
    "method_note": "Paler and more delicate than the red, with honeyed pear.",
    "ingredients": [
     {
@@ -27928,17 +28619,20 @@
     {
      "ref": "apple-juice",
      "quantity": 250,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "cloudy or clear"
     },
     {
      "ref": "pear",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and thinly sliced"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thinly sliced, skin on"
     },
     {
      "ref": "cinnamon-stick",
@@ -27958,22 +28652,62 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peel only, in 3 wide strips"
     }
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:wine-white}}, {{ing:apple-juice}} and {{ing:sugar-caster}} in a pan."
+     "step_group": "Get ready",
+     "instruction": "Get out a large saucepan, a knife, a board, a peeler, a ladle and six glasses.",
+     "about_min": 1
     },
     {
-     "instruction": "Add sliced {{ing:pear}}, {{ing:ginger-fresh}}, {{ing:cinnamon-stick}}, {{ing:star-anise}} and peel of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Core {{ing:pear}} and cut into thin slices.",
+     "about_min": 2,
+     "look_for": "Slices about 5 mm thick, so they soften but hold together."
     },
     {
-     "instruction": "Warm gently 15 minutes. Do not let it boil.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:ginger-fresh}}, skin on.",
+     "about_min": 1
     },
     {
-     "instruction": "Ladle into heatproof glasses."
+     "step_group": "Get ready",
+     "instruction": "Peel 3 wide strips of zest from {{ing:lemon}}.",
+     "about_min": 1,
+     "how": "Press lightly so you take only the yellow skin.",
+     "look_for": "Very little white pith; pith turns the wine bitter."
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "Put {{ing:wine-white}}, {{ing:apple-juice}} and {{ing:sugar-caster}} in the pan.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "Add the pear, ginger, lemon peel, {{ing:cinnamon-stick}} and {{ing:star-anise}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "On a medium-low heat, warm it for 5 minutes, until steaming.",
+     "duration_min": 5,
+     "how": "Stir once or twice so nothing catches on the bottom.",
+     "look_for": "Steam rising and tiny bubbles at the edge of the pan. Big rolling bubbles mean it is too hot: turn it down."
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "Turn the heat to low and keep it warm for 15 minutes, without boiling.",
+     "duration_min": 15,
+     "how": "Stir once to make sure the sugar has dissolved. Half-cover with a lid; it holds on the lowest heat for an hour.",
+     "look_for": "Pale gold, barely trembling, sugar dissolved, smelling of pear and ginger. Boiling drives off the alcohol."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into the glasses with a slice of pear in each, about 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -27988,12 +28722,23 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 3,
+   "wait_minutes": 30,
+   "equipment": [
+    "a kettle",
+    "a small bowl and fork",
+    "two heatproof mugs",
+    "a teaspoon"
+   ],
    "method_note": "A spiced, velvety nightcap.",
    "ingredients": [
     {
      "ref": "butter-block",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "sugar-soft-brown",
@@ -28018,21 +28763,46 @@
     {
      "ref": "water",
      "quantity": 250,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "freshly boiled"
     }
    ],
    "steps": [
     {
-     "instruction": "Mash {{ing:butter-block}} with {{ing:sugar-soft-brown}}, {{ing:cinnamon-ground}} and {{ing:nutmeg}}."
+     "step_group": "Get ready",
+     "instruction": "Leave {{ing:butter-block}} out of the fridge for 30 minutes to soften.",
+     "duration_min": 30,
+     "look_for": "Soft enough to dent with a fingertip.",
+     "note": "Short of time? Cut it small and mash for longer."
     },
     {
-     "instruction": "Divide between two mugs."
+     "step_group": "Get ready",
+     "instruction": "Boil {{ing:water}} in the kettle, about 2 minutes.",
+     "about_min": 2,
+     "how": "Boil a little more than you need, then measure it."
     },
     {
-     "instruction": "Add {{ing:spirit-40}} (dark rum)."
+     "step_group": "Get ready",
+     "instruction": "Mash the butter, {{ing:sugar-soft-brown}}, {{ing:cinnamon-ground}} and {{ing:nutmeg}} together, about 1 minute.",
+     "about_min": 1,
+     "how": "Use the back of a fork against the side of the bowl.",
+     "look_for": "An even, spiced paste with no white streaks of butter left."
     },
     {
-     "instruction": "Top with {{ing:water}}, freshly boiled. Stir until the butter melts."
+     "step_group": "Build",
+     "instruction": "Share the spiced butter between the two mugs.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Pour {{ing:spirit-40}} (dark rum) over the butter, half in each.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Top up with the hot water. Stir for about 1 minute, until the butter melts.",
+     "about_min": 1,
+     "look_for": "Glossy pools of butter on top and no sugar left on the bottom. Serve hot."
     }
    ]
   },
@@ -28047,6 +28817,15 @@
     "vegetarian",
     "gluten_free",
     "dairy_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 3,
+   "equipment": [
+    "a kettle",
+    "a sharp knife and chopping board",
+    "two heatproof mugs or glasses",
+    "a teaspoon"
    ],
    "method_note": "Warming and soothing on a cold night.",
    "ingredients": [
@@ -28063,7 +28842,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "two slices cut, the rest juiced"
     },
     {
      "ref": "cloves",
@@ -28073,26 +28853,61 @@
     {
      "ref": "cinnamon-stick",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "snapped in half"
     },
     {
      "ref": "water",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "freshly boiled, then left 1 minute"
     }
    ],
    "steps": [
     {
-     "instruction": "Stud two slices of {{ing:lemon}} with {{ing:cloves}}."
+     "step_group": "Get ready",
+     "instruction": "Boil {{ing:water}} in the kettle, then leave it to stand for 1 minute.",
+     "about_min": 2,
+     "how": "A minute off the boil keeps the whisky from tasting harsh."
     },
     {
-     "instruction": "Put in two mugs with {{ing:honey}}, half of {{ing:cinnamon-stick}} each and {{ing:spirit-40}} (whisky)."
+     "step_group": "Get ready",
+     "instruction": "Cut two round slices from the middle of {{ing:lemon}}. Squeeze the rest into a cup.",
+     "about_min": 2,
+     "look_for": "Slices about 5 mm thick, pips flicked out."
     },
     {
-     "instruction": "Top with {{ing:water}}, freshly boiled. Stir."
+     "step_group": "Get ready",
+     "instruction": "Push {{ing:cloves}} into the lemon slices, three in each.",
+     "about_min": 1,
+     "how": "Push them into the pith near the skin so they stay put."
     },
     {
-     "instruction": "Add a squeeze of the rest of the lemon."
+     "step_group": "Get ready",
+     "instruction": "Snap {{ing:cinnamon-stick}} in half.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Put a lemon slice, half the cinnamon and half of {{ing:honey}} in each mug.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Pour {{ing:spirit-40}} (whisky) into the mugs, half in each.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Top up with the hot water. Stir for 30 seconds, until the honey dissolves.",
+     "about_min": 1,
+     "look_for": "No sticky honey left on the bottom of the mug."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir in the lemon juice a little at a time, tasting, about 30 seconds.",
+     "about_min": 1,
+     "look_for": "Bright and warming, with the honey and lemon in balance. Add it all if you like it sharp."
     }
    ]
   },
@@ -28109,6 +28924,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "wait_minutes": 10,
+   "equipment": [
+    "a cocktail shaker, or a jar with a tight lid",
+    "a strainer",
+    "a small sieve for the lemon",
+    "two Champagne flutes",
+    "a measuring jigger or tablespoon"
+   ],
    "method_note": "Gin, lemon and Champagne. Crisp and celebratory.",
    "ingredients": [
     {
@@ -28119,7 +28945,8 @@
     {
      "ref": "lemon-juice",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "freshly squeezed (about 1 lemon)"
     },
     {
      "ref": "sugar-caster",
@@ -28129,18 +28956,48 @@
     {
      "ref": "sparkling-wine",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Shake {{ing:spirit-40}} (gin), {{ing:lemon-juice}} and {{ing:sugar-caster}} with ice."
+     "step_group": "Get ready",
+     "instruction": "Chill two flutes in the freezer for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The glasses frosted on the outside."
     },
     {
-     "instruction": "Strain into two flutes."
+     "step_group": "Get ready",
+     "instruction": "Squeeze {{ing:lemon-juice}} through the small sieve into the shaker.",
+     "about_min": 2,
+     "how": "Roll the lemon hard on the board first; it gives more juice. The sieve catches the pips and pulp."
     },
     {
-     "instruction": "Top with {{ing:sparkling-wine}}."
+     "step_group": "Get ready",
+     "instruction": "Add {{ing:spirit-40}} (gin) and {{ing:sugar-caster}}. Stir for 30 seconds.",
+     "about_min": 1,
+     "look_for": "Most of the sugar dissolved, with no gritty pile on the bottom."
+    },
+    {
+     "step_group": "Shake",
+     "instruction": "Fill the shaker with ice. Shake hard for 15 seconds.",
+     "about_min": 1,
+     "how": "Hold the lid on with one hand and the base with the other.",
+     "look_for": "The shaker frosted and almost too cold to hold."
+    },
+    {
+     "step_group": "Shake",
+     "instruction": "Strain into the chilled flutes, sharing it evenly, about 30 seconds.",
+     "about_min": 1,
+     "look_for": "Each flute about a third full."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top each flute slowly with {{ing:sparkling-wine}}, about 30 seconds.",
+     "about_min": 1,
+     "how": "Tilt the glass and pour down the side in two goes, letting the fizz settle between.",
+     "look_for": "A lively, pale gold drink with a fine head. If it foams up fast, stop and wait a few seconds."
     }
    ]
   },
@@ -28632,6 +29489,16 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "equipment": [
+    "a cocktail shaker, or a jar with a tight lid",
+    "a strainer",
+    "a small bowl",
+    "a small sieve for the lemon",
+    "two short tumblers"
+   ],
    "method_note": "Smooth and frothy. Shake once without ice, then with.",
    "ingredients": [
     {
@@ -28642,7 +29509,8 @@
     {
      "ref": "lemon-juice",
      "quantity": 50,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "freshly squeezed (about 2 lemons)"
     },
     {
      "ref": "maple-syrup",
@@ -28652,18 +29520,47 @@
     {
      "ref": "egg-white",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "separated from a fresh egg"
     }
    ],
    "steps": [
     {
-     "instruction": "Shake {{ing:spirit-40}} (whisky), {{ing:lemon-juice}}, {{ing:maple-syrup}} and {{ing:egg-white}} without ice for 15 seconds."
+     "step_group": "Get ready",
+     "instruction": "Get out the shaker, a strainer, a small bowl, a small sieve and two tumblers.",
+     "about_min": 1
     },
     {
-     "instruction": "Add ice. Shake hard again."
+     "step_group": "Get ready",
+     "instruction": "Squeeze {{ing:lemon-juice}} through the small sieve into the shaker.",
+     "about_min": 2,
+     "how": "Roll each lemon hard on the board first; it gives more juice."
     },
     {
-     "instruction": "Strain into glasses over fresh ice."
+     "step_group": "Get ready",
+     "instruction": "Crack the egg over the bowl. Add {{ing:egg-white}} to the shaker.",
+     "about_min": 1,
+     "how": "Pass the yolk between the shell halves and let the white fall into the bowl. Keep the yolk for something else.",
+     "note": "This uses raw egg white. Use fresh eggs with the British Lion mark, and leave it out for anyone pregnant or unwell."
+    },
+    {
+     "step_group": "Shake",
+     "instruction": "Add {{ing:spirit-40}} (whisky) and {{ing:maple-syrup}}. Shake without ice for 15 seconds.",
+     "about_min": 1,
+     "how": "Hold the lid on firmly; it builds a little pressure.",
+     "look_for": "A thick foam when you open it."
+    },
+    {
+     "step_group": "Shake",
+     "instruction": "Add a big handful of ice. Shake hard again for 15 seconds.",
+     "about_min": 1,
+     "look_for": "The shaker frosted and almost too cold to hold."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fill the tumblers with fresh ice. Strain the drink over, about 30 seconds.",
+     "about_min": 1,
+     "look_for": "A pale gold drink with a firm white cap about 1 cm thick."
     }
    ],
    "swaps": [
@@ -28931,17 +29828,28 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 22,
+   "equipment": [
+    "a large saucepan (about 4 litres)",
+    "a sharp knife and chopping board",
+    "a ladle",
+    "eight heatproof mugs"
+   ],
    "method_note": "A warm pot for carol singers and drivers.",
    "ingredients": [
     {
      "ref": "apple-juice",
      "quantity": 1500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "cloudy or clear"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced into rounds"
     },
     {
      "ref": "cinnamon-stick",
@@ -28956,7 +29864,8 @@
     {
      "ref": "ginger-fresh",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thinly sliced, skin on"
     },
     {
      "ref": "maple-syrup",
@@ -28966,17 +29875,45 @@
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:apple-juice}}, {{ing:cinnamon-stick}}, {{ing:cloves}} and sliced {{ing:ginger-fresh}} in a pan."
+     "step_group": "Get ready",
+     "instruction": "Get out a large saucepan, a knife, a board, a ladle and eight mugs.",
+     "about_min": 1
     },
     {
-     "instruction": "Add a sliced {{ing:orange}} and {{ing:maple-syrup}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:orange}} into thin rounds.",
+     "about_min": 1,
+     "look_for": "Rounds about 5 mm thick. Flick out any pips; they turn bitter in heat."
     },
     {
-     "instruction": "Warm gently 15 minutes.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:ginger-fresh}}, skin on.",
+     "about_min": 1,
+     "look_for": "Coin-thin slices, about 2 mm."
     },
     {
-     "instruction": "Ladle into mugs."
+     "step_group": "Warm",
+     "instruction": "Put {{ing:apple-juice}}, the orange, ginger, {{ing:cinnamon-stick}} and {{ing:cloves}} in the pan.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "Stir in {{ing:maple-syrup}}. On a medium heat, warm for 5 minutes, until steaming.",
+     "duration_min": 5,
+     "look_for": "Steam rising and tiny bubbles at the edge. Big rolling bubbles mean it is too hot: turn it down."
+    },
+    {
+     "step_group": "Warm",
+     "instruction": "Turn the heat to low and keep it warm for 15 minutes, without boiling.",
+     "duration_min": 15,
+     "how": "Half-cover the pan with a lid. It holds on the lowest heat for up to an hour.",
+     "look_for": "Barely trembling and smelling of cinnamon and orange. Boiling makes it taste stewed."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into the mugs, leaving the cloves in the pan, about 2 minutes.",
+     "about_min": 2,
+     "how": "Cloves are not for eating; ladle from the top and they stay at the bottom."
     }
    ]
   },
@@ -29150,6 +30087,16 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 13,
+   "equipment": [
+    "a medium saucepan",
+    "a pestle and mortar, or a rolling pin",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "four cups"
+   ],
    "method_note": "Spiced, milky tea, simmered on the hob.",
    "ingredients": [
     {
@@ -29170,17 +30117,20 @@
     {
      "ref": "cardamom",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pods lightly crushed"
     },
     {
      "ref": "cinnamon-stick",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "broken in half"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thinly sliced, skin on"
     },
     {
      "ref": "cloves",
@@ -29195,14 +30145,63 @@
    ],
    "steps": [
     {
-     "instruction": "Simmer {{ing:water}} with crushed {{ing:cardamom}}, {{ing:cinnamon-stick}}, sliced {{ing:ginger-fresh}} and {{ing:cloves}} 5 minutes."
+     "step_group": "Get ready",
+     "instruction": "Get out a saucepan, a pestle and mortar, a knife, a board, a sieve and four cups.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:tea-bags}} and {{ing:milk-whole}}. Simmer 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:cardamom}} lightly, until the pods split.",
+     "about_min": 1,
+     "how": "Use the pestle, or press with the flat of a knife or a rolling pin on the board.",
+     "look_for": "Pods cracked open showing the black seeds. Not powder."
     },
     {
-     "instruction": "Stir in {{ing:sugar-caster}}. Strain into cups."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:ginger-fresh}}, skin on.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:cinnamon-stick}} in half.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The spice",
+     "instruction": "Put {{ing:water}}, the cardamom, ginger, cinnamon and {{ing:cloves}} in the pan.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The spice",
+     "instruction": "Bring to the boil on a high heat, about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Bubbles breaking all across the surface."
+    },
+    {
+     "step_group": "The spice",
+     "instruction": "Turn the heat to low. Simmer for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Water turned pale gold and smelling strongly of spice.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The tea",
+     "instruction": "Add {{ing:tea-bags}} and {{ing:milk-whole}}. On a medium heat, simmer for 3 minutes.",
+     "duration_min": 3,
+     "how": "Stay with it: milk can rise and boil over in seconds. If it climbs the pan, lift it off the heat.",
+     "look_for": "Milky toffee-brown and steaming, with small bubbles at the edge."
+    },
+    {
+     "step_group": "The tea",
+     "instruction": "Stir in {{ing:sugar-caster}} for 30 seconds, until dissolved.",
+     "about_min": 1,
+     "look_for": "No grit on the bottom of the pan. Taste and add more sugar to suit."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Strain into the four cups, about 1 minute. Serve hot.",
+     "about_min": 1,
+     "how": "Press the tea bags against the sieve for the strongest flavour."
     }
    ],
    "swaps": [
@@ -29274,6 +30273,16 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 18,
+   "equipment": [
+    "a medium saucepan with a lid",
+    "a sharp knife and chopping board",
+    "a sieve and a jug",
+    "a balloon whisk",
+    "two mugs"
+   ],
    "method_note": "Real mint leaves steeped in milk: cleaner and brighter than mint flavouring.",
    "ingredients": [
     {
@@ -29284,12 +30293,14 @@
     {
      "ref": "fresh-mint",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "stems and all, bruised"
     },
     {
      "ref": "dark-chocolate",
      "quantity": 70,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "sugar-caster",
@@ -29299,14 +30310,53 @@
    ],
    "steps": [
     {
-     "instruction": "Warm {{ing:milk-whole}} with {{ing:fresh-mint}}. Leave 10 minutes. Strain.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Get out a saucepan, a knife, a board, a sieve, a jug, a whisk and two mugs.",
+     "about_min": 1
     },
     {
-     "instruction": "Reheat. Whisk in chopped {{ing:dark-chocolate}} and {{ing:sugar-caster}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:dark-chocolate}}.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a pea, so they melt fast and smoothly."
     },
     {
-     "instruction": "Pour into mugs."
+     "step_group": "Get ready",
+     "instruction": "Scrunch {{ing:fresh-mint}} in your hand to bruise it, about 30 seconds.",
+     "about_min": 1,
+     "how": "Squeezing breaks the leaves so they give up their oil. Stems go in too; they carry plenty of flavour.",
+     "look_for": "Your hand should smell strongly of mint."
+    },
+    {
+     "step_group": "Infuse",
+     "instruction": "On a medium heat, warm {{ing:milk-whole}} and the mint for 4 minutes, until steaming.",
+     "duration_min": 4,
+     "how": "Push the mint under the milk and stir now and then.",
+     "look_for": "Steam rising and tiny bubbles at the edge. Do not let it boil; a skin and a burnt bottom mean it got too hot."
+    },
+    {
+     "step_group": "Infuse",
+     "instruction": "Take the pan off the heat. Cover and leave for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The milk tastes clearly of fresh mint. Much past 15 minutes it can turn grassy."
+    },
+    {
+     "step_group": "Infuse",
+     "instruction": "Strain the milk into the jug, then back into the rinsed pan, about 1 minute.",
+     "about_min": 1,
+     "how": "Press the leaves in the sieve with a spoon to get all the milk out, then throw them away."
+    },
+    {
+     "step_group": "Chocolate",
+     "instruction": "On a low heat, whisk in the chocolate and {{ing:sugar-caster}} for 2 minutes, until smooth.",
+     "duration_min": 2,
+     "how": "Whisk steadily so the chocolate does not settle and catch on the bottom.",
+     "look_for": "Glossy and evenly brown, with no flecks of chocolate on the whisk. Hot, but not bubbling."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour into the two mugs, about 30 seconds. Serve straight away.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -29505,6 +30555,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 5,
+   "wait_minutes": 60,
+   "equipment": [
+    "a kettle",
+    "a heatproof jug (at least 1 litre)",
+    "a sharp knife and chopping board",
+    "a citrus squeezer",
+    "four tall glasses"
+   ],
    "method_note": "Fragrant, floral and light.",
    "ingredients": [
     {
@@ -29515,12 +30576,14 @@
     {
      "ref": "lychees",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and stoned (or tinned, drained)"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sugar-caster",
@@ -29530,17 +30593,50 @@
    ],
    "steps": [
     {
-     "instruction": "Brew {{ing:tea-bags}} in 800 ml boiling water 4 minutes. Remove.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Put the kettle on. Get out a large jug, a knife, a board, a squeezer and four glasses.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in {{ing:sugar-caster}}. Cool."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:lychees}}. Split each one and pull out the stone.",
+     "about_min": 6,
+     "how": "Press a thumbnail into the shell at the stalk end and it cracks off. Tinned lychees are already peeled: drain them.",
+     "look_for": "Whole white fruit, with none of the brown papery skin from around the stone."
     },
     {
-     "instruction": "Add peeled {{ing:lychees}} and the juice of {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Squeeze the juice from {{ing:lime}}.",
+     "about_min": 2,
+     "how": "Roll each lime hard on the board first. Pick out the pips."
     },
     {
-     "instruction": "Serve over ice."
+     "step_group": "Brew",
+     "instruction": "Pour 800 ml boiling water over {{ing:tea-bags}} in the jug. Brew for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Amber and see-through. Brewed longer, it turns bitter once cold."
+    },
+    {
+     "step_group": "Brew",
+     "instruction": "Lift out the tea bags. Stir in {{ing:sugar-caster}} for 30 seconds, until dissolved.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Brew",
+     "instruction": "Leave the tea to cool for 1 hour, then chill it if you have time.",
+     "duration_min": 60,
+     "look_for": "Cool to the touch. Warm tea melts the ice and tastes thin."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir the lychees and lime juice into the tea, about 30 seconds.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fill the four glasses with ice. Pour in the tea, sharing out the lychees.",
+     "about_min": 1,
+     "look_for": "Pale amber, with the white fruit floating. Taste: add more lime if it needs lifting."
     }
    ]
   },
@@ -29556,17 +30652,28 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 15,
+   "equipment": [
+    "a small saucepan",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "two mugs"
+   ],
    "method_note": "A soothing, warming cup after a long day.",
    "ingredients": [
     {
      "ref": "ginger-fresh",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thinly sliced, skin on"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "honey",
@@ -29581,14 +30688,48 @@
    ],
    "steps": [
     {
-     "instruction": "Simmer sliced {{ing:ginger-fresh}} in {{ing:water}} 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Get out a small saucepan, a knife, a board, a sieve and two mugs.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:honey}} and the juice of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:ginger-fresh}}, skin and all.",
+     "about_min": 2,
+     "how": "No need to peel: the flavour sits right under the skin.",
+     "look_for": "Coin-thin slices, about 2 mm. Thinner slices give more flavour."
     },
     {
-     "instruction": "Strain into mugs."
+     "step_group": "Get ready",
+     "instruction": "Squeeze the juice from {{ing:lemon}}.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice. Catch the pips in your fingers."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Put the ginger and {{ing:water}} in the pan. Bring to the boil on a high heat, about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Big bubbles breaking all across the surface."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn the heat to low and simmer for 10 minutes.",
+     "duration_min": 10,
+     "how": "Small, lazy bubbles are enough. A lid half on stops too much boiling away.",
+     "look_for": "Pale gold liquid that smells strongly of ginger. If it has dropped by more than a third, add a splash of water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Off the heat, stir in {{ing:honey}} and the lemon juice for 30 seconds.",
+     "about_min": 1,
+     "how": "Adding them off the heat keeps the lemon fresh-tasting.",
+     "look_for": "Honey dissolved, with no sticky streak on the bottom. Taste and add more honey or lemon to suit."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Strain into the two mugs, about 30 seconds. Serve hot.",
+     "about_min": 1
     }
    ]
   },
