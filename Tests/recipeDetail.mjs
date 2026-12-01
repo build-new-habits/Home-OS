@@ -72,7 +72,7 @@ for (const file of files) {
     }
 
     const steps = r.steps || [];
-    check(`${id} starts with Get ready`, steps.length > 0 && steps[0].step_group === 'Get ready', steps[0] && steps[0].step_group);
+    check(`${id} starts with Get ready`, steps.length > 0 && /^Get ready\b/.test(steps[0].step_group || ''), steps[0] && steps[0].step_group);
     let readyMinutes = 0;
     steps.forEach((st, i) => {
       const n = `${id} step ${i + 1}`;
@@ -81,7 +81,7 @@ for (const file of files) {
       const rough = Number.isInteger(st.about_min) && st.about_min > 0;
       check(`${n} has a time (duration_min or about_min)`, timed || rough);
       check(`${n} has one time, not both`, !(timed && rough));
-      if (st.step_group === 'Get ready' && rough) readyMinutes += st.about_min;
+      if (/^Get ready\b/.test(st.step_group || '') && rough) readyMinutes += st.about_min;
       if (timed) {
         check(`${n} says its time in the words`, TIME_WORDS.test(st.instruction), st.instruction);
         check(`${n} says what to look for`, Boolean(st.look_for));

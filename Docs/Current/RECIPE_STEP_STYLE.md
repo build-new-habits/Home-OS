@@ -176,7 +176,7 @@ onion.
 | `instruction` | Rule 1–11 as before, ≤20 words. **Every step has a time in it**, and every heated step names the heat: "On a medium-low heat, cook the onion for 10 minutes, until soft." |
 | `duration_min` | Time you wait on, with a timer: cooking, simmering, roasting, resting. |
 | `about_min` | Rough hands-on time with no timer: chopping, weighing, stirring together. Every step has `duration_min` or `about_min`. |
-| `step_group` | The first group is always **"Get ready"**: oven on, kit out, everything weighed, cut and laid out before any heat. For a stir-fry or anything fast this is the most important part, and the step says so. Later groups name the stage: "The sauce", "Roast", "To serve". |
+| `step_group` | The first group is always **"Get ready"**: oven on, kit out, everything weighed, cut and laid out before any heat. A recipe started the day before (salting, soaking, brining) calls it **"Get ready (the day before)"**. For a stir-fry or anything fast this is the most important part, and the step says so. Later groups name the stage: "The sauce", "Roast", "To serve". |
 | `how` | Full only. Equipment, heat, technique, how much: "Use the wide pan so the onion sits in one layer. Stir every minute or two, scraping the bottom." ≤40 words. |
 | `look_for` | Full only. What success looks, sounds, smells or feels like, and the sign it has gone too far: "Soft enough to squash with the spoon, see-through, golden at the edges. Dark brown bits mean the heat is too high." ≤40 words. Every step with heat has one; a prep step has one when the cut matters ("pieces about the size of a pea"). |
 | `note` | Why, or what to do if it goes wrong. Optional. |
