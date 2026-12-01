@@ -1,4 +1,9 @@
-// js/views/upkeep.js — 30 Nov 2026 v9
+// js/views/upkeep.js — 1 Dec 2026 v10
+// v10 (Graeme: "this doesn't look like the design"): built to the canvas.
+// Today feels / Minutes are chip rows in the head; Go gently, Did something
+// else, How we share and Take today off live under •••; each job says its
+// room, and only a real reason; These can wait is one folded row; the board
+// follows today's jobs. Every fold starts folded.
 // v9 (Graeme, 30 Nov 2026: "writing a job on the white board and just
 // doing them, crossing them off ... My wife just does whatever and I guess
 // jobs around hers"). Sharing, the household's way:
@@ -67,11 +72,26 @@ import { listPlan, DAYS } from '../data/mealPlan.js';
 import { readBuild } from '../data/favourites.js';
 import { mondayOf } from '../lib/weeks.js';
 import {
-  ROUTES, todaysChoices, isoToday, choiceRow, switchRow, loadPeople, personName
+  ROUTES, todaysChoices, isoToday, loadPeople, personName
 } from '../components/upkeepParts.js';
 
-const ENERGY = [{ value: 'low', label: 'Low' }, { value: 'steady', label: 'Steady' }, { value: 'full', label: 'Full' }];
-const TIME = [10, 20, 45, 60].map((m) => ({ value: m, label: `${m} min` }));
+// 1 Dec 2026 (Graeme: "this doesn't look like the design"): the canvas's
+// two quiet chip rows under the title, not a card of big buttons.
+const ENERGY = [{ value: 'low', label: 'Low' }, { value: 'steady', label: 'Okay' }, { value: 'full', label: 'Good' }];
+const TIME = [10, 20, 45, 60].map((m) => ({ value: m, label: String(m), aria: `${m} minutes` }));
+// The generic why-lines say nothing a room name doesn't; only real reasons show.
+const PLAIN_REASONS = new Set(['Hygiene first: this one keeps the house healthy.', 'Five minutes, and the machine does the rest.', 'Next in line, and it fits your time.']);
+function chips(label, options, current, onPick, signal) {
+  const row = el('div', { class: 'upkeep-chips', role: 'group', 'aria-label': label });
+  row.appendChild(el('span', { class: 'upkeep-chips-label', 'aria-hidden': 'true', text: label }));
+  for (const o of options) {
+    const b = el('button', { type: 'button', class: 'upkeep-chip', 'aria-pressed': String(o.value === current), text: o.label });
+    if (o.aria) b.setAttribute('aria-label', o.aria);
+    b.addEventListener('click', () => onPick(o.value), { signal });
+    row.appendChild(b);
+  }
+  return row;
+}
 
 const BOARD = 'board';
 
@@ -86,11 +106,13 @@ export function render(mountEl) {
   let yesterdayMeals = [];
   let people = { members: [], self: null, style: 'board' };
   // v4: which "These can wait" groups are open, kept across repaints.
-  const openWait = new Set(['next']);
+  // 1 Dec 2026: everything that folds starts folded.
+  const openWait = new Set();
   let packs = [];
 
   // 30 Nov 2026 (quality review, wave 2): the shared head, warm on Hearth.
-  const head = pageHead({ title: 'Upkeep', sub: 'Jobs that fit today' });
+  const headChips = el('div', { class: 'upkeep-head-chips' });
+  const head = pageHead({ title: 'Upkeep', sub: 'Jobs that fit today', more: { label: 'More for today', onClick: (b) => openMore(b) }, extra: headChips });
   mountEl.appendChild(head.element);
   loadHearth().catch(() => null).then(() => head.setHearth(isHearth()));
   const status = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
@@ -145,23 +167,20 @@ export function render(mountEl) {
     }
     if (choices.off) return paintOff();
 
-    // ---- How's today looking? ----
-    const ask = el('section', { class: 'card upkeep-ask', 'aria-labelledby': 'upkeep-ask-h' });
-    ask.append(
-      el('h2', { id: 'upkeep-ask-h', text: 'How’s today looking?' }),
-      choiceRow('Energy', ENERGY, choices.energy, (v) => { choices.energy = v; paint(); say(`Energy: ${v}.`); }, { signal }),
-      choiceRow('Time you have', TIME, choices.minutes, (v) => { choices.minutes = v; paint(); say(`${v} minutes.`); }, { signal }),
-      switchRow('Go gently on my body', 'No kneeling, stretching, lifting or ladders today.', choices.gentle,
-        (on) => { choices.gentle = on; paint(); say(on ? 'Going gently today.' : 'Every job is back in.'); }, { signal, id: 'upkeep-gentle' })
+    // ---- How's today? Two chip rows in the head (canvas). ----
+    headChips.replaceChildren(
+      chips('Today feels', ENERGY, choices.energy, (v) => { choices.energy = v; paint(); say(`Today feels ${(ENERGY.find((e) => e.value === v) || {}).label}.`); }, signal),
+      chips('Minutes', TIME, choices.minutes, (v) => { choices.minutes = v; paint(); say(`${v} minutes.`); }, signal)
     );
+    if (choices.gentle) headChips.appendChild(el('p', { class: 'upkeep-gentle-note', text: 'Going gently: nothing heavy today.' }));
+    const ask = headChips;
     // Sharing (Hearth): only when someone is on a job and we know who you are.
     // v9: Mine / Everyone's is the 'each have our jobs' style, Free.
     const sharing = (people.style === 'own' || (people.style === 'turns' && isHearth())) && people.self && people.members.length > 1;
     if (sharing) {
-      ask.appendChild(choiceRow('Whose jobs', [{ value: 'mine', label: 'Mine and anyone’s' }, { value: 'all', label: 'Everyone’s' }], choices.who,
-        (v) => { choices.who = v; paint(); say(v === 'mine' ? 'Showing your jobs and anyone’s.' : 'Showing everyone’s jobs.'); }, { signal }));
+      ask.appendChild(chips('Whose', [{ value: 'mine', label: 'Mine' }, { value: 'all', label: 'Everyone’s' }], choices.who,
+        (v) => { choices.who = v; paint(); say(v === 'mine' ? 'Showing your jobs and anyone’s.' : 'Showing everyone’s jobs.'); }, signal));
     }
-    body.appendChild(ask);
 
     // v5: a season starting within the week, before its jobs are planned.
     const soon = seasonSoon(packs, jobs, today);
@@ -179,7 +198,6 @@ export function render(mountEl) {
       ? kitchenLinks(jobs, done, { todayIso: today, yesterday: yesterdayMeals, shopToday: shopIsToday() })
       : { boost: {}, notes: [] };
     const rawById = new Map(jobs.map((j) => [j.id, j]));
-    paintBoard();
     const turnsOn = people.style === 'turns' && isHearth();
     const dayJobs = jobs.filter((j) => j.template_id !== BOARD);
     const plan = planDay(applyStandards(turnsOn ? withTurns(dayJobs, today) : dayJobs), done, { todayIso: today, energy: choices.energy, minutes: choices.minutes, gentle: choices.gentle, boost: links.boost,
@@ -211,7 +229,7 @@ export function render(mountEl) {
       const names = el('div', { class: 'upkeep-job-names' }, [
         el('h3', { id: `job-${p.job.id}` }, [open]),
         ...(p.chosen ? [el('span', { class: 'upkeep-chosen', text: 'Your choice' })] : []),
-        el('p', { class: 'row-sub', text: p.reason }),
+        el('p', { class: 'row-sub', text: [ROOM_LABELS[p.job.room] || '', PLAIN_REASONS.has(p.reason) ? '' : p.reason].filter(Boolean).join(' · ') }),
         ...(turnsOn && (rawById.get(p.job.id) || {}).turn_member_ids && rawById.get(p.job.id).turn_member_ids.length
           ? [el('span', { class: 'upkeep-chosen', text: whoseTurn(rawById.get(p.job.id), today) === (people.self && people.self.id) ? 'Your turn this week' : `${personName(people.members, whoseTurn(rawById.get(p.job.id), today))}’s turn` })] : [])
       ]);
@@ -227,25 +245,25 @@ export function render(mountEl) {
     chooseBtn.addEventListener('click', () => openChoose(plan, chooseBtn), { signal });
     jobsGroup.appendChild(chooseBtn);
     body.appendChild(jobsGroup);
+    paintBoard();
     paintDoneToday();
     const placeRows = [
       linkRow({ href: ROUTES.rooms, title: 'Rooms', sub: 'How tidy each room should be, and how often each job comes round' }).element,
       linkRow({ href: ROUTES.week, title: 'The week', sub: 'Move jobs, or swap two days' }).element
     ];
-    if (people.members.length > 1) {
-      const style = SHARE_STYLES.find((s) => s.value === people.style) || SHARE_STYLES[0];
-      const shareBtn = el('button', { type: 'button', class: 'row-link upkeep-room-job', 'aria-haspopup': 'dialog' }, [
-        el('span', { class: 'row-text' }, [el('span', { class: 'row-title', text: 'How we share jobs' }), el('span', { class: 'row-sub', text: style.label })]),
-        el('span', { class: 'row-chev', 'aria-hidden': 'true', text: '›' })
-      ]);
-      shareBtn.addEventListener('click', () => openShareStyle(shareBtn), { signal });
-      placeRows.push(el('li', {}, [shareBtn]));
-    }
     body.appendChild(el('section', { class: 'row-group' }, [el('ul', { class: 'row-group-list' }, placeRows)]));
 
-    // ---- These can wait (v4: folded groups, by when) ----
-    const waitH = el('h2', { text: 'These can wait' });
+    // ---- These can wait: one folded row (canvas), its groups folded inside ----
+    const waitAll = el('details', { class: 'row-group upkeep-wait-all' });
+    waitAll.open = openWait.has('all');
+    waitAll.addEventListener('toggle', () => { if (waitAll.open) openWait.add('all'); else openWait.delete('all'); }, { signal });
+    const waitCount = plan.waiting.filter((w) => !w.done).length;
+    waitAll.appendChild(el('summary', { class: 'upkeep-wait-summary' }, [
+      el('span', { class: 'row-text' }, [el('span', { class: 'row-title', text: 'These can wait' }),
+        el('span', { class: 'row-sub', text: `${waitCount} ${waitCount === 1 ? 'job' : 'jobs'}, none of them urgent` })])
+    ]));
     const groupsEl = el('div', { class: 'upkeep-wait' });
+    waitAll.appendChild(groupsEl);
     for (const group of groupWaiting(plan.waiting)) {
       const fold = el('details', { class: 'upkeep-wait-fold' });
       fold.open = openWait.has(group.key);
@@ -272,7 +290,7 @@ export function render(mountEl) {
       fold.appendChild(list);
       groupsEl.appendChild(fold);
     }
-    if (groupsEl.childElementCount) body.append(waitH, groupsEl);
+    if (groupsEl.childElementCount) body.appendChild(waitAll);
 
     if (links.notes.length) {
       const note = el('aside', { class: 'upkeep-kitchen', 'aria-labelledby': 'upkeep-kitchen-h' });
@@ -281,14 +299,6 @@ export function render(mountEl) {
       body.appendChild(note);
     }
 
-    const more = el('div', { class: 'upkeep-more' });
-    const off = el('button', { type: 'button', class: 'btn btn-quiet', text: 'Take today off' });
-    off.addEventListener('click', () => {
-      choices.off = true; paint();
-      showToast('Today’s off. Nothing piles up.', { undo: () => { choices.off = false; paint(); } });
-    }, { signal });
-    more.append(el('a', { class: 'card-link', href: ROUTES.log, text: 'Did something else?' }), off);
-    body.appendChild(more);
 
     const next = plan.picked.find((p) => !p.done);
     if (next) {
@@ -300,7 +310,35 @@ export function render(mountEl) {
     }
   }
 
+  // ••• : the quieter choices for today, in one sheet.
+  function openMore(opener) {
+    openDetailSheet({ title: 'Today', returnFocusTo: opener, build(sheet, api) {
+      const ul = el('ul', { class: 'plan-home-actions' });
+      const add = (text, fn, extra = {}) => {
+        const b = el('button', { type: 'button', class: 'plan-home-action', text, ...extra });
+        b.addEventListener('click', () => { api.close(); setTimeout(fn, 0); });
+        ul.appendChild(el('li', {}, [b]));
+      };
+      add(choices.gentle ? 'Go gently: on (turn off)' : 'Go gently on my body', () => {
+        choices.gentle = !choices.gentle; paint();
+        say(choices.gentle ? 'Going gently today. No kneeling, stretching, lifting or ladders.' : 'Every job is back in.');
+      }, { 'aria-pressed': String(!!choices.gentle) });
+      const log = el('a', { class: 'plan-home-action', href: ROUTES.log, text: 'Did something else?' });
+      ul.appendChild(el('li', {}, [log]));
+      if (people.members.length > 1) {
+        const style = SHARE_STYLES.find((s) => s.value === people.style) || SHARE_STYLES[0];
+        add(`How we share jobs: ${style.label}`, () => openShareStyle(opener));
+      }
+      add('Take today off', () => {
+        choices.off = true; paint();
+        showToast('Today’s off. Nothing piles up.', { undo: () => { choices.off = false; paint(); } });
+      });
+      sheet.appendChild(ul);
+    } });
+  }
+
   function paintOff() {
+    headChips.replaceChildren();
     const card = el('section', { class: 'card', 'aria-labelledby': 'upkeep-off-h' });
     const back = el('button', { type: 'button', class: 'btn btn-primary btn-block', text: 'Bring today back' });
     back.addEventListener('click', () => { choices.off = false; paint(); say('Today is back.'); }, { signal });

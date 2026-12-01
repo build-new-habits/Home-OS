@@ -94,8 +94,8 @@ function render() {
   }
 
   const bands = [
-    { key: BAND.READY, label: 'Ready now', open: true },
-    { key: BAND.NEARLY, label: 'Nearly there', open: true },
+    { key: BAND.READY, label: 'Ready now', open: false },
+    { key: BAND.NEARLY, label: 'Nearly there', open: false },
     // Collapsed: if it needs three or more things it is a shopping trip,
     // not a decision about tonight.
     { key: BAND.SHOP, label: 'Needs a shop', open: false }
