@@ -1,4 +1,11 @@
-// js/views/upkeepPets.js — 1 Dec 2026 v1
+// js/views/upkeepPets.js — 1 Dec 2026 v2
+// v2 (Graeme, 1 Dec 2026: "I can't edit. I can remove but not change ... I
+// also accidentally removed something I can't undo"):
+//   • every ticked job has Change: how often (roughly every, a range like
+//     5–7 days, or set days), and everything else, in the job sheet;
+//   • the time shown is your job's, not the starter one;
+//   • unticking has Undo, like Stop;
+//   • Pet jobs you've stopped: bring any back.
 // Your pets (#/upkeep-pets). Graeme: "I have a pet but don't need to wash a
 // pet food bowl. It's a guinea pig, not a cat or dog. I need to decide what
 // to do to look after it."
@@ -13,14 +20,13 @@
 import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
-import { loadUpkeep, loadContent, saveJob, archiveJob } from '../data/upkeep.js';
+import { loadUpkeep, loadContent, saveJob, archiveJob, stoppedJobs, isPetJob } from '../data/upkeep.js';
+import { openJobSheet } from '../components/upkeepJobSheet.js';
 import { PET_TYPES, readPets, setPets, syncRooms } from '../data/homeRooms.js';
-import { ROUTES } from '../components/upkeepParts.js';
+import { ROUTES, isoToday } from '../components/upkeepParts.js';
 import { pageHead } from '../components/pageHead.js';
 import { everyWords } from '../data/upkeepRooms.js';
 
-const LEGACY = ['p-bowls', 'p-tray', 'p-bed'];
-const isPetJob = (j) => j.room === 'pets' || LEGACY.includes(j.template_id) || String(j.template_id || '').startsWith('pet-');
 
 export function render(mountEl) {
   const controller = new AbortController();
@@ -46,7 +52,24 @@ export function render(mountEl) {
       else await saveJob({ ...t, template_id: t.id, id: undefined, room: 'pets', schedule_mode: 'rolling', job_kind: 'do', supplies: [] });
     } else if (existing) await archiveJob(existing.id, true);
     await reload();
-    say(on ? `${t.title}: it’ll come round ${everyWords(t).toLowerCase()}.` : `${t.title}: stopped.`);
+    refocus(t.id);
+    const live = liveFor(t.id);
+    if (on) say(`${t.title}: it’ll come round ${everyWords(live || t).toLowerCase()}. Change it if that’s not right.`);
+    else if (existing) {
+      showToast(`Stopped: ${t.title}.`, { duration: 8000, undo: async () => { await archiveJob(existing.id, false); await reload(); refocus(t.id); } });
+    }
+  }
+
+  function refocus(templateId) {
+    const box = document.getElementById(`pet-job-${templateId}`);
+    if (box) box.focus();
+  }
+
+  function changeButton(job, label) {
+    const b = el('button', { type: 'button', class: 'btn btn-small upkeep-pet-change', 'aria-haspopup': 'dialog', text: 'Change',
+      'aria-label': `Change ${label}: ${everyWords(job).toLowerCase()}` });
+    b.addEventListener('click', () => openJobSheet({ job: { ...job }, todayIso: isoToday(), returnFocusTo: b, onChanged: reload }), { signal });
+    return b;
   }
 
   function paint() {
@@ -75,13 +98,16 @@ export function render(mountEl) {
         el('h2', { id: `pet-${type}-h`, class: 'row-group-h', text: `${label} jobs: tick the ones you do` })]);
       const ul = el('ul', { class: 'row-group-list' });
       for (const t of tasks) {
-        const on = Boolean(liveFor(t.id));
+        const live = liveFor(t.id);
+        const shownAs = live || t;
         const id = `pet-job-${t.id}`;
         const box = el('input', { type: 'checkbox', id, class: 'prep-box' });
-        box.checked = on;
+        box.checked = Boolean(live);
         box.addEventListener('change', () => toggle(t, box.checked), { signal });
-        ul.appendChild(el('li', { class: 'upkeep-pet-job' }, [el('label', { for: id, class: 'prep-job' }, [box,
-          el('span', { class: 'prep-words' }, [el('span', { class: 'prep-text', text: t.title }), el('span', { class: 'row-sub', text: `${everyWords(t)} · ${t.minutes} min` })])])]));
+        const li = el('li', { class: 'upkeep-pet-job' }, [el('label', { for: id, class: 'prep-job' }, [box,
+          el('span', { class: 'prep-words' }, [el('span', { class: 'prep-text', text: shownAs.title }), el('span', { class: 'row-sub', text: `${everyWords(shownAs)} · ${shownAs.minutes} min` })])])]);
+        if (live) li.appendChild(changeButton(live, shownAs.title));
+        ul.appendChild(li);
       }
       sec.appendChild(ul);
       body.appendChild(sec);
@@ -99,16 +125,25 @@ export function render(mountEl) {
         stop.addEventListener('click', async () => {
           await archiveJob(j.id, true);
           await reload();
-          showToast(`Stopped: ${j.title}.`, { undo: async () => { await archiveJob(j.id, false); await reload(); } });
+          showToast(`Stopped: ${j.title}.`, { duration: 8000, undo: async () => { await archiveJob(j.id, false); await reload(); } });
         }, { signal });
         ul.appendChild(el('li', { class: 'upkeep-list-row' }, [el('span', { class: 'upkeep-list-words' }, [
-          el('span', { class: 'upkeep-list-title', text: j.title }), el('span', { class: 'field-hint', text: `${everyWords(j)} · ${j.minutes} min` })]), stop]));
+          el('span', { class: 'upkeep-list-title', text: j.title }), el('span', { class: 'field-hint', text: `${everyWords(j)} · ${j.minutes} min` })]),
+          el('span', { class: 'upkeep-pet-actions' }, [changeButton(j, j.title), stop])]));
       }
       sec.appendChild(ul);
       body.appendChild(sec);
     }
 
     body.appendChild(el('a', { class: 'shop-add-row', href: `${ROUTES.job}?room=pets`, text: '+ Add your own pet job' }));
+    const gone = stoppedJobs(jobs.filter(isPetJob), isoToday());
+    if (gone.length) {
+      body.appendChild(el('section', { class: 'row-group' }, [el('ul', { class: 'row-group-list' }, [
+        el('li', {}, [el('a', { class: 'row-link', href: `${ROUTES.stopped}?room=pets` }, [
+          el('span', { class: 'row-text' }, [el('span', { class: 'row-title', text: 'Pet jobs you’ve stopped' }),
+            el('span', { class: 'row-sub', text: `${gone.length} ${gone.length === 1 ? 'job' : 'jobs'}. Bring any back.` })]),
+          el('span', { class: 'row-chev', 'aria-hidden': 'true', text: '›' })])])])]));
+    }
   }
 
   async function reload() {

@@ -1,4 +1,9 @@
-// js/data/upkeep.js — 29 Nov 2026 v2
+// js/data/upkeep.js — 1 Dec 2026 v3
+// v3 (Graeme, 1 Dec 2026: "I want to change the frequency ... maybe 5-7 days
+// or every 3-5 days or every week (then choose which day)"): max_days, the
+// top of a "roughly every" range (migration 044; kept on the phone until it
+// runs). interval_days is the bottom, slack_days the gap, so the coach is
+// unchanged. stoppedJobs() lists what was stopped, so it can come back.
 // v2: month_week (which week of the month a monthly job comes round; needs
 // migration 034, and until it runs it is kept on the phone and the rest
 // still syncs), addOneOff (a job on a date, with its steps: "Put up the
@@ -42,11 +47,11 @@ export const ROOM_ORDER = ['bathroom', 'kitchen', 'bedrooms', 'living', 'utility
 
 const JOB_FIELDS = ['id', 'template_id', 'title', 'room', 'tier', 'minutes', 'energy', 'body_demand',
   'interval_days', 'slack_days', 'schedule_mode', 'weekdays', 'months', 'job_kind', 'help_ok',
-  'steps', 'quick', 'supplies', 'due_on', 'archived', 'assignee_member_id', 'month_week', 'turn_member_ids'];
+  'steps', 'quick', 'supplies', 'due_on', 'archived', 'assignee_member_id', 'month_week', 'turn_member_ids', 'max_days'];
 
 // v2: columns added after 032. Until their migration runs, the household
 // copy is read and written without them and the phone keeps them.
-const LATE_FIELDS = ['month_week', 'turn_member_ids'];
+const LATE_FIELDS = ['month_week', 'turn_member_ids', 'max_days'];
 let lateColumns = true;
 const jobFields = () => (lateColumns ? JOB_FIELDS : JOB_FIELDS.filter((f) => !LATE_FIELDS.includes(f)));
 function missingColumn(error) {
@@ -98,6 +103,8 @@ function cleanJob(job) {
   out.assignee_member_id = out.assignee_member_id || null;
   const mw = Number(out.month_week);
   out.month_week = mw >= 1 && mw <= 5 ? mw : null;
+  const top = Math.round(Number(out.max_days));
+  out.max_days = top > Number(out.interval_days) && top <= 730 ? top : null;
   return out;
 }
 
@@ -392,6 +399,21 @@ export async function archiveJob(jobId, archived = true) {
   job.archived = archived;
   const where = await mirrorJobs(state, [jobId]);
   return { ok: true, data: { job, where } };
+}
+
+/** A job for a pet: in Pets, or one of the setup's bowls, tray and bed. Pure. */
+export function isPetJob(j) {
+  return j.room === 'pets' || ['p-bowls', 'p-tray', 'p-bed'].includes(j.template_id) || String(j.template_id || '').startsWith('pet-');
+}
+
+/**
+ * Jobs that were stopped (a room removed, a pet job unticked, Stop doing this
+ * job), by room then name. One-offs
+ * whose day has gone are left out: there is nothing to bring back. Pure.
+ */
+export function stoppedJobs(jobs = [], todayIso = new Date().toISOString().slice(0, 10)) {
+  return jobs.filter((j) => j.archived && (!j.due_on || j.due_on >= todayIso))
+    .sort((a, b) => String(a.room).localeCompare(String(b.room)) || String(a.title).localeCompare(String(b.title)));
 }
 
 /**

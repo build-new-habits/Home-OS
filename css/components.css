@@ -5860,3 +5860,19 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
   border-left: 3px solid var(--color-accent);
   line-height: 1.5;
 }
+
+/* 1 Dec 2026: how often (components/upkeepPace.js), pet jobs you can change, jobs you've stopped. */
+.upkeep-pace-seg { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); padding: var(--space-1); margin-bottom: var(--space-3); border-radius: 14px; background: var(--color-neutral-chip); }
+.upkeep-pace-part[hidden] { display: none; }
+.upkeep-pace-own { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
+.upkeep-pace-own select { min-height: var(--tap-min); min-width: 4.5em; }
+.upkeep-pace-words { margin: var(--space-3) 0 0; }
+.upkeep-pace-days .chip-toggle { min-width: var(--tap-min); }
+.upkeep-pet-job { display: flex; align-items: center; gap: var(--space-3); }
+.upkeep-pet-job .prep-job { flex: 1; }
+.upkeep-pet-change { flex-shrink: 0; min-height: var(--tap-min); }
+.upkeep-pet-actions { display: flex; gap: var(--space-2); flex-shrink: 0; }
+.upkeep-pet-actions .btn { min-height: var(--tap-min); }
+.upkeep-once[hidden] { display: none; }
+.upkeep-pace { clear: both; }
+.upkeep-bring-back { flex-shrink: 0; min-height: var(--tap-min); }

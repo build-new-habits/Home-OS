@@ -1,4 +1,5 @@
-// js/navConfig.js — 30 Nov 2026 v20
+// js/navConfig.js — 1 Dec 2026 v21
+// v21: Upkeep: Jobs you’ve stopped.
 // v20: Kitchen hub: The next seven days, after Lists.
 // v19: Kitchen hub: Lists, after the shopping list (revision 35).
 // v18: Kitchen hub: Future plans in place of Things you buy (now on Shopping).
@@ -249,6 +250,7 @@ export const UPKEEP_PAGES = [
   { path: 'upkeep-rooms', title: 'Rooms', blurb: 'How each room is doing.' },
   { path: 'upkeep-room', title: 'A room', blurb: 'One room’s jobs.' },
   { path: 'upkeep-pets', title: 'Your pets', blurb: 'Who lives with you, and the jobs you do for them.' },
+  { path: 'upkeep-stopped', title: 'Jobs you’ve stopped', blurb: 'Bring back a job you stopped.' },
   { path: 'upkeep-year', title: 'Times of year', blurb: 'Garden and house jobs that come round once or twice a year.' },
   { path: 'upkeep-seasons', title: 'Seasons', blurb: 'The bigger jobs, spread over Saturdays.' },
   { path: 'upkeep-setup', title: 'Set up your home', blurb: 'Rooms and who lives here, in a minute.' },

@@ -16,20 +16,30 @@ form.card.upkeep-form
       option
       option
       option
-  div.field
-    label"How often"
-    select
-      option
-      option
-      option
-      option
-      option
-      option
-      option
-      option
-      option
-      option
-      option
+  div.field.upkeep-once
+    label.prep-job"Just once, on a date"
+      input.prep-box[type=checkbox]
+      span.prep-words
+        span.prep-text
+  fieldset.upkeep-often.upkeep-pace
+    legend"How often"
+    div.upkeep-pace-seg[role=group]
+      button.upkeep-standard-opt[type=button][aria-pressed=true]"Roughly every"
+      button.upkeep-standard-opt[type=button][aria-pressed=false]"On set days"
+    div.upkeep-pace-part
+      div.upkeep-often-chips[role=group]
+        button.chip-toggle[type=button][aria-pressed=false]"Every day"
+        button.chip-toggle[type=button][aria-pressed=false]"Every <n>–<n> days"
+        button.chip-toggle[type=button][aria-pressed=false]"Every <n>–<n> days"
+        button.chip-toggle[type=button][aria-pressed=false]"Every <n>–<n> days"
+        button.chip-toggle[type=button][aria-pressed=true]"Every week"
+        button.chip-toggle[type=button][aria-pressed=false]"Every <n>–<n> weeks"
+        button.chip-toggle[type=button][aria-pressed=false]"Every fortnight"
+        button.chip-toggle[type=button][aria-pressed=false]"Every month"
+        button.chip-toggle[type=button][aria-pressed=false]"Every <n> months"
+        button.chip-toggle[type=button][aria-expanded=false][aria-pressed=false]"Choose my own"
+    div.upkeep-pace-part[hidden=]
+    p.field-hint.upkeep-pace-words[role=status]
   div.field[hidden=]
     label"Which day"
     input[type=date]

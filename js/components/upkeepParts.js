@@ -1,4 +1,5 @@
-// js/components/upkeepParts.js — 29 Nov 2026 v3
+// js/components/upkeepParts.js — 1 Dec 2026 v4
+// v4: ROUTES.stopped (Jobs you’ve stopped).
 // v3: ROUTES.occasion.
 // v2 (46b): cookingHours(), so Today can lead with food at tea time and
 // with Upkeep the rest of the day.
@@ -51,7 +52,8 @@ export const ROUTES = Object.freeze({
   steps: '#/upkeep-steps',
   occasion: '#/upkeep-occasion',
   pets: '#/upkeep-pets',
-  year: '#/upkeep-year'
+  year: '#/upkeep-year',
+  stopped: '#/upkeep-stopped'
 });
 
 /** In memory only. Resets with the day, or when the app is closed. */

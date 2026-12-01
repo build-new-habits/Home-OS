@@ -1,4 +1,5 @@
-// js/views/upkeepRooms.js — 1 Dec 2026 v2
+// js/views/upkeepRooms.js — 1 Dec 2026 v3
+// v3: Jobs you’ve stopped, at the foot, when there are any.
 // v2 (Graeme: "I need to be able to edit rooms ... I also have extra rooms
 // ... and we call it different names"). From the canvas, "Your rooms":
 //   • Your pets and Times of year, first;
@@ -10,7 +11,7 @@
 import { readStandards, applyStandards, STANDARDS } from '../data/upkeepRooms.js';
 import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
-import { loadUpkeep } from '../data/upkeep.js';
+import { stoppedJobs, loadUpkeep } from '../data/upkeep.js';
 import { myRooms, addRoom, syncRooms, readPets, PET_TYPES } from '../data/homeRooms.js';
 import { freshness } from '../lib/choreCoach.js';
 import { ROUTES, roomIcon, isoToday } from '../components/upkeepParts.js';
@@ -65,6 +66,12 @@ export function render(mountEl) {
     const add = el('button', { type: 'button', class: 'shop-add-row upkeep-add-room', 'aria-haspopup': 'dialog', text: '+ Add a room' });
     add.addEventListener('click', () => openAdd(add), { signal });
     body.append(add, el('p', { class: 'field-hint', text: 'Tap a room, then Edit, to rename it or remove it. No utility room? Remove it, and its jobs go with it.' }));
+    // 1 Dec 2026: anything stopped can come back, long after the Undo has gone.
+    const gone = stoppedJobs(jobs, today);
+    if (gone.length) {
+      body.appendChild(el('section', { class: 'row-group' }, [el('ul', { class: 'row-group-list' }, [
+        linkRow({ href: ROUTES.stopped, title: 'Jobs you’ve stopped', sub: `${gone.length} ${gone.length === 1 ? 'job' : 'jobs'}. Nothing is lost: bring any back.` }).element])]));
+    }
   }
 
   function openAdd(opener) {

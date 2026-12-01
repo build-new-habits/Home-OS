@@ -1,4 +1,7 @@
-// js/components/upkeepJobSheet.js — 30 Nov 2026 v1
+// js/components/upkeepJobSheet.js — 1 Dec 2026 v2
+// v2 (Graeme, 1 Dec 2026): How often is the pace control (components/
+// upkeepPace.js): roughly every (ranges like 5–7 days) or set days each week.
+// Set-day jobs can change too. Every change has Undo.
 // Tap a job, anywhere in Upkeep: one sheet with everything you'd want to
 // say about it (Graeme, 30 Nov 2026: "I can't decide ... how often I would
 // like to do it. I can't swap days"). Built from the canvas, "Tap a job".
@@ -16,7 +19,8 @@ import { saveJob, markDone, undoDone } from '../data/upkeep.js';
 import { roomName } from '../data/homeRooms.js';
 import { setMoves } from '../data/upkeepMoves.js';
 import { addDaysIso } from '../lib/choreCoach.js';
-import { OFTEN, everyWords } from '../data/upkeepRooms.js';
+import { everyWords } from '../data/upkeepRooms.js';
+import { createPace, pacePatch } from './upkeepPace.js';
 import { ROUTES } from './upkeepParts.js';
 import { isHearth } from '../data/hearth.js';
 import { whoseTurn } from '../data/upkeepShare.js';
@@ -42,24 +46,21 @@ export function openJobSheet({ job, todayIso, done = false, version = 'full', mi
         body.appendChild(el('a', { class: 'btn btn-primary btn-block', href: `${ROUTES.guide}?job=${encodeURIComponent(job.id)}&v=${version}`, text: 'Do it with me' }));
       }
 
-      if (!job.due_on && job.schedule_mode !== 'fixed') {
-        const often = el('fieldset', { class: 'upkeep-often' }, [el('legend', { text: 'How often' })]);
-        const chips = el('div', { class: 'upkeep-often-chips' });
-        for (const [days, label] of OFTEN) {
-          const b = el('button', { type: 'button', class: 'chip-toggle', 'aria-pressed': String(Number(job.interval_days) === days), text: label });
-          b.addEventListener('click', async () => {
-            const res = await saveJob({ ...job, interval_days: days });
-            if (!res.ok) { showToast(res.error.message); return; }
-            job.interval_days = days;
-            for (const c of chips.children) c.setAttribute('aria-pressed', String(c === b));
-            const msg = `${job.title}: ${everyWords(job).toLowerCase()} from now on.`;
-            showToast(msg); announce(msg);
-            changed();
-          });
-          chips.appendChild(b);
-        }
-        often.appendChild(chips);
-        body.appendChild(often);
+      if (!job.due_on && !job.month_week) {
+        const pace = createPace({ job, idPrefix: `pace-${job.id}`, onChange: async (p) => {
+          const before = { ...job };
+          const patch = pacePatch(job, p);
+          const res = await saveJob({ ...job, ...patch });
+          if (!res.ok) { showToast(res.error.message); return; }
+          Object.assign(job, patch);
+          const msg = `${job.title}: ${everyWords(job).toLowerCase()} from now on.`;
+          showToast(msg, { undo: async () => {
+            const back = await saveJob(before);
+            if (back.ok) { Object.assign(job, before); changed(); announce(`${job.title}: back to ${everyWords(job).toLowerCase()}.`); }
+          } });
+          changed();
+        } });
+        body.appendChild(pace.element);
       }
 
       // 30 Nov 2026: Who does it, when the household has each of us on our

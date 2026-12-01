@@ -1,5 +1,5 @@
 # Home PWA: Schema (Canonical)
-1 Dec 2026 v39
+1 Dec 2026 v40
 
 **This is the single source of truth for the database.** Every phase reads
 this before writing code. If live code and this document disagree, stop and
@@ -11,6 +11,18 @@ policies**, 3 trigger functions, 26 update triggers.
 
 **No longer single-owner.** Revision 8 moved 13 tables to household
 ownership; 5 remain personal. See §0f and §4.
+
+---
+
+## 0ak. Revision 44 — how often a job comes round (1 Dec 2026)
+
+`upkeep_jobs.max_days smallint`, nullable; check 1–730 and greater than
+`interval_days`. The top of a "roughly every" range ("Every 5–7 days"):
+`interval_days` is the soonest, `slack_days` the gap, so the coach is
+unchanged. Null for an exact pace. Set days each week stay
+`schedule_mode 'fixed'` with `weekdays`. The phone keeps it until 044 runs.
+
+Migration: `migrations/044_upkeep_pace.sql`.
 
 ---
 
@@ -1596,6 +1608,7 @@ Index on `(household_id, created_at)` for the monthly count.
 | assignee_member_id | uuid | nullable, references household_members, on delete set null (Hearth) |
 | month_week | smallint | nullable; check 1–5. Which week of the month a monthly job comes round (5 = last). With `weekdays`, that day in that week (revision 34) |
 | turn_member_ids | uuid[] | not null default '{}'. Revision 40: who a job takes turns between (the 'turns' style) |
+| max_days | smallint | nullable; check 1–730 and > interval_days. Revision 44: the top of a "roughly every" range |
 
 Revision 32. Index on `household_id`.
 

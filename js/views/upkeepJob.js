@@ -1,4 +1,10 @@
-// js/views/upkeepJob.js — 29 Nov 2026 v4
+// js/views/upkeepJob.js — 1 Dec 2026 v5
+// v5 (Graeme, 1 Dec 2026: "I want to change the frequency ... 5-7 days or
+// every 3-5 days or every week (then choose which day)"): How often is the
+// pace control (components/upkeepPace.js), for set-day jobs too, which
+// could not be changed before. A new job can be "Just once, on a date"; a
+// one-off stays a one-off and a repeating job stays repeating. Stop doing
+// this job says where to bring it back from.
 // v4 (Graeme, 29 Nov 2026): How often can be "Once, on a date" (a one-off
 // like putting up the Christmas tree, with ideas that fill in the steps);
 // a monthly job can say which week of the month and which day; a new job
@@ -20,14 +26,13 @@ import { createActionBar } from '../components/actionBar.js';
 import { loadUpkeep, saveJob, archiveJob, addOneOff } from '../data/upkeep.js';
 import { myRooms, isRoom } from '../data/homeRooms.js';
 import { DAY_NAMES } from '../lib/choreCoach.js';
+import { createPace, pacePatch } from '../components/upkeepPace.js';
 import { ONE_OFF_IDEAS } from '../lib/occasions.js';
 import { ROUTES, loadPeople } from '../components/upkeepParts.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 
 const STEPS_ROUTE = '#/upkeep-steps';
 
-const EVERY = [[1, 'Every day'], [2, 'Every 2 days'], [3, 'Every 3 days'], [7, 'Every week'], [14, 'Every fortnight'],
-  [30, 'Every month'], [60, 'Every 2 months'], [90, 'Every 3 months'], [182, 'Every 6 months'], [365, 'Once a year']];
 const MINUTES = [5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240];
 const MONTH_WEEKS = [['', 'Whenever it comes round'], [1, 'First week'], [2, 'Second week'], [3, 'Third week'], [4, 'Fourth week'], [5, 'Last week']];
 const MAX_STEPS = 8;
@@ -83,7 +88,13 @@ export function render(mountEl) {
     const name = el('input', { id: 'job-name', type: 'text', maxlength: '120', autocomplete: 'off', value: base.title });
     const room = select('job-room', myRooms().concat(myRooms().some((r) => r.key === base.room) ? [] : [{ key: base.room, name: 'Removed room' }]).map((r) => [r.key, r.name]), base.room);
     const isOnce = Boolean(base.due_on) || (!job && startOnce);
-    const every = select('job-every', [['once', 'Once, on a date'], ...EVERY], isOnce ? 'once' : base.interval_days);
+    // A new job may be a one-off; a job being changed keeps its kind.
+    const onceBox = el('input', { type: 'checkbox', id: 'job-once', class: 'prep-box' });
+    onceBox.checked = isOnce;
+    const onceField = el('div', { class: 'field upkeep-once' }, [el('label', { for: 'job-once', class: 'prep-job' }, [onceBox,
+      el('span', { class: 'prep-words' }, [el('span', { class: 'prep-text', text: 'Just once, on a date' })])])]);
+    onceField.hidden = Boolean(job);
+    const pace = createPace({ job: base, idPrefix: 'job-pace', onChange: () => showParts() });
     const when = el('input', { id: 'job-when', type: 'date', min: new Date().toISOString().slice(0, 10), value: base.due_on || '' });
     const whenField = field('Which day', when);
     const monthWeek = select('job-month-week', MONTH_WEEKS, base.month_week || '');
@@ -116,21 +127,23 @@ export function render(mountEl) {
         form.append(el('p', { class: 'field-hint', text: 'Ideas, to fill it in for you:' }), ideas);
       }
     }
-    form.append(field('What is the job?', name), field('Room', room), field('How often', every), whenField,
+    form.append(field('What is the job?', name), field('Room', room), onceField, pace.element, whenField,
       monthWeekField, monthDayField, field('How long it takes', mins),
       field('How much it matters', tier), field('Energy it asks', energy), field('What it asks of your body', body));
     if (stepsBox) {
       form.appendChild(field('What it involves (optional)', stepsBox,
         el('p', { class: 'field-hint', id: 'job-steps-hint', text: 'One step per line, up to 8. Do it with me shows them one at a time.' })));
     }
-    const showParts = () => {
-      const once = every.value === 'once';
+    function showParts() {
+      const once = onceBox.checked;
       whenField.hidden = !once;
-      const monthly = !once && [30, 60, 90].includes(Number(every.value));
+      pace.element.hidden = once;
+      const p = pace.pace();
+      const monthly = !once && p.mode === 'rolling' && p.low === p.high && [30, 60, 90].includes(p.low);
       monthWeekField.hidden = !monthly;
       monthDayField.hidden = !monthly || !monthWeek.value;
-    };
-    every.addEventListener('change', showParts, { signal });
+    }
+    onceBox.addEventListener('change', showParts, { signal });
     monthWeek.addEventListener('change', showParts, { signal });
     showParts();
     let who = null;
@@ -139,11 +152,10 @@ export function render(mountEl) {
       form.appendChild(field('Who’s on it', who, el('p', { class: 'field-hint', text: 'Their day shows it; nobody keeps score.' })));
     }
     form.appendChild(errors);
-    if (job && job.schedule_mode === 'fixed') every.disabled = true;
     form.addEventListener('submit', (e) => e.preventDefault(), { signal });
 
     const action = createActionBar({ label: job ? 'Save changes' : 'Add this job', signal, onClick: async () => {
-      const once = every.value === 'once';
+      const once = onceBox.checked;
       const typed = stepsBox ? stepsFromText(stepsBox.value) : null;
       // An idea's steps keep their finish signals while their words are unchanged.
       const steps = typed && ideaSteps && typed.map((t) => t.text).join('\n') === ideaSteps.map((t) => t.text).join('\n') ? ideaSteps : typed;
@@ -154,12 +166,17 @@ export function render(mountEl) {
       let out;
       if (once) {
         if (!when.value) { errors.textContent = 'Choose the day it’s for.'; when.focus(); return; }
-        out = job ? await saveJob({ ...common, due_on: when.value, interval_days: 365, month_week: null })
+        out = job ? await saveJob({ ...common, due_on: when.value, interval_days: 365, max_days: null, month_week: null })
           : await addOneOff({ ...common, due_on: when.value });
       } else {
-        const mw = monthWeek.value && !monthWeekField.hidden ? Number(monthWeek.value) : null;
-        const input = { ...common, interval_days: Number(every.value), due_on: null, month_week: mw };
-        if (base.schedule_mode !== 'fixed') input.weekdays = mw && monthDay.value !== '' ? [Number(monthDay.value)] : [];
+        const p = pace.pace();
+        if (p.mode === 'fixed' && !p.weekdays.length) { errors.textContent = 'Pick at least one day it comes round.'; pace.focus(); return; }
+        const input = { ...common, ...pacePatch(base, p), due_on: null };
+        if (p.mode === 'rolling') {
+          const mw = monthWeek.value && !monthWeekField.hidden ? Number(monthWeek.value) : null;
+          input.month_week = mw;
+          input.weekdays = mw && monthDay.value !== '' ? [Number(monthDay.value)] : [];
+        }
         out = await saveJob(input);
       }
       if (destroyed) return;
@@ -182,7 +199,7 @@ export function render(mountEl) {
         const out = await archiveJob(job.id, true);
         if (destroyed || !out.ok) return;
         window.location.hash = `${ROUTES.room}?room=${job.room}`;
-        showToast(`Stopped: ${job.title}. Its history is kept.`, { undo: () => archiveJob(job.id, false) });
+        showToast(`Stopped: ${job.title}. Bring it back any time from Your rooms › Jobs you’ve stopped.`, { duration: 8000, undo: () => archiveJob(job.id, false) });
       }, { signal });
       mountEl.appendChild(stop);
     }
