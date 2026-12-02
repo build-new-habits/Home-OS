@@ -4558,13 +4558,28 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 75,
+   "equipment": [
+    "a 23 x 33 cm Swiss roll tin",
+    "baking paper, plus an extra large sheet",
+    "a sieve",
+    "a large mixing bowl and an electric hand whisk",
+    "a large metal spoon",
+    "a palette knife",
+    "a heatproof bowl and a small saucepan",
+    "a second bowl for the cream",
+    "a fork"
+   ],
    "method_note": "Roll the sponge while it is warm, then it will roll again later without cracking.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "egg-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -4584,12 +4599,14 @@
     {
      "ref": "double-cream",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "fridge-cold; 100 ml kept for the icing"
     },
     {
      "ref": "dark-chocolate",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into pieces"
     },
     {
      "ref": "butter-block",
@@ -4604,57 +4621,94 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C. Line a 23 x 33 cm Swiss roll tin.",
-     "step_group": "Sponge"
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Line the tin with baking paper. About 3 minutes.",
+     "about_min": 3
     },
     {
+     "step_group": "Get ready",
+     "instruction": "Sift {{ing:flour-self-raising}} and 25 g of {{ing:cocoa-powder}} into a bowl. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:dark-chocolate}} into the heatproof bowl. Measure 100 ml from {{ing:double-cream}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Sponge",
      "instruction": "Whisk {{ing:egg-medium}} and {{ing:sugar-caster}} for 5 minutes, until thick and pale.",
-     "note": "The mixture should leave a trail when the whisk is lifted.",
      "duration_min": 5,
-     "step_group": "Sponge"
+     "look_for": "Pale and doubled, leaving a trail for about 3 seconds when the whisk is lifted.",
+     "note": "The mixture should leave a trail when the whisk is lifted."
     },
     {
-     "instruction": "Sift in {{ing:flour-self-raising}} and 25 g of {{ing:cocoa-powder}}.",
-     "step_group": "Sponge"
+     "step_group": "Sponge",
+     "instruction": "Sift the flour and cocoa over the eggs again. Fold in gently. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "No dry pockets, still airy and thick.",
+     "technique": "fold"
     },
     {
-     "instruction": "Fold in gently with a large spoon.",
-     "step_group": "Sponge"
-    },
-    {
-     "instruction": "Spread into the tin. Bake 9 minutes, until springy.",
+     "step_group": "Sponge",
+     "instruction": "Spread into the tin. Bake at 200C for 9 minutes, until springy.",
      "duration_min": 9,
-     "step_group": "Sponge"
+     "look_for": "Springs back when pressed and shrinks a little from the sides. Crisp, dry edges mean overbaked and it may crack."
     },
     {
-     "instruction": "Turn onto baking paper dusted with sugar. Peel off the lining.",
-     "step_group": "Sponge"
+     "step_group": "Sponge",
+     "instruction": "Dust the large sheet of paper with 1 tbsp of {{ing:icing-sugar}}. Turn the sponge onto it. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roll up from a short end, with the paper inside. Cool.",
+     "step_group": "Sponge",
+     "instruction": "Peel off the lining. Roll up from a short end, with the paper inside. About 2 minutes.",
+     "about_min": 2,
+     "note": "Roll the sponge while it is warm, then it will roll again later without cracking."
+    },
+    {
+     "step_group": "Sponge",
+     "instruction": "Cool, rolled up, for 30 minutes.",
      "duration_min": 30,
-     "step_group": "Sponge"
+     "look_for": "Cold right through."
     },
     {
-     "instruction": "Melt {{ing:dark-chocolate}} with {{ing:butter-block}} and 100 ml of the cream.",
      "step_group": "Icing",
+     "instruction": "On a low heat, melt the chocolate, {{ing:butter-block}} and the 100 ml cream over simmering water. About 5 minutes.",
+     "about_min": 5,
+     "how": "Set the bowl over a pan with 3 cm of barely simmering water, not touching the water. Stir now and then with the spatula.",
+     "look_for": "Smooth and glossy with no lumps. Thick and grainy means it got too hot: take it off and stir.",
      "while_waiting": true
     },
     {
-     "instruction": "Sift in {{ing:icing-sugar}} and the rest of the cocoa. Stir. Cool until spreadable.",
-     "step_group": "Icing"
+     "step_group": "Icing",
+     "instruction": "Sift in the rest of the icing sugar and cocoa. Stir smooth. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Whip the rest of {{ing:double-cream}} to soft peaks.",
-     "step_group": "Assemble"
+     "step_group": "Icing",
+     "instruction": "Cool for 20 minutes, until spreadable.",
+     "duration_min": 20,
+     "look_for": "Thick like soft butter. Too firm? Warm over the water for a few seconds.",
+     "while_waiting": true
     },
     {
-     "instruction": "Unroll the sponge. Spread with cream. Roll it up again.",
-     "step_group": "Assemble"
+     "step_group": "Assemble",
+     "instruction": "Whip the rest of the cream to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Thick enough to hold a soft peak that flops over at the tip. Grainy and stiff means it has gone too far; stop sooner next time."
     },
     {
-     "instruction": "Cover with the icing. Drag a fork along to look like bark.",
-     "step_group": "Assemble"
+     "step_group": "Assemble",
+     "instruction": "Unroll the sponge. Spread with the cream. Roll it up again. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "A few cracks are normal; the icing hides them."
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Cover with the icing. Drag a fork along it to look like bark. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut a short slice off one end at an angle and stick it on the side as a branch before icing."
     }
    ],
    "swaps": [
@@ -4936,18 +4990,34 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 20,
+   "wait_minutes": 120,
+   "equipment": [
+    "a heatproof bowl and a small saucepan",
+    "a sieve",
+    "kitchen paper",
+    "a fine grater and a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a blender or food processor",
+    "a spatula",
+    "6 small glasses"
+   ],
    "method_note": "Silken tofu makes it smooth and rich, and nobody will guess.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "dark-chocolate-70",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into pieces"
     },
     {
      "ref": "tofu-silken",
      "quantity": 350,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained and patted dry"
     },
     {
      "ref": "maple-syrup",
@@ -4957,7 +5027,8 @@
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely zested, plus a few thin strips of peel"
     },
     {
      "ref": "vanilla-extract",
@@ -4972,31 +5043,73 @@
    ],
    "steps": [
     {
-     "instruction": "Melt {{ing:dark-chocolate-70}} in a bowl over a pan of simmering water.",
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:dark-chocolate-70}} into the heatproof bowl. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tofu-silken}} in the sieve. Pat dry with kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "note": "Silken tofu is soft and breaks up; that does not matter here."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Grate the zest of {{ing:orange}}. Peel a few thin strips for the top. About 3 minutes.",
+     "about_min": 3,
+     "how": "Peel strips with the peeler, then slice them as thin as you can with the knife."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Put out the blender and the 6 glasses. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Mousse",
+     "instruction": "On a low heat, melt the chocolate over simmering water. About 5 minutes.",
+     "about_min": 5,
+     "how": "Set the bowl over a pan with 3 cm of barely simmering water, not touching the water. Stir now and then with the spatula.",
+     "look_for": "Smooth and glossy with no lumps. Thick and grainy means it got too hot: take it off and stir.",
      "note": "Do not let the bowl touch the water."
     },
     {
-     "instruction": "Cool 5 minutes.",
-     "duration_min": 5
+     "step_group": "Mousse",
+     "instruction": "Off the heat, cool for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Still runny, warm rather than hot."
     },
     {
-     "instruction": "Drain {{ing:tofu-silken}}. Blend until completely smooth."
+     "step_group": "Mousse",
+     "instruction": "Blend the tofu for 1 minute, until completely smooth.",
+     "about_min": 1,
+     "look_for": "No grainy bits. Scrape down the sides and blend again if needed."
     },
     {
-     "instruction": "Add the chocolate, {{ing:maple-syrup}} and {{ing:vanilla-extract}}. Blend again."
+     "step_group": "Mousse",
+     "instruction": "Add the chocolate, {{ing:maple-syrup}} and {{ing:vanilla-extract}}. Blend for 30 seconds.",
+     "about_min": 1,
+     "look_for": "Even, glossy and thick like custard."
     },
     {
-     "instruction": "Grate in the zest of {{ing:orange}}. Add {{ing:orange-liqueur}}. Blend briefly."
+     "step_group": "Mousse",
+     "instruction": "Add the grated zest and {{ing:orange-liqueur}}. Blend for 10 seconds.",
+     "about_min": 1
     },
     {
-     "instruction": "Spoon into 6 small glasses."
+     "step_group": "Mousse",
+     "instruction": "Spoon into the glasses. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Chill at least 2 hours, until set.",
-     "duration_min": 120
+     "step_group": "Set",
+     "instruction": "Chill for at least 2 hours, until set.",
+     "duration_min": 120,
+     "look_for": "Set like a soft mousse. It firms more overnight."
     },
     {
-     "instruction": "Top with thin strips of orange zest."
+     "step_group": "To serve",
+     "instruction": "Top with the strips of peel. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -14531,23 +14644,39 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 115,
+   "wait_minutes": 480,
+   "equipment": [
+    "a 23 cm springform tin",
+    "baking paper",
+    "a food bag and a rolling pin (or a food processor)",
+    "a small saucepan",
+    "a large mixing bowl and an electric hand whisk",
+    "a spatula",
+    "a palette knife or the back of a spoon"
+   ],
    "method_note": "Bake the day before. Cooling slowly in the oven stops it cracking.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "ginger-nut-biscuits",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely crushed"
     },
     {
      "ref": "butter-block",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "melted"
     },
     {
      "ref": "cream-cheese",
      "quantity": 600,
-     "unit": "g"
+     "unit": "g",
+     "prep": "at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -14557,7 +14686,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature"
     },
     {
      "ref": "creme-fraiche",
@@ -14582,28 +14712,80 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 160C. Line a 23 cm springform tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 160C. Line the base of the springform tin with baking paper. About 3 minutes.",
+     "about_min": 3,
+     "how": "Lay the paper over the base, then clip the ring on top so the paper is held tight and flat."
     },
     {
-     "instruction": "Crush {{ing:ginger-nut-biscuits}}. Mix with melted {{ing:butter-block}}. Press into the base."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:cream-cheese}} and {{ing:egg-medium}} out of the fridge. About 1 minute.",
+     "about_min": 1,
+     "note": "Cold cream cheese stays lumpy. Half an hour out helps."
     },
     {
-     "instruction": "Beat {{ing:cream-cheese}}, {{ing:sugar-caster}} and {{ing:cornflour}} until smooth."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:ginger-nut-biscuits}} in the food bag with the rolling pin. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Fine crumbs like sand, with no lumps bigger than a pea."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}}, {{ing:creme-fraiche}} and {{ing:vanilla-extract}}."
+     "step_group": "Get ready",
+     "instruction": "On a low heat, melt {{ing:butter-block}} in the small pan. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Fully melted, with no sizzling or browning."
     },
     {
-     "instruction": "Pour over the base. Bake 50 minutes, until set with a wobble.",
-     "duration_min": 50
+     "step_group": "The base",
+     "instruction": "Stir the crumbs into the butter. Press firmly into the tin. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pack it down with the bottom of a glass in an even layer.",
+     "look_for": "Like damp sand that holds together when squeezed. Flat and firm, with no loose crumbs."
     },
     {
-     "instruction": "Turn off the oven. Leave inside, door ajar, 1 hour.",
-     "duration_min": 60
+     "step_group": "The filling",
+     "instruction": "Beat the cream cheese, {{ing:sugar-caster}} and {{ing:cornflour}} until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the whisk on a low speed. Fast beating adds air, and air makes the top crack.",
+     "look_for": "Smooth and thick, with no lumps of cheese."
     },
     {
-     "instruction": "Chill overnight. Spread {{ing:cranberry-sauce}} on top to serve.",
-     "duration_min": 480
+     "step_group": "The filling",
+     "instruction": "Beat in the eggs one at a time. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Each egg has disappeared before the next goes in."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Beat in {{ing:creme-fraiche}} and {{ing:vanilla-extract}} until smooth. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Pour over the base. Bake at 160C for 50 minutes, until set with a wobble.",
+     "duration_min": 50,
+     "how": "Smooth the top with the spatula. Stand the tin on a baking tray in the middle of the oven.",
+     "look_for": "Edges set and pale gold, middle wobbling like a jelly when you nudge the tin. A puffed, browned top means the oven runs hot."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Turn off the oven. Leave the cheesecake inside, door ajar, for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Middle firmed up, top still smooth. It sinks a little as it cools; that is normal.",
+     "note": "Cooling slowly stops it cracking."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Run a knife round the edge. Cover and chill overnight.",
+     "duration_min": 480,
+     "look_for": "Firm and cold all the way through, cutting cleanly."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Unclip the tin. Spread {{ing:cranberry-sauce}} over the top. About 3 minutes.",
+     "about_min": 3,
+     "how": "Stir the sauce first to loosen it. Leave a 1 cm edge clear.",
+     "note": "Slice with a knife dipped in hot water and wiped dry."
     }
    ],
    "swaps": [
@@ -14624,13 +14806,27 @@
     "vegetarian",
     "gluten_free"
    ],
-   "method_note": "Five minutes to put together. Shop-bought meringues are fine.",
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 130,
+   "equipment": [
+    "a large baking tray lined with baking paper",
+    "a very clean large mixing bowl and an electric hand whisk",
+    "a cherry stoner or a small sharp knife",
+    "a small saucepan",
+    "a second large bowl and a whisk for the cream",
+    "a large metal spoon",
+    "a fine grater",
+    "6 glasses"
+   ],
+   "method_note": "Shop-bought meringues are fine: skip the meringue stage and it takes 15 minutes.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "cherries",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "stoned and halved"
     },
     {
      "ref": "sugar-caster",
@@ -14655,7 +14851,8 @@
     {
      "ref": "egg-white",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature"
     },
     {
      "ref": "icing-sugar",
@@ -14665,39 +14862,93 @@
     {
      "ref": "dark-chocolate",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 110C. Line a tray.",
-     "step_group": "Meringue"
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 110C. Line the tray with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Whisk {{ing:egg-white}} to stiff peaks. Whisk in {{ing:icing-sugar}} a spoonful at a time.",
-     "step_group": "Meringue"
+     "step_group": "Get ready",
+     "instruction": "Stone and halve {{ing:cherries}}. About 8 minutes.",
+     "about_min": 8,
+     "how": "A cherry stoner is fastest. Otherwise cut round each one and twist the halves apart. Wear an apron: the juice stains.",
+     "note": "Frozen stoned cherries work too."
     },
     {
-     "instruction": "Spoon blobs onto the tray. Bake 1 hour 30 minutes. Cool.",
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:egg-white}} into the clean bowl. Weigh out {{ing:icing-sugar}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Any trace of yolk or grease stops whites whipping. Wipe the bowl with kitchen paper first."
+    },
+    {
+     "step_group": "Meringue",
+     "instruction": "Whisk the whites on high to stiff peaks. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "White and thick, holding a stiff peak that does not droop when the whisk is lifted.",
+     "technique": "whisk-egg-whites"
+    },
+    {
+     "step_group": "Meringue",
+     "instruction": "Whisk in the icing sugar a spoonful at a time. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Thick and glossy. Rubbed between finger and thumb, it feels smooth, not gritty."
+    },
+    {
+     "step_group": "Meringue",
+     "instruction": "Spoon 12 blobs onto the tray. Bake at 110C for 1 hour 30 minutes.",
      "duration_min": 90,
-     "step_group": "Meringue"
+     "look_for": "Dry and crisp outside, lifting off the paper cleanly. Pale cream is fine; brown means the oven is too hot."
     },
     {
-     "instruction": "Warm {{ing:cherries}} with {{ing:sugar-caster}} 5 minutes, until juicy. Add {{ing:spirit-40}} (kirsch or brandy). Cool.",
+     "step_group": "Cherries",
+     "instruction": "On a medium heat, warm the cherries with {{ing:sugar-caster}} for 5 minutes, until juicy.",
      "duration_min": 5,
-     "step_group": "Cherries"
+     "how": "Stir now and then as the sugar melts.",
+     "look_for": "Soft and glossy in dark red juice, still holding their shape. Collapsed to pulp means too long.",
+     "while_waiting": true
     },
     {
-     "instruction": "Whip {{ing:double-cream}} to soft peaks. Fold in {{ing:greek-yoghurt}}.",
-     "step_group": "To serve"
+     "step_group": "Cherries",
+     "instruction": "Off the heat, stir in {{ing:spirit-40}}. Cool for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Cool to the touch. Warm cherries melt the cream.",
+     "note": "Kirsch or brandy. Leave it out for children.",
+     "while_waiting": true
     },
     {
-     "instruction": "Break in the meringues. Ripple through the cherries.",
-     "step_group": "To serve"
+     "step_group": "Meringue",
+     "instruction": "Turn the oven off. Cool the meringues on the tray for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Crisp right through when one is snapped."
     },
     {
-     "instruction": "Spoon into glasses. Grate over {{ing:dark-chocolate}}.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Whip {{ing:double-cream}} to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Thick enough to hold a soft peak that flops over at the tip. Grainy and stiff means it has gone too far; stop sooner next time."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fold in {{ing:greek-yoghurt}}. Break in the meringues in bite-sized pieces. About 2 minutes.",
+     "about_min": 2,
+     "technique": "fold"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ripple the cherries and juice through with 3 or 4 turns of the spoon. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Red streaks through white, not pink all over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into the glasses. Grate {{ing:dark-chocolate}} over the top. About 3 minutes.",
+     "about_min": 3,
+     "note": "Serve within 30 minutes, before the meringue softens."
     }
    ],
    "swaps": [
@@ -15270,23 +15521,39 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 30,
+   "wait_minutes": 30,
+   "equipment": [
+    "6 pudding moulds or ramekins (about 175 ml)",
+    "a pastry brush",
+    "a heatproof bowl and a small saucepan",
+    "a large mixing bowl and an electric hand whisk",
+    "a large metal spoon",
+    "a baking tray",
+    "a thin knife"
+   ],
    "method_note": "Make up to a day ahead and bake from the fridge, adding 2 minutes.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-block",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "a little soft for the moulds, the rest cubed"
     },
     {
      "ref": "dark-chocolate-70",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into pieces"
     },
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature"
     },
     {
      "ref": "egg-yolk",
@@ -15311,29 +15578,75 @@
    ],
    "steps": [
     {
-     "instruction": "Butter six pudding moulds well. Dust with {{ing:cocoa-powder}}."
+     "step_group": "Get ready",
+     "instruction": "Brush the moulds with a little soft {{ing:butter-block}}, in upward strokes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cover every bit, right up to the rim. Upward strokes help them rise and turn out."
     },
     {
-     "instruction": "Melt {{ing:butter-block}} with {{ing:dark-chocolate-70}}. Cool 5 minutes.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Dust the moulds with {{ing:cocoa-powder}}. Tap out the extra. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Every bit coated with no bare patches, or they stick."
     },
     {
-     "instruction": "Whisk {{ing:egg-medium}}, {{ing:egg-yolk}} and {{ing:sugar-caster}} until thick and pale."
+     "step_group": "Get ready",
+     "instruction": "Cube the rest of the butter. Put it in the heatproof bowl with {{ing:dark-chocolate-70}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Fold in the chocolate, then {{ing:flour-plain}}."
+     "step_group": "Batter",
+     "instruction": "On a low heat, melt the chocolate and butter over simmering water. About 5 minutes.",
+     "about_min": 5,
+     "how": "Set the bowl over a pan with 3 cm of barely simmering water, not touching the water. Stir now and then with the spatula.",
+     "look_for": "Smooth and glossy with no lumps. Thick and grainy means it got too hot: take it off and stir."
     },
     {
-     "instruction": "Divide between the moulds. Chill at least 30 minutes.",
-     "duration_min": 30
+     "step_group": "Batter",
+     "instruction": "Off the heat, cool for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Warm, not hot, so it does not cook the eggs."
     },
     {
-     "instruction": "Heat the oven to 200C. Bake 12 minutes, until risen with a soft top.",
-     "duration_min": 12
+     "step_group": "Batter",
+     "instruction": "Whisk {{ing:egg-medium}}, {{ing:egg-yolk}} and {{ing:sugar-caster}} for 5 minutes, until thick and pale.",
+     "about_min": 5,
+     "look_for": "Doubled in size, pale, leaving a trail on the surface for a few seconds.",
+     "while_waiting": true
     },
     {
-     "instruction": "Rest 1 minute. Turn out onto plates.",
-     "duration_min": 1
+     "step_group": "Batter",
+     "instruction": "Fold in the chocolate, then {{ing:flour-plain}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Even and glossy, with no streaks of flour.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "Batter",
+     "instruction": "Divide between the moulds. Chill for at least 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Firm on top.",
+     "note": "Up to a day ahead is fine. Bake from the fridge and add 2 minutes."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Heat the oven to 200C with the baking tray inside. About 1 minute.",
+     "about_min": 1,
+     "while_waiting": true
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake on the hot tray at 200C for 12 minutes, until risen with a soft top.",
+     "duration_min": 12,
+     "look_for": "Risen, firm at the edges, top set but soft when pressed in the middle. A firm middle means no molten centre, but still a good pudding.",
+     "note": "The middle stays soft-cooked egg. For anyone pregnant, use British Lion eggs."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 1 minute. Turn out onto plates.",
+     "duration_min": 1,
+     "how": "Run the thin knife round the edge, put a plate on top, flip, then lift the mould off.",
+     "look_for": "Stands up on the plate. Collapsing means it needed a minute longer: serve it in a bowl."
     }
    ],
    "swaps": [
@@ -28556,13 +28869,27 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 35,
+   "wait_minutes": 240,
+   "equipment": [
+    "a pestle and mortar (or a rolling pin)",
+    "a small cup",
+    "a sharp knife and chopping board",
+    "6 small glasses on a tray",
+    "a medium saucepan",
+    "a sieve and a jug",
+    "a whisk"
+   ],
    "method_note": "Set with cornflour and coconut, so it is vegan and wobbles beautifully.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "oat-cream",
@@ -28577,7 +28904,8 @@
     {
      "ref": "cardamom",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pods lightly crushed"
     },
     {
      "ref": "cornflour",
@@ -28592,7 +28920,8 @@
     {
      "ref": "pistachios",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "pomegranate-seeds",
@@ -28602,25 +28931,68 @@
    ],
    "steps": [
     {
-     "instruction": "Crush {{ing:cardamom}}. Heat with {{ing:coconut-milk-tinned}}, {{ing:oat-cream}} and {{ing:sugar-caster}}. Leave 15 minutes.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:cardamom}} pods in the mortar until they split. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Pods cracked open with the seeds showing. Not a powder."
     },
     {
-     "instruction": "Strain. Whisk in {{ing:cornflour}} mixed with 3 tbsp cold water."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:cornflour}} with 3 tbsp cold water in the cup. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Smooth, with no lumps."
     },
     {
-     "instruction": "Stir on a low heat 4 minutes, until thick.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:pistachios}} roughly. Set out the 6 glasses on a tray. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Stir in {{ing:rose-water}}. Pour into 6 small glasses."
+     "step_group": "Infuse",
+     "instruction": "On a medium heat, warm {{ing:coconut-milk-tinned}}, {{ing:oat-cream}}, {{ing:sugar-caster}} and the cardamom for 5 minutes.",
+     "duration_min": 5,
+     "how": "Stir now and then until the sugar dissolves.",
+     "look_for": "Steaming with a few bubbles at the edge, sugar dissolved. Do not let it boil."
     },
     {
-     "instruction": "Chill 4 hours, until set.",
-     "duration_min": 240
+     "step_group": "Infuse",
+     "instruction": "Off the heat, leave to infuse for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Smells clearly of cardamom. Want it stronger? Leave 5 minutes more."
     },
     {
-     "instruction": "Top with chopped {{ing:pistachios}} and {{ing:pomegranate-seeds}}."
+     "step_group": "Infuse",
+     "instruction": "Strain into the jug. Rinse the pan. Pour the liquid back in. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Thicken",
+     "instruction": "Stir the cornflour mix, then whisk it into the pan. About 1 minute.",
+     "about_min": 1,
+     "note": "Cornflour sinks in the cup, so stir it again first."
+    },
+    {
+     "step_group": "Thicken",
+     "instruction": "On a low heat, whisk for 4 minutes, until thick.",
+     "duration_min": 4,
+     "how": "Keep whisking, getting into the corners so it does not catch on the bottom.",
+     "look_for": "Thick like custard, coating the back of a spoon. Lumps? Whisk hard off the heat."
+    },
+    {
+     "step_group": "Thicken",
+     "instruction": "Off the heat, stir in {{ing:rose-water}}. Pour into the glasses. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Set",
+     "instruction": "Cool for 20 minutes, then chill for 4 hours, until set.",
+     "duration_min": 240,
+     "look_for": "Set with a gentle wobble when the glass is tipped."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top with the pistachios and {{ing:pomegranate-seeds}}. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -28947,6 +29319,21 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 70,
+   "wait_minutes": 180,
+   "equipment": [
+    "6 small ovenproof pots or ramekins",
+    "a roasting tin they fit in",
+    "a kettle",
+    "a sharp knife and chopping board",
+    "a heatproof bowl",
+    "a medium saucepan",
+    "a large bowl and a whisk",
+    "a jug",
+    "a large spoon"
+   ],
    "method_note": "Silky little custards with a hidden caramel layer.",
    "course": "pudding",
    "ingredients": [
@@ -28973,7 +29360,8 @@
     {
      "ref": "dark-chocolate-70",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "egg-yolk",
@@ -28988,24 +29376,73 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C. Stir {{ing:salt}} into {{ing:dulce-de-leche}}. Spoon into six small pots."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. Stand the pots in the roasting tin. Boil the kettle. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Heat {{ing:double-cream}} and {{ing:milk-whole}}. Pour over chopped {{ing:dark-chocolate-70}}. Stir smooth."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:dark-chocolate-70}} finely into the heatproof bowl. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Whisk {{ing:egg-yolk}} with {{ing:sugar-caster}}. Whisk in the chocolate."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:salt}} into {{ing:dulce-de-leche}}. Spoon into the pots. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "An even layer in the bottom of each pot."
     },
     {
-     "instruction": "Pour gently over the caramel."
+     "step_group": "Custard",
+     "instruction": "On a medium-low heat, warm {{ing:double-cream}} and {{ing:milk-whole}} for 4 minutes, until steaming.",
+     "duration_min": 4,
+     "look_for": "Steam rising and small bubbles round the edge. Do not let it boil hard."
     },
     {
-     "instruction": "Bake in a tin of hot water 25 minutes, until set at the edges.",
-     "duration_min": 25
+     "step_group": "Custard",
+     "instruction": "Pour over the chocolate. Leave 2 minutes, then stir smooth.",
+     "duration_min": 2,
+     "look_for": "Smooth, glossy and even, with no lumps of chocolate. Grainy or oily means it split: whisk hard for a minute and it usually comes back."
     },
     {
-     "instruction": "Chill 3 hours.",
-     "duration_min": 180
+     "step_group": "Custard",
+     "instruction": "Whisk {{ing:egg-yolk}} with {{ing:sugar-caster}} for 1 minute.",
+     "about_min": 1,
+     "look_for": "Pale and smooth."
+    },
+    {
+     "step_group": "Custard",
+     "instruction": "Whisk in the chocolate cream a little at a time. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pour slowly, whisking all the time, so the hot cream does not scramble the yolks."
+    },
+    {
+     "step_group": "Custard",
+     "instruction": "Pour into the jug. Pour gently over the back of the spoon onto the caramel. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "The caramel stays as a separate layer underneath."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Pour hot water from the kettle into the tin, halfway up the pots. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 150C for 25 minutes, until set at the edges.",
+     "duration_min": 25,
+     "look_for": "Set round the edge, wobbling in the middle like a jelly. Puffed or cracked means too long."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Lift out of the water. Cool for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Cool enough to hold."
+    },
+    {
+     "step_group": "Set",
+     "instruction": "Chill for 3 hours.",
+     "duration_min": 180,
+     "look_for": "Firm and silky on top, soft caramel underneath."
     }
    ],
    "swaps": [
@@ -29027,6 +29464,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 80,
+   "equipment": [
+    "a 23 cm springform or loose-based cake tin",
+    "baking paper",
+    "a fine grater and a citrus juicer",
+    "a large mixing bowl and an electric hand whisk",
+    "a second bowl",
+    "a large metal spoon",
+    "a skewer",
+    "a wire rack",
+    "a small bowl",
+    "a sharp knife and chopping board"
+   ],
    "method_note": "Moist, fragrant and naturally gluten free.",
    "course": "pudding",
    "ingredients": [
@@ -29043,12 +29495,14 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature"
     },
     {
      "ref": "grapefruit",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "one zested and juiced; one kept whole for the top"
     },
     {
      "ref": "ground-almonds",
@@ -29073,26 +29527,67 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 170C. Line a 23 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 170C. Line the tin with baking paper. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}}, {{ing:sugar-caster}} and {{ing:egg-medium}} until pale."
+     "step_group": "Get ready",
+     "instruction": "Zest and juice one of {{ing:grapefruit}}. Keep the other whole. About 3 minutes.",
+     "about_min": 3,
+     "how": "Grate only the coloured skin; the white pith underneath is bitter.",
+     "note": "Blood oranges, when you can find them, give the cake its name and colour."
     },
     {
-     "instruction": "Add the zest and juice of one {{ing:grapefruit}} (blood orange)."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:ground-almonds}}, {{ing:cornflour}} and {{ing:baking-powder}} together in the second bowl. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Fold in {{ing:ground-almonds}}, {{ing:cornflour}} and {{ing:baking-powder}}."
+     "step_group": "Batter",
+     "instruction": "Whisk {{ing:olive-oil}}, {{ing:sugar-caster}} and {{ing:egg-medium}} for 3 minutes, until pale.",
+     "about_min": 3,
+     "look_for": "Paler, thicker and a little foamy, with the sugar mostly dissolved."
     },
     {
-     "instruction": "Bake 45 minutes, until a skewer comes out clean.",
-     "duration_min": 45
+     "step_group": "Batter",
+     "instruction": "Whisk in the zest and juice. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Mix {{ing:icing-sugar}} with juice from the second orange. Drizzle over."
+     "step_group": "Batter",
+     "instruction": "Fold in the almond mix until no dry patches remain. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A thick, pourable batter with no pockets of dry almond.",
+     "technique": "fold"
     },
     {
-     "instruction": "Top with slices of the orange."
+     "step_group": "Bake",
+     "instruction": "Pour into the tin. Bake at 170C for 45 minutes, until a skewer comes out clean.",
+     "duration_min": 45,
+     "look_for": "Deep golden, risen, springing back when pressed, skewer clean from the middle. Browning too fast after 30 minutes? Lay foil loosely on top."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Cool in the tin for 30 minutes, then lift onto the rack.",
+     "duration_min": 30,
+     "look_for": "Cool enough to touch. Icing runs straight off a hot cake."
+    },
+    {
+     "step_group": "To finish",
+     "instruction": "Halve the second fruit. Squeeze 2 tbsp juice from one half. Slice the other thinly. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "To finish",
+     "instruction": "Stir the juice into {{ing:icing-sugar}} a few drops at a time. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Thick enough to coat a spoon and run off slowly. Add the juice slowly: too runny cannot be undone."
+    },
+    {
+     "step_group": "To finish",
+     "instruction": "Drizzle the icing over the cake. Top with the fruit slices. About 2 minutes.",
+     "about_min": 2
     }
    ],
    "swaps": [
@@ -29780,23 +30275,35 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 45,
+   "equipment": [
+    "a baking dish about 23 cm across (about 1.2 litres)",
+    "a cherry stoner or a small sharp knife",
+    "a large bowl and a balloon whisk",
+    "a small sieve for the icing sugar"
+   ],
    "method_note": "A French batter pudding, puffed and golden.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "cherries",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "stoned"
     },
     {
      "ref": "butter-block",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft"
     },
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -29831,23 +30338,52 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C. Butter a dish with {{ing:butter-block}}. Scatter in {{ing:cherries}}."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Rub {{ing:butter-block}} all over the inside of the dish. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Whisk {{ing:egg-medium}} and {{ing:sugar-caster}}. Whisk in {{ing:flour-plain}} and {{ing:ground-almonds}}."
+     "step_group": "Get ready",
+     "instruction": "Stone {{ing:cherries}}. Scatter them over the dish. About 8 minutes.",
+     "about_min": 8,
+     "how": "A cherry stoner is fastest. Otherwise cut round each one and twist the halves apart.",
+     "note": "Frozen stoned cherries work too: thaw and drain them first."
     },
     {
-     "instruction": "Whisk in {{ing:milk-whole}} and {{ing:orange-liqueur}} (amaretto) until smooth."
+     "step_group": "Batter",
+     "instruction": "Whisk {{ing:egg-medium}} and {{ing:sugar-caster}} for 1 minute, until frothy.",
+     "about_min": 1
     },
     {
-     "instruction": "Pour over the cherries."
+     "step_group": "Batter",
+     "instruction": "Whisk in {{ing:flour-plain}} and {{ing:ground-almonds}} to a thick paste. About 1 minute.",
+     "about_min": 1,
+     "look_for": "No dry flour left."
     },
     {
-     "instruction": "Bake 35 minutes, until puffed and golden.",
-     "duration_min": 35
+     "step_group": "Batter",
+     "instruction": "Whisk in {{ing:milk-whole}} and {{ing:orange-liqueur}} a little at a time, until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Adding the milk slowly to the thick paste stops lumps forming.",
+     "look_for": "Thin like single cream, with no lumps.",
+     "note": "Amaretto suits it best; any orange or almond liqueur works."
     },
     {
-     "instruction": "Dust with {{ing:icing-sugar}}. Serve warm."
+     "step_group": "Batter",
+     "instruction": "Pour the batter over the cherries. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until puffed and golden.",
+     "duration_min": 35,
+     "look_for": "Puffed, golden brown at the edges, set in the middle with only a slight wobble. Wet in the middle? 5 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cool for 10 minutes. Dust with {{ing:icing-sugar}}. Serve warm.",
+     "duration_min": 10,
+     "look_for": "It sinks as it cools; that is normal."
     }
    ],
    "swaps": [
@@ -30092,13 +30628,26 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 10,
+   "equipment": [
+    "a fondue pot with a tea light, or a heatproof bowl over a pan of hot water",
+    "a sharp knife and chopping board",
+    "a toaster or grill",
+    "a small saucepan",
+    "a spatula",
+    "a serving board or plates",
+    "fondue forks or skewers"
+   ],
    "method_note": "Something to share by the fire.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "dark-chocolate-70",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "double-cream",
@@ -30113,39 +30662,74 @@
     {
      "ref": "strawberries",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled and halved"
     },
     {
      "ref": "clementine",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and in segments"
     },
     {
      "ref": "brioche",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "toasted, in 3 cm cubes"
     },
     {
      "ref": "banana-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced 2 cm thick at the last minute"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat {{ing:double-cream}} until steaming. Pour over chopped {{ing:dark-chocolate-70}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:dark-chocolate-70}} finely into the fondue pot or heatproof bowl. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Stir until glossy. Stir in {{ing:orange-liqueur}}."
+     "step_group": "Get ready",
+     "instruction": "Hull and halve {{ing:strawberries}}. Peel {{ing:clementine}} and pull into segments. About 6 minutes.",
+     "about_min": 6
     },
     {
-     "instruction": "Keep warm over a candle or a pan of hot water."
+     "step_group": "Get ready",
+     "instruction": "Toast {{ing:brioche}} until golden. Cut into 3 cm cubes. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Golden and crisp outside, so it holds together when dipped."
     },
     {
-     "instruction": "Cut {{ing:strawberries}}, {{ing:clementine}}, {{ing:banana-medium}} and toasted {{ing:brioche}} into bite-sized pieces."
+     "step_group": "Fondue",
+     "instruction": "On a medium heat, warm {{ing:double-cream}} for 2 minutes, until steaming.",
+     "duration_min": 2,
+     "look_for": "Steam rising and small bubbles round the edge. Do not let it boil hard."
     },
     {
-     "instruction": "Serve with forks for dipping."
+     "step_group": "Fondue",
+     "instruction": "Pour over the chocolate. Leave 2 minutes, then stir until glossy.",
+     "duration_min": 2,
+     "look_for": "Smooth, glossy and even, with no lumps of chocolate. Grainy or oily means it split: whisk hard for a minute and it usually comes back."
+    },
+    {
+     "step_group": "Fondue",
+     "instruction": "Stir in {{ing:orange-liqueur}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Fondue",
+     "instruction": "Keep warm over the tea light, or over a pan of hot water on a low heat. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Warm and flowing. Thickening? Stir. Grainy means too hot: take it off the heat for a minute.",
+     "note": "Keep children back from the flame."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Slice {{ing:banana-medium}} 2 cm thick. Arrange everything round the pot. About 3 minutes.",
+     "about_min": 3,
+     "note": "Slice the banana last so it stays pale."
     }
    ],
    "swaps": [
@@ -48426,13 +49010,28 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 15,
+   "wait_minutes": 360,
+   "equipment": [
+    "a 1 kg loaf tin",
+    "cling film",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "2 large mixing bowls",
+    "an electric hand whisk",
+    "a large metal spoon",
+    "a serving plate"
+   ],
    "method_note": "Keeps ready in the freezer, then brings drama to the table.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "double-cream",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "fridge-cold"
     },
     {
      "ref": "condensed-milk",
@@ -48447,22 +49046,26 @@
     {
      "ref": "clementine",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely zested; the fruit sliced for the top"
     },
     {
      "ref": "dark-chocolate-70",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped small"
     },
     {
      "ref": "pistachios",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "glace-cherries",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "quartered"
     },
     {
      "ref": "mixed-peel",
@@ -48472,23 +49075,56 @@
    ],
    "steps": [
     {
-     "instruction": "Line a 1 kg loaf tin with cling film."
+     "step_group": "Get ready",
+     "instruction": "Line the loaf tin with cling film, leaving plenty hanging over the sides. About 2 minutes.",
+     "about_min": 2,
+     "how": "Wet the inside of the tin first so the film clings and lies flat."
     },
     {
-     "instruction": "Whip {{ing:double-cream}} to soft peaks."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:dark-chocolate-70}} and {{ing:pistachios}} small. Quarter {{ing:glace-cherries}}. About 6 minutes.",
+     "about_min": 6
     },
     {
-     "instruction": "Beat {{ing:condensed-milk}} with {{ing:ricotta}} and the zest of {{ing:clementine}}."
+     "step_group": "Get ready",
+     "instruction": "Zest {{ing:clementine}} finely. Wrap the fruit and chill it for the top. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Fold in the cream, chopped {{ing:dark-chocolate-70}}, {{ing:pistachios}}, {{ing:glace-cherries}} and {{ing:mixed-peel}}."
+     "step_group": "Mix",
+     "instruction": "Whip {{ing:double-cream}} to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Thick enough to hold a soft peak that flops over at the tip. Grainy and stiff means it has gone too far; stop sooner next time."
     },
     {
-     "instruction": "Spoon into the tin. Freeze at least 6 hours.",
-     "duration_min": 360
+     "step_group": "Mix",
+     "instruction": "In the other bowl, beat {{ing:condensed-milk}} with {{ing:ricotta}} and the zest until smooth. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn out 10 minutes before serving. Top with clementine slices."
+     "step_group": "Mix",
+     "instruction": "Fold in the cream, chocolate, pistachios, cherries and {{ing:mixed-peel}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Even, with the fruit and nuts spread all through and the cream still airy.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "Freeze",
+     "instruction": "Spoon into the tin. Cover with the overhanging film. Freeze for at least 6 hours.",
+     "duration_min": 360,
+     "look_for": "Firm all the way through when the middle is pressed."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Turn out onto the plate. Leave for 10 minutes before slicing.",
+     "duration_min": 10,
+     "look_for": "Soft enough to slice but still frozen."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Peel and slice the clementines. Arrange on top. About 5 minutes.",
+     "about_min": 5,
+     "note": "Slice with a knife dipped in hot water. Keeps in the freezer for a month."
     }
    ]
   },
@@ -48583,18 +49219,33 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 15,
+   "wait_minutes": 270,
+   "equipment": [
+    "a heatproof bowl and a small saucepan",
+    "a food bag",
+    "a sharp knife and chopping board",
+    "a spatula",
+    "baking paper",
+    "a serrated knife for slicing",
+    "a plate"
+   ],
    "method_note": "An Italian no-bake treat, sliced like salami. Makes a lovely gift.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "dark-chocolate",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into pieces"
     },
     {
      "ref": "butter-block",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cubed"
     },
     {
      "ref": "sugar-caster",
@@ -48609,7 +49260,8 @@
     {
      "ref": "digestive-biscuit",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into 1 cm pieces"
     },
     {
      "ref": "pistachios",
@@ -48619,7 +49271,8 @@
     {
      "ref": "glace-cherries",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved"
     },
     {
      "ref": "orange-liqueur",
@@ -48634,24 +49287,64 @@
    ],
    "steps": [
     {
-     "instruction": "Melt {{ing:dark-chocolate}} and {{ing:butter-block}} together."
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:dark-chocolate}} into the heatproof bowl. Cube {{ing:butter-block}} and add it. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Stir in {{ing:sugar-caster}}, {{ing:cocoa-powder}} and {{ing:orange-liqueur}}."
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:digestive-biscuit}} into 1 cm pieces in the food bag. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces like gravel, not crumbs. They make the white flecks in the salami."
     },
     {
-     "instruction": "Fold in broken {{ing:digestive-biscuit}}, {{ing:pistachios}} and chopped {{ing:glace-cherries}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:glace-cherries}}. Weigh out {{ing:pistachios}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Chill 30 minutes, until firm enough to shape.",
-     "duration_min": 30
+     "step_group": "Mix",
+     "instruction": "On a low heat, melt the chocolate and butter over simmering water. About 5 minutes.",
+     "about_min": 5,
+     "how": "Set the bowl over a pan with 3 cm of barely simmering water, not touching the water. Stir now and then with the spatula.",
+     "look_for": "Smooth and glossy with no lumps. Thick and grainy means it got too hot: take it off and stir."
     },
     {
-     "instruction": "Roll into a log in baking paper. Twist the ends."
+     "step_group": "Mix",
+     "instruction": "Off the heat, stir in {{ing:sugar-caster}}, {{ing:cocoa-powder}} and {{ing:orange-liqueur}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Smooth and glossy."
     },
     {
-     "instruction": "Chill 4 hours. Roll in {{ing:icing-sugar}}. Slice.",
-     "duration_min": 240
+     "step_group": "Mix",
+     "instruction": "Fold in the biscuits, pistachios and cherries. About 1 minute.",
+     "about_min": 1,
+     "technique": "fold"
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Chill for 30 minutes, until firm enough to shape.",
+     "duration_min": 30,
+     "look_for": "Thick like stiff dough, holding a shape when pushed. Too hard? Leave at room temperature for 10 minutes."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Tip onto baking paper. Roll into a 5 cm-wide log. Twist the ends. About 4 minutes.",
+     "about_min": 4,
+     "how": "Roll it up in the paper like a cracker, pressing as you go to squeeze out any gaps."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Chill for 4 hours, until firm.",
+     "duration_min": 240,
+     "look_for": "Hard all the way through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Unwrap. Roll in {{ing:icing-sugar}} on the plate. Slice 1 cm thick. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "A dusty white coat, like a cured salami.",
+     "note": "Keeps in the fridge for 2 weeks. A lovely gift."
     }
    ]
   },
@@ -48755,13 +49448,28 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 160,
+   "wait_minutes": 720,
+   "equipment": [
+    "a 1.2 litre pudding basin",
+    "a bowl with a lid or cling film, for soaking",
+    "a fine grater and a citrus juicer",
+    "a large mixing bowl and an electric hand whisk (or a wooden spoon)",
+    "foil and baking paper",
+    "string",
+    "a large saucepan with a lid, with a trivet or upturned saucer in the bottom",
+    "a kettle"
+   ],
    "method_note": "For anyone who finds the classic too heavy. Steamed, dark and orange-scented.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-block",
      "quantity": 125,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft"
     },
     {
      "ref": "sugar-muscovado",
@@ -48771,7 +49479,8 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -48791,7 +49500,8 @@
     {
      "ref": "clementine",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "raisins",
@@ -48811,7 +49521,8 @@
     {
      "ref": "dark-chocolate",
      "quantity": 75,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped small"
     },
     {
      "ref": "mixed-spice",
@@ -48821,24 +49532,75 @@
    ],
    "steps": [
     {
-     "instruction": "Soak {{ing:raisins}} and {{ing:dried-cranberries}} in {{ing:spirit-40}} and clementine juice overnight.",
-     "duration_min": 720
+     "step_group": "Get ready (the day before)",
+     "instruction": "Zest {{ing:clementine}} into a cup. Cover and chill. Juice the clementines. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Beat {{ing:butter-block}} and {{ing:sugar-muscovado}}. Beat in {{ing:egg-medium}}."
+     "step_group": "Get ready (the day before)",
+     "instruction": "Soak {{ing:raisins}} and {{ing:dried-cranberries}} in {{ing:spirit-40}} and the juice overnight.",
+     "duration_min": 720,
+     "how": "Cover the bowl and leave at room temperature. Stir once if you pass by.",
+     "look_for": "Plump fruit, with most of the liquid soaked up."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}, {{ing:cocoa-powder}}, {{ing:ground-almonds}} and {{ing:mixed-spice}}."
+     "step_group": "Get ready",
+     "instruction": "Grease the basin with a little of {{ing:butter-block}}. Chop {{ing:dark-chocolate}} small. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Stir in the fruit, chopped {{ing:dark-chocolate}} and the zest of {{ing:clementine}}."
+     "step_group": "Get ready",
+     "instruction": "Put the trivet in the big pan. Boil the kettle. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Spoon into a buttered 1.2 litre basin. Cover with pleated foil. Tie with string."
+     "step_group": "Pudding",
+     "instruction": "Beat the rest of the butter with {{ing:sugar-muscovado}} for 3 minutes, until light.",
+     "about_min": 3,
+     "look_for": "Lighter in colour and fluffy, with no streaks of butter.",
+     "technique": "cream-butter-sugar"
     },
     {
-     "instruction": "Steam 2 hours 30 minutes, topping up the water.",
-     "duration_min": 150
+     "step_group": "Pudding",
+     "instruction": "Beat in {{ing:egg-medium}} a little at a time. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Smooth. Curdled-looking? Beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "Pudding",
+     "instruction": "Fold in {{ing:flour-self-raising}}, {{ing:cocoa-powder}}, {{ing:ground-almonds}} and {{ing:mixed-spice}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "fold"
+    },
+    {
+     "step_group": "Pudding",
+     "instruction": "Stir in the soaked fruit and its liquid, the chocolate and the zest. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Drops off the spoon in a soft clump when tapped."
+    },
+    {
+     "step_group": "Pudding",
+     "instruction": "Spoon into the basin. Cover with pleated paper and foil. Tie with string. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lay paper on foil and fold a 3 cm pleat across the middle so it can rise. Tie tight under the rim, with a string handle across the top."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Stand the basin on the trivet. Pour boiling water halfway up its side. Lid on. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "On a low heat, steam for 2 hours 30 minutes, topping up the water.",
+     "duration_min": 150,
+     "how": "Keep the water at a gentle simmer. Check every 30 minutes and top up with boiling water from the kettle.",
+     "look_for": "Risen and springy; a skewer comes out clean apart from melted chocolate. Never let the pan boil dry."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift out with the string handle. Rest for 5 minutes. Turn out onto a plate.",
+     "duration_min": 5,
+     "look_for": "Slides out cleanly. Stuck? Run a knife round the edge."
     }
    ]
   },
@@ -49641,23 +50403,41 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 125,
+   "wait_minutes": 720,
+   "equipment": [
+    "a 23 cm springform tin",
+    "baking paper",
+    "a food bag and a rolling pin",
+    "a fine grater",
+    "a small saucepan",
+    "a heatproof bowl over a second small saucepan",
+    "a large mixing bowl and an electric hand whisk",
+    "a spatula",
+    "a sharp knife and chopping board"
+   ],
    "method_note": "Rich, dense and very festive.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "chocolate-digestive",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely crushed"
     },
     {
      "ref": "butter-block",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "melted"
     },
     {
      "ref": "cream-cheese",
      "quantity": 600,
-     "unit": "g"
+     "unit": "g",
+     "prep": "at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -49667,17 +50447,20 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature"
     },
     {
      "ref": "dark-chocolate",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into pieces"
     },
     {
      "ref": "orange",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then cut into segments"
     },
     {
      "ref": "double-cream",
@@ -49692,24 +50475,78 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 160C. Crush {{ing:chocolate-digestive}}. Mix with melted {{ing:butter-block}}. Press into a 23 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 160C. Line the base of the springform tin with baking paper. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Melt {{ing:dark-chocolate}}. Cool a little."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:chocolate-digestive}} in the food bag with the rolling pin. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Fine crumbs like sand, with no big lumps."
     },
     {
-     "instruction": "Beat {{ing:cream-cheese}}, {{ing:sugar-caster}}, {{ing:egg-medium}} and {{ing:double-cream}}."
+     "step_group": "Get ready",
+     "instruction": "Zest {{ing:orange}} finely. Wrap the fruit and chill it for the top. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Beat in the chocolate, {{ing:cocoa-powder}} and the zest of {{ing:orange}}."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:cream-cheese}} and {{ing:egg-medium}} out of the fridge. Break {{ing:dark-chocolate}} into the heatproof bowl. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Pour over the base. Bake 55 minutes. Cool in the oven.",
-     "duration_min": 55
+     "step_group": "The base",
+     "instruction": "On a low heat, melt {{ing:butter-block}}. Stir in the crumbs. Press into the tin. About 5 minutes.",
+     "about_min": 5,
+     "how": "Pack it down with the bottom of a glass in an even layer.",
+     "look_for": "Like damp sand that holds together. Flat and firm."
     },
     {
-     "instruction": "Chill overnight. Top with orange segments.",
-     "duration_min": 720
+     "step_group": "The filling",
+     "instruction": "On a low heat, melt the chocolate over simmering water. About 5 minutes.",
+     "about_min": 5,
+     "how": "Set the bowl over a pan with 3 cm of barely simmering water, not touching the water. Stir now and then with the spatula.",
+     "look_for": "Smooth and glossy with no lumps. Thick and grainy means it got too hot: take it off and stir.",
+     "note": "Let it cool while you beat the cheese."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Beat the cream cheese, {{ing:sugar-caster}}, the eggs and {{ing:double-cream}} on low until smooth. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add the eggs one at a time. A low speed keeps air out, which stops the top cracking.",
+     "look_for": "Smooth and thick, with no lumps of cheese."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Beat in the chocolate, {{ing:cocoa-powder}} and the zest. About 1 minute.",
+     "about_min": 1,
+     "look_for": "An even dark brown, with no streaks.",
+     "note": "Sift the cocoa in if it is lumpy."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Pour over the base. Bake at 160C for 55 minutes, until set with a wobble.",
+     "duration_min": 55,
+     "look_for": "Edges set, middle wobbling like a jelly when the tin is nudged. Cracks mean the oven runs hot; the orange on top hides them."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Turn off the oven. Leave the cheesecake inside, door ajar, for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Middle firmed up. It sinks a little; that is normal."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Run a knife round the edge. Cover and chill overnight.",
+     "duration_min": 720,
+     "look_for": "Firm and cold all the way through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut the peel off the orange. Cut out the segments. Arrange on top. About 6 minutes.",
+     "about_min": 6,
+     "how": "Slice the peel and white pith off with the sharp knife, then cut between the skins to free each segment."
     }
    ]
   },
@@ -49724,18 +50561,33 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 110,
+   "equipment": [
+    "a 23 x 33 cm Swiss roll tin",
+    "baking paper, plus a large extra sheet",
+    "a heatproof bowl and a small saucepan",
+    "2 large, very clean mixing bowls",
+    "an electric hand whisk",
+    "a large metal spoon",
+    "a clean tea towel",
+    "a palette knife"
+   ],
    "method_note": "Flourless and light. It is meant to crack as you roll it.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "dark-chocolate",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into pieces"
     },
     {
      "ref": "egg-large",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "separated"
     },
     {
      "ref": "sugar-caster",
@@ -49750,7 +50602,8 @@
     {
      "ref": "double-cream",
      "quantity": 250,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "fridge-cold"
     },
     {
      "ref": "spirit-40",
@@ -49765,26 +50618,97 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 23 x 33 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the tin with baking paper. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Melt {{ing:dark-chocolate}}. Cool a little."
+     "step_group": "Get ready",
+     "instruction": "Separate {{ing:egg-large}}, yolks into one large bowl, whites into the other. About 4 minutes.",
+     "about_min": 4,
+     "how": "Crack each egg over a cup first, so one broken yolk cannot spoil all the whites.",
+     "look_for": "Whites with no trace of yolk."
     },
     {
-     "instruction": "Whisk the yolks of {{ing:egg-large}} with {{ing:sugar-caster}} until pale. Fold in the chocolate."
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:dark-chocolate}} into the heatproof bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Whisk the whites stiff. Fold in. Spread in the tin."
+     "step_group": "Sponge",
+     "instruction": "On a low heat, melt the chocolate over simmering water. About 5 minutes.",
+     "about_min": 5,
+     "how": "Set the bowl over a pan with 3 cm of barely simmering water, not touching the water. Stir now and then with the spatula.",
+     "look_for": "Smooth and glossy with no lumps. Thick and grainy means it got too hot: take it off and stir.",
+     "note": "Let it cool while you whisk the yolks."
     },
     {
-     "instruction": "Bake 20 minutes. Cool under a damp tea towel.",
-     "duration_min": 20
+     "step_group": "Sponge",
+     "instruction": "Whisk the yolks with {{ing:sugar-caster}} for 4 minutes, until pale and thick.",
+     "about_min": 4,
+     "look_for": "Pale and thick, leaving a ribbon trail for a second when the whisk is lifted."
     },
     {
-     "instruction": "Whip {{ing:double-cream}}. Fold in {{ing:chestnut-puree-sweet}} and {{ing:spirit-40}}."
+     "step_group": "Sponge",
+     "instruction": "Fold the chocolate into the yolks. About 1 minute.",
+     "about_min": 1,
+     "technique": "fold"
     },
     {
-     "instruction": "Turn the sponge onto paper dusted with {{ing:icing-sugar}}. Spread with cream. Roll up."
+     "step_group": "Sponge",
+     "instruction": "Wash and dry the whisk. Whisk the whites to stiff peaks. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Holding a stiff peak that does not droop when the whisk is lifted.",
+     "technique": "whisk-egg-whites"
+    },
+    {
+     "step_group": "Sponge",
+     "instruction": "Fold the whites in, a third at a time. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Even brown with no white streaks, still light and airy. Knocked flat means over-folded.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "Sponge",
+     "instruction": "Spread into the tin. Bake at 180C for 20 minutes, until risen and springy.",
+     "duration_min": 20,
+     "look_for": "Risen, a little crusted on top, springing back when pressed. It sinks as it cools; that is expected."
+    },
+    {
+     "step_group": "Sponge",
+     "instruction": "Cover with a damp tea towel. Cool in the tin for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Cold and soft under the towel. The towel stops it drying out."
+    },
+    {
+     "step_group": "Filling",
+     "instruction": "Whip {{ing:double-cream}} to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Thick enough to hold a soft peak that flops over at the tip. Grainy and stiff means it has gone too far; stop sooner next time."
+    },
+    {
+     "step_group": "Filling",
+     "instruction": "Fold in {{ing:chestnut-puree-sweet}} and {{ing:spirit-40}}. About 1 minute.",
+     "about_min": 1,
+     "technique": "fold"
+    },
+    {
+     "step_group": "Roll",
+     "instruction": "Dust the large paper sheet with {{ing:icing-sugar}}. Turn the sponge onto it. Peel off the lining. About 2 minutes.",
+     "about_min": 2,
+     "how": "Peel the lining off slowly, in strips, so the sponge stays in one piece."
+    },
+    {
+     "step_group": "Roll",
+     "instruction": "Spread with the cream, leaving 2 cm clear at one short end. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Roll",
+     "instruction": "Roll up towards the clear end, using the paper to help. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lift the paper to tip the sponge over itself and keep it tight. Finish with the seam underneath.",
+     "look_for": "Cracks across the outside are expected and look lovely under the sugar."
     }
    ]
   },
@@ -49798,18 +50722,34 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 35,
+   "wait_minutes": 60,
+   "equipment": [
+    "a large glass trifle bowl (about 2.5 litres)",
+    "a cherry stoner or a small sharp knife",
+    "a bread knife and chopping board",
+    "a medium saucepan",
+    "a heatproof bowl that sits over a small saucepan",
+    "a spatula",
+    "a mixing bowl and a whisk",
+    "a fine grater"
+   ],
    "method_note": "Chocolate, cherries and kirsch-style soak, in deep layers.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "cake-sponge",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sliced 1.5 cm thick"
     },
     {
      "ref": "cherries",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "stoned"
     },
     {
      "ref": "sugar-caster",
@@ -49829,12 +50769,14 @@
     {
      "ref": "dark-chocolate",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "half finely chopped, half kept whole for grating"
     },
     {
      "ref": "double-cream",
      "quantity": 400,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "fridge-cold"
     },
     {
      "ref": "icing-sugar",
@@ -49844,24 +50786,78 @@
    ],
    "steps": [
     {
-     "instruction": "Simmer stoned {{ing:cherries}} with {{ing:sugar-caster}} 5 minutes. Cool. Stir in {{ing:spirit-40}}.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Put out the trifle bowl, saucepan and heatproof bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Line a bowl with slices of {{ing:cake-sponge}}. Spoon over the cherries and juice."
+     "step_group": "Get ready",
+     "instruction": "Stone {{ing:cherries}}. About 8 minutes.",
+     "about_min": 8,
+     "how": "A cherry stoner is fastest. Otherwise cut round each one and twist the halves apart.",
+     "note": "Frozen stoned cherries work too."
     },
     {
-     "instruction": "Melt half of {{ing:dark-chocolate}}. Stir into {{ing:custard-ready}}. Pour over."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:cake-sponge}} 1.5 cm thick. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Chill 1 hour.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Finely chop half of {{ing:dark-chocolate}} into the heatproof bowl. Keep the rest whole. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Whip {{ing:double-cream}} with {{ing:icing-sugar}}. Spread on top."
+     "step_group": "Cherries",
+     "instruction": "On a medium-low heat, simmer the cherries with {{ing:sugar-caster}} for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Soft and glossy in plenty of dark juice, still whole. Burst into pulp means too long.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Grate over the rest of the chocolate."
+     "step_group": "Cherries",
+     "instruction": "Off the heat, stir in {{ing:spirit-40}}. Cool for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Barely warm, so the sponge soaks it up without going to mush.",
+     "note": "Kirsch or brandy."
+    },
+    {
+     "step_group": "Layers",
+     "instruction": "On a low heat, melt the chopped chocolate over simmering water. About 4 minutes.",
+     "about_min": 4,
+     "how": "Set the bowl over a pan with 3 cm of barely simmering water, not touching the water. Stir now and then with the spatula.",
+     "look_for": "Smooth and glossy with no lumps. Thick and grainy means it got too hot: take it off and stir.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Layers",
+     "instruction": "Stir the chocolate into {{ing:custard-ready}} until even. About 2 minutes.",
+     "about_min": 2,
+     "how": "Mix a spoonful of custard into the chocolate first, then tip it all into the custard.",
+     "look_for": "Even brown with no streaks."
+    },
+    {
+     "step_group": "Layers",
+     "instruction": "Line the trifle bowl with the sponge. Spoon over the cherries and juice. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Sponge soaked dark red, with no dry patches."
+    },
+    {
+     "step_group": "Layers",
+     "instruction": "Pour the chocolate custard over. Chill for 1 hour, until set.",
+     "duration_min": 60,
+     "look_for": "Custard firm enough to hold the cream on top without it sinking."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Whip {{ing:double-cream}} with {{ing:icing-sugar}} to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Thick enough to hold a soft peak that flops over at the tip. Grainy and stiff means it has gone too far; stop sooner next time."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spread the cream over the custard. Grate the rest of the chocolate over. About 3 minutes.",
+     "about_min": 3
     }
    ]
   },
@@ -50606,18 +51602,33 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 5,
+   "wait_minutes": 20,
+   "equipment": [
+    "a 23 cm loose-based tart tin",
+    "a food bag and a rolling pin",
+    "a small saucepan",
+    "a palette knife or spoon",
+    "a sharp knife and chopping board",
+    "a mixing bowl and a whisk (electric is faster)",
+    "a fine grater"
+   ],
    "method_note": "Biscuit, caramel, bananas and cream. No baking at all.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "digestive-biscuit",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely crushed"
     },
     {
      "ref": "butter-block",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "melted"
     },
     {
      "ref": "dulce-de-leche",
@@ -50627,12 +51638,14 @@
     {
      "ref": "banana-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced 5 mm thick"
     },
     {
      "ref": "double-cream",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "fridge-cold"
     },
     {
      "ref": "icing-sugar",
@@ -50642,28 +51655,65 @@
     {
      "ref": "dark-chocolate",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Crush {{ing:digestive-biscuit}}. Mix with melted {{ing:butter-block}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the tart tin, food bag, rolling pin and small pan. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Press into a 23 cm tin. Chill 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:digestive-biscuit}} in the bag with the rolling pin. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Fine crumbs like sand, with no lumps bigger than a pea."
     },
     {
-     "instruction": "Spread {{ing:dulce-de-leche}} over the base."
+     "step_group": "Get ready",
+     "instruction": "On a low heat, melt {{ing:butter-block}} in the small pan. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Fully melted, with no sizzling or browning."
     },
     {
-     "instruction": "Slice {{ing:banana-medium}} over the caramel."
+     "step_group": "The base",
+     "instruction": "Mix the crumbs into the butter. Press over the base and sides of the tin. About 4 minutes.",
+     "about_min": 4,
+     "how": "Push the crumbs about 3 cm up the sides first, then pack the base flat with the bottom of a glass.",
+     "look_for": "An even, firm layer that holds its shape at the edge."
     },
     {
-     "instruction": "Whip {{ing:double-cream}} with {{ing:icing-sugar}}. Spread on top."
+     "step_group": "The base",
+     "instruction": "Chill the base for 20 minutes, until firm.",
+     "duration_min": 20,
+     "look_for": "Hard to the touch and not greasy. Still soft? Give it another 10 minutes."
     },
     {
-     "instruction": "Grate over {{ing:dark-chocolate}}."
+     "step_group": "Fill",
+     "instruction": "Spread {{ing:dulce-de-leche}} over the base. About 2 minutes.",
+     "about_min": 2,
+     "how": "Beat it in its tin first to loosen it, then spread with the palette knife."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Slice {{ing:banana-medium}} 5 mm thick. Lay over the caramel. About 3 minutes.",
+     "about_min": 3,
+     "note": "Slice them now, not earlier, or they turn brown."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Whip {{ing:double-cream}} with {{ing:icing-sugar}} to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use cold cream. Check every 30 seconds near the end.",
+     "look_for": "Thick enough to hold a soft peak that flops over at the tip. Grainy and stiff means it has gone too far; stop sooner next time."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Spread the cream over the bananas. Grate {{ing:dark-chocolate}} over. About 2 minutes.",
+     "about_min": 2,
+     "note": "Best eaten within a few hours. Keep in the fridge until serving."
     }
    ]
   },
@@ -51117,18 +52167,32 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 45,
+   "wait_minutes": 15,
+   "equipment": [
+    "a baking dish about 20 x 25 cm, greased",
+    "a sharp knife and chopping board",
+    "a large jug and a whisk",
+    "a fork",
+    "a baking tray",
+    "a small sieve"
+   ],
    "method_note": "Leftover croissants turned into a rich, custardy bake.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "croissant",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn into chunks"
     },
     {
      "ref": "dark-chocolate",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "egg-medium",
@@ -51163,24 +52227,46 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 170C. Tear {{ing:croissant}} into a buttered dish."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 170C. Grease the baking dish. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Tuck in chopped {{ing:dark-chocolate}}."
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:croissant}} into chunks. Lay them in the dish. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about 4 cm, with some tips pointing up so they crisp."
     },
     {
-     "instruction": "Whisk {{ing:egg-medium}}, {{ing:milk-whole}}, {{ing:double-cream}}, {{ing:sugar-caster}} and {{ing:vanilla-extract}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:dark-chocolate}}. Tuck it between the croissant pieces. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Pour over. Leave 15 minutes to soak.",
-     "duration_min": 15
+     "step_group": "Custard",
+     "instruction": "Whisk {{ing:egg-medium}}, {{ing:milk-whole}}, {{ing:double-cream}}, {{ing:sugar-caster}} and {{ing:vanilla-extract}} in the jug. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "An even colour, with no streaks of egg."
     },
     {
-     "instruction": "Bake 35 minutes, until puffed and set.",
-     "duration_min": 35
+     "step_group": "Custard",
+     "instruction": "Pour over the croissants. Leave to soak for 15 minutes.",
+     "duration_min": 15,
+     "how": "Press the pieces down gently with the fork so they all get wet.",
+     "look_for": "Croissant soft and soaked, with the tips still poking out."
     },
     {
-     "instruction": "Dust with {{ing:icing-sugar}}."
+     "step_group": "Bake",
+     "instruction": "Bake at 170C for 35 minutes, until puffed and set.",
+     "duration_min": 35,
+     "how": "Stand the dish on the baking tray in the middle of the oven.",
+     "look_for": "Golden and crisp on top, custard set with a slight wobble. Liquid when the middle is pressed? 5 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 5 minutes. Dust with {{ing:icing-sugar}}.",
+     "duration_min": 5,
+     "look_for": "Settled a little. Serve warm."
     }
    ]
   },
@@ -51463,18 +52549,36 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 90,
+   "wait_minutes": 120,
+   "equipment": [
+    "a 23 cm loose-based tart tin",
+    "a rolling pin",
+    "baking paper and baking beans (or dry rice)",
+    "a small baking tray",
+    "a tray lined with baking paper",
+    "a small heavy-based saucepan",
+    "a food bag",
+    "a heatproof bowl",
+    "a second small saucepan",
+    "a spatula"
+   ],
    "method_note": "Crisp pastry, silky ganache and a crackling nut topping.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "shortcrust-pastry",
      "quantity": 320,
-     "unit": "g"
+     "unit": "g",
+     "prep": "out of the fridge 10 minutes"
     },
     {
      "ref": "hazelnuts",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skinned (blanched)"
     },
     {
      "ref": "sugar-caster",
@@ -51489,12 +52593,14 @@
     {
      "ref": "dark-chocolate",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "butter-block",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "in small pieces"
     },
     {
      "ref": "salt",
@@ -51504,24 +52610,106 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C. Line a 23 cm tin with {{ing:shortcrust-pastry}}."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake blind 25 minutes, until crisp. Cool.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Roll {{ing:shortcrust-pastry}} 3 mm thick. Line the tin, leaving the edge overhanging. About 6 minutes.",
+     "about_min": 6,
+     "how": "Lift the pastry over the rolling pin into the tin. Press into the corners with a ball of pastry scrap.",
+     "look_for": "No holes or cracks. Patch any with scraps."
     },
     {
-     "instruction": "Melt {{ing:sugar-caster}} to a golden caramel. Stir in toasted {{ing:hazelnuts}}. Pour onto paper. Cool and crush."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:dark-chocolate}} finely into the heatproof bowl. Add {{ing:butter-block}} in small pieces. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Heat {{ing:double-cream}}. Pour over chopped {{ing:dark-chocolate}} and {{ing:butter-block}}. Stir smooth."
+     "step_group": "Get ready",
+     "instruction": "Spread {{ing:hazelnuts}} on the small tray. Line the other tray with baking paper. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:salt}}. Pour into the case."
+     "step_group": "Pastry",
+     "instruction": "Line the pastry with paper and beans. Bake blind at 190C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Edges set and pale gold.",
+     "technique": "blind-bake"
     },
     {
-     "instruction": "Chill 2 hours. Scatter with the praline.",
-     "duration_min": 120
+     "step_group": "Pastry",
+     "instruction": "Toast the hazelnuts on the shelf below for 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Golden and smelling toasty. Dark brown means bitter: start again with fresh nuts.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Pastry",
+     "instruction": "Lift out the paper and beans. Bake for 10 minutes more, until crisp and golden.",
+     "duration_min": 10,
+     "look_for": "Base dry, crisp and golden all over. Pale patches? 3 minutes more."
+    },
+    {
+     "step_group": "Pastry",
+     "instruction": "Trim the pastry edge. Cool the case in the tin for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Cold right through. A warm case melts the filling from below."
+    },
+    {
+     "step_group": "Praline",
+     "instruction": "On a medium heat, melt {{ing:sugar-caster}} in the heavy pan for 5 minutes, to a golden caramel.",
+     "duration_min": 5,
+     "how": "Do not stir. Once the edges melt, swirl the pan gently. Stay with it: it turns fast.",
+     "look_for": "Clear amber, like golden syrup. Dark brown and smoking means burnt; start again.",
+     "note": "Caramel is very hot. Keep children away and never touch it."
+    },
+    {
+     "step_group": "Praline",
+     "instruction": "Stir in the hazelnuts. Tip onto the lined tray and spread out. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Praline",
+     "instruction": "Cool for 20 minutes, until hard.",
+     "duration_min": 20,
+     "look_for": "Hard and glassy, snapping cleanly."
+    },
+    {
+     "step_group": "Praline",
+     "instruction": "Crush the praline roughly in the food bag with the rolling pin. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A mix of small shards and crumbs."
+    },
+    {
+     "step_group": "Ganache",
+     "instruction": "On a medium heat, warm {{ing:double-cream}} for 3 minutes, until steaming.",
+     "duration_min": 3,
+     "look_for": "Steam rising and small bubbles round the edge. Do not let it boil hard."
+    },
+    {
+     "step_group": "Ganache",
+     "instruction": "Pour over the chocolate and butter. Leave 2 minutes, then stir smooth.",
+     "duration_min": 2,
+     "look_for": "Smooth, glossy and even, with no lumps of chocolate. Grainy or oily means it split: whisk hard for a minute and it usually comes back."
+    },
+    {
+     "step_group": "Ganache",
+     "instruction": "Stir in {{ing:salt}}. Pour into the pastry case. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Ganache",
+     "instruction": "Chill for 2 hours, until set.",
+     "duration_min": 120,
+     "look_for": "Firm with a soft shine, leaving no mark when touched lightly."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the praline over the tart to serve. About 1 minute.",
+     "about_min": 1,
+     "note": "Praline goes sticky in the fridge, so add it at the last minute."
     }
    ]
   },
@@ -51768,18 +52956,33 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 85,
+   "equipment": [
+    "a 23 cm loose-based tart tin",
+    "a rolling pin",
+    "baking paper and baking beans (or dry rice)",
+    "a baking tray",
+    "a cherry stoner or a small sharp knife",
+    "a small saucepan",
+    "a large mixing bowl and an electric hand whisk (or a wooden spoon)",
+    "a spatula"
+   ],
    "method_note": "Sour cherries in place of jam give a brighter tart.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "shortcrust-pastry",
      "quantity": 320,
-     "unit": "g"
+     "unit": "g",
+     "prep": "out of the fridge 10 minutes"
     },
     {
      "ref": "cherries",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "stoned"
     },
     {
      "ref": "sugar-caster",
@@ -51789,12 +52992,14 @@
     {
      "ref": "butter-block",
      "quantity": 125,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft"
     },
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "ground-almonds",
@@ -51809,29 +53014,91 @@
     {
      "ref": "almonds",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "flaked, or whole ones roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C. Line a 23 cm tin with {{ing:shortcrust-pastry}}. Bake blind 15 minutes."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C with the baking tray inside. About 1 minute.",
+     "about_min": 1,
+     "note": "The hot tray helps crisp the pastry base."
     },
     {
-     "instruction": "Simmer stoned {{ing:cherries}} with 25 g of {{ing:sugar-caster}} 8 minutes, until jammy.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Roll {{ing:shortcrust-pastry}} 3 mm thick. Line the tin, leaving the edge overhanging. About 6 minutes.",
+     "about_min": 6,
+     "how": "Lift the pastry over the rolling pin into the tin. Press into the corners with a ball of pastry scrap.",
+     "look_for": "No holes or cracks. Patch any with scraps."
     },
     {
-     "instruction": "Spread over the base."
+     "step_group": "Get ready",
+     "instruction": "Stone {{ing:cherries}}. Weigh 25 g from {{ing:sugar-caster}} for them. About 6 minutes.",
+     "about_min": 6
     },
     {
-     "instruction": "Beat {{ing:butter-block}}, the rest of the sugar, {{ing:egg-medium}}, {{ing:ground-almonds}} and {{ing:vanilla-extract}}."
+     "step_group": "Get ready",
+     "instruction": "Check {{ing:butter-block}} is soft. Beat {{ing:egg-medium}} in a cup. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Spread over. Scatter {{ing:almonds}}."
+     "step_group": "Pastry",
+     "instruction": "Line the pastry with paper and beans. Bake blind at 190C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Edges set and pale gold.",
+     "technique": "blind-bake"
     },
     {
-     "instruction": "Bake at 170C for 35 minutes.",
-     "duration_min": 35
+     "step_group": "Cherries",
+     "instruction": "On a medium-low heat, simmer the cherries and 25 g sugar for 8 minutes, until jammy.",
+     "duration_min": 8,
+     "how": "Stir now and then, pressing a few cherries to release their juice.",
+     "look_for": "Thick and sticky, with the juice clinging to the fruit. Runny? 2 minutes more. Catching on the bottom? Add a splash of water.",
+     "technique": "simmer",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Pastry",
+     "instruction": "Lift out the paper and beans. Bake for 5 minutes more, until the base looks dry.",
+     "duration_min": 5,
+     "look_for": "Base dry and sandy-looking, with no shiny grey patches."
+    },
+    {
+     "step_group": "Pastry",
+     "instruction": "Turn the oven down to 170C. Trim the pastry edge with a sharp knife. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Filling",
+     "instruction": "Beat the butter with the rest of the sugar for 2 minutes, until pale.",
+     "about_min": 2,
+     "look_for": "Paler and fluffy.",
+     "technique": "cream-butter-sugar"
+    },
+    {
+     "step_group": "Filling",
+     "instruction": "Beat in the egg, {{ing:ground-almonds}} and {{ing:vanilla-extract}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A thick, soft paste you can spread."
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Spread the cherries over the pastry. Spoon the almond mix on top and spread gently. About 3 minutes.",
+     "about_min": 3,
+     "how": "Drop spoonfuls all over, then join them up with the back of a spoon so the cherries do not smear through."
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Scatter {{ing:almonds}} over. Bake at 170C for 35 minutes.",
+     "duration_min": 35,
+     "look_for": "Risen, golden brown and springing back when pressed in the middle. Browning fast? Lay foil on top for the last 10 minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cool in the tin for 20 minutes before slicing.",
+     "duration_min": 20,
+     "look_for": "Set firm enough to slice. Warm is lovely."
     }
    ]
   },
@@ -51968,6 +53235,21 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 75,
+   "wait_minutes": 180,
+   "equipment": [
+    "6 ramekins (about 150 ml)",
+    "a roasting tin the ramekins fit in",
+    "a kettle",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a heatproof bowl",
+    "a medium saucepan",
+    "a large bowl and a whisk",
+    "a sieve and a jug"
+   ],
    "method_note": "Baked custards: dense, smooth and deeply chocolatey.",
    "course": "pudding",
    "ingredients": [
@@ -51984,12 +53266,14 @@
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely zested"
     },
     {
      "ref": "dark-chocolate",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "egg-yolk",
@@ -52004,24 +53288,68 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. Stand the ramekins in the roasting tin. Boil the kettle. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Warm {{ing:double-cream}} and {{ing:milk-whole}} with the zest of {{ing:orange}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:dark-chocolate}} finely into the heatproof bowl. Zest {{ing:orange}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Pour over chopped {{ing:dark-chocolate}}. Stir smooth."
+     "step_group": "Custard",
+     "instruction": "On a medium-low heat, warm {{ing:double-cream}}, {{ing:milk-whole}} and the zest for 4 minutes, until steaming.",
+     "duration_min": 4,
+     "look_for": "Steam rising and small bubbles round the edge. Do not let it boil hard."
     },
     {
-     "instruction": "Whisk {{ing:egg-yolk}} with {{ing:sugar-caster}}. Whisk in the chocolate."
+     "step_group": "Custard",
+     "instruction": "Pour over the chocolate. Leave 2 minutes, then stir smooth.",
+     "duration_min": 2,
+     "look_for": "Smooth, glossy and even, with no lumps of chocolate. Grainy or oily means it split: whisk hard for a minute and it usually comes back."
     },
     {
-     "instruction": "Pour into six ramekins in a tray of hot water. Bake 30 minutes.",
-     "duration_min": 30
+     "step_group": "Custard",
+     "instruction": "Whisk {{ing:egg-yolk}} with {{ing:sugar-caster}} for 1 minute.",
+     "about_min": 1,
+     "look_for": "Pale and smooth."
     },
     {
-     "instruction": "Cool. Chill 3 hours.",
-     "duration_min": 180
+     "step_group": "Custard",
+     "instruction": "Whisk in the chocolate cream a little at a time. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pour slowly, whisking all the time, so the hot cream does not scramble the yolks."
+    },
+    {
+     "step_group": "Custard",
+     "instruction": "Strain into the jug, then pour into the ramekins. About 2 minutes.",
+     "about_min": 2,
+     "note": "Straining takes out the zest and any threads of egg, for a silky set."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Pour hot water from the kettle into the tin, halfway up the ramekins. About 1 minute.",
+     "about_min": 1,
+     "note": "The water bath keeps the heat gentle so the custards stay smooth."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 150C for 30 minutes, until set with a wobble.",
+     "duration_min": 30,
+     "look_for": "Set at the edges, with a wobble in the middle like a jelly. Puffed or cracked means too hot or too long."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Lift out of the water. Cool for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Cool enough to hold."
+    },
+    {
+     "step_group": "Set",
+     "instruction": "Chill for 3 hours.",
+     "duration_min": 180,
+     "look_for": "Firm and silky when a spoon goes in."
     }
    ]
   },
@@ -52344,6 +53672,19 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 15,
+   "wait_minutes": 270,
+   "equipment": [
+    "a 23 cm loose-based tart tin",
+    "a food processor",
+    "a sharp knife and chopping board",
+    "a heatproof bowl",
+    "a small saucepan",
+    "a spatula",
+    "a small dry frying pan"
+   ],
    "method_note": "Rich and silky, on a date and oat base. No baking needed.",
    "course": "pudding",
    "ingredients": [
@@ -52355,7 +53696,8 @@
     {
      "ref": "dates-pitted",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "checked for stones"
     },
     {
      "ref": "coconut-cream",
@@ -52365,12 +53707,14 @@
     {
      "ref": "dark-chocolate-70",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "shaken well"
     },
     {
      "ref": "tahini",
@@ -52390,24 +53734,63 @@
    ],
    "steps": [
     {
-     "instruction": "Blitz {{ing:oats-rolled}}, {{ing:dates-pitted}} and {{ing:coconut-cream}}. Press into a 23 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Put out the tart tin and food processor. Chop {{ing:dark-chocolate-70}} finely into the heatproof bowl. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Chill 30 minutes.",
-     "duration_min": 30
+     "step_group": "Base",
+     "instruction": "Blitz {{ing:oats-rolled}}, {{ing:dates-pitted}} and {{ing:coconut-cream}} until sticky. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Clumps together when pinched. Crumbly? Add a spoonful of water and blitz again."
     },
     {
-     "instruction": "Heat {{ing:coconut-milk-tinned}}. Pour over chopped {{ing:dark-chocolate-70}}. Stir smooth."
+     "step_group": "Base",
+     "instruction": "Press firmly over the base and sides of the tin. About 5 minutes.",
+     "about_min": 5,
+     "how": "Push it up the sides first, then flatten the base with the bottom of a glass. Wet fingers stop it sticking."
     },
     {
-     "instruction": "Stir in {{ing:tahini}} and {{ing:maple-syrup}}."
+     "step_group": "Base",
+     "instruction": "Chill for 30 minutes, until firm.",
+     "duration_min": 30,
+     "look_for": "Firm to the touch."
     },
     {
-     "instruction": "Pour into the base. Chill 4 hours.",
-     "duration_min": 240
+     "step_group": "Filling",
+     "instruction": "On a medium heat, warm {{ing:coconut-milk-tinned}} for 3 minutes, until steaming.",
+     "duration_min": 3,
+     "look_for": "Steam rising and small bubbles round the edge. Do not let it boil hard."
     },
     {
-     "instruction": "Scatter toasted {{ing:sesame-seeds}}."
+     "step_group": "Filling",
+     "instruction": "Pour over the chocolate. Leave 2 minutes, then stir until smooth.",
+     "duration_min": 2,
+     "look_for": "Smooth, glossy and even, with no lumps of chocolate. Grainy or oily means it split: whisk hard for a minute and it usually comes back."
+    },
+    {
+     "step_group": "Filling",
+     "instruction": "Stir in {{ing:tahini}} and {{ing:maple-syrup}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Smooth and silky. Grainy? Keep stirring and it comes together."
+    },
+    {
+     "step_group": "Filling",
+     "instruction": "Pour into the base. Chill for 4 hours, until set.",
+     "duration_min": 240,
+     "look_for": "Firm in the middle, leaving no mark when touched lightly."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "On a medium heat, toast {{ing:sesame-seeds}} in the dry pan for 2 minutes.",
+     "duration_min": 2,
+     "how": "Shake the pan often.",
+     "look_for": "Light golden, popping and smelling nutty. Brown means bitter."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the seeds over the tart. Slice with a warm knife. About 2 minutes.",
+     "about_min": 2
     }
    ],
    "swaps": [
@@ -52838,23 +54221,36 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 45,
+   "equipment": [
+    "an apple corer or a small sharp knife and a teaspoon",
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "a baking dish that holds the 4 apples snugly",
+    "a spoon for basting"
+   ],
    "method_note": "Soft, sweet and warming. The kitchen smells wonderful.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "apple-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored, skin scored round the middle"
     },
     {
      "ref": "pecans",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "dates-pitted",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped small"
     },
     {
      "ref": "cinnamon-ground",
@@ -52874,20 +54270,60 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Core {{ing:apple-medium}}. Score round the middle."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Put out the baking dish, corer, knife and board. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Mix chopped {{ing:pecans}}, {{ing:dates-pitted}} and {{ing:cinnamon-ground}}. Stuff the apples."
+     "step_group": "Get ready",
+     "instruction": "Core {{ing:apple-medium}}, leaving the bottom 1 cm in place. About 2 minutes each.",
+     "about_min": 8,
+     "how": "Push the corer down from the stalk end, stopping short of the base, then twist and pull. With a knife, cut a 2 cm circle and scoop the core out with a teaspoon.",
+     "look_for": "A clean hole about 2 cm wide with no pips or tough core, and the base still closed so the filling stays in."
     },
     {
-     "instruction": "Drizzle with {{ing:maple-syrup}} and a splash of water."
+     "step_group": "Get ready",
+     "instruction": "Score a line round the middle of each apple with the knife tip. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut through the skin only, about 2 mm deep, all the way round.",
+     "note": "This stops the skins bursting in the oven."
     },
     {
-     "instruction": "Bake 40 minutes, basting once.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:pecans}} and {{ing:dates-pitted}}. Mix with {{ing:cinnamon-ground}} in the bowl. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Pieces about the size of a pea, so they pack into the holes."
     },
     {
-     "instruction": "Serve with {{ing:oat-cream}}."
+     "step_group": "Fill and bake",
+     "instruction": "Stuff the apples with the nut mix, pressing it down. Stand them in the dish. About 3 minutes.",
+     "about_min": 3,
+     "how": "Push the filling in with the handle of a teaspoon. Heap any extra on top."
+    },
+    {
+     "step_group": "Fill and bake",
+     "instruction": "Drizzle {{ing:maple-syrup}} over the apples. Pour 4 tbsp water into the dish. About 1 minute.",
+     "about_min": 1,
+     "note": "The water mixes with the syrup into a sauce and stops it burning."
+    },
+    {
+     "step_group": "Fill and bake",
+     "instruction": "Bake at 180C for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Skins starting to wrinkle and syrup bubbling round the base. Dark, sticky syrup at the edges? Add another splash of water."
+    },
+    {
+     "step_group": "Fill and bake",
+     "instruction": "Spoon the syrup over the apples. Bake for 20 minutes more, until soft.",
+     "duration_min": 20,
+     "how": "Tilt the dish a little so the juices gather and you can scoop them up.",
+     "look_for": "A skewer slides in with no resistance, skins split along the scored line, flesh fluffy. Collapsing into mush means a little too long; they still taste good."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 5 minutes. Serve with {{ing:oat-cream}} and the syrup from the dish.",
+     "duration_min": 5,
+     "look_for": "Cool enough to eat. The filling stays very hot for a while, so warn anyone eating."
     }
    ]
   },
@@ -52902,13 +54338,29 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 25,
+   "wait_minutes": 180,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a heatproof bowl",
+    "a fine grater",
+    "a small saucepan",
+    "a spatula",
+    "a shallow container",
+    "a teaspoon",
+    "a plate",
+    "a tray lined with baking paper"
+   ],
    "method_note": "To finish the meal with coffee, or wrap as gifts.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "dark-chocolate-70",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "double-cream",
@@ -52918,7 +54370,8 @@
     {
      "ref": "butter-block",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, in small pieces"
     },
     {
      "ref": "spirit-40",
@@ -52928,7 +54381,8 @@
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely zested"
     },
     {
      "ref": "cocoa-powder",
@@ -52938,17 +54392,53 @@
    ],
    "steps": [
     {
-     "instruction": "Heat {{ing:double-cream}} until steaming. Pour over chopped {{ing:dark-chocolate-70}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:dark-chocolate-70}} finely into the heatproof bowl. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Pieces no bigger than a pea, so it all melts evenly."
     },
     {
-     "instruction": "Stir smooth with {{ing:butter-block}}, {{ing:spirit-40}} and the zest of {{ing:orange}}."
+     "step_group": "Get ready",
+     "instruction": "Zest {{ing:orange}} finely. Cut {{ing:butter-block}} into small pieces. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Chill 3 hours, until firm.",
-     "duration_min": 180
+     "step_group": "Ganache",
+     "instruction": "On a medium heat, warm {{ing:double-cream}} for 2 minutes, until steaming.",
+     "duration_min": 2,
+     "look_for": "Steam rising and small bubbles round the edge. Do not let it boil hard."
     },
     {
-     "instruction": "Scoop and roll into 24 balls. Roll in {{ing:cocoa-powder}}."
+     "step_group": "Ganache",
+     "instruction": "Pour the cream over the chocolate. Leave for 2 minutes without stirring.",
+     "duration_min": 2,
+     "look_for": "Chocolate softening under the cream."
+    },
+    {
+     "step_group": "Ganache",
+     "instruction": "Stir in the butter, {{ing:spirit-40}} and the zest until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir in small circles from the middle outwards with the spatula.",
+     "look_for": "Smooth, glossy and even, with no lumps of chocolate. Grainy or oily means it split: whisk hard for a minute and it usually comes back."
+    },
+    {
+     "step_group": "Ganache",
+     "instruction": "Pour into the container. Chill for 3 hours, until firm.",
+     "duration_min": 180,
+     "look_for": "Firm enough to scoop and hold a shape. Still soft? Another 30 minutes."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Put {{ing:cocoa-powder}} on the plate. Scoop and roll the ganache into 24 balls. About 10 minutes.",
+     "about_min": 10,
+     "how": "A heaped teaspoon each, rolled fast between your palms. Run your hands under cold water and dry them if it starts to melt.",
+     "look_for": "Rough balls about 2.5 cm across. They look better a little uneven."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Roll each ball in the cocoa. Lay on the lined tray. About 5 minutes.",
+     "about_min": 5,
+     "note": "Keep in the fridge for up to a week. Take out 20 minutes before eating."
     }
    ]
   },
@@ -52965,18 +54455,31 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 20,
+   "wait_minutes": 120,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a heatproof bowl and a small saucepan",
+    "a spatula",
+    "a plate",
+    "a tray lined with baking paper"
+   ],
    "method_note": "Earthy, sweet and very rich. No cream needed.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "chestnut-puree-sweet",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "at room temperature"
     },
     {
      "ref": "dark-chocolate-70",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "spirit-40",
@@ -52991,17 +54494,46 @@
    ],
    "steps": [
     {
-     "instruction": "Melt {{ing:dark-chocolate-70}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:dark-chocolate-70}} finely into the heatproof bowl. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Beat in {{ing:chestnut-puree-sweet}} and {{ing:spirit-40}}."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:chestnut-puree-sweet}} out of the fridge. About 1 minute.",
+     "about_min": 1,
+     "note": "Cold purée makes melted chocolate seize into lumps."
     },
     {
-     "instruction": "Chill 2 hours.",
-     "duration_min": 120
+     "step_group": "Mix",
+     "instruction": "On a low heat, melt the chocolate over simmering water. About 4 minutes.",
+     "about_min": 4,
+     "how": "Set the bowl over a pan with 3 cm of barely simmering water, not touching the water. Stir now and then with the spatula.",
+     "look_for": "Smooth and glossy with no lumps. Thick and grainy means it got too hot: take it off and stir."
     },
     {
-     "instruction": "Roll into 24 balls. Roll in {{ing:cocoa-powder}}."
+     "step_group": "Mix",
+     "instruction": "Off the heat, beat in the chestnut purée and {{ing:spirit-40}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Smooth, thick and an even brown."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Cover. Chill for 2 hours, until firm.",
+     "duration_min": 120,
+     "look_for": "Firm enough to roll without sticking to your hands. Still soft? Another 30 minutes."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Put {{ing:cocoa-powder}} on the plate. Roll the mix into 24 balls. About 10 minutes.",
+     "about_min": 10,
+     "how": "A heaped teaspoon each. Cool, dry hands help."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Roll each ball in the cocoa. Set on the tray. About 4 minutes.",
+     "about_min": 4,
+     "note": "Keep in the fridge for up to 5 days. For vegan guests, check the chocolate label says dairy free."
     }
    ],
    "swaps": [
