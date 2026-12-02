@@ -1,4 +1,5 @@
-// service-worker.js — 2 Dec 2026 v217
+// service-worker.js — 2 Dec 2026 v218
+// v218: detailSheet.js v4 — one sheet can open another (Move to another day). Shell v266.
 // v217: recipeDetail.js v2 — the time is never shown twice on a step. Shell v265.
 // v216: recipe photos, set 14 — 39 everyday dishes (data/recipe_images.json). Shell v263.
 // v215: recipe photos, set 13 — 40 everyday dishes (data/recipe_images.json). Shell v262.
@@ -361,7 +362,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v265';
+const CACHE_NAME = 'home-os-shell-v266';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -459,9 +460,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=265',
-  './css/base.css?v=265',
-  './css/components.css?v=265',
+  './css/tokens.css?v=266',
+  './css/base.css?v=266',
+  './css/components.css?v=266',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

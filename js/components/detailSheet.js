@@ -1,4 +1,13 @@
-// js/components/detailSheet.js — 10 Sep 2026 v3
+// js/components/detailSheet.js — 2 Dec 2026 v4
+// v4: one sheet can open another. Device test 2 Dec 2026: "Moving a meal
+//     to another day does not work." Closing the meal sheet calls
+//     history.back(), which lands a moment LATER; the Move sheet opened in
+//     that moment caught the pop as its own back gesture and shut itself
+//     before it was ever seen. Our own unwinding pops are now counted and
+//     swallowed, and a sheet opened while one is pending waits for it
+//     before taking its history entry. Fixes every sheet-to-sheet hop
+//     (Move, Swap, Some left over, Upkeep's job sheet) and a sheet over a
+//     sheet, where closing the top one used to close the one beneath too.
 // v3: an onClose hook, so a list behind a sheet can refresh itself AFTER
 //     the sheet has gone rather than underneath it.
 // A slide-out panel for looking at one thing properly.
@@ -37,6 +46,42 @@
  * rebuilds, and puts focus back itself if the row it rebuilt is the row
  * focus is standing on.
  */
+// ---- Our own history.back() calls --------------------------------------
+// history.back() is asynchronous. Each call a closing sheet makes is
+// counted here, and the pop it causes is swallowed before any sheet's own
+// listener can mistake it for the person pressing back. Registered at
+// import, so it runs ahead of every sheet's listener.
+let unwinding = 0;
+let waiting = [];
+let unwindTimer = null;
+
+function settleUnwinding() {
+  unwinding = 0;
+  clearTimeout(unwindTimer);
+  unwindTimer = null;
+  const ready = waiting;
+  waiting = [];
+  for (const arm of ready) arm();
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('popstate', (event) => {
+    if (unwinding <= 0) return;
+    unwinding -= 1;
+    event.stopImmediatePropagation();
+    if (unwinding === 0) settleUnwinding();
+  });
+}
+
+function unwindOne() {
+  unwinding += 1;
+  // A pop that never comes (no history, a sandboxed frame) must not leave
+  // the next sheet waiting for ever.
+  clearTimeout(unwindTimer);
+  unwindTimer = setTimeout(settleUnwinding, 600);
+  window.history.back();
+}
+
 export function openDetailSheet({ title = '', subtitle = '', build, returnFocusTo, onClose } = {}) {
   // Where focus goes on close is passed in, not inferred from
   // document.activeElement: a tap does not reliably focus a button on every
@@ -126,8 +171,10 @@ export function openDetailSheet({ title = '', subtitle = '', build, returnFocusT
 
     // Closing by button or Escape must remove the entry we added, or the
     // next back press does nothing visible and looks broken.
-    if (!poppedByHistory && window.history.state && window.history.state.homeOsSheet === uid) {
-      window.history.back();
+    if (!armed) {
+      waiting = waiting.filter((fn) => fn !== arm);
+    } else if (!poppedByHistory && window.history.state && window.history.state.homeOsSheet === uid) {
+      unwindOne();
     }
 
     // Last, and never allowed to take the close down with it: a sheet that
@@ -172,13 +219,23 @@ export function openDetailSheet({ title = '', subtitle = '', build, returnFocusT
 
   // Same URL, so the hash router does not re-render; this entry exists
   // only to give the back gesture something to consume.
-  try {
-    window.history.pushState({ homeOsSheet: uid }, '', window.location.href);
-    window.addEventListener('popstate', onPopState);
-  } catch {
-    // No history API (or a sandboxed frame): the sheet still opens and
-    // closes by button, which is the behaviour before this change.
+  // If a sheet that just closed is still unwinding its own entry, wait for
+  // that to land first; pushing now would put this entry where the pending
+  // back() is about to step off it.
+  let armed = false;
+  function arm() {
+    if (closed || armed) return;
+    armed = true;
+    try {
+      window.history.pushState({ homeOsSheet: uid }, '', window.location.href);
+      window.addEventListener('popstate', onPopState);
+    } catch {
+      // No history API (or a sandboxed frame): the sheet still opens and
+      // closes by button, which is the behaviour before this change.
+    }
   }
+  if (unwinding > 0) waiting.push(arm);
+  else arm();
 
   if (typeof build === 'function') build(body, { close });
 
