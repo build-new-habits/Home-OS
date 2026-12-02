@@ -1,4 +1,6 @@
-// js/lib/recipeDetail.js — 01 Dec 2026 v1
+// js/lib/recipeDetail.js — 02 Dec 2026 v2
+// v2: no time label when the step's own words already say how long
+//     ("… About 4 minutes."), so the time is never shown twice.
 // The full-detail recipe standard (RECIPE_STEP_STYLE.md v2), read for the
 // screen. Pure, except the Simple/Full choice, which is kept on this phone.
 //
@@ -98,7 +100,7 @@ export function stepParts(step = {}, level = 'full') {
   const minutes = whole(step.duration_min) || whole(step.about_min);
   const parts = {
     instruction: String(step.instruction || ''),
-    time: !minutes ? '' : whole(step.duration_min) ? minutesWords(minutes) : `About ${minutesWords(minutes)}`,
+    time: !minutes || saysItsTime(step.instruction) ? '' : whole(step.duration_min) ? minutesWords(minutes) : `About ${minutesWords(minutes)}`,
     timed: Boolean(whole(step.duration_min)),
     how: '',
     lookFor: '',
@@ -112,6 +114,11 @@ export function stepParts(step = {}, level = 'full') {
     parts.technique = String(step.technique || '');
   }
   return parts;
+}
+
+/** True when an instruction already says how long it takes. */
+export function saysItsTime(text = '') {
+  return /\b\d+(?:[–-]\d+)?\s*(?:minutes?|mins?|hours?|hrs?|seconds?)\b|\bovernight\b/i.test(String(text));
 }
 
 /** Steps in their groups, keeping order. A step with no group joins the one before. */
