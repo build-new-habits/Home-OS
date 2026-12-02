@@ -1,5 +1,11 @@
 # Home-OS: Recipe Detail Rewrite — Runbook
-01 Dec 2026 v3
+02 Dec 2026 v4
+
+v4: the proxy refuses branch deletes (git push --delete and the REST
+API), so finished run branches stay on GitHub. A run branch counts as busy
+only if it is NOT yet merged into main and is under 3 hours old. Check with
+`git merge-base --is-ancestor origin/<branch> origin/main` (exit 0 = merged,
+finished). Try the delete once; if it is refused, carry on and do not retry.
 
 v3: scheduled runs claim the work with a branch named
 `recipe-detail-run-YYYYMMDD-HHMM` (UTC) pushed before writing anything. A
