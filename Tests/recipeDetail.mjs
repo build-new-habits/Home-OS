@@ -119,6 +119,7 @@ check('Simple shows the line and time only', sp.time === 'About 3 min' && !sp.ho
 const fp = lib.stepParts({ instruction: 'x', duration_min: 10, how: 'h', look_for: 'l' }, 'full');
 check('Full shows how and what to look for', fp.how === 'h' && fp.lookFor === 'l' && fp.time === '10 min' && fp.timed);
 const g = lib.groupSteps([{ step_group: 'Get ready' }, {}, { step_group: 'Cook' }]);
+check('no second time label when the words say it', lib.stepParts({ instruction: 'Chop the onion. About 4 minutes.', about_min: 4 }).time === '' && lib.stepParts({ instruction: 'Chop the onion.', about_min: 4 }).time === 'About 4 min');
 check('steps stay in their stages', g.length === 2 && g[0].steps.length === 2);
 check('prep words read after the name', lib.prepWords({ prep: 'finely chopped' }) === ', finely chopped' && lib.prepWords({}) === '');
 
