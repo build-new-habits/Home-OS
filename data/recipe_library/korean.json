@@ -14,12 +14,28 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 28,
+   "equipment": [
+    "a saucepan with a lid",
+    "a sieve",
+    "a large frying pan or wok",
+    "a sharp knife and chopping board",
+    "a coarse grater",
+    "a garlic crusher",
+    "a cup",
+    "three small bowls",
+    "a fish slice",
+    "four serving bowls"
+   ],
    "method_note": "Everything sits in its own pile on the rice. You mix it at the table.",
    "ingredients": [
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "beef-mince-5-fat",
@@ -29,7 +45,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "soy-sauce",
@@ -44,17 +61,20 @@
     {
      "ref": "spinach",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and coarsely grated"
     },
     {
      "ref": "beansprouts",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed and drained"
     },
     {
      "ref": "egg-medium",
@@ -74,52 +94,88 @@
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
-     "duration_min": 12,
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in a sieve until the water runs clearer.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and coarsely grate {{ing:carrot-medium}} into a small bowl.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}.",
+     "about_min": 1,
+     "technique": "crush-garlic"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:spinach}} and {{ing:beansprouts}}. Drain well.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:soy-sauce}} and {{ing:sesame-oil}} in a cup. Set out {{ing:gochujang}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Line up the bowls by the hob, ready for each cooked part.",
+     "about_min": 1,
+     "note": "Once the pan is hot, each part takes only a minute or two. There is no time to chop then."
+    },
+    {
      "step_group": "Rice",
+     "instruction": "Cook the rice for 12 minutes, following the packet, then keep it covered.",
+     "duration_min": 12,
+     "look_for": "Water all absorbed, little steam holes on top, grains tender. Hard grains need 2 minutes more with the lid on.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Beef",
+     "instruction": "On a high heat, fry {{ing:beef-mince-5-fat}} in the dry pan for 8 minutes.",
+     "duration_min": 8,
+     "how": "Break it up with the spoon, then leave it alone for a minute at a time so it browns.",
+     "look_for": "No pink left, plenty of brown, crusty bits. Grey and wet means keep going.",
+     "technique": "brown-meat",
      "while_waiting": true
     },
     {
-     "instruction": "Grate {{ing:carrot-medium}}. Crush {{ing:garlic-clove}}.",
-     "step_group": "Prep"
-    },
-    {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:beef-mince-5-fat}}.",
-     "step_group": "Beef"
-    },
-    {
-     "instruction": "Fry for 8 minutes, breaking it up, until browned all over.",
-     "duration_min": 8,
-     "step_group": "Beef"
-    },
-    {
-     "instruction": "Add the garlic, {{ing:soy-sauce}} and {{ing:sesame-oil}}. Cook 1 minute. Tip into a bowl.",
+     "step_group": "Beef",
+     "instruction": "Add the garlic and the soy mix. Cook for 1 minute, then tip into a bowl.",
      "duration_min": 1,
-     "step_group": "Beef"
+     "look_for": "The sauce coating the beef and the garlic smelling sweet, not burnt."
     },
     {
-     "instruction": "Put {{ing:spinach}} in the same pan. Stir 1 minute, until wilted. Set aside.",
+     "step_group": "Vegetables",
+     "instruction": "On a medium heat, stir the spinach in the same pan for 1 minute, until wilted.",
      "duration_min": 1,
-     "step_group": "Vegetables"
+     "look_for": "Collapsed, dark green and glossy. Tip into a bowl."
     },
     {
-     "instruction": "Fry {{ing:beansprouts}} for 2 minutes, until hot but still crunchy.",
+     "step_group": "Vegetables",
+     "instruction": "On a high heat, fry the beansprouts for 2 minutes, until hot but crunchy.",
      "duration_min": 2,
-     "step_group": "Vegetables"
+     "look_for": "Hot and a little see-through but still snapping. Limp beansprouts went too long."
     },
     {
-     "instruction": "Add {{ing:vegetable-oil}} to the pan. Fry {{ing:egg-medium}} for 3 minutes, until the whites set.",
+     "step_group": "Eggs",
+     "instruction": "On a medium heat, add {{ing:vegetable-oil}}. Fry {{ing:egg-medium}} for 3 minutes, until the whites set.",
      "duration_min": 3,
-     "step_group": "Eggs"
+     "how": "Fry them in two batches if the pan is small.",
+     "look_for": "Whites firm and white with lacy edges, yolks still runny."
     },
     {
-     "instruction": "Share the rice between four bowls. Arrange beef, vegetables and carrot on top.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Share the rice between four bowls. Arrange the beef, spinach, beansprouts and carrot in piles.",
+     "about_min": 2
     },
     {
-     "instruction": "Top each with an egg and some of {{ing:gochujang}}.",
-     "note": "Gochujang is a chilli paste. Start with a little.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Top each with an egg and a little gochujang. Mix at the table.",
+     "about_min": 1,
+     "note": "Gochujang is a Korean chilli paste. Start with a little."
     }
    ],
    "swaps": [

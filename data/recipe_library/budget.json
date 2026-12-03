@@ -108,6 +108,18 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 20,
+   "equipment": [
+    "a large saucepan",
+    "a medium saucepan",
+    "a colander",
+    "a sharp knife and chopping board",
+    "a grater",
+    "a wooden spoon",
+    "a tin opener"
+   ],
    "method_note": "Cheap, fast, and better than it sounds.",
    "ingredients": [
     {
@@ -123,12 +135,14 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "worcestershire-sauce",
@@ -143,29 +157,61 @@
    ],
    "steps": [
     {
-     "instruction": "Boil {{ing:penne-dry}} for the time on the packet.",
-     "duration_min": 11
+     "step_group": "Get ready",
+     "instruction": "Fill a large pan with water. Put it on a high heat to boil for the pasta.",
+     "about_min": 1,
+     "how": "Add a good pinch of salt. Boiling water from the kettle gets it there faster."
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}.",
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "look_for": "Pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. Open {{ing:baked-beans}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Set {{ing:worcestershire-sauce}} and {{ing:vegetable-oil}} by the hob.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Add {{ing:penne-dry}} to the boiling water. Cook for 11 minutes, or the packet time.",
+     "duration_min": 11,
+     "how": "Stir once in the first minute so the pieces do not stick together.",
+     "look_for": "Tender all the way through with a slight bite in the middle. Soft and swollen means it went too long.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium-low heat, cook the onion in the oil for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Use the medium pan. Stir every couple of minutes.",
+     "look_for": "Soft, see-through and lightly golden at the edges. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions",
      "while_waiting": true
     },
     {
-     "instruction": "Cook it in {{ing:vegetable-oil}} 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "The sauce",
+     "instruction": "Add the beans and the Worcestershire sauce. Simmer for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Bubbling gently, the sauce a little thicker and glossy. If it catches on the bottom, turn the heat down."
     },
     {
-     "instruction": "Add {{ing:baked-beans}} and {{ing:worcestershire-sauce}}."
+     "step_group": "To serve",
+     "instruction": "Drain the pasta and stir it into the beans.",
+     "about_min": 1
     },
     {
-     "instruction": "Simmer 5 minutes.",
-     "duration_min": 5
-    },
-    {
-     "instruction": "Drain the pasta and stir it through."
-    },
-    {
-     "instruction": "Grate {{ing:cheddar-cheese}} over."
+     "step_group": "To serve",
+     "instruction": "Scatter the cheese over and serve while it is hot.",
+     "about_min": 1,
+     "look_for": "The cheese softening into strings over the hot beans."
     }
    ],
    "swaps": [
@@ -410,22 +456,38 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large saucepan with a lid",
+    "a peeler",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a measuring jug",
+    "a wooden spoon",
+    "a stick blender or jug blender",
+    "a ladle"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "carrot-large",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and chopped"
     },
     {
      "ref": "lentils-red-dry",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "cumin-ground",
@@ -435,7 +497,8 @@
     {
      "ref": "stock-vegetable",
      "quantity": 1000,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "olive-oil",
@@ -445,28 +508,67 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:carrot-large}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a pan on a medium heat with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-large}}. Cut into rounds about 1 cm thick.",
+     "about_min": 5,
+     "note": "Even pieces soften together, so the soup blends smooth."
     },
     {
-     "instruction": "Cook the onion 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:lentils-red-dry}} in a sieve until the water runs clear.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:cumin-ground}}. Stir 30 seconds.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}}, hot. Measure {{ing:cumin-ground}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Add the carrots, {{ing:lentils-red-dry}} and {{ing:stock-vegetable}}."
+     "step_group": "The soup",
+     "instruction": "On a medium heat, cook the onion in {{ing:olive-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Soft and see-through, not brown.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Simmer 25 minutes, until everything is soft.",
-     "duration_min": 25
+     "step_group": "The soup",
+     "instruction": "Add the cumin. Stir for 30 seconds, until fragrant.",
+     "duration_min": 1,
+     "look_for": "A warm, earthy smell. A burnt smell means the heat is too high.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Blend until smooth."
+     "step_group": "The soup",
+     "instruction": "Add the carrots, lentils and hot stock. Bring to the boil, about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Bubbling all over. Skim off any froth with a spoon."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn the heat down. Simmer, half covered, for 25 minutes, until soft.",
+     "duration_min": 25,
+     "how": "Stir now and then: lentils like to catch on the bottom.",
+     "look_for": "Carrots squash against the side of the pan with a light press, lentils broken down.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Blend",
+     "instruction": "Off the heat, blend for about 2 minutes, until smooth.",
+     "about_min": 2,
+     "how": "Keep a stick blender's head under the surface. For a jug blender, cool 5 minutes, fill halfway and hold the lid down with a tea towel.",
+     "note": "Hot soup can spray. Take care."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and season. Add a splash of water if it is too thick.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ]
   },

@@ -324,17 +324,26 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a plate"
+   ],
    "method_note": "Not a recipe. A reminder that this counts.",
    "ingredients": [
     {
      "ref": "cheddar-cheese",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sliced"
     },
     {
      "ref": "apple-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and sliced"
     },
     {
      "ref": "walnuts",
@@ -344,10 +353,20 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:cheddar-cheese}} and {{ing:apple-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:cheddar-cheese}} into thin pieces.",
+     "about_min": 1
     },
     {
-     "instruction": "Put them on a plate with {{ing:walnuts}}."
+     "step_group": "Get ready",
+     "instruction": "Quarter {{ing:apple-medium}}, cut out the core, then slice.",
+     "about_min": 2,
+     "note": "Slice the apple last so it does not turn brown."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Arrange the cheese, apple and {{ing:walnuts}} on a plate.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -371,12 +390,27 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 30,
+   "equipment": [
+    "a 12-hole muffin tin",
+    "12 paper cases",
+    "a large mixing bowl",
+    "a fork",
+    "a spatula or wooden spoon",
+    "scales and a measuring jug",
+    "two dessert spoons",
+    "a skewer",
+    "a wire rack"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "banana-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "very ripe, peeled"
     },
     {
      "ref": "oats-rolled",
@@ -411,27 +445,57 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a muffin tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Put 12 paper cases in the muffin tin.",
+     "about_min": 2
     },
     {
-     "instruction": "Mash {{ing:banana-medium}} in a bowl."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}}, {{ing:oats-rolled}} and {{ing:cinnamon-ground}} into one bowl.",
+     "about_min": 2
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}}, {{ing:vegetable-oil}} and {{ing:sugar-soft-brown}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:sugar-soft-brown}}. Measure {{ing:vegetable-oil}} into a jug.",
+     "about_min": 2
     },
     {
-     "instruction": "Stir in {{ing:flour-self-raising}}, {{ing:oats-rolled}} and {{ing:cinnamon-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:banana-medium}} into a large mixing bowl. Mash with a fork until smooth.",
+     "about_min": 3,
+     "look_for": "Mostly smooth, a few small lumps. The riper the bananas, the easier this is."
     },
     {
-     "instruction": "Stop stirring as soon as it comes together.",
-     "note": "Overmixing makes them tough."
+     "step_group": "The batter",
+     "instruction": "Crack in {{ing:egg-medium}}. Add the oil and sugar. Beat for 1 minute.",
+     "about_min": 1,
+     "look_for": "One smooth, runny mixture with no streaks of egg."
     },
     {
-     "instruction": "Spoon into the tin. Bake 22 minutes.",
-     "duration_min": 22
+     "step_group": "The batter",
+     "instruction": "Add the flour, oats and cinnamon. Fold together until no dry flour shows.",
+     "about_min": 1,
+     "look_for": "A thick, lumpy batter with no pockets of flour.",
+     "note": "Stop as soon as it comes together. Overmixing makes them tough.",
+     "technique": "fold"
     },
     {
-     "instruction": "A skewer should come out clean."
+     "step_group": "The batter",
+     "instruction": "Spoon the batter into the cases, filling each about three-quarters full.",
+     "about_min": 3,
+     "how": "Use one spoon to scoop and the other to push it off."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 22 minutes, until risen and golden.",
+     "duration_min": 22,
+     "look_for": "Domed and golden brown, springing back when pressed. A skewer in the middle comes out clean; wet batter means 3 minutes more."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Cool in the tin for 5 minutes, then lift onto a wire rack.",
+     "duration_min": 5,
+     "look_for": "The cases pulling away a little from the tin."
     }
    ],
    "swaps": [

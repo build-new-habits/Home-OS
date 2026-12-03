@@ -130,6 +130,18 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 16,
+   "equipment": [
+    "a sieve",
+    "a mixing bowl",
+    "a fork",
+    "a sharp knife and chopping board",
+    "a grater",
+    "a large frying pan",
+    "a fish slice"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -140,17 +152,20 @@
     {
      "ref": "black-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "cheddar-cheese",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     },
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "cumin-ground",
@@ -165,29 +180,61 @@
    ],
    "steps": [
     {
-     "instruction": "Drain {{ing:black-beans-tinned}} and mash roughly in a bowl."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:black-beans-tinned}}. Tip them into a mixing bowl.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:cumin-ground}} and mix."
+     "step_group": "Get ready",
+     "instruction": "Mash the beans roughly with a fork. Stir in {{ing:cumin-ground}}.",
+     "about_min": 2,
+     "look_for": "About half mashed, with some whole beans left for texture."
     },
     {
-     "instruction": "Chop {{ing:spring-onion}} and stir it in."
+     "step_group": "Get ready",
+     "instruction": "Trim and thinly slice {{ing:spring-onion}}. Stir into the beans.",
+     "about_min": 2
     },
     {
-     "instruction": "Grate {{ing:cheddar-cheese}}."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}.",
+     "about_min": 3
     },
     {
-     "instruction": "Spread the beans over half of each {{ing:tortilla-wrap}}."
+     "step_group": "Fill",
+     "instruction": "Spread a quarter of the beans over half of each {{ing:tortilla-wrap}}.",
+     "about_min": 2,
+     "how": "Leave a 1 cm border so the filling does not squeeze out."
     },
     {
-     "instruction": "Scatter cheese on top and fold each one over."
+     "step_group": "Fill",
+     "instruction": "Scatter the cheese over the beans. Fold each tortilla over into a half-moon.",
+     "about_min": 2
     },
     {
-     "instruction": "Fry in {{ing:vegetable-oil}} 3 minutes a side, until crisp.",
-     "duration_min": 6
+     "step_group": "Cook",
+     "instruction": "On a medium heat, warm half of {{ing:vegetable-oil}} in the frying pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil thin and shimmering."
     },
     {
-     "instruction": "Cut into wedges."
+     "step_group": "Cook",
+     "instruction": "Fry two quesadillas for 3 minutes a side, until crisp.",
+     "duration_min": 6,
+     "how": "Press them down with the fish slice. Hold the top flap as you turn them.",
+     "look_for": "Golden brown with darker spots, cheese melting at the edges. Smoking or dark brown means turn the heat down."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add the rest of the oil. Fry the last two for 3 minutes a side.",
+     "duration_min": 6,
+     "look_for": "Crisp and golden on both sides, cheese melted through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest them for 1 minute, then cut each into wedges.",
+     "duration_min": 1,
+     "look_for": "The cheese set enough that it does not run out when you cut."
     }
    ],
    "swaps": [

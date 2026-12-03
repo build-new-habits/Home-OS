@@ -12,6 +12,22 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 35,
+   "cook_minutes": 100,
+   "equipment": [
+    "a large mixing bowl",
+    "cling film",
+    "a food processor",
+    "a large frying pan",
+    "a plate",
+    "a rolling pin",
+    "a baking tray lined with baking paper",
+    "a small bowl and a fork",
+    "a pastry brush",
+    "a sharp knife and chopping board",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "The mushroom layer has to be dry or the pastry goes soggy. That is the whole recipe.",
    "ingredients": [
     {
@@ -22,12 +38,14 @@
     {
      "ref": "mushroom-chestnut",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "wiped clean"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled"
     },
     {
      "ref": "flour-plain",
@@ -37,12 +55,14 @@
     {
      "ref": "butter-block",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cut into small cubes"
     },
     {
      "ref": "egg-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "dried-thyme",
@@ -57,67 +77,119 @@
    ],
    "steps": [
     {
-     "instruction": "Rub {{ing:butter-block}} into {{ing:flour-plain}} until it looks like crumbs.",
-     "step_group": "Pastry"
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-block}} into small cubes. Keep it in the fridge until needed.",
+     "about_min": 3
     },
     {
-     "instruction": "Add cold water a spoon at a time until it comes together.",
-     "step_group": "Pastry"
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-plain}} into a large mixing bowl.",
+     "about_min": 1
     },
     {
-     "instruction": "Wrap and chill 30 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Wipe {{ing:mushroom-chestnut}} clean. Peel {{ing:garlic-clove}}.",
+     "about_min": 4,
+     "how": "Wipe with damp kitchen paper rather than washing: wet mushrooms take longer to dry out."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Line a baking tray with baking paper. Fill a glass with cold water.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Pastry",
+     "instruction": "Rub the butter into the flour with your fingertips, about 5 minutes, until like crumbs.",
+     "about_min": 5,
+     "look_for": "Fine breadcrumbs with no big lumps of butter. If it turns greasy, chill the bowl for 10 minutes.",
+     "technique": "rub-in"
+    },
+    {
+     "step_group": "Pastry",
+     "instruction": "Add cold water a tablespoon at a time, mixing, until it comes together.",
+     "about_min": 3,
+     "look_for": "A soft dough, not sticky, that holds when squeezed. Usually 4 to 6 tablespoons."
+    },
+    {
+     "step_group": "Pastry",
+     "instruction": "Flatten into a disc. Wrap in cling film and chill for 30 minutes.",
      "duration_min": 30,
-     "step_group": "Pastry"
+     "look_for": "Firm and cool to the touch when you take it out."
     },
     {
-     "instruction": "Blitz {{ing:mushroom-chestnut}} and {{ing:garlic-clove}} very finely.",
      "step_group": "Filling",
+     "instruction": "Blitz the mushrooms and garlic in a food processor until very fine.",
+     "about_min": 2,
+     "look_for": "Like coarse sand, with no big chunks.",
      "while_waiting": true
     },
     {
-     "instruction": "Fry them in a dry pan 15 minutes, until no liquid is left.",
-     "note": "Keep going past when you think it is done.",
+     "step_group": "Filling",
+     "instruction": "On a medium-high heat, fry the mushroom mix in a dry pan for 15 minutes.",
      "duration_min": 15,
-     "step_group": "Filling"
+     "how": "Stir every minute or so. It gives out a lot of water first, then dries.",
+     "look_for": "Dark and dry, sizzling rather than bubbling. A spoon drawn across leaves a clean line with no liquid seeping back.",
+     "note": "Keep going past when you think it is done. Wet filling makes soggy pastry.",
+     "while_waiting": true
     },
     {
-     "instruction": "Add {{ing:dried-thyme}}. Cool completely.",
-     "step_group": "Filling"
+     "step_group": "Filling",
+     "instruction": "Stir in {{ing:dried-thyme}}. Spread on a plate to cool for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Cool all the way through when you touch the middle.",
+     "note": "Warm filling melts the butter in the pastry."
     },
     {
+     "step_group": "Assemble",
      "instruction": "Heat the oven to 200C.",
-     "step_group": "Assemble"
+     "about_min": 1
     },
     {
-     "instruction": "Shape {{ing:beef-mince-5-fat}} into a firm log.",
-     "step_group": "Assemble"
+     "step_group": "Assemble",
+     "instruction": "Shape {{ing:beef-mince-5-fat}} into a firm log, about 20 cm long.",
+     "about_min": 3,
+     "how": "Squeeze it together firmly so there are no air pockets. Wet hands stop it sticking."
     },
     {
-     "instruction": "Brush it with {{ing:mustard-dijon}}.",
-     "step_group": "Assemble"
+     "step_group": "Assemble",
+     "instruction": "Brush the log all over with {{ing:mustard-dijon}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Roll the pastry out. Spread the mushrooms over the middle.",
-     "step_group": "Assemble"
+     "step_group": "Assemble",
+     "instruction": "Roll the pastry on a floured worktop into a rectangle, about 3 mm thick.",
+     "about_min": 5,
+     "how": "Make it big enough to wrap the log with a little overlap, about 30 by 35 cm."
     },
     {
-     "instruction": "Lay the beef on and wrap the pastry round, sealing the edges.",
-     "step_group": "Assemble"
+     "step_group": "Assemble",
+     "instruction": "Spread the mushrooms over the middle of the pastry, leaving a 3 cm border.",
+     "about_min": 2
     },
     {
-     "instruction": "Beat {{ing:egg-medium}} and brush it all over.",
-     "step_group": "Assemble"
+     "step_group": "Assemble",
+     "instruction": "Lay the beef on top. Wrap the pastry round and press the edges to seal.",
+     "about_min": 3,
+     "how": "Brush the edges with water so they stick. Tuck the ends under and set it seam-side down on the tray."
     },
     {
-     "instruction": "Bake 35 minutes, until deep golden.",
+     "step_group": "Assemble",
+     "instruction": "Beat {{ing:egg-medium}} in a small bowl. Brush it over the pastry.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 35 minutes, until deep golden.",
      "duration_min": 35,
-     "step_group": "Bake"
+     "look_for": "Deep golden and crisp all over. A thermometer pushed into the middle reads 70C. Browning too fast: lay foil loosely over the top.",
+     "note": "Minced beef must reach 70C in the middle. If it has not, give it 5 minutes more."
     },
     {
-     "instruction": "Rest 15 minutes before cutting.",
-     "note": "Cutting early loses the juices onto the board.",
+     "step_group": "Bake",
+     "instruction": "Rest for 15 minutes before cutting into thick slices.",
      "duration_min": 15,
-     "step_group": "Bake"
+     "look_for": "The juices have settled and the slices hold together when cut.",
+     "note": "Cutting early loses the juices onto the board."
     }
    ],
    "swaps": [
@@ -595,6 +667,20 @@
    "default_slot": "dinner",
    "default_serves": 6,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 190,
+   "equipment": [
+    "a large flameproof casserole with a lid",
+    "a frying pan",
+    "a sharp knife and chopping board",
+    "a peeler",
+    "a wooden spoon",
+    "a slotted spoon",
+    "a plate",
+    "a measuring jug",
+    "oven gloves"
+   ],
    "method_note": "Better made the day before. It is not a weeknight dish and does not pretend to be.",
    "ingredients": [
     {
@@ -605,7 +691,8 @@
     {
      "ref": "bacon-rasher-back",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 1 cm strips"
     },
     {
      "ref": "wine-red",
@@ -615,22 +702,26 @@
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "carrot-large",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into thick rounds"
     },
     {
      "ref": "mushroom-chestnut",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved, or quartered if large"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "flour-plain",
@@ -640,7 +731,8 @@
     {
      "ref": "stock-chicken",
      "quantity": 500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "dried-thyme",
@@ -655,51 +747,113 @@
    ],
    "steps": [
     {
+     "step_group": "Get ready",
      "instruction": "Heat the oven to 150C.",
-     "step_group": "Prep"
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:bacon-rasher-back}} and fry in {{ing:vegetable-oil}} 6 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:bacon-rasher-back}} into 1 cm strips.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and chop {{ing:onion-large}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-large}}. Cut into thick rounds, about 2 cm.",
+     "about_min": 4,
+     "note": "Thick pieces hold their shape through the long cook."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:garlic-clove}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:mushroom-chestnut}}, or quarter any large ones.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-chicken}}, hot. Measure {{ing:wine-red}}, {{ing:flour-plain}} and {{ing:dried-thyme}}.",
+     "about_min": 3
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium heat, fry the bacon in half of {{ing:vegetable-oil}} for 6 minutes.",
      "duration_min": 6,
-     "step_group": "Base"
+     "look_for": "Golden and crisp at the edges, fat run out into the pan."
     },
     {
-     "instruction": "Lift it out. Brown {{ing:beef-mince-20-fat}} in the same pan.",
+     "step_group": "The base",
+     "instruction": "Lift the bacon onto a plate with a slotted spoon.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a high heat, brown {{ing:beef-mince-20-fat}} in the bacon fat for 10 minutes.",
      "duration_min": 10,
-     "step_group": "Base"
+     "how": "Brown it in two batches if the pan is crowded. Break it into chunky pieces and leave them alone between stirs.",
+     "look_for": "A deep brown crust and no pink. Grey and stewing means too much in the pan at once.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Chop {{ing:onion-large}} and {{ing:carrot-large}}. Cook 10 minutes.",
+     "step_group": "The base",
+     "instruction": "Turn to medium. Add the onion and carrot. Cook for 10 minutes, until the onion softens.",
      "duration_min": 10,
-     "step_group": "Base"
+     "look_for": "Onion soft and see-through, picking up the brown bits from the pan.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it with {{ing:dried-thyme}}.",
+     "step_group": "The base",
+     "instruction": "Add the garlic and thyme. Stir for 1 minute.",
      "duration_min": 1,
-     "step_group": "Base"
+     "look_for": "Smelling of garlic, not browned."
     },
     {
-     "instruction": "Stir in {{ing:flour-plain}}. Cook 2 minutes.",
+     "step_group": "The base",
+     "instruction": "Stir in the flour. Cook for 2 minutes, stirring.",
      "duration_min": 2,
-     "step_group": "Base"
+     "look_for": "No dry flour left, everything coated.",
+     "technique": "roux"
     },
     {
-     "instruction": "Add {{ing:wine-red}} and scrape the bottom of the pan.",
-     "step_group": "Base"
+     "step_group": "The base",
+     "instruction": "Pour in the wine. Scrape the bottom for 2 minutes as it bubbles.",
+     "duration_min": 2,
+     "look_for": "The brown bits lifting off into the wine, the sharp smell of alcohol fading."
     },
     {
-     "instruction": "Add {{ing:stock-chicken}} and the bacon. Bring to a simmer.",
-     "step_group": "Base"
+     "step_group": "The base",
+     "instruction": "Add the stock and the bacon. Bring to a simmer, about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Small bubbles breaking the surface all over."
     },
     {
-     "instruction": "Cover and put in the oven for 2 hours 30 minutes.",
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 2 hours 30 minutes.",
      "duration_min": 150,
-     "step_group": "Oven"
+     "how": "Check at 2 hours. If it looks dry, stir in a splash of water.",
+     "look_for": "Meat very tender, sauce thick and glossy, carrots soft through."
     },
     {
-     "instruction": "Fry {{ing:mushroom-chestnut}} separately and stir in at the end.",
+     "step_group": "Finish",
+     "instruction": "On a medium-high heat, fry the mushrooms in the rest of the oil for 8 minutes.",
      "duration_min": 8,
-     "step_group": "Finish"
+     "how": "Start these when the stew has about 15 minutes left. Spread them out and leave them alone a minute at a time.",
+     "look_for": "Golden brown, their liquid gone, squeaking in the pan.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Finish",
+     "instruction": "Stir the mushrooms into the stew. Taste and season.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ],
    "swaps": [
@@ -911,17 +1065,29 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 20,
+   "equipment": [
+    "a small ovenproof dish",
+    "a baking tray",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "oven gloves"
+   ],
    "method_note": "A whole course that takes twenty minutes and no skill.",
    "ingredients": [
     {
      "ref": "mozzarella",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and patted dry"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "dried-thyme",
@@ -936,7 +1102,8 @@
     {
      "ref": "bread-white-sliced-loaf",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn into bite-sized pieces"
     },
     {
      "ref": "olive-oil",
@@ -946,28 +1113,61 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C.",
+     "about_min": 1
     },
     {
-     "instruction": "Put {{ing:mozzarella}} in a small ovenproof dish."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:mozzarella}} and pat dry. Sit both in a small ovenproof dish.",
+     "about_min": 2,
+     "note": "Wet mozzarella bakes into a puddle. Press it gently in kitchen paper."
     },
     {
-     "instruction": "Slice {{ing:garlic-clove}} thinly and tuck the pieces in."
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:garlic-clove}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Scatter {{ing:dried-thyme}} and drizzle {{ing:honey}} over."
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:bread-white-sliced-loaf}} into bite-sized pieces. Spread over a baking tray.",
+     "about_min": 3
     },
     {
-     "instruction": "Bake 18 minutes, until molten in the middle.",
-     "duration_min": 18
+     "step_group": "The cheese",
+     "instruction": "Cut small slits in the top of the cheese. Tuck the garlic into them.",
+     "about_min": 1
     },
     {
-     "instruction": "Tear {{ing:bread-white-sliced-loaf}} into pieces.",
+     "step_group": "The cheese",
+     "instruction": "Scatter {{ing:dried-thyme}} over. Drizzle {{ing:honey}} on top.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The cheese",
+     "instruction": "Bake at 200C for 18 minutes, until molten in the middle.",
+     "duration_min": 18,
+     "look_for": "Soft and melting when pressed with a spoon, edges bubbling, honey turning golden. Dark honey at the edges means move it down a shelf."
+    },
+    {
+     "step_group": "The bread",
+     "instruction": "Drizzle {{ing:olive-oil}} over the bread. Toss with your hands to coat.",
+     "about_min": 1,
+     "how": "Do this when the cheese has about 9 minutes left.",
      "while_waiting": true
     },
     {
-     "instruction": "Toss the bread with {{ing:olive-oil}} and toast 8 minutes.",
-     "duration_min": 8
+     "step_group": "The bread",
+     "instruction": "Toast the bread on the shelf below the cheese for 8 minutes, until golden.",
+     "duration_min": 8,
+     "look_for": "Crisp, golden edges with a little give in the middle. Pale bread needs 2 minutes more.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Bring the dish to the table and dip the bread in while it is hot.",
+     "about_min": 1,
+     "note": "The dish stays very hot. Set it on a board or mat."
     }
    ],
    "swaps": [
