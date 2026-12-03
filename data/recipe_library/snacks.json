@@ -573,12 +573,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "equipment": [
+    "an apple corer or a small sharp knife",
+    "a sharp knife and chopping board",
+    "a table knife for spreading",
+    "a plate"
+   ],
    "method_note": "Use almond butter or sunflower seed butter if peanuts are a problem.",
    "ingredients": [
     {
      "ref": "apple-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and sliced into rings"
     },
     {
      "ref": "peanut-butter",
@@ -598,13 +608,24 @@
    ],
    "steps": [
     {
-     "instruction": "Core {{ing:apple-medium}}. Slice into rings about as thick as a coin."
+     "step_group": "Get ready",
+     "instruction": "Core {{ing:apple-medium}}. Slice into rings about as thick as a coin. About 2 minutes.",
+     "about_min": 2,
+     "how": "Push the corer straight down through the middle, or cut the core out of each ring with the tip of a small knife.",
+     "look_for": "Even rings about 5 mm thick. Too thin and they snap; too thick and they are hard to bite."
     },
     {
-     "instruction": "Spread each ring with some of {{ing:peanut-butter}}."
+     "step_group": "Assemble",
+     "instruction": "Spread each ring with some of {{ing:peanut-butter}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lay the rings on the plate and spread a thin, even layer right to the edge.",
+     "look_for": "Every ring covered, so the toppings have something to stick to."
     },
     {
-     "instruction": "Scatter over {{ing:raisins}} and {{ing:sunflower-seeds}}."
+     "step_group": "Assemble",
+     "instruction": "Scatter over {{ing:raisins}} and {{ing:sunflower-seeds}}. Press down lightly. About 1 minute.",
+     "about_min": 1,
+     "how": "Eat straight away, before the apple starts to brown."
     }
    ],
    "swaps": [
