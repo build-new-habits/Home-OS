@@ -819,22 +819,40 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 16,
+   "cook_minutes": 12,
+   "wait_minutes": 20,
+   "equipment": [
+    "a sieve",
+    "kitchen paper",
+    "a mixing bowl",
+    "a potato masher or fork",
+    "a sharp knife and chopping board",
+    "a plate lined with baking paper",
+    "a large frying pan",
+    "a fish slice",
+    "a toaster or grill"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "black-beans-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, rinsed and patted dry"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "very finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "breadcrumbs-dried",
@@ -859,33 +877,80 @@
     {
      "ref": "bagel-plain",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "split"
     }
    ],
    "steps": [
     {
-     "instruction": "Drain {{ing:black-beans-tinned}} and pat dry.",
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:black-beans-tinned}}. Pat dry with kitchen paper.",
+     "about_min": 3,
      "note": "Wet beans make a burger that falls apart."
     },
     {
-     "instruction": "Mash them roughly, leaving some texture."
+     "step_group": "Get ready",
+     "instruction": "Peel and very finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "look_for": "Pieces smaller than a pea, so they hold in the burger.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:garlic-clove}} finely."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:garlic-clove}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Mix in the onion, garlic, {{ing:breadcrumbs-dried}}, {{ing:cumin-ground}} and {{ing:paprika}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:breadcrumbs-dried}}. Measure {{ing:cumin-ground}} and {{ing:paprika}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Shape into four patties. Chill 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Line a plate with baking paper. Split {{ing:bagel-plain}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Fry in {{ing:vegetable-oil}} 4 minutes a side.",
-     "duration_min": 8
+     "step_group": "Shape",
+     "instruction": "Mash the beans roughly in the mixing bowl.",
+     "about_min": 2,
+     "look_for": "Mostly mashed with some whole beans for texture."
     },
     {
-     "instruction": "Split and toast {{ing:bagel-plain}} to serve."
+     "step_group": "Shape",
+     "instruction": "Mix in the onion, garlic, breadcrumbs, cumin and paprika.",
+     "about_min": 2,
+     "look_for": "Holds together when squeezed. If it crumbles, work in a spoonful of water."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Shape into four patties, about 2 cm thick. Chill on the plate for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Firm, holding their shape when lifted."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium heat, warm {{ing:vegetable-oil}} in the frying pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil thin and shimmering."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Fry the patties for 4 minutes a side, until crisp and hot through.",
+     "duration_min": 8,
+     "how": "Turn gently with the fish slice: they are soft until the crust forms.",
+     "look_for": "A dark golden crust on both sides, hot in the middle. Blackening means turn the heat down."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Toast the bagels for about 3 minutes, until golden.",
+     "about_min": 3,
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Put a burger in each bagel and serve.",
+     "about_min": 1
     }
    ],
    "swaps": [

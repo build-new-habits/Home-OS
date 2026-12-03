@@ -249,27 +249,44 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or saucepan",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a teaspoon",
+    "a sieve",
+    "a small cup",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "cumin-ground",
@@ -279,7 +296,8 @@
     {
      "ref": "coriander-ground",
      "quantity": 10,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured out"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -294,41 +312,82 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}} finely."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a pan on a medium heat with {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:garlic-clove}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook the onion 10 minutes, until golden.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}} and finely grate it.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon."
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and grate {{ing:ginger-fresh}}. Add them.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:chickpeas-tinned}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:cumin-ground}} and {{ing:coriander-ground}}. Stir 30 seconds.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:cumin-ground}} and {{ing:coriander-ground}} into a small cup.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}. Cook 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Halve {{ing:lemon}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}} and add them."
+     "step_group": "The masala",
+     "instruction": "On a medium heat, cook the onion in {{ing:vegetable-oil}} for 10 minutes, until golden.",
+     "duration_min": 10,
+     "look_for": "Soft and golden brown at the edges, smelling sweet. Dark brown means the heat is too high.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Simmer 15 minutes, until thick.",
-     "duration_min": 15
+     "step_group": "The masala",
+     "instruction": "Add the garlic and ginger. Stir for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smelling fresh and sharp, not browned."
     },
     {
-     "instruction": "Squeeze {{ing:lemon}} over before serving."
+     "step_group": "The masala",
+     "instruction": "Add the spices. Stir for 30 seconds, until fragrant.",
+     "duration_min": 1,
+     "look_for": "A toasty smell. Burnt means start the spices again.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The masala",
+     "instruction": "Add the tomatoes. Cook for 10 minutes, until thick and darker.",
+     "duration_min": 10,
+     "look_for": "Deeper red, with a little oil seeping out at the edges.",
+     "technique": "reduce"
+    },
+    {
+     "step_group": "The masala",
+     "instruction": "Stir in the chickpeas. Simmer for 15 minutes, until thick.",
+     "duration_min": 15,
+     "how": "Squash a few chickpeas against the side of the pan to thicken the sauce.",
+     "look_for": "Sauce clinging to the chickpeas. If it catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over. Taste and season before serving.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ]
   },
@@ -454,17 +513,31 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 32,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a peeler",
+    "a sharp knife and chopping board",
+    "a small cup",
+    "a large, wide frying pan (about 28 cm)",
+    "a wooden spatula"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "potato-medium",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into 3 cm chunks"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "cumin-ground",
@@ -489,41 +562,76 @@
     {
      "ref": "fresh-coriander",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Peel {{ing:potato-medium}} and cut into chunks."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Cut into 3 cm chunks.",
+     "about_min": 8,
+     "look_for": "Even-sized pieces, so they cook at the same rate."
     },
     {
-     "instruction": "Boil 12 minutes, until nearly tender. Drain.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}.",
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-coriander}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:cumin-ground}}, {{ing:turmeric-ground}} and {{ing:chilli-powder}} into a small cup.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "Cover the potatoes with cold salted water. Bring to the boil on a high heat, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "A rolling boil all over the surface."
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "Boil for 12 minutes, until nearly tender. Drain and leave to steam dry.",
+     "duration_min": 12,
+     "look_for": "A knife goes in with a little resistance at the middle, edges slightly fluffy. Falling apart means they went too long."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "On a medium heat, cook the onion in {{ing:vegetable-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Soft, see-through and lightly golden.",
+     "technique": "sweat-onions",
      "while_waiting": true
     },
     {
-     "instruction": "Put a wide pan on a medium heat with {{ing:vegetable-oil}}."
+     "step_group": "Fry",
+     "instruction": "Add the spices. Stir for 1 minute, until they smell toasty.",
+     "duration_min": 1,
+     "look_for": "Fragrant, the oil turning yellow. A sharp, burnt smell means the heat is too high.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Cook the onion 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Fry",
+     "instruction": "Add the potatoes. Turn them gently to coat in the spices.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:cumin-ground}}, {{ing:turmeric-ground}} and {{ing:chilli-powder}}.",
-     "duration_min": 1
+     "step_group": "Fry",
+     "instruction": "Fry for 10 minutes, turning now and then, until crisp at the edges.",
+     "duration_min": 10,
+     "how": "Leave them alone between turns so a crust forms. If they stick, wait a minute: they release once crisp.",
+     "look_for": "Golden, crisp edges and soft insides."
     },
     {
-     "instruction": "Add the potatoes. Turn to coat."
-    },
-    {
-     "instruction": "Fry 10 minutes, turning now and then, until crisp at the edges.",
-     "duration_min": 10
-    },
-    {
-     "instruction": "Chop {{ing:fresh-coriander}} over."
+     "step_group": "To serve",
+     "instruction": "Scatter the coriander over and serve.",
+     "about_min": 1
     }
    ],
    "swaps": [

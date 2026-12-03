@@ -1383,12 +1383,25 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 42,
+   "equipment": [
+    "a large saucepan with a lid",
+    "a sharp knife and chopping board",
+    "a peeler",
+    "a sieve",
+    "a wooden spoon",
+    "a measuring jug",
+    "a ladle"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "cannellini-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -1398,17 +1411,20 @@
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and diced (1 cm)"
     },
     {
      "ref": "celery-stick",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (1 cm)"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "penne-dry",
@@ -1418,7 +1434,8 @@
     {
      "ref": "stock-vegetable",
      "quantity": 1000,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "olive-oil",
@@ -1428,38 +1445,82 @@
     {
      "ref": "kale",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "stalks removed, shredded"
     }
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}}, {{ing:carrot-medium}} and {{ing:celery-stick}} small.",
-     "note": "Small pieces eat better in a spoon."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a large pan on a medium heat with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Cut into 1 cm dice.",
+     "about_min": 3,
+     "note": "Small pieces eat better from a spoon."
     },
     {
-     "instruction": "Cook the vegetables 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:celery-stick}}. Cut into 1 cm dice.",
+     "about_min": 2,
+     "how": "Slice each stick lengthways into strips, then across."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:stock-vegetable}}."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:cannellini-beans-tinned}} in a sieve.",
+     "about_min": 1
     },
     {
-     "instruction": "Simmer 15 minutes.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Pull {{ing:kale}} off its stalks. Roll up the leaves and slice thinly.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:penne-dry}}. Cook 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}}, hot. Open {{ing:chopped-tomatoes-tinned}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Drain {{ing:cannellini-beans-tinned}} and add them."
+     "step_group": "The soup",
+     "instruction": "On a medium heat, cook the onion, carrot and celery in {{ing:olive-oil}} for 10 minutes.",
+     "duration_min": 10,
+     "how": "Stir every couple of minutes.",
+     "look_for": "Onion soft and see-through, carrot bending when pressed. Browning at the edges means turn the heat down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Shred {{ing:kale}} and stir it in. Cook 3 minutes.",
-     "duration_min": 3
+     "step_group": "The soup",
+     "instruction": "Add the tomatoes and stock. Bring to the boil, about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Bubbling all over the surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn the heat down. Simmer, half covered, for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Small, lazy bubbles, the carrot tender when pierced.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add {{ing:penne-dry}}. Simmer for 10 minutes, stirring now and then.",
+     "duration_min": 10,
+     "look_for": "Pasta tender all the way through. If the soup gets too thick, add a splash of water."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Stir in the beans and kale. Cook for 3 minutes, until the kale wilts.",
+     "duration_min": 3,
+     "look_for": "Kale dark green and soft, beans hot through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste, add salt and pepper if it needs it, and ladle into bowls.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ],
    "swaps": [
@@ -2066,12 +2127,28 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 18,
+   "cook_minutes": 40,
+   "equipment": [
+    "a peeler",
+    "a large, sharp knife and chopping board",
+    "a roasting tray",
+    "a small saucepan",
+    "a wide, heavy pan (about 28 cm)",
+    "a wooden spoon",
+    "a ladle",
+    "a fine grater",
+    "a garlic crusher",
+    "a fork"
+   ],
    "method_note": "Add the stock a ladle at a time and keep stirring. That is what makes it creamy.",
    "ingredients": [
     {
      "ref": "butternut-squash",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, deseeded, cut into 2 cm cubes"
     },
     {
      "ref": "rice-arborio-dry",
@@ -2081,12 +2158,14 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "stock-vegetable",
@@ -2106,12 +2185,14 @@
     {
      "ref": "butter-block",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into cubes"
     },
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     },
     {
      "ref": "pumpkin-seeds",
@@ -2121,39 +2202,95 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C.",
+     "about_min": 1
     },
     {
-     "instruction": "Peel and cube {{ing:butternut-squash}}. Roast with 1 tablespoon of the oil, 25 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:butternut-squash}}. Scoop out the seeds. Cut into 2 cm cubes.",
+     "about_min": 8,
+     "how": "Cut off both ends and stand it upright to peel. Lay a damp cloth under the board so it does not slide."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}.",
+     "about_min": 1,
+     "technique": "crush-garlic"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. Cube {{ing:butter-block}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:rice-arborio-dry}}. Set out {{ing:dried-thyme}} and {{ing:pumpkin-seeds}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Squash",
+     "instruction": "Toss the squash with 1 tbsp of {{ing:olive-oil}} on the tray. Roast at 200C for 25 minutes.",
      "duration_min": 25,
+     "how": "Spread it out in one layer. Turn the pieces halfway.",
+     "look_for": "Soft right through, golden at the edges. Pale and firm needs 5 minutes more.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "On a low heat, warm {{ing:stock-vegetable}} in the small pan. Keep it hot.",
+     "about_min": 1,
+     "note": "Hot stock keeps the rice cooking. Cold stock stops it every time.",
      "while_waiting": true
     },
     {
-     "instruction": "Keep {{ing:stock-vegetable}} hot in a pan on a low heat."
+     "step_group": "Risotto",
+     "instruction": "On a medium-low heat, cook the onion and garlic in the rest of the oil for 6 minutes.",
+     "duration_min": 6,
+     "look_for": "Onion soft and see-through, garlic pale. Brown means turn the heat down.",
+     "technique": "sweat-onions",
+     "while_waiting": true
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Crush {{ing:garlic-clove}}."
+     "step_group": "Risotto",
+     "instruction": "Stir in the rice and thyme. Stir for 1 minute, until the rice turns glossy.",
+     "duration_min": 1,
+     "look_for": "Every grain coated in oil, the edges turning see-through."
     },
     {
-     "instruction": "Fry them in the rest of {{ing:olive-oil}} in a wide pan, 6 minutes.",
-     "duration_min": 6
+     "step_group": "Risotto",
+     "instruction": "On a medium heat, add a ladle of stock. Stir for 2 minutes, until absorbed.",
+     "duration_min": 2,
+     "look_for": "The liquid gone and the spoon leaving a trail across the bottom of the pan."
     },
     {
-     "instruction": "Stir in {{ing:rice-arborio-dry}} and {{ing:dried-thyme}}. Stir 1 minute.",
-     "duration_min": 1
+     "step_group": "Risotto",
+     "instruction": "Keep adding stock a ladle at a time for 20 minutes, until creamy.",
+     "duration_min": 20,
+     "how": "Wait until each ladle is nearly absorbed before the next. Stir often. You may not need all the stock.",
+     "look_for": "Rice tender with a slight bite in the middle, loose enough to slowly spread on a plate. Chalky grains need longer."
     },
     {
-     "instruction": "Add a ladle of stock. Stir until it is absorbed."
+     "step_group": "Finish",
+     "instruction": "Off the heat, mash half the squash into the rice with a fork.",
+     "about_min": 1
     },
     {
-     "instruction": "Keep adding stock a ladle at a time, about 20 minutes, until creamy.",
-     "duration_min": 20
+     "step_group": "Finish",
+     "instruction": "Stir in the butter and Parmesan. Rest for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Glossy, creamy and oozing. If it has stiffened, stir in a splash of hot stock or water."
     },
     {
-     "instruction": "Mash half the squash into the rice. Stir in {{ing:butter-block}} and {{ing:parmesan}}."
-    },
-    {
-     "instruction": "Top with the rest of the squash and {{ing:pumpkin-seeds}}."
+     "step_group": "To serve",
+     "instruction": "Spoon into bowls. Top with the rest of the squash and the pumpkin seeds.",
+     "about_min": 1
     }
    ],
    "swaps": [

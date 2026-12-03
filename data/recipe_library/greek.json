@@ -218,27 +218,43 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 55,
+   "equipment": [
+    "an ovenproof dish that can go on the hob, or a casserole (about 24 cm)",
+    "a sharp knife and chopping board",
+    "a peeler",
+    "a sieve",
+    "a wooden spoon",
+    "a measuring jug",
+    "oven gloves"
+   ],
    "method_note": "Even better the next day. Eat warm with bread, or at room temperature.",
    "ingredients": [
     {
      "ref": "butter-beans-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "carrot-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and finely diced"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -258,7 +274,8 @@
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "sugar-caster",
@@ -268,30 +285,79 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:carrot-medium}}. Slice {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Heat {{ing:olive-oil}} in an ovenproof dish or pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}} and cut into small dice, about 5 mm.",
+     "about_min": 3,
+     "look_for": "Pieces about the size of a pea, so they soften in the time the onion takes."
     },
     {
-     "instruction": "Fry the onion and carrot for 10 minutes, until soft.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:garlic-clove}}.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add the garlic, {{ing:chopped-tomatoes-tinned}}, {{ing:dried-oregano}} and {{ing:sugar-caster}}."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:butter-beans-tinned}} in a sieve.",
+     "about_min": 1
     },
     {
-     "instruction": "Drain {{ing:butter-beans-tinned}}. Stir them in with 100 ml water."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-parsley}}. Measure 100 ml water into a jug.",
+     "about_min": 2
     },
     {
-     "instruction": "Bake for 40 minutes, until thick and bubbling at the edges.",
-     "duration_min": 40
+     "step_group": "The base",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the ovenproof dish for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil looks thin and shimmers. Smoke means it is too hot: take it off for a moment."
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}}. Scatter over to serve."
+     "step_group": "The base",
+     "instruction": "Fry the onion and carrot for 10 minutes, stirring often, until soft.",
+     "duration_min": 10,
+     "look_for": "Onion soft and see-through, carrot bending when pressed. Brown edges mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the garlic. Stir for 1 minute, until it smells sweet.",
+     "duration_min": 1,
+     "look_for": "Fragrant and pale gold at most. Brown garlic tastes bitter."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, {{ing:dried-oregano}} and {{ing:sugar-caster}}. Bring to a bubble for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Bubbling at the edges, smelling of tomato and herbs."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the beans and the 100 ml water.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake uncovered at 180C for 40 minutes, until thick and bubbling.",
+     "duration_min": 40,
+     "how": "Middle shelf. Give it a stir halfway through.",
+     "look_for": "Sauce clinging to the beans, edges bubbling and a little caramelised. Dry and catching at the edges: stir in a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the parsley over. Serve warm or at room temperature.",
+     "about_min": 1
     }
    ]
   },

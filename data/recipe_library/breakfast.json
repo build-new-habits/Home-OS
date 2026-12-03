@@ -89,6 +89,18 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 15,
+   "equipment": [
+    "a mixing bowl",
+    "a fork",
+    "a whisk",
+    "a large non-stick frying pan",
+    "a large spoon",
+    "a fish slice",
+    "a warm plate"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -109,7 +121,8 @@
     {
      "ref": "banana-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled"
     },
     {
      "ref": "butter-block",
@@ -124,27 +137,55 @@
    ],
    "steps": [
     {
-     "instruction": "Mash {{ing:banana-medium}} in a bowl."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:banana-medium}} into a mixing bowl. Mash with a fork until smooth.",
+     "about_min": 2
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} into the banana.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:flour-self-raising}} and {{ing:milk-semi-skimmed}}. Whisk smooth."
+     "step_group": "Get ready",
+     "instruction": "Add {{ing:flour-self-raising}} and {{ing:milk-semi-skimmed}}. Whisk for 1 minute, until smooth.",
+     "about_min": 2,
+     "look_for": "A thick batter that drops slowly off the spoon, with no dry flour. Tiny banana lumps are fine."
     },
     {
-     "instruction": "Melt a little {{ing:butter-block}} in a pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Set {{ing:butter-block}} by the hob and {{ing:maple-syrup}} on the table.",
+     "about_min": 1
     },
     {
-     "instruction": "Drop in spoonfuls. Cook 2 minutes, until bubbles form on top.",
-     "duration_min": 2
+     "step_group": "Cook",
+     "instruction": "On a medium heat, melt a small knob of the butter in the pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Foaming gently, not browning. Brown butter means the pan is too hot: wipe it out and turn the heat down."
     },
     {
-     "instruction": "Turn them over. Cook 1 minute more.",
-     "duration_min": 1
+     "step_group": "Cook",
+     "instruction": "Drop in 3 tablespoons of batter per pancake. Cook for 2 minutes, until bubbles show.",
+     "duration_min": 2,
+     "how": "Cook three at a time with space between them.",
+     "look_for": "Bubbles popping on top and the edges looking dry, underside golden. Dark brown underneath means turn the heat down."
     },
     {
-     "instruction": "Serve with {{ing:maple-syrup}}."
+     "step_group": "Cook",
+     "instruction": "Turn them over with a fish slice. Cook for 1 minute more.",
+     "duration_min": 1,
+     "look_for": "Golden on both sides, risen and springy in the middle. Batter oozing from the side needs 30 seconds more."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Keep them warm on the plate. Cook the rest, adding butter each time, about 8 minutes.",
+     "about_min": 8,
+     "look_for": "Each batch golden on both sides. If they brown faster as you go, turn the heat down a notch."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour the maple syrup over and serve.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -172,12 +213,25 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 8,
+   "equipment": [
+    "a small saucepan",
+    "two cups",
+    "a sharp knife and chopping board",
+    "a bowl and a fork",
+    "a toaster",
+    "a slotted spoon",
+    "kitchen paper"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "avocado",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and stoned"
     },
     {
      "ref": "bread-slice-medium",
@@ -187,12 +241,14 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "each cracked into a cup"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "chilli-powder",
@@ -207,27 +263,70 @@
    ],
    "steps": [
     {
-     "instruction": "Bring a small pan of water to a bare simmer."
+     "step_group": "Get ready",
+     "instruction": "Fill a small pan with water. Put it on a high heat to come to the boil.",
+     "about_min": 1,
+     "how": "A kettle of boiling water poured into the pan saves a few minutes."
     },
     {
-     "instruction": "Crack {{ing:egg-medium}} in one at a time. Poach 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:avocado}}, take out the stone and scoop the flesh into a bowl.",
+     "about_min": 2,
+     "how": "Run the knife round the stone, twist the halves apart, then lift the stone out with a spoon."
     },
     {
-     "instruction": "Toast {{ing:bread-slice-medium}}.",
+     "step_group": "Get ready",
+     "instruction": "Crack {{ing:egg-medium}} into two separate cups.",
+     "about_min": 1,
+     "how": "A cup each lets you lower the eggs in gently instead of dropping them from a height."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. Set out {{ing:bread-slice-medium}}, {{ing:salt}} and {{ing:chilli-powder}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The eggs",
+     "instruction": "Turn the heat to low and let the water settle for 1 minute.",
+     "duration_min": 1,
+     "look_for": "A few small bubbles rising, the surface barely trembling. A rolling boil tears the whites apart."
+    },
+    {
+     "step_group": "The eggs",
+     "instruction": "Slide the eggs into the water one at a time. Poach for 3 minutes.",
+     "duration_min": 3,
+     "how": "Tip each cup right down at the water's surface. Leave them alone for the first minute so the whites set.",
+     "look_for": "Whites set and opaque all over, yolk wobbling when you nudge it with a spoon. A firm yolk means they went too long.",
+     "note": "Fresher eggs hold together better in the water."
+    },
+    {
+     "step_group": "The toast",
+     "instruction": "Toast the bread for about 3 minutes, until golden.",
+     "about_min": 3,
+     "look_for": "Golden and crisp enough to hold the avocado without bending.",
      "while_waiting": true
     },
     {
-     "instruction": "Mash {{ing:avocado}} with {{ing:salt}} and a squeeze of {{ing:lemon}}."
+     "step_group": "The toast",
+     "instruction": "Mash the avocado with the salt and a squeeze of the lemon.",
+     "about_min": 1,
+     "how": "Use a fork and leave some small lumps. Taste and add more lemon if it needs it."
     },
     {
-     "instruction": "Spread it on the toast."
+     "step_group": "The toast",
+     "instruction": "Spread the avocado over the toast.",
+     "about_min": 1
     },
     {
-     "instruction": "Lift the eggs out with a slotted spoon and put them on top."
+     "step_group": "To serve",
+     "instruction": "Lift each egg out with a slotted spoon and set it on the avocado.",
+     "about_min": 1,
+     "how": "Rest the spoon on kitchen paper for a few seconds first, so the water does not soak the toast."
     },
     {
-     "instruction": "Scatter {{ing:chilli-powder}} over."
+     "step_group": "To serve",
+     "instruction": "Scatter the chilli powder over and eat straight away.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -245,6 +344,19 @@
    "default_slot": "breakfast",
    "default_serves": 2,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 16,
+   "equipment": [
+    "a large frying pan",
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a mixing bowl and fork",
+    "a non-stick saucepan or small frying pan",
+    "a silicone spatula",
+    "a grater",
+    "a clean tea towel"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -255,7 +367,8 @@
     {
      "ref": "egg-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "bacon-rasher-back",
@@ -265,7 +378,8 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     },
     {
      "ref": "tomato-ketchup",
@@ -280,27 +394,56 @@
    ],
    "steps": [
     {
-     "instruction": "Fry {{ing:bacon-rasher-back}} 6 minutes, until crisp. Chop it.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Crack {{ing:egg-medium}} into a bowl. Beat with a fork until smooth.",
+     "about_min": 1
     },
     {
-     "instruction": "Beat {{ing:egg-medium}} in a bowl."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. Set out {{ing:tortilla-wrap}} and {{ing:tomato-ketchup}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Melt {{ing:butter-block}} in a pan on a LOW heat."
+     "step_group": "Bacon",
+     "instruction": "On a medium-high heat, fry {{ing:bacon-rasher-back}} in the dry frying pan for 6 minutes.",
+     "duration_min": 6,
+     "how": "Turn halfway with tongs or a fork.",
+     "look_for": "Fat golden and crisp, no pink left. Smoking means turn the heat down."
     },
     {
-     "instruction": "Scramble the eggs slowly, 3 minutes, until softly set.",
-     "duration_min": 3
+     "step_group": "Bacon",
+     "instruction": "Drain the bacon on kitchen paper. Chop into strips.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm {{ing:tortilla-wrap}} in a dry pan."
+     "step_group": "Tortillas",
+     "instruction": "On a medium heat, warm each tortilla in the frying pan for 30 seconds a side.",
+     "duration_min": 2,
+     "how": "Wipe the pan with kitchen paper first. Wrap the warm tortillas in a tea towel.",
+     "look_for": "Soft and bendy with a few toasted spots."
     },
     {
-     "instruction": "Pile on the eggs and bacon. Grate {{ing:cheddar-cheese}} over."
+     "step_group": "Eggs",
+     "instruction": "On a low heat, melt {{ing:butter-block}} in the non-stick pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Melted and gently foaming, not browning."
     },
     {
-     "instruction": "Add {{ing:tomato-ketchup}} and roll it up."
+     "step_group": "Eggs",
+     "instruction": "Add the eggs. Stir slowly for 3 minutes, until softly set.",
+     "duration_min": 3,
+     "how": "Push the egg from the edges to the middle with the spatula.",
+     "look_for": "Soft folds, still a little shiny. Take them off while they look slightly wet. Dry and rubbery means too long."
+    },
+    {
+     "step_group": "Wrap",
+     "instruction": "Pile the eggs and bacon down the middle of each tortilla. Scatter the cheese over.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Wrap",
+     "instruction": "Add the ketchup. Fold in the ends and roll up tightly.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -841,22 +984,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 27,
+   "equipment": [
+    "a frying pan with a lid (about 24 cm)",
+    "a sharp knife and chopping board",
+    "a wooden spoon",
+    "a tin opener",
+    "a cup"
+   ],
    "method_note": "Good for a slow weekend morning. Bread for dipping is a must.",
    "ingredients": [
     {
      "ref": "chorizo",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skinned and diced (1 cm)"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and thinly sliced"
     },
     {
      "ref": "onion-medium",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -876,34 +1032,67 @@
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Dice {{ing:chorizo}}. Slice {{ing:pepper-bell}} and {{ing:onion-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Peel the skin off {{ing:chorizo}} if it has one. Dice into 1 cm pieces.",
+     "about_min": 3
     },
     {
-     "instruction": "Put a frying pan with a lid on a medium heat. Fry the chorizo 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Slice into thin strips.",
+     "about_min": 2
     },
     {
-     "instruction": "Add pepper and onion. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:onion-medium}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:paprika}}. Simmer 8 minutes, until thick.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-parsley}}. Open {{ing:chopped-tomatoes-tinned}}. Set out {{ing:egg-medium}} and {{ing:paprika}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Make four dips in the sauce. Crack in {{ing:egg-medium}}."
+     "step_group": "The sauce",
+     "instruction": "On a medium heat, fry the chorizo in the dry pan for 3 minutes.",
+     "duration_min": 3,
+     "how": "No oil needed: the chorizo gives out its own.",
+     "look_for": "Red oil running into the pan, edges of the chorizo crisping. Blackened bits mean the heat is too high."
     },
     {
-     "instruction": "Cover. Cook 6 minutes, until the whites are set.",
-     "duration_min": 6
+     "step_group": "The sauce",
+     "instruction": "Add the pepper and onion. Fry for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Pepper bending, onion see-through, everything glossy with red oil. If it catches, turn the heat down a little."
     },
     {
-     "instruction": "Scatter {{ing:fresh-parsley}} over to serve."
+     "step_group": "The sauce",
+     "instruction": "Stir in the tomatoes and paprika. Simmer for 8 minutes, until thick.",
+     "duration_min": 8,
+     "look_for": "Draw a spoon across the pan: it leaves a clear line for a second.",
+     "technique": "reduce"
+    },
+    {
+     "step_group": "The eggs",
+     "instruction": "Make four hollows in the sauce. Crack an egg into each.",
+     "about_min": 1,
+     "how": "Press with the back of the spoon. Crack each egg into a cup first, then tip it in."
+    },
+    {
+     "step_group": "The eggs",
+     "instruction": "Cover and cook on a low heat for 6 minutes, until the whites set.",
+     "duration_min": 6,
+     "look_for": "Whites fully white and firm with no clear jelly, yolks still soft. For firm yolks, give it 2 to 3 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the parsley over. Serve from the pan with bread.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -923,6 +1112,16 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 8,
+   "equipment": [
+    "a grill pan with a rack",
+    "tongs",
+    "a sharp knife and chopping board",
+    "a bowl and a fork",
+    "a toaster"
+   ],
    "method_note": "Grill the bacon on a rack and it crisps without much fat in the pan.",
    "ingredients": [
     {
@@ -933,12 +1132,14 @@
     {
      "ref": "avocado",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and stoned"
     },
     {
      "ref": "tomato-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "wholemeal-bread-slice",
@@ -948,7 +1149,8 @@
     {
      "ref": "lemon",
      "quantity": 0.25,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into a wedge"
     },
     {
      "ref": "black-pepper-ground",
@@ -958,24 +1160,49 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the grill to high."
+     "step_group": "Get ready",
+     "instruction": "Heat the grill to high. Lay {{ing:bacon-rasher-back}} on the grill rack.",
+     "about_min": 2,
+     "how": "Set the rack so the bacon sits about 8 cm under the heat."
     },
     {
-     "instruction": "Grill {{ing:bacon-rasher-back}} for 6 minutes, turning once, until crisp.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:tomato-medium}} into thin rounds.",
+     "about_min": 1
     },
     {
-     "instruction": "Toast {{ing:wholemeal-bread-slice}}.",
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:avocado}}, take out the stone and scoop the flesh into a bowl.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut a wedge from {{ing:lemon}}. Set out {{ing:wholemeal-bread-slice}} and {{ing:black-pepper-ground}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The bacon",
+     "instruction": "Under the high grill, cook the bacon for 6 minutes, turning once, until crisp.",
+     "duration_min": 6,
+     "how": "Turn the rashers with tongs after 3 minutes.",
+     "look_for": "Fat golden and crisp, meat no longer pink. Blackened edges mean the rack is too close to the heat."
+    },
+    {
+     "step_group": "The toast",
+     "instruction": "Toast the bread for about 3 minutes, until golden.",
+     "about_min": 3,
      "while_waiting": true
     },
     {
-     "instruction": "Mash {{ing:avocado}} with a squeeze of {{ing:lemon}} and {{ing:black-pepper-ground}}."
+     "step_group": "The toast",
+     "instruction": "Mash the avocado with a squeeze of the lemon and the pepper.",
+     "about_min": 1,
+     "how": "A fork is enough. Leave it a little rough so it has some texture."
     },
     {
-     "instruction": "Slice {{ing:tomato-medium}}."
-    },
-    {
-     "instruction": "Spread avocado on the toast. Top with tomato and bacon."
+     "step_group": "To serve",
+     "instruction": "Spread the avocado on the toast. Top with the tomato, then the bacon.",
+     "about_min": 1
     }
    ],
    "swaps": [
