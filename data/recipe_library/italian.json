@@ -1104,12 +1104,26 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 60,
+   "equipment": [
+    "a large baking tray",
+    "a pastry brush",
+    "a sharp knife and chopping board",
+    "a medium saucepan",
+    "a wooden spoon",
+    "an ovenproof dish (about 20 x 25 cm)",
+    "a fine grater",
+    "a small bowl"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "aubergine",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced into 1 cm rounds"
     },
     {
      "ref": "passata",
@@ -1119,12 +1133,14 @@
     {
      "ref": "mozzarella",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and torn"
     },
     {
      "ref": "parmesan",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     },
     {
      "ref": "olive-oil",
@@ -1134,59 +1150,106 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-basil",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put out the tray, saucepan and dish. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Slice {{ing:aubergine}} into rounds about 1 cm thick.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:aubergine}} into rounds about 1 cm thick. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Even slices, so they all soften at the same time. Thin ones burn; thick ones stay spongy."
     },
     {
-     "instruction": "Brush with {{ing:olive-oil}} and lay on a tray.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Roast 25 minutes, until soft and golden.",
+     "step_group": "Get ready",
+     "instruction": "Drain and tear {{ing:mozzarella}}. Grate {{ing:parmesan}}. Tear {{ing:fresh-basil}} leaves. About 4 minutes.",
+     "about_min": 4,
+     "how": "Tear the mozzarella into pieces about the size of a grape. Pat them dry on kitchen paper."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Spoon 1 tbsp of {{ing:olive-oil}} into the saucepan. Pour the rest into the small bowl. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast the aubergine",
+     "instruction": "Brush the aubergine on both sides with oil. Lay it on the tray. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use one layer with no overlaps, or the slices steam instead of browning. Use two trays if you need to.",
+     "look_for": "Every slice lightly glossy all over."
+    },
+    {
+     "step_group": "Roast the aubergine",
+     "instruction": "Roast at 200C for 25 minutes, until soft and golden.",
      "duration_min": 25,
-     "step_group": "Prep"
+     "how": "Turn the slices over halfway through.",
+     "look_for": "Golden brown on both sides and soft right through when pressed. Pale and firm needs 5 more minutes; black edges mean take them out.",
+     "technique": "roast-vegetables"
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and cook in a pan 1 minute.",
+     "step_group": "The sauce",
+     "instruction": "On a medium-low heat, cook the garlic in the 1 tbsp oil for 1 minute.",
      "duration_min": 1,
-     "step_group": "Sauce",
+     "how": "Stir all the time. Garlic burns fast.",
+     "look_for": "Smelling sweet and starting to turn pale gold. Brown garlic tastes bitter: start again.",
      "while_waiting": true
     },
     {
-     "instruction": "Add {{ing:passata}}. Simmer 15 minutes, until thick.",
+     "step_group": "The sauce",
+     "instruction": "Add {{ing:passata}}. On a medium-low heat, simmer for 15 minutes, until thick.",
      "duration_min": 15,
-     "step_group": "Sauce"
+     "how": "Let it bubble gently and stir every few minutes. Add a pinch of salt.",
+     "look_for": "Thick enough that a spoon drawn through leaves a gap for a moment. Spitting hard means turn it down.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Tear {{ing:fresh-basil}} into the sauce.",
-     "step_group": "Sauce"
+     "step_group": "The sauce",
+     "instruction": "Stir in the basil. Take off the heat. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Layer aubergine, sauce and torn {{ing:mozzarella}} in a dish.",
-     "step_group": "Assemble"
+     "step_group": "Assemble",
+     "instruction": "Layer aubergine, sauce and mozzarella in the dish, finishing with sauce. About 5 minutes.",
+     "about_min": 5,
+     "how": "Start with a thin spoon of sauce, then aubergine, sauce, mozzarella. Repeat two or three times.",
+     "look_for": "Aubergine fully covered on top so it does not dry out."
     },
     {
-     "instruction": "Grate {{ing:parmesan}} over the top.",
-     "step_group": "Assemble"
+     "step_group": "Assemble",
+     "instruction": "Scatter the parmesan over the top. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 25 minutes, until bubbling.",
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 25 minutes, until bubbling and golden.",
      "duration_min": 25,
-     "step_group": "Assemble"
+     "how": "Put the dish on the middle shelf.",
+     "look_for": "Sauce bubbling at the edges and the cheese golden in patches. Dark brown all over means it is ready to come out now."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 5 minutes before cutting.",
+     "duration_min": 5,
+     "how": "Resting lets the layers settle so they hold when you serve.",
+     "look_for": "Still bubbling gently at the edges but the top firmer."
     }
    ],
    "swaps": [

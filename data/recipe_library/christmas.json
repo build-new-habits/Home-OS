@@ -6463,12 +6463,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "equipment": [
+    "six champagne flutes",
+    "a measuring jigger",
+    "a vegetable peeler"
+   ],
    "method_note": "Chill everything well first. Pour the fizz last so it stays lively.",
    "ingredients": [
     {
      "ref": "cranberry-juice",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "orange-liqueur",
@@ -6478,31 +6487,54 @@
     {
      "ref": "sparkling-wine",
      "quantity": 750,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "six strips of zest"
     },
     {
      "ref": "cranberries",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "frozen"
     }
    ],
    "steps": [
     {
-     "instruction": "Put 3 or 4 frozen {{ing:cranberries}} in each glass."
+     "step_group": "Get ready",
+     "instruction": "Peel six strips of zest from {{ing:orange}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the peeler and take only the orange skin, not the white pith underneath.",
+     "look_for": "Thin strips about the length of your thumb. Thick white on the back will taste bitter."
     },
     {
-     "instruction": "Add 50 ml of {{ing:cranberry-juice}} and 10 ml of {{ing:orange-liqueur}} to each."
+     "step_group": "Build",
+     "instruction": "Put 3 or 4 frozen {{ing:cranberries}} in each glass. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Top up slowly with {{ing:sparkling-wine}}."
+     "step_group": "Build",
+     "instruction": "Add 50 ml of {{ing:cranberry-juice}} and 10 ml of {{ing:orange-liqueur}} to each. About 1 minute.",
+     "about_min": 1,
+     "how": "Measure with the jigger so every glass is the same."
     },
     {
-     "instruction": "Twist a strip of zest from {{ing:orange}} over each glass. Drop it in."
+     "step_group": "Build",
+     "instruction": "Top up each glass slowly with {{ing:sparkling-wine}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Tilt the glass and pour down the side in two goes.",
+     "look_for": "Pink and fizzing, the cranberries lifting on the bubbles. Foam over the rim means you poured too fast."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Twist an orange strip over each glass. Drop it in. About 1 minute.",
+     "about_min": 1,
+     "how": "Hold it skin side down and pinch so the oils spray over the drink.",
+     "look_for": "A fine mist and a strong smell of orange."
     }
    ],
    "swaps": [
@@ -6608,12 +6640,26 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 15,
+   "wait_minutes": 120,
+   "equipment": [
+    "a large heatproof bowl",
+    "a balloon whisk",
+    "a medium saucepan",
+    "a wooden spoon or spatula",
+    "a cooking thermometer if you have one",
+    "a jug for the fridge",
+    "a fine grater"
+   ],
    "method_note": "Cooked gently to 71C, so the eggs are safe for everyone.",
    "ingredients": [
     {
      "ref": "egg-yolk",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "yolks only (keep the whites for meringues)"
     },
     {
      "ref": "sugar-caster",
@@ -6623,12 +6669,14 @@
     {
      "ref": "milk-whole",
      "quantity": 500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured into the pan"
     },
     {
      "ref": "double-cream",
      "quantity": 150,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured into the pan"
     },
     {
      "ref": "nutmeg",
@@ -6648,28 +6696,77 @@
    ],
    "steps": [
     {
-     "instruction": "Whisk {{ing:egg-yolk}} and {{ing:sugar-caster}} in a bowl until pale."
+     "step_group": "Get ready",
+     "instruction": "Separate the eggs. Put {{ing:egg-yolk}} in the large bowl with {{ing:sugar-caster}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Crack each egg over a cup and pass the yolk between the shell halves. Keep the whites in a covered pot in the fridge."
     },
     {
-     "instruction": "Warm {{ing:milk-whole}} and {{ing:double-cream}} in a pan until steaming."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:milk-whole}} and {{ing:double-cream}} into the saucepan. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pour a little onto the yolks, whisking. Then pour it all back into the pan."
+     "step_group": "Get ready",
+     "instruction": "Put out {{ing:vanilla-extract}}, {{ing:nutmeg}} and the grater by the hob. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir on a low heat 6 minutes, until it coats a spoon.",
-     "note": "71C on a thermometer. Do not let it boil, or it scrambles.",
-     "duration_min": 6
+     "step_group": "Make the custard",
+     "instruction": "Whisk the yolks and sugar for 2 minutes, until pale.",
+     "about_min": 2,
+     "how": "Whisk hard by hand, or use an electric whisk on medium.",
+     "look_for": "Thick, pale yellow and leaving a trail when you lift the whisk. Grainy sugar means a little longer."
     },
     {
-     "instruction": "Take off the heat. Stir in {{ing:vanilla-extract}} and half of {{ing:nutmeg}}."
+     "step_group": "Make the custard",
+     "instruction": "On a medium heat, warm the milk and cream for about 4 minutes, until steaming.",
+     "duration_min": 4,
+     "how": "Stir now and then so it does not catch on the bottom.",
+     "look_for": "Steam rising and tiny bubbles at the edge. Do not let it boil."
     },
     {
-     "instruction": "Cool, then chill 2 hours.",
-     "duration_min": 120
+     "step_group": "Make the custard",
+     "instruction": "Pour a ladle of hot milk onto the yolks, whisking all the time. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep whisking as you pour. This warms the yolks gently so they do not scramble.",
+     "look_for": "A smooth, warm mixture with no flecks of cooked egg."
     },
     {
-     "instruction": "Stir in {{ing:spirit-40}} (rum or brandy). Serve with the rest of the nutmeg."
+     "step_group": "Make the custard",
+     "instruction": "Whisk in the rest of the milk, then pour everything back into the pan. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Make the custard",
+     "instruction": "On a low heat, stir for 6 minutes, until it coats the spoon.",
+     "duration_min": 6,
+     "how": "Stir all the time, scraping the bottom and corners of the pan.",
+     "look_for": "Slightly thickened: run a finger across the back of the spoon and the line stays clear. 71C on a thermometer. Lumps mean it is too hot.",
+     "note": "71C on a thermometer. Do not let it boil, or it scrambles."
+    },
+    {
+     "step_group": "Make the custard",
+     "instruction": "Take off the heat. Stir in the vanilla and half the nutmeg. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Pour into the jug. Cool, then chill in the fridge for 2 hours.",
+     "duration_min": 120,
+     "how": "Leave it to cool for 20 minutes, then cover and chill. Press cling film on the surface to stop a skin forming.",
+     "look_for": "Cold right through and a little thicker than when it went in."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir in {{ing:spirit-40}} (rum or brandy). Pour into glasses. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Grate the rest of the nutmeg over each glass. About 1 minute.",
+     "about_min": 1,
+     "look_for": "A light dusting of brown on the pale surface and a warm, spicy smell."
     }
    ],
    "swaps": [
@@ -18486,6 +18583,19 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "wait_minutes": 60,
+   "equipment": [
+    "a large sharp knife and chopping board",
+    "a large jug or punch bowl",
+    "a citrus squeezer",
+    "a ladle or long spoon",
+    "ten glasses",
+    "plenty of ice",
+    "a fine grater"
+   ],
    "method_note": "For a party. Make the base ahead and add the fizz at the last minute.",
    "ingredients": [
     {
@@ -18496,22 +18606,26 @@
     {
      "ref": "pineapple",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into chunks"
     },
     {
      "ref": "orange-juice",
      "quantity": 500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "lime",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "ginger-beer",
      "quantity": 1000,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "nutmeg",
@@ -18526,20 +18640,41 @@
    ],
    "steps": [
     {
-     "instruction": "Peel and chunk {{ing:pineapple}}. Put in a large jug or bowl."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:pineapple}} and cut it into 2 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Cut off the top and base, stand it up and slice down to remove the skin. Quarter it, cut out the hard core, then chop.",
+     "look_for": "Bite-sized chunks with no brown 'eyes' left. Dig any out with the tip of the knife."
     },
     {
-     "instruction": "Add {{ing:spirit-40}} (spiced or dark rum), {{ing:orange-juice}} and the juice of {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "About 90 ml of juice. Pick out any pips."
     },
     {
-     "instruction": "Add {{ing:cinnamon-stick}}. Chill at least 1 hour.",
-     "duration_min": 60
+     "step_group": "The base",
+     "instruction": "Put the pineapple in the bowl. Add {{ing:spirit-40}} (spiced or dark rum), {{ing:orange-juice}} and the lime juice. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add ice. Top up with {{ing:ginger-beer}}."
+     "step_group": "The base",
+     "instruction": "Add {{ing:cinnamon-stick}}. Chill for at least 1 hour.",
+     "duration_min": 60,
+     "how": "Cover and put it in the fridge. You can do this up to a day ahead.",
+     "look_for": "Cold, with the pineapple soaked and smelling of rum and spice."
     },
     {
-     "instruction": "Grate over {{ing:nutmeg}}. Serve."
+     "step_group": "To serve",
+     "instruction": "Add a few handfuls of ice. Top up with {{ing:ginger-beer}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Add the ginger beer at the last minute so it stays fizzy. Stir once gently.",
+     "look_for": "Golden and fizzing, the pineapple bobbing up."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Grate {{ing:nutmeg}} over the top. Ladle into glasses. About 2 minutes.",
+     "about_min": 2
     }
    ],
    "swaps": [
@@ -18562,17 +18697,30 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "equipment": [
+    "six champagne flutes, chilled in the fridge",
+    "a citrus squeezer or juicer",
+    "a sharp knife and chopping board",
+    "a fine sieve",
+    "a small jug",
+    "a measuring jigger"
+   ],
    "method_note": "Freshly squeezed clementine juice is the whole difference.",
    "ingredients": [
     {
      "ref": "clementine",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and juiced"
     },
     {
      "ref": "sparkling-wine",
      "quantity": 750,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "orange-liqueur",
@@ -18582,16 +18730,36 @@
    ],
    "steps": [
     {
-     "instruction": "Squeeze the juice of {{ing:clementine}}. Strain."
+     "step_group": "Get ready",
+     "instruction": "Put six flutes in the fridge. Halve and squeeze {{ing:clementine}}. About 5 minutes.",
+     "about_min": 5,
+     "how": "Chill the flutes at least 15 minutes ahead if you can. Pick out any pips as you squeeze.",
+     "look_for": "Around 250 ml of juice."
     },
     {
-     "instruction": "Stir in {{ing:orange-liqueur}}."
+     "step_group": "Get ready",
+     "instruction": "Strain the juice through the sieve into the small jug. About 1 minute.",
+     "about_min": 1,
+     "how": "Press the pulp gently with a spoon, then throw it away.",
+     "look_for": "Smooth juice with no bits, so it mixes cleanly with the wine."
     },
     {
-     "instruction": "Pour 30 ml into each chilled flute."
+     "step_group": "Mix",
+     "instruction": "Stir {{ing:orange-liqueur}} into the juice. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Top up slowly with {{ing:sparkling-wine}}."
+     "step_group": "To serve",
+     "instruction": "Pour 30 ml of the juice into each chilled flute. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the jigger so every glass gets the same."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up each flute slowly with {{ing:sparkling-wine}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Tilt the glass and pour down the side in two goes, letting the foam settle in between.",
+     "look_for": "Pale orange all the way up with a fine stream of bubbles. Foam over the rim means you poured too fast."
     }
    ],
    "swaps": [
@@ -18826,17 +18994,29 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 0,
+   "equipment": [
+    "four tall glasses",
+    "a sharp knife and chopping board",
+    "the end of a rolling pin or a muddler",
+    "a long spoon",
+    "ice"
+   ],
    "method_note": "Fresh, sharp and festive red.",
    "ingredients": [
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "fresh-mint",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "sugar-caster",
@@ -18851,29 +19031,52 @@
     {
      "ref": "cranberry-juice",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "sparkling-water",
      "quantity": 500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:lime}} into wedges. Divide between four glasses."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lime}} into wedges. Divide them between four glasses. About 2 minutes.",
+     "about_min": 2,
+     "how": "Halve each lime, then cut each half into three wedges."
     },
     {
-     "instruction": "Add {{ing:fresh-mint}}, {{ing:sugar-caster}} and a few {{ing:cranberries}}."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Crush gently with the end of a rolling pin."
+     "step_group": "Build",
+     "instruction": "Share the mint, {{ing:sugar-caster}} and a few of {{ing:cranberries}} between the glasses. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep back a few cranberries to float on top."
     },
     {
-     "instruction": "Fill with ice. Add {{ing:cranberry-juice}}."
+     "step_group": "Build",
+     "instruction": "Crush gently with the end of a rolling pin for 30 seconds per glass.",
+     "about_min": 2,
+     "how": "Press and twist so the lime gives up its juice and the berries split.",
+     "look_for": "Juice pooling, sugar dissolving and a strong smell of mint. Mint pounded black has gone too far."
     },
     {
-     "instruction": "Top up with {{ing:sparkling-water}}. Stir."
+     "step_group": "Build",
+     "instruction": "Fill with ice. Share {{ing:cranberry-juice}} between the glasses. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up with {{ing:sparkling-water}}. Stir once. About 1 minute.",
+     "about_min": 1,
+     "how": "Lift from the bottom with the spoon so the lime and mint spread through.",
+     "look_for": "Bright red, fizzing, with mint all the way up. Drop the last cranberries on top."
     }
    ],
    "swaps": [
@@ -19103,6 +19306,14 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 10,
+   "equipment": [
+    "a medium saucepan",
+    "a balloon whisk",
+    "four mugs"
+   ],
    "method_note": "Oat milk and a pinch of chilli make it rich and warming.",
    "ingredients": [
     {
@@ -19113,7 +19324,8 @@
     {
      "ref": "dark-chocolate-70",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into squares"
     },
     {
      "ref": "cocoa-powder",
@@ -19138,16 +19350,36 @@
    ],
    "steps": [
     {
-     "instruction": "Warm {{ing:oat-milk}} in a pan until steaming."
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:dark-chocolate-70}} into squares. Measure {{ing:cocoa-powder}}, {{ing:cinnamon-ground}} and {{ing:cayenne-pepper}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Check the chocolate label says dairy free: some dark chocolate has milk in it."
     },
     {
-     "instruction": "Whisk in {{ing:cocoa-powder}}, {{ing:cinnamon-ground}} and {{ing:cayenne-pepper}}."
+     "step_group": "Make it",
+     "instruction": "On a medium heat, warm {{ing:oat-milk}} for about 4 minutes, until steaming.",
+     "duration_min": 4,
+     "how": "Stir now and then so it does not catch on the bottom.",
+     "look_for": "Steam rising and tiny bubbles at the edge. Do not let it boil; oat milk can turn thick and gluey."
     },
     {
-     "instruction": "Break in {{ing:dark-chocolate-70}}. Whisk until melted."
+     "step_group": "Make it",
+     "instruction": "Whisk in the cocoa, cinnamon and cayenne for 1 minute.",
+     "duration_min": 1,
+     "how": "Whisk hard so the cocoa does not clump.",
+     "look_for": "An even brown colour with no dry lumps floating."
     },
     {
-     "instruction": "Sweeten with {{ing:maple-syrup}}. Pour into mugs."
+     "step_group": "Make it",
+     "instruction": "Turn to low. Add the chocolate. Whisk for 3 minutes, until melted.",
+     "duration_min": 3,
+     "look_for": "Glossy and smooth, with no specks of chocolate. A gentle warmth at the back of your throat from the cayenne."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Whisk in {{ing:maple-syrup}}. Taste, then pour into mugs. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Sweet enough for you; add a drop more maple if not."
     }
    ],
    "swaps": [
@@ -36393,12 +36625,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 0,
+   "equipment": [
+    "a small bowl or cup",
+    "a teaspoon",
+    "two tall glasses",
+    "ice",
+    "a sharp knife and chopping board",
+    "a measuring jigger"
+   ],
    "method_note": "Light, citrussy and Japanese: perfect with the Asian menus.",
    "ingredients": [
     {
      "ref": "sake",
      "quantity": 120,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "yuzu-juice",
@@ -36413,26 +36657,44 @@
     {
      "ref": "sparkling-water",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "two thin slices"
     }
    ],
    "steps": [
     {
-     "instruction": "Stir {{ing:sugar-caster}} into {{ing:yuzu-juice}} until dissolved."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:sugar-caster}} into {{ing:yuzu-juice}} for 1 minute, until dissolved.",
+     "about_min": 1,
+     "look_for": "Clear juice with no grains of sugar at the bottom."
     },
     {
-     "instruction": "Fill two tall glasses with ice. Add the yuzu."
+     "step_group": "Get ready",
+     "instruction": "Cut two thin slices from {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add 60 ml of {{ing:sake}} to each."
+     "step_group": "Build",
+     "instruction": "Fill two tall glasses with ice. Share the yuzu between them. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Top up with {{ing:sparkling-water}}. Add a slice of {{ing:lime}}."
+     "step_group": "Build",
+     "instruction": "Add 60 ml of {{ing:sake}} to each glass. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up with {{ing:sparkling-water}}. Add a lime slice. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour the water down the side of the glass, then stir once gently from the bottom.",
+     "look_for": "Almost clear, lively with bubbles and a bright citrus smell."
     }
    ],
    "swaps": [
@@ -36560,12 +36822,26 @@
     "gluten_free",
     "dairy_free"
    ],
-   "method_note": "A shrub is a fruit vinegar syrup: sharp, complex and grown-up.",
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 12,
+   "wait_minutes": 60,
+   "equipment": [
+    "a small saucepan",
+    "a wooden spoon",
+    "a measuring jug",
+    "a fine sieve",
+    "a clean bottle or jar with a lid",
+    "six glasses",
+    "ice"
+   ],
+   "method_note": "A shrub is a fruit vinegar syrup: sharp, complex and grown-up. Keeps in the fridge for up to 2 weeks.",
    "ingredients": [
     {
      "ref": "cranberries",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "fresh or frozen"
     },
     {
      "ref": "sugar-caster",
@@ -36580,27 +36856,54 @@
     {
      "ref": "fresh-rosemary",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sprigs, left whole"
     },
     {
      "ref": "sparkling-water",
      "quantity": 1000,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Simmer {{ing:cranberries}}, {{ing:sugar-caster}} and {{ing:fresh-rosemary}} with 100 ml water until burst.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:cranberries}}, {{ing:sugar-caster}} and {{ing:fresh-rosemary}} in the pan. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:white-wine-vinegar}} (cider vinegar is best). Cool. Strain."
+     "step_group": "Get ready",
+     "instruction": "Measure 100 ml water and {{ing:white-wine-vinegar}} (cider vinegar is best). About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Keep in the fridge for up to 2 weeks."
+     "step_group": "The syrup",
+     "instruction": "Add the water. On a medium heat, simmer for 8 minutes, until the berries burst.",
+     "duration_min": 8,
+     "how": "Stir until the sugar dissolves, then let it bubble gently. Press a few berries against the side of the pan.",
+     "look_for": "Most berries split open and the liquid deep red and syrupy. Dark, sticky edges mean the heat is too high.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Pour 40 ml per glass over ice. Top up with {{ing:sparkling-water}}."
+     "step_group": "The syrup",
+     "instruction": "Take off the heat. Stir in the vinegar. Cool for 1 hour.",
+     "duration_min": 60,
+     "how": "Leave it in the pan with the rosemary still in, so the flavour keeps going.",
+     "look_for": "Room temperature, and a sharp, fruity smell with a hint of pine."
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Strain into the bottle, pressing the fruit. Keep in the fridge. About 2 minutes.",
+     "about_min": 2,
+     "how": "Press the berries in the sieve with the back of the spoon, then throw away the pulp and rosemary.",
+     "note": "Keeps in the fridge for up to 2 weeks."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour 40 ml per glass over ice. Top up with {{ing:sparkling-water}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "A clear ruby pink that fizzes. Too sharp? Add a little more water."
     }
    ]
   },
@@ -36617,12 +36920,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 12,
+   "wait_minutes": 60,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a small saucepan with a lid",
+    "a stick blender or jug blender",
+    "a small bowl for the fridge",
+    "six champagne flutes",
+    "a tablespoon"
+   ],
    "method_note": "Softer than a peach bellini, warmly spiced.",
    "ingredients": [
     {
      "ref": "pear",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored and chopped"
     },
     {
      "ref": "sugar-caster",
@@ -36642,22 +36959,55 @@
     {
      "ref": "sparkling-wine",
      "quantity": 750,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Simmer peeled, chopped {{ing:pear}} with {{ing:sugar-caster}}, {{ing:cinnamon-stick}}, {{ing:star-anise}} and 100 ml water 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Peel, core and chop {{ing:pear}} into 2 cm pieces. About 5 minutes.",
+     "about_min": 5,
+     "how": "Quarter each pear, cut out the core, then chop.",
+     "look_for": "Even pieces, so they soften at the same rate."
     },
     {
-     "instruction": "Remove the spices. Blend until smooth. Chill."
+     "step_group": "Get ready",
+     "instruction": "Put the pear, {{ing:sugar-caster}}, {{ing:cinnamon-stick}} and {{ing:star-anise}} in the pan with 100 ml water. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put 2 tbsp purée in each flute."
+     "step_group": "The purée",
+     "instruction": "On a medium-low heat, simmer covered for 10 minutes, until the pear is soft.",
+     "duration_min": 10,
+     "how": "Bring to a gentle bubble, then put the lid on. Stir once or twice.",
+     "look_for": "Pear soft enough to crush with a spoon and the kitchen smelling of spice. Catching on the bottom? Add a splash of water.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Top up slowly with {{ing:sparkling-wine}}, stirring once."
+     "step_group": "The purée",
+     "instruction": "Take out the cinnamon and star anise. Blend until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Let it cool for a few minutes first. Blend in the pan with a stick blender.",
+     "look_for": "Completely smooth, like thick apple sauce, with no lumps."
+    },
+    {
+     "step_group": "The purée",
+     "instruction": "Chill the purée in the fridge for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Cold right through. Warm purée makes the wine foam over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Put 2 tbsp of the purée in each flute. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up slowly with {{ing:sparkling-wine}}, stirring once. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour a little, let the foam settle, then pour the rest. Stir once from the bottom.",
+     "look_for": "Pale gold and cloudy all the way up. Foam over the rim means you poured too fast."
     }
    ],
    "swaps": [
@@ -37308,6 +37658,19 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 12,
+   "equipment": [
+    "an espresso maker, cafetière or moka pot",
+    "a small heatproof jug",
+    "a teaspoon",
+    "a cocktail shaker",
+    "a small strainer",
+    "two martini or coupe glasses, chilled",
+    "ice",
+    "a measuring jigger"
+   ],
    "method_note": "The festive twist on the modern classic.",
    "ingredients": [
     {
@@ -37338,13 +37701,47 @@
    ],
    "steps": [
     {
-     "instruction": "Make 60 ml espresso from {{ing:coffee-ground}}. Stir in {{ing:dulce-de-leche}} and {{ing:salt}}. Cool."
+     "step_group": "Get ready",
+     "instruction": "Put two glasses in the freezer. Measure {{ing:coffee-ground}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Shake with {{ing:spirit-40}} (vodka), {{ing:orange-liqueur}} (coffee liqueur) and ice for 20 seconds."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:dulce-de-leche}} and {{ing:salt}} into the small jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Strain into two chilled glasses."
+     "step_group": "The coffee",
+     "instruction": "Make 60 ml of strong espresso with the coffee. About 3 minutes.",
+     "about_min": 3,
+     "how": "In a cafetière, use only 60 ml of freshly boiled water and leave it 4 minutes before plunging.",
+     "look_for": "Very dark and strong, with a little crema on top."
+    },
+    {
+     "step_group": "The coffee",
+     "instruction": "Pour the hot coffee into the jug. Stir for 1 minute, until the caramel melts.",
+     "about_min": 1,
+     "look_for": "Smooth, glossy brown with no streaks of caramel left."
+    },
+    {
+     "step_group": "The coffee",
+     "instruction": "Cool in the fridge for 10 minutes.",
+     "duration_min": 10,
+     "how": "Hot coffee melts the ice too fast and makes the drink watery.",
+     "look_for": "Cool to the touch on the outside of the jug."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Shake the coffee, {{ing:spirit-40}} (vodka) and {{ing:orange-liqueur}} (coffee liqueur) with ice for 20 seconds.",
+     "about_min": 1,
+     "how": "Fill the shaker two-thirds with ice. Shake hard; it is the shaking that makes the foam.",
+     "look_for": "The shaker frosted and painfully cold. You should hear the ice breaking up."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Strain into the chilled glasses. About 1 minute.",
+     "about_min": 1,
+     "look_for": "A thick, pale foam on top of a dark drink. A thin foam means it needed a harder shake."
     }
    ],
    "swaps": [
@@ -39143,6 +39540,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 0,
+   "equipment": [
+    "a jug or mixing glass",
+    "a long spoon",
+    "a small strainer",
+    "two short tumblers",
+    "ice",
+    "a sharp knife and chopping board",
+    "a measuring jigger"
+   ],
    "method_note": "Bitter, sweet and strong, brightened with fresh clementine.",
    "ingredients": [
     {
@@ -39163,21 +39572,34 @@
     {
      "ref": "clementine",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "two thin slices"
     }
    ],
    "steps": [
     {
-     "instruction": "Fill a jug with ice."
+     "step_group": "Get ready",
+     "instruction": "Fill the jug and two tumblers with ice. Cut two thin slices from {{ing:clementine}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Slice across the middle of the fruit for neat round wheels."
     },
     {
-     "instruction": "Add {{ing:spirit-40}} (gin), {{ing:vermouth}} (sweet, red) and {{ing:bitter-aperitivo}}."
+     "step_group": "Mix",
+     "instruction": "Add {{ing:spirit-40}} (gin), {{ing:vermouth}} (sweet, red) and {{ing:bitter-aperitivo}} to the jug. About 1 minute.",
+     "about_min": 1,
+     "how": "Measure each with the jigger: equal parts is what makes a negroni."
     },
     {
-     "instruction": "Stir 30 seconds, until very cold."
+     "step_group": "Mix",
+     "instruction": "Stir for 30 seconds, until very cold.",
+     "about_min": 1,
+     "how": "Stir smoothly round the edge of the jug; do not shake.",
+     "look_for": "The outside of the jug frosty and the drink a shade paler from the melted ice."
     },
     {
-     "instruction": "Strain over fresh ice. Add a slice of {{ing:clementine}}."
+     "step_group": "To serve",
+     "instruction": "Strain over the fresh ice. Add a clementine slice to each glass. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -39849,6 +40271,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 0,
+   "equipment": [
+    "a cocktail shaker",
+    "a sharp knife and chopping board",
+    "a citrus squeezer",
+    "a saucer",
+    "two short glasses",
+    "ice",
+    "a measuring jigger"
+   ],
    "method_note": "Tart, salty-rimmed and jewel red.",
    "ingredients": [
     {
@@ -39864,12 +40298,14 @@
     {
      "ref": "pomegranate-juice",
      "quantity": 80,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "one wedge cut, the rest juiced"
     },
     {
      "ref": "salt",
@@ -39879,13 +40315,35 @@
    ],
    "steps": [
     {
-     "instruction": "Rub a lime wedge round two glass rims. Dip in {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Cut a wedge from {{ing:lime}}. Juice the rest. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "About 40 ml of juice. Pick out any pips."
     },
     {
-     "instruction": "Shake {{ing:spirit-40}} (tequila), {{ing:orange-liqueur}}, {{ing:pomegranate-juice}} and the juice of {{ing:lime}} with ice."
+     "step_group": "Get ready",
+     "instruction": "Spread {{ing:salt}} on the saucer. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Strain over fresh ice."
+     "step_group": "Rim the glasses",
+     "instruction": "Rub the lime wedge round two glass rims. Dip each rim in the salt. About 1 minute.",
+     "about_min": 1,
+     "how": "Wet only the outside edge, then roll the rim through the salt at an angle.",
+     "look_for": "A neat band of salt round the outside. Salt inside the glass ends up in the drink."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Shake {{ing:spirit-40}} (tequila), {{ing:orange-liqueur}}, {{ing:pomegranate-juice}} and the lime juice with ice for 15 seconds.",
+     "about_min": 1,
+     "how": "Fill the shaker two-thirds with ice. Hold the lid on firmly and shake hard.",
+     "look_for": "The shaker painfully cold to hold and frosted on the outside."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fill the glasses with fresh ice. Strain the drink over. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Jewel red under the white salt rim."
     }
    ]
   },
@@ -40151,28 +40609,56 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "equipment": [
+    "six champagne flutes",
+    "a citrus squeezer or juicer",
+    "a sharp knife and chopping board",
+    "a fine sieve",
+    "a small jug"
+   ],
    "method_note": "For Christmas morning: fresh juice and fizz.",
    "ingredients": [
     {
      "ref": "clementine",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and juiced"
     },
     {
      "ref": "sparkling-wine",
      "quantity": 750,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Squeeze {{ing:clementine}}. Strain the juice."
+     "step_group": "Get ready",
+     "instruction": "Halve and squeeze {{ing:clementine}}. About 5 minutes.",
+     "about_min": 5,
+     "how": "Press each half on the squeezer and twist. Pick out any pips.",
+     "look_for": "Around 250 ml of sweet, bright juice."
     },
     {
-     "instruction": "Fill flutes a third full with juice."
+     "step_group": "Get ready",
+     "instruction": "Strain the juice through the sieve into the small jug. About 1 minute.",
+     "about_min": 1,
+     "how": "Press the pulp gently with a spoon, then throw it away."
     },
     {
-     "instruction": "Top with {{ing:sparkling-wine}}."
+     "step_group": "To serve",
+     "instruction": "Fill each flute a third full with clementine juice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up slowly with {{ing:sparkling-wine}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Tilt the glass and pour down the side in two goes. There is no need to stir; the fizz mixes it.",
+     "look_for": "A soft orange colour all the way up. Foam over the rim means you poured too fast."
     }
    ]
   },
@@ -40189,12 +40675,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 10,
+   "wait_minutes": 60,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a small saucepan",
+    "a stick blender or jug blender",
+    "a small bowl for the fridge",
+    "six champagne flutes",
+    "a tablespoon"
+   ],
    "method_note": "Soft pear purée topped up with sparkling wine.",
    "ingredients": [
     {
      "ref": "pear",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored and chopped"
     },
     {
      "ref": "sugar-caster",
@@ -40209,24 +40709,56 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "sparkling-wine",
      "quantity": 750,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Simmer peeled, chopped {{ing:pear}} with {{ing:sugar-caster}}, {{ing:cinnamon-ground}} and a splash of water 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel, core and chop {{ing:pear}} into 2 cm pieces. About 5 minutes.",
+     "about_min": 5,
+     "how": "Quarter each pear, cut out the core, then chop.",
+     "look_for": "Even pieces, so they soften together."
     },
     {
-     "instruction": "Blend smooth with a squeeze of {{ing:lemon}}. Chill."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. Measure {{ing:sugar-caster}} and {{ing:cinnamon-ground}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put 2 tbsp purée in each flute. Top with {{ing:sparkling-wine}}."
+     "step_group": "The purée",
+     "instruction": "On a medium-low heat, simmer the pear, sugar, cinnamon and a splash of water for 8 minutes.",
+     "duration_min": 8,
+     "how": "About 3 tbsp water is enough. Stir now and then.",
+     "look_for": "Pear soft enough to crush with a spoon. Catching on the bottom? Add another splash of water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The purée",
+     "instruction": "Add a squeeze of lemon. Blend until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Let it cool for a few minutes first. Blend in the pan with a stick blender.",
+     "look_for": "Completely smooth and pale, with no lumps."
+    },
+    {
+     "step_group": "The purée",
+     "instruction": "Chill the purée in the fridge for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Cold right through. Warm purée makes the wine foam over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Put 2 tbsp of the purée in each flute. Top up with {{ing:sparkling-wine}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour slowly in two goes, letting the foam settle in between.",
+     "look_for": "Pale gold and gently cloudy. Foam over the rim means you poured too fast."
     }
    ]
   },
@@ -40401,6 +40933,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 0,
+   "equipment": [
+    "a cocktail shaker",
+    "a sharp knife and chopping board",
+    "a small strainer",
+    "two glasses",
+    "crushed ice",
+    "straws, if you like"
+   ],
    "method_note": "A Victorian favourite: sherry on crushed ice with fruit.",
    "ingredients": [
     {
@@ -40416,7 +40959,8 @@
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "three thin slices"
     },
     {
      "ref": "raspberries",
@@ -40426,13 +40970,28 @@
    ],
    "steps": [
     {
-     "instruction": "Shake {{ing:sherry}} and {{ing:sugar-caster}} with two slices of {{ing:orange}} and ice."
+     "step_group": "Get ready",
+     "instruction": "Cut three thin slices from {{ing:orange}}. Fill two glasses with crushed ice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Slice across the fruit for round wheels. Keep one slice for the top."
     },
     {
-     "instruction": "Strain over crushed ice."
+     "step_group": "Mix",
+     "instruction": "Shake {{ing:sherry}}, {{ing:sugar-caster}} and two orange slices with ice for 15 seconds.",
+     "about_min": 1,
+     "how": "Fill the shaker two-thirds with ice and shake hard to bruise the orange into the sherry.",
+     "look_for": "The shaker frosted, and the sugar fully dissolved."
     },
     {
-     "instruction": "Top with {{ing:raspberries}} and a slice of orange."
+     "step_group": "Mix",
+     "instruction": "Strain over the crushed ice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top with {{ing:raspberries}} and the last orange slice. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Amber sherry with bright red berries sitting on the ice."
     }
    ]
   },
@@ -40449,6 +41008,15 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 2,
+   "cook_minutes": 0,
+   "equipment": [
+    "two tall glasses",
+    "ice",
+    "a sharp knife and chopping board",
+    "a measuring jigger"
+   ],
    "method_note": "Lower in alcohol and very refreshing.",
    "ingredients": [
     {
@@ -40459,23 +41027,35 @@
     {
      "ref": "tonic-water",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "two round slices"
     }
    ],
    "steps": [
     {
-     "instruction": "Fill two glasses with ice."
+     "step_group": "Get ready",
+     "instruction": "Fill two glasses with ice. Cut two slices from {{ing:orange}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Slice across the middle of the fruit for round wheels."
     },
     {
-     "instruction": "Add {{ing:vermouth}}. Top with {{ing:tonic-water}}."
+     "step_group": "Build",
+     "instruction": "Share {{ing:vermouth}} between the glasses. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the jigger: 50 ml each."
     },
     {
-     "instruction": "Add a slice of {{ing:orange}}."
+     "step_group": "Build",
+     "instruction": "Top up with {{ing:tonic-water}}. Add an orange slice to each. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour the tonic down the side of the glass to keep the fizz. Tuck the orange in among the ice.",
+     "look_for": "Amber or pale gold, fizzing, with a bright orange smell."
     }
    ]
   },
@@ -40665,17 +41245,30 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 14,
+   "wait_minutes": 60,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a small saucepan",
+    "a stick blender or jug blender",
+    "a sieve and a jug",
+    "four glasses"
+   ],
    "method_note": "Soft and festive, with a gentle fizz.",
    "ingredients": [
     {
      "ref": "pear",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and chopped"
     },
     {
      "ref": "apple-juice",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "cinnamon-stick",
@@ -40685,24 +41278,60 @@
     {
      "ref": "ginger-ale",
      "quantity": 400,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Simmer chopped {{ing:pear}} in {{ing:apple-juice}} with {{ing:cinnamon-stick}} 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Core and chop {{ing:pear}} into 2 cm pieces. About 4 minutes.",
+     "about_min": 4,
+     "how": "Quarter each pear and cut out the core. No need to peel; the sieve catches the skin."
     },
     {
-     "instruction": "Blend. Sieve. Chill."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fill glasses halfway. Top with {{ing:ginger-ale}}. Add a squeeze of {{ing:lemon}}."
+     "step_group": "The base",
+     "instruction": "Put the pear, {{ing:apple-juice}} and {{ing:cinnamon-stick}} in the pan. On a medium-low heat, simmer for 10 minutes.",
+     "duration_min": 10,
+     "how": "Bring to a gentle bubble and stir once or twice.",
+     "look_for": "Pear soft enough to crush with a spoon and a warm, spicy smell.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Take out the cinnamon. Blend, then push through the sieve. About 4 minutes.",
+     "about_min": 4,
+     "how": "Blend in the pan with a stick blender, then press through the sieve into the jug with a spoon.",
+     "look_for": "A smooth, pourable purée. Throw away the skins left in the sieve."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Chill in the fridge for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Cold right through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fill glasses halfway with the pear. Top up with {{ing:ginger-ale}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour the ginger ale slowly down the side of the glass.",
+     "look_for": "Cloudy gold with a gentle fizz."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze a lemon wedge into each glass. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -40821,38 +41450,80 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "equipment": [
+    "a large jug",
+    "a citrus squeezer or juicer",
+    "a sharp knife and chopping board",
+    "a long spoon",
+    "four tall glasses",
+    "ice"
+   ],
    "method_note": "Fresh juice, a herbal note, lots of bubbles.",
    "ingredients": [
     {
      "ref": "clementine",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and juiced"
     },
     {
      "ref": "fresh-thyme",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sprigs, left whole"
     },
     {
      "ref": "sparkling-water",
      "quantity": 500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Squeeze {{ing:clementine}}."
+     "step_group": "Get ready",
+     "instruction": "Halve and squeeze {{ing:clementine}} into a small bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Press each half on the squeezer and twist. Pick out any pips.",
+     "look_for": "Around 250 ml of bright orange juice with a little pulp. Bits of white pith in it make it bitter."
     },
     {
-     "instruction": "Bruise {{ing:fresh-thyme}} in a jug. Add the juice and ice."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lime}} into wedges. Fill four glasses with ice. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Top with {{ing:sparkling-water}}. Add a squeeze of {{ing:lime}}."
+     "step_group": "Mix",
+     "instruction": "Bruise {{ing:fresh-thyme}} in the jug with the back of a spoon. About 1 minute.",
+     "about_min": 1,
+     "how": "Press the sprigs against the bottom of the jug a few times without shredding them.",
+     "look_for": "A clear herby smell as soon as you lean over the jug."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Pour the clementine juice into the jug with a handful of ice. Stir. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up with {{ing:sparkling-water}}. Stir once, then pour over the ice. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour the water down the side of the jug so the bubbles last. One gentle stir is enough.",
+     "look_for": "A pale orange drink, still fizzing."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze a lime wedge into each glass and drop it in. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -40869,17 +41540,30 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "equipment": [
+    "a large jug",
+    "a muddler or the end of a rolling pin",
+    "a sharp knife and chopping board",
+    "a long spoon",
+    "four tall glasses",
+    "crushed ice"
+   ],
    "method_note": "Muddled mint and lime, with tart cranberry.",
    "ingredients": [
     {
      "ref": "fresh-mint",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "lime",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "sugar-caster",
@@ -40889,28 +41573,52 @@
     {
      "ref": "cranberry-juice",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "sparkling-water",
      "quantity": 400,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "cranberries",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "frozen or fresh"
     }
    ],
    "steps": [
     {
-     "instruction": "Muddle {{ing:fresh-mint}}, wedges of {{ing:lime}} and {{ing:sugar-caster}} in a jug."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. Cut {{ing:lime}} into wedges. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut each lime in half, then each half into three wedges. Throw away the mint stalks."
     },
     {
-     "instruction": "Add crushed ice and {{ing:cranberry-juice}}."
+     "step_group": "Mix",
+     "instruction": "Muddle the mint, lime and {{ing:sugar-caster}} in the jug for 1 minute.",
+     "about_min": 1,
+     "how": "Press and twist with the muddler to squeeze the lime and bruise the mint. Do not grind the mint to a paste.",
+     "look_for": "Lime juice pooling, sugar starting to dissolve and a strong mint smell. Black, shredded mint has been pressed too hard."
     },
     {
-     "instruction": "Top with {{ing:sparkling-water}}. Drop in {{ing:cranberries}}."
+     "step_group": "Mix",
+     "instruction": "Add a few handfuls of crushed ice and {{ing:cranberry-juice}}. Stir. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up with {{ing:sparkling-water}}. Drop in {{ing:cranberries}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour the water down the side of the jug, then stir once gently.",
+     "look_for": "Deep pink with green flecks of mint and berries bobbing at the top."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour into four glasses. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -41149,6 +41857,16 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 8,
+   "equipment": [
+    "a medium saucepan",
+    "a balloon whisk",
+    "a sharp knife and chopping board",
+    "a small bowl for whipping the cream",
+    "two mugs"
+   ],
    "method_note": "Rich, sweet and salty. Top with cream for a treat.",
    "ingredients": [
     {
@@ -41159,7 +41877,8 @@
     {
      "ref": "dark-chocolate",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "dulce-de-leche",
@@ -41174,18 +41893,47 @@
     {
      "ref": "double-cream",
      "quantity": 60,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat {{ing:milk-whole}} until steaming."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:dark-chocolate}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Small, even shards, so they melt fast."
     },
     {
-     "instruction": "Whisk in chopped {{ing:dark-chocolate}}, {{ing:dulce-de-leche}} and {{ing:salt}} until smooth."
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:dulce-de-leche}} and {{ing:salt}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pour into mugs. Whip {{ing:double-cream}} and spoon on top."
+     "step_group": "Get ready",
+     "instruction": "Whip {{ing:double-cream}} in the small bowl to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Whisk by hand until it holds a soft shape. Keep it in the fridge until you serve.",
+     "look_for": "Soft peaks that flop over at the tip. Grainy cream has gone too far."
+    },
+    {
+     "step_group": "Make it",
+     "instruction": "On a medium heat, warm {{ing:milk-whole}} for about 4 minutes, until steaming.",
+     "duration_min": 4,
+     "how": "Stir now and then so it does not catch.",
+     "look_for": "Steam rising and tiny bubbles round the edge. Do not let it boil over."
+    },
+    {
+     "step_group": "Make it",
+     "instruction": "Turn to low. Whisk in the chocolate, caramel and salt for 2 minutes, until smooth.",
+     "duration_min": 2,
+     "how": "Whisk steadily until no flecks of chocolate are left.",
+     "look_for": "Glossy, dark and smooth, with no specks. Taste: it should be sweet with a clear edge of salt."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour into mugs. Spoon the whipped cream on top. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -41306,6 +42054,14 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 2,
+   "cook_minutes": 6,
+   "equipment": [
+    "a small saucepan",
+    "a small whisk",
+    "two mugs"
+   ],
    "method_note": "Golden, gently spiced and warming.",
    "ingredients": [
     {
@@ -41341,13 +42097,31 @@
    ],
    "steps": [
     {
-     "instruction": "Whisk {{ing:oat-milk}} with {{ing:turmeric-ground}}, {{ing:ginger-ground}}, {{ing:cinnamon-ground}} and {{ing:black-pepper-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:turmeric-ground}}, {{ing:ginger-ground}}, {{ing:cinnamon-ground}} and {{ing:black-pepper-ground}} into the pan. About 1 minute.",
+     "about_min": 1,
+     "note": "Turmeric stains: wipe up any spills straight away."
     },
     {
-     "instruction": "Heat until steaming, whisking."
+     "step_group": "Make it",
+     "instruction": "Whisk in {{ing:oat-milk}} a little at a time. About 1 minute.",
+     "about_min": 1,
+     "how": "Start with a splash to make a paste, then whisk in the rest. This stops the spices clumping.",
+     "look_for": "An even yellow with no lumps of spice."
     },
     {
-     "instruction": "Sweeten with {{ing:maple-syrup}}."
+     "step_group": "Make it",
+     "instruction": "On a medium heat, warm for about 4 minutes, whisking, until steaming.",
+     "duration_min": 4,
+     "how": "Whisk often so the spices stay mixed and the milk does not catch.",
+     "look_for": "Steam rising and a little froth on top. Do not let it boil; oat milk turns gluey."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Whisk in {{ing:maple-syrup}}. Pour into mugs. About 1 minute.",
+     "about_min": 1,
+     "how": "Whisk hard for a few seconds before pouring for a frothy top.",
+     "look_for": "Bright golden, smooth, and smelling warmly of ginger."
     }
    ]
   },
@@ -41362,17 +42136,30 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "equipment": [
+    "a large jug",
+    "a citrus squeezer",
+    "a long spoon",
+    "a sharp knife and chopping board",
+    "four tall glasses",
+    "ice"
+   ],
    "method_note": "Savoury and peppery: Boxing Day brunch in a glass.",
    "ingredients": [
     {
      "ref": "passata",
      "quantity": 600,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chilled"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "worcestershire-sauce",
@@ -41387,7 +42174,8 @@
     {
      "ref": "celery-stick",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, leaves kept on"
     },
     {
      "ref": "black-pepper-ground",
@@ -41402,13 +42190,29 @@
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:passata}}, {{ing:lemon}} juice, {{ing:worcestershire-sauce}} and {{ing:horseradish-sauce}}."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Trim {{ing:celery-stick}} to fit the glasses. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut the root end off each celery stick and keep the leafy tops."
     },
     {
-     "instruction": "Season with {{ing:black-pepper-ground}}, {{ing:cayenne-pepper}} and salt."
+     "step_group": "Mix",
+     "instruction": "Stir {{ing:passata}}, the lemon juice, {{ing:worcestershire-sauce}} and {{ing:horseradish-sauce}} in the jug. About 1 minute.",
+     "about_min": 1,
+     "note": "Worcestershire sauce contains anchovies, so this is not vegetarian."
     },
     {
-     "instruction": "Pour over ice. Add a stick of {{ing:celery-stick}} to each."
+     "step_group": "Mix",
+     "instruction": "Season with {{ing:black-pepper-ground}}, {{ing:cayenne-pepper}} and a pinch of salt. Taste. About 2 minutes.",
+     "about_min": 2,
+     "how": "Add the cayenne a little at a time and taste as you go.",
+     "look_for": "Savoury, sharp and peppery, with a warm kick at the end. Too thick? Stir in a splash of cold water.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fill four glasses with ice. Pour over the mix. Add a celery stick to each. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -41892,22 +42696,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "equipment": [
+    "a large sharp knife and chopping board",
+    "a jug blender",
+    "a citrus squeezer",
+    "two tall glasses",
+    "ice"
+   ],
    "method_note": "Creamy coconut and pineapple, blended with ice.",
    "ingredients": [
     {
      "ref": "pineapple",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored and chopped, two wedges kept back"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 150,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sugar-caster",
@@ -41917,13 +42734,30 @@
    ],
    "steps": [
     {
-     "instruction": "Peel and chop {{ing:pineapple}}, keeping back two wedges."
+     "step_group": "Get ready",
+     "instruction": "Peel and chop {{ing:pineapple}}. Keep back two wedges. About 5 minutes.",
+     "about_min": 5,
+     "how": "Slice off the skin from top to bottom, cut out the hard core, then chop into chunks. Dig out any brown 'eyes'.",
+     "look_for": "Juicy yellow chunks with no skin or core."
     },
     {
-     "instruction": "Blend with {{ing:coconut-milk-tinned}}, {{ing:sugar-caster}}, the juice of {{ing:lime}} and a handful of ice."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. Shake the tin of {{ing:coconut-milk-tinned}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Shake the tin hard before opening so the cream and water mix."
     },
     {
-     "instruction": "Pour into glasses. Add a pineapple wedge to each."
+     "step_group": "Blend",
+     "instruction": "Blend the pineapple chunks, coconut milk, {{ing:sugar-caster}}, lime juice and a handful of ice for 1 minute.",
+     "about_min": 1,
+     "how": "Start on low, then turn to high.",
+     "look_for": "Thick, smooth and pale, like a milkshake, with no lumps of ice. Too thick to pour? Add a splash of cold water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour into two glasses. Add a pineapple wedge to each rim. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut a small slit in each wedge so it sits on the glass."
     }
    ]
   },
