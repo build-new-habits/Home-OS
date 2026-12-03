@@ -1,4 +1,8 @@
-// Tests/upkeepFlow.mjs — 1 Dec 2026 v2
+// Tests/upkeepFlow.mjs — 3 Dec 2026 v3
+// v3: the clock is fixed at Monday 7 Dec 2026, 09:00. Since the Week page
+// opens on this week (1 Dec), from Thursday on Monday is already past and
+// "Make Monday lighter" has nothing to move, so the gate failed Thu–Sun and
+// passed Mon–Wed. Every check is unchanged; only the day it runs on is fixed.
 // v2: how often (ranges, set days, Undo), Change on pet jobs, Jobs you’ve stopped.
 // Gate 22. Phase 46: Upkeep, walked end to end through the real views in
 // jsdom, the way it's used on a phone, before migration 032 has run:
@@ -11,6 +15,17 @@ import { JSDOM } from 'jsdom';
 import path from 'node:path';
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
+
+// v3: a fixed Monday, so the result does not depend on the day the gate runs.
+{
+  const RealDate = Date;
+  const FIXED = new RealDate(2026, 11, 7, 9, 0, 0).getTime();
+  class FixedDate extends RealDate {
+    constructor(...a) { if (a.length === 0) super(FIXED); else super(...a); }
+    static now() { return FIXED; }
+  }
+  globalThis.Date = FixedDate;
+}
 
 const REPO = process.env.GATE_REPO || process.cwd();
 const failures = [];
