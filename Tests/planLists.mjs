@@ -496,6 +496,26 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   check('focus stays on the day tapped', document.activeElement && document.activeElement.dataset.iso === $$('.plan-home-daybtn')[1].dataset.iso);
   check('Lists is one row', $$('.plan-home-lists a').length === 1 && $('.plan-home-lists a').getAttribute('href') === '#/plan-lists');
   check('one primary action', $$('.action-bar button, .action-bar a').length === 1);
+  // 3 Dec 2026: Later moves the seven days on a week; Earlier comes back.
+  const laterBtn = $$('.plan-home-weekbtn').find((b) => /Later/.test(b.textContent));
+  check('Later is there on this week, Earlier is not', !!laterBtn && $$('.plan-home-weekbtn').find((b) => /Earlier/.test(b.textContent)).hidden === true);
+  const firstBefore = $$('.plan-home-daybtn')[0].dataset.iso;
+  laterBtn.click();
+  await settle(200);
+  const firstAfter = $$('.plan-home-daybtn')[0].dataset.iso;
+  check('Later shows the seven days after', Math.round((Date.parse(firstAfter) - Date.parse(firstBefore)) / 86400000) === 7 && !$$('.plan-home-daybtn')[0].hasAttribute('aria-current'));
+  $$('.plan-home-weekbtn').find((b) => /Earlier/.test(b.textContent)).click();
+  await settle(200);
+  check('Earlier comes back to this week', $$('.plan-home-daybtn')[0].dataset.iso === firstBefore);
+  check('a week is counted from today', H.weekOffsetFor('2026-12-10', '2026-12-03') === 1 && H.weekOffsetFor('2026-12-09', '2026-12-03') === 0 && H.weekOffsetFor('2026-12-01', '2026-12-03') === 0);
+  check('the range reads plainly', H.rangeWords([{ iso: '2026-12-29' }, { iso: '2027-01-04' }]) === '29 December to 4 January');
+  // Sides: chips with sea bass, no recipe needed.
+  const fish = { slot: 'dinner', meals: { name: 'Sea bass', method_note: null } };
+  const chips = { slot: 'dinner', meals: { name: 'Chips', method_note: (await imp('js/data/mealIdeas.js')).IDEA_NOTE } };
+  const ms = H.mainsAndSides([chips, fish]);
+  check('the recipe leads, the idea goes with it', ms.mains[0] === fish && ms.sides[0] === chips);
+  check('all ideas: the first leads', H.mainsAndSides([chips]).mains[0] === chips && H.mainsAndSides([chips]).sides.length === 0);
+  check('sides from taps and words, no repeats', JSON.stringify(H.sideNames('peas, chips,  gravy', ['Chips'])) === '["Chips","Peas","Gravy"]');
   const withMeal = $$('.plan-home-daybtn').findIndex((b) => !/nothing planned/.test(b.getAttribute('aria-label')));
   if (withMeal >= 0) {
     $$('.plan-home-daybtn')[withMeal].click();

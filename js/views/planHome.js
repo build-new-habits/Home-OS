@@ -1,4 +1,8 @@
-// js/views/planHome.js — 30 Nov 2026 v2
+// js/views/planHome.js — 3 Dec 2026 v3
+// v3 (Graeme, 3 Dec 2026: "It won't move to weeks ahead" and "I can't add side
+// dishes, something simple like chips"): Earlier and Later move the seven
+// days a week at a time (Hearth beyond this week); any planned meal takes
+// sides from a tap or a word, shown under it as "with".
 // v2 (quality review, wave 3): Fill the open dinners opens here as a sheet
 // (components/fillSheet.js), and on Hearth the chosen day shows its
 // nutrition as one quiet strip, so nothing sends you off to the grid.
@@ -31,7 +35,7 @@
 // The full seven days with the pool (views/planDays.js) and the grid
 // (views/kitchenPlan.js) stay, from the ••• menu.
 
-import { el } from '../lib/dom.js';
+import { el, field } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
@@ -42,17 +46,17 @@ import { portionsControl } from '../components/portionsControl.js';
 import { prepList } from '../components/prepList.js';
 import { showHearthCard } from '../components/hearthCard.js';
 import { loadHearth, isHearth, FREE_LIMITS } from '../data/hearth.js';
-import { listPlan, addPlanEntry, isLeftover, leftoversReady } from '../data/mealPlan.js';
+import { listPlan, addPlanEntry, removePlanEntry, isLeftover, leftoversReady } from '../data/mealPlan.js';
 import { getHousehold } from '../data/household.js';
 import {
   loadLists, readListsNow, poolOf, placeItems, moveEntries, backToPool, longDay, shortDay,
-  SLOTS, isCooked, cookedNote, countedLists
+  SLOTS, isCooked, cookedNote, countedLists, addDays
 } from '../data/planLists.js';
 import { loadPrepJobs } from '../data/prepJobs.js';
 import { buildWeekIntoList } from '../data/planShopping.js';
 import { requestListSync } from '../data/listSync.js';
 import { isGoingOut } from '../data/goingOut.js';
-import { isIdea } from '../data/mealIdeas.js';
+import { isIdea, sideIdea } from '../data/mealIdeas.js';
 import { readDraft, writeDraft, clearDraft } from '../lib/planDraft.js';
 import { navigate } from '../router.js';
 import { daysFrom, entriesOn, entryWords, swapMoves } from './planDays.js';
@@ -65,6 +69,34 @@ import { listDrinks, drinkNutritionItems } from '../data/drinks.js';
 const SLOT_WORDS = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack' };
 const HEARTH_SLOTS = ['breakfast', 'lunch', 'dinner'];
 const FREE_SLOTS = ['dinner'];
+const MAX_WEEKS_AHEAD = 52;
+const WEEK_KEY = 'home-os-plan-home-week';
+// Quick sides: tap one or write your own. Each is a plain idea, no recipe.
+export const QUICK_SIDES = ['Chips', 'New potatoes', 'Mash', 'Rice', 'Peas', 'Green veg', 'Salad', 'Bread', 'Garlic bread', 'Coleslaw'];
+
+/**
+ * A slot's planned things, split into what leads and what goes with it.
+ * The first real recipe leads; ideas (no recipe) beside it are sides.
+ * When everything is an idea, the first one leads. Pure.
+ */
+export function mainsAndSides(here = []) {
+  if (!here.length) return { mains: [], sides: [] };
+  const real = here.filter((e) => !isIdea(e.meals) && !isGoingOut(e.meals));
+  if (!real.length) return { mains: [here[0]], sides: here.slice(1) };
+  return { mains: real, sides: here.filter((e) => !real.includes(e)) };
+}
+
+/** "Chips, peas" → ['Chips', 'Peas'], no repeats, at most 8. Pure. */
+export function sideNames(text = '', picked = []) {
+  const typed = String(text || '').split(/[,\n]+/).map((t) => t.trim()).filter(Boolean)
+    .map((t) => t.charAt(0).toUpperCase() + t.slice(1));
+  const out = [];
+  for (const n of [...picked, ...typed]) {
+    const name = n.slice(0, 60);
+    if (!out.some((o) => o.toLowerCase() === name.toLowerCase())) out.push(name);
+  }
+  return out.slice(0, 8);
+}
 
 function todayIso(now = new Date()) {
   const p = (n) => String(n).padStart(2, '0');
@@ -99,11 +131,37 @@ export function openDinners(days = [], entries = []) {
   return days.filter((d) => !entriesOn(entries, d).some((e) => e.slot === 'dinner'));
 }
 
+/** How many weeks on from this one a day is (0 for the next seven days). Pure. */
+export function weekOffsetFor(iso, today) {
+  const a = Date.parse(`${today}T12:00:00Z`);
+  const b = Date.parse(`${iso}T12:00:00Z`);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || b < a) return 0;
+  return Math.min(MAX_WEEKS_AHEAD, Math.floor(Math.round((b - a) / 86400000) / 7));
+}
+
+/** "3 to 9 December", "29 December to 4 January". Pure. */
+export function rangeWords(days = []) {
+  if (!days.length) return '';
+  const f = (iso, month) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-GB', month ? { day: 'numeric', month: 'long' } : { day: 'numeric' });
+  const a = days[0].iso;
+  const b = days[days.length - 1].iso;
+  return `${f(a, a.slice(5, 7) !== b.slice(5, 7))} to ${f(b, true)}`;
+}
+
+function readWeek() {
+  try { return Math.max(0, Math.min(MAX_WEEKS_AHEAD, Number(globalThis.sessionStorage.getItem(WEEK_KEY)) || 0)); } catch { return 0; }
+}
+function writeWeek(n) {
+  try { globalThis.sessionStorage.setItem(WEEK_KEY, String(n)); } catch { /* fine */ }
+}
+
 export function render(mountEl) {
   let destroyed = false;
   const today = todayIso();
-  const days = daysFrom(today);
-  let selIso = today;
+  // v3: the seven days can move on a week at a time (Hearth beyond the first).
+  let weekOffset = readWeek();
+  let days = daysFrom(addDays(today, weekOffset * 7));
+  let selIso = days[0].iso;
   let entries = [];
   let members = [];
   let lists = readListsNow();
@@ -126,7 +184,12 @@ export function render(mountEl) {
 
   const strip = el('nav', { class: 'plan-home-strip', 'aria-label': 'Days' });
   const stripGrid = el('div', { class: 'plan-home-days' });
-  strip.appendChild(stripGrid);
+  const weekBar = el('div', { class: 'plan-home-weekbar' });
+  const earlier = el('button', { type: 'button', class: 'btn btn-small plan-home-weekbtn', text: '‹ Earlier' });
+  const weekLabel = el('p', { class: 'plan-home-weeklabel', 'aria-live': 'polite' });
+  const later = el('button', { type: 'button', class: 'btn btn-small plan-home-weekbtn', text: 'Later ›' });
+  weekBar.append(earlier, weekLabel, later);
+  strip.append(weekBar, stripGrid);
   const top = el('div', { class: 'plan-home-top' }, [head, strip]);
 
   const daySection = el('section', { class: 'plan-home-day', 'aria-labelledby': 'plan-home-day-h' });
@@ -147,11 +210,36 @@ export function render(mountEl) {
     if (hearth()) {
       const badge = el('span', { class: 'plan-home-badge' });
       badge.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-7z"/></svg>Hearth';
-      sub.append(badge, document.createTextNode(' The next seven days'));
+      sub.append(badge, document.createTextNode(weekOffset === 0 ? ' The next seven days' : ` ${weekWords()}`));
     } else {
       sub.textContent = 'This week, from today';
     }
+    weekLabel.textContent = weekOffset === 0 ? `This week, ${rangeWords(days)}` : rangeWords(days);
+    earlier.hidden = weekOffset === 0;
+    later.hidden = weekOffset >= MAX_WEEKS_AHEAD;
+    earlier.setAttribute('aria-label', 'Earlier: the seven days before these');
+    later.setAttribute('aria-label', `Later: the seven days after these${hearth() ? '' : ' (Hearth)'}`);
   }
+
+  function weekWords() {
+    return weekOffset === 1 ? 'The week after' : `In ${weekOffset} weeks`;
+  }
+
+  function goWeek(n, focusEl) {
+    const next = Math.max(0, Math.min(MAX_WEEKS_AHEAD, n));
+    if (next > 0 && !hearth()) { showHearthCard('planAhead'); return; }
+    weekOffset = next;
+    writeWeek(next);
+    days = daysFrom(addDays(today, weekOffset * 7));
+    selIso = days[0].iso;
+    entries = [];
+    paintAll();
+    announce(`${weekOffset === 0 ? 'This week' : weekWords()}: ${rangeWords(days)}.`);
+    if (focusEl && !focusEl.hidden) focusEl.focus(); else later.focus();
+    load();
+  }
+  earlier.addEventListener('click', () => goWeek(weekOffset - 1, earlier));
+  later.addEventListener('click', () => goWeek(weekOffset + 1, later));
 
   let refocusIso = null;
   function paintStrip() {
@@ -197,7 +285,8 @@ export function render(mountEl) {
     let offered = false;
     for (const slot of slotsFor(on, hearth())) {
       const here = on.filter((e) => e.slot === slot);
-      for (const entry of here) {
+      const { mains, sides } = mainsAndSides(here);
+      for (const entry of mains) {
         const { name, note } = entryWords(entry);
         const btn = el('button', { type: 'button', class: 'plan-home-row', 'aria-haspopup': 'dialog' }, [
           el('span', { class: 'plan-home-slot', text: SLOT_WORDS[slot] }),
@@ -211,7 +300,28 @@ export function render(mountEl) {
         btn.addEventListener('click', () => openMeal(entry, btn));
         ul.appendChild(el('li', {}, [btn]));
       }
-      if (here.length) continue;
+      // v3: sides sit under what they go with, and can always be added.
+      for (const side of sides) {
+        const name = (side.meals && side.meals.name) || 'A side';
+        const sb = el('button', { type: 'button', class: 'plan-home-row plan-home-side', 'aria-haspopup': 'dialog' }, [
+          el('span', { class: 'plan-home-slot', text: 'with' }),
+          el('span', { class: 'plan-home-name' }, [el('span', { class: 'plan-home-meal', text: name })]),
+          el('span', { class: 'plan-home-chev', 'aria-hidden': 'true', text: '›' })
+        ]);
+        sb.setAttribute('aria-label', `${SLOT_WORDS[slot]}, with ${name}. Open`);
+        sb.addEventListener('click', () => openSide(side, sb));
+        ul.appendChild(el('li', {}, [sb]));
+      }
+      if (here.length) {
+        const addSide = el('button', { type: 'button', class: 'plan-home-row plan-home-addside' }, [
+          el('span', { class: 'plan-home-slot', 'aria-hidden': 'true' }),
+          el('span', { class: 'plan-home-name' }, [el('span', { class: 'plan-home-meal', text: '+ Add a side' })])
+        ]);
+        addSide.setAttribute('aria-label', `Add a side to ${SLOT_WORDS[slot].toLowerCase()}`);
+        addSide.addEventListener('click', () => openSides(here[0], addSide));
+        ul.appendChild(el('li', {}, [addSide]));
+        continue;
+      }
       const idea = !offered ? suggestionFor(slot) : null;
       if (idea && slot !== 'breakfast') {
         offered = true;
@@ -277,8 +387,14 @@ export function render(mountEl) {
   function paintPrimary() {
     const day = selDay();
     const on = entriesOn(entries, day);
-    const dinner = on.find((e) => e.slot === 'dinner');
+    const dinner = mainsAndSides(on.filter((e) => e.slot === 'dinner')).mains[0];
     const dayWord = day.iso === today ? 'tonight’s' : `${longDay(day.iso).split(' ')[0]}’s`;
+    if (weekOffset > 0 && !dinner) {
+      bar.setLabel(`Add ${dayWord} dinner`);
+      primaryAction = () => choose('dinner');
+      bar.setDisabled(false);
+      return;
+    }
     const open = openDinners(days, entries);
     if (hearth() && open.length >= 2) {
       bar.setLabel(`Fill ${open.length} open dinners`);
@@ -377,6 +493,7 @@ export function render(mountEl) {
           b.addEventListener('click', () => { api.close(); fn(); });
           ul.appendChild(el('li', {}, [b]));
         };
+        action('Add a side', () => openSides(entry, opener));
         action('Move to another day', () => openMove(entry, opener));
         action('Swap with another day', () => openSwap(day, opener));
         if (leftoversReady() && !isLeftover(entry) && !isGoingOut(entry.meals)) {
@@ -388,6 +505,95 @@ export function render(mountEl) {
         action('Take off the plan', () => takeOffPlan(entry));
         body.appendChild(ul);
         body.appendChild(el('p', { class: 'field-hint', text: 'Taking it off puts it back on your lists, so nothing is lost.' }));
+      }
+    });
+  }
+
+  /** v3: chips, peas, a salad: no recipe, no list, a tap or a word. */
+  function openSides(entry, opener) {
+    const slotWord = (SLOT_WORDS[entry.slot] || 'meal').toLowerCase();
+    const main = mainsAndSides(entries.filter((e) => e.week_start === entry.week_start && e.day_of_week === entry.day_of_week && e.slot === entry.slot)).mains[0] || entry;
+    openDetailSheet({
+      title: 'Add a side',
+      subtitle: `With ${entryWords(main).name}, ${longDay(selIso)}`,
+      returnFocusTo: opener,
+      build(body, api) {
+        const picked = new Set();
+        const set = el('fieldset', { class: 'plan-sides' }, [el('legend', { text: 'Tap any' })]);
+        const wrap = el('div', { class: 'plan-sides-chips' });
+        QUICK_SIDES.forEach((name, i) => {
+          const id = `side-${i}`;
+          const box = el('input', { type: 'checkbox', id, value: name });
+          box.addEventListener('change', () => { if (box.checked) picked.add(name); else picked.delete(name); label(); });
+          wrap.appendChild(el('label', { for: id, class: 'plan-sides-chip' }, [box, el('span', { text: name })]));
+        });
+        set.appendChild(wrap);
+        body.appendChild(set);
+        const input = el('input', { type: 'text', id: 'side-own', maxlength: '200', autocomplete: 'off', 'aria-describedby': 'side-own-hint' });
+        const hint = el('p', { class: 'field-hint', id: 'side-own-hint', text: 'Anything else, with commas between: corn on the cob, gravy.' });
+        body.appendChild(field('Or write your own', input, hint));
+        const err = el('p', { class: 'field-error', role: 'alert' });
+        const go = el('button', { type: 'button', class: 'btn btn-primary btn-block' });
+        body.append(err, go);
+        function label() {
+          const n = sideNames(input.value, [...picked]).length;
+          go.textContent = n > 1 ? `Add ${n} sides` : 'Add to ' + slotWord;
+        }
+        input.addEventListener('input', label);
+        input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); go.click(); } });
+        label();
+        go.addEventListener('click', async () => {
+          err.textContent = '';
+          const names = sideNames(input.value, [...picked]);
+          if (!names.length) { err.textContent = 'Tap a side or write one.'; input.focus(); return; }
+          go.disabled = true;
+          go.textContent = 'Adding…';
+          let added = 0;
+          for (const name of names) {
+            const made = await sideIdea(name);
+            if (destroyed) return;
+            if (!made.ok) continue;
+            const res = await addPlanEntry({ meal_id: made.data.id, day_of_week: entry.day_of_week, slot: entry.slot,
+              week_start: entry.week_start, member_ids: entry.member_ids || [], serves_override: entry.serves_override ?? null });
+            if (res.ok) added += 1;
+          }
+          if (destroyed) return;
+          go.disabled = false;
+          label();
+          if (!added) { err.textContent = 'That did not save. Check your signal and try again.'; return; }
+          api.close();
+          requestListSync();
+          await load();
+          const msg = `${names.slice(0, added).join(', ')} added to ${slotWord}.`;
+          showToast(msg); announce(msg);
+        });
+      }
+    });
+  }
+
+  function openSide(entry, opener) {
+    const name = (entry.meals && entry.meals.name) || 'A side';
+    openDetailSheet({
+      title: name,
+      subtitle: `A side, ${(SLOT_WORDS[entry.slot] || '').toLowerCase()}, ${longDay(selIso)}`,
+      returnFocusTo: opener,
+      build(body, api) {
+        const ul = el('ul', { class: 'plan-home-actions' });
+        const b = el('button', { type: 'button', class: 'plan-home-action', text: 'Take it off' });
+        b.addEventListener('click', async () => {
+          b.disabled = true;
+          const res = await removePlanEntry(entry.id);
+          if (destroyed) return;
+          if (!res.ok) { b.disabled = false; showToast('That did not save. Try again.'); return; }
+          api.close();
+          requestListSync();
+          await load();
+          const msg = `${name} taken off.`;
+          showToast(msg); announce(msg);
+          h1.focus();
+        });
+        ul.appendChild(el('li', {}, [b]));
+        body.appendChild(ul);
       }
     });
   }
@@ -528,6 +734,10 @@ export function render(mountEl) {
     const draft = readDraft();
     if (!(draft && draft.origin === 'home' && draft.mealId && draft.day && draft.slot && draft.week_start)) return;
     clearDraft();
+    if (draft.iso && !days.some((d) => d.iso === draft.iso)) {
+      const w = weekOffsetFor(draft.iso, today);
+      if (w > 0 && hearth()) { weekOffset = w; writeWeek(w); days = daysFrom(addDays(today, w * 7)); }
+    }
     if (draft.iso && days.some((d) => d.iso === draft.iso)) selIso = draft.iso;
     const res = await addPlanEntry({ meal_id: draft.mealId, day_of_week: draft.day, slot: draft.slot, week_start: draft.week_start });
     if (destroyed) return;

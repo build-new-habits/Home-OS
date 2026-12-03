@@ -1,4 +1,5 @@
-/* css/components.css — 01 Dec 2026 v126 */
+/* css/components.css — 03 Dec 2026 v127 */
+/* v127: Plan moves a week at a time; sides under a meal, and the sides sheet. */
 /* v126: full-detail recipes — times, What you need, stages, how, look for, How to. */
 /* v125: who's cooking, who's doing the shop. */
 /* v124: things lists; who can see a list. */
@@ -5656,6 +5657,21 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .plan-home-note { font-size: var(--text-sm); color: var(--color-text-muted); font-weight: 400; }
 .plan-home-chev { color: var(--color-text-muted); font-size: var(--text-xl); }
 .plan-home-add .plan-home-meal { color: var(--color-accent); }
+.plan-home-weekbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-2); }
+.plan-home-weeklabel { flex: 1; margin: 0; text-align: center; font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); }
+.plan-home-weekbtn { min-height: 44px; min-width: 44px; }
+.plan-home-weekbtn[hidden] { display: inline-flex; visibility: hidden; }
+.plan-home-meals > li:has(> .plan-home-side), .plan-home-meals > li:has(> .plan-home-addside) { border-top: 0; }
+.plan-home-side { min-height: 48px; padding-top: 0; }
+.plan-home-side .plan-home-meal { font-size: var(--text-base); font-weight: 600; }
+.plan-home-addside { min-height: 44px; padding-top: 0; }
+.plan-home-addside .plan-home-meal { font-size: var(--text-base); color: var(--color-accent); }
+.plan-sides { border: 0; margin: 0 0 var(--space-4); padding: 0; }
+.plan-sides legend { font-weight: 700; margin-bottom: var(--space-2); }
+.plan-sides-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.plan-sides-chip { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); cursor: pointer; }
+.plan-sides-chip:has(input:checked) { border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); font-weight: 700; }
+.plan-sides-chip input { width: 20px; height: 20px; margin: 0; accent-color: var(--color-accent); }
 .plan-home-suggest .plan-home-meal { color: var(--ph-ember); }
 .plan-home-suggest-add { flex: none; min-height: 44px; padding: 0 var(--space-3); border-radius: 999px; border: 1px solid var(--ph-ember); background: transparent; color: var(--ph-ember); font: inherit; font-weight: 700; cursor: pointer; }
 .plan-home-free { margin: var(--space-2) var(--space-1) 0; font-size: var(--text-sm); color: var(--color-text-muted); }

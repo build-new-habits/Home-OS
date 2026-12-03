@@ -1,4 +1,4 @@
-// js/data/mealIdeas.js — 29 Nov 2026 v1
+// js/data/mealIdeas.js — 3 Dec 2026 v2
 // v1: an idea on the plan, without a recipe (Hearth). Graeme, 29 Nov 2026:
 // "I need to put ideas down for foods even if I don't have a recipe. This is
 // particularly for future meals."
@@ -59,4 +59,20 @@ export async function createIdea(name, needsText = '') {
   const out = await saveDraft(ideaDraft(title, needs), index);
   if (!out.ok) return out;
   return { ok: true, data: { id: out.data.id, name: out.data.name || title, default_serves: 1, dietary_tags: [], library_ref: null, method_note: IDEA_NOTE } };
+}
+
+/**
+ * v2: a side for the plan (chips, peas, a salad). The same name is reused,
+ * so "Chips" is one idea however often it is planned, not one a night.
+ * @returns {Promise<{ ok: boolean, data?: object, error?: Error }>}
+ */
+export async function sideIdea(name) {
+  const title = String(name || '').trim().slice(0, 120);
+  if (!title) return { ok: false, error: new Error('Give the side a name.') };
+  try {
+    const found = await supabase.from('meals').select('id, name, default_serves, dietary_tags, library_ref, method_note')
+      .eq('method_note', IDEA_NOTE).ilike('name', title.replace(/[%_\\]/g, (c) => `\\${c}`)).limit(1);
+    if (!found.error && found.data && found.data[0]) return { ok: true, data: found.data[0] };
+  } catch { /* make a new one */ }
+  return createIdea(title);
 }
