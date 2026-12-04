@@ -14,6 +14,16 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 50,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a baking dish (about 20 × 30 cm)",
+    "a sharp knife and chopping board",
+    "kitchen paper"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -29,7 +39,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "dried-oregano",
@@ -39,26 +50,66 @@
     {
      "ref": "mozzarella",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put a large pan of salted water on a high heat.",
+     "about_min": 1,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Cook {{ing:penne-dry}} 2 minutes less than the packet says. Drain. Tip into a baking dish.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Stir {{ing:passata}}, {{ing:garlic-clove}} and {{ing:dried-oregano}} through the pasta."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:mozzarella}}. Tear it into pieces.",
+     "about_min": 2,
+     "how": "Pat the pieces dry on kitchen paper. Wet mozzarella makes a watery bake."
     },
     {
-     "instruction": "Tear over {{ing:mozzarella}}."
+     "step_group": "The pasta",
+     "instruction": "Cook {{ing:penne-dry}} for 2 minutes less than the packet says, about 9 minutes.",
+     "duration_min": 9,
+     "how": "Wait for a rolling boil before adding it. Stir in the first minute so it does not stick.",
+     "look_for": "Bendy, with a firm, slightly chalky centre when you bite it. It finishes cooking in the oven.",
+     "technique": "cook-pasta"
     },
     {
-     "instruction": "Bake 25 minutes, until bubbling and golden.",
-     "duration_min": 25
+     "step_group": "The pasta",
+     "instruction": "Drain in the colander. Tip into the baking dish.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Stir {{ing:passata}}, the garlic and {{ing:dried-oregano}} through the pasta.",
+     "about_min": 2,
+     "how": "Season with salt and pepper.",
+     "look_for": "Every piece coated, with a little sauce pooling at the bottom."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Scatter the mozzarella over the top.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 25 minutes, until bubbling and golden.",
+     "duration_min": 25,
+     "look_for": "Sauce bubbling at the edges and the top golden in patches. Crisp brown pasta tips are good; black means too long."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The sauce has stopped bubbling and settled, so it spoons out in one piece."
     }
    ]
   },
@@ -70,6 +121,19 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 50,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a baking dish (about 20 × 30 cm)",
+    "a sharp knife and chopping board",
+    "a pestle and mortar (or a heavy jar)",
+    "a coarse grater",
+    "a large frying pan",
+    "a wooden spoon"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -80,12 +144,14 @@
     {
      "ref": "sausage-pork",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "skins removed"
     },
     {
      "ref": "fennel-seeds",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "lightly crushed"
     },
     {
      "ref": "passata",
@@ -95,27 +161,79 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "coarsely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put a large pan of salted water on a high heat.",
+     "about_min": 1,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Cook {{ing:penne-dry}} 2 minutes less than the packet says. Drain. Tip into a baking dish.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Slit the skins of {{ing:sausage-pork}}. Squeeze out the meat.",
+     "about_min": 3,
+     "how": "Run the knife tip down each sausage and peel the skin away. Wash your hands after handling raw meat."
     },
     {
-     "instruction": "Fry {{ing:sausage-pork}} meat out of its skins with {{ing:fennel-seeds}} 8 minutes. Stir through the pasta with {{ing:passata}}.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Lightly crush {{ing:fennel-seeds}}.",
+     "about_min": 1,
+     "how": "In a pestle and mortar, or press with the base of a heavy jar."
     },
     {
-     "instruction": "Scatter {{ing:cheddar-cheese}}."
+     "step_group": "Get ready",
+     "instruction": "Coarsely grate {{ing:cheddar-cheese}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Bake 25 minutes, until bubbling and golden.",
-     "duration_min": 25
+     "step_group": "The pasta",
+     "instruction": "Cook {{ing:penne-dry}} for 2 minutes less than the packet says, about 9 minutes.",
+     "duration_min": 9,
+     "how": "Wait for a rolling boil before adding it. Stir in the first minute so it does not stick.",
+     "look_for": "Bendy, with a firm, slightly chalky centre when you bite it. It finishes cooking in the oven.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The sausage",
+     "instruction": "On a medium-high heat, fry the sausage meat and fennel for 8 minutes.",
+     "duration_min": 8,
+     "while_waiting": true,
+     "how": "No oil needed; the sausage gives off its own fat. Break it up with the spoon into small nuggets.",
+     "look_for": "Browned all over with no pink left, sizzling in its fat. Pork must be cooked through: 70C in the middle.",
+     "technique": "brown-mince"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Drain in the colander. Tip into the baking dish.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Stir the sausage and {{ing:passata}} through the pasta.",
+     "about_min": 2,
+     "how": "Season with salt and pepper."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Scatter the cheese over the top.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 25 minutes, until bubbling and golden.",
+     "duration_min": 25,
+     "look_for": "Sauce bubbling at the edges and the top golden in patches. Crisp brown pasta tips are good; black means too long."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The sauce has stopped bubbling and settled, so it spoons out in one piece."
     }
    ]
   },
@@ -127,6 +245,18 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 50,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a baking dish (about 20 × 30 cm)",
+    "a tin opener",
+    "a sieve",
+    "a fork",
+    "a coarse grater"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -137,12 +267,14 @@
     {
      "ref": "tuna-tinned-in-spring-water",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and flaked"
     },
     {
      "ref": "sweetcorn-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "passata",
@@ -152,26 +284,68 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "coarsely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put a large pan of salted water on a high heat.",
+     "about_min": 1,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Cook {{ing:penne-dry}} 2 minutes less than the packet says. Drain. Tip into a baking dish.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tuna-tinned-in-spring-water}}. Flake it with a fork.",
+     "about_min": 2
     },
     {
-     "instruction": "Stir drained {{ing:tuna-tinned-in-spring-water}}, {{ing:sweetcorn-tinned}} and {{ing:passata}} through the pasta."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:sweetcorn-tinned}} in the sieve.",
+     "about_min": 1
     },
     {
-     "instruction": "Scatter {{ing:cheddar-cheese}}."
+     "step_group": "Get ready",
+     "instruction": "Coarsely grate {{ing:cheddar-cheese}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Bake 25 minutes, until bubbling and golden.",
-     "duration_min": 25
+     "step_group": "The pasta",
+     "instruction": "Cook {{ing:penne-dry}} for 2 minutes less than the packet says, about 9 minutes.",
+     "duration_min": 9,
+     "how": "Wait for a rolling boil before adding it. Stir in the first minute so it does not stick.",
+     "look_for": "Bendy, with a firm, slightly chalky centre when you bite it. It finishes cooking in the oven.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Drain in the colander. Tip into the baking dish.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Stir the tuna, sweetcorn and {{ing:passata}} through the pasta.",
+     "about_min": 2,
+     "how": "Fold it gently so the tuna stays in flakes. Season with pepper."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Scatter the cheese over the top.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 25 minutes, until bubbling and golden.",
+     "duration_min": 25,
+     "look_for": "Sauce bubbling at the edges and the top golden in patches. Crisp brown pasta tips are good; black means too long."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The sauce has stopped bubbling and settled, so it spoons out in one piece."
     }
    ]
   },
@@ -183,6 +357,16 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 50,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a baking dish (about 20 × 30 cm)",
+    "two forks",
+    "kitchen paper"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -193,7 +377,8 @@
     {
      "ref": "chicken-breast-roast",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "shredded"
     },
     {
      "ref": "pesto",
@@ -208,26 +393,65 @@
     {
      "ref": "mozzarella",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put a large pan of salted water on a high heat.",
+     "about_min": 1,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Cook {{ing:penne-dry}} 2 minutes less than the packet says. Drain. Tip into a baking dish.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Shred {{ing:chicken-breast-roast}} into bite-sized pieces.",
+     "about_min": 3,
+     "how": "Pull it apart along the grain with two forks. Take off any skin."
     },
     {
-     "instruction": "Shred {{ing:chicken-breast-roast}}. Stir through the pasta with {{ing:pesto}} and {{ing:creme-fraiche}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:mozzarella}}. Tear it into pieces.",
+     "about_min": 2,
+     "how": "Pat dry on kitchen paper so the bake is not watery."
     },
     {
-     "instruction": "Tear over {{ing:mozzarella}}."
+     "step_group": "The pasta",
+     "instruction": "Cook {{ing:penne-dry}} for 2 minutes less than the packet says, about 9 minutes.",
+     "duration_min": 9,
+     "how": "Wait for a rolling boil before adding it. Stir in the first minute so it does not stick.",
+     "look_for": "Bendy, with a firm, slightly chalky centre when you bite it. It finishes cooking in the oven.",
+     "technique": "cook-pasta"
     },
     {
-     "instruction": "Bake 25 minutes, until bubbling and golden.",
-     "duration_min": 25
+     "step_group": "The pasta",
+     "instruction": "Drain in the colander. Tip into the baking dish.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Stir the chicken, {{ing:pesto}} and {{ing:creme-fraiche}} through the pasta.",
+     "about_min": 2,
+     "look_for": "A creamy green sauce coating every piece."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Scatter the mozzarella over the top.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 25 minutes, until bubbling and golden.",
+     "duration_min": 25,
+     "look_for": "Bubbling at the edges and golden on top. Cooked chicken must be piping hot all through: lift a piece from the middle and it should steam."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The sauce has stopped bubbling and settled, so it spoons out in one piece."
     }
    ]
   },
@@ -241,6 +465,15 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 55,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a baking dish (about 20 × 30 cm)",
+    "a sharp knife and chopping board"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -251,17 +484,20 @@
     {
      "ref": "courgette",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (1.5 cm)"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, diced (1.5 cm)"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "passata",
@@ -271,26 +507,70 @@
     {
      "ref": "feta",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put a large pan of salted water on a high heat.",
+     "about_min": 1,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Cook {{ing:penne-dry}} 2 minutes less than the packet says. Drain. Tip into a baking dish.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:courgette}}. Dice into 1.5 cm pieces.",
+     "about_min": 3
     },
     {
-     "instruction": "Stir chopped {{ing:courgette}}, {{ing:pepper-bell}}, {{ing:red-onion}} and {{ing:passata}} through the pasta."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Dice into 1.5 cm pieces.",
+     "about_min": 4
     },
     {
-     "instruction": "Crumble over {{ing:feta}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:red-onion}}.",
+     "about_min": 3,
+     "note": "The vegetables go in raw and cook in the oven, so keep the pieces small.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Bake 25 minutes, until bubbling and golden.",
-     "duration_min": 25
+     "step_group": "The pasta",
+     "instruction": "Cook {{ing:penne-dry}} for 2 minutes less than the packet says, about 9 minutes.",
+     "duration_min": 9,
+     "how": "Wait for a rolling boil before adding it. Stir in the first minute so it does not stick.",
+     "look_for": "Bendy, with a firm, slightly chalky centre when you bite it. It finishes cooking in the oven.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Drain in the colander. Tip into the baking dish.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Stir the vegetables and {{ing:passata}} through the pasta.",
+     "about_min": 2,
+     "how": "Season well with salt and pepper."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Crumble {{ing:feta}} over the top.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 30 minutes, until bubbling and the vegetables are tender.",
+     "duration_min": 30,
+     "look_for": "The courgette is soft when pierced and the feta is golden at the edges. Firm, raw-tasting pepper: 5 more minutes."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The sauce has stopped bubbling and settled, so it spoons out in one piece."
     }
    ]
   },
@@ -304,6 +584,18 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 50,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a baking dish (about 20 × 30 cm)",
+    "a sharp knife and chopping board",
+    "a coarse grater",
+    "a medium saucepan",
+    "a balloon whisk"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -314,7 +606,8 @@
     {
      "ref": "broccoli-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets"
     },
     {
      "ref": "milk-whole",
@@ -329,32 +622,91 @@
     {
      "ref": "butter-unsalted",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cubed"
     },
     {
      "ref": "cheddar-cheese",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "coarsely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put a large pan of salted water on a high heat.",
+     "about_min": 1,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Cook {{ing:penne-dry}} 2 minutes less than the packet says. Drain. Tip into a baking dish.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into small florets.",
+     "about_min": 4,
+     "how": "Peel the stalk and slice it into coins; it cooks with the florets.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Add {{ing:broccoli-head}} florets to the pasta water for the last 3 minutes. Whisk {{ing:milk-whole}}, {{ing:flour-plain}} and {{ing:butter-unsalted}} until thick.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Coarsely grate {{ing:cheddar-cheese}}. Keep a handful aside for the top.",
+     "about_min": 3
     },
     {
-     "instruction": "Stir in most of {{ing:cheddar-cheese}}; scatter the rest."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:milk-whole}}, {{ing:flour-plain}} and {{ing:butter-unsalted}} into the medium pan.",
+     "about_min": 2,
+     "how": "Cube the butter so it melts evenly."
     },
     {
-     "instruction": "Bake 25 minutes, until bubbling and golden.",
-     "duration_min": 25
+     "step_group": "The pasta",
+     "instruction": "Cook {{ing:penne-dry}} for 5 minutes less than the packet says, about 6 minutes.",
+     "duration_min": 6,
+     "how": "Wait for a rolling boil before adding it. Stir in the first minute so it does not stick.",
+     "look_for": "Still quite firm in the middle. The broccoli goes in next.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium heat, whisk the sauce for 6 minutes, until thick.",
+     "duration_min": 6,
+     "while_waiting": true,
+     "how": "Whisk all the time, getting into the corners. The flour forms lumps if you stop.",
+     "look_for": "Smooth, bubbling gently and thick enough to coat a spoon. Lumps: take it off the heat and whisk hard."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Off the heat, stir in most of the cheese until melted.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Add the broccoli to the pasta. Cook for 3 minutes more.",
+     "duration_min": 3,
+     "look_for": "Bright green and tender but still firm; the pasta firm but bendy.",
+     "technique": "boil-veg"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Drain in the colander. Tip into the baking dish.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Stir the cheese sauce through. Scatter the rest of the cheese on top.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 25 minutes, until bubbling and golden.",
+     "duration_min": 25,
+     "look_for": "Sauce bubbling at the edges and the top golden in patches. Crisp brown pasta tips are good; black means too long."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The sauce has stopped bubbling and settled, so it spoons out in one piece."
     }
    ]
   },
@@ -366,6 +718,18 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 50,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a baking dish (about 20 × 30 cm)",
+    "a mixing bowl",
+    "a plate",
+    "kitchen paper",
+    "a sharp knife"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -391,26 +755,73 @@
     {
      "ref": "mozzarella",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put a large pan of salted water on a high heat.",
+     "about_min": 1,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Cook {{ing:penne-dry}} 2 minutes less than the packet says. Drain. Tip into a baking dish.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:beef-mince-5-fat}} with {{ing:breadcrumbs-dried}} and a pinch of salt and pepper.",
+     "about_min": 3,
+     "how": "Squeeze it through your fingers until the crumbs are evenly spread. Stop there: overworked meatballs turn tough.",
+     "look_for": "Holds together when you squeeze a little."
     },
     {
-     "instruction": "Mix {{ing:beef-mince-5-fat}} and {{ing:breadcrumbs-dried}}. Roll 16 balls. Nestle in the pasta with {{ing:passata}}."
+     "step_group": "Get ready",
+     "instruction": "Roll into 16 balls. Set them on a plate.",
+     "about_min": 8,
+     "how": "Wet hands stop the mince sticking. Wash your hands well afterwards.",
+     "look_for": "Balls about the size of a walnut, all similar so they cook together."
     },
     {
-     "instruction": "Tear over {{ing:mozzarella}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:mozzarella}}. Tear it into pieces.",
+     "about_min": 2,
+     "how": "Pat dry on kitchen paper so the bake is not watery."
     },
     {
-     "instruction": "Bake 25 minutes, until bubbling and golden.",
-     "duration_min": 25
+     "step_group": "The pasta",
+     "instruction": "Cook {{ing:penne-dry}} for 2 minutes less than the packet says, about 9 minutes.",
+     "duration_min": 9,
+     "how": "Wait for a rolling boil before adding it. Stir in the first minute so it does not stick.",
+     "look_for": "Bendy, with a firm, slightly chalky centre when you bite it. It finishes cooking in the oven.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Drain in the colander. Tip into the baking dish.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Stir {{ing:passata}} through the pasta. Nestle in the meatballs.",
+     "about_min": 2,
+     "how": "Push each one halfway into the pasta, spaced out, so sauce surrounds it."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Scatter the mozzarella over the top.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 25 minutes, until bubbling and golden, with the meatballs cooked through.",
+     "duration_min": 25,
+     "look_for": "Bubbling and golden. Cut the biggest meatball open: no pink and 70C in the middle. Still pink: 5 more minutes."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The sauce has stopped bubbling and settled, so it spoons out in one piece."
     }
    ]
   },
