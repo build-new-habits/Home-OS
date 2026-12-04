@@ -231,6 +231,16 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 40,
+   "equipment": [
+    "a saucepan and a ladle, for the stock",
+    "a wide, deep pan or sauté pan",
+    "a wooden spoon",
+    "a sharp knife and chopping board",
+    "a grater"
+   ],
    "method_note": "Risotto needs stirring. Put a podcast on.",
    "ingredients": [
     {
@@ -241,32 +251,38 @@
     {
      "ref": "mushroom-chestnut",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sliced (5 mm)"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "stock-vegetable",
      "quantity": 1200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "kept hot"
     },
     {
      "ref": "butter-block",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cubed"
     },
     {
      "ref": "parmesan",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     },
     {
      "ref": "olive-oil",
@@ -276,60 +292,82 @@
    ],
    "steps": [
     {
-     "instruction": "Heat {{ing:stock-vegetable}} in a pan. Keep it on a low heat.",
-     "note": "Cold stock stops the rice cooking each time you add it.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "On a low heat, warm {{ing:stock-vegetable}} in a saucepan. Keep it hot.",
+     "about_min": 2,
+     "note": "Cold stock stops the rice cooking each time you add it."
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} finely.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}} and {{ing:garlic-clove}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Slice {{ing:mushroom-chestnut}}.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:mushroom-chestnut}} about 5 mm thick.",
+     "about_min": 3
     },
     {
-     "instruction": "Put a wide pan on a medium heat. Add {{ing:olive-oil}}.",
-     "step_group": "Risotto"
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. Cut {{ing:butter-block}} into cubes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add the onion. Cook 6 minutes, until soft and see-through.",
+     "step_group": "Risotto",
+     "instruction": "Put a wide pan on a medium heat with {{ing:olive-oil}}.",
+     "about_min": 1,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Cook the onion for 6 minutes, until soft and see-through.",
      "duration_min": 6,
-     "step_group": "Risotto"
+     "look_for": "Soft enough to squash with the spoon, not browned. Turn the heat down if it colours.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it. Cook 1 minute.",
+     "step_group": "Risotto",
+     "instruction": "Add the garlic. Cook for 1 minute.",
      "duration_min": 1,
-     "step_group": "Risotto"
+     "look_for": "It smells sweet and has not browned."
     },
     {
-     "instruction": "Add the mushrooms. Cook 5 minutes, until they release their liquid.",
+     "step_group": "Risotto",
+     "instruction": "Add the mushrooms. Cook for 5 minutes, until they release their liquid.",
      "duration_min": 5,
-     "step_group": "Risotto"
+     "look_for": "Shrunk by about half and glossy, the liquid in the pan starting to disappear."
     },
     {
-     "instruction": "Add {{ing:rice-arborio-dry}}. Stir 1 minute, until the grains look glassy at the edges.",
+     "step_group": "Risotto",
+     "instruction": "Add {{ing:rice-arborio-dry}}. Stir for 1 minute, until the edges look glassy.",
      "duration_min": 1,
-     "step_group": "Risotto"
+     "look_for": "Grains shiny with oil and see-through at the edges, with a white dot in the middle."
     },
     {
-     "instruction": "Add a ladle of hot stock. Stir until it has almost gone.",
-     "step_group": "Risotto"
-    },
-    {
-     "instruction": "Keep adding stock a ladle at a time, stirring, for about 18 minutes.",
-     "note": "The rice should be soft with a slight bite. You may not need all the stock.",
-     "duration_min": 18,
-     "step_group": "Risotto"
-    },
-    {
-     "instruction": "Take the pan off the heat. Stir in {{ing:butter-block}}.",
-     "step_group": "To serve"
-    },
-    {
-     "instruction": "Grate {{ing:parmesan}} in. Stir once and rest 2 minutes.",
+     "step_group": "Risotto",
+     "instruction": "Add a ladle of hot stock. Stir for 2 minutes, until almost gone.",
      "duration_min": 2,
-     "step_group": "To serve"
+     "look_for": "Drag the spoon across the pan: it leaves a clear trail that slowly fills in."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Keep adding stock a ladle at a time, stirring, for about 18 minutes.",
+     "duration_min": 18,
+     "how": "Keep it at a lively bubble. Add the next ladle only when the last has nearly gone. Stir often, scraping the bottom.",
+     "look_for": "Rice soft with a slight bite in the middle, loose enough to spread slowly on a plate. Chalky in the middle: more stock and a few more minutes.",
+     "note": "You may not need all the stock."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take the pan off the heat. Stir in the butter and parmesan.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cover and rest for 2 minutes. Stir once and serve.",
+     "duration_min": 2,
+     "look_for": "Creamy and flowing, like thick porridge. Stiff: stir in a splash of hot stock."
     }
    ],
    "swaps": [

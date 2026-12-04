@@ -14,12 +14,25 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 20,
+   "equipment": [
+    "a sieve",
+    "a small pan with a lid, for the rice",
+    "a grill tray lined with foil",
+    "a small bowl",
+    "a pan with a steamer basket, or a pan of water and a colander",
+    "a sharp knife and chopping board",
+    "a fish slice"
+   ],
    "method_note": "The glaze catches fast under the grill. Stay close for the last minutes.",
    "ingredients": [
     {
      "ref": "salmon-fillet",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "miso-paste",
@@ -39,12 +52,14 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "pak-choi",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved lengthways"
     },
     {
      "ref": "sesame-seeds",
@@ -54,46 +69,84 @@
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Rinse {{ing:rice-basmati-dry}}. Cook following the packet.",
-     "duration_min": 12,
-     "step_group": "Rice",
-     "while_waiting": true
-    },
-    {
+     "step_group": "Get ready",
      "instruction": "Heat the grill to high. Line a tray with foil.",
-     "step_group": "Salmon"
+     "about_min": 1
     },
     {
-     "instruction": "Mix {{ing:miso-paste}}, {{ing:honey}} and {{ing:soy-sauce}} in a cup.",
-     "step_group": "Salmon"
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in a sieve until the water runs clear.",
+     "about_min": 2,
+     "look_for": "The water underneath goes from milky to nearly clear."
     },
     {
-     "instruction": "Put {{ing:salmon-fillet}} on the tray. Spread the miso mix over the tops.",
-     "step_group": "Salmon"
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:miso-paste}}, {{ing:honey}} and {{ing:soy-sauce}} in a small bowl until smooth.",
+     "about_min": 1,
+     "look_for": "A thick, glossy paste with no lumps of miso."
     },
     {
-     "instruction": "Grill for 8 minutes, until dark at the edges and flaking.",
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:salmon-fillet}} dry. Lay skin side down on the tray.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:pak-choi}} lengthways. Rinse out any grit between the leaves.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "On a low heat with the lid on, cook the rice for 12 minutes, or as the packet says.",
+     "duration_min": 12,
+     "how": "Use the water the packet gives. Bring to the boil, then turn right down and keep the lid on.",
+     "look_for": "Grains tender, all the water gone and little holes on the surface. Leave it covered off the heat until the salmon is ready.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Salmon",
+     "instruction": "Spread the miso mix over the tops of the salmon.",
+     "about_min": 1,
+     "while_waiting": true,
+     "how": "Use the back of a spoon. Keep it on the top only; glaze on the foil burns."
+    },
+    {
+     "step_group": "Salmon",
+     "instruction": "Grill for 8 minutes, until dark at the edges and the fish flakes.",
      "duration_min": 8,
-     "step_group": "Salmon"
+     "how": "Put the tray about 10 cm below the grill. Check from 6 minutes.",
+     "look_for": "Glaze bubbling and dark brown at the edges; the salmon pale pink right through and flaking when pressed. Black patches mean move the tray down a shelf.",
+     "technique": "check-fish"
     },
     {
-     "instruction": "Halve {{ing:pak-choi}}. Steam or boil for 3 minutes, until the stems are tender.",
-     "duration_min": 3,
      "step_group": "Greens",
-     "while_waiting": true
+     "instruction": "Steam the pak choi for 3 minutes, until the stems are tender.",
+     "duration_min": 3,
+     "while_waiting": true,
+     "how": "Over boiling water with the lid on. Or boil in salted water for 2 minutes and drain.",
+     "look_for": "Leaves bright green and wilted, stems tender to a knife but still a little crisp. Dull olive green means too long.",
+     "technique": "steam-veg"
     },
     {
-     "instruction": "Slice {{ing:spring-onion}}.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Spoon the rice onto plates. Top with the salmon and pak choi.",
+     "about_min": 1
     },
     {
-     "instruction": "Serve salmon on the rice. Scatter over spring onion and {{ing:sesame-seeds}}.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Scatter over the spring onion and {{ing:sesame-seeds}}.",
+     "about_min": 1
     }
    ],
    "swaps": [
