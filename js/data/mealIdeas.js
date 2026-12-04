@@ -1,4 +1,5 @@
-// js/data/mealIdeas.js — 3 Dec 2026 v2
+// js/data/mealIdeas.js — 4 Dec 2026 v3
+// v3: an item on a plate can carry your own quick steps (meal_steps rows).
 // v1: an idea on the plan, without a recipe (Hearth). Graeme, 29 Nov 2026:
 // "I need to put ideas down for foods even if I don't have a recipe. This is
 // particularly for future meals."
@@ -75,4 +76,21 @@ export async function sideIdea(name) {
     if (!found.error && found.data && found.data[0]) return { ok: true, data: found.data[0] };
   } catch { /* make a new one */ }
   return createIdea(title);
+}
+
+/**
+ * v3: your own quick steps for an item ("cut into florets", 2 min). They
+ * replace whatever the item had, so the steps are remembered with the name.
+ * @param {string} mealId  an idea's meal id
+ * @param {{ instruction: string, duration_min: number|null }[]} steps  from cleanSteps
+ */
+export async function saveIdeaSteps(mealId, steps = []) {
+  if (!mealId) return { ok: false, error: new Error('No item to save steps for.') };
+  const gone = await supabase.from('meal_steps').delete().eq('meal_id', mealId);
+  if (gone.error) return { ok: false, error: gone.error };
+  if (!steps.length) return { ok: true, data: [] };
+  const rows = steps.map((s, i) => ({ meal_id: mealId, step_number: i + 1, instruction: s.instruction, duration_min: s.duration_min || null }));
+  const made = await supabase.from('meal_steps').insert(rows).select();
+  if (made.error) return { ok: false, error: made.error };
+  return { ok: true, data: made.data || [] };
 }

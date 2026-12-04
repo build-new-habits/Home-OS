@@ -1,4 +1,5 @@
-/* css/components.css — 03 Dec 2026 v127 */
+/* css/components.css — 04 Dec 2026 v128 */
+/* v128: a meal is a plate; the meal in order; the Plan calendar. */
 /* v127: Plan moves a week at a time; sides under a meal, and the sides sheet. */
 /* v126: full-detail recipes — times, What you need, stages, how, look for, How to. */
 /* v125: who's cooking, who's doing the shop. */
@@ -5658,7 +5659,62 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .plan-home-chev { color: var(--color-text-muted); font-size: var(--text-xl); }
 .plan-home-add .plan-home-meal { color: var(--color-accent); }
 .plan-home-weekbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-2); }
-.plan-home-weeklabel { flex: 1; margin: 0; text-align: center; font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); }
+.plan-home-weeklabel { flex: 1; min-height: 44px; margin: 0; padding: 0 var(--space-2); border: 0; border-radius: 999px; background: transparent; text-align: center; font: inherit; font-size: var(--text-sm); font-weight: 700; color: var(--color-text); cursor: pointer; }
+.plan-home-weekcal { color: var(--color-accent); }
+.plan-cal-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-2); }
+.plan-cal-month { margin: 0; font-size: var(--text-lg); }
+.plan-cal-nav { min-width: 44px; min-height: 44px; }
+.plan-cal { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.plan-cal th { padding: var(--space-1) 0; font-size: var(--text-sm); color: var(--color-text-muted); font-weight: 700; }
+.plan-cal td { padding: 2px; text-align: center; }
+.plan-cal-day { width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: var(--color-surface); color: var(--color-text); font: inherit; font-weight: 600; cursor: pointer; }
+.plan-cal-day.is-shown { background: var(--color-neutral-chip); }
+.plan-cal-day[aria-current="date"] { box-shadow: inset 0 0 0 2px var(--color-accent); }
+.plan-cal-day[aria-pressed="true"] { background: var(--ph-ember, #8A3E17); color: #FFFFFF; }
+.plan-cal-day:disabled { background: transparent; color: var(--color-text-muted); opacity: 0.6; cursor: default; }
+.plate { gap: var(--space-4); }
+.plate-top { display: flex; flex-direction: column; gap: var(--space-1); }
+.plate-type { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--space-1) var(--space-2); }
+.plate-type .field { margin: 0; }
+.plate-type .field-hint { grid-column: 1 / -1; margin: 0; }
+.plate-type-go { min-height: 48px; }
+.plate-adds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.plate-add { min-height: 64px; padding: var(--space-1); border: 2px solid var(--color-accent); border-radius: 14px; background: var(--color-surface); color: var(--color-accent); font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; }
+.plate-add.is-primary { background: var(--color-accent); color: var(--color-accent-contrast); }
+.plate-add.is-quiet { border-color: var(--color-border); color: var(--color-text); }
+.plate-add-main { font-weight: 700; font-size: var(--text-base); }
+.plate-add-small { font-size: var(--text-sm); }
+.plate-add:not(.is-primary) .plate-add-small { color: var(--color-text-muted); }
+.plate-h { margin: 0; font-size: var(--text-lg); }
+.plate-empty { padding: var(--space-3) var(--space-4); color: var(--color-text-muted); }
+.plate-empty p { margin: 0; }
+.plate-part { min-height: 64px; }
+.plate-badge { flex: none; padding: var(--space-1) var(--space-2); border-radius: 999px; background: var(--color-neutral-chip); color: var(--color-accent-strong); font-size: var(--text-sm); font-weight: 700; }
+.plate-foot { display: flex; flex-direction: column; gap: var(--space-2); }
+.plate-how { border: 0; margin: 0 0 var(--space-3); padding: 0; }
+.plate-how legend { font-weight: 700; margin-bottom: var(--space-2); }
+.plate-how-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.plate-how-choice { min-height: 52px; padding: var(--space-1) var(--space-2); border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); display: flex; align-items: center; justify-content: center; gap: var(--space-1); text-align: center; font-size: var(--text-sm); cursor: pointer; }
+.plate-how-choice:has(input:checked) { border: 2px solid var(--color-accent); background: var(--color-neutral-chip); font-weight: 700; }
+.plate-how-choice input { margin: 0; accent-color: var(--color-accent); }
+.plate-steps { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-3); }
+.plate-steps[hidden] { display: none; }
+.plate-steps-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.plate-step { display: grid; grid-template-columns: 1fr 5rem; gap: var(--space-2); align-items: end; }
+.plate-step label { display: block; font-size: var(--text-sm); font-weight: 700; margin-bottom: 2px; }
+.plate-step input { width: 100%; box-sizing: border-box; min-height: 44px; }
+.plate-step-text, .plate-step-mins { min-width: 0; }
+.plate-step-min { text-align: center; }
+.cook-steps > li { border-top: 1px solid var(--color-border); }
+.cook-steps > li:first-child { border-top: 0; }
+.cook-step { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-2) var(--space-4); }
+.cook-at { flex: none; width: 3rem; font-weight: 700; color: var(--ph-ember, #8A3E17); }
+.cook-text { font-size: var(--text-base); }
+.cook-mins { flex: none; }
+.cook-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.cook-missing { padding: var(--space-3) var(--space-4); border-radius: 20px; background: var(--ph-warm, #FBF0E8); display: flex; flex-direction: column; gap: var(--space-1); align-items: flex-start; }
+.cook-missing p { margin: 0; }
+.cook-missing-name { font-weight: 700; }
 .plan-home-weekbtn { min-height: 44px; min-width: 44px; }
 .plan-home-weekbtn[hidden] { display: inline-flex; visibility: hidden; }
 .plan-home-meals > li:has(> .plan-home-side), .plan-home-meals > li:has(> .plan-home-addside) { border-top: 0; }

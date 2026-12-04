@@ -476,7 +476,7 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   check('whole-week addresses', D3.daysHref(0) === '#/plan-days' && D3.daysHref(2) === '#/plan-days?w=2');
   const H = await imp('js/views/planHome.js');
   check('Free: dinners, and any meal already planned', JSON.stringify(H.slotsFor([], false)) === '["dinner"]' && JSON.stringify(H.slotsFor([{ slot: 'lunch' }], false)) === '["lunch","dinner"]');
-  check('Hearth: breakfast, lunch and dinner', JSON.stringify(H.slotsFor([], true)) === '["breakfast","lunch","dinner"]');
+  check('Hearth: breakfast, lunch, dinner, snacks and drinks', JSON.stringify(H.slotsFor([], true)) === '["breakfast","lunch","dinner","snack","drink"]');
   check('the app\'s own lists do not count against Free', L.countedLists([{ title: 'A' }, { title: 'Cooked, ready to eat' }, { title: 'Not on a day yet' }, { title: 'B', archived: true }]) === 1);
 
   hearth.setHearthForTests(true);
@@ -489,7 +489,7 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   check('seven days across, today first and pressed', dayBtns.length === 7 && dayBtns[0].getAttribute('aria-current') === 'date' && dayBtns[0].getAttribute('aria-pressed') === 'true');
   check('each day says whether anything is planned', dayBtns.every((b) => /planned/.test(b.getAttribute('aria-label'))));
   check('one day shown: Today', $('#plan-home-day-h').textContent === 'Today');
-  check('Hearth plans breakfast, lunch and dinner', ['Breakfast', 'Lunch', 'Dinner'].every((w) => $$('.plan-home-day .plan-home-slot').some((n) => n.textContent === w)));
+  check('Hearth plans breakfast, lunch, dinner, snacks and drinks', ['Breakfast', 'Lunch', 'Dinner', 'Snacks', 'Drinks'].every((w) => $$('.plan-home-day .plan-home-slot').some((n) => n.textContent === w)));
   dayBtns[1].click();
   await settle();
   check('tapping a day shows that day', $('#plan-home-day-h').textContent === 'Tomorrow' && $$('.plan-home-daybtn')[1].getAttribute('aria-pressed') === 'true');
@@ -520,14 +520,26 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   if (withMeal >= 0) {
     $$('.plan-home-daybtn')[withMeal].click();
     await settle();
-    const row = $('.plan-home-day button.plan-home-row:not(.plan-home-add)');
-    row.click();
-    await settle();
-    check('a meal opens one sheet of choices', !!sheet() && ['Move to another day', 'Swap with another day', 'Take off the plan'].every((t) => !!byText('button', new RegExp(t), sheet())));
-    const close = sheet().querySelector('.sheet-close, [aria-label="Close"]');
-    if (close) close.click();
-    await settle();
+    // 4 Dec 2026: a planned meal is a plate; its row opens the plate.
+    const row = $('.plan-home-day a.plan-home-row');
+    check('a planned meal opens its plate', !!row && /^#\/plan-plate\?d=\d{4}-\d{2}-\d{2}&s=[a-z]+$/.test(row.getAttribute('href')));
   }
+  check('the range opens a calendar', $('.plan-home-weeklabel').tagName === 'BUTTON' && $('.plan-home-weeklabel').getAttribute('aria-haspopup') === 'dialog');
+  const firstShown = $$('.plan-home-daybtn')[0].dataset.iso;
+  $('.plan-home-weeklabel').click();
+  await settle();
+  const calDays = sheet() ? [...sheet().querySelectorAll('.plan-cal-day')] : [];
+  check('the calendar shows the month, today marked, past days shut', calDays.length >= 28 && calDays.some((b) => b.getAttribute('aria-current') === 'date') && calDays.filter((b) => b.disabled).length < calDays.length);
+  const nextMonth = sheet() && sheet().querySelector('.plan-cal-nav[aria-label="The month after"]');
+  if (nextMonth) { nextMonth.click(); await settle(); }
+  const pick = sheet() ? [...sheet().querySelectorAll('.plan-cal-day:not(:disabled)')][20] : null;
+  if (pick) { pick.click(); await settle(200); }
+  check('a day next month: Plan moves to its week, that day chosen', !!pick && $$('.plan-home-daybtn')[0].dataset.iso !== firstShown && $$('.plan-home-daybtn').some((b) => b.getAttribute('aria-pressed') === 'true'));
+  $$('.plan-home-weekbtn').find((b) => /Earlier/.test(b.textContent)).click();
+  await settle(200);
+  check('a swipe right to left is the week after', H.swipeDirection(-80, 10) === 'next' && H.swipeDirection(80, 10) === 'back' && H.swipeDirection(-30, 0) === '' && H.swipeDirection(-80, 70) === '');
+  check('a month is Monday to Sunday', H.monthGrid('2026-12').weeks[0][0] === null && H.monthGrid('2026-12').weeks[0][1] === '2026-12-01' && H.monthGrid('2026-12').title === 'December 2026');
+  check('months move across a year', H.shiftMonth('2026-12', 1) === '2027-01' && H.shiftMonth('2027-01', -1) === '2026-12');
   $('.plan-home-more').click();
   await settle();
   check('the rest is under •••', ['Update the shopping list', 'The whole week', 'See as a grid', 'Weeks ahead'].every((t) => !!byText('button', new RegExp(t), sheet())));
@@ -597,6 +609,52 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   if (yes) yes.click();
   await settle(150);
   check('deleted: gone from your lists', L.readListsNow().lists.find((l) => l.id === made.data.id).archived === true);
+}
+
+// ---- 4 Dec 2026: a meal is a plate ------------------------------------------
+{
+  const P = await imp('js/lib/plate.js');
+  check('a plate has one address per day and meal', P.plateHref('2026-12-02', 'dinner') === '#/plan-plate?d=2026-12-02&s=dinner' && JSON.stringify(P.readPlace('#/plan-plate?d=2026-12-02&s=dinner')) === '{"iso":"2026-12-02","slot":"dinner"}');
+  check('a made-up address is refused', P.readPlace('#/plan-plate?d=2026-13-40&s=dinner') === null && P.readPlace('#/plan-plate?d=2026-12-02&s=supper') === null);
+  check('the chooser comes back to the plate', (await imp('js/lib/planDraft.js')).returnPathFor({ origin: P.plateOrigin('2026-12-02', 'drink') }) === 'plan-plate?d=2026-12-02&s=drink' && P.placeFromOrigin('plate:2026-12-02:dinner').slot === 'dinner' && P.placeFromOrigin('plate:2026-12-02:x') === null);
+  const t = P.timeline([
+    { id: 'a', name: 'Wellington', steps: [{ instruction: 'Fry', duration_min: 12 }, { instruction: 'Bake', duration_min: 35 }] },
+    { id: 'b', name: 'Broccoli', steps: [{ instruction: 'Cut', duration_min: 2 }, { instruction: 'Steam', duration_min: 4 }] },
+    { id: 'c', name: 'Roast potatoes', steps: [] }]);
+  check('one recipe: the longest part starts first', t.total === 47 && t.rows[0].part === 'Wellington' && t.rows[0].at === 0);
+  check('and every part finishes together', t.rows[t.rows.length - 1].part === 'Broccoli' && t.rows[t.rows.length - 1].at + 4 === 47);
+  check('a part with no steps is listed as missing', t.missing.length === 1 && t.missing[0].name === 'Roast potatoes');
+  check('a step\'s own words give its time', P.saidMinutes('Bake for 20–25 minutes') === 25 && P.saidMinutes('Simmer for 1 hour') === 60 && P.stepMinutes({ instruction: 'Stir' }) === 0);
+  check('typed steps are tidied, empty ones dropped', JSON.stringify(P.cleanSteps([{ instruction: ' Cut into florets ', minutes: '2' }, { instruction: '', minutes: '5' }])) === '[{"instruction":"Cut into florets","duration_min":2}]');
+  check('times read as a clock', P.atWords(65) === '1:05' && P.clockWords(70) === '1 hr 10 min' && P.clockWords(45) === '45 min');
+  const PP = await imp('js/views/planPlate.js');
+  const idea = (await imp('js/data/mealIdeas.js')).IDEA_NOTE;
+  check('a part says what it is', PP.partNote({ meals: { name: 'Roast potatoes', method_note: idea } }, []) === 'Just the name · add steps or a recipe'
+    && PP.partNote({ meals: { name: 'Broccoli', method_note: idea } }, [{ duration_min: 2 }, { duration_min: 4 }]) === 'Your 2 steps · 6 min'
+    && PP.partNote({ meals: { name: 'Wellington', prep_minutes: 25, cook_minutes: 45 } }) === 'Recipe · 1 hr 10 min');
+
+  hearth.setHearthForTests(true);
+  await open('#/plan-plate?d=2026-12-02&s=dinner', 'planPlate.js');
+  await settle(200);
+  check('the plate is named for its day and meal', $('h1') && $('h1').textContent === 'Wednesday dinner');
+  check('type anything, with a label', !!$('#plate-type') && !!document.querySelector('label[for="plate-type"]'));
+  check('+ Meal, + Item and + Out', ['+ Meal', '+ Item', '+ Out'].every((w) => $$('.plate-add-main').some((n) => n.textContent === w)));
+  check('one recipe for the meal', !!byText('a', /Open the dinner recipe/));
+  $$('.plate-add').find((b) => /\+ Item/.test(b.textContent)).click();
+  await settle();
+  check('+ Item asks how: a name, quick steps or a recipe', !!sheet() && sheet().querySelectorAll('input[type="radio"][name="plate-how"]').length === 3 && !!sheet().querySelector('#plate-item-name'));
+  const stepsRadio = sheet() && sheet().querySelector('#plate-how-steps');
+  if (stepsRadio) { stepsRadio.checked = true; stepsRadio.dispatchEvent(new window.Event('change')); await settle(); }
+  check('quick steps: a step and its minutes, each labelled', !!sheet() && !sheet().querySelector('.plate-steps').hidden && [...sheet().querySelectorAll('.plate-step input')].every((i) => !!sheet().querySelector(`label[for="${i.id}"]`)));
+  const closeP = sheet() && sheet().querySelector('.sheet-close, [aria-label="Close"]');
+  if (closeP) closeP.click();
+  await settle();
+  await open('#/plan-cook?d=2026-12-02&s=dinner', 'planCook.js');
+  await settle(200);
+  check('the meal in order opens, back to the plate', !!$('h1') && !!$('.back-link') && /plan-plate/.test($('.back-link').getAttribute('href')));
+  await open('#/plan-plate?d=nonsense&s=dinner', 'planPlate.js');
+  await settle();
+  check('a broken address says so', /could not be found/.test($('h1').textContent));
 }
 
 if (typeof cleanup === 'function') cleanup();
