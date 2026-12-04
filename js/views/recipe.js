@@ -1,4 +1,5 @@
-// js/views/recipe.js — 01 Dec 2026 v23
+// js/views/recipe.js — 4 Dec 2026 v24
+// v24: a part of a dish (parts.json) links to its dish under the title.
 // v23: the full-detail standard (RECIPE_STEP_STYLE.md v2) — prep, cook and
 // total at the top, What you need, how each ingredient is cut, the method in
 // its stages with Simple / Full, and How to … for a technique.
@@ -465,6 +466,14 @@ export function render(mountEl) {
 
     heading.textContent = recipe.name;
     document.title = `${recipe.name} · Home-OS`;
+
+    // 4 Dec 2026: a part of a dish (parts.json) says which dish, with a link.
+    if (recipe.part_of && recipe.part_of.slug) {
+      const from = el('p', { class: 'recipe-credit' });
+      from.append('Part of ');
+      from.appendChild(el('a', { href: `#/recipe?r=${encodeURIComponent(recipe.part_of.slug)}`, text: recipe.part_of.name || 'the whole dish' }));
+      body.appendChild(from);
+    }
 
     // ---- Where it came from (Phase 33) -------------------------------------
     // An imported recipe is someone's work; the credit sits under the title

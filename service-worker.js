@@ -1,4 +1,5 @@
-// service-worker.js — 4 Dec 2026 v221
+// service-worker.js — 4 Dec 2026 v222
+// v222: parts of recipes (data/recipe_library/parts.json, scripts/build_parts.py); recipeLibrary v12, library v10, recipe v24. Shell v270.
 // v221: plate items reach Shop (mealIdeas v4); smart choice on Shop (lib/smartChoice.js, data/smartChoice.js, new; kitchenShop v19; planShopping v6). Shell v269.
 // v220: a meal is a plate (views/planPlate.js, views/planCook.js, lib/plate.js, new; planHome v4 with calendar and swipe; routes v23). Shell v268.
 // v219: Plan moves a week at a time and takes sides (planHome.js v3, mealIdeas.js v2, components.css v127). Shell v267.
@@ -365,7 +366,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v269';
+const CACHE_NAME = 'home-os-shell-v270';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -468,9 +469,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=269',
-  './css/base.css?v=269',
-  './css/components.css?v=269',
+  './css/tokens.css?v=270',
+  './css/base.css?v=270',
+  './css/components.css?v=270',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

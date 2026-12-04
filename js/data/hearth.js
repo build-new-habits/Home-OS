@@ -1,4 +1,5 @@
-// js/data/hearth.js — 30 Nov 2026 v6
+// js/data/hearth.js — 4 Dec 2026 v7
+// v7: parts of recipes never take a place in Free's month; a part is open with its dish.
 // v6: Free is a good notebook; Hearth is a second pair of eyes (Graeme, 30 Nov
 // 2026). prepAhead and freshTrips: the app thinking ahead for you.
 // v5: upkeepOccasion card; the Upkeep week card says Hearth fits the week to your time each day.
@@ -209,10 +210,15 @@ function hash(text) {
  */
 export function libraryThisMonth(slugs = [], now = new Date(), size = FREE_LIMITS.libraryPerMonth) {
   const key = monthKey(now);
-  return [...new Set(slugs)].sort((a, b) => hash(`${key}:${a}`) - hash(`${key}:${b}`) || a.localeCompare(b)).slice(0, size);
+  // 4 Dec 2026: parts of recipes (parts.json, slugs 'part-<dish>-…') never
+  // take a dish's place in Free's month; a part is open when its dish is.
+  return [...new Set(slugs)].filter((x) => !String(x).startsWith('part-')).sort((a, b) => hash(`${key}:${a}`) - hash(`${key}:${b}`) || a.localeCompare(b)).slice(0, size);
 }
 
 /** Can a library recipe be opened and planned this month? */
 export function libraryOpen(slug, allSlugs, now = new Date()) {
-  return isHearth() || libraryThisMonth(allSlugs, now).includes(slug);
+  if (isHearth()) return true;
+  const month = libraryThisMonth(allSlugs, now);
+  if (String(slug).startsWith('part-')) return month.some((dish) => String(slug).startsWith(`part-${dish}-`));
+  return month.includes(slug);
 }

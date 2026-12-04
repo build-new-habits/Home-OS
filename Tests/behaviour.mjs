@@ -1129,6 +1129,21 @@ const libRecipes = [
 
 eq('no filters returns everything', filterRecipes(libRecipes, {}).length, 3);
 eq('cuisine narrows', filterRecipes(libRecipes, { cuisine: 'Italian' }).length, 1);
+// 4 Dec 2026: parts of recipes are found by searching or asked for.
+{
+  const withPart = [...libRecipes, { slug: 'part-x-salsa-verde', name: 'Salsa verde (from Sea bass)', part: 'Salsa verde', part_of: { slug: 'x', name: 'Sea bass' }, cuisine: 'Italian', budget_tier: 'special', default_slot: 'dinner', dietary_tags: [], ingredients: [{ ref: 'fresh-parsley' }] }];
+  eq('browsing leaves parts out', filterRecipes(withPart, {}).length, 3);
+  eq('searching finds a part', filterRecipes(withPart, { term: 'salsa verde' }).length, 1);
+  eq('asking for parts gives only parts', filterRecipes(withPart, { parts: 'only' }).length, 1);
+  eq('everything when asked', filterRecipes(withPart, { parts: 'all' }).length, 4);
+}
+{
+  const H = await import(`${REPO}/js/data/hearth.js`);
+  const slugs = Array.from({ length: 40 }, (_, i) => `dish-${i}`);
+  const month = H.libraryThisMonth(slugs, new Date('2026-12-04'), 5);
+  const withParts = [...slugs, ...slugs.map((s) => `part-${s}-sauce`)];
+  eq('parts never take a dish\'s place in Free\'s month', JSON.stringify(H.libraryThisMonth(withParts, new Date('2026-12-04'), 5)), JSON.stringify(month));
+}
 eq('slot narrows', filterRecipes(libRecipes, { default_slot: 'lunch' }).length, 1);
 eq('filters combine', filterRecipes(libRecipes, { cuisine: 'Indian', default_slot: 'dinner' }).length, 1);
 

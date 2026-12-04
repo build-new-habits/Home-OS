@@ -1,4 +1,5 @@
-// js/views/meals/library.js — 27 Nov 2026 v9
+// js/views/meals/library.js — 4 Dec 2026 v10
+// v10: Sauces, sides and parts: parts of dishes on their own (parts.json).
 // v9: How it's cooked: roast, oven-baked, traybake, one pot, on the hob,
 // pan-fried, stir-fry, grilled, slow-cooked, steamed, microwave, no cooking,
 // each with its count (Phase 43).
@@ -67,7 +68,7 @@ export function createLibraryPanel({ signal, isDestroyed, onAdded, ownPage = fal
   let libraryNotes = new Map();
   let libraryLoaded = false;
   const libraryFilters = {
-    quick: false, term: '', cuisine: '', budget_tier: '', default_slot: '', course: COURSES.some((c) => c.value === course) ? course : '', dietary: [], method: '',
+    quick: false, parts: 'search', term: '', cuisine: '', budget_tier: '', default_slot: '', course: COURSES.some((c) => c.value === course) ? course : '', dietary: [], method: '',
     favouritesOnly: false
   };
   const libraryList = el('ul', { class: 'library-list' });
@@ -256,7 +257,9 @@ function renderLibrary() {
     ['Vegetarian', () => (libraryFilters.dietary || [])[0] === 'vegetarian', (on) => { libraryFilters.dietary = on ? [] : ['vegetarian']; }],
     ['Vegan', () => (libraryFilters.dietary || [])[0] === 'vegan', (on) => { libraryFilters.dietary = on ? [] : ['vegan']; }],
     ['30 minutes or less', () => libraryFilters.quick === true, (on) => { libraryFilters.quick = !on; }],
-    ['Puddings', () => libraryFilters.course === 'pudding', (on) => { libraryFilters.course = on ? '' : 'pudding'; }]
+    ['Puddings', () => libraryFilters.course === 'pudding', (on) => { libraryFilters.course = on ? '' : 'pudding'; }],
+    // v10 (Graeme, 4 Dec 2026): a dish's salsa verde, mash or pastry on its own.
+    ['Sauces, sides and parts', () => libraryFilters.parts === 'only', (on) => { libraryFilters.parts = on ? 'search' : 'only'; }]
   ];
   for (const [label, isOn, toggle] of quick) {
     const chip = el('button', { type: 'button', class: 'chip-toggle', text: label });
