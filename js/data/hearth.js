@@ -1,4 +1,5 @@
-// js/data/hearth.js — 4 Dec 2026 v7
+// js/data/hearth.js — 4 Dec 2026 v8
+// v8: a linked home has Hearth while the home that linked it does (046, hearth_via_link).
 // v7: parts of recipes never take a place in Free's month; a part is open with its dish.
 // v7: the Basics are open to everyone and never take a dish's place.
 // v6: Free is a good notebook; Hearth is a second pair of eyes (Graeme, 30 Nov
@@ -71,6 +72,7 @@ export const WHAT_HEARTH_ADDS = {
   hiddenLists: 'Hearth keeps a list from someone in the house, like presents, so their phone is never sent it.',
   lists: 'Hearth keeps as many lists as you like: Christmas, birthdays, holidays, presents, all at once.',
   sendRecipe: 'Hearth sends a meal’s recipe to someone, on WhatsApp or anywhere: “Can you cook dinner tonight? Here’s the recipe”, and says who’s cooking on everyone’s plan.',
+  linkedHomes: 'Hearth links up to 3 homes to yours, like a son or daughter at university: they plan and shop for their own home, you share family recipes and send them meals, and they get Hearth too.',
   aiImport: 'Hearth reads a recipe from a photo of a cookbook page or card, or from a messy caption, and rewrites the steps plainly, with vegetarian and vegan swaps.'
 };
 
@@ -123,6 +125,11 @@ export async function loadHearth({ force = false } = {}) {
     }
     const row = (data && data[0]) || null;
     known = { hearth: rowIsHearth(row), until: row ? row.hearth_until : null, from: 'household' };
+    // v8: Hearth through a linked home. Before 046 the function is missing: Free stays Free.
+    if (!known.hearth && typeof supabase.rpc === 'function') {
+      const via = await supabase.rpc('hearth_via_link').then((r) => r, () => null);
+      if (via && !via.error && via.data === true) known = { hearth: true, until: null, from: 'link' };
+    }
     writeCache(known);
     return known;
   } catch {

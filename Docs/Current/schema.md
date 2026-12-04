@@ -1,5 +1,5 @@
 # Home PWA: Schema (Canonical)
-4 Dec 2026 v41
+4 Dec 2026 v42
 
 **This is the single source of truth for the database.** Every phase reads
 this before writing code. If live code and this document disagree, stop and
@@ -13,6 +13,42 @@ policies**, 3 trigger functions, 26 update triggers.
 ownership; 5 remain personal. See §0f and §4.
 
 ---
+
+## 0am. Revision 46 — linked homes (4 Dec 2026)
+
+Three new tables, six SECURITY DEFINER functions, and one extra SELECT
+policy on each of `meals`, `meal_ingredients`, `meal_steps` and `foods`.
+
+A linked home is its own household (someone living away): its own plan,
+shopping, cupboard and Upkeep. `household_links` joins two homes. The home
+that invites (`home_id`) shares its recipes and can send meals; the linked
+home (`linked_id`) shares its recipes back only if it chooses
+(`back_recipes`, off by default). No insert or update policy: a link is made
+by `redeem_link_invite(code, share_back)` and changed by
+`set_link_sharing(link, recipes, meals)`, which changes only the caller's
+side. Either side deletes (unlinks). At most 3 links per home, checked in the
+function. `peek_link_invite(code)` says who is linking before accepting;
+like `redeem_household_invite`, both return a reason, never the row.
+
+`linked_recipe_household_ids()` is the homes whose recipes I can read. The
+four extra policies are SELECT only and combine with the existing ones by
+OR, so nothing a household could do before changes. Planning or saving a
+linked recipe goes through `copy_linked_meal(source)`, which copies the meal,
+its ingredients (foods matched by name in my home, or copied) and steps, so
+unlinking never breaks a plan. Allowed for a recipe readable through a link
+or sent to me.
+
+`sent_meals`: a meal sent from the inviting home, with a note. The receiver
+answers it (`planned`, `saved`, `dismissed`) and keeps `copied_meal_id`, so
+one sent meal is copied once. Insert is allowed only on a live link with
+`send_meals` on, from the home side.
+
+`hearth_via_link()`: a linked home has Hearth while the home that linked it
+does (js/data/hearth.js v8). Usuals and smart choices stay on each phone and
+are not shared. Before 046, the app says linked homes need a database update
+and shows nothing linked.
+
+Migration: `migrations/046_linked_homes.sql`.
 
 ## 0al. Revision 45 — shopping days for an event list (4 Dec 2026)
 
@@ -1306,6 +1342,7 @@ this column exists to prevent.
 ### meals
 | Column | Type | Notes |
 |---|---|---|
+| household_id | uuid | not null, default my_household_id() (revision 8 pattern). Read by a linked home's `.eq('household_id', …)` when it shares recipes (revision 46) |
 | name | text | not null |
 | method_note | text | nullable — the one-line caveat belonging to no single step (revision 11) |
 | cuisine | text | nullable; free text, no CHECK — the set is open (revision 14) |
@@ -1542,6 +1579,56 @@ Members with `role = 'child'` are not offered macro targets at all
 Redemption is **not** a direct insert. It goes through
 `redeem_household_invite(text)`, SECURITY DEFINER with a pinned
 `search_path`, which returns a reason string and never the row.
+
+### household_links
+| Column | Type | Notes |
+|---|---|---|
+| home_id | uuid | not null, references households, on delete cascade; the home that invited |
+| linked_id | uuid | not null, references households, on delete cascade; the linked home. Unique with home_id; never equal to it |
+| home_name | text | not null, default 'Home'; check length 1–60. The inviting home's name when linked |
+| linked_name | text | not null, default 'Linked home'; check length 1–60. What the inviting home calls them ("Sam") |
+| where_words | text | nullable; check length ≤ 40 ("Bristol, university") |
+| share_recipes | boolean | not null, default true; home side |
+| send_meals | boolean | not null, default true; home side |
+| back_recipes | boolean | not null, default false; linked side |
+
+RLS: select and delete when either home is mine. No insert or update
+policy: `redeem_link_invite` makes a link, `set_link_sharing` changes it.
+
+### household_link_invites
+| Column | Type | Notes |
+|---|---|---|
+| home_id | uuid | not null, default my_household_id(), on delete cascade |
+| created_by | uuid | not null, default auth.uid() |
+| code | text | not null, **unique**; check length 6–12 |
+| from_name | text | not null, default 'Someone'; check length 1–60 |
+| linked_name | text | not null; check length 1–60 |
+| where_words | text | nullable; check length ≤ 40 |
+| share_recipes | boolean | not null, default true |
+| send_meals | boolean | not null, default true |
+| expires_at | timestamptz | not null, default now() + 7 days |
+| redeemed_at | timestamptz | nullable; non-null means used |
+| redeemed_by | uuid | nullable, references auth.users |
+
+RLS: the inviting home only (all). Read by others only through
+`peek_link_invite` and `redeem_link_invite`.
+
+### sent_meals
+| Column | Type | Notes |
+|---|---|---|
+| link_id | uuid | not null, references household_links, on delete cascade |
+| from_household | uuid | not null, default my_household_id(), on delete cascade |
+| to_household | uuid | not null, references households, on delete cascade |
+| sent_by | uuid | not null, default auth.uid() |
+| meal_id | uuid | not null, references meals, on delete cascade; the sender's recipe |
+| meal_name | text | not null; check length 1–200; kept so the card reads without the recipe |
+| from_name | text | not null, default 'Home'; check length 1–60 |
+| note | text | nullable; check length ≤ 300 |
+| status | text | not null, default 'new'; check new/planned/saved/dismissed |
+| copied_meal_id | uuid | nullable, references meals, on delete set null; the receiver's copy |
+
+RLS: both homes read; the sender inserts on a live link with send_meals on
+and deletes; the receiver updates.
 
 ### meal_steps
 | Column | Type | Notes |

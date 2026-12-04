@@ -1,4 +1,5 @@
-/* css/components.css — 04 Dec 2026 v132 */
+/* css/components.css — 04 Dec 2026 v133 */
+/* v133: linked homes; sent from home. */
 /* v132: probably due about now; send a recipe. */
 /* v131: shopping days on an event list. */
 /* v130: ready-made items on + Item. */
@@ -5987,3 +5988,25 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .shop-due-line { display: flex; align-items: center; gap: var(--space-3); min-height: 52px; border-top: 1px solid var(--color-border); }
 .shop-due-line:first-child { border-top: 0; }
 .shop-due { margin-top: 0; }
+
+/* ---- Linked homes (Settings, linkedHome.js, linkAccept.js; 046) ---------- */
+.linked-homes { min-width: 0; }
+.linked-list { display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-2) 0; }
+.linked-row { display: flex; align-items: center; gap: var(--space-3); min-height: 48px; padding: var(--space-2) var(--space-3); border-radius: 12px; background: var(--color-surface); color: var(--color-text); text-decoration: none; }
+.linked-row:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
+.linked-choices { border: 0; padding: 0; margin: var(--space-3) 0; }
+.linked-home { display: flex; flex-direction: column; gap: var(--space-4); padding-bottom: var(--space-4); }
+.linked-section { display: flex; flex-direction: column; gap: var(--space-3); }
+.linked-sub-h { font-size: var(--text-base); margin: var(--space-2) 0 0; }
+.linked-fold > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+.linked-offer { margin: 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-1); }
+
+/* ---- Sent from home (Kitchen, sentMealsCard.js) ---------------------------- */
+.sent-meals { margin: 0 0 var(--space-4); }
+.sent-h { font-size: var(--text-base); margin: 0 0 var(--space-2); }
+.sent-list { display: flex; flex-direction: column; gap: var(--space-3); }
+.sent-card { background: var(--color-surface); border-radius: 20px; padding: var(--space-3) var(--space-4); display: flex; flex-direction: column; gap: var(--space-1); }
+.sent-from { margin: 0; font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); }
+.sent-name { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); }
+.sent-note { margin: 0; color: var(--color-text-muted); font-style: italic; }
+.sent-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }

@@ -1,4 +1,5 @@
-// js/views/kitchen.js — 30 Nov 2026 v6
+// js/views/kitchen.js — 4 Dec 2026 v7
+// v7: Sent from home, under Tonight: meals sent from a linked home (046).
 // v6 (quality review, wave 2): rebuilt from the approved canvas, "Home: a
 // calmer design, Free and Hearth". Kitchen is recipes and what's in:
 //   • the shared head (components/pageHead.js), warm on Hearth;
@@ -25,6 +26,8 @@ import { recipePhoto } from '../components/recipePhoto.js';
 import { pageHead, rowGroup, linkRow } from '../components/pageHead.js';
 import { icon } from '../lib/icons.js';
 import { el } from '../lib/dom.js';
+import { sentMealsCard } from '../components/sentMealsCard.js';
+import { isLocalMode } from '../lib/localClient.js';
 
 /** Monday-first index of today, matching mealPlan.DAYS. */
 function todayDayIndex() {
@@ -50,6 +53,7 @@ export function render(mountEl) {
 
   const tonightWrap = el('div');
   mountEl.appendChild(tonightWrap);
+  if (!isLocalMode()) mountEl.appendChild(sentMealsCard({ isDestroyed: () => destroyed }));
 
   const main = rowGroup();
   const rows = new Map();

@@ -1,4 +1,5 @@
-// js/views/settings.js — 01 Dec 2026 v25
+// js/views/settings.js — 04 Dec 2026 v26
+// v26: Linked homes under Household (Hearth, migration 046).
 // v25: Recipe steps — Full detail or Simple, kept on this phone (lib/recipeDetail.js).
 // v24: Text size, first in How it looks, which now names it (revision 33).
 // v23: a Hearth line under the heading: which tier, and what it adds (Phase 36a).
@@ -39,6 +40,7 @@ import {
   createInvite, listInvites, revokeInvite, redeemInvite
 } from '../data/household.js';
 import { confirmDialog } from '../components/confirmDialog.js';
+import { buildLinkedHomesSection } from '../components/linkedHomesSection.js';
 import { isLocalMode, leaveLocalMode } from '../lib/localClient.js';
 import { WEEK_START_CHOICES, foodWeekStartDay, setFoodWeekStartDay } from '../lib/foodWeek.js';
 import { requestListSync } from '../data/listSync.js';
@@ -704,6 +706,7 @@ export function render(mountEl) {
       controller,
       onChanged: () => loadHousehold(slot)
     }));
+    if (!isLocalMode()) slot.appendChild(buildLinkedHomesSection({ household: result.data, signal: controller.signal }));
   }
 
   function renderBody() {
