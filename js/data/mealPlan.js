@@ -1,4 +1,5 @@
-// js/data/mealPlan.js — 4 Dec 2026 v10
+// js/data/mealPlan.js — 4 Dec 2026 v11
+// v11: a meal planned on Free is for one until you change it; Hearth sizes it for the household.
 // v10: drink is a valid slot (planned from a plate; the grid keeps four rows).
 // v9: the meal embed reads method_note, so an idea (data/mealIdeas.js) is known on the plan.
 // v8: getPlanEntry() for a recipe opened from the plan; removing an entry
@@ -35,6 +36,7 @@ import { supabase } from '../supabaseClient.js';
 const TABLE = 'weekly_meal_plan';
 import { thisWeekStart, isWeekStart } from '../lib/weeks.js';
 import { forgetEntry } from './plannedHave.js';
+import { loadHearth, isHearth } from './hearth.js';
 
 /** Matches the day_of_week CHECK constraint exactly. Order is display order. */
 export const DAYS = [
@@ -201,6 +203,13 @@ export async function addPlanEntry({
   week_start = thisWeekStart(), is_leftover = false
 }) {
   if (!meal_id) return { ok: false, error: new Error('Pick a meal first.') };
+  // v11 (Graeme, 4 Dec 2026): "free can manually adjust for portions in
+  // planning meals, otherwise it's for 1". Hearth sizes a meal for the
+  // household; Free plans one portion until you change it.
+  if (!is_leftover && normaliseServes(serves_override) === null) {
+    await loadHearth().catch(() => null);
+    if (!isHearth()) serves_override = 1;
+  }
   if (is_leftover && leftoverColumn !== true) {
     return { ok: false, error: new Error('Leftovers can be planned once the next database update is in.') };
   }

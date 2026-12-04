@@ -70,6 +70,7 @@ export const WHAT_HEARTH_ADDS = {
   dayNutrition: 'Hearth adds up the whole day for you: energy, carbs, fat, protein and fibre, against UK reference intakes. Every recipe still shows its own.',
   hiddenLists: 'Hearth keeps a list from someone in the house, like presents, so their phone is never sent it.',
   lists: 'Hearth keeps as many lists as you like: Christmas, birthdays, holidays, presents, all at once.',
+  sendRecipe: 'Hearth sends a meal’s recipe to someone, on WhatsApp or anywhere: “Can you cook dinner tonight? Here’s the recipe”, and says who’s cooking on everyone’s plan.',
   aiImport: 'Hearth reads a recipe from a photo of a cookbook page or card, or from a messy caption, and rewrites the steps plainly, with vegetarian and vegan swaps.'
 };
 
