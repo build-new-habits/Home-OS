@@ -466,6 +466,18 @@
    "default_slot": "breakfast",
    "default_serves": 2,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 30,
+   "equipment": [
+    "a roasting tray",
+    "a large frying pan",
+    "a small saucepan",
+    "a sharp knife and chopping board",
+    "tongs",
+    "a fish slice",
+    "a wooden spoon"
+   ],
    "method_note": "Everything wants a different pan. Start what takes longest.",
    "ingredients": [
     {
@@ -491,12 +503,14 @@
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "mushroom-chestnut",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sliced"
     },
     {
      "ref": "vegetable-oil",
@@ -506,40 +520,63 @@
    ],
    "steps": [
     {
+     "step_group": "Get ready",
      "instruction": "Heat the oven to 200C.",
-     "step_group": "Prep"
+     "about_min": 1
     },
     {
-     "instruction": "Put {{ing:sausage-pork}} on a tray. Roast 25 minutes.",
-     "duration_min": 25,
-     "step_group": "Cook"
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:tomato-medium}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:tomato-medium}} and slice {{ing:mushroom-chestnut}}.",
-     "step_group": "Prep",
+     "step_group": "Get ready",
+     "instruction": "Wipe and slice {{ing:mushroom-chestnut}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:baked-beans}} into the small pan.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Put {{ing:sausage-pork}} on the tray. Roast at 200C for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Starting to brown and sizzle."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Turn the sausages. Add {{ing:bacon-rasher-back}}. Roast for 15 minutes more.",
+     "duration_min": 15,
+     "look_for": "Sausages browned all over, 70C in the middle with no pink. Bacon cooked through, edges starting to crisp.",
+     "note": "Pork sausages must be cooked right through: 70C, or cut one open and check there is no pink."
+    },
+    {
+     "step_group": "Pan",
+     "instruction": "On a medium heat, fry the mushrooms and tomatoes in {{ing:vegetable-oil}} for 6 minutes.",
+     "duration_min": 6,
+     "how": "Put the tomatoes in cut side down and leave them; move the mushrooms around them.",
+     "look_for": "Mushrooms golden, tomatoes softened and lightly coloured on the cut side.",
      "while_waiting": true
     },
     {
-     "instruction": "After 10 minutes, add {{ing:bacon-rasher-back}} to the tray.",
-     "step_group": "Cook"
-    },
-    {
-     "instruction": "Put a frying pan on a medium heat with {{ing:vegetable-oil}}.",
-     "step_group": "Cook"
-    },
-    {
-     "instruction": "Fry the mushrooms and tomatoes 6 minutes.",
-     "duration_min": 6,
-     "step_group": "Cook"
-    },
-    {
-     "instruction": "Heat {{ing:baked-beans}} in a small pan for 5 minutes.",
+     "step_group": "Pan",
+     "instruction": "Warm the beans on a low heat for 5 minutes, stirring now and then.",
      "duration_min": 5,
-     "step_group": "Cook"
+     "look_for": "Steaming and bubbling gently at the edges.",
+     "while_waiting": true
     },
     {
-     "instruction": "Fry {{ing:egg-medium}} to your liking in the same pan.",
-     "step_group": "Cook"
+     "step_group": "Pan",
+     "instruction": "Push the mushrooms and tomatoes aside. Fry {{ing:egg-medium}} in the same pan for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Whites fully set with no clear jelly; yolks as runny as you like them."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Share everything between two warm plates.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -1632,6 +1669,21 @@
    "default_slot": "dinner",
    "default_serves": 6,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 55,
+   "equipment": [
+    "a large saucepan, for the potatoes",
+    "a wide saucepan or deep frying pan",
+    "a measuring jug",
+    "a whisk",
+    "a colander",
+    "a potato masher",
+    "a baking dish (about 2 litres)",
+    "a slotted spoon",
+    "a sharp knife and chopping board",
+    "a grater"
+   ],
    "method_note": "Make it ahead and bake from the fridge: add 10 minutes.",
    "ingredients": [
     {
@@ -1647,7 +1699,8 @@
     {
      "ref": "prawns-cooked",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "defrosted if frozen, patted dry"
     },
     {
      "ref": "milk-semi-skimmed",
@@ -1672,78 +1725,132 @@
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "lemon",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "potato-medium",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into even chunks"
     },
     {
      "ref": "cheddar-cheese",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Peel {{ing:potato-medium}}. Cut into chunks. Boil 18 minutes, until soft.",
-     "duration_min": 18,
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Cut them into even chunks.",
+     "about_min": 8,
+     "look_for": "Pieces about the size of an egg, so they cook together."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-parsley}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:prawns-cooked}} dry with kitchen paper.",
+     "about_min": 1,
+     "how": "If frozen, defrost them in the fridge first. Wet prawns water down the sauce."
+    },
+    {
      "step_group": "Mash",
+     "instruction": "Boil the potatoes in the large pan for 18 minutes, until soft.",
+     "duration_min": 18,
+     "how": "Cover with cold water, bring to the boil on a high heat, then turn to medium so it bubbles steadily.",
+     "look_for": "A knife slides in with no resistance and the edges start to crumble."
+    },
+    {
+     "step_group": "Filling",
+     "instruction": "Put {{ing:cod-fillet}} and {{ing:salmon-fillet}} in the wide pan with {{ing:milk-semi-skimmed}}.",
+     "about_min": 1,
      "while_waiting": true
     },
     {
-     "instruction": "Heat the oven to 200C.",
-     "step_group": "Filling"
-    },
-    {
-     "instruction": "Put {{ing:cod-fillet}} and {{ing:salmon-fillet}} in a pan with {{ing:milk-semi-skimmed}}.",
-     "step_group": "Filling"
-    },
-    {
-     "instruction": "Simmer (small bubbles) 5 minutes, until the fish starts to flake. Lift out the fish.",
+     "step_group": "Filling",
+     "instruction": "Simmer on a low heat for 5 minutes, until the fish starts to flake.",
      "duration_min": 5,
-     "step_group": "Filling"
+     "look_for": "Fish opaque at the edges and starting to flake. Milk steaming with small bubbles: watch it, as boiling milk rises fast."
     },
     {
-     "instruction": "Pour the milk into a jug.",
-     "step_group": "Filling"
+     "step_group": "Filling",
+     "instruction": "Lift the fish onto a plate. Pour the milk into the jug.",
+     "about_min": 1
     },
     {
-     "instruction": "Melt 40 g of the butter in the pan. Stir in {{ing:flour-plain}}. Cook 1 minute.",
+     "step_group": "Filling",
+     "instruction": "On a medium-low heat, melt 40 g of {{ing:butter-block}}. Stir in {{ing:flour-plain}}. Cook for 1 minute.",
      "duration_min": 1,
-     "step_group": "Filling"
+     "look_for": "A smooth, bubbling paste that smells like biscuits. It should stay pale.",
+     "technique": "roux"
     },
     {
-     "instruction": "Whisk in the milk a little at a time. Simmer 3 minutes, until thick.",
+     "step_group": "Filling",
+     "instruction": "Whisk in the milk a little at a time. Simmer for 3 minutes, until thick.",
      "duration_min": 3,
-     "step_group": "Filling"
+     "how": "Add a splash, whisk until smooth, then the next. Lumps: take it off the heat and whisk hard.",
+     "look_for": "Smooth and thick enough to coat the back of a spoon."
     },
     {
-     "instruction": "Stir in {{ing:peas-frozen}}, chopped {{ing:fresh-parsley}} and the juice of {{ing:lemon}}.",
-     "step_group": "Filling"
+     "step_group": "Filling",
+     "instruction": "Stir in {{ing:peas-frozen}}, the parsley and the lemon juice. Take off the heat.",
+     "about_min": 1
     },
     {
-     "instruction": "Flake the fish into a baking dish, skin removed. Add {{ing:prawns-cooked}}. Pour the sauce over.",
-     "step_group": "Filling"
+     "step_group": "Filling",
+     "instruction": "Flake the fish into the baking dish, leaving out skin and bones. Add the prawns.",
+     "about_min": 3,
+     "how": "Break it into large flakes with your fingers so it does not turn to mush."
     },
     {
+     "step_group": "Filling",
+     "instruction": "Pour the sauce over the fish.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Mash",
      "instruction": "Drain the potatoes. Mash with the rest of the butter.",
-     "step_group": "Mash"
+     "about_min": 4,
+     "look_for": "Smooth with no lumps."
     },
     {
-     "instruction": "Spread the mash on top. Grate over {{ing:cheddar-cheese}}.",
-     "step_group": "Bake"
+     "step_group": "Bake",
+     "instruction": "Spread the mash over the filling. Scatter the cheese on top.",
+     "about_min": 2,
+     "how": "Start at the edges to seal it in, then fill the middle. Rough the top with a fork for crisp ridges."
     },
     {
-     "instruction": "Bake 25 minutes, until golden and bubbling at the edges.",
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 25 minutes, until golden and bubbling at the edges.",
      "duration_min": 25,
-     "step_group": "Bake"
+     "look_for": "Golden on top, sauce bubbling up at the sides, piping hot in the middle. Pale: 5 more minutes."
     }
    ],
    "swaps": [

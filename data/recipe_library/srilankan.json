@@ -320,12 +320,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 14,
+   "equipment": [
+    "a wide frying pan or wok",
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "a wooden spoon"
+   ],
    "method_note": "A side dish in Sri Lanka. With rice and an egg it is lunch.",
    "ingredients": [
     {
      "ref": "green-beans",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and cut into 2 cm lengths"
     },
     {
      "ref": "desiccated-coconut",
@@ -335,7 +345,8 @@
     {
      "ref": "onion-medium",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "turmeric-ground",
@@ -355,7 +366,8 @@
     {
      "ref": "lime",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "salt",
@@ -365,28 +377,55 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:green-beans}} into short lengths. Chop {{ing:onion-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:green-beans}}. Cut them into 2 cm lengths.",
+     "about_min": 5,
+     "how": "Line up a handful, cut off the stalk ends together, then slice across.",
+     "look_for": "Short pieces about the length of a thumbnail."
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wide pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}.",
+     "about_min": 3,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Fry the onion 5 minutes, until soft.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:turmeric-ground}}, {{ing:chilli-powder}} and {{ing:salt}} in the small bowl.",
+     "about_min": 1
     },
     {
-     "instruction": "Add the beans, {{ing:turmeric-ground}}, {{ing:chilli-powder}} and {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:desiccated-coconut}}. Cut {{ing:lime}} into wedges.",
+     "about_min": 2,
+     "note": "Once the pan is hot it takes about 12 minutes. Have everything by the hob."
     },
     {
-     "instruction": "Stir-fry 6 minutes, until tender but still bright.",
-     "duration_min": 6
+     "step_group": "Cook",
+     "instruction": "On a medium heat, fry the onion in {{ing:vegetable-oil}} for 5 minutes, until soft.",
+     "duration_min": 5,
+     "look_for": "Soft and see-through. Browning means the heat is too high.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Stir in {{ing:desiccated-coconut}}. Cook 1 minute.",
-     "duration_min": 1
+     "step_group": "Cook",
+     "instruction": "Add the beans and the spice mix. Stir-fry on a medium-high heat for 6 minutes.",
+     "duration_min": 6,
+     "how": "Keep stirring. If the spices catch, add a tablespoon of water.",
+     "look_for": "Bright green and tender with a little crunch, coated yellow. Dull olive green means overcooked.",
+     "technique": "stir-fry"
     },
     {
-     "instruction": "Squeeze over {{ing:lime}} to serve."
+     "step_group": "Cook",
+     "instruction": "Stir in the coconut. Cook for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Coconut toasty-smelling and golden in places, clinging to the beans."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime wedges over to serve.",
+     "about_min": 1,
+     "note": "A side dish in Sri Lanka. With rice and an egg it is lunch."
     }
    ],
    "swaps": [

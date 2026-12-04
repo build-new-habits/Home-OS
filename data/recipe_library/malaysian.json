@@ -14,17 +14,32 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 40,
+   "equipment": [
+    "a sieve",
+    "a saucepan with a lid",
+    "a large tray or plate",
+    "a wok or large frying pan",
+    "a small non-stick frying pan",
+    "a cup",
+    "a sharp knife and chopping board",
+    "a spatula"
+   ],
    "method_note": "The soy and honey together stand in for sweet soy sauce.",
    "ingredients": [
     {
      "ref": "rice-basmati-dry",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "prawns-cooked",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "defrosted if frozen, patted dry"
     },
     {
      "ref": "egg-medium",
@@ -34,17 +49,20 @@
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "soy-sauce",
@@ -64,42 +82,100 @@
     {
      "ref": "cucumber",
      "quantity": 0.25,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet. Spread out to cool.",
-     "note": "Already have cooked rice? Use about 400 g."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in a sieve until the water runs clearer.",
+     "about_min": 2,
+     "how": "Swirl it under the cold tap with your fingers. Rinsing washes off loose starch so the grains cook separate, not gluey."
     },
     {
-     "instruction": "Slice {{ing:spring-onion}}, {{ing:garlic-clove}} and {{ing:chilli-fresh}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. Keep a small handful of green tops aside.",
+     "about_min": 2
     },
     {
-     "instruction": "Mix {{ing:soy-sauce}} and {{ing:honey}} in a cup."
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:garlic-clove}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a large frying pan on a high heat."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:chilli-fresh}}.",
+     "about_min": 1,
+     "how": "Take the seeds out for less heat. Wash your hands after."
     },
     {
-     "instruction": "Fry garlic, chilli and most of the spring onion 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:soy-sauce}} and {{ing:honey}} in the cup.",
+     "about_min": 1
     },
     {
-     "instruction": "Add the rice. Fry 5 minutes, stirring, until hot.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:cucumber}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:prawns-cooked}} and the soy mix. Stir 2 minutes.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:prawns-cooked}} dry with kitchen paper.",
+     "about_min": 1
     },
     {
-     "instruction": "Fry {{ing:egg-medium}} in a second pan 3 minutes, until the whites set.",
+     "step_group": "Rice",
+     "instruction": "Cook the rice in the lidded pan for 12 minutes, following the packet.",
+     "duration_min": 12,
+     "look_for": "Water gone, small steam holes on top, grains soft.",
+     "note": "Already have cooked rice? Use about 400 g and skip this step and the next.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Spread the rice on the tray. Leave to cool for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Steam stopped and the grains feel cool and separate. Hot rice clumps in the wok."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "On a high heat, heat 2 tablespoons of {{ing:vegetable-oil}} in the wok for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Shimmering, with the first wisp of smoke.",
+     "note": "From here it takes about 10 minutes. Have everything by the hob.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Fry the garlic, chilli and most of the spring onion for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Sizzling and smelling strong. Garlic turning brown: add the rice straight away."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Add the rice. Fry for 5 minutes, stirring, until hot.",
+     "duration_min": 5,
+     "how": "Keep it moving and press out any clumps.",
+     "look_for": "Steaming hot all through, a few grains toasting."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Add the prawns and the soy mix. Stir for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Prawns hot through, rice glossy and evenly brown. Sticking: keep it moving and lower the heat a little."
+    },
+    {
+     "step_group": "Eggs",
+     "instruction": "In the small pan on a medium heat, fry {{ing:egg-medium}} in the rest of the oil for 3 minutes.",
      "duration_min": 3,
+     "look_for": "Whites fully set, edges a little crisp, yolks still soft.",
      "while_waiting": true
     },
     {
-     "instruction": "Serve topped with the eggs, sliced {{ing:cucumber}} and the last spring onion."
+     "step_group": "To serve",
+     "instruction": "Top the rice with the eggs, cucumber and the saved spring onion.",
+     "about_min": 1
     }
    ],
    "swaps": [

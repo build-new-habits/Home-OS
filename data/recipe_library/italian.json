@@ -1577,12 +1577,28 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 75,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a potato masher or ricer",
+    "a large bowl",
+    "a medium saucepan",
+    "a slotted spoon",
+    "a floured tray",
+    "an ovenproof dish (about 25 x 20 cm)",
+    "a sharp knife and chopping board",
+    "a fork"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "potato-large",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into even chunks"
     },
     {
      "ref": "flour-plain",
@@ -1592,7 +1608,8 @@
     {
      "ref": "egg-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "passata",
@@ -1602,12 +1619,14 @@
     {
      "ref": "mozzarella",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and torn"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "olive-oil",
@@ -1617,51 +1636,105 @@
    ],
    "steps": [
     {
-     "instruction": "Peel and boil {{ing:potato-large}} 20 minutes. Drain and mash.",
-     "duration_min": 20,
-     "step_group": "Gnocchi"
-    },
-    {
-     "instruction": "Let the mash cool 10 minutes.",
-     "note": "Hot mash makes gluey gnocchi.",
-     "duration_min": 10,
-     "step_group": "Gnocchi"
-    },
-    {
-     "instruction": "Mix in {{ing:flour-plain}} and {{ing:egg-medium}} to a soft dough.",
-     "step_group": "Gnocchi"
-    },
-    {
-     "instruction": "Roll into ropes and cut into thumb-sized pieces.",
-     "step_group": "Gnocchi"
-    },
-    {
-     "instruction": "Boil them 2 minutes, until they float. Lift out.",
-     "duration_min": 2,
-     "step_group": "Gnocchi"
-    },
-    {
-     "instruction": "Chop {{ing:garlic-clove}}. Cook in {{ing:olive-oil}} 1 minute.",
-     "duration_min": 1,
-     "step_group": "Sauce"
-    },
-    {
-     "instruction": "Add {{ing:passata}}. Simmer 12 minutes.",
-     "duration_min": 12,
-     "step_group": "Sauce"
-    },
-    {
+     "step_group": "Get ready",
      "instruction": "Heat the oven to 200C.",
-     "step_group": "Bake"
+     "about_min": 1
     },
     {
-     "instruction": "Mix the gnocchi into the sauce in a dish.",
-     "step_group": "Bake"
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-large}}. Cut into even chunks.",
+     "about_min": 8,
+     "look_for": "Pieces about the size of an egg, so they cook together."
     },
     {
-     "instruction": "Tear {{ing:mozzarella}} over. Bake 20 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} with the fork.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:garlic-clove}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:mozzarella}}. Tear it into pieces.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Dust a tray and your work surface with a little of {{ing:flour-plain}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Gnocchi",
+     "instruction": "Boil the potatoes on a medium-high heat for 20 minutes.",
      "duration_min": 20,
-     "step_group": "Bake"
+     "how": "Cover with cold water and bring to the boil, then keep it bubbling steadily.",
+     "look_for": "A knife slides in with no resistance."
+    },
+    {
+     "step_group": "Gnocchi",
+     "instruction": "Drain well. Mash until smooth, about 4 minutes.",
+     "about_min": 4,
+     "look_for": "No lumps at all; lumps make lumpy gnocchi."
+    },
+    {
+     "step_group": "Gnocchi",
+     "instruction": "Spread the mash in the bowl. Let it cool for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Warm, not hot, and the steam has mostly stopped.",
+     "note": "Hot mash makes gluey gnocchi."
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "On a medium-low heat, cook the garlic in {{ing:olive-oil}} for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells sweet, pale gold at most. Brown garlic tastes bitter.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "Add {{ing:passata}}. Simmer on a low heat for 12 minutes.",
+     "duration_min": 12,
+     "look_for": "A little thicker and deep red. Spitting: half cover the pan.",
+     "technique": "simmer",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Gnocchi",
+     "instruction": "Mix the rest of the flour and the egg into the mash, to a soft dough.",
+     "about_min": 3,
+     "how": "Mix with a fork, then bring it together with your hands. Stop as soon as it holds.",
+     "look_for": "Soft, smooth and only a little sticky. Overworked dough makes heavy gnocchi."
+    },
+    {
+     "step_group": "Gnocchi",
+     "instruction": "Roll into ropes 2 cm thick. Cut into thumb-sized pieces, about 10 minutes.",
+     "about_min": 10,
+     "how": "Work with a quarter of the dough at a time on the floured surface. Lay the pieces on the floured tray."
+    },
+    {
+     "step_group": "Gnocchi",
+     "instruction": "Refill the large pan with water. Bring to the boil on a high heat.",
+     "about_min": 5
+    },
+    {
+     "step_group": "Gnocchi",
+     "instruction": "Boil the gnocchi in batches for 2 minutes, until they float.",
+     "duration_min": 2,
+     "look_for": "They rise to the top and look puffed. Lift them out with the slotted spoon as they float."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Stir the gnocchi into the sauce in the ovenproof dish.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Scatter the mozzarella over. Bake at 200C for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Cheese melted and bubbling with golden spots, sauce bubbling at the edges."
     }
    ],
    "swaps": [
@@ -1861,6 +1934,19 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 20,
+   "equipment": [
+    "a large pan with a lid, for the pasta",
+    "a large, wide frying pan (about 28 cm)",
+    "a colander",
+    "a mug",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a wooden spoon",
+    "tongs"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -1871,12 +1957,14 @@
     {
      "ref": "mushroom-chestnut",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "wiped and sliced (5 mm)"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "double-cream",
@@ -1886,7 +1974,8 @@
     {
      "ref": "parmesan",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     },
     {
      "ref": "olive-oil",
@@ -1896,42 +1985,84 @@
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan of water on a high heat."
+     "step_group": "Get ready",
+     "instruction": "Fill the large pan with water. Put it on a high heat, lid on.",
+     "about_min": 1,
+     "note": "It takes 10-15 minutes to boil, so it goes on first."
     },
     {
-     "instruction": "Slice {{ing:mushroom-chestnut}}."
+     "step_group": "Get ready",
+     "instruction": "Wipe {{ing:mushroom-chestnut}} and slice them about 5 mm thick.",
+     "about_min": 5,
+     "how": "Wipe off any dirt with damp kitchen paper rather than washing; wet mushrooms will not brown.",
+     "look_for": "Even slices about the thickness of a pound coin stacked three high."
     },
     {
-     "instruction": "Put a wide pan on a high heat with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:garlic-clove}}.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Fry the mushrooms 8 minutes, until browned at the edges.",
-     "note": "Do not crowd the pan or they steam.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it. Cook 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-parsley}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:spaghetti-dry}} to the water. Cook per the packet.",
+     "step_group": "The mushrooms",
+     "instruction": "On a high heat, fry the mushrooms in {{ing:olive-oil}} for 8 minutes, until browned.",
+     "duration_min": 8,
+     "how": "Heat the oil in the wide pan until it shimmers. Spread the mushrooms out and leave them 2 minutes before the first stir.",
+     "look_for": "Golden brown edges, shrunk by about half, smelling nutty. Grey and wet means the pan is crowded: keep going until the liquid has gone.",
+     "note": "Do not crowd the pan or they steam. Cook them in two batches if they will not fit in one layer."
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Add {{ing:spaghetti-dry}} to the boiling water. Cook for 10 minutes, or the packet time.",
      "duration_min": 10,
+     "how": "Stir in the first minute so it does not stick together.",
+     "look_for": "Soft with a slight bite right in the middle.",
+     "technique": "cook-pasta",
      "while_waiting": true
     },
     {
-     "instruction": "Pour {{ing:double-cream}} into the mushrooms. Simmer 3 minutes.",
-     "duration_min": 3
+     "step_group": "The sauce",
+     "instruction": "Turn the mushrooms to medium. Add the garlic and cook for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells sweet and strong, pale gold at most. Brown garlic tastes bitter."
     },
     {
-     "instruction": "Drain the pasta and stir it through."
+     "step_group": "The sauce",
+     "instruction": "Pour in {{ing:double-cream}}. Simmer on a low heat for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "A little thicker, coating the mushrooms. Keep the bubbles small: a hard boil can split the cream."
     },
     {
-     "instruction": "Grate {{ing:parmesan}} in. Chop {{ing:fresh-parsley}} over."
+     "step_group": "The sauce",
+     "instruction": "Scoop out a mugful of pasta water. Drain the pasta in the colander.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tip the pasta into the sauce. Toss with tongs on a low heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Every strand coated and glossy. Looks thick and claggy: loosen with a splash of the pasta water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir in the parmesan. Scatter the parsley over.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -2059,12 +2190,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 16,
+   "cook_minutes": 33,
+   "equipment": [
+    "a large roasting tray",
+    "an ovenproof frying pan or shallow casserole (about 28 cm)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a wooden spoon",
+    "oven gloves"
+   ],
    "method_note": "The sauce can be made a day ahead. Add the fish when you are ready to eat.",
    "ingredients": [
     {
      "ref": "cod-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -2074,22 +2217,26 @@
     {
      "ref": "olives-pitted",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved"
     },
     {
      "ref": "capers",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "olive-oil",
@@ -2104,46 +2251,109 @@
     {
      "ref": "fresh-basil",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "potato-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2-3 cm chunks, skin on"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C.",
+     "about_min": 1,
+     "how": "It takes about 15 minutes to heat. The potatoes go in first, so it needs to be on now."
     },
     {
-     "instruction": "Cut {{ing:potato-medium}} into small chunks. Roast with 1 tablespoon of the oil, 30 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:potato-medium}} into 2-3 cm chunks, skin on.",
+     "about_min": 5,
+     "look_for": "Chunks roughly the same size, so they all roast at the same rate."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:garlic-clove}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:olives-pitted}}. Drain {{ing:capers}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry with kitchen paper. Keep it in the fridge.",
+     "about_min": 1,
+     "how": "Feel along the fillets with your fingertips and pull out any bones."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "Toss the potatoes on the tray with 1 tablespoon of {{ing:olive-oil}}.",
+     "about_min": 1,
+     "how": "Spread them in one layer with a little space around each. Crowded potatoes steam instead of browning."
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "Roast at 200C for 30 minutes, turning once halfway.",
      "duration_min": 30,
+     "look_for": "Golden and crisp at the edges, soft when a knife goes in. Still pale: give them 5 more minutes.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium heat, fry the onion and garlic in the rest of the oil for 8 minutes.",
+     "duration_min": 8,
+     "how": "Use the ovenproof pan. Stir every minute or two.",
+     "look_for": "Onion soft and see-through, garlic pale gold. Browning fast means the heat is too high: turn it down.",
+     "technique": "sweat-onions",
      "while_waiting": true
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Slice {{ing:garlic-clove}}."
+     "step_group": "The sauce",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, the olives, the capers and {{ing:dried-oregano}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Fry them in the rest of {{ing:olive-oil}} in an ovenproof pan, 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "The sauce",
+     "instruction": "Simmer on a medium-low heat for 10 minutes, until thick.",
+     "duration_min": 10,
+     "how": "Small bubbles, not a rolling boil. Stir now and then, scraping the bottom.",
+     "look_for": "Thick enough that a spoon drawn through leaves a gap for a second. Catching on the bottom: add a splash of water.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, {{ing:olives-pitted}}, {{ing:capers}} and {{ing:dried-oregano}}."
+     "step_group": "The fish",
+     "instruction": "Nestle the cod into the sauce, skin side down.",
+     "about_min": 1,
+     "how": "Make a hollow with the spoon for each fillet. Spoon a little sauce over the tops so they do not dry out."
     },
     {
-     "instruction": "Simmer (small bubbles) 10 minutes, until thick.",
-     "duration_min": 10
+     "step_group": "The fish",
+     "instruction": "Bake at 200C for 12 minutes, until the fish flakes.",
+     "duration_min": 12,
+     "how": "Use oven gloves to move the pan. Put it on the shelf above the potatoes.",
+     "look_for": "White and opaque all through, flaking into big pieces when pressed with a fork. Still glassy in the middle: 2-3 more minutes.",
+     "note": "The pan handle stays hot once it is out. Leave a glove or cloth over it."
     },
     {
-     "instruction": "Nestle {{ing:cod-fillet}} into the sauce."
-    },
-    {
-     "instruction": "Bake 12 minutes, until the fish flakes.",
-     "duration_min": 12
-    },
-    {
-     "instruction": "Tear {{ing:fresh-basil}} over. Serve with the potatoes."
+     "step_group": "To serve",
+     "instruction": "Tear the basil over. Serve with the potatoes.",
+     "about_min": 1
     }
    ],
    "swaps": [

@@ -308,12 +308,26 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 42,
+   "equipment": [
+    "a large baking tray",
+    "a large non-stick frying pan",
+    "a small saucepan",
+    "a sharp knife and chopping board",
+    "a clean tea towel",
+    "a cup",
+    "a fish slice",
+    "a wooden spoon"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "potato-large",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed, cut into 1 cm chips, skin on"
     },
     {
      "ref": "egg-medium",
@@ -333,25 +347,65 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 220C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 220C.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:potato-large}} into chips, skin on."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:potato-large}}. Cut into chips about 1 cm thick, skin on.",
+     "about_min": 5,
+     "how": "Cut each potato into 1 cm slices, then stack and cut into 1 cm sticks.",
+     "look_for": "Chips roughly the same size, so they all crisp together."
     },
     {
-     "instruction": "Toss with {{ing:vegetable-oil}} and spread on a tray."
+     "step_group": "Get ready",
+     "instruction": "Pat the chips dry with the tea towel.",
+     "about_min": 2,
+     "how": "Dry chips crisp; wet ones steam."
     },
     {
-     "instruction": "Bake 35 minutes, turning once.",
-     "duration_min": 35
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:baked-beans}} into the small pan.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat {{ing:baked-beans}} in a pan 5 minutes.",
+     "step_group": "Chips",
+     "instruction": "Toss the chips on the tray with 2 tablespoons of {{ing:vegetable-oil}}.",
+     "about_min": 1,
+     "how": "Spread them in one layer with gaps. Use two trays if they are crowded."
+    },
+    {
+     "step_group": "Chips",
+     "instruction": "Bake at 220C for 35 minutes, turning once halfway.",
+     "duration_min": 35,
+     "look_for": "Golden and crisp, and a knife slides into the middle. Still pale: give them 5-10 more minutes.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Beans",
+     "instruction": "Warm the beans on a low heat for 5 minutes, stirring now and then.",
      "duration_min": 5,
+     "look_for": "Steaming and bubbling gently at the edges. Catching on the bottom: turn it down.",
      "while_waiting": true
     },
     {
-     "instruction": "Fry {{ing:egg-medium}} to your liking."
+     "step_group": "Eggs",
+     "instruction": "On a medium heat, warm the last of the oil in the frying pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and spreads thinly across the pan."
+    },
+    {
+     "step_group": "Eggs",
+     "instruction": "Crack in {{ing:egg-medium}}. Fry for 3 minutes, until the whites are set.",
+     "duration_min": 3,
+     "how": "Crack each egg into the cup first, then tip it in. For set tops, cover with a lid for the last minute.",
+     "look_for": "Whites fully white, with no clear jelly near the yolk; yolks still soft. Brown, crispy edges mean the heat is a little high."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the chips, eggs and beans together.",
+     "about_min": 1
     }
    ]
   },

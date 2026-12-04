@@ -12,6 +12,17 @@
    "default_slot": "lunch",
    "default_serves": 2,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 18,
+   "equipment": [
+    "a small saucepan",
+    "a whisk",
+    "a measuring jug",
+    "a grater",
+    "a baking tray",
+    "a spoon"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -27,7 +38,8 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     },
     {
      "ref": "butter-block",
@@ -42,7 +54,8 @@
     {
      "ref": "milk-whole",
      "quantity": 250,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured into a jug"
     },
     {
      "ref": "mustard-dijon",
@@ -52,43 +65,79 @@
    ],
    "steps": [
     {
-     "instruction": "Melt {{ing:butter-block}} in a small pan.",
-     "step_group": "Sauce"
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Stir in {{ing:flour-plain}}. Cook 2 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:milk-whole}} into the jug.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Lay 2 slices of {{ing:bread-slice-medium}} on the baking tray.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "On a medium-low heat, melt {{ing:butter-block}} in the small pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Melted and gently foaming. Turning brown means it is too hot."
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "Stir in {{ing:flour-plain}}. Cook for 2 minutes, stirring.",
      "duration_min": 2,
-     "step_group": "Sauce"
+     "look_for": "A smooth paste that bubbles and smells like biscuits. It should stay pale.",
+     "technique": "roux"
     },
     {
-     "instruction": "Add {{ing:milk-whole}} slowly, whisking, until smooth.",
-     "step_group": "Sauce"
+     "step_group": "Sauce",
+     "instruction": "Whisk in the milk a little at a time over 2 minutes, until smooth.",
+     "duration_min": 2,
+     "how": "Add a splash, whisk until smooth, then add the next. Lumps: take it off the heat and whisk hard.",
+     "look_for": "Smooth with no lumps."
     },
     {
-     "instruction": "Cook 5 minutes. Stir in {{ing:mustard-dijon}}.",
+     "step_group": "Sauce",
+     "instruction": "Simmer on a low heat for 5 minutes, stirring.",
      "duration_min": 5,
-     "step_group": "Sauce"
+     "look_for": "Thick like custard, coating the back of the spoon. Catching on the bottom: turn it down."
     },
     {
+     "step_group": "Sauce",
+     "instruction": "Stir in {{ing:mustard-dijon}}. Take the pan off the heat.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Assemble",
      "instruction": "Heat the grill to high.",
-     "step_group": "Assemble"
+     "about_min": 1,
+     "how": "Set the shelf about 10 cm below the grill.",
+     "while_waiting": true
     },
     {
-     "instruction": "Lay {{ing:ham-slice}} on two slices of {{ing:bread-slice-medium}}.",
-     "step_group": "Assemble"
+     "step_group": "Assemble",
+     "instruction": "Lay {{ing:ham-slice}} on the bread on the tray.",
+     "about_min": 1
     },
     {
-     "instruction": "Top with the other slices. Spoon the sauce over.",
-     "step_group": "Assemble"
+     "step_group": "Assemble",
+     "instruction": "Top with the other 2 slices of bread. Spread the sauce over the tops.",
+     "about_min": 1,
+     "how": "Spread it right to the edges so the crusts do not scorch."
     },
     {
-     "instruction": "Grate {{ing:cheddar-cheese}} on top.",
-     "step_group": "Assemble"
+     "step_group": "Assemble",
+     "instruction": "Scatter the cheese over the sauce.",
+     "about_min": 1
     },
     {
-     "instruction": "Grill 5 minutes, until bubbling and browned.",
+     "step_group": "Assemble",
+     "instruction": "Grill on high for 5 minutes, until bubbling and browned.",
      "duration_min": 5,
-     "step_group": "Assemble"
+     "look_for": "Cheese bubbling, golden with darker spots. Grills vary: watch from 3 minutes, as it goes from golden to burnt fast."
     }
    ],
    "swaps": [
@@ -114,12 +163,26 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 75,
+   "equipment": [
+    "a large, heavy-based pan or casserole",
+    "a wooden spoon",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a grater",
+    "a baking tray",
+    "a ladle",
+    "4 bowls"
+   ],
    "method_note": "The onions take 40 minutes and cannot be hurried. That is the recipe.",
    "ingredients": [
     {
      "ref": "onion-large",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and thinly sliced"
     },
     {
      "ref": "butter-block",
@@ -129,7 +192,8 @@
     {
      "ref": "stock-chicken",
      "quantity": 1200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured into a jug"
     },
     {
      "ref": "flour-plain",
@@ -144,7 +208,8 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     },
     {
      "ref": "dried-thyme",
@@ -154,41 +219,84 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:onion-large}} thinly.",
-     "step_group": "Onions"
+     "step_group": "Get ready",
+     "instruction": "Peel, halve and thinly slice {{ing:onion-large}}.",
+     "about_min": 10,
+     "how": "Slice from root to tip. A big pile is right: it cooks down to a fraction.",
+     "look_for": "Slices about 3 mm thick, all much the same."
     },
     {
-     "instruction": "Melt {{ing:butter-block}} in a large pan on a low heat.",
-     "step_group": "Onions"
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Add the onions and {{ing:dried-thyme}}. Stir to coat.",
-     "step_group": "Onions"
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:stock-chicken}} into the jug.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook 40 minutes, stirring every few minutes.",
-     "note": "Deep brown and jammy. Low heat throughout.",
+     "step_group": "Onions",
+     "instruction": "On a low heat, melt {{ing:butter-block}} in the large pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Melted and gently foaming."
+    },
+    {
+     "step_group": "Onions",
+     "instruction": "Add the onions and {{ing:dried-thyme}}. Stir for 2 minutes to coat.",
+     "about_min": 2,
+     "how": "They will be piled high. They collapse within 10 minutes."
+    },
+    {
+     "step_group": "Onions",
+     "instruction": "Cook on a low heat for 40 minutes, stirring every few minutes.",
      "duration_min": 40,
-     "step_group": "Onions"
+     "how": "Scrape the brown layer off the bottom each time you stir; that is the flavour.",
+     "look_for": "Deep brown, soft and jammy, smelling sweet. Black bits or a burnt smell: turn it down and add a splash of water.",
+     "note": "The onions take 40 minutes and cannot be hurried. Low heat throughout."
     },
     {
-     "instruction": "Stir in {{ing:flour-plain}}. Cook 2 minutes.",
+     "step_group": "Soup",
+     "instruction": "Stir in {{ing:flour-plain}}. Cook for 2 minutes, stirring.",
      "duration_min": 2,
-     "step_group": "Soup"
+     "look_for": "No dry flour left; the onions look thick and glossy."
     },
     {
-     "instruction": "Add {{ing:stock-chicken}}. Simmer 20 minutes.",
+     "step_group": "Soup",
+     "instruction": "Pour in the stock a little at a time, stirring.",
+     "about_min": 2,
+     "how": "Scrape the bottom as you pour so nothing sticks."
+    },
+    {
+     "step_group": "Soup",
+     "instruction": "Simmer on a medium-low heat for 20 minutes.",
      "duration_min": 20,
-     "step_group": "Soup"
+     "look_for": "Slightly thickened, a rich brown, the onions silky. Taste and add salt if it needs it.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Toast {{ing:bread-slice-medium}} and grate {{ing:cheddar-cheese}} on top.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Heat the grill to high.",
+     "about_min": 1,
+     "while_waiting": true
     },
     {
-     "instruction": "Grill until bubbling, then float on the soup.",
+     "step_group": "To serve",
+     "instruction": "Toast {{ing:bread-slice-medium}} under the grill for 2 minutes a side.",
+     "duration_min": 4,
+     "look_for": "Golden and crisp on both sides. Watch it: it can burn in seconds.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pile the cheese on the toast. Grill for 3 minutes, until bubbling.",
      "duration_min": 3,
-     "step_group": "To serve"
+     "look_for": "Melted and bubbling with brown spots."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle the soup into the bowls. Float a cheese toast on each.",
+     "about_min": 2
     }
    ],
    "swaps": [

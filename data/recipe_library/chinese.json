@@ -14,27 +14,45 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 40,
+   "equipment": [
+    "a sieve",
+    "a saucepan with a lid",
+    "a large tray or plate",
+    "a wok or large frying pan",
+    "a bowl",
+    "a fork",
+    "a cup",
+    "a sharp knife and chopping board",
+    "a spatula"
+   ],
    "method_note": "Cold, day-old rice works best. Fresh rice goes sticky.",
    "ingredients": [
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "peas-frozen",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "straight from frozen"
     },
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "soy-sauce",
@@ -54,55 +72,99 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} in 600 ml water, covered, 12 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in a sieve until the water runs clearer.",
+     "about_min": 2,
+     "how": "Swirl it under the cold tap with your fingers. Rinsing washes off loose starch so the grains cook separate, not gluey."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:garlic-clove}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the bowl with the fork.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:soy-sauce}} and {{ing:sesame-oil}} in the cup.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:peas-frozen}} by the hob with everything else.",
+     "about_min": 1,
+     "note": "Once the wok is hot, it all happens in about 7 minutes. There is no time to chop then."
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Put the rice in the pan with 600 ml water. Bring to the boil on a high heat.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Turn to the lowest heat. Cover and cook for 12 minutes.",
      "duration_min": 12,
-     "step_group": "Rice"
+     "look_for": "Water gone, small steam holes on top, grains soft.",
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Spread it on a tray to cool.",
-     "note": "Steaming hot rice will clump in the pan.",
-     "step_group": "Rice"
+     "step_group": "Rice",
+     "instruction": "Spread the rice on the tray. Leave to cool for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Steam stopped and the grains feel cool and separate.",
+     "note": "Steaming hot rice will clump in the pan. Cold, day-old rice is even better."
     },
     {
-     "instruction": "Chop {{ing:spring-onion}} and {{ing:garlic-clove}}.",
-     "step_group": "Prep",
-     "while_waiting": true
-    },
-    {
-     "instruction": "Beat {{ing:egg-medium}} in a bowl.",
-     "step_group": "Prep"
-    },
-    {
-     "instruction": "Put a wide pan on a high heat with {{ing:vegetable-oil}}.",
-     "step_group": "Fry"
-    },
-    {
-     "instruction": "Pour in the egg. Scramble 1 minute. Lift it out.",
+     "step_group": "Fry",
+     "instruction": "On a high heat, heat {{ing:vegetable-oil}} in the wok for 1 minute.",
      "duration_min": 1,
-     "step_group": "Fry"
+     "look_for": "Shimmering, with the first wisp of smoke.",
+     "technique": "stir-fry"
     },
     {
-     "instruction": "Add the garlic. Stir 30 seconds.",
+     "step_group": "Fry",
+     "instruction": "Pour in the egg. Scramble for 1 minute, then lift it onto a plate.",
      "duration_min": 1,
-     "step_group": "Fry"
+     "look_for": "Set in soft pieces, still slightly wet; it finishes cooking later. Dry and rubbery means it went too long."
     },
     {
-     "instruction": "Add the rice and {{ing:peas-frozen}}. Fry 4 minutes.",
+     "step_group": "Fry",
+     "instruction": "Add the garlic to the wok. Stir for 30 seconds.",
+     "duration_min": 1,
+     "look_for": "Smells strong and sweet, pale gold at most. Brown garlic tastes bitter."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Add the rice and peas. Fry on a high heat for 4 minutes, stirring.",
      "duration_min": 4,
-     "step_group": "Fry"
+     "how": "Keep it moving, pressing out any clumps with the spatula.",
+     "look_for": "Steaming hot all through, peas bright green, a few grains toasting at the edges."
     },
     {
-     "instruction": "Put the egg back. Add {{ing:soy-sauce}} and {{ing:sesame-oil}}.",
-     "step_group": "Fry"
+     "step_group": "Fry",
+     "instruction": "Put the egg back. Add the soy mix. Toss for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Rice evenly pale brown, egg broken into small pieces through it."
     },
     {
-     "instruction": "Scatter the spring onions over.",
-     "step_group": "Finish"
+     "step_group": "To serve",
+     "instruction": "Scatter the spring onions over. Serve hot.",
+     "about_min": 1,
+     "note": "Cool any leftovers within an hour, keep them in the fridge, and eat within a day."
     }
    ],
    "swaps": [
@@ -622,22 +684,39 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 25,
+   "equipment": [
+    "a sieve",
+    "a saucepan with a lid, for the rice",
+    "a large deep pan or wok with a lid",
+    "a heatproof plate that fits inside it",
+    "a trivet or upturned heatproof bowl",
+    "a kettle",
+    "a small saucepan",
+    "a sharp knife and chopping board",
+    "oven gloves"
+   ],
    "method_note": "Very gentle cooking. The fish is done when it flakes at the thickest part.",
    "ingredients": [
     {
      "ref": "cod-fillet",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and cut into thin matchsticks"
     },
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into thin strips"
     },
     {
      "ref": "soy-sauce",
@@ -657,46 +736,103 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "pak-choi",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved lengthways"
     }
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in a sieve until the water runs clearer.",
+     "about_min": 2,
+     "how": "Swirl it under the cold tap with your fingers. Rinsing washes off loose starch so the grains cook separate, not gluey."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}}. Cut it into thin matchsticks.",
+     "about_min": 4,
+     "how": "Slice thinly, stack the slices, then cut across into fine strips.",
+     "look_for": "Strips about as thin as a matchstick."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:spring-onion}} into thin strips, about 5 cm long.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:pak-choi}} lengthways. Rinse out any grit.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry. Lay it on the heatproof plate.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Stand the trivet or upturned bowl in the large pan.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Cook the rice in the lidded pan for 12 minutes, following the packet.",
      "duration_min": 12,
+     "look_for": "Water gone, small steam holes on top, grains soft.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Fish",
+     "instruction": "Scatter half the ginger over the fish.",
+     "about_min": 1,
      "while_waiting": true
     },
     {
-     "instruction": "Cut {{ing:ginger-fresh}} and {{ing:spring-onion}} into thin strips."
+     "step_group": "Fish",
+     "instruction": "Boil the kettle. Pour 3 cm of boiling water into the large pan.",
+     "about_min": 3
     },
     {
-     "instruction": "Put {{ing:cod-fillet}} on a plate that fits in a large pan with a lid."
+     "step_group": "Fish",
+     "instruction": "Lower in the plate. Cover and steam on a medium heat for 5 minutes.",
+     "duration_min": 5,
+     "how": "Use oven gloves. The water should bubble steadily under the plate without touching it.",
+     "look_for": "A steady stream of steam from under the lid."
     },
     {
-     "instruction": "Scatter half the ginger over. Stand the plate on a trivet or upturned bowl in the pan."
+     "step_group": "Fish",
+     "instruction": "Tuck the pak choi around the fish. Steam for 3 minutes more.",
+     "duration_min": 3,
+     "how": "Lift the lid away from you; the steam burns.",
+     "look_for": "Fish white all through, flaking at the thickest part. Pak choi bright green with tender stalks."
     },
     {
-     "instruction": "Add 3 cm of boiling water. Cover. Steam 8 minutes, until the fish flakes.",
-     "duration_min": 8
+     "step_group": "Fish",
+     "instruction": "Lift the plate out. Top the fish with the rest of the ginger and the spring onion.",
+     "about_min": 1
     },
     {
-     "instruction": "Steam {{ing:pak-choi}} alongside for the last 3 minutes.",
-     "duration_min": 3
+     "step_group": "Finish",
+     "instruction": "On a high heat, heat {{ing:vegetable-oil}} and {{ing:sesame-oil}} in the small pan for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Shimmering with the first wisp of smoke."
     },
     {
-     "instruction": "Top the fish with the rest of the ginger and the spring onion."
+     "step_group": "Finish",
+     "instruction": "Pour the hot oil over the fish.",
+     "about_min": 1,
+     "note": "It sizzles. That cooks the ginger and onion. Stand back as you pour."
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} and {{ing:sesame-oil}} until smoking. Pour over the fish.",
-     "note": "It sizzles. That cooks the ginger and onion."
-    },
-    {
-     "instruction": "Spoon {{ing:soy-sauce}} over. Serve with the rice and greens."
+     "step_group": "Finish",
+     "instruction": "Spoon {{ing:soy-sauce}} over. Serve with the rice and greens.",
+     "about_min": 1
     }
    ],
    "swaps": [

@@ -417,12 +417,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 50,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a large roasting tray",
+    "a small saucepan",
+    "a small bowl",
+    "a sharp knife and chopping board",
+    "a wooden spoon",
+    "a fish slice or spatula"
+   ],
    "method_note": "Parboiling first gives a fluffy middle and a crisp outside.",
    "ingredients": [
     {
      "ref": "potato-large",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2-3 cm cubes"
     },
     {
      "ref": "olive-oil",
@@ -437,7 +451,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "paprika",
@@ -462,40 +477,85 @@
    ],
    "steps": [
     {
+     "step_group": "Get ready",
      "instruction": "Heat the oven to 220C.",
-     "step_group": "Potatoes"
+     "about_min": 1,
+     "how": "A properly hot oven is what makes the outsides crisp."
     },
     {
-     "instruction": "Cut {{ing:potato-large}} into bite-sized cubes. Boil for 5 minutes. Drain.",
+     "step_group": "Get ready",
+     "instruction": "Fill the large saucepan with water. Put it on a high heat.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:potato-large}} into 2-3 cm cubes.",
+     "about_min": 6,
+     "how": "Peel them or leave the skin on, as you like.",
+     "look_for": "Cubes roughly the same size, so they crisp together."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}.",
+     "about_min": 1,
+     "technique": "crush-garlic"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:paprika}}, {{ing:chilli-powder}} and {{ing:sugar-caster}} into the small bowl.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "Boil the potatoes on a high heat for 5 minutes.",
      "duration_min": 5,
-     "step_group": "Potatoes"
+     "look_for": "Edges softened; a knife goes in partway with some resistance. Falling apart means they went too long: roast them anyway."
     },
     {
-     "instruction": "Toss on a tray with 2 tablespoons of the oil and {{ing:salt}}.",
-     "step_group": "Potatoes"
+     "step_group": "Potatoes",
+     "instruction": "Drain them in the colander. Leave to steam dry for 2 minutes.",
+     "duration_min": 2,
+     "how": "Shake the colander once or twice to rough up the edges. Rough edges make more crunch.",
+     "look_for": "Surfaces dry and chalky-looking, no shine of water."
     },
     {
-     "instruction": "Roast for 35 minutes, until golden and crisp. Turn halfway.",
+     "step_group": "Potatoes",
+     "instruction": "Toss on the tray with 2 tablespoons of {{ing:olive-oil}} and {{ing:salt}}.",
+     "about_min": 1,
+     "how": "Spread them out in one layer with gaps. Crowded potatoes steam instead of crisping."
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "Roast at 220C for 35 minutes, turning halfway.",
      "duration_min": 35,
-     "step_group": "Potatoes"
+     "look_for": "Deep golden and crisp all over, crunchy when tapped with a spoon. Still pale: give them 5-10 more minutes.",
+     "note": "Parboiling first gives a fluffy middle and a crisp outside.",
+     "technique": "roast-vegetables"
     },
     {
-     "instruction": "Heat the rest of {{ing:olive-oil}} in a small pan. Crush in {{ing:garlic-clove}}.",
      "step_group": "Sauce",
+     "instruction": "On a low heat, warm the rest of the oil with the garlic for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Garlic sizzling gently and smelling sweet. Turning brown means the heat is too high.",
      "while_waiting": true
     },
     {
-     "instruction": "Add {{ing:paprika}}, {{ing:chilli-powder}}, {{ing:passata}} and {{ing:sugar-caster}}.",
-     "step_group": "Sauce"
+     "step_group": "Sauce",
+     "instruction": "Stir in the spice bowl, then straight away {{ing:passata}}.",
+     "about_min": 1,
+     "how": "Paprika burns within seconds in hot oil, so have the passata ready to pour."
     },
     {
-     "instruction": "Simmer (small bubbles) 10 minutes, until thick.",
+     "step_group": "Sauce",
+     "instruction": "Simmer on a medium-low heat for 10 minutes, until thick.",
      "duration_min": 10,
-     "step_group": "Sauce"
+     "look_for": "Thick enough to sit on a spoon, deep red and glossy. Spitting a lot: turn it down and half cover the pan.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Spoon the sauce over the potatoes to serve.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the potatoes. Serve hot.",
+     "about_min": 1
     }
    ]
   },

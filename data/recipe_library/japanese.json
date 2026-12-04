@@ -194,12 +194,30 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 22,
+   "cook_minutes": 35,
+   "equipment": [
+    "a sieve",
+    "a medium saucepan",
+    "a saucepan with a lid, for the rice",
+    "a large frying pan",
+    "three shallow plates or bowls",
+    "a cup",
+    "a sharp knife and chopping board",
+    "a wooden spoon",
+    "a fish slice",
+    "kitchen paper",
+    "a stick blender (optional)",
+    "a meat thermometer (optional)"
+   ],
    "method_note": "The sauce is a mild, sweet curry. Blend it for a smooth finish, or leave it chunky.",
    "ingredients": [
     {
      "ref": "chicken-breast-skinless",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved through the middle into thin pieces"
     },
     {
      "ref": "flour-plain",
@@ -209,7 +227,8 @@
     {
      "ref": "egg-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "breadcrumbs-dried",
@@ -224,17 +243,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
@@ -259,71 +281,120 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     }
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}}, {{ing:carrot-medium}} and {{ing:garlic-clove}}.",
-     "step_group": "Sauce"
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in a sieve until the water runs clearer.",
+     "about_min": 2,
+     "how": "Swirl it under the cold tap with your fingers. Rinsing washes off loose starch so the grains cook separate, not gluey."
     },
     {
-     "instruction": "Put a pan on a medium heat with 1 tablespoon of the oil.",
-     "step_group": "Sauce"
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Fry the vegetables for 8 minutes, until the onion is soft.",
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:carrot-medium}}.",
+     "about_min": 3,
+     "look_for": "Small pieces about the size of a pea, so they soften in the sauce."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}.",
+     "about_min": 1,
+     "technique": "crush-garlic"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Slice each of {{ing:chicken-breast-skinless}} in half through its thickness.",
+     "about_min": 3,
+     "how": "Lay a hand flat on top and slice parallel to the board. Thin pieces cook through before the crumb burns. Wash your hands and board after.",
+     "look_for": "Four thin, even escalopes, about 1 cm thick."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Put 1 tablespoon of {{ing:flour-plain}} in the cup. Spread the rest on a plate.",
+     "about_min": 1,
+     "how": "The tablespoon in the cup thickens the sauce later."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} on the second plate. Spread {{ing:breadcrumbs-dried}} on the third.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Coat each chicken piece in flour, then egg, then breadcrumbs.",
+     "about_min": 5,
+     "how": "Use one hand for the dry plates and the other for the egg, or your fingers clump. Press the crumbs on firmly. Chill on a clean plate."
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "On a medium heat, fry the onion, carrot and garlic in 1 tablespoon of {{ing:vegetable-oil}} for 8 minutes.",
      "duration_min": 8,
-     "step_group": "Sauce"
+     "look_for": "Onion soft and see-through, carrot starting to soften. Browning means the heat is too high.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Stir in {{ing:curry-powder}} and 1 tablespoon of the flour. Cook 1 minute.",
+     "step_group": "Sauce",
+     "instruction": "Stir in {{ing:curry-powder}} and the flour from the cup. Cook for 1 minute.",
      "duration_min": 1,
-     "step_group": "Sauce"
+     "look_for": "Coats the vegetables and smells toasty. A little sticking on the base is fine; the stock lifts it.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Stir in {{ing:stock-chicken}}, {{ing:honey}} and {{ing:soy-sauce}}.",
-     "step_group": "Sauce"
+     "step_group": "Sauce",
+     "instruction": "Stir in {{ing:stock-chicken}} a little at a time, then {{ing:honey}} and {{ing:soy-sauce}}.",
+     "about_min": 2,
+     "how": "Pour slowly and stir as you go, scraping the bottom, so the flour does not lump."
     },
     {
-     "instruction": "Simmer (small bubbles) for 15 minutes, until thick like gravy.",
+     "step_group": "Sauce",
+     "instruction": "Simmer on a low heat for 15 minutes, until thick like gravy.",
      "duration_min": 15,
-     "step_group": "Sauce"
+     "look_for": "Coats the spoon thickly and the carrot is soft. Too thick: stir in a splash of water. For a smooth sauce, blend it now.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
-     "duration_min": 12,
      "step_group": "Rice",
+     "instruction": "Cook the rice in the lidded pan for 12 minutes, following the packet.",
+     "duration_min": 12,
+     "look_for": "Water gone, small steam holes on top, grains soft.",
+     "technique": "cook-rice",
      "while_waiting": true
     },
     {
-     "instruction": "Slice each of {{ing:chicken-breast-skinless}} in half through the middle, making thin pieces.",
-     "step_group": "Chicken"
+     "step_group": "Chicken",
+     "instruction": "On a medium heat, warm the rest of the oil in the frying pan for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and a crumb dropped in sizzles straight away. Smoking: too hot, lift the pan off for a moment.",
+     "note": "Hot oil spits. Lay the chicken in away from you.",
+     "while_waiting": true
     },
     {
-     "instruction": "Put the rest of the flour on a plate. Beat {{ing:egg-medium}} in a bowl.",
-     "step_group": "Chicken"
-    },
-    {
-     "instruction": "Put {{ing:breadcrumbs-dried}} on another plate.",
-     "step_group": "Chicken"
-    },
-    {
-     "instruction": "Coat each piece in flour, then egg, then breadcrumbs.",
-     "step_group": "Chicken"
-    },
-    {
-     "instruction": "Heat the rest of {{ing:vegetable-oil}} in a frying pan on a medium heat.",
-     "step_group": "Chicken"
-    },
-    {
-     "instruction": "Fry the chicken 4 minutes each side, until golden and white all through.",
+     "step_group": "Chicken",
+     "instruction": "Fry the chicken for 4 minutes on each side, until golden and cooked through.",
      "duration_min": 8,
-     "step_group": "Chicken"
+     "how": "Turn once with the fish slice. Fry in two batches if the pan is crowded.",
+     "look_for": "Deep golden crumb, white all through at the thickest point, or 75C on a thermometer. Browning fast while raw inside: turn the heat down.",
+     "technique": "check-chicken"
     },
     {
-     "instruction": "Slice the chicken. Serve on the rice with the sauce over.",
-     "step_group": "To serve"
+     "step_group": "Chicken",
+     "instruction": "Rest the chicken on kitchen paper for 2 minutes, then slice it.",
+     "duration_min": 2,
+     "look_for": "Crumb crisp and dry, not greasy. Slice across into strips about 2 cm wide."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the chicken on the rice with the sauce spooned over.",
+     "about_min": 1
     }
    ],
    "swaps": [

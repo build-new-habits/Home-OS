@@ -468,6 +468,17 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 30,
+   "equipment": [
+    "a large frying pan with a lid (about 28 cm)",
+    "a second frying pan, for the tortillas",
+    "a sieve",
+    "a cup",
+    "a sharp knife and chopping board",
+    "a wooden spoon"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -478,7 +489,8 @@
     {
      "ref": "black-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -488,7 +500,8 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "tortilla-wrap",
@@ -508,34 +521,66 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}} small."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a pan on a medium heat with {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:black-beans-tinned}} in the sieve.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook the onion 6 minutes.",
-     "duration_min": 6
+     "step_group": "The sauce",
+     "instruction": "On a medium heat, cook the onion in {{ing:vegetable-oil}} for 6 minutes.",
+     "duration_min": 6,
+     "look_for": "Soft and see-through, starting to colour. Browning fast means the heat is too high.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add {{ing:cumin-ground}} and {{ing:chopped-tomatoes-tinned}}."
+     "step_group": "The sauce",
+     "instruction": "Stir in {{ing:cumin-ground}}, then pour in {{ing:chopped-tomatoes-tinned}}.",
+     "about_min": 1,
+     "how": "Give the cumin a few seconds in the oil first to wake it up."
     },
     {
-     "instruction": "Simmer 10 minutes, until thick.",
-     "duration_min": 10
+     "step_group": "The sauce",
+     "instruction": "Simmer on a medium-low heat for 10 minutes, until thick.",
+     "duration_min": 10,
+     "look_for": "Thick enough that a spoon drawn through leaves a trail. Spitting a lot: turn it down.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Drain {{ing:black-beans-tinned}} and stir them in."
+     "step_group": "The sauce",
+     "instruction": "Stir in the beans. Warm through for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Bubbling gently and the beans are hot."
     },
     {
-     "instruction": "Make four dips in the sauce. Crack {{ing:egg-medium}} into them."
+     "step_group": "The eggs",
+     "instruction": "Make four dips in the sauce. Crack {{ing:egg-medium}} into them.",
+     "about_min": 2,
+     "how": "Use the back of the spoon to make each hollow. Crack each egg into the cup first, then tip it in."
     },
     {
-     "instruction": "Cover and cook 6 minutes, until the whites are set.",
-     "duration_min": 6
+     "step_group": "The eggs",
+     "instruction": "Cover and cook on a low heat for 6 minutes, until the whites are set.",
+     "duration_min": 6,
+     "look_for": "Whites white and firm, yolks still wobbly. Clear jelly round the yolks: 1-2 more minutes."
     },
     {
-     "instruction": "Warm {{ing:tortilla-wrap}} and serve alongside."
+     "step_group": "The eggs",
+     "instruction": "Warm {{ing:tortilla-wrap}} in the dry pan on a medium heat, about 4 minutes in all.",
+     "duration_min": 4,
+     "how": "About 30 seconds each side, one at a time. Stack them in a clean tea towel to keep warm.",
+     "look_for": "Soft and pliable with a few brown spots. Stiff and crisp means too long.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the eggs and beans with the tortillas alongside.",
+     "about_min": 1
     }
    ],
    "swaps": [

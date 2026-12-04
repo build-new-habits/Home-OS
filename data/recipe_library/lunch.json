@@ -14,12 +14,22 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 5,
+   "equipment": [
+    "a toaster",
+    "a bread knife",
+    "a sharp knife and chopping board",
+    "a table knife for spreading"
+   ],
    "method_note": "An assembly, not a recipe. It is meant to be this short.",
    "ingredients": [
     {
      "ref": "bagel-plain",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "split"
     },
     {
      "ref": "cottage-cheese",
@@ -29,7 +39,8 @@
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "black-pepper-ground",
@@ -39,13 +50,33 @@
    ],
    "steps": [
     {
-     "instruction": "Split and toast {{ing:bagel-plain}}."
+     "step_group": "Get ready",
+     "instruction": "Split {{ing:bagel-plain}} in half with the bread knife.",
+     "about_min": 1,
+     "how": "Lay it flat with your hand on top and saw across sideways, keeping your fingers above the blade."
     },
     {
-     "instruction": "Spread {{ing:cottage-cheese}} over both halves."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:cucumber}}.",
+     "about_min": 2,
+     "look_for": "Rounds about 3 mm thick, thin enough to bend a little."
     },
     {
-     "instruction": "Slice {{ing:cucumber}} on top. Add {{ing:black-pepper-ground}}."
+     "step_group": "Make it",
+     "instruction": "Toast the bagel halves for about 3 minutes, on a medium setting.",
+     "duration_min": 3,
+     "look_for": "Golden and crisp on the cut side, still soft inside. Dark brown edges: use a lower setting next time."
+    },
+    {
+     "step_group": "Make it",
+     "instruction": "Spread {{ing:cottage-cheese}} over both halves.",
+     "about_min": 1,
+     "how": "Spread it while the bagel is warm, right to the edges."
+    },
+    {
+     "step_group": "Make it",
+     "instruction": "Lay the cucumber on top. Grind over {{ing:black-pepper-ground}}.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -453,6 +484,17 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 2,
+   "cook_minutes": 22,
+   "equipment": [
+    "a small saucepan",
+    "a tablespoon",
+    "a bowl",
+    "a fork",
+    "a sharp knife and chopping board",
+    "a table knife for spreading"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -473,7 +515,8 @@
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "black-pepper-ground",
@@ -483,20 +526,51 @@
    ],
    "steps": [
     {
-     "instruction": "Boil {{ing:egg-medium}} for 9 minutes.",
-     "duration_min": 9
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Cool them under the cold tap and peel."
+     "step_group": "The eggs",
+     "instruction": "Bring the small pan of water to the boil on a high heat, about 5 minutes.",
+     "about_min": 5,
+     "how": "Use enough water to cover the eggs by about 2 cm."
     },
     {
-     "instruction": "Mash them with {{ing:mayonnaise}} and {{ing:black-pepper-ground}}."
+     "step_group": "The eggs",
+     "instruction": "Lower in {{ing:egg-medium}} with the spoon. Boil on a medium heat for 9 minutes.",
+     "duration_min": 9,
+     "how": "Lower them in gently so they do not crack on the bottom.",
+     "look_for": "A steady, gentle boil, the eggs rocking slightly. A little white leaking from a crack is fine."
     },
     {
-     "instruction": "Chop {{ing:spring-onion}} and stir it in."
+     "step_group": "The eggs",
+     "instruction": "Cool the eggs under the cold tap for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Cool enough to hold comfortably. Cooling fast stops a grey ring forming round the yolk."
     },
     {
-     "instruction": "Spread onto {{ing:bread-slice-medium}} and close."
+     "step_group": "The eggs",
+     "instruction": "Peel the eggs, about 3 minutes.",
+     "about_min": 3,
+     "how": "Tap all over on the worktop, then peel under running water from the wide end, where there is an air pocket."
+    },
+    {
+     "step_group": "Filling",
+     "instruction": "Mash the eggs with {{ing:mayonnaise}} and {{ing:black-pepper-ground}}.",
+     "about_min": 2,
+     "look_for": "Chunky rather than smooth, the yolks fully set and pale yellow."
+    },
+    {
+     "step_group": "Filling",
+     "instruction": "Stir in the spring onion.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Filling",
+     "instruction": "Spread the filling over 2 slices of {{ing:bread-slice-medium}}. Top with the others.",
+     "about_min": 2,
+     "how": "Spread right to the edges, then cut each sandwich in half."
     }
    ],
    "swaps": [

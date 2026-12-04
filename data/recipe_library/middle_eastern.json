@@ -451,17 +451,32 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 16,
+   "cook_minutes": 32,
+   "equipment": [
+    "a large, wide pan with a lid (about 28 cm)",
+    "a heatproof bowl and a plate to cover it",
+    "a kettle",
+    "a sieve",
+    "a small bowl",
+    "a sharp knife and chopping board",
+    "a wooden spoon",
+    "a fork"
+   ],
    "method_note": "Gentle heat once the fish is in. It should poach, not boil.",
    "ingredients": [
     {
      "ref": "cod-fillet",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 5 cm chunks"
     },
     {
      "ref": "chickpeas-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -471,17 +486,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and chopped (2 cm)"
     },
     {
      "ref": "cumin-ground",
@@ -501,7 +519,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -511,7 +530,8 @@
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "couscous-dry",
@@ -521,34 +541,99 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:pepper-bell}}. Crush {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Heat {{ing:olive-oil}} in a wide pan. Fry the onion and pepper 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Chop it into 2 cm pieces.",
+     "about_min": 3
     },
     {
-     "instruction": "Add garlic, {{ing:cumin-ground}}, {{ing:paprika}} and {{ing:cinnamon-ground}}. Stir 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}.",
+     "about_min": 1,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and drained {{ing:chickpeas-tinned}}. Simmer 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:chickpeas-tinned}} in the sieve.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:cod-fillet}} into large chunks. Lay them in the sauce."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:cumin-ground}}, {{ing:paprika}} and {{ing:cinnamon-ground}} into the small bowl.",
+     "about_min": 1
     },
     {
-     "instruction": "Cover. Cook on a low heat 8 minutes, until the fish flakes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cod-fillet}} into 5 cm chunks. Keep them in the fridge.",
+     "about_min": 3,
+     "how": "Feel for small bones with your fingertips and pull them out. Wash your hands and the board after.",
+     "look_for": "Large chunks; small ones break up in the sauce."
     },
     {
-     "instruction": "Pour 350 ml boiling water over {{ing:couscous-dry}}. Cover 5 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. Roughly chop {{ing:fresh-coriander}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:couscous-dry}} into the heatproof bowl.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "On a medium heat, fry the onion and pepper in {{ing:olive-oil}} for 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Onion soft and see-through, pepper softened. Dark edges mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Add the garlic and spices. Stir for 1 minute.",
+     "duration_min": 1,
+     "look_for": "A warm, toasty smell. A burnt, bitter smell: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and the chickpeas. Simmer on a medium-low heat for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Slightly thickened, rich red, the chickpeas hot. Catching on the bottom: add a splash of water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Lay the fish in the sauce.",
+     "about_min": 1,
+     "how": "Push each piece about halfway under and spoon sauce over the tops. Do not stir from now on."
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Cover. Cook on a low heat for 8 minutes, until the fish flakes.",
+     "duration_min": 8,
+     "look_for": "Fish white all through and flaking when pressed. Only small, lazy bubbles: a hard boil breaks the fish up.",
+     "note": "Gentle heat once the fish is in. It should poach, not boil."
+    },
+    {
+     "step_group": "Couscous",
+     "instruction": "Pour 350 ml boiling water over the couscous. Cover for 5 minutes.",
      "duration_min": 5,
+     "look_for": "Water all absorbed and the grains swollen and tender.",
      "while_waiting": true
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}. Scatter {{ing:fresh-coriander}}. Serve with the couscous."
+     "step_group": "Couscous",
+     "instruction": "Fluff the couscous with the fork.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over the stew. Scatter the coriander. Serve with the couscous.",
+     "about_min": 1
     }
    ],
    "swaps": [
