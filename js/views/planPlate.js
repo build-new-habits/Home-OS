@@ -1,0 +1,419 @@
+// js/views/planPlate.js — 4 Dec 2026 v1
+// v1: a meal is a plate (Graeme's sketch and the agreed canvas, 4 Dec 2026).
+// One screen per meal: type anything, + Meal (a recipe), + Item (broccoli,
+// chips: just a name, your own quick steps, or a recipe), + Out. What is on
+// the plate is listed with what each part is; together they open as one
+// recipe for the meal (views/planCook.js). Everything here is done by hand,
+// so it is the same on Free and Hearth; Free plans dinners, as before.
+
+import { el, field } from '../lib/dom.js';
+import { announce } from '../lib/a11y.js';
+import { showToast } from '../components/toast.js';
+import { openDetailSheet } from '../components/detailSheet.js';
+import { openDaySheet } from '../components/daySheet.js';
+import { openLeftoverSheet } from '../components/leftoverSheet.js';
+import { portionsControl } from '../components/portionsControl.js';
+import { showHearthCard } from '../components/hearthCard.js';
+import { loadHearth, isHearth } from '../data/hearth.js';
+import { listPlan, addPlanEntry, removePlanEntry, isLeftover, leftoversReady } from '../data/mealPlan.js';
+import { getHousehold } from '../data/household.js';
+import { planKeys, longDay, moveEntries } from '../data/planLists.js';
+import { requestListSync } from '../data/listSync.js';
+import { isGoingOut, goingOutMeal } from '../data/goingOut.js';
+import { isIdea, sideIdea, saveIdeaSteps } from '../data/mealIdeas.js';
+import { listStepsForMeals } from '../data/mealSteps.js';
+import { readDraft, writeDraft, clearDraft } from '../lib/planDraft.js';
+import { navigate } from '../router.js';
+import { readPlace, plateHref, cookHref, plateOrigin, placeFromOrigin, PLATE_WORDS, clockWords, cleanSteps, stepMinutes } from '../lib/plate.js';
+import { mainsAndSides, sideNames, recipeHrefFor } from './planHome.js';
+
+/** What a part of the plate is, in a few words. Pure. */
+export function partNote(entry, steps = []) {
+  const meal = (entry && entry.meals) || {};
+  if (isGoingOut(meal)) return 'Eating out';
+  if (isLeftover(entry)) return 'Cooked already, warm it through';
+  if (isIdea(meal)) {
+    if (!steps.length) return 'Just the name · add steps or a recipe';
+    const mins = steps.reduce((n, s) => n + stepMinutes(s), 0);
+    return `Your ${steps.length === 1 ? 'step' : `${steps.length} steps`}${mins ? ` · ${clockWords(mins)}` : ''}`;
+  }
+  const mins = (Number(meal.prep_minutes) || 0) + (Number(meal.cook_minutes) || 0);
+  return mins ? `Recipe · ${clockWords(mins)}` : 'Recipe';
+}
+
+export function render(mountEl) {
+  let destroyed = false;
+  const page = el('div', { class: 'plan-home plate' });
+  mountEl.appendChild(page);
+  const back = el('a', { class: 'back-link', href: '#/plan-this-week', text: 'Plan' });
+
+  const place = readPlace(window.location.hash);
+  const keys = place && planKeys(place.iso);
+  if (!place || !keys) {
+    page.append(back, el('h1', { tabindex: '-1', text: 'That meal could not be found' }),
+      el('p', { class: 'field-hint', text: 'Go back to Plan and tap the meal again.' }));
+    return () => { destroyed = true; };
+  }
+  const { iso, slot } = place;
+  const slotWord = PLATE_WORDS[slot];
+  const dayName = longDay(iso).split(' ')[0];
+  const today = new Date();
+  const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+  let entries = [];
+  let stepsByMeal = new Map();
+  let members = [];
+
+  const h1 = el('h1', { class: 'plan-home-title', tabindex: '-1', text: `${dayName} ${slotWord.toLowerCase()}` });
+  const sub = el('p', { class: 'plan-home-sub', text: longDay(iso) });
+  const top = el('div', { class: 'plan-home-top plate-top' }, [back, h1, sub]);
+
+  // ---- Type anything ----------------------------------------------------
+  const typeIn = el('input', { type: 'text', id: 'plate-type', maxlength: '200', autocomplete: 'off', enterkeyhint: 'done', 'aria-describedby': 'plate-type-hint' });
+  const typeHint = el('p', { class: 'field-hint', id: 'plate-type-hint', text: 'Sea bass, chips, peas: commas between.' });
+  const typeGo = el('button', { type: 'button', class: 'btn plate-type-go', text: 'Add' });
+  const typeWrap = el('div', { class: 'plate-type' }, [field('Type anything', typeIn), typeGo, typeHint]);
+
+  // ---- + Meal, + Item, + Out ---------------------------------------------
+  const addBtn = (main, small, cls) => el('button', { type: 'button', class: `plate-add ${cls}` }, [
+    el('span', { class: 'plate-add-main', text: main }), el('span', { class: 'plate-add-small', text: small })
+  ]);
+  const addMeal = addBtn('+ Meal', 'from recipes', 'is-primary');
+  const addItem = addBtn('+ Item', 'broccoli, chips', '');
+  const addOut = addBtn('+ Out', 'eating out', 'is-quiet');
+  addMeal.setAttribute('aria-label', 'Add a meal from your recipes');
+  addItem.setAttribute('aria-label', 'Add an item: a name, quick steps or a recipe');
+  addOut.setAttribute('aria-label', 'Eating out');
+  const adds = el('div', { class: 'plate-adds' }, [addMeal, addItem, addOut]);
+
+  const partsH = el('h2', { class: 'plate-h', id: 'plate-parts-h', text: 'On the plate' });
+  const partsUl = el('ul', { class: 'plan-home-meals', 'aria-labelledby': 'plate-parts-h' });
+  const status = el('p', { class: 'field-hint', role: 'status' });
+  const cook = el('a', { class: 'btn btn-primary btn-block', href: cookHref(iso, slot), text: `Open the ${slotWord.toLowerCase()} recipe` });
+  const moveAll = el('button', { type: 'button', class: 'btn btn-block', text: 'Move to another day', 'aria-haspopup': 'dialog' });
+  const foot = el('div', { class: 'plate-foot' }, [cook, moveAll]);
+  page.append(top, typeWrap, adds, partsH, partsUl, status, foot);
+
+  function hearth() { return isHearth(); }
+  function locked() { return slot !== 'dinner' && !hearth() && !entries.length; }
+
+  function paint() {
+    partsUl.replaceChildren();
+    const { mains, sides } = mainsAndSides(entries);
+    const ordered = [...mains, ...sides];
+    if (!ordered.length) {
+      partsUl.appendChild(el('li', { class: 'plate-empty' }, [
+        el('p', { text: 'Nothing yet. Type it, or tap + Meal or + Item.' })
+      ]));
+    }
+    for (const entry of ordered) {
+      const meal = entry.meals || {};
+      const name = meal.name || 'A meal';
+      const isMain = mains.includes(entry) && sides.length > 0;
+      const btn = el('button', { type: 'button', class: 'plan-home-row plate-part', 'aria-haspopup': 'dialog' }, [
+        el('span', { class: 'plan-home-name' }, [
+          el('span', { class: 'plan-home-meal', text: name }),
+          el('span', { class: 'plan-home-note', text: partNote(entry, stepsByMeal.get(meal.id) || []) })
+        ]),
+        isMain ? el('span', { class: 'plate-badge', text: 'Main' }) : null,
+        el('span', { class: 'plan-home-chev', 'aria-hidden': 'true', text: '›' })
+      ].filter(Boolean));
+      btn.addEventListener('click', () => (isIdea(meal) ? openItem(entry, btn) : openPart(entry, btn)));
+      partsUl.appendChild(el('li', {}, [btn]));
+    }
+    const cookable = ordered.some((e) => !isGoingOut(e.meals));
+    cook.hidden = !cookable;
+    moveAll.hidden = !ordered.length;
+  }
+
+  async function load() {
+    const res = await listPlan(keys.week_start);
+    if (destroyed) return;
+    if (!res.ok) { status.textContent = 'This meal could not load. Check your signal.'; return; }
+    entries = (res.data || []).filter((e) => e.day_of_week === keys.day_of_week && e.slot === slot);
+    const ideaIds = entries.filter((e) => isIdea(e.meals)).map((e) => e.meals.id);
+    const steps = await listStepsForMeals(ideaIds).catch(() => null);
+    if (destroyed) return;
+    stepsByMeal = steps && steps.ok ? steps.data : new Map();
+    status.textContent = '';
+    paint();
+  }
+
+  function gate() {
+    if (!locked()) return false;
+    showHearthCard('planSlots');
+    return true;
+  }
+
+  // ---- Adding ----------------------------------------------------------
+  async function addNames(names) {
+    let added = 0;
+    for (const name of names) {
+      const made = await sideIdea(name);
+      if (destroyed) return 0;
+      if (!made.ok) continue;
+      const res = await addPlanEntry({ meal_id: made.data.id, day_of_week: keys.day_of_week, slot, week_start: keys.week_start });
+      if (res.ok) added += 1;
+    }
+    return added;
+  }
+
+  async function typeAdd() {
+    if (gate()) return;
+    const names = sideNames(typeIn.value);
+    if (!names.length) { typeIn.focus(); announce('Type what is on the plate first.'); return; }
+    typeGo.disabled = true;
+    const added = await addNames(names);
+    if (destroyed) return;
+    typeGo.disabled = false;
+    if (!added) { showToast('That did not save. Check your signal and try again.'); return; }
+    typeIn.value = '';
+    requestListSync();
+    await load();
+    const msg = `${names.slice(0, added).join(', ')} on the plate.`;
+    showToast(msg); announce(msg);
+    typeIn.focus();
+  }
+  typeGo.addEventListener('click', typeAdd);
+  typeIn.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); typeAdd(); } });
+
+  function choose(search = null, replaceEntryId = null) {
+    if (gate()) return;
+    writeDraft({ origin: plateOrigin(iso, slot), day: keys.day_of_week, slot, week_start: keys.week_start, iso,
+      mealId: null, mealName: null, search, replaceEntryId });
+    navigate('plan-choose');
+  }
+  addMeal.addEventListener('click', () => choose());
+  addItem.addEventListener('click', () => { if (!gate()) openItem(null, addItem); });
+
+  addOut.addEventListener('click', () => {
+    if (gate()) return;
+    openDetailSheet({
+      title: 'Eating out',
+      subtitle: `${slotWord}, ${longDay(iso)}`,
+      returnFocusTo: addOut,
+      build(body, api) {
+        const where = el('input', { type: 'text', id: 'plate-out-where', maxlength: '80', autocomplete: 'off' });
+        body.appendChild(field('Where? (you can leave this)', where));
+        const go = el('button', { type: 'button', class: 'btn btn-primary btn-block', text: 'Mark as eating out' });
+        body.appendChild(go);
+        go.addEventListener('click', async () => {
+          go.disabled = true;
+          const made = await goingOutMeal(where.value);
+          const res = made.ok ? await addPlanEntry({ meal_id: made.data.id, day_of_week: keys.day_of_week, slot, week_start: keys.week_start }) : made;
+          if (destroyed) return;
+          go.disabled = false;
+          if (!res.ok) { showToast('That did not save. Try again.'); return; }
+          api.close();
+          requestListSync();
+          await load();
+          const msg = `${slotWord} is eating out.`;
+          showToast(msg); announce(msg);
+        });
+      }
+    });
+  });
+
+  // ---- An item: a name, quick steps, or a recipe -------------------------
+  function openItem(entry, opener) {
+    const meal = entry ? entry.meals || {} : null;
+    const had = meal ? stepsByMeal.get(meal.id) || [] : [];
+    openDetailSheet({
+      title: meal ? meal.name : 'Add an item',
+      subtitle: `${slotWord}, ${longDay(iso)}`,
+      returnFocusTo: opener,
+      build(body, api) {
+        let nameIn = null;
+        if (!meal) {
+          nameIn = el('input', { type: 'text', id: 'plate-item-name', maxlength: '60', autocomplete: 'off' });
+          body.appendChild(field('What is it?', nameIn));
+        }
+        const how = el('fieldset', { class: 'plate-how' }, [el('legend', { text: 'How do you want it?' })]);
+        const howRow = el('div', { class: 'plate-how-row' });
+        const choices = [['name', 'Just the name'], ['steps', 'Quick steps'], ['recipe', 'Find a recipe']];
+        let mode = had.length ? 'steps' : 'name';
+        const radios = choices.map(([value, label]) => {
+          const id = `plate-how-${value}`;
+          const r = el('input', { type: 'radio', name: 'plate-how', id, value });
+          r.checked = value === mode;
+          r.addEventListener('change', () => { mode = value; show(); });
+          howRow.appendChild(el('label', { for: id, class: 'plate-how-choice' }, [r, el('span', { text: label })]));
+          return r;
+        });
+        how.appendChild(howRow);
+        body.appendChild(how);
+
+        const stepsWrap = el('div', { class: 'plate-steps' });
+        const stepsOl = el('ol', { class: 'plate-steps-list' });
+        const addStep = el('button', { type: 'button', class: 'btn btn-small', text: '+ Add a step' });
+        stepsWrap.append(stepsOl, addStep);
+        body.appendChild(stepsWrap);
+        let rowN = 0;
+        function stepRow(instruction = '', minutes = '') {
+          rowN += 1;
+          const n = rowN;
+          const text = el('input', { type: 'text', id: `plate-step-${n}`, maxlength: '300', autocomplete: 'off', value: instruction });
+          const mins = el('input', { type: 'number', id: `plate-step-min-${n}`, min: '0', max: '1440', inputmode: 'numeric', class: 'plate-step-min', value: minutes ? String(minutes) : '' });
+          const li = el('li', { class: 'plate-step' }, [
+            el('div', { class: 'plate-step-text' }, [el('label', { for: text.id, text: `Step ${stepsOl.children.length + 1}` }), text]),
+            el('div', { class: 'plate-step-mins' }, [el('label', { for: mins.id, text: 'Minutes' }), mins])
+          ]);
+          stepsOl.appendChild(li);
+          return text;
+        }
+        if (had.length) had.forEach((s) => stepRow(s.instruction, s.duration_min || ''));
+        else stepRow();
+        addStep.addEventListener('click', () => stepRow().focus());
+
+        const err = el('p', { class: 'field-error', role: 'alert' });
+        const go = el('button', { type: 'button', class: 'btn btn-primary btn-block' });
+        body.append(err, go);
+
+        const extra = el('ul', { class: 'plan-home-actions' });
+        if (entry) {
+          const off = el('button', { type: 'button', class: 'plan-home-action', text: 'Take it off the plate' });
+          off.addEventListener('click', async () => {
+            off.disabled = true;
+            const res = await removePlanEntry(entry.id);
+            if (destroyed) return;
+            if (!res.ok) { off.disabled = false; showToast('That did not save. Try again.'); return; }
+            api.close();
+            requestListSync();
+            await load();
+            const msg = `${meal.name} taken off.`;
+            showToast(msg); announce(msg);
+            h1.focus();
+          });
+          extra.appendChild(el('li', {}, [off]));
+          body.appendChild(extra);
+        }
+
+        function show() {
+          stepsWrap.hidden = mode !== 'steps';
+          go.textContent = mode === 'recipe' ? 'Find a recipe' : entry ? 'Save' : 'Add to the plate';
+        }
+        show();
+
+        go.addEventListener('click', async () => {
+          err.textContent = '';
+          const name = meal ? meal.name : String(nameIn.value || '').trim();
+          if (!name) { err.textContent = 'Give it a name first.'; nameIn.focus(); return; }
+          if (mode === 'recipe') { api.close(); choose(name, entry ? entry.id : null); return; }
+          const steps = mode === 'steps' ? cleanSteps([...stepsOl.children].map((li) => {
+            const inputs = li.querySelectorAll('input');
+            return { instruction: inputs[0].value, minutes: inputs[1].value };
+          })) : [];
+          if (mode === 'steps' && !steps.length) { err.textContent = 'Write at least one step.'; stepsOl.querySelector('input').focus(); return; }
+          go.disabled = true;
+          go.textContent = 'Saving…';
+          let mealId = meal ? meal.id : null;
+          if (!mealId) {
+            const made = await sideIdea(sideNames(name)[0] || name);
+            if (destroyed) return;
+            if (!made.ok) { go.disabled = false; show(); err.textContent = 'That did not save. Check your signal and try again.'; return; }
+            mealId = made.data.id;
+          }
+          if (mode === 'steps' || had.length) {
+            const saved = await saveIdeaSteps(mealId, steps);
+            if (destroyed) return;
+            if (!saved.ok) { go.disabled = false; show(); err.textContent = 'The steps did not save. Try again.'; return; }
+          }
+          if (!entry) {
+            const res = await addPlanEntry({ meal_id: mealId, day_of_week: keys.day_of_week, slot, week_start: keys.week_start });
+            if (destroyed) return;
+            if (!res.ok) { go.disabled = false; show(); err.textContent = 'That did not save. Try again.'; return; }
+            requestListSync();
+          }
+          api.close();
+          await load();
+          const msg = entry ? `${name} saved.` : `${name} on the plate.`;
+          showToast(msg); announce(msg);
+        });
+        (nameIn || radios[0]).focus();
+      }
+    });
+  }
+
+  // ---- A recipe (or eating out, or something cooked already) ---------------
+  function openPart(entry, opener) {
+    const meal = entry.meals || {};
+    const href = recipeHrefFor(entry);
+    openDetailSheet({
+      title: meal.name || 'A meal',
+      subtitle: `${slotWord}, ${longDay(iso)}`,
+      returnFocusTo: opener,
+      build(body, api) {
+        if (!isLeftover(entry) && !isGoingOut(meal)) {
+          body.appendChild(el('div', { class: 'plan-home-portions' }, [portionsControl(entry, { members, onChange: () => requestListSync() })]));
+        }
+        if (href) body.appendChild(el('a', { class: 'btn btn-primary btn-block', href, text: 'Open the recipe' }));
+        const ul = el('ul', { class: 'plan-home-actions' });
+        const action = (text, fn) => {
+          const b = el('button', { type: 'button', class: 'plan-home-action', text });
+          b.addEventListener('click', () => fn(b));
+          ul.appendChild(el('li', {}, [b]));
+        };
+        if (leftoversReady() && !isLeftover(entry) && !isGoingOut(meal)) {
+          action('Some left over', () => { api.close(); openLeftoverSheet({ entry, entries, weekStart: entry.week_start, returnFocusTo: opener, onAdded: () => { if (!destroyed) load(); } }); });
+        }
+        action('Take it off the plate', async (b) => {
+          b.disabled = true;
+          const res = await removePlanEntry(entry.id);
+          if (destroyed) return;
+          if (!res.ok) { b.disabled = false; showToast('That did not save. Try again.'); return; }
+          api.close();
+          requestListSync();
+          await load();
+          const msg = `${meal.name || 'It'} taken off.`;
+          showToast(msg); announce(msg);
+          h1.focus();
+        });
+        body.appendChild(ul);
+      }
+    });
+  }
+
+  moveAll.addEventListener('click', () => {
+    openDaySheet({
+      opener: moveAll, title: 'Move', subtitle: `${slotWord}, ${longDay(iso)}`, todayIso,
+      iso, slot: ['breakfast', 'lunch', 'dinner'].includes(slot) ? slot : 'dinner',
+      async onChoose({ iso: to, slot: toSlot }) {
+        const res = await moveEntries(entries.map((e) => ({ entry_id: e.id, iso: to, slot: toSlot })));
+        if (destroyed) return false;
+        if (!res.ok) { showToast(res.error.message); return false; }
+        const msg = `Moved to ${longDay(to)}.`;
+        showToast(msg); announce(msg);
+        window.location.hash = plateHref(to, toSlot);
+        return true;
+      }
+    });
+  });
+
+  // ---- A recipe chosen for this plate comes back here ----------------------
+  async function deliverChoice() {
+    const draft = readDraft();
+    const from = draft && placeFromOrigin(draft.origin);
+    if (!(from && from.iso === iso && from.slot === slot && draft.mealId)) return;
+    clearDraft();
+    const res = await addPlanEntry({ meal_id: draft.mealId, day_of_week: keys.day_of_week, slot, week_start: keys.week_start });
+    if (destroyed) return;
+    if (!res.ok) { showToast('That did not save. Try again.'); return; }
+    if (draft.replaceEntryId) await removePlanEntry(draft.replaceEntryId);
+    requestListSync();
+    const msg = `${draft.mealName || 'The recipe'} on the plate.`;
+    showToast(msg); announce(msg);
+  }
+
+  paint();
+  status.textContent = 'Loading…';
+  Promise.all([loadHearth().catch(() => null), getHousehold().catch(() => null)]).then(async ([, household]) => {
+    if (destroyed) return;
+    members = household && household.ok ? ((household.data && household.data.members) || []) : [];
+    await deliverChoice();
+    if (destroyed) return;
+    await load();
+  });
+  h1.focus();
+
+  return () => { destroyed = true; };
+}

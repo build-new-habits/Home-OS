@@ -1,4 +1,5 @@
-// js/data/mealPlan.js — 29 Nov 2026 v9
+// js/data/mealPlan.js — 4 Dec 2026 v10
+// v10: drink is a valid slot (planned from a plate; the grid keeps four rows).
 // v9: the meal embed reads method_note, so an idea (data/mealIdeas.js) is known on the plan.
 // v8: getPlanEntry() for a recipe opened from the plan; removing an entry
 // forgets what you said about its ingredients (data/plannedHave.js).
@@ -55,7 +56,10 @@ export const SLOTS = [
 ];
 
 const DAY_VALUES = DAYS.map((d) => d.value);
-const SLOT_VALUES = SLOTS.map((s) => s.value);
+// v10: drink is a valid slot too (the CHECK has allowed it since revision
+// 5). It is planned from a plate (views/planPlate.js), not the grid, which
+// keeps its four rows.
+const SLOT_VALUES = [...SLOTS.map((s) => s.value), 'drink'];
 
 export function isValidDay(value) {
   return DAY_VALUES.includes(value);

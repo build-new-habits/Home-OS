@@ -1,4 +1,5 @@
-// service-worker.js — 3 Dec 2026 v219
+// service-worker.js — 4 Dec 2026 v220
+// v220: a meal is a plate (views/planPlate.js, views/planCook.js, lib/plate.js, new; planHome v4 with calendar and swipe; routes v23). Shell v268.
 // v219: Plan moves a week at a time and takes sides (planHome.js v3, mealIdeas.js v2, components.css v127). Shell v267.
 // v218: detailSheet.js v4 — one sheet can open another (Move to another day). Shell v266.
 // v217: recipeDetail.js v2 — the time is never shown twice on a step. Shell v265.
@@ -363,7 +364,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v267';
+const CACHE_NAME = 'home-os-shell-v268';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -414,6 +415,9 @@ const SHELL_FILES = [
   './js/views/planList.js',
   './js/views/planDays.js',
   './js/views/planHome.js',
+  './js/views/planPlate.js',
+  './js/views/planCook.js',
+  './js/lib/plate.js',
   './js/components/pageHead.js',
   './js/components/fillSheet.js',
   './js/components/upkeepJobSheet.js',
@@ -461,9 +465,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=267',
-  './css/base.css?v=267',
-  './css/components.css?v=267',
+  './css/tokens.css?v=268',
+  './css/base.css?v=268',
+  './css/components.css?v=268',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

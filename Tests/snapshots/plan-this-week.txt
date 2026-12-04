@@ -12,7 +12,9 @@ div.is-hearth.plan-home
     nav.plan-home-strip
       div.plan-home-weekbar
         button.btn.btn-small.plan-home-weekbtn[type=button][hidden=]"‹ Earlier"
-        p.plan-home-weeklabel
+        button.plan-home-weeklabel[type=button]"This week, <n> to <n> <month> ▾"
+          span
+          span.plan-home-weekcal
         button.btn.btn-small.plan-home-weekbtn[type=button]"Later ›"
       div.plan-home-days
         button.plan-home-daybtn[type=button][aria-pressed=true]"Mon7"
@@ -59,6 +61,16 @@ div.is-hearth.plan-home
             span.plan-home-meal
       li
         button.plan-home-add.plan-home-row[type=button]"Dinner+ Add dinner"
+          span.plan-home-slot
+          span.plan-home-name
+            span.plan-home-meal
+      li
+        button.plan-home-add.plan-home-row[type=button]"Snacks+ Add snacks"
+          span.plan-home-slot
+          span.plan-home-name
+            span.plan-home-meal
+      li
+        button.plan-home-add.plan-home-row[type=button]"Drinks+ Add drinks"
           span.plan-home-slot
           span.plan-home-name
             span.plan-home-meal

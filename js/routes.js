@@ -1,4 +1,5 @@
-// js/routes.js — 1 Dec 2026 v22
+// js/routes.js — 4 Dec 2026 v23
+// v23: appends 'plan-plate' and 'plan-cook' (a meal is a plate).
 // v22: appends 'upkeep-stopped' (Jobs you’ve stopped: bring them back).
 // v21: appends 'plan-days' (the next seven days, day by day).
 // v20: appends 'plan-lists' and 'plan-list' (Lists, revision 35).
@@ -369,7 +370,10 @@ export const routes = [
   { path: 'plan-lists', title: 'Lists', load: () => import('./views/planLists.js') },
   { path: 'plan-list', title: 'A list', load: () => import('./views/planList.js') },
   // 30 Nov 2026. Appended: the next seven days, day by day.
-  { path: 'plan-days', title: 'The next seven days', load: () => import('./views/planDays.js') }
+  { path: 'plan-days', title: 'The next seven days', load: () => import('./views/planDays.js') },
+  // 4 Dec 2026. Appended: a meal is a plate, and its one recipe.
+  { path: 'plan-plate', title: 'A meal', load: () => import('./views/planPlate.js') },
+  { path: 'plan-cook', title: 'The meal, in order', load: () => import('./views/planCook.js') }
 ];
 
 export function findRoute(path) {
