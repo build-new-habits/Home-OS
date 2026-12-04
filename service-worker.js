@@ -1,4 +1,5 @@
-// service-worker.js — 4 Dec 2026 v225
+// service-worker.js — 4 Dec 2026 v226
+// v226: linked homes (data/linkedHomes.js, lib/linkRoutes.js, views/linkedHome.js, views/linkAccept.js, components/linkedHomesSection.js, components/sentMealsCard.js, new; settings v26, kitchen v7, hearth v8, routes v24; migration 046). Shell v274.
 // v225: Hearth round: Free plans for one (mealPlan v11); use-by from what a food is (lib/useBy.js), probably due (data/buyHistory.js), send a meal (planCook v2); kitchenShop v20. Shell v273.
 // v224: shopping days for an event list (data/eventShopping.js, new; planLists v6, planList v8, planShopping v7; migration 045). Shell v272.
 // v223: the Basics (data/recipe_library/basics.json, 139) and 36 new how-tos (data/techniques.json); planPlate v2, plate v2, hearth v7, library v11. Shell v271.
@@ -369,7 +370,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v273';
+const CACHE_NAME = 'home-os-shell-v274';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -428,6 +429,12 @@ const SHELL_FILES = [
   './js/data/eventShopping.js',
   './js/lib/useBy.js',
   './js/data/buyHistory.js',
+  './js/data/linkedHomes.js',
+  './js/lib/linkRoutes.js',
+  './js/views/linkedHome.js',
+  './js/views/linkAccept.js',
+  './js/components/linkedHomesSection.js',
+  './js/components/sentMealsCard.js',
   './js/components/pageHead.js',
   './js/components/fillSheet.js',
   './js/components/upkeepJobSheet.js',
@@ -475,9 +482,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=273',
-  './css/base.css?v=273',
-  './css/components.css?v=273',
+  './css/tokens.css?v=274',
+  './css/base.css?v=274',
+  './css/components.css?v=274',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

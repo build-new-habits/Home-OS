@@ -1,4 +1,5 @@
-// js/routes.js — 4 Dec 2026 v23
+// js/routes.js — 4 Dec 2026 v24
+// v24: appends 'link' (accept a linked home) and 'linked-home' (migration 046).
 // v23: appends 'plan-plate' and 'plan-cook' (a meal is a plate).
 // v22: appends 'upkeep-stopped' (Jobs you’ve stopped: bring them back).
 // v21: appends 'plan-days' (the next seven days, day by day).
@@ -373,7 +374,9 @@ export const routes = [
   { path: 'plan-days', title: 'The next seven days', load: () => import('./views/planDays.js') },
   // 4 Dec 2026. Appended: a meal is a plate, and its one recipe.
   { path: 'plan-plate', title: 'A meal', load: () => import('./views/planPlate.js') },
-  { path: 'plan-cook', title: 'The meal, in order', load: () => import('./views/planCook.js') }
+  { path: 'plan-cook', title: 'The meal, in order', load: () => import('./views/planCook.js') },
+  { path: 'link', title: 'Link your home', load: () => import('./views/linkAccept.js') },
+  { path: 'linked-home', title: 'Linked home', load: () => import('./views/linkedHome.js') }
 ];
 
 export function findRoute(path) {
