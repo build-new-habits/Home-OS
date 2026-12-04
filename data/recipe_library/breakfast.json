@@ -526,6 +526,16 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 15,
+   "equipment": [
+    "a shallow dish",
+    "a fork",
+    "a large frying pan",
+    "a fish slice",
+    "two plates"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -536,7 +546,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten with the milk and cinnamon"
     },
     {
      "ref": "milk-whole",
@@ -551,7 +562,8 @@
     {
      "ref": "butter-block",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved"
     },
     {
      "ref": "maple-syrup",
@@ -561,21 +573,45 @@
    ],
    "steps": [
     {
-     "instruction": "Beat {{ing:egg-medium}}, {{ing:milk-whole}} and {{ing:cinnamon-ground}} in a shallow dish."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}}, {{ing:milk-whole}} and {{ing:cinnamon-ground}} in a shallow dish.",
+     "about_min": 2,
+     "how": "Beat with a fork for about a minute. The cinnamon floats, so stir again before each dip.",
+     "look_for": "An even pale mix with no streaks of white."
     },
     {
-     "instruction": "Soak {{ing:bread-slice-medium}} for 30 seconds a side.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Put out {{ing:maple-syrup}} and two plates.",
+     "about_min": 1
     },
     {
-     "instruction": "Melt {{ing:butter-block}} in a pan on a medium heat."
+     "step_group": "Fry",
+     "instruction": "On a medium heat, melt half of {{ing:butter-block}} in the frying pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Melted and foaming. Browning fast means the pan is too hot."
     },
     {
-     "instruction": "Fry 3 minutes a side, until golden.",
-     "duration_min": 6
+     "step_group": "Fry",
+     "instruction": "Soak {{ing:bread-slice-medium}} two at a time, 30 seconds a side.",
+     "duration_min": 1,
+     "look_for": "Soaked through but still holding its shape when lifted."
     },
     {
-     "instruction": "Serve with {{ing:maple-syrup}}."
+     "step_group": "Fry",
+     "instruction": "Fry the two soaked slices for 3 minutes a side, until golden.",
+     "duration_min": 6,
+     "look_for": "Golden brown both sides, the middle springy with no wet egg when pressed. Dark fast: turn the heat down."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Melt the rest of the butter. Soak and fry the last two slices the same way, about 7 minutes.",
+     "duration_min": 7,
+     "look_for": "Golden on both sides, set in the middle."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve with the maple syrup poured over.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -776,6 +812,15 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "wait_minutes": 480,
+   "equipment": [
+    "a bowl (or two jars)",
+    "a fork or small whisk",
+    "a lid or cling film"
+   ],
    "method_note": "Stir it twice in the first ten minutes, or the seeds clump at the bottom.",
    "ingredients": [
     {
@@ -801,7 +846,8 @@
     {
      "ref": "raspberries",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed and patted dry"
     },
     {
      "ref": "pumpkin-seeds",
@@ -811,20 +857,33 @@
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:chia-seeds}} in a bowl."
+     "step_group": "Get ready (the day before)",
+     "instruction": "Put {{ing:chia-seeds}} in a bowl.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in {{ing:almond-milk}}, {{ing:maple-syrup}} and {{ing:vanilla-extract}}."
+     "step_group": "Get ready (the day before)",
+     "instruction": "Whisk in {{ing:almond-milk}}, {{ing:maple-syrup}} and {{ing:vanilla-extract}} for about 1 minute.",
+     "about_min": 1,
+     "how": "Stir right down to the bottom of the bowl.",
+     "look_for": "Seeds spread through the milk with no dry clumps."
     },
     {
+     "step_group": "Get ready (the day before)",
      "instruction": "Leave for 10 minutes. Stir again to break up any clumps.",
-     "duration_min": 10
+     "duration_min": 10,
+     "look_for": "Starting to thicken, with the seeds hanging in the milk rather than sitting in a layer at the bottom."
     },
     {
-     "instruction": "Cover. Chill overnight, until thick like rice pudding."
+     "step_group": "Chill",
+     "instruction": "Cover and chill overnight, at least 8 hours.",
+     "duration_min": 480,
+     "look_for": "Thick like rice pudding, each seed soft with a jelly coat. Still runny: give it another hour."
     },
     {
-     "instruction": "Top with {{ing:raspberries}} and {{ing:pumpkin-seeds}}."
+     "step_group": "To serve",
+     "instruction": "Stir. Spoon into two bowls and top with {{ing:raspberries}} and {{ing:pumpkin-seeds}}.",
+     "about_min": 2
     }
    ]
   },

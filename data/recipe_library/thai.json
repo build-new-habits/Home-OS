@@ -251,12 +251,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 25,
+   "equipment": [
+    "a large saucepan",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a tin opener",
+    "a ladle",
+    "a lemon squeezer"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "chicken-breast-skinless",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "coconut-milk-tinned",
@@ -271,22 +283,26 @@
     {
      "ref": "ginger-fresh",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and thinly sliced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "mushroom-chestnut",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sliced"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fish-sauce",
@@ -296,36 +312,80 @@
     {
      "ref": "fresh-coriander",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:chicken-breast-skinless}} thinly."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:chicken-breast-skinless}}.",
+     "about_min": 4,
+     "how": "Wash the board, knife and your hands afterwards."
     },
     {
-     "instruction": "Slice {{ing:ginger-fresh}}, {{ing:chilli-fresh}} and {{ing:mushroom-chestnut}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}}. Slice it thinly.",
+     "about_min": 2
     },
     {
-     "instruction": "Put {{ing:stock-chicken}} and the ginger in a pan. Simmer 5 minutes.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:chilli-fresh}}.",
+     "about_min": 1,
+     "how": "Take the seeds out for a milder soup. Wash your hands after."
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:mushroom-chestnut}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Add the chicken. Simmer 8 minutes, until white through.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Add the mushrooms and chilli. Cook 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:fish-sauce}} and squeeze in {{ing:lime}}."
+     "step_group": "The soup",
+     "instruction": "On a medium heat, simmer {{ing:stock-chicken}} with the ginger for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Small bubbles and a clear ginger smell.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Chop {{ing:fresh-coriander}} over."
+     "step_group": "The soup",
+     "instruction": "Stir in {{ing:coconut-milk-tinned}}. Bring back to a gentle simmer, about 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Small bubbles only. A hard boil can make coconut milk split."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the chicken. Simmer for 8 minutes, until white all through.",
+     "duration_min": 8,
+     "look_for": "No pink when the thickest slice is cut. 75C if you have a thermometer.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the mushrooms and chilli. Simmer for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Mushrooms soft and darker."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Off the heat, stir in {{ing:fish-sauce}} and the lime juice. Taste.",
+     "about_min": 1,
+     "look_for": "Salty, sour and a little hot all at once.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into bowls. Scatter the coriander over.",
+     "about_min": 1
     }
    ],
    "swaps": [

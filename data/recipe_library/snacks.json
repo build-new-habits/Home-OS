@@ -895,12 +895,25 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 15,
+   "equipment": [
+    "a frying pan",
+    "a small saucepan",
+    "a bowl",
+    "a sharp knife and chopping board",
+    "tongs",
+    "cocktail sticks",
+    "a small serving bowl"
+   ],
    "method_note": "Make a double batch of sauce. It keeps a week in the fridge and goes with noodles.",
    "ingredients": [
     {
      "ref": "chicken-breast-skinless",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2-3 cm pieces"
     },
     {
      "ref": "soy-sauce",
@@ -925,7 +938,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "honey",
@@ -940,27 +954,50 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:chicken-breast-skinless}} into bite-sized pieces."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-breast-skinless}} into bite-sized pieces, about 2-3 cm.",
+     "about_min": 4,
+     "how": "Wash the board, knife and your hands afterwards."
     },
     {
-     "instruction": "Toss with half of {{ing:soy-sauce}} and {{ing:curry-powder}}."
+     "step_group": "Get ready",
+     "instruction": "In a bowl, toss the chicken with half of {{ing:soy-sauce}} and {{ing:curry-powder}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a frying pan on a medium-high heat."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Fry the chicken 8 minutes, turning, until golden and cooked through.",
-     "duration_min": 8
+     "step_group": "Cook",
+     "instruction": "On a medium-high heat, warm {{ing:vegetable-oil}} in the frying pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water."
     },
     {
-     "instruction": "Warm {{ing:peanut-butter}}, {{ing:coconut-milk-tinned}} and {{ing:honey}} in a small pan, stirring.",
+     "step_group": "Cook",
+     "instruction": "Fry the chicken for 8 minutes, turning, until golden and cooked through.",
+     "duration_min": 8,
+     "look_for": "Golden on most sides. 75C in the thickest piece, or cut one open: white all the way through with clear juices.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a low heat, warm {{ing:peanut-butter}}, {{ing:coconut-milk-tinned}} and {{ing:honey}}, stirring, for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Smooth and glossy, loose enough to dip. Too thick: stir in a splash of water. Catching on the bottom: turn the heat down.",
      "while_waiting": true
     },
     {
-     "instruction": "Stir in the rest of the soy sauce and the juice of {{ing:lime}}."
+     "step_group": "The sauce",
+     "instruction": "Stir the rest of the soy sauce and the lime juice into the sauce.",
+     "about_min": 1
     },
     {
-     "instruction": "Serve the chicken on cocktail sticks with the sauce for dipping."
+     "step_group": "To serve",
+     "instruction": "Serve the chicken on cocktail sticks with the sauce for dipping.",
+     "about_min": 2
     }
    ],
    "swaps": [

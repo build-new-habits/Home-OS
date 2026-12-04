@@ -959,6 +959,20 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 50,
+   "equipment": [
+    "a large frying pan",
+    "a roasting tin (about 25 x 35 cm)",
+    "a baking tray",
+    "a fine grater",
+    "a lemon squeezer",
+    "a measuring jug",
+    "a sharp knife and chopping board",
+    "tongs",
+    "a spoon"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -969,7 +983,8 @@
     {
      "ref": "orange",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "honey",
@@ -984,7 +999,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "unpeeled and lightly crushed"
     },
     {
      "ref": "stock-chicken",
@@ -999,49 +1015,72 @@
     {
      "ref": "potato-large",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges, skin on"
     }
    ],
    "steps": [
     {
+     "step_group": "Get ready",
      "instruction": "Heat the oven to 200C.",
-     "step_group": "Prep"
+     "about_min": 1
     },
     {
-     "instruction": "Zest and juice {{ing:orange}}.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Zest and juice {{ing:orange}}. Keep the zest in a small dish.",
+     "about_min": 3
     },
     {
-     "instruction": "Mix the juice with {{ing:honey}} and {{ing:dried-thyme}}.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Mix the juice with {{ing:honey}} and {{ing:dried-thyme}} in the jug.",
+     "about_min": 1
     },
     {
-     "instruction": "Brown {{ing:chicken-thigh-boneless}} in {{ing:olive-oil}} 6 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Lightly crush {{ing:garlic-clove}} with the flat of a knife, skins on.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:potato-large}} into wedges, 8 per potato.",
+     "about_min": 5,
+     "look_for": "Wedges about the same size, so they finish together."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Toss the wedges with half of {{ing:olive-oil}} on the tray. Roast at 200C for 35 minutes.",
+     "duration_min": 35,
+     "how": "Spread them out in one layer and turn them halfway.",
+     "look_for": "Golden and crisp at the edges, soft when pierced."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "On a medium-high heat, brown {{ing:chicken-thigh-boneless}} in the rest of the oil, 6 minutes.",
      "duration_min": 6,
-     "step_group": "Cook"
+     "how": "Skin or smooth side down first. Leave for 4 minutes, then turn for 2.",
+     "look_for": "A golden brown crust on the first side.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}}, whole and lightly crushed.",
-     "step_group": "Cook"
+     "step_group": "Roast",
+     "instruction": "Move the chicken to the roasting tin. Tuck the garlic around it.",
+     "about_min": 1
     },
     {
+     "step_group": "Roast",
      "instruction": "Pour over the orange mixture and {{ing:stock-chicken}}.",
-     "step_group": "Cook"
+     "about_min": 1
     },
     {
-     "instruction": "Roast 35 minutes, spooning the juices over twice.",
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 35 minutes, spooning the juices over twice.",
      "duration_min": 35,
-     "step_group": "Cook"
+     "look_for": "Sticky and glazed on top. 75C in the thickest piece, or cut one open: white all the way through with clear juices. If the tin catches dark, add a splash of water."
     },
     {
-     "instruction": "Cut {{ing:potato-large}} into wedges and roast alongside.",
-     "duration_min": 35,
-     "step_group": "Cook",
-     "while_waiting": true
-    },
-    {
-     "instruction": "Scatter the orange zest over before serving.",
-     "step_group": "Finish"
+     "step_group": "To serve",
+     "instruction": "Scatter the orange zest over. Serve with the wedges and the pan juices.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -1192,6 +1231,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 50,
+   "equipment": [
+    "the widest pan you have (about 30 cm), or a paella pan",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a wooden spoon",
+    "a plate",
+    "a clean tea towel"
+   ],
    "method_note": "Do not stir it after the stock goes in. The crust on the bottom is the point.",
    "ingredients": [
     {
@@ -1202,7 +1252,8 @@
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm pieces"
     },
     {
      "ref": "prawns-cooked",
@@ -1212,17 +1263,20 @@
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into strips"
     },
     {
      "ref": "onion-large",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "paprika",
@@ -1237,7 +1291,8 @@
     {
      "ref": "stock-chicken",
      "quantity": 1000,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up and kept hot"
     },
     {
      "ref": "peas-frozen",
@@ -1252,60 +1307,105 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into pieces.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into 3 cm pieces.",
+     "about_min": 4
     },
     {
-     "instruction": "Chop {{ing:onion-large}} and {{ing:pepper-bell}}.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-large}}.",
+     "about_min": 3,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a wide pan on a medium heat with {{ing:olive-oil}}.",
-     "step_group": "Cook"
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into thin strips.",
+     "about_min": 3
     },
     {
-     "instruction": "Brown the chicken 8 minutes. Lift it out.",
-     "duration_min": 8,
-     "step_group": "Cook"
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:garlic-clove}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook the onion and pepper 8 minutes.",
-     "duration_min": 8,
-     "step_group": "Cook"
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-chicken}} and keep it hot.",
+     "about_min": 2,
+     "how": "A kettle and a jug is fine. Hot stock keeps the rice cooking evenly."
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it with {{ing:paprika}} and {{ing:turmeric-ground}}.",
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the wide pan for 1 minute.",
      "duration_min": 1,
-     "step_group": "Cook"
+     "look_for": "The oil shimmers and moves like water."
     },
     {
-     "instruction": "Add {{ing:rice-arborio-dry}}. Stir to coat.",
-     "step_group": "Cook"
+     "step_group": "Cook",
+     "instruction": "Brown the chicken for 8 minutes, turning. Lift it onto a plate.",
+     "duration_min": 8,
+     "look_for": "Golden on all sides. It finishes cooking with the rice.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Put the chicken back. Pour in {{ing:stock-chicken}}. Spread it flat.",
-     "step_group": "Cook"
+     "step_group": "Cook",
+     "instruction": "Cook the onion and pepper in the same pan for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Onion see-through and the pepper floppy. Scrape up the brown bits from the chicken.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Cook 18 minutes without stirring.",
-     "note": "Stirring makes it a risotto. Leave it alone.",
+     "step_group": "Cook",
+     "instruction": "Stir in the garlic, {{ing:paprika}} and {{ing:turmeric-ground}} for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil turns orange and smells warm. A burnt smell means the heat is too high.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add {{ing:rice-arborio-dry}}. Stir for 1 minute to coat it in the oil.",
+     "duration_min": 1,
+     "look_for": "Every grain glossy, the edges turning slightly see-through."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Return the chicken. Pour in the hot stock. Spread the rice flat.",
+     "about_min": 1,
+     "how": "Shake the pan to level it and push the chicken down into the stock."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium-low heat, cook for 18 minutes without stirring.",
      "duration_min": 18,
-     "step_group": "Cook"
+     "look_for": "Stock mostly soaked up, small holes on the surface, a gentle crackle from the bottom. A burning smell: take it off the heat.",
+     "note": "Stirring makes it a risotto. Leave it alone."
     },
     {
-     "instruction": "Scatter {{ing:peas-frozen}} and {{ing:prawns-cooked}} over. Cook 5 minutes.",
+     "step_group": "Finish",
+     "instruction": "Scatter {{ing:peas-frozen}} and {{ing:prawns-cooked}} over. Cook for 5 minutes more.",
      "duration_min": 5,
-     "step_group": "Finish"
+     "look_for": "Peas bright green and the prawns steaming hot. 75C in the thickest piece, or cut one open: white all the way through with clear juices."
     },
     {
-     "instruction": "Rest 5 minutes. Serve with {{ing:lemon}} wedges.",
+     "step_group": "Finish",
+     "instruction": "Off the heat, cover with a tea towel. Rest for 5 minutes.",
      "duration_min": 5,
-     "step_group": "Finish"
+     "look_for": "The last of the liquid soaked up and the grains separate."
+    },
+    {
+     "step_group": "Finish",
+     "instruction": "Serve with the lemon wedges.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -1449,6 +1549,20 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 55,
+   "equipment": [
+    "a large lidded pan or casserole",
+    "a small frying pan",
+    "a heatproof bowl with a plate to cover it",
+    "a kettle",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a small cup",
+    "a tin opener",
+    "a fork"
+   ],
    "method_note": "Sweet and warmly spiced, not hot. Even better made the day before.",
    "ingredients": [
     {
@@ -1459,17 +1573,20 @@
     {
      "ref": "onion-large",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "cinnamon-ground",
@@ -1519,46 +1636,96 @@
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:onion-large}}. Crush {{ing:garlic-clove}}. Grate {{ing:ginger-fresh}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:onion-large}}.",
+     "about_min": 3
     },
     {
-     "instruction": "Heat {{ing:olive-oil}} in a large lidded pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}} and finely grate it.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:cinnamon-ground}}, {{ing:cumin-ground}} and {{ing:turmeric-ground}} into a small cup.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the large pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water."
+    },
+    {
+     "step_group": "The stew",
      "instruction": "Brown {{ing:chicken-thigh-boneless}} for 6 minutes, turning. Lift onto a plate.",
-     "duration_min": 6
+     "duration_min": 6,
+     "look_for": "Golden on both sides. It finishes cooking in the sauce.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Fry the onion 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "The stew",
+     "instruction": "Fry the onion for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Soft and see-through, lightly golden. Scrape up the brown bits from the chicken.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add garlic, ginger, {{ing:cinnamon-ground}}, {{ing:cumin-ground}} and {{ing:turmeric-ground}}. Stir 1 minute.",
-     "duration_min": 1
+     "step_group": "The stew",
+     "instruction": "Add the garlic, ginger and spices. Stir for 1 minute.",
+     "duration_min": 1,
+     "look_for": "A warm, sweet spice smell. Burnt means the heat is too high.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, {{ing:stock-chicken}} and {{ing:dried-apricots}}."
+     "step_group": "The stew",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, {{ing:stock-chicken}} and {{ing:dried-apricots}}. Stir together.",
+     "about_min": 1
     },
     {
-     "instruction": "Put the chicken back. Cover. Simmer (small bubbles) 35 minutes, until tender.",
-     "duration_min": 35
+     "step_group": "The stew",
+     "instruction": "Return the chicken. Cover and simmer on a low heat for 35 minutes, until tender.",
+     "duration_min": 35,
+     "look_for": "Apricots plump, sauce thickened. 75C in the thickest piece, or cut one open: white all the way through with clear juices.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Toast {{ing:almonds}} in a dry pan for 3 minutes, until golden.",
+     "step_group": "The stew",
+     "instruction": "On a medium heat, toast {{ing:almonds}} in the dry small pan for 3 minutes.",
      "duration_min": 3,
+     "how": "Shake the pan often. They go from golden to burnt fast.",
+     "look_for": "Golden patches and a toasty smell.",
      "while_waiting": true
     },
     {
-     "instruction": "Put {{ing:couscous-dry}} in a bowl. Pour over 450 ml boiling water. Cover 5 minutes.",
-     "duration_min": 5
+     "step_group": "The couscous",
+     "instruction": "Put {{ing:couscous-dry}} in a bowl. Pour over 450 ml boiling water. Cover for 5 minutes.",
+     "duration_min": 5,
+     "how": "Cover with a plate. Afterwards fluff it up with a fork.",
+     "look_for": "All the water soaked up and the grains tender, not crunchy."
     },
     {
-     "instruction": "Serve the stew on the couscous. Scatter almonds and {{ing:fresh-coriander}} over."
+     "step_group": "To serve",
+     "instruction": "Serve the stew on the couscous with the almonds and coriander over.",
+     "about_min": 1
     }
    ],
    "swaps": [

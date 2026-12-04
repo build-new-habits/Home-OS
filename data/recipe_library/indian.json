@@ -119,27 +119,43 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 45,
+   "equipment": [
+    "a large, heavy pan with a lid",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a small cup",
+    "a small bowl",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 600,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into bite-sized pieces"
     },
     {
      "ref": "onion-large",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 25,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "garam-masala",
@@ -159,7 +175,8 @@
     {
      "ref": "natural-yoghurt",
      "quantity": 150,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "at room temperature"
     },
     {
      "ref": "vegetable-oil",
@@ -169,56 +186,99 @@
     {
      "ref": "fresh-coriander",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
+     "step_group": "Get ready",
      "instruction": "Cut {{ing:chicken-thigh-boneless}} into bite-sized pieces.",
-     "step_group": "Prep"
+     "about_min": 4
     },
     {
-     "instruction": "Chop {{ing:onion-large}}, {{ing:garlic-clove}} and grate {{ing:ginger-fresh}}.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-large}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a pan on a medium heat with {{ing:vegetable-oil}}.",
-     "step_group": "Curry"
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:garlic-clove}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook the onion 10 minutes, until deep golden.",
-     "note": "This is where the flavour comes from.",
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}} and finely grate it.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:garam-masala}} and {{ing:turmeric-ground}} into a small cup.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Spoon {{ing:natural-yoghurt}} into a small bowl so it loses its chill.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The curry",
+     "instruction": "On a medium heat, warm {{ing:vegetable-oil}} in the pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water."
+    },
+    {
+     "step_group": "The curry",
+     "instruction": "Cook the onion for 10 minutes, stirring often, until deep golden.",
      "duration_min": 10,
-     "step_group": "Curry"
+     "look_for": "Soft and deep golden, smelling sweet. Dark brown bits mean the heat is too high.",
+     "note": "This is where the flavour comes from.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add the garlic and ginger. Cook 1 minute.",
+     "step_group": "The curry",
+     "instruction": "Add the garlic and ginger. Cook for 1 minute.",
      "duration_min": 1,
-     "step_group": "Curry"
+     "look_for": "Smelling fresh and sharp, not browned."
     },
     {
-     "instruction": "Add {{ing:garam-masala}} and {{ing:turmeric-ground}}. Stir 30 seconds.",
+     "step_group": "The curry",
+     "instruction": "Add the spices. Stir for 30 seconds, until fragrant.",
      "duration_min": 1,
-     "step_group": "Curry"
+     "look_for": "A warm, toasty smell. A burnt smell means start the spices again.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Add the chicken. Stir to coat. Cook 5 minutes.",
+     "step_group": "The curry",
+     "instruction": "Add the chicken. Stir to coat. Cook for 5 minutes.",
      "duration_min": 5,
-     "step_group": "Curry"
+     "look_for": "Chicken sealed and yellow-gold all over, with no raw pink outside."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}. Simmer 20 minutes.",
+     "step_group": "The curry",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}}. Half cover and simmer on a low heat for 20 minutes.",
      "duration_min": 20,
-     "step_group": "Curry"
+     "how": "Stir now and then, scraping the bottom. Add a splash of water if it starts to catch.",
+     "look_for": "Sauce thick and darker, a little oil at the edges. 75C in the thickest piece, or cut one open: white all the way through with clear juices.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Take off the heat. Stir in {{ing:natural-yoghurt}}.",
-     "note": "Off the heat, or it will split.",
-     "step_group": "Finish"
+     "step_group": "Finish",
+     "instruction": "Take the pan off the heat. Stir in the yoghurt, about 1 minute.",
+     "about_min": 1,
+     "note": "Off the heat, or it will split."
     },
     {
-     "instruction": "Chop {{ing:fresh-coriander}} over.",
-     "step_group": "Finish"
+     "step_group": "Finish",
+     "instruction": "Scatter the coriander over to serve.",
+     "about_min": 1
     }
    ],
    "swaps": [

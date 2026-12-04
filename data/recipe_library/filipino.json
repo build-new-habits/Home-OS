@@ -14,6 +14,18 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 50,
+   "equipment": [
+    "a wide, deep pan (about 28 cm)",
+    "a frying pan",
+    "a saucepan with a lid",
+    "a sieve",
+    "a measuring jug",
+    "a sharp knife and chopping board",
+    "tongs"
+   ],
    "method_note": "Sharp, salty and peppery. The sauce reduces to a glaze at the end.",
    "ingredients": [
     {
@@ -34,7 +46,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and crushed"
     },
     {
      "ref": "bay-leaf",
@@ -59,43 +72,79 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Crush {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}.",
+     "about_min": 3,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Put {{ing:chicken-thigh-boneless}} in a pan with {{ing:soy-sauce}}, {{ing:rice-vinegar}} and the garlic."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:bay-leaf}}, {{ing:black-pepper-ground}}, {{ing:sugar-soft-brown}} and 150 ml water."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in a sieve until the water runs clearer.",
+     "about_min": 2
     },
     {
-     "instruction": "Simmer (small bubbles) uncovered 30 minutes, until the chicken is tender.",
-     "duration_min": 30
+     "step_group": "The adobo",
+     "instruction": "Put {{ing:chicken-thigh-boneless}} in the wide pan with {{ing:soy-sauce}}, {{ing:rice-vinegar}} and the garlic.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
+     "step_group": "The adobo",
+     "instruction": "Add {{ing:bay-leaf}}, {{ing:black-pepper-ground}}, {{ing:sugar-soft-brown}} and 150 ml water.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The adobo",
+     "instruction": "On a medium heat, bring to a simmer, then turn to low. Simmer uncovered for 30 minutes.",
+     "duration_min": 30,
+     "how": "Small bubbles, not a rolling boil. Turn the chicken over halfway so both sides sit in the sauce.",
+     "look_for": "Chicken tender when poked with a knife, and the sauce a little lower in the pan.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The adobo",
+     "instruction": "Cook the rice in a lidded pan for 12 minutes, following the packet.",
      "duration_min": 12,
+     "look_for": "Water gone, little steam holes on top, grains soft with no chalky middle.",
+     "technique": "cook-rice",
      "while_waiting": true
     },
     {
-     "instruction": "Lift out the chicken. Boil the sauce 5 minutes, until syrupy.",
-     "duration_min": 5
+     "step_group": "The adobo",
+     "instruction": "Lift the chicken onto a plate. Boil the sauce on a high heat for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Syrupy, coating a spoon, about a third left. Sticky and very dark has gone too far: add a splash of water.",
+     "technique": "reduce"
     },
     {
-     "instruction": "Brown the chicken in {{ing:vegetable-oil}} in a frying pan, 4 minutes.",
-     "duration_min": 4
+     "step_group": "The adobo",
+     "instruction": "On a medium-high heat, brown the chicken in {{ing:vegetable-oil}} in the frying pan, 4 minutes.",
+     "duration_min": 4,
+     "how": "About 2 minutes a side. Leave it alone in between so it colours.",
+     "look_for": "Browned with crisp edges. 75C in the thickest piece, or cut one open: white all the way through with clear juices.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Pour the sauce back over. Serve on the rice with sliced {{ing:spring-onion}}."
+     "step_group": "To serve",
+     "instruction": "Pour the sauce over the chicken. Serve on the rice with the spring onion.",
+     "about_min": 1,
+     "how": "Fish out the bay leaves as you go; they are for flavour, not eating."
     }
    ],
    "swaps": [

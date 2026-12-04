@@ -121,32 +121,51 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 17,
+   "cook_minutes": 45,
+   "equipment": [
+    "a large, heavy pan with a lid",
+    "a saucepan with a lid",
+    "a sharp knife and chopping board",
+    "a peeler",
+    "a fine grater",
+    "a sieve",
+    "a tin opener",
+    "a measuring jug",
+    "a wooden spoon"
+   ],
    "method_note": "Peanut butter melts into a rich sauce. Use smooth or crunchy.",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "sweet-potato",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into 2 cm cubes"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -181,44 +200,104 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     }
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}}. Crush {{ing:garlic-clove}}. Grate {{ing:ginger-fresh}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}.",
+     "about_min": 3,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks. Peel and cube {{ing:sweet-potato}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}} and finely grate it.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon."
     },
     {
-     "instruction": "Fry the chicken 6 minutes, until browned.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into 3 cm chunks.",
+     "about_min": 4
     },
     {
-     "instruction": "Add onion, garlic and ginger. Fry 5 minutes, until the onion softens.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:sweet-potato}}. Cut it into 2 cm cubes.",
+     "about_min": 4,
+     "look_for": "Even cubes, so they all soften at the same time."
     },
     {
-     "instruction": "Stir in {{ing:chopped-tomatoes-tinned}}, {{ing:stock-chicken}} and {{ing:chilli-powder}}."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in a sieve until the water runs clearer.",
+     "about_min": 2
     },
     {
-     "instruction": "Stir in {{ing:peanut-butter}} until it melts. Add the sweet potato."
+     "step_group": "The stew",
+     "instruction": "On a medium heat, warm {{ing:vegetable-oil}} in the large pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water."
     },
     {
-     "instruction": "Simmer (small bubbles) 25 minutes, until the sweet potato is soft.",
-     "duration_min": 25
+     "step_group": "The stew",
+     "instruction": "Fry the chicken for 6 minutes, turning, until browned.",
+     "duration_min": 6,
+     "how": "Keep it in one layer. If the pan is crowded, do it in two batches.",
+     "look_for": "Golden patches on most sides. It does not need to be cooked through yet.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
+     "step_group": "The stew",
+     "instruction": "Add the onion, garlic and ginger. Fry for 5 minutes, until the onion softens.",
+     "duration_min": 5,
+     "look_for": "Onion soft and see-through, smelling sweet. Scrape up any brown bits from the bottom.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Stir in {{ing:chopped-tomatoes-tinned}}, {{ing:stock-chicken}} and {{ing:chilli-powder}}. Bring to a bubble, about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Small bubbles breaking across the surface."
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Stir in {{ing:peanut-butter}} for 1 minute, until melted. Add the sweet potato.",
+     "duration_min": 1,
+     "look_for": "A smooth orange-brown sauce with no lumps of peanut butter."
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Cover. Simmer on a low heat for 25 minutes, until the sweet potato is soft.",
+     "duration_min": 25,
+     "how": "Stir every 5 minutes or so, scraping the bottom: peanut sauce catches on the bottom fast.",
+     "look_for": "Sweet potato breaks when pressed with a spoon, sauce thick. 75C in the thickest piece, or cut one open: white all the way through with clear juices.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Cook the rice in a lidded pan for 12 minutes, following the packet.",
      "duration_min": 12,
+     "look_for": "Water gone, little steam holes on top, grains soft.",
+     "technique": "cook-rice",
      "while_waiting": true
     },
     {
-     "instruction": "Stir {{ing:spinach}} into the stew until wilted. Serve with the rice."
+     "step_group": "To serve",
+     "instruction": "Stir {{ing:spinach}} into the stew for 2 minutes, until wilted.",
+     "duration_min": 2,
+     "look_for": "Dark green and collapsed into the sauce."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the stew over the rice.",
+     "about_min": 1
     }
    ],
    "swaps": [

@@ -89,22 +89,38 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 25,
+   "equipment": [
+    "a large, deep frying pan or saucepan",
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a small cup",
+    "a tin opener",
+    "a measuring jug",
+    "a wooden spoon",
+    "a plate"
+   ],
    "method_note": "The fried bread thickens the sauce. Gluten-free bread works too.",
    "ingredients": [
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "spinach",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "bread-slice-medium",
@@ -139,32 +155,80 @@
    ],
    "steps": [
     {
-     "instruction": "Heat {{ing:olive-oil}} in a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:garlic-clove}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Fry {{ing:bread-slice-medium}} for 3 minutes, until golden. Lift onto a plate.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:chickpeas-tinned}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Slice {{ing:garlic-clove}}. Fry 1 minute, until pale gold.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:cumin-ground}} and {{ing:paprika}} into a small cup.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in {{ing:cumin-ground}} and {{ing:paprika}}. Cook for 30 seconds."
+     "step_group": "Get ready",
+     "instruction": "Measure 150 ml water into a jug.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:passata}} and {{ing:white-wine-vinegar}}."
+     "step_group": "Get ready",
+     "instruction": "Wash {{ing:spinach}} if it needs it. Shake it dry.",
+     "about_min": 1
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}. Stir in with 150 ml water."
+     "step_group": "The stew",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water."
     },
     {
-     "instruction": "Tear the fried bread in. Simmer (small bubbles) 10 minutes, until thick.",
-     "duration_min": 10
+     "step_group": "The stew",
+     "instruction": "Fry {{ing:bread-slice-medium}} for 3 minutes, turning once. Lift onto a plate.",
+     "duration_min": 3,
+     "look_for": "Golden and crisp on both sides."
     },
     {
-     "instruction": "Stir in {{ing:spinach}} until wilted, about 2 minutes.",
-     "duration_min": 2
+     "step_group": "The stew",
+     "instruction": "Fry the garlic for 1 minute, until pale gold.",
+     "duration_min": 1,
+     "look_for": "Pale gold and smelling sweet. Dark brown garlic turns bitter: start again."
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Stir in the spices for 30 seconds.",
+     "duration_min": 1,
+     "look_for": "The oil turns red and smells warm.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Add {{ing:passata}} and {{ing:white-wine-vinegar}}. Bubble for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Bubbling all over and the sharp vinegar smell softening."
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Stir in the chickpeas and the 150 ml water.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Tear in the fried bread. Simmer on a low heat for 10 minutes, until thick.",
+     "duration_min": 10,
+     "how": "Press the bread into the sauce with the spoon as it softens.",
+     "look_for": "The bread melted away and the sauce thick enough to hold a line.",
+     "note": "The fried bread thickens the sauce. Gluten-free bread works too.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Stir in the spinach for 2 minutes, until wilted.",
+     "duration_min": 2,
+     "look_for": "Dark green and collapsed into the stew."
     }
    ],
    "swaps": [
@@ -189,32 +253,48 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep pan",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a tin opener",
+    "a garlic crusher",
+    "a wooden spoon"
+   ],
    "method_note": "The chorizo colours the oil red. That oil is where the flavour is.",
    "ingredients": [
     {
      "ref": "chorizo",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sliced into 5 mm rounds"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and diced (1 cm)"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "butter-beans-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -229,7 +309,8 @@
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "olive-oil",
@@ -239,31 +320,81 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:chorizo}} into rounds. Chop {{ing:onion-medium}} and {{ing:pepper-bell}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:chorizo}} into 5 mm rounds.",
+     "about_min": 2
     },
     {
-     "instruction": "Heat {{ing:olive-oil}} in a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}.",
+     "about_min": 3,
+     "technique": "dice-onion"
     },
     {
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 1 cm dice.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}.",
+     "about_min": 1,
+     "technique": "crush-garlic"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:butter-beans-tinned}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-parsley}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water."
+    },
+    {
+     "step_group": "The stew",
      "instruction": "Fry the chorizo for 3 minutes, until the oil runs red.",
-     "duration_min": 3
+     "duration_min": 3,
+     "look_for": "Edges crisping and the oil bright orange-red.",
+     "note": "That red oil is where the flavour is."
     },
     {
-     "instruction": "Add the onion and pepper. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "The stew",
+     "instruction": "Add the onion and pepper. Fry for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Soft and glossy with red oil. Dark brown means the heat is too high.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Crush in {{ing:garlic-clove}}. Stir in {{ing:paprika}}."
+     "step_group": "The stew",
+     "instruction": "Stir in the garlic and {{ing:paprika}} for 1 minute.",
+     "duration_min": 1,
+     "look_for": "A warm, smoky smell, garlic not browned."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and drained {{ing:butter-beans-tinned}}."
+     "step_group": "The stew",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and the beans. Bring to a bubble, about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Bubbles breaking across the surface."
     },
     {
-     "instruction": "Simmer (small bubbles) for 15 minutes, until thick.",
-     "duration_min": 15
+     "step_group": "The stew",
+     "instruction": "Simmer on a low heat for 15 minutes, until thick.",
+     "duration_min": 15,
+     "how": "Stir now and then so it does not catch.",
+     "look_for": "Thick enough to hold a line, the beans soft and creamy.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}}. Scatter over to serve."
+     "step_group": "To serve",
+     "instruction": "Scatter the parsley over to serve.",
+     "about_min": 1
     }
    ],
    "swaps": [

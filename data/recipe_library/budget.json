@@ -582,12 +582,24 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 80,
+   "equipment": [
+    "an ovenproof dish (about 20 x 30 cm)",
+    "a peeler",
+    "a sharp knife and chopping board, or a mandoline",
+    "a grater",
+    "a measuring jug",
+    "foil"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "potato-large",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and thinly sliced (3 mm)"
     },
     {
      "ref": "milk-whole",
@@ -597,17 +609,20 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and thinly sliced"
     },
     {
      "ref": "butter-block",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "dried-thyme",
@@ -617,30 +632,62 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C.",
+     "about_min": 1
     },
     {
-     "instruction": "Peel {{ing:potato-large}} and slice thinly."
+     "step_group": "Get ready",
+     "instruction": "Rub {{ing:butter-block}} over the inside of the dish.",
+     "about_min": 1,
+     "how": "Use the butter wrapper or a piece of kitchen paper. Coat the base and sides; it stops the potato sticking."
     },
     {
-     "instruction": "Slice {{ing:onion-medium}} thinly."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-large}}. Slice them thinly, about 3 mm.",
+     "about_min": 10,
+     "how": "A sharp knife or a mandoline. If you use a mandoline, use the guard. Do not rinse: the starch helps thicken the milk.",
+     "look_for": "Slices all the same thickness, so they cook evenly."
     },
     {
-     "instruction": "Butter a dish with {{ing:butter-block}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:onion-medium}}.",
+     "about_min": 3
     },
     {
-     "instruction": "Layer the potato and onion with {{ing:dried-thyme}}."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Pour {{ing:milk-whole}} over."
+     "step_group": "Bake",
+     "instruction": "Layer the potato and onion in the dish, sprinkling {{ing:dried-thyme}} between the layers.",
+     "about_min": 5,
+     "how": "Overlap the potato slices like roof tiles, with a scattering of onion and thyme on each layer."
     },
     {
-     "instruction": "Cover with foil. Bake 50 minutes.",
-     "duration_min": 50
+     "step_group": "Bake",
+     "instruction": "Pour {{ing:milk-whole}} over the potatoes.",
+     "about_min": 1,
+     "look_for": "The milk comes about three-quarters of the way up. Press the top layer down so it is wet."
     },
     {
-     "instruction": "Uncover, grate {{ing:cheddar-cheese}} on top, bake 20 minutes.",
-     "duration_min": 20
+     "step_group": "Bake",
+     "instruction": "Cover with foil. Bake at 190C for 50 minutes.",
+     "duration_min": 50,
+     "look_for": "A knife slides into the middle with no resistance. If it still feels firm, give it 10 minutes more."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Uncover. Scatter the cheese over. Bake for 20 minutes more.",
+     "duration_min": 20,
+     "look_for": "Cheese bubbling and golden brown at the edges, most of the milk soaked up. Going dark: lay the foil loosely back on."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The milk settles and thickens, so it cuts into neat portions."
     }
    ],
    "swaps": [

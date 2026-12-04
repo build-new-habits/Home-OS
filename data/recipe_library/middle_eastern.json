@@ -110,22 +110,40 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "wait_minutes": 740,
+   "equipment": [
+    "a large bowl",
+    "a colander",
+    "a clean tea towel",
+    "a food processor",
+    "a tray or large plate",
+    "a large frying pan",
+    "a fish slice",
+    "kitchen paper",
+    "a sharp knife and chopping board"
+   ],
    "method_note": "Dried chickpeas, not tinned. Tinned ones fall apart.",
    "ingredients": [
     {
      "ref": "chickpeas-dry",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soaked overnight, not cooked"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "roughly chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled"
     },
     {
      "ref": "cumin-ground",
@@ -135,7 +153,8 @@
     {
      "ref": "coriander-ground",
      "quantity": 10,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured out"
     },
     {
      "ref": "flour-plain",
@@ -145,7 +164,8 @@
     {
      "ref": "fresh-coriander",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped, stalks too"
     },
     {
      "ref": "vegetable-oil",
@@ -160,44 +180,81 @@
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Soak {{ing:chickpeas-dry}} in cold water overnight.",
-     "step_group": "Prep"
+     "step_group": "Get ready (the day before)",
+     "instruction": "Cover {{ing:chickpeas-dry}} with plenty of cold water. Soak overnight, at least 12 hours.",
+     "duration_min": 720,
+     "look_for": "About double the size and soft enough to split with a fingernail. Still hard inside is right.",
+     "note": "Dried chickpeas, not tinned. Tinned ones fall apart."
     },
     {
-     "instruction": "Drain them well and pat dry.",
-     "step_group": "Falafel"
+     "step_group": "Get ready",
+     "instruction": "Drain the chickpeas. Pat them dry in a tea towel.",
+     "about_min": 2,
+     "look_for": "Dry to the touch. Wet chickpeas make falafel that fall apart."
     },
     {
-     "instruction": "Blitz with {{ing:onion-medium}}, {{ing:garlic-clove}} and {{ing:fresh-coriander}}.",
-     "step_group": "Falafel"
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:onion-medium}}. Peel {{ing:garlic-clove}}.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:cumin-ground}}, {{ing:coriander-ground}} and {{ing:flour-plain}}.",
-     "step_group": "Falafel"
+     "step_group": "Falafel",
+     "instruction": "Blitz the chickpeas, onion, garlic and {{ing:fresh-coriander}} for about 1 minute, scraping down.",
+     "about_min": 2,
+     "look_for": "Like coarse, damp sand that holds together when squeezed. Not a smooth paste."
     },
     {
-     "instruction": "Shape into small patties. Chill 20 minutes.",
-     "note": "Chilling stops them breaking up in the pan.",
+     "step_group": "Falafel",
+     "instruction": "Add {{ing:cumin-ground}}, {{ing:coriander-ground}} and {{ing:flour-plain}}. Pulse to mix.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Falafel",
+     "instruction": "Shape into about 16 small patties, 4 cm across.",
+     "about_min": 6,
+     "how": "Wet your hands and squeeze each one firmly before flattening it."
+    },
+    {
+     "step_group": "Falafel",
+     "instruction": "Chill on a tray for 20 minutes.",
      "duration_min": 20,
-     "step_group": "Falafel"
+     "look_for": "Firm to the touch.",
+     "note": "Chilling stops them breaking up in the pan."
     },
     {
-     "instruction": "Fry in {{ing:vegetable-oil}} 4 minutes a side, until deep brown.",
-     "duration_min": 8,
-     "step_group": "Falafel"
-    },
-    {
+     "step_group": "Bowl",
      "instruction": "Slice {{ing:cucumber}}.",
-     "step_group": "Bowl"
+     "about_min": 2,
+     "while_waiting": true
     },
     {
-     "instruction": "Serve with {{ing:hummus}} and the cucumber.",
-     "step_group": "Bowl"
+     "step_group": "Falafel",
+     "instruction": "On a medium heat, warm {{ing:vegetable-oil}} in the frying pan for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "A crumb of the mix sizzles straight away."
+    },
+    {
+     "step_group": "Falafel",
+     "instruction": "Fry the falafel in batches, 4 minutes a side, until deep brown.",
+     "duration_min": 8,
+     "look_for": "A crisp, deep brown crust and hot in the middle. Pale means the oil is too cool; black means too hot.",
+     "note": "Lay them in away from you: hot oil spits."
+    },
+    {
+     "step_group": "Falafel",
+     "instruction": "Drain on kitchen paper for 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bowl",
+     "instruction": "Serve the falafel with {{ing:hummus}} and the cucumber.",
+     "about_min": 2
     }
    ],
    "swaps": [

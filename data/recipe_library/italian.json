@@ -351,12 +351,25 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "equipment": [
+    "baking paper",
+    "a rolling pin",
+    "three plates or shallow bowls",
+    "a large frying pan",
+    "a fish slice or tongs",
+    "kitchen paper",
+    "a sharp knife and chopping board"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "chicken-breast-skinless",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "flattened to 1 cm"
     },
     {
      "ref": "breadcrumbs-dried",
@@ -371,7 +384,8 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "vegetable-oil",
@@ -381,7 +395,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "salt",
@@ -391,53 +406,75 @@
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:chicken-breast-skinless}} between two sheets of baking paper.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Lay {{ing:chicken-breast-skinless}} between two sheets of baking paper.",
+     "about_min": 1
     },
     {
-     "instruction": "Bash each one flat with a rolling pin, to about 1 cm thick.",
-     "note": "Even thickness is what stops the thin end drying out.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Bash each one with a rolling pin to an even 1 cm thick.",
+     "about_min": 5,
+     "look_for": "The same thickness from end to end, about 1 cm. No thick lump left at one end.",
+     "note": "Even thickness is what stops the thin end drying out."
     },
     {
-     "instruction": "Put {{ing:flour-plain}} on a plate. Add {{ing:salt}}.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:flour-plain}} and {{ing:salt}} on a plate.",
+     "about_min": 1
     },
     {
+     "step_group": "Get ready",
      "instruction": "Beat {{ing:egg-medium}} in a shallow bowl.",
-     "step_group": "Prep"
+     "about_min": 1
     },
     {
-     "instruction": "Put {{ing:breadcrumbs-dried}} on a third plate.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:breadcrumbs-dried}} onto a third plate.",
+     "about_min": 1
     },
     {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Coat",
      "instruction": "Coat each piece in flour, then egg, then breadcrumbs.",
-     "note": "Press the crumbs on firmly.",
-     "step_group": "Coat"
+     "about_min": 6,
+     "how": "Keep one hand for the dry plates and one for the egg, so your fingers do not get coated too.",
+     "look_for": "An even crumb coat with no bare patches.",
+     "note": "Press the crumbs on firmly."
     },
     {
-     "instruction": "Put a large frying pan on a medium heat. Add {{ing:vegetable-oil}}.",
-     "step_group": "Fry"
+     "step_group": "Fry",
+     "instruction": "On a medium heat, warm {{ing:vegetable-oil}} in the large frying pan for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "A breadcrumb dropped in sizzles straight away."
     },
     {
+     "step_group": "Fry",
      "instruction": "Fry two pieces for 4 minutes, until deep golden underneath.",
      "duration_min": 4,
-     "step_group": "Fry"
+     "look_for": "Deep golden on the underside. Dark brown in 2 minutes means the oil is too hot.",
+     "note": "Lay them in away from you: hot oil spits."
     },
     {
-     "instruction": "Turn them over. Fry 4 minutes more.",
-     "note": "The chicken is done when it is white all the way through.",
+     "step_group": "Fry",
+     "instruction": "Turn them over. Fry for 4 minutes more.",
      "duration_min": 4,
-     "step_group": "Fry"
+     "look_for": "Golden on both sides. 75C in the thickest piece, or cut one open: white all the way through with clear juices.",
+     "technique": "check-chicken"
     },
     {
-     "instruction": "Lift onto kitchen paper. Fry the other two.",
-     "step_group": "Fry"
+     "step_group": "Fry",
+     "instruction": "Lift onto kitchen paper. Fry the other two the same way, 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Golden on both sides and cooked through, as before."
     },
     {
-     "instruction": "Cut {{ing:lemon}} into wedges and serve alongside.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Serve with the lemon wedges.",
+     "about_min": 1
     }
    ],
    "swaps": [

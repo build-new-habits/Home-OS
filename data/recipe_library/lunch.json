@@ -187,6 +187,14 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 0,
+   "equipment": [
+    "a bread knife and chopping board",
+    "a butter knife",
+    "a plate"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -197,17 +205,20 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thinly sliced"
     },
     {
      "ref": "tomato-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "lettuce-iceberg",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed, dried and shredded"
     },
     {
      "ref": "mayonnaise",
@@ -217,24 +228,57 @@
     {
      "ref": "butter-block",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     }
    ],
    "steps": [
     {
-     "instruction": "Butter {{ing:bread-slice-medium}} with {{ing:butter-block}}."
+     "step_group": "Get ready",
+     "instruction": "Put out a bread knife, a chopping board, a butter knife and a plate.",
+     "about_min": 1,
+     "how": "Take the butter out of the fridge first if you can, so it spreads without tearing the bread."
     },
     {
-     "instruction": "Slice {{ing:cheddar-cheese}} and {{ing:tomato-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:cheddar-cheese}}, about 3 mm thick.",
+     "about_min": 2,
+     "look_for": "Even slices that will cover the bread in one layer."
     },
     {
-     "instruction": "Spread {{ing:mayonnaise}} on one slice."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:tomato-medium}} into thin rounds.",
+     "about_min": 1,
+     "how": "The bread knife works well: its teeth cut the skin without squashing the tomato."
     },
     {
-     "instruction": "Layer the cheese, tomato and {{ing:lettuce-iceberg}}."
+     "step_group": "Get ready",
+     "instruction": "Wash {{ing:lettuce-iceberg}}, shake it dry and shred it.",
+     "about_min": 1,
+     "look_for": "Dry leaves. Wet lettuce makes the bread soggy."
     },
     {
-     "instruction": "Close it and cut in half."
+     "step_group": "Build",
+     "instruction": "Spread {{ing:butter-block}} over one side of {{ing:bread-slice-medium}}.",
+     "about_min": 1,
+     "how": "Go right to the edges. The butter keeps the tomato juice out of the bread."
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Spread {{ing:mayonnaise}} over one buttered slice.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Layer the cheese, tomato and lettuce on the mayonnaise slice.",
+     "about_min": 1,
+     "how": "Cheese first, tomato in the middle, lettuce on top, so the tomato never touches the bread."
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Close with the other slice, butter side down. Cut it in half.",
+     "about_min": 1,
+     "how": "Press down gently with a flat hand, then cut with the bread knife in a slow sawing motion."
     }
    ],
    "swaps": [
