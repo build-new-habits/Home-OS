@@ -8089,6 +8089,7 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "prep_minutes": 10,
    "cook_minutes": 30,
    "method_note": "Part of Mushroom and chestnut pie, on its own.",
    "ingredients": [
@@ -8100,17 +8101,49 @@
     {
      "ref": "butter-block",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cut into 1 cm cubes"
     }
    ],
    "steps": [
     {
-     "instruction": "Rub {{ing:butter-block}} into {{ing:flour-plain}} to fine crumbs."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-block}} into 1 cm cubes. Set 15 g aside for frying. Keep it cold.",
+     "about_min": 2
     },
     {
-     "instruction": "Add cold water slowly until it forms a dough. Chill 30 minutes.",
-     "duration_min": 30
+     "step_group": "The pastry",
+     "instruction": "Rub the rest of the butter into {{ing:flour-plain}} with your fingertips, about 5 minutes.",
+     "about_min": 5,
+     "how": "Lift the flour and butter and let them fall through your fingertips back into the bowl. Cool hands help.",
+     "look_for": "Like fine breadcrumbs, with no butter lumps bigger than a pea. Greasy and warm: chill the bowl for 10 minutes.",
+     "technique": "rub-in"
+    },
+    {
+     "step_group": "The pastry",
+     "instruction": "Add cold water a tablespoon at a time, mixing, until it forms a dough. About 3 minutes.",
+     "about_min": 3,
+     "how": "You will need about 5 or 6 tablespoons. Mix with a table knife, then bring it together with one hand.",
+     "look_for": "Holds together when squeezed and is not sticky. Still crumbly: add one more spoonful."
+    },
+    {
+     "step_group": "The pastry",
+     "instruction": "Flatten into a block, wrap and chill for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Firm and cool, but it still gives a little when pressed."
     }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large mixing bowl",
+    "cling film",
+    "a food processor",
+    "a large frying pan",
+    "a sharp knife and chopping board",
+    "a rolling pin",
+    "a large baking tray lined with baking paper",
+    "a small bowl and a fork",
+    "a pastry brush"
    ]
   },
   {
@@ -8858,6 +8891,86 @@
      "about_min": 2,
      "look_for": "Like coarse sand. Blitzed too long it turns to paste."
     }
+   ]
+  },
+  {
+   "slug": "part-aut-scallops-cauliflower-pur-e",
+   "name": "Purée (from Scallops with cauliflower purée)",
+   "part": "Purée",
+   "part_of": {
+    "slug": "aut-scallops-cauliflower",
+    "name": "Scallops with cauliflower purée"
+   },
+   "cuisine": "Autumn",
+   "budget_tier": "special",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "gluten_free"
+   ],
+   "prep_minutes": 9,
+   "cook_minutes": 12,
+   "method_note": "Part of Scallops with cauliflower purée, on its own.",
+   "ingredients": [
+    {
+     "ref": "cauliflower-head",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "cut into small florets"
+    },
+    {
+     "ref": "milk-whole",
+     "quantity": 300,
+     "unit": "ml"
+    },
+    {
+     "ref": "butter-unsalted",
+     "quantity": 30,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cauliflower-head}} into small florets.",
+     "about_min": 5,
+     "technique": "cut-florets"
+    },
+    {
+     "step_group": "The purée",
+     "instruction": "In a saucepan on a medium-low heat, simmer the cauliflower in {{ing:milk-whole}} for 12 minutes.",
+     "duration_min": 12,
+     "look_for": "A knife slides into the florets with no push. Watch it: milk boils over fast if the heat is too high.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The purée",
+     "instruction": "Drain over a jug, keeping the milk.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The purée",
+     "instruction": "Blend with half of {{ing:butter-unsalted}} and a splash of the milk, about 2 minutes.",
+     "about_min": 2,
+     "look_for": "Silky and thick, holding its shape on a spoon. Stiff: add more milk a spoonful at a time."
+    },
+    {
+     "step_group": "The purée",
+     "instruction": "Season with salt. Cover to keep warm.",
+     "about_min": 1,
+     "technique": "season-taste"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a saucepan",
+    "a colander over a jug",
+    "a stick blender or jug blender",
+    "kitchen paper",
+    "a large frying pan",
+    "tongs"
    ]
   },
   {
@@ -9904,6 +10017,76 @@
    ]
   },
   {
+   "slug": "part-jollof-style-rice-rice",
+   "name": "Rice (from Smoky tomato rice, jollof style)",
+   "part": "Rice",
+   "part_of": {
+    "slug": "jollof-style-rice",
+    "name": "Smoky tomato rice, jollof style"
+   },
+   "cuisine": "West African",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 25,
+   "method_note": "Part of Smoky tomato rice, jollof style, on its own.",
+   "ingredients": [
+    {
+     "ref": "rice-basmati-dry",
+     "quantity": 300,
+     "unit": "g",
+     "prep": "rinsed"
+    },
+    {
+     "ref": "bay-leaf",
+     "quantity": 2,
+     "unit": "item"
+    },
+    {
+     "ref": "stock-vegetable",
+     "quantity": 500,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in a sieve until the water runs clear.",
+     "about_min": 2,
+     "look_for": "The water underneath goes from milky to nearly clear."
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Stir in the rice, stock and bay leaves. Bring to a simmer, about 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Cover tightly. On a low heat, cook for 25 minutes, until the rice is tender.",
+     "duration_min": 25,
+     "how": "Lay foil under the lid if it is loose. Keep the lid on and do not stir.",
+     "look_for": "Liquid gone, grains tender, and a light crust on the bottom smelling toasty. A burnt smell means the heat is too high.",
+     "note": "Do not stir. If it dries before the rice softens, add a splash of water."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a blender, or a stick blender and jug",
+    "a sieve",
+    "a large, heavy pan with a tight lid",
+    "a wooden spoon",
+    "a fork"
+   ]
+  },
+  {
    "slug": "part-lux-chestnut-wild-rice-pilaf-rice",
    "name": "Rice (from Wild rice, chestnut and cranberry pilaf)",
    "part": "Rice",
@@ -10416,6 +10599,140 @@
    ]
   },
   {
+   "slug": "part-aut-wild-mushroom-risotto-risotto",
+   "name": "Risotto (from Mushroom and thyme risotto)",
+   "part": "Risotto",
+   "part_of": {
+    "slug": "aut-wild-mushroom-risotto",
+    "name": "Mushroom and thyme risotto"
+   },
+   "cuisine": "Autumn",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 10,
+   "cook_minutes": 54,
+   "method_note": "Part of Mushroom and thyme risotto, on its own.",
+   "ingredients": [
+    {
+     "ref": "shiitake-dried",
+     "quantity": 20,
+     "unit": "g",
+     "prep": "soaked, chopped"
+    },
+    {
+     "ref": "stock-vegetable",
+     "quantity": 1200,
+     "unit": "ml",
+     "prep": "kept hot"
+    },
+    {
+     "ref": "butter-unsalted",
+     "quantity": 40,
+     "unit": "g"
+    },
+    {
+     "ref": "onion-medium",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "finely chopped"
+    },
+    {
+     "ref": "mushroom-chestnut",
+     "quantity": 16,
+     "unit": "item",
+     "prep": "sliced"
+    },
+    {
+     "ref": "rice-arborio-dry",
+     "quantity": 300,
+     "unit": "g"
+    },
+    {
+     "ref": "wine-white",
+     "quantity": 125,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Soak {{ing:shiitake-dried}} in 200 ml boiling water for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Soft and floppy all through, with no hard middles."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}.",
+     "about_min": 3,
+     "while_waiting": true,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:mushroom-chestnut}}.",
+     "about_min": 4,
+     "while_waiting": true
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Lift out and chop the shiitake. Pour the soaking water into {{ing:stock-vegetable}}.",
+     "about_min": 2,
+     "how": "Pour slowly and leave the last spoonful behind; any grit sinks to the bottom."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Melt {{ing:butter-unsalted}} in a wide pan on a medium-low heat.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Cook the onion for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Soft and see-through, not browned.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Turn to medium. Fry the sliced mushrooms and shiitake for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Mushrooms shrunk and glossy, their liquid mostly gone."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Add {{ing:rice-arborio-dry}}. Stir for 1 minute, until the edges look glassy.",
+     "duration_min": 1,
+     "look_for": "Grains shiny and see-through at the edges, with a white dot in the middle."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Add {{ing:wine-white}}. Stir for 2 minutes, until almost gone.",
+     "duration_min": 2,
+     "look_for": "The sharp smell fades and almost no liquid is left."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Add the hot stock a ladle at a time, stirring, for about 18 minutes.",
+     "duration_min": 18,
+     "how": "Keep it at a lively bubble. Add the next ladle only when the last has nearly gone. Stir often, scraping the bottom.",
+     "look_for": "Rice soft with a slight bite in the middle, loose enough to spread slowly on a plate. Chalky: more stock and a few more minutes."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a heatproof jug",
+    "a saucepan and a ladle, for the stock",
+    "a wide, deep pan or sauté pan",
+    "a wooden spoon",
+    "a sharp knife and chopping board",
+    "a grater"
+   ]
+  },
+  {
    "slug": "part-mushroom-risotto-risotto",
    "name": "Risotto (from Mushroom risotto)",
    "part": "Risotto",
@@ -10430,7 +10747,8 @@
    "dietary_tags": [
     "vegetarian"
    ],
-   "cook_minutes": 31,
+   "prep_minutes": 10,
+   "cook_minutes": 33,
    "method_note": "Part of Mushroom risotto, on its own.",
    "ingredients": [
     {
@@ -10441,22 +10759,26 @@
     {
      "ref": "mushroom-chestnut",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sliced (5 mm)"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "stock-vegetable",
      "quantity": 1200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "kept hot"
     },
     {
      "ref": "olive-oil",
@@ -10466,32 +10788,75 @@
    ],
    "steps": [
     {
-     "instruction": "Put a wide pan on a medium heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "On a low heat, warm {{ing:stock-vegetable}} in a saucepan. Keep it hot.",
+     "about_min": 2,
+     "note": "Cold stock stops the rice cooking each time you add it."
     },
     {
-     "instruction": "Add the onion. Cook 6 minutes, until soft and see-through.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}} and {{ing:garlic-clove}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it. Cook 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:mushroom-chestnut}} about 5 mm thick.",
+     "about_min": 3
     },
     {
-     "instruction": "Add the mushrooms. Cook 5 minutes, until they release their liquid.",
-     "duration_min": 5
+     "step_group": "Risotto",
+     "instruction": "Put a wide pan on a medium heat with {{ing:olive-oil}}.",
+     "about_min": 1,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan."
     },
     {
-     "instruction": "Add {{ing:rice-arborio-dry}}. Stir 1 minute, until the grains look glassy at the edges.",
-     "duration_min": 1
+     "step_group": "Risotto",
+     "instruction": "Cook the onion for 6 minutes, until soft and see-through.",
+     "duration_min": 6,
+     "look_for": "Soft enough to squash with the spoon, not browned. Turn the heat down if it colours.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add a ladle of hot stock. Stir until it has almost gone."
+     "step_group": "Risotto",
+     "instruction": "Add the garlic. Cook for 1 minute.",
+     "duration_min": 1,
+     "look_for": "It smells sweet and has not browned."
     },
     {
+     "step_group": "Risotto",
+     "instruction": "Add the mushrooms. Cook for 5 minutes, until they release their liquid.",
+     "duration_min": 5,
+     "look_for": "Shrunk by about half and glossy, the liquid in the pan starting to disappear."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Add {{ing:rice-arborio-dry}}. Stir for 1 minute, until the edges look glassy.",
+     "duration_min": 1,
+     "look_for": "Grains shiny with oil and see-through at the edges, with a white dot in the middle."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Add a ladle of hot stock. Stir for 2 minutes, until almost gone.",
+     "duration_min": 2,
+     "look_for": "Drag the spoon across the pan: it leaves a clear trail that slowly fills in."
+    },
+    {
+     "step_group": "Risotto",
      "instruction": "Keep adding stock a ladle at a time, stirring, for about 18 minutes.",
-     "note": "The rice should be soft with a slight bite. You may not need all the stock.",
-     "duration_min": 18
+     "duration_min": 18,
+     "how": "Keep it at a lively bubble. Add the next ladle only when the last has nearly gone. Stir often, scraping the bottom.",
+     "look_for": "Rice soft with a slight bite in the middle, loose enough to spread slowly on a plate. Chalky in the middle: more stock and a few more minutes.",
+     "note": "You may not need all the stock."
     }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a saucepan and a ladle, for the stock",
+    "a wide, deep pan or sauté pan",
+    "a wooden spoon",
+    "a sharp knife and chopping board",
+    "a grater"
    ]
   },
   {
@@ -12224,6 +12589,91 @@
      "how": "Taste and add a pinch of salt if needed.",
      "look_for": "Cheese melted into a smooth, glossy sauce."
     }
+   ]
+  },
+  {
+   "slug": "part-aut-cauliflower-cheese-sauce",
+   "name": "Sauce (from Cauliflower cheese with crispy crumbs)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "aut-cauliflower-cheese",
+    "name": "Cauliflower cheese with crispy crumbs"
+   },
+   "cuisine": "Autumn",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 4,
+   "method_note": "Part of Cauliflower cheese with crispy crumbs, on its own.",
+   "ingredients": [
+    {
+     "ref": "butter-unsalted",
+     "quantity": 40,
+     "unit": "g"
+    },
+    {
+     "ref": "flour-plain",
+     "quantity": 45,
+     "unit": "ml"
+    },
+    {
+     "ref": "milk-whole",
+     "quantity": 500,
+     "unit": "ml"
+    },
+    {
+     "ref": "cheddar-cheese",
+     "quantity": 150,
+     "unit": "g",
+     "prep": "grated"
+    },
+    {
+     "ref": "mustard-dijon",
+     "quantity": 5,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. Measure out {{ing:milk-whole}}.",
+     "about_min": 3
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Melt {{ing:butter-unsalted}} in a saucepan on a medium heat. Stir in {{ing:flour-plain}} for 1 minute.",
+     "duration_min": 1,
+     "look_for": "A smooth paste, bubbling gently and smelling lightly toasty.",
+     "technique": "roux"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the milk a splash at a time, stirring. Simmer for 3 minutes, until thick.",
+     "duration_min": 3,
+     "how": "Stir each splash in until smooth before adding the next.",
+     "look_for": "Smooth and thick enough to coat the back of the spoon. Lumpy: whisk hard for a minute.",
+     "technique": "roux"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Off the heat, stir in two thirds of the cheese and {{ing:mustard-dijon}}.",
+     "about_min": 1,
+     "look_for": "Melted and smooth. Off the heat stops the cheese going stringy."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a medium saucepan",
+    "a wooden spoon or whisk",
+    "a grater",
+    "an ovenproof dish (about 20 x 25 cm)",
+    "a measuring jug"
    ]
   },
   {
@@ -15237,6 +15687,95 @@
     "a small dry frying pan",
     "a heatproof bowl and a plate to cover it",
     "a kettle"
+   ]
+  },
+  {
+   "slug": "part-aut-haddock-leek-gratin-sauce",
+   "name": "Sauce (from Smoked haddock and leek gratin)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "aut-haddock-leek-gratin",
+    "name": "Smoked haddock and leek gratin"
+   },
+   "cuisine": "Autumn",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [],
+   "prep_minutes": 7,
+   "cook_minutes": 10,
+   "method_note": "Part of Smoked haddock and leek gratin, on its own.",
+   "ingredients": [
+    {
+     "ref": "milk-whole",
+     "quantity": 500,
+     "unit": "ml"
+    },
+    {
+     "ref": "butter-unsalted",
+     "quantity": 40,
+     "unit": "g"
+    },
+    {
+     "ref": "leek",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "sliced and washed"
+    },
+    {
+     "ref": "flour-plain",
+     "quantity": 45,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:leek}}. Rinse well in a colander.",
+     "about_min": 4,
+     "technique": "wash-leeks"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Melt {{ing:butter-unsalted}} in a saucepan on a medium heat. Fry the leek for 6 minutes.",
+     "duration_min": 6,
+     "look_for": "Soft and bright green, not browned.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Stir in {{ing:flour-plain}}. Cook for 1 minute.",
+     "duration_min": 1,
+     "look_for": "No dry flour left; it smells lightly toasty.",
+     "technique": "roux"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the milk a splash at a time, stirring. Simmer for 3 minutes, until thick.",
+     "duration_min": 3,
+     "how": "Stir each splash in until smooth before adding the next. A whisk sorts out lumps.",
+     "look_for": "Smooth, and thick enough to coat the back of the spoon.",
+     "technique": "roux"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Flake in the fish, leaving out the skin and any bones. Tip into the dish.",
+     "about_min": 3
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a vegetable peeler",
+    "a large saucepan",
+    "a colander",
+    "a wide frying pan, for the fish",
+    "a fish slice",
+    "a measuring jug",
+    "a medium saucepan",
+    "a wooden spoon",
+    "an ovenproof dish (about 20 x 30 cm)",
+    "a grater"
    ]
   },
   {

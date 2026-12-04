@@ -17,27 +17,42 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 50,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a blender, or a stick blender and jug",
+    "a sieve",
+    "a large, heavy pan with a tight lid",
+    "a wooden spoon",
+    "a fork"
+   ],
    "method_note": "A little catching on the bottom is wanted. It gives the smoky taste.",
    "ingredients": [
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "1 roughly chopped, 1 thinly sliced"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, roughly chopped"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "stalk off, roughly chopped"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -77,36 +92,77 @@
    ],
    "steps": [
     {
-     "instruction": "Roughly chop 1 onion, {{ing:pepper-bell}} and {{ing:chilli-fresh}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop one of {{ing:onion-medium}}. Thinly slice the other.",
+     "about_min": 3
     },
     {
-     "instruction": "Blend them with {{ing:chopped-tomatoes-tinned}} until smooth."
+     "step_group": "Get ready",
+     "instruction": "Deseed and roughly chop {{ing:pepper-bell}}. Roughly chop {{ing:chilli-fresh}}.",
+     "about_min": 3,
+     "note": "Keep the chilli seeds in for more heat. Wash your hands after."
     },
     {
-     "instruction": "Slice the other of {{ing:onion-medium}}. Heat {{ing:vegetable-oil}} in a large pan."
+     "step_group": "Get ready",
+     "instruction": "Blend the chopped onion, pepper and chilli with {{ing:chopped-tomatoes-tinned}} until smooth. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Smooth and runny, with no lumps of pepper."
     },
     {
-     "instruction": "Fry the sliced onion 5 minutes, until soft.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in a sieve until the water runs clear.",
+     "about_min": 2,
+     "look_for": "The water underneath goes from milky to nearly clear."
     },
     {
-     "instruction": "Stir in {{ing:curry-powder}} and {{ing:dried-thyme}}. Fry 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:curry-powder}}, {{ing:dried-thyme}}, {{ing:bay-leaf}} and {{ing:stock-vegetable}} by the hob.",
+     "about_min": 1
     },
     {
-     "instruction": "Add the blended sauce and {{ing:passata}}. Simmer (small bubbles) 15 minutes, until thick.",
-     "duration_min": 15
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in a large, heavy pan on a medium heat.",
+     "about_min": 1,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan."
     },
     {
-     "instruction": "Rinse {{ing:rice-basmati-dry}}. Stir in with {{ing:stock-vegetable}} and {{ing:bay-leaf}}."
+     "step_group": "The base",
+     "instruction": "Fry the sliced onion for 5 minutes, until soft.",
+     "duration_min": 5,
+     "look_for": "Soft and see-through, starting to turn golden.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Cover tightly. Cook on a low heat 25 minutes, until the rice is tender.",
-     "note": "Do not stir. If it dries before the rice softens, add a splash of water.",
-     "duration_min": 25
+     "step_group": "The base",
+     "instruction": "Stir in the curry powder and thyme. Fry for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells toasty and the spices darken a shade. Turn the heat down if they catch."
     },
     {
-     "instruction": "Take out the bay leaves. Fluff with a fork to serve."
+     "step_group": "The base",
+     "instruction": "Add the blended sauce and {{ing:passata}}. Simmer for 15 minutes, until thick.",
+     "duration_min": 15,
+     "how": "Medium-low heat, small bubbles. Stir every few minutes. It spits, so a lid tilted on top helps.",
+     "look_for": "Reduced by about a third, deep red, with oil starting to pool at the edges.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Stir in the rice, stock and bay leaves. Bring to a simmer, about 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Cover tightly. On a low heat, cook for 25 minutes, until the rice is tender.",
+     "duration_min": 25,
+     "how": "Lay foil under the lid if it is loose. Keep the lid on and do not stir.",
+     "look_for": "Liquid gone, grains tender, and a light crust on the bottom smelling toasty. A burnt smell means the heat is too high.",
+     "note": "Do not stir. If it dries before the rice softens, add a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take out the bay leaves. Fluff the rice with a fork.",
+     "about_min": 1
     }
    ]
   },
@@ -328,27 +384,43 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 50,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a fine grater",
+    "a small bowl",
+    "a sieve",
+    "a large, heavy pan",
+    "a wooden spoon"
+   ],
    "method_note": "A warm, deep spice rather than hot. More chilli if you like heat.",
    "ingredients": [
     {
      "ref": "lentils-red-dry",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "onion-large",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "very finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "passata",
@@ -368,7 +440,8 @@
     {
      "ref": "coriander-ground",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "mixed with the other spices"
     },
     {
      "ref": "cinnamon-ground",
@@ -393,32 +466,79 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-large}} very finely. Crush {{ing:garlic-clove}}. Grate {{ing:ginger-fresh}}."
+     "step_group": "Get ready",
+     "instruction": "Very finely chop {{ing:onion-large}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a large pan on a medium-low heat."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Peel and finely grate {{ing:ginger-fresh}}.",
+     "about_min": 3,
+     "how": "Scrape the ginger skin off with the edge of a teaspoon.",
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Fry the onion 12 minutes, until soft and golden.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:paprika}}, {{ing:cumin-ground}}, {{ing:coriander-ground}}, {{ing:cinnamon-ground}} and {{ing:chilli-powder}} in a small bowl.",
+     "about_min": 1
     },
     {
-     "instruction": "Add garlic and ginger. Fry 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:lentils-red-dry}} in a sieve until the water runs clear.",
+     "about_min": 2,
+     "look_for": "The water goes from cloudy to nearly clear. Pick out any small stones."
     },
     {
-     "instruction": "Stir in {{ing:paprika}}, {{ing:cumin-ground}}, {{ing:coriander-ground}}, {{ing:cinnamon-ground}} and {{ing:chilli-powder}}."
+     "step_group": "The stew",
+     "instruction": "Heat {{ing:vegetable-oil}} in a large pan on a medium-low heat.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in {{ing:passata}}. Cook 3 minutes, until it darkens.",
-     "duration_min": 3
+     "step_group": "The stew",
+     "instruction": "Fry the onion for 12 minutes, until soft and golden.",
+     "duration_min": 12,
+     "how": "Stir every couple of minutes. The slow cook gives the stew its depth.",
+     "look_for": "Soft, sweet-smelling and evenly golden. Dark brown edges mean turn the heat down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Rinse {{ing:lentils-red-dry}}. Add with {{ing:stock-vegetable}}."
+     "step_group": "The stew",
+     "instruction": "Add the garlic and ginger. Fry for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells fragrant; the garlic has not browned."
     },
     {
-     "instruction": "Simmer (small bubbles) 25 minutes, stirring now and then, until thick and soft.",
-     "duration_min": 25
+     "step_group": "The stew",
+     "instruction": "Stir in the spice mix. Fry for 30 seconds.",
+     "duration_min": 1,
+     "look_for": "Smells toasty and the onion turns rusty red. Burnt smell: the heat is too high.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Stir in {{ing:passata}}. Cook for 3 minutes, until it darkens.",
+     "duration_min": 3,
+     "look_for": "Thick, darker red, and oil starting to show at the edges."
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Add the lentils and {{ing:stock-vegetable}}. On a high heat, bring to the boil, about 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "On a low heat, simmer for 25 minutes, stirring now and then, until thick.",
+     "duration_min": 25,
+     "how": "Small bubbles only. Stir every 5 minutes, scraping the bottom, as lentils catch.",
+     "look_for": "Lentils collapsed into a thick, spoonable stew. Sticking or too thick: add a splash of water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and add salt. Serve hot.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ]
   }

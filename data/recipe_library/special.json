@@ -431,27 +431,45 @@
    "dietary_tags": [
     "vegetarian"
    ],
-   "method_note": null,
+   "detail": 2,
+   "prep_minutes": 30,
+   "cook_minutes": 90,
+   "equipment": [
+    "a large mixing bowl",
+    "cling film",
+    "a food processor",
+    "a large frying pan",
+    "a sharp knife and chopping board",
+    "a rolling pin",
+    "a large baking tray lined with baking paper",
+    "a small bowl and a fork",
+    "a pastry brush"
+   ],
+   "method_note": "Cook the filling until completely dry and let it cool before it meets the pastry. Wet or warm filling gives a soggy base.",
    "ingredients": [
     {
      "ref": "portobello-mushroom",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "stalks trimmed, wiped"
     },
     {
      "ref": "mushroom-chestnut",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "blitzed with the walnuts"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "walnuts",
@@ -466,7 +484,8 @@
     {
      "ref": "butter-block",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cut into 1 cm cubes"
     },
     {
      "ref": "dried-thyme",
@@ -476,59 +495,137 @@
     {
      "ref": "egg-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     }
    ],
    "steps": [
     {
-     "instruction": "Rub {{ing:butter-block}} into {{ing:flour-plain}} to fine crumbs.",
-     "step_group": "Pastry"
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-block}} into 1 cm cubes. Set 15 g aside for frying. Keep it cold.",
+     "about_min": 2
     },
     {
-     "instruction": "Add cold water slowly until it forms a dough. Chill 30 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}} and {{ing:garlic-clove}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Trim the stalks off {{ing:portobello-mushroom}}. Wipe the caps clean.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in a small bowl with a fork.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The pastry",
+     "instruction": "Rub the rest of the butter into {{ing:flour-plain}} with your fingertips, about 5 minutes.",
+     "about_min": 5,
+     "how": "Lift the flour and butter and let them fall through your fingertips back into the bowl. Cool hands help.",
+     "look_for": "Like fine breadcrumbs, with no butter lumps bigger than a pea. Greasy and warm: chill the bowl for 10 minutes.",
+     "technique": "rub-in"
+    },
+    {
+     "step_group": "The pastry",
+     "instruction": "Add cold water a tablespoon at a time, mixing, until it forms a dough. About 3 minutes.",
+     "about_min": 3,
+     "how": "You will need about 5 or 6 tablespoons. Mix with a table knife, then bring it together with one hand.",
+     "look_for": "Holds together when squeezed and is not sticky. Still crumbly: add one more spoonful."
+    },
+    {
+     "step_group": "The pastry",
+     "instruction": "Flatten into a block, wrap and chill for 30 minutes.",
      "duration_min": 30,
-     "step_group": "Pastry"
+     "look_for": "Firm and cool, but it still gives a little when pressed."
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and cook 8 minutes.",
+     "step_group": "The filling",
+     "instruction": "Blitz {{ing:mushroom-chestnut}} and {{ing:walnuts}} in a food processor, about 1 minute.",
+     "about_min": 1,
+     "while_waiting": true,
+     "look_for": "Finely chopped, like coarse crumbs. Stop before it turns to a paste."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "On a medium-low heat, cook the onion in the 15 g butter for 8 minutes, until soft.",
      "duration_min": 8,
-     "step_group": "Filling",
+     "while_waiting": true,
+     "look_for": "Soft, see-through and only lightly golden.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Add the mushroom mix and {{ing:dried-thyme}}. Turn the heat to medium.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Cook for 15 minutes, stirring often, until completely dry.",
+     "duration_min": 15,
+     "look_for": "Dark and crumbly, smelling nutty. Drag a spoon across the pan: nothing wet seeps back.",
+     "note": "Any liquid left will soak the pastry."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Stir in the garlic. Cook for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The garlic smells sweet. Brown garlic tastes bitter."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Spread the filling on a plate. Leave to cool for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "No longer warm to the touch. Warm filling melts the pastry."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Heat the oven to 200C. Line a large baking tray with baking paper.",
+     "about_min": 2,
      "while_waiting": true
     },
     {
-     "instruction": "Blitz {{ing:mushroom-chestnut}} and {{ing:walnuts}} finely.",
-     "step_group": "Filling"
+     "step_group": "Bake",
+     "instruction": "Roll the pastry to about 30 x 35 cm, 4 mm thick. About 5 minutes.",
+     "about_min": 5,
+     "how": "Flour the worktop and rolling pin. Give the pastry a quarter turn every few rolls so it does not stick."
     },
     {
-     "instruction": "Add them to the pan with {{ing:dried-thyme}}.",
-     "step_group": "Filling"
+     "step_group": "Bake",
+     "instruction": "Lift the pastry onto the tray. Pile half the filling down the middle.",
+     "about_min": 2,
+     "how": "Roll it loosely around the pin to lift it. Leave a 5 cm border at each end."
     },
     {
-     "instruction": "Cook 15 minutes, until completely dry.",
-     "note": "Any liquid left will soak the pastry.",
-     "duration_min": 15,
-     "step_group": "Filling"
+     "step_group": "Bake",
+     "instruction": "Lay the portobello caps on top. Cover with the rest of the filling.",
+     "about_min": 2
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and stir it in. Cool.",
-     "step_group": "Filling"
+     "step_group": "Bake",
+     "instruction": "Fold the pastry over the filling. Press the edges firmly to seal.",
+     "about_min": 2,
+     "look_for": "Sealed all along, seam underneath or crimped with a fork. Gaps let steam out and the pie splits."
     },
     {
-     "instruction": "Heat the oven to 200C.",
-     "step_group": "Bake"
+     "step_group": "Bake",
+     "instruction": "Brush all over with the beaten egg. Cut two small slits in the top.",
+     "about_min": 1
     },
     {
-     "instruction": "Roll the pastry. Pile the filling and {{ing:portobello-mushroom}} down the middle.",
-     "step_group": "Bake"
-    },
-    {
-     "instruction": "Fold over and seal. Brush with beaten {{ing:egg-medium}}.",
-     "step_group": "Bake"
-    },
-    {
-     "instruction": "Bake 35 minutes, until deep golden.",
+     "step_group": "Bake",
+     "instruction": "Bake for 35 minutes, until deep golden.",
      "duration_min": 35,
-     "step_group": "Bake"
+     "look_for": "Deep golden and crisp, the base firm when lifted with a fish slice. Pale: give it 5 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 5 minutes, then cut into thick slices.",
+     "duration_min": 5,
+     "look_for": "Slices hold together. Cut straight away and the filling slumps."
     }
    ],
    "swaps": [
