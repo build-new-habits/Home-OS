@@ -611,6 +611,43 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   check('deleted: gone from your lists', L.readListsNow().lists.find((l) => l.id === made.data.id).archived === true);
 }
 
+// ---- 4 Dec 2026: shopping days for an event list ------------------------------
+{
+  const L6 = await imp('js/data/planLists.js');
+  const ES = await imp('js/data/eventShopping.js');
+  const shop = L6.cleanShopping({ days: [{ id: 'b', on: '2026-12-23', label: 'Fresh things' }, { id: 'a', on: '2026-12-19', label: 'Big shop' }, { id: 'x', on: 'nonsense' }], moved: { f1: 'b', f2: 'gone' } });
+  check('shopping days: tidied, soonest first, bad ones dropped', shop.days.map((d) => d.id).join() === 'a,b' && JSON.stringify(shop.moved) === '{"f1":"b"}');
+  check('no days is no shopping', L6.cleanShopping({ days: [] }) === null && L6.cleanShopping(null) === null && L6.cleanShopping('{"days":[{"id":"a","on":"2026-12-19"}]}').days.length === 1);
+  check('a list keeps its shopping days', L6.cleanList({ id: 'l', title: 'Christmas', shopping: { days: [{ id: 'a', on: '2026-12-19', label: 'Big shop' }] } }).shopping.days[0].label === 'Big shop');
+  const days = shop.days;
+  check('Free: everything on the first day before the meal', ES.dayFor('f9', '2026-12-25', days, {}, { keeps: 3, auto: false }) === 'a');
+  check('Hearth: fresh things on a day close enough to keep', ES.dayFor('f9', '2026-12-25', days, {}, { keeps: 3, auto: true }) === 'b' && ES.dayFor('f9', '2026-12-25', days, {}, { keeps: null, auto: true }) === 'a');
+  check('moved by hand wins', ES.dayFor('f1', '2026-12-25', days, { f1: 'b' }, { auto: false }) === 'b');
+  check('a meal before every shopping day: the first day', ES.dayFor('f9', '2026-12-10', days, {}, { auto: true }) === 'a');
+  const lists = [{ id: 'l1', shopping: shop, archived: false }, { id: 'l2', shopping: null, archived: false }];
+  const items = [{ id: 'i1', list_id: 'l1', name: 'Turkey', placed_entry_id: 'e1', placed_on: '2026-12-25', position: 0 },
+    { id: 'i2', list_id: 'l2', name: 'Pasta', placed_entry_id: 'e2', placed_on: '2026-12-26', position: 0 },
+    { id: 'i3', list_id: 'l1', name: 'Trifle', position: 1 }];
+  const ids = ES.eventEntryIds(lists, items);
+  check('only meals on a list with shopping days are left to those days', ids.has('e1') && !ids.has('e2') && ids.size === 1);
+  check('counts read plainly', ES.countWords(0) === 'nothing yet' && ES.countWords(1) === '1 thing' && ES.countWords(12) === '12 things');
+  const made = await L6.createList({ title: 'Christmas food', occasion_date: '2026-12-25' });
+  await open(`#/plan-list?id=${made.data.id}`, 'planList.js');
+  await settle(150);
+  check('a food list asks about shopping days', !!$('#list-shop-h') && !!byText('button', /Add a shopping day/));
+  await L6.updateList(made.data.id, { shopping: { days: [{ id: 'd1', on: '2026-12-19', label: 'Big shop' }, { id: 'd2', on: '2026-12-23', label: 'Fresh things' }] } });
+  await open(`#/plan-list?id=${made.data.id}`, 'planList.js');
+  await settle(300);
+  const dayRows = [...document.querySelectorAll('.list-shop .plan-home-action')];
+  check('each shopping day is a row you can open', dayRows.length === 2 && /Big shop/.test(dayRows[0].textContent) && dayRows[0].getAttribute('aria-haspopup') === 'dialog');
+  dayRows[0].click();
+  await settle();
+  check('a day opens with Put these on the shopping list', !!sheet() && !!byText('button', /Put these on the shopping list/, sheet()) && !!byText('button', /Remove this shopping day/, sheet()));
+  const closeS = sheet() && sheet().querySelector('.sheet-close, [aria-label="Close"]');
+  if (closeS) closeS.click();
+  await settle();
+}
+
 // ---- 4 Dec 2026: a meal is a plate ------------------------------------------
 {
   const P = await imp('js/lib/plate.js');

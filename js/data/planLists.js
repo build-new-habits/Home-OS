@@ -1,4 +1,8 @@
-// js/data/planLists.js — 30 Nov 2026 v5
+// js/data/planLists.js — 4 Dec 2026 v6
+// v6 (Graeme, 4 Dec 2026: "Lists are for events like planning meals over
+// Christmas, but I should be able to assign shopping days too"): a list's
+// shopping days (list.shopping; plan_lists.shopping, migration 045). Until
+// 045 runs they stay on the phone.
 // v5 (revision 37, the household layer): who can see a list — everyone,
 // only whoever made it, or everyone except some members — enforced by the
 // database; things lists, ticked off (done); things lists stay out of the
@@ -60,13 +64,20 @@ const LISTS = 'plan_lists';
 const ITEMS = 'plan_list_items';
 const LOCAL_KEY = 'home-os-plan-lists';
 
-const LIST_FIELDS = ['id', 'title', 'kind', 'occasion_date', 'archived', 'created_at', 'visibility', 'hidden_from'];
+const LIST_FIELDS = ['id', 'title', 'kind', 'occasion_date', 'archived', 'created_at', 'visibility', 'hidden_from', 'shopping'];
 // Read, never written: who made the list (the database fills it in).
 const LIST_READ = [...LIST_FIELDS, 'user_id'];
 const LIST_LATE = ['visibility', 'hidden_from'];
 let lateListColumns = true;
-const listFields = () => (lateListColumns ? LIST_READ : LIST_READ.filter((f) => !LIST_LATE.includes(f)));
-const stripListLate = (row) => { const out = { ...row }; for (const f of LIST_LATE) delete out[f]; return out; };
+// v6 (migration 045): an event's shopping days. Until 045 runs they stay on
+// the phone, and everything else about the list still syncs.
+let shoppingColumn = true;
+const listFields = () => LIST_READ.filter((f) => (lateListColumns || !LIST_LATE.includes(f)) && (shoppingColumn || f !== 'shopping'));
+const stripListLate = (row) => { const out = { ...row }; for (const f of LIST_LATE) delete out[f]; if (!shoppingColumn) delete out.shopping; return out; };
+const stripShopping = (row) => { const out = { ...row }; delete out.shopping; return out; };
+function missingShoppingColumn(error) {
+  return Boolean(error) && (error.code === '42703' || error.code === 'PGRST204') && /shopping/.test(String(error.message || ''));
+}
 function missingListColumn(error) {
   return Boolean(error) && (error.code === '42703' || error.code === 'PGRST204' || LIST_LATE.some((f) => String(error.message || '').includes(f)));
 }
@@ -209,7 +220,30 @@ export function cleanList(row) {
   out.hidden_from = out.visibility === 'hidden' && Array.isArray(out.hidden_from) ? out.hidden_from.filter(Boolean) : [];
   if (out.visibility === 'hidden' && !out.hidden_from.length) out.visibility = 'household';
   out.user_id = out.user_id || null;
+  out.shopping = cleanShopping(out.shopping);
   return out;
+}
+
+// ---- v6: an event's shopping days -------------------------------------------
+export const MAX_SHOP_DAYS = 4;
+export const SHOP_DAY_LABELS = Object.freeze(['Big shop', 'Fresh things', 'Last bits']);
+
+/** { days: [{ id, on, label, sent_at }], moved: { foodId: dayId } } or null. Pure. */
+export function cleanShopping(raw) {
+  let s = raw;
+  if (typeof s === 'string') { try { s = JSON.parse(s); } catch { s = null; } }
+  if (!s || typeof s !== 'object' || !Array.isArray(s.days)) return null;
+  const days = s.days
+    .filter((d) => d && /^\d{4}-\d{2}-\d{2}$/.test(String(d.on || '')))
+    .map((d) => ({ id: String(d.id || d.on), on: d.on, label: tidy(d.label, 40) || 'Shop', sent_at: d.sent_at || null }))
+    .sort((a, b) => a.on.localeCompare(b.on))
+    .filter((d, i, all) => all.findIndex((x) => x.id === d.id) === i)
+    .slice(0, MAX_SHOP_DAYS);
+  if (!days.length) return null;
+  const ids = new Set(days.map((d) => d.id));
+  const moved = {};
+  for (const [food, day] of Object.entries(s.moved || {})) if (ids.has(day)) moved[food] = day;
+  return { days, moved };
 }
 
 /** Only sent once the database can keep it from the people it is not for. Pure. */
@@ -379,7 +413,12 @@ async function pushPending(state) {
     let held = heldBack();
     let rows = state.lists.filter((l) => state.pendingLists.includes(l.id) && !held.has(l.id)).map(toRow);
     if (rows.length) {
-      let { error } = await supabase.from(LISTS).upsert(lateListColumns ? rows : rows.map(stripListLate), { onConflict: 'id' });
+      let { error } = await supabase.from(LISTS).upsert(rows.map((r) => (lateListColumns ? (shoppingColumn ? r : stripShopping(r)) : stripListLate(r))), { onConflict: 'id' });
+      if (error && shoppingColumn && missingShoppingColumn(error)) {
+        // No 045 yet: the shopping days stay on this phone.
+        shoppingColumn = false;
+        ({ error } = await supabase.from(LISTS).upsert(rows.map((r) => (lateListColumns ? stripShopping(r) : stripListLate(r))), { onConflict: 'id' }));
+      }
       if (error && lateListColumns && missingListColumn(error)) {
         // No 037 yet: send only the lists that are for everyone.
         lateListColumns = false;
@@ -451,6 +490,10 @@ export async function loadLists() {
       supabase.from(LISTS).select(listFields().join(', ')),
       supabase.from(ITEMS).select(itemFields().join(', '))
     ]));
+    if (listsRes.error && shoppingColumn && missingShoppingColumn(listsRes.error)) {
+      shoppingColumn = false;
+      listsRes = await withTimeout(supabase.from(LISTS).select(listFields().join(', ')));
+    }
     if (listsRes.error && lateListColumns && missingListColumn(listsRes.error)) {
       lateListColumns = false;
       listsRes = await withTimeout(supabase.from(LISTS).select(listFields().join(', ')));
@@ -467,9 +510,11 @@ export async function loadLists() {
     // Without 037, the phone's choices about who sees a list are kept.
     const localLists = new Map(state.lists.map((l) => [l.id, l]));
     const remoteLists = (listsRes.data || []).map((r) => {
-      if (lateListColumns) return cleanList(r);
       const mine = localLists.get(r.id) || {};
-      return cleanList({ ...r, visibility: mine.visibility, hidden_from: mine.hidden_from });
+      // Without 045, the phone's shopping days are kept.
+      const withShopping = shoppingColumn ? r : { ...r, shopping: mine.shopping };
+      if (lateListColumns) return cleanList(withShopping);
+      return cleanList({ ...withShopping, visibility: mine.visibility, hidden_from: mine.hidden_from });
     });
     if (!remoteLists.length && state.lists.length) {
       // 035 has just arrived: the phone's lists go up first.
@@ -533,6 +578,7 @@ export async function updateList(id, patch = {}) {
   }
   if (patch.occasion_date !== undefined) list.occasion_date = patch.occasion_date || null;
   if (patch.archived !== undefined) list.archived = Boolean(patch.archived);
+  if (patch.shopping !== undefined) list.shopping = cleanShopping(patch.shopping);
   if (patch.visibility !== undefined) {
     // Without 037 the household copy cannot be hidden, so a list already
     // there would stay visible: say so rather than pretend.
