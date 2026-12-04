@@ -4127,12 +4127,22 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 45,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a baking dish (about 1.5 litres)",
+    "a large mixing bowl",
+    "scales"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "plums",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and stoned"
     },
     {
      "ref": "sugar-caster",
@@ -4147,7 +4157,8 @@
     {
      "ref": "dairy-free-spread",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold from the fridge"
     },
     {
      "ref": "sugar-demerara",
@@ -4157,23 +4168,63 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get the kit out. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Prepare {{ing:plums}}: peel, stone or slice as needed."
+     "step_group": "Get ready",
+     "instruction": "Halve and stone {{ing:plums}}. Quarter any big ones. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut round each plum along the line, twist the halves apart and lift out the stone with the tip of the knife.",
+     "look_for": "Pieces about the size of a walnut, so they soften together."
     },
     {
-     "instruction": "Toss with {{ing:sugar-caster}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:dairy-free-spread}} straight from the fridge. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep it in the fridge until now. Warm spread turns the topping into a paste."
     },
     {
-     "instruction": "Rub {{ing:dairy-free-spread}} into {{ing:flour-plain}} and {{ing:sugar-demerara}} until it looks like breadcrumbs."
+     "step_group": "The fruit",
+     "instruction": "Toss the plums with {{ing:sugar-caster}} in the baking dish. Spread level. About 2 minutes.",
+     "about_min": 2,
+     "how": "Turn them cut side up where you can. Plums give off a lot of juice, so leave a little room at the top of the dish."
     },
     {
-     "instruction": "Scatter over the fruit."
+     "step_group": "The crumble",
+     "instruction": "Rub the spread into {{ing:flour-plain}} in the bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lift and rub between your fingertips, letting it fall back into the bowl. Keep your hands cool.",
+     "look_for": "Like breadcrumbs, with a few pea-sized bits. Stop before it clumps into dough.",
+     "technique": "rub-in",
+     "note": "Spread is softer than butter, so the crumbs are a little clumpier. That is fine: they still bake crisp."
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:sugar-demerara}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir with a fork so the crumbs stay loose."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the fruit. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it loosely right to the edges and do not press down: a loose top bakes crisp."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until golden and bubbling at the edges.",
+     "duration_min": 35,
+     "look_for": "Golden, crisp top with dark plum juice bubbling up round the edges. Pale top: give it 5 more minutes.",
+     "note": "Put a baking tray on the shelf below to catch any juice that bubbles over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 10 minutes before serving.",
+     "duration_min": 10,
+     "look_for": "Juices thickened a little and no longer spitting.",
+     "note": "The fruit underneath stays very hot for a while."
     }
    ]
   },
@@ -4187,17 +4238,29 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 45,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a baking dish (about 1.5 litres)",
+    "a large mixing bowl",
+    "scales"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "pear",
      "quantity": 5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored and cut into 2 cm chunks"
     },
     {
      "ref": "stem-ginger",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "sugar-caster",
@@ -4212,7 +4275,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cubed"
     },
     {
      "ref": "sugar-demerara",
@@ -4222,23 +4286,69 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get the kit out. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Prepare {{ing:pear}} and {{ing:stem-ginger}}: peel, stone or slice as needed."
+     "step_group": "Get ready",
+     "instruction": "Peel and core {{ing:pear}}. Cut into 2 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Quarter each pear lengthways, cut out the core with a small knife, then peel and chop.",
+     "look_for": "Even chunks about 2 cm across. Very ripe, soft pears can go in bigger: they cook faster."
     },
     {
-     "instruction": "Toss with {{ing:sugar-caster}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:stem-ginger}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lift the balls out of the jar and let the syrup drip off first. Slice thinly, then chop across.",
+     "look_for": "Pieces about the size of a grain of rice, so every spoonful gets a little heat."
     },
     {
-     "instruction": "Rub {{ing:butter-unsalted}} into {{ing:flour-plain}} and {{ing:sugar-demerara}} until it looks like breadcrumbs."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}}. Cut into small cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into 1 cm cubes straight from the fridge. Cold butter makes a crumbly, crisp top."
     },
     {
-     "instruction": "Scatter over the fruit."
+     "step_group": "The fruit",
+     "instruction": "Toss the pear and ginger with {{ing:sugar-caster}} in the baking dish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Mix with your hands or a spoon until the ginger is spread through, then level the fruit."
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Rub the butter into {{ing:flour-plain}} in the bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lift and rub between your fingertips, letting it fall back into the bowl. Keep your hands cool.",
+     "look_for": "Like breadcrumbs, with a few pea-sized bits. Stop before it clumps into dough.",
+     "technique": "rub-in"
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:sugar-demerara}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir with a fork so the crumbs stay loose."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the fruit. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it loosely right to the edges and do not press down: a loose top bakes crisp."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until golden and bubbling at the edges.",
+     "duration_min": 35,
+     "look_for": "Golden, crisp top with juices bubbling at the edges. A knife slides into a piece of pear with no push. Pale top: 5 more minutes.",
+     "note": "Put a baking tray on the shelf below to catch any juice that bubbles over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 10 minutes before serving.",
+     "duration_min": 10,
+     "look_for": "Juices thickened a little and no longer spitting.",
+     "note": "The fruit underneath stays very hot for a while."
     }
    ]
   },
@@ -4252,17 +4362,29 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 45,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a baking dish (about 1.5 litres)",
+    "a large mixing bowl",
+    "scales"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "pear",
      "quantity": 5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored and cut into 2 cm chunks"
     },
     {
      "ref": "stem-ginger",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "sugar-caster",
@@ -4282,7 +4404,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cubed"
     },
     {
      "ref": "sugar-soft-brown",
@@ -4292,23 +4415,69 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get the kit out. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Prepare {{ing:pear}} and {{ing:stem-ginger}}: peel, stone or slice as needed."
+     "step_group": "Get ready",
+     "instruction": "Peel and core {{ing:pear}}. Cut into 2 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Quarter each pear lengthways, cut out the core with a small knife, then peel and chop.",
+     "look_for": "Even chunks about 2 cm across. Very ripe, soft pears can go in bigger: they cook faster."
     },
     {
-     "instruction": "Toss with {{ing:sugar-caster}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:stem-ginger}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lift the balls out of the jar and let the syrup drip off first. Slice thinly, then chop across.",
+     "look_for": "Pieces about the size of a grain of rice, so every spoonful gets a little heat."
     },
     {
-     "instruction": "Rub {{ing:butter-unsalted}} into {{ing:flour-plain}}, {{ing:oats-rolled}} and {{ing:sugar-soft-brown}} until it looks like breadcrumbs."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}}. Cut into small cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into 1 cm cubes straight from the fridge. Cold butter makes a crumbly, crisp top."
     },
     {
-     "instruction": "Scatter over the fruit."
+     "step_group": "The fruit",
+     "instruction": "Toss the pear and ginger with {{ing:sugar-caster}} in the baking dish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Mix with your hands or a spoon until the ginger is spread through, then level the fruit."
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Rub the butter into {{ing:flour-plain}} in the bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lift and rub between your fingertips, letting it fall back into the bowl. Keep your hands cool.",
+     "look_for": "Like breadcrumbs, with a few pea-sized bits. Stop before it clumps into dough.",
+     "technique": "rub-in"
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:oats-rolled}} and {{ing:sugar-soft-brown}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir with a fork so the crumbs stay loose."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the fruit. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it loosely right to the edges and do not press down: a loose top bakes crisp."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until golden and bubbling at the edges.",
+     "duration_min": 35,
+     "look_for": "Golden, crisp top with juices bubbling at the edges. A knife slides into a piece of pear with no push. Pale top: 5 more minutes.",
+     "note": "Put a baking tray on the shelf below to catch any juice that bubbles over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 10 minutes before serving.",
+     "duration_min": 10,
+     "look_for": "Juices thickened a little and no longer spitting.",
+     "note": "The fruit underneath stays very hot for a while."
     }
    ]
   },
@@ -4322,17 +4491,29 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 45,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a baking dish (about 1.5 litres)",
+    "a large mixing bowl",
+    "scales"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "pear",
      "quantity": 5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored and cut into 2 cm chunks"
     },
     {
      "ref": "stem-ginger",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "sugar-caster",
@@ -4352,7 +4533,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cubed"
     },
     {
      "ref": "sugar-demerara",
@@ -4362,23 +4544,69 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get the kit out. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Prepare {{ing:pear}} and {{ing:stem-ginger}}: peel, stone or slice as needed."
+     "step_group": "Get ready",
+     "instruction": "Peel and core {{ing:pear}}. Cut into 2 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Quarter each pear lengthways, cut out the core with a small knife, then peel and chop.",
+     "look_for": "Even chunks about 2 cm across. Very ripe, soft pears can go in bigger: they cook faster."
     },
     {
-     "instruction": "Toss with {{ing:sugar-caster}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:stem-ginger}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lift the balls out of the jar and let the syrup drip off first. Slice thinly, then chop across.",
+     "look_for": "Pieces about the size of a grain of rice, so every spoonful gets a little heat."
     },
     {
-     "instruction": "Rub {{ing:butter-unsalted}} into {{ing:flour-plain}}, {{ing:ground-almonds}} and {{ing:sugar-demerara}} until it looks like breadcrumbs."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}}. Cut into small cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into 1 cm cubes straight from the fridge. Cold butter makes a crumbly, crisp top."
     },
     {
-     "instruction": "Scatter over the fruit."
+     "step_group": "The fruit",
+     "instruction": "Toss the pear and ginger with {{ing:sugar-caster}} in the baking dish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Mix with your hands or a spoon until the ginger is spread through, then level the fruit."
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Rub the butter into {{ing:flour-plain}} and {{ing:ground-almonds}} in the bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lift and rub between your fingertips, letting it fall back into the bowl. Keep your hands cool.",
+     "look_for": "Like breadcrumbs, with a few pea-sized bits. Stop before it clumps into dough.",
+     "technique": "rub-in"
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:sugar-demerara}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir with a fork so the crumbs stay loose."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the fruit. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it loosely right to the edges and do not press down: a loose top bakes crisp."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until golden and bubbling at the edges.",
+     "duration_min": 35,
+     "look_for": "Golden, crisp top with juices bubbling at the edges. A knife slides into a piece of pear with no push. Pale top: 5 more minutes.",
+     "note": "Put a baking tray on the shelf below to catch any juice that bubbles over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 10 minutes before serving.",
+     "duration_min": 10,
+     "look_for": "Juices thickened a little and no longer spitting.",
+     "note": "The fruit underneath stays very hot for a while."
     }
    ]
   },
@@ -4394,17 +4622,29 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 45,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a baking dish (about 1.5 litres)",
+    "a large mixing bowl",
+    "scales"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "pear",
      "quantity": 5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored and cut into 2 cm chunks"
     },
     {
      "ref": "stem-ginger",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "sugar-caster",
@@ -4419,7 +4659,8 @@
     {
      "ref": "dairy-free-spread",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold from the fridge"
     },
     {
      "ref": "sugar-demerara",
@@ -4429,23 +4670,70 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get the kit out. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Prepare {{ing:pear}} and {{ing:stem-ginger}}: peel, stone or slice as needed."
+     "step_group": "Get ready",
+     "instruction": "Peel and core {{ing:pear}}. Cut into 2 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Quarter each pear lengthways, cut out the core with a small knife, then peel and chop.",
+     "look_for": "Even chunks about 2 cm across. Very ripe, soft pears can go in bigger: they cook faster."
     },
     {
-     "instruction": "Toss with {{ing:sugar-caster}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:stem-ginger}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lift the balls out of the jar and let the syrup drip off first. Slice thinly, then chop across.",
+     "look_for": "Pieces about the size of a grain of rice, so every spoonful gets a little heat."
     },
     {
-     "instruction": "Rub {{ing:dairy-free-spread}} into {{ing:flour-plain}} and {{ing:sugar-demerara}} until it looks like breadcrumbs."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:dairy-free-spread}} straight from the fridge. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep it in the fridge until now. Warm spread turns the topping into a paste."
     },
     {
-     "instruction": "Scatter over the fruit."
+     "step_group": "The fruit",
+     "instruction": "Toss the pear and ginger with {{ing:sugar-caster}} in the baking dish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Mix with your hands or a spoon until the ginger is spread through, then level the fruit."
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Rub the spread into {{ing:flour-plain}} in the bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lift and rub between your fingertips, letting it fall back into the bowl. Keep your hands cool.",
+     "look_for": "Like breadcrumbs, with a few pea-sized bits. Stop before it clumps into dough.",
+     "technique": "rub-in",
+     "note": "Spread is softer than butter, so the crumbs are a little clumpier. That is fine: they still bake crisp."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:sugar-demerara}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir with a fork so the crumbs stay loose."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the fruit. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it loosely right to the edges and do not press down: a loose top bakes crisp."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until golden and bubbling at the edges.",
+     "duration_min": 35,
+     "look_for": "Golden, crisp top with juices bubbling at the edges. A knife slides into a piece of pear with no push. Pale top: 5 more minutes.",
+     "note": "Put a baking tray on the shelf below to catch any juice that bubbles over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 10 minutes before serving.",
+     "duration_min": 10,
+     "look_for": "Juices thickened a little and no longer spitting.",
+     "note": "The fruit underneath stays very hot for a while."
     }
    ]
   },
@@ -4458,6 +4746,16 @@
    "default_serves": 6,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 45,
+   "equipment": [
+    "a colander and kitchen paper",
+    "a sharp knife and chopping board",
+    "a baking dish (about 1.5 litres)",
+    "a large mixing bowl",
+    "scales"
    ],
    "course": "pudding",
    "ingredients": [
@@ -4474,7 +4772,8 @@
     {
      "ref": "strawberries",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled and halved"
     },
     {
      "ref": "sugar-caster",
@@ -4489,7 +4788,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cubed"
     },
     {
      "ref": "sugar-demerara",
@@ -4499,23 +4799,69 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get the kit out. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Prepare {{ing:raspberries}}, {{ing:blueberries}} and {{ing:strawberries}}: peel, stone or slice as needed."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:raspberries}}, {{ing:blueberries}} and {{ing:strawberries}}. Pat dry. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rinse gently in a colander and tip onto kitchen paper. Raspberries are soft and bruise, so handle them as little as you can.",
+     "look_for": "Dry fruit, with no puddles of water: extra water makes the filling thin."
     },
     {
-     "instruction": "Toss with {{ing:sugar-caster}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Hull the strawberries and halve them. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut out the green top with the tip of a small knife. Halve, or quarter very big ones.",
+     "look_for": "Pieces about the size of the blueberries and raspberries."
     },
     {
-     "instruction": "Rub {{ing:butter-unsalted}} into {{ing:flour-plain}} and {{ing:sugar-demerara}} until it looks like breadcrumbs."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}}. Cut into small cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into 1 cm cubes straight from the fridge. Cold butter makes a crumbly, crisp top."
     },
     {
-     "instruction": "Scatter over the fruit."
+     "step_group": "The fruit",
+     "instruction": "Gently toss the berries with {{ing:sugar-caster}} in the baking dish. About 1 minute.",
+     "about_min": 1,
+     "how": "Turn them over two or three times with a spoon, then level. Frozen berries work too: use them from frozen and add 5 minutes to the bake."
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Rub the butter into {{ing:flour-plain}} in the bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lift and rub between your fingertips, letting it fall back into the bowl. Keep your hands cool.",
+     "look_for": "Like breadcrumbs, with a few pea-sized bits. Stop before it clumps into dough.",
+     "technique": "rub-in"
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:sugar-demerara}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir with a fork so the crumbs stay loose."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the fruit. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it loosely right to the edges and do not press down: a loose top bakes crisp."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until golden and bubbling at the edges.",
+     "duration_min": 35,
+     "look_for": "Golden, crisp top with dark purple juice bubbling up round the edges. Pale top: 5 more minutes.",
+     "note": "Put a baking tray on the shelf below to catch any juice that bubbles over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 10 minutes before serving.",
+     "duration_min": 10,
+     "look_for": "Juices thickened a little and no longer spitting.",
+     "note": "The fruit underneath stays very hot for a while."
     }
    ]
   },
@@ -4528,6 +4874,16 @@
    "default_serves": 6,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 45,
+   "equipment": [
+    "a colander and kitchen paper",
+    "a sharp knife and chopping board",
+    "a baking dish (about 1.5 litres)",
+    "a large mixing bowl",
+    "scales"
    ],
    "course": "pudding",
    "ingredients": [
@@ -4544,7 +4900,8 @@
     {
      "ref": "strawberries",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled and halved"
     },
     {
      "ref": "sugar-caster",
@@ -4564,7 +4921,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cubed"
     },
     {
      "ref": "sugar-demerara",
@@ -4574,23 +4932,69 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get the kit out. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Prepare {{ing:raspberries}}, {{ing:blueberries}} and {{ing:strawberries}}: peel, stone or slice as needed."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:raspberries}}, {{ing:blueberries}} and {{ing:strawberries}}. Pat dry. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rinse gently in a colander and tip onto kitchen paper. Raspberries are soft and bruise, so handle them as little as you can.",
+     "look_for": "Dry fruit, with no puddles of water: extra water makes the filling thin."
     },
     {
-     "instruction": "Toss with {{ing:sugar-caster}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Hull the strawberries and halve them. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut out the green top with the tip of a small knife. Halve, or quarter very big ones.",
+     "look_for": "Pieces about the size of the blueberries and raspberries."
     },
     {
-     "instruction": "Rub {{ing:butter-unsalted}} into {{ing:flour-plain}}, {{ing:ground-almonds}} and {{ing:sugar-demerara}} until it looks like breadcrumbs."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}}. Cut into small cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into 1 cm cubes straight from the fridge. Cold butter makes a crumbly, crisp top."
     },
     {
-     "instruction": "Scatter over the fruit."
+     "step_group": "The fruit",
+     "instruction": "Gently toss the berries with {{ing:sugar-caster}} in the baking dish. About 1 minute.",
+     "about_min": 1,
+     "how": "Turn them over two or three times with a spoon, then level. Frozen berries work too: use them from frozen and add 5 minutes to the bake."
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Rub the butter into {{ing:flour-plain}} and {{ing:ground-almonds}} in the bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lift and rub between your fingertips, letting it fall back into the bowl. Keep your hands cool.",
+     "look_for": "Like breadcrumbs, with a few pea-sized bits. Stop before it clumps into dough.",
+     "technique": "rub-in"
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:sugar-demerara}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir with a fork so the crumbs stay loose."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the fruit. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it loosely right to the edges and do not press down: a loose top bakes crisp."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until golden and bubbling at the edges.",
+     "duration_min": 35,
+     "look_for": "Golden, crisp top with dark purple juice bubbling up round the edges. Pale top: 5 more minutes.",
+     "note": "Put a baking tray on the shelf below to catch any juice that bubbles over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 10 minutes before serving.",
+     "duration_min": 10,
+     "look_for": "Juices thickened a little and no longer spitting.",
+     "note": "The fruit underneath stays very hot for a while."
     }
    ]
   },
@@ -4606,6 +5010,16 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 45,
+   "equipment": [
+    "a colander and kitchen paper",
+    "a sharp knife and chopping board",
+    "a baking dish (about 1.5 litres)",
+    "a large mixing bowl",
+    "scales"
+   ],
    "course": "pudding",
    "ingredients": [
     {
@@ -4621,7 +5035,8 @@
     {
      "ref": "strawberries",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled and halved"
     },
     {
      "ref": "sugar-caster",
@@ -4636,7 +5051,8 @@
     {
      "ref": "dairy-free-spread",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold from the fridge"
     },
     {
      "ref": "sugar-demerara",
@@ -4646,23 +5062,70 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get the kit out. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Prepare {{ing:raspberries}}, {{ing:blueberries}} and {{ing:strawberries}}: peel, stone or slice as needed."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:raspberries}}, {{ing:blueberries}} and {{ing:strawberries}}. Pat dry. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rinse gently in a colander and tip onto kitchen paper. Raspberries are soft and bruise, so handle them as little as you can.",
+     "look_for": "Dry fruit, with no puddles of water: extra water makes the filling thin."
     },
     {
-     "instruction": "Toss with {{ing:sugar-caster}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Hull the strawberries and halve them. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut out the green top with the tip of a small knife. Halve, or quarter very big ones.",
+     "look_for": "Pieces about the size of the blueberries and raspberries."
     },
     {
-     "instruction": "Rub {{ing:dairy-free-spread}} into {{ing:flour-plain}} and {{ing:sugar-demerara}} until it looks like breadcrumbs."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:dairy-free-spread}} straight from the fridge. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep it in the fridge until now. Warm spread turns the topping into a paste."
     },
     {
-     "instruction": "Scatter over the fruit."
+     "step_group": "The fruit",
+     "instruction": "Gently toss the berries with {{ing:sugar-caster}} in the baking dish. About 1 minute.",
+     "about_min": 1,
+     "how": "Turn them over two or three times with a spoon, then level. Frozen berries work too: use them from frozen and add 5 minutes to the bake."
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Rub the spread into {{ing:flour-plain}} in the bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lift and rub between your fingertips, letting it fall back into the bowl. Keep your hands cool.",
+     "look_for": "Like breadcrumbs, with a few pea-sized bits. Stop before it clumps into dough.",
+     "technique": "rub-in",
+     "note": "Spread is softer than butter, so the crumbs are a little clumpier. That is fine: they still bake crisp."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:sugar-demerara}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir with a fork so the crumbs stay loose."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the fruit. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it loosely right to the edges and do not press down: a loose top bakes crisp."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until golden and bubbling at the edges.",
+     "duration_min": 35,
+     "look_for": "Golden, crisp top with dark purple juice bubbling up round the edges. Pale top: 5 more minutes.",
+     "note": "Put a baking tray on the shelf below to catch any juice that bubbles over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 10 minutes before serving.",
+     "duration_min": 10,
+     "look_for": "Juices thickened a little and no longer spitting.",
+     "note": "The fruit underneath stays very hot for a while."
     }
    ]
   },
@@ -4676,12 +5139,22 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 45,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a baking dish (about 1.5 litres)",
+    "a large mixing bowl",
+    "scales"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "peach",
      "quantity": 5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "stoned and cut into 8 wedges"
     },
     {
      "ref": "raspberries",
@@ -4701,7 +5174,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cubed"
     },
     {
      "ref": "sugar-demerara",
@@ -4711,23 +5185,68 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get the kit out. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Prepare {{ing:peach}} and {{ing:raspberries}}: peel, stone or slice as needed."
+     "step_group": "Get ready",
+     "instruction": "Stone {{ing:peach}}. Cut each one into 8 wedges. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut round each peach along the line, twist the halves apart and lever out the stone. No need to peel: the skin softens in the oven.",
+     "look_for": "Wedges about 1.5 cm thick at the outside edge. A peach that will not twist apart is underripe: cut the flesh off the stone in pieces."
     },
     {
-     "instruction": "Toss with {{ing:sugar-caster}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Check {{ing:raspberries}} over. Pick out any soft ones. About 1 minute.",
+     "about_min": 1,
+     "how": "Raspberries do not need washing unless gritty. Frozen work too, straight from the freezer."
     },
     {
-     "instruction": "Rub {{ing:butter-unsalted}} into {{ing:flour-plain}} and {{ing:sugar-demerara}} until it looks like breadcrumbs."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}}. Cut into small cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into 1 cm cubes straight from the fridge. Cold butter makes a crumbly, crisp top."
     },
     {
-     "instruction": "Scatter over the fruit."
+     "step_group": "The fruit",
+     "instruction": "Toss the peaches with {{ing:sugar-caster}} in the baking dish. Dot the raspberries over. About 2 minutes.",
+     "about_min": 2,
+     "how": "Mix the peaches and sugar first, level them, then scatter the raspberries on top so they keep their shape."
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Rub the butter into {{ing:flour-plain}} in the bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lift and rub between your fingertips, letting it fall back into the bowl. Keep your hands cool.",
+     "look_for": "Like breadcrumbs, with a few pea-sized bits. Stop before it clumps into dough.",
+     "technique": "rub-in"
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:sugar-demerara}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir with a fork so the crumbs stay loose."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the fruit. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it loosely right to the edges and do not press down: a loose top bakes crisp."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until golden and bubbling at the edges.",
+     "duration_min": 35,
+     "look_for": "Golden, crisp top with pink juice bubbling up round the edges. Pale top: 5 more minutes.",
+     "note": "Put a baking tray on the shelf below to catch any juice that bubbles over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 10 minutes before serving.",
+     "duration_min": 10,
+     "look_for": "Juices thickened a little and no longer spitting.",
+     "note": "The fruit underneath stays very hot for a while."
     }
    ]
   },
@@ -4741,12 +5260,22 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 45,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a baking dish (about 1.5 litres)",
+    "a large mixing bowl",
+    "scales"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "peach",
      "quantity": 5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "stoned and cut into 8 wedges"
     },
     {
      "ref": "raspberries",
@@ -4771,7 +5300,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cubed"
     },
     {
      "ref": "sugar-soft-brown",
@@ -4781,23 +5311,68 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get the kit out. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Prepare {{ing:peach}} and {{ing:raspberries}}: peel, stone or slice as needed."
+     "step_group": "Get ready",
+     "instruction": "Stone {{ing:peach}}. Cut each one into 8 wedges. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut round each peach along the line, twist the halves apart and lever out the stone. No need to peel: the skin softens in the oven.",
+     "look_for": "Wedges about 1.5 cm thick at the outside edge. A peach that will not twist apart is underripe: cut the flesh off the stone in pieces."
     },
     {
-     "instruction": "Toss with {{ing:sugar-caster}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Check {{ing:raspberries}} over. Pick out any soft ones. About 1 minute.",
+     "about_min": 1,
+     "how": "Raspberries do not need washing unless gritty. Frozen work too, straight from the freezer."
     },
     {
-     "instruction": "Rub {{ing:butter-unsalted}} into {{ing:flour-plain}}, {{ing:oats-rolled}} and {{ing:sugar-soft-brown}} until it looks like breadcrumbs."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}}. Cut into small cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into 1 cm cubes straight from the fridge. Cold butter makes a crumbly, crisp top."
     },
     {
-     "instruction": "Scatter over the fruit."
+     "step_group": "The fruit",
+     "instruction": "Toss the peaches with {{ing:sugar-caster}} in the baking dish. Dot the raspberries over. About 2 minutes.",
+     "about_min": 2,
+     "how": "Mix the peaches and sugar first, level them, then scatter the raspberries on top so they keep their shape."
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Rub the butter into {{ing:flour-plain}} in the bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lift and rub between your fingertips, letting it fall back into the bowl. Keep your hands cool.",
+     "look_for": "Like breadcrumbs, with a few pea-sized bits. Stop before it clumps into dough.",
+     "technique": "rub-in"
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:oats-rolled}} and {{ing:sugar-soft-brown}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir with a fork so the crumbs stay loose."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the fruit. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it loosely right to the edges and do not press down: a loose top bakes crisp."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until golden and bubbling at the edges.",
+     "duration_min": 35,
+     "look_for": "Golden, crisp top with pink juice bubbling up round the edges. Pale top: 5 more minutes.",
+     "note": "Put a baking tray on the shelf below to catch any juice that bubbles over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 10 minutes before serving.",
+     "duration_min": 10,
+     "look_for": "Juices thickened a little and no longer spitting.",
+     "note": "The fruit underneath stays very hot for a while."
     }
    ]
   },
@@ -4811,12 +5386,22 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 45,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a baking dish (about 1.5 litres)",
+    "a large mixing bowl",
+    "scales"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "peach",
      "quantity": 5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "stoned and cut into 8 wedges"
     },
     {
      "ref": "raspberries",
@@ -4841,7 +5426,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cubed"
     },
     {
      "ref": "sugar-demerara",
@@ -4851,23 +5437,68 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get the kit out. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Prepare {{ing:peach}} and {{ing:raspberries}}: peel, stone or slice as needed."
+     "step_group": "Get ready",
+     "instruction": "Stone {{ing:peach}}. Cut each one into 8 wedges. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut round each peach along the line, twist the halves apart and lever out the stone. No need to peel: the skin softens in the oven.",
+     "look_for": "Wedges about 1.5 cm thick at the outside edge. A peach that will not twist apart is underripe: cut the flesh off the stone in pieces."
     },
     {
-     "instruction": "Toss with {{ing:sugar-caster}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Check {{ing:raspberries}} over. Pick out any soft ones. About 1 minute.",
+     "about_min": 1,
+     "how": "Raspberries do not need washing unless gritty. Frozen work too, straight from the freezer."
     },
     {
-     "instruction": "Rub {{ing:butter-unsalted}} into {{ing:flour-plain}}, {{ing:ground-almonds}} and {{ing:sugar-demerara}} until it looks like breadcrumbs."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}}. Cut into small cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into 1 cm cubes straight from the fridge. Cold butter makes a crumbly, crisp top."
     },
     {
-     "instruction": "Scatter over the fruit."
+     "step_group": "The fruit",
+     "instruction": "Toss the peaches with {{ing:sugar-caster}} in the baking dish. Dot the raspberries over. About 2 minutes.",
+     "about_min": 2,
+     "how": "Mix the peaches and sugar first, level them, then scatter the raspberries on top so they keep their shape."
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Rub the butter into {{ing:flour-plain}} and {{ing:ground-almonds}} in the bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lift and rub between your fingertips, letting it fall back into the bowl. Keep your hands cool.",
+     "look_for": "Like breadcrumbs, with a few pea-sized bits. Stop before it clumps into dough.",
+     "technique": "rub-in"
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:sugar-demerara}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir with a fork so the crumbs stay loose."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the fruit. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it loosely right to the edges and do not press down: a loose top bakes crisp."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until golden and bubbling at the edges.",
+     "duration_min": 35,
+     "look_for": "Golden, crisp top with pink juice bubbling up round the edges. Pale top: 5 more minutes.",
+     "note": "Put a baking tray on the shelf below to catch any juice that bubbles over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 10 minutes before serving.",
+     "duration_min": 10,
+     "look_for": "Juices thickened a little and no longer spitting.",
+     "note": "The fruit underneath stays very hot for a while."
     }
    ]
   },
@@ -4883,12 +5514,22 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 45,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a baking dish (about 1.5 litres)",
+    "a large mixing bowl",
+    "scales"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "peach",
      "quantity": 5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "stoned and cut into 8 wedges"
     },
     {
      "ref": "raspberries",
@@ -4908,7 +5549,8 @@
     {
      "ref": "dairy-free-spread",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold from the fridge"
     },
     {
      "ref": "sugar-demerara",
@@ -4918,23 +5560,69 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get the kit out. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Prepare {{ing:peach}} and {{ing:raspberries}}: peel, stone or slice as needed."
+     "step_group": "Get ready",
+     "instruction": "Stone {{ing:peach}}. Cut each one into 8 wedges. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut round each peach along the line, twist the halves apart and lever out the stone. No need to peel: the skin softens in the oven.",
+     "look_for": "Wedges about 1.5 cm thick at the outside edge. A peach that will not twist apart is underripe: cut the flesh off the stone in pieces."
     },
     {
-     "instruction": "Toss with {{ing:sugar-caster}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Check {{ing:raspberries}} over. Pick out any soft ones. About 1 minute.",
+     "about_min": 1,
+     "how": "Raspberries do not need washing unless gritty. Frozen work too, straight from the freezer."
     },
     {
-     "instruction": "Rub {{ing:dairy-free-spread}} into {{ing:flour-plain}} and {{ing:sugar-demerara}} until it looks like breadcrumbs."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:dairy-free-spread}} straight from the fridge. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep it in the fridge until now. Warm spread turns the topping into a paste."
     },
     {
-     "instruction": "Scatter over the fruit."
+     "step_group": "The fruit",
+     "instruction": "Toss the peaches with {{ing:sugar-caster}} in the baking dish. Dot the raspberries over. About 2 minutes.",
+     "about_min": 2,
+     "how": "Mix the peaches and sugar first, level them, then scatter the raspberries on top so they keep their shape."
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Rub the spread into {{ing:flour-plain}} in the bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lift and rub between your fingertips, letting it fall back into the bowl. Keep your hands cool.",
+     "look_for": "Like breadcrumbs, with a few pea-sized bits. Stop before it clumps into dough.",
+     "technique": "rub-in",
+     "note": "Spread is softer than butter, so the crumbs are a little clumpier. That is fine: they still bake crisp."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:sugar-demerara}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir with a fork so the crumbs stay loose."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the fruit. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it loosely right to the edges and do not press down: a loose top bakes crisp."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until golden and bubbling at the edges.",
+     "duration_min": 35,
+     "look_for": "Golden, crisp top with pink juice bubbling up round the edges. Pale top: 5 more minutes.",
+     "note": "Put a baking tray on the shelf below to catch any juice that bubbles over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 10 minutes before serving.",
+     "duration_min": 10,
+     "look_for": "Juices thickened a little and no longer spitting.",
+     "note": "The fruit underneath stays very hot for a while."
     }
    ]
   },
@@ -4948,12 +5636,23 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 45,
+   "equipment": [
+    "kitchen scissors (handy for the gooseberries)",
+    "a sharp knife and chopping board",
+    "a baking dish (about 1.5 litres)",
+    "a large mixing bowl",
+    "scales"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "gooseberries",
      "quantity": 500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "topped and tailed"
     },
     {
      "ref": "sugar-caster",
@@ -4968,7 +5667,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cubed"
     },
     {
      "ref": "sugar-demerara",
@@ -4978,23 +5678,62 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get the kit out. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Prepare {{ing:gooseberries}}: peel, stone or slice as needed."
+     "step_group": "Get ready",
+     "instruction": "Top and tail {{ing:gooseberries}}. About 10 minutes.",
+     "about_min": 10,
+     "how": "Snip or pinch off the dry flower end and the little stalk from each berry. Rinse them in a colander and shake dry.",
+     "look_for": "Clean, whole berries. Frozen gooseberries are usually ready topped and tailed: use them from frozen."
     },
     {
-     "instruction": "Toss with {{ing:sugar-caster}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}}. Cut into small cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into 1 cm cubes straight from the fridge. Cold butter makes a crumbly, crisp top."
     },
     {
-     "instruction": "Rub {{ing:butter-unsalted}} into {{ing:flour-plain}} and {{ing:sugar-demerara}} until it looks like breadcrumbs."
+     "step_group": "The fruit",
+     "instruction": "Toss the gooseberries with {{ing:sugar-caster}} in the baking dish. About 1 minute.",
+     "about_min": 1,
+     "how": "Gooseberries are sharp, which is why there is more sugar than in other crumbles. Spread them level."
     },
     {
-     "instruction": "Scatter over the fruit."
+     "step_group": "The crumble",
+     "instruction": "Rub the butter into {{ing:flour-plain}} in the bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lift and rub between your fingertips, letting it fall back into the bowl. Keep your hands cool.",
+     "look_for": "Like breadcrumbs, with a few pea-sized bits. Stop before it clumps into dough.",
+     "technique": "rub-in"
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:sugar-demerara}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir with a fork so the crumbs stay loose."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the fruit. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it loosely right to the edges and do not press down: a loose top bakes crisp."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until golden and bubbling at the edges.",
+     "duration_min": 35,
+     "look_for": "Golden, crisp top with juices bubbling at the edges; the berries will have burst and softened. Pale top: 5 more minutes.",
+     "note": "Put a baking tray on the shelf below to catch any juice that bubbles over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 10 minutes before serving.",
+     "duration_min": 10,
+     "look_for": "Juices thickened a little and no longer spitting.",
+     "note": "The fruit underneath stays very hot for a while."
     }
    ]
   },
@@ -5008,12 +5747,23 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 45,
+   "equipment": [
+    "kitchen scissors (handy for the gooseberries)",
+    "a sharp knife and chopping board",
+    "a baking dish (about 1.5 litres)",
+    "a large mixing bowl",
+    "scales"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "gooseberries",
      "quantity": 500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "topped and tailed"
     },
     {
      "ref": "sugar-caster",
@@ -5033,7 +5783,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cubed"
     },
     {
      "ref": "sugar-soft-brown",
@@ -5043,23 +5794,62 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get the kit out. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Prepare {{ing:gooseberries}}: peel, stone or slice as needed."
+     "step_group": "Get ready",
+     "instruction": "Top and tail {{ing:gooseberries}}. About 10 minutes.",
+     "about_min": 10,
+     "how": "Snip or pinch off the dry flower end and the little stalk from each berry. Rinse them in a colander and shake dry.",
+     "look_for": "Clean, whole berries. Frozen gooseberries are usually ready topped and tailed: use them from frozen."
     },
     {
-     "instruction": "Toss with {{ing:sugar-caster}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}}. Cut into small cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into 1 cm cubes straight from the fridge. Cold butter makes a crumbly, crisp top."
     },
     {
-     "instruction": "Rub {{ing:butter-unsalted}} into {{ing:flour-plain}}, {{ing:oats-rolled}} and {{ing:sugar-soft-brown}} until it looks like breadcrumbs."
+     "step_group": "The fruit",
+     "instruction": "Toss the gooseberries with {{ing:sugar-caster}} in the baking dish. About 1 minute.",
+     "about_min": 1,
+     "how": "Gooseberries are sharp, which is why there is more sugar than in other crumbles. Spread them level."
     },
     {
-     "instruction": "Scatter over the fruit."
+     "step_group": "The crumble",
+     "instruction": "Rub the butter into {{ing:flour-plain}} in the bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lift and rub between your fingertips, letting it fall back into the bowl. Keep your hands cool.",
+     "look_for": "Like breadcrumbs, with a few pea-sized bits. Stop before it clumps into dough.",
+     "technique": "rub-in"
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:oats-rolled}} and {{ing:sugar-soft-brown}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir with a fork so the crumbs stay loose."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the fruit. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it loosely right to the edges and do not press down: a loose top bakes crisp."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until golden and bubbling at the edges.",
+     "duration_min": 35,
+     "look_for": "Golden, crisp top with juices bubbling at the edges; the berries will have burst and softened. Pale top: 5 more minutes.",
+     "note": "Put a baking tray on the shelf below to catch any juice that bubbles over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 10 minutes before serving.",
+     "duration_min": 10,
+     "look_for": "Juices thickened a little and no longer spitting.",
+     "note": "The fruit underneath stays very hot for a while."
     }
    ]
   },
@@ -5075,12 +5865,23 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 45,
+   "equipment": [
+    "kitchen scissors (handy for the gooseberries)",
+    "a sharp knife and chopping board",
+    "a baking dish (about 1.5 litres)",
+    "a large mixing bowl",
+    "scales"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "gooseberries",
      "quantity": 500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "topped and tailed"
     },
     {
      "ref": "sugar-caster",
@@ -5095,7 +5896,8 @@
     {
      "ref": "dairy-free-spread",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold from the fridge"
     },
     {
      "ref": "sugar-demerara",
@@ -5105,23 +5907,63 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get the kit out. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Prepare {{ing:gooseberries}}: peel, stone or slice as needed."
+     "step_group": "Get ready",
+     "instruction": "Top and tail {{ing:gooseberries}}. About 10 minutes.",
+     "about_min": 10,
+     "how": "Snip or pinch off the dry flower end and the little stalk from each berry. Rinse them in a colander and shake dry.",
+     "look_for": "Clean, whole berries. Frozen gooseberries are usually ready topped and tailed: use them from frozen."
     },
     {
-     "instruction": "Toss with {{ing:sugar-caster}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:dairy-free-spread}} straight from the fridge. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep it in the fridge until now. Warm spread turns the topping into a paste."
     },
     {
-     "instruction": "Rub {{ing:dairy-free-spread}} into {{ing:flour-plain}} and {{ing:sugar-demerara}} until it looks like breadcrumbs."
+     "step_group": "The fruit",
+     "instruction": "Toss the gooseberries with {{ing:sugar-caster}} in the baking dish. About 1 minute.",
+     "about_min": 1,
+     "how": "Gooseberries are sharp, which is why there is more sugar than in other crumbles. Spread them level."
     },
     {
-     "instruction": "Scatter over the fruit."
+     "step_group": "The crumble",
+     "instruction": "Rub the spread into {{ing:flour-plain}} in the bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lift and rub between your fingertips, letting it fall back into the bowl. Keep your hands cool.",
+     "look_for": "Like breadcrumbs, with a few pea-sized bits. Stop before it clumps into dough.",
+     "technique": "rub-in",
+     "note": "Spread is softer than butter, so the crumbs are a little clumpier. That is fine: they still bake crisp."
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:sugar-demerara}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir with a fork so the crumbs stay loose."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the fruit. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it loosely right to the edges and do not press down: a loose top bakes crisp."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until golden and bubbling at the edges.",
+     "duration_min": 35,
+     "look_for": "Golden, crisp top with juices bubbling at the edges; the berries will have burst and softened. Pale top: 5 more minutes.",
+     "note": "Put a baking tray on the shelf below to catch any juice that bubbles over."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 10 minutes before serving.",
+     "duration_min": 10,
+     "look_for": "Juices thickened a little and no longer spitting.",
+     "note": "The fruit underneath stays very hot for a while."
     }
    ]
   },
@@ -5135,12 +5977,30 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 100,
+   "equipment": [
+    "scales",
+    "a 20 cm square cake tin",
+    "baking paper and scissors",
+    "a large mixing bowl",
+    "an electric hand whisk (or a wooden spoon and some elbow)",
+    "a jug and a fork",
+    "a large metal spoon and a spatula",
+    "a skewer or thin knife",
+    "a wire rack",
+    "a fine grater or zester",
+    "a lemon squeezer",
+    "a small bowl"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -5150,7 +6010,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -5160,7 +6021,8 @@
     {
      "ref": "lemon",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely zested, then juiced"
     },
     {
      "ref": "icing-sugar",
@@ -5170,26 +6032,99 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the cake tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Draw round the tin on the paper, cut out the shape for the base, then a long strip for the sides. A dab of the soft butter on the tin holds the paper in place.",
+     "look_for": "Paper flat on the base and standing a little above the rim."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-caster}} until pale and fluffy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} into the large bowl. It must be soft. About 1 minute.",
+     "about_min": 1,
+     "how": "Soft means a finger leaves a dent without pushing hard. Hard from the fridge? Cut it into small cubes and leave it 30 minutes, or microwave in 5-second bursts.",
+     "look_for": "Soft and creamy, not melted or oily."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Eggs at room temperature mix in more smoothly. Fridge-cold? Stand them in warm water for 5 minutes first."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into a separate bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fold in the zest of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:lemon}}. Juice them into the small bowl. About 4 minutes.",
+     "about_min": 4,
+     "how": "Grate only the yellow skin; the white pith underneath is bitter. Then halve and squeeze, catching the pips.",
+     "look_for": "A little pile of fine zest and about 6 tbsp juice."
     },
     {
-     "instruction": "Bake 40 minutes, until a skewer comes out clean.",
-     "duration_min": 40
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}} for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "how": "Use the electric whisk on medium. Scrape the sides down with the spatula halfway. By hand it takes about 8 minutes.",
+     "look_for": "Much paler, almost cream-coloured, light and soft like whipped cream. Still yellow and grainy: keep going.",
+     "technique": "cream-butter-sugar"
     },
     {
-     "instruction": "Mix the lemon juice with {{ing:icing-sugar}}. Pour over while warm."
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter of the egg, beat until it disappears, then add the next.",
+     "look_for": "Smooth and glossy. If it starts to look curdled or split, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the flour with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tip it in, then cut down through the middle and turn the mixture over, rotating the bowl. Gentle strokes keep the air in.",
+     "look_for": "No streaks of dry flour left. Stop as soon as it is mixed: overmixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the lemon zest. About 1 minute.",
+     "about_min": 1,
+     "how": "Two or three folds, until it is spread through."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Scrape the batter into the tin. Level the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the spatula to get it all out of the bowl. Push it out to the edges and smooth it flat."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 35 minutes, until a skewer comes out clean.",
+     "duration_min": 35,
+     "look_for": "Risen, golden and springs back when pressed lightly. A skewer in the middle comes out clean. Wet batter on it: 5 more minutes, then test again.",
+     "note": "A square tin is shallower than a round one, so this bakes a little faster than the other cakes."
+    },
+    {
+     "step_group": "The drizzle",
+     "instruction": "Stir the lemon juice into {{ing:icing-sugar}} for 1 minute.",
+     "about_min": 1,
+     "while_waiting": true,
+     "how": "Do this while the cake bakes. Stir until there are no lumps.",
+     "look_for": "A runny, slightly grainy syrup. It should pour."
+    },
+    {
+     "step_group": "The drizzle",
+     "instruction": "Prick the hot cake all over with the skewer. Pour the drizzle over. About 2 minutes.",
+     "about_min": 2,
+     "how": "Leave it in the tin. Make holes about 2 cm apart, right to the bottom, then pour slowly so it soaks in.",
+     "look_for": "Drizzle soaking in, with a little pooling on top that will set crunchy."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 1 hour, then cut into squares.",
+     "duration_min": 60,
+     "look_for": "A crisp, white, crackly crust on top and the tin cool to touch. Lift it out by the paper."
     }
    ]
   },
@@ -5203,12 +6138,31 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 115,
+   "equipment": [
+    "scales",
+    "a 20 cm round cake tin, at least 7 cm deep",
+    "baking paper and scissors",
+    "a large mixing bowl",
+    "an electric hand whisk (or a wooden spoon and some elbow)",
+    "a jug and a fork",
+    "a large metal spoon and a spatula",
+    "a skewer or thin knife",
+    "a wire rack",
+    "a cup or small bowl",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a palette knife or table knife"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -5218,7 +6172,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -5228,17 +6183,20 @@
     {
      "ref": "coffee-instant",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "dissolved in 2 tbsp hot water"
     },
     {
      "ref": "walnuts",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "icing-sugar",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sifted"
     },
     {
      "ref": "cream-cheese",
@@ -5248,26 +6206,115 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the cake tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Draw round the tin on the paper, cut out the shape for the base, then a long strip for the sides. A dab of the soft butter on the tin holds the paper in place.",
+     "look_for": "Paper flat on the base and standing a little above the rim."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-caster}} until pale and fluffy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} into the large bowl. It must be soft. About 1 minute.",
+     "about_min": 1,
+     "how": "Soft means a finger leaves a dent without pushing hard. Hard from the fridge? Cut it into small cubes and leave it 30 minutes, or microwave in 5-second bursts.",
+     "look_for": "Soft and creamy, not melted or oily."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Eggs at room temperature mix in more smoothly. Fridge-cold? Stand them in warm water for 5 minutes first."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into a separate bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Dissolve {{ing:coffee-instant}} in 2 tbsp hot water. Fold in with chopped {{ing:walnuts}}."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:coffee-instant}} into 2 tbsp hot water. Leave to cool. About 1 minute.",
+     "about_min": 1,
+     "how": "Use water from a kettle that has boiled and stood a minute, in a cup. Stir until no granules are left.",
+     "look_for": "A thick, dark coffee syrup with no grains."
     },
     {
-     "instruction": "Bake 40 minutes, until a skewer comes out clean.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:walnuts}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about the size of a pea, with a few bigger ones for crunch."
     },
     {
-     "instruction": "Beat {{ing:cream-cheese}} with {{ing:icing-sugar}}. Spread on top."
+     "step_group": "Get ready",
+     "instruction": "Sift {{ing:icing-sugar}} into a small bowl for the icing. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}} for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "how": "Use the electric whisk on medium. Scrape the sides down with the spatula halfway. By hand it takes about 8 minutes.",
+     "look_for": "Much paler, almost cream-coloured, light and soft like whipped cream. Still yellow and grainy: keep going.",
+     "technique": "cream-butter-sugar"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter of the egg, beat until it disappears, then add the next.",
+     "look_for": "Smooth and glossy. If it starts to look curdled or split, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the flour with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tip it in, then cut down through the middle and turn the mixture over, rotating the bowl. Gentle strokes keep the air in.",
+     "look_for": "No streaks of dry flour left. Stop as soon as it is mixed: overmixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the coffee and walnuts. About 1 minute.",
+     "about_min": 1,
+     "how": "Same gentle folding as the flour, until the batter is evenly light brown."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Scrape the batter into the tin. Level the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the spatula to get it all out of the bowl. Push it out to the edges and smooth it flat."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 40 minutes, until a skewer comes out clean.",
+     "duration_min": 40,
+     "look_for": "Risen, golden and springs back when pressed lightly. A skewer in the middle comes out clean. Wet batter on it: 5 more minutes, then test again."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The cake shrinks a little from the sides of the tin and is firm enough to lift."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Turn out onto the wire rack. Cool for 1 hour.",
+     "duration_min": 60,
+     "how": "Run a knife round the edge, turn the cake out, peel off the paper and turn it the right way up.",
+     "look_for": "Cool all the way through when you touch the base. Icing on a warm cake melts and slides off."
+    },
+    {
+     "step_group": "To finish",
+     "instruction": "Beat {{ing:cream-cheese}} with the icing sugar for 1 minute, until smooth.",
+     "about_min": 1,
+     "how": "Use the cream cheese cold from the fridge. Beat with a wooden spoon or the whisk on low, only until smooth.",
+     "look_for": "Thick and smooth, holding soft peaks. Beaten too long it turns runny: chill it for 20 minutes to firm up."
+    },
+    {
+     "step_group": "To finish",
+     "instruction": "Spread the icing over the top of the cold cake. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pile it in the middle and push it out towards the edge with a palette knife or the back of a spoon.",
+     "note": "With cream cheese icing, keep the cake in the fridge and eat within 3 days."
     }
    ]
   },
@@ -5281,12 +6328,30 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 125,
+   "equipment": [
+    "scales",
+    "a 20 cm round cake tin, at least 7 cm deep",
+    "baking paper and scissors",
+    "a large mixing bowl",
+    "an electric hand whisk (or a wooden spoon and some elbow)",
+    "a jug and a fork",
+    "a large metal spoon and a spatula",
+    "a skewer or thin knife",
+    "a wire rack",
+    "a small bowl",
+    "a small pan and a heatproof bowl that sits on top",
+    "a palette knife or table knife"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -5296,7 +6361,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -5306,12 +6372,14 @@
     {
      "ref": "cocoa-powder",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "mixed to a paste with 3 tbsp hot water"
     },
     {
      "ref": "dark-chocolate",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into pieces"
     },
     {
      "ref": "icing-sugar",
@@ -5321,26 +6389,115 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the cake tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Draw round the tin on the paper, cut out the shape for the base, then a long strip for the sides. A dab of the soft butter on the tin holds the paper in place.",
+     "look_for": "Paper flat on the base and standing a little above the rim."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-caster}} until pale and fluffy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} into the large bowl. It must be soft. About 1 minute.",
+     "about_min": 1,
+     "how": "Soft means a finger leaves a dent without pushing hard. Hard from the fridge? Cut it into small cubes and leave it 30 minutes, or microwave in 5-second bursts.",
+     "look_for": "Soft and creamy, not melted or oily."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Eggs at room temperature mix in more smoothly. Fridge-cold? Stand them in warm water for 5 minutes first."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into a separate bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fold in {{ing:cocoa-powder}} with 3 tbsp milk."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:cocoa-powder}} with 3 tbsp hot water to a paste. About 2 minutes.",
+     "about_min": 2,
+     "how": "In the small bowl, add the water a spoonful at a time and stir until smooth. Hot water brings out the chocolate flavour.",
+     "look_for": "A thick, glossy paste with no dry lumps."
     },
     {
-     "instruction": "Bake 40 minutes, until a skewer comes out clean.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:dark-chocolate}} into small pieces in the heatproof bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Melt {{ing:dark-chocolate}}. Beat with {{ing:icing-sugar}} and 3 tbsp hot water. Spread over."
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}} for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "how": "Use the electric whisk on medium. Scrape the sides down with the spatula halfway. By hand it takes about 8 minutes.",
+     "look_for": "Much paler, almost cream-coloured, light and soft like whipped cream. Still yellow and grainy: keep going.",
+     "technique": "cream-butter-sugar"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter of the egg, beat until it disappears, then add the next.",
+     "look_for": "Smooth and glossy. If it starts to look curdled or split, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the flour with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tip it in, then cut down through the middle and turn the mixture over, rotating the bowl. Gentle strokes keep the air in.",
+     "look_for": "No streaks of dry flour left. Stop as soon as it is mixed: overmixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the cocoa paste. About 1 minute.",
+     "about_min": 1,
+     "how": "Same gentle folding as the flour, until there are no pale streaks."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Scrape the batter into the tin. Level the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the spatula to get it all out of the bowl. Push it out to the edges and smooth it flat."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 40 minutes, until a skewer comes out clean.",
+     "duration_min": 40,
+     "look_for": "Risen and springs back when pressed lightly. A skewer in the middle comes out clean, or with a few moist crumbs. Wet batter on it: 5 more minutes."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The cake shrinks a little from the sides of the tin and is firm enough to lift."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Turn out onto the wire rack. Cool for 1 hour.",
+     "duration_min": 60,
+     "how": "Run a knife round the edge, turn the cake out, peel off the paper and turn it the right way up.",
+     "look_for": "Cool all the way through when you touch the base. Icing on a warm cake melts and slides off."
+    },
+    {
+     "step_group": "To finish",
+     "instruction": "On a low heat, melt the chocolate over a pan of water. About 5 minutes.",
+     "about_min": 5,
+     "how": "Put 3 cm of water in the pan and sit the bowl on top, not touching the water. Stir now and then. Or microwave in 30-second bursts.",
+     "look_for": "Smooth and glossy with no lumps. Grainy or stiff means it got too hot: start the icing again with fresh chocolate."
+    },
+    {
+     "step_group": "To finish",
+     "instruction": "Beat in {{ing:icing-sugar}} and 3 tbsp hot water. About 2 minutes.",
+     "about_min": 2,
+     "how": "Take the bowl off the pan. Add the icing sugar and water and beat with a wooden spoon.",
+     "look_for": "Thick, glossy and spreadable, like soft fudge. Too stiff: a teaspoon more hot water."
+    },
+    {
+     "step_group": "To finish",
+     "instruction": "Spread the icing over the cold cake. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pile it in the middle and push it out to the edge and down the sides with a palette knife. Leave 20 minutes to set."
     }
    ]
   },
@@ -5354,12 +6511,30 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 115,
+   "equipment": [
+    "scales",
+    "a 20 cm round cake tin, at least 7 cm deep",
+    "baking paper and scissors",
+    "a large mixing bowl",
+    "an electric hand whisk (or a wooden spoon and some elbow)",
+    "a jug and a fork",
+    "a large metal spoon and a spatula",
+    "a skewer or thin knife",
+    "a wire rack",
+    "a vegetable peeler",
+    "a box grater (coarse and fine sides)",
+    "a palette knife or table knife"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -5369,7 +6544,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -5379,12 +6555,14 @@
     {
      "ref": "carrot-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and coarsely grated"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely zested (the fruit is not needed)"
     },
     {
      "ref": "cinnamon-ground",
@@ -5404,26 +6582,110 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the cake tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Draw round the tin on the paper, cut out the shape for the base, then a long strip for the sides. A dab of the soft butter on the tin holds the paper in place.",
+     "look_for": "Paper flat on the base and standing a little above the rim."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-caster}} until pale and fluffy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} into the large bowl. It must be soft. About 1 minute.",
+     "about_min": 1,
+     "how": "Soft means a finger leaves a dent without pushing hard. Hard from the fridge? Cut it into small cubes and leave it 30 minutes, or microwave in 5-second bursts.",
+     "look_for": "Soft and creamy, not melted or oily."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Eggs at room temperature mix in more smoothly. Fridge-cold? Stand them in warm water for 5 minutes first."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into a separate bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fold in grated {{ing:carrot-medium}}, the zest of {{ing:orange}} and {{ing:cinnamon-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and coarsely grate {{ing:carrot-medium}}. About 5 minutes.",
+     "about_min": 5,
+     "how": "Use the big holes of the box grater. Hold the carrot at an angle for longer strands.",
+     "look_for": "A loose pile of thin shreds, about 250 g."
     },
     {
-     "instruction": "Bake 40 minutes, until a skewer comes out clean.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:orange}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Grate only the orange skin, not the white pith, which is bitter. Keep the fruit for eating."
     },
     {
-     "instruction": "Beat {{ing:cream-cheese}} with {{ing:icing-sugar}}. Spread on top."
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}} for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "how": "Use the electric whisk on medium. Scrape the sides down with the spatula halfway. By hand it takes about 8 minutes.",
+     "look_for": "Much paler, almost cream-coloured, light and soft like whipped cream. Still yellow and grainy: keep going.",
+     "technique": "cream-butter-sugar"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter of the egg, beat until it disappears, then add the next.",
+     "look_for": "Smooth and glossy. If it starts to look curdled or split, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the flour with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tip it in, then cut down through the middle and turn the mixture over, rotating the bowl. Gentle strokes keep the air in.",
+     "look_for": "No streaks of dry flour left. Stop as soon as it is mixed: overmixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the carrot, orange zest and {{ing:cinnamon-ground}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Same gentle folding as the flour, until the carrot is spread evenly."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Scrape the batter into the tin. Level the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the spatula to get it all out of the bowl. Push it out to the edges and smooth it flat."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 40 minutes, until a skewer comes out clean.",
+     "duration_min": 40,
+     "look_for": "Risen, golden brown and springs back when pressed. A skewer in the middle comes out clean. The carrot makes it moist, so it can need up to 10 more minutes."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The cake shrinks a little from the sides of the tin and is firm enough to lift."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Turn out onto the wire rack. Cool for 1 hour.",
+     "duration_min": 60,
+     "how": "Run a knife round the edge, turn the cake out, peel off the paper and turn it the right way up.",
+     "look_for": "Cool all the way through when you touch the base. Icing on a warm cake melts and slides off."
+    },
+    {
+     "step_group": "To finish",
+     "instruction": "Beat {{ing:cream-cheese}} with {{ing:icing-sugar}} for 1 minute, until smooth.",
+     "about_min": 1,
+     "how": "Use the cream cheese cold from the fridge. Beat with a wooden spoon or the whisk on low, only until smooth.",
+     "look_for": "Thick and smooth, holding soft peaks. Beaten too long it turns runny: chill it for 20 minutes to firm up."
+    },
+    {
+     "step_group": "To finish",
+     "instruction": "Spread the icing over the top of the cold cake. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pile it in the middle and push it out towards the edge with a palette knife or the back of a spoon.",
+     "note": "With cream cheese icing, keep the cake in the fridge and eat within 3 days."
     }
    ]
   },
@@ -5437,12 +6699,28 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 112,
+   "equipment": [
+    "scales",
+    "a 20 cm round cake tin, at least 7 cm deep",
+    "baking paper and scissors",
+    "a large mixing bowl",
+    "an electric hand whisk (or a wooden spoon and some elbow)",
+    "a jug and a fork",
+    "a large metal spoon and a spatula",
+    "a skewer or thin knife",
+    "a wire rack",
+    "a plate or shallow bowl for mashing"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -5452,7 +6730,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -5462,7 +6741,8 @@
     {
      "ref": "banana-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "very ripe, mashed"
     },
     {
      "ref": "cinnamon-ground",
@@ -5472,26 +6752,97 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the cake tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Draw round the tin on the paper, cut out the shape for the base, then a long strip for the sides. A dab of the soft butter on the tin holds the paper in place.",
+     "look_for": "Paper flat on the base and standing a little above the rim."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-caster}} until pale and fluffy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} into the large bowl. It must be soft. About 1 minute.",
+     "about_min": 1,
+     "how": "Soft means a finger leaves a dent without pushing hard. Hard from the fridge? Cut it into small cubes and leave it 30 minutes, or microwave in 5-second bursts.",
+     "look_for": "Soft and creamy, not melted or oily."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Eggs at room temperature mix in more smoothly. Fridge-cold? Stand them in warm water for 5 minutes first."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into a separate bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fold in mashed {{ing:banana-medium}} and {{ing:cinnamon-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Mash {{ing:banana-medium}} with a fork. About 2 minutes.",
+     "about_min": 2,
+     "how": "The riper the better: brown-spotted or black bananas are sweetest. Mash on a plate.",
+     "look_for": "Mostly smooth, with a few small lumps."
     },
     {
-     "instruction": "Bake 40 minutes, until a skewer comes out clean.",
-     "duration_min": 40
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}} for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "how": "Use the electric whisk on medium. Scrape the sides down with the spatula halfway. By hand it takes about 8 minutes.",
+     "look_for": "Much paler, almost cream-coloured, light and soft like whipped cream. Still yellow and grainy: keep going.",
+     "technique": "cream-butter-sugar"
     },
     {
-     "instruction": "Cool before slicing."
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter of the egg, beat until it disappears, then add the next.",
+     "look_for": "Smooth and glossy. If it starts to look curdled or split, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the flour with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tip it in, then cut down through the middle and turn the mixture over, rotating the bowl. Gentle strokes keep the air in.",
+     "look_for": "No streaks of dry flour left. Stop as soon as it is mixed: overmixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the banana and {{ing:cinnamon-ground}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Same gentle folding as the flour, until there are no streaks of banana."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Scrape the batter into the tin. Level the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the spatula to get it all out of the bowl. Push it out to the edges and smooth it flat."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 40 minutes, until a skewer comes out clean.",
+     "duration_min": 40,
+     "look_for": "Risen, deep golden and springs back when pressed. A skewer in the middle comes out clean. Banana keeps it moist, so it can need 5–10 more minutes.",
+     "note": "Baking in a 900 g loaf tin instead? Allow 50–55 minutes and cover loosely with foil if it browns too fast."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The cake shrinks a little from the sides of the tin and is firm enough to lift."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Turn out onto the wire rack. Cool for 1 hour.",
+     "duration_min": 60,
+     "how": "Run a knife round the edge, turn the cake out, peel off the paper and turn it the right way up.",
+     "look_for": "Cool all the way through. Cut it warm and the slices squash and turn gummy."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut into slices with a bread knife. About 2 minutes.",
+     "about_min": 2,
+     "note": "Keeps 3 days wrapped, and gets more moist on day two."
     }
    ]
   },
@@ -5505,12 +6856,32 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 135,
+   "equipment": [
+    "scales",
+    "a 20 cm round cake tin, at least 7 cm deep",
+    "baking paper and scissors",
+    "a large mixing bowl",
+    "an electric hand whisk (or a wooden spoon and some elbow)",
+    "a jug and a fork",
+    "a large metal spoon and a spatula",
+    "a skewer or thin knife",
+    "a wire rack",
+    "a fine grater or zester",
+    "a lemon squeezer",
+    "two small bowls",
+    "a sieve",
+    "a teaspoon"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -5520,7 +6891,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -5530,41 +6902,132 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely zested, then juiced"
     },
     {
      "ref": "blueberries",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed and dried"
     },
     {
      "ref": "icing-sugar",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sifted"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the cake tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Draw round the tin on the paper, cut out the shape for the base, then a long strip for the sides. A dab of the soft butter on the tin holds the paper in place.",
+     "look_for": "Paper flat on the base and standing a little above the rim."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-caster}} until pale and fluffy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} into the large bowl. It must be soft. About 1 minute.",
+     "about_min": 1,
+     "how": "Soft means a finger leaves a dent without pushing hard. Hard from the fridge? Cut it into small cubes and leave it 30 minutes, or microwave in 5-second bursts.",
+     "look_for": "Soft and creamy, not melted or oily."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Eggs at room temperature mix in more smoothly. Fridge-cold? Stand them in warm water for 5 minutes first."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into a separate bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fold in the zest of {{ing:lemon}} and {{ing:blueberries}}."
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:lemon}}. Juice it into a small bowl. About 3 minutes.",
+     "about_min": 3,
+     "how": "Grate only the yellow skin; the white pith is bitter. Then halve and squeeze, catching the pips."
     },
     {
-     "instruction": "Bake 40 minutes, until a skewer comes out clean.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:blueberries}}. Pat dry on kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Dry berries. Wet ones sink and leave streaks."
     },
     {
-     "instruction": "Mix {{ing:icing-sugar}} with the lemon juice. Drizzle over."
+     "step_group": "Get ready",
+     "instruction": "Sift {{ing:icing-sugar}} into the other small bowl. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}} for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "how": "Use the electric whisk on medium. Scrape the sides down with the spatula halfway. By hand it takes about 8 minutes.",
+     "look_for": "Much paler, almost cream-coloured, light and soft like whipped cream. Still yellow and grainy: keep going.",
+     "technique": "cream-butter-sugar"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter of the egg, beat until it disappears, then add the next.",
+     "look_for": "Smooth and glossy. If it starts to look curdled or split, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the flour with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tip it in, then cut down through the middle and turn the mixture over, rotating the bowl. Gentle strokes keep the air in.",
+     "look_for": "No streaks of dry flour left. Stop as soon as it is mixed: overmixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the lemon zest and blueberries. About 1 minute.",
+     "about_min": 1,
+     "how": "Toss the berries in a spoonful of the batter first; it helps stop them all sinking. Fold gently so they do not burst."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Scrape the batter into the tin. Level the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the spatula to get it all out of the bowl. Push it out to the edges and smooth it flat."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 40 minutes, until a skewer comes out clean.",
+     "duration_min": 40,
+     "look_for": "Risen, golden and springs back when pressed. A skewer in the middle comes out clean (purple juice from a berry is fine). Wet batter: 5 more minutes."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The cake shrinks a little from the sides of the tin and is firm enough to lift."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Turn out onto the wire rack. Cool for 1 hour.",
+     "duration_min": 60,
+     "how": "Run a knife round the edge, turn the cake out, peel off the paper and turn it the right way up.",
+     "look_for": "Cool all the way through when you touch the base. Icing on a warm cake melts and slides off."
+    },
+    {
+     "step_group": "To finish",
+     "instruction": "Stir lemon juice into the icing sugar a teaspoon at a time. About 2 minutes.",
+     "about_min": 2,
+     "how": "You will use about 1½ tbsp of the juice. Stir well after each spoonful.",
+     "look_for": "Thick, smooth icing that runs slowly off the spoon. Stop adding juice as soon as it coats the back of the spoon; too runny and it soaks in rather than setting."
+    },
+    {
+     "step_group": "To finish",
+     "instruction": "Drizzle the icing over the cold cake. Leave 20 minutes to set.",
+     "duration_min": 20,
+     "how": "Zigzag it off a spoon from a height, letting some run down the sides.",
+     "look_for": "Icing set firm and no longer sticky to a light touch."
     }
    ]
   },
@@ -5578,12 +7041,29 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 80,
+   "equipment": [
+    "scales",
+    "a 20 cm round cake tin, at least 7 cm deep",
+    "baking paper and scissors",
+    "a large mixing bowl",
+    "an electric hand whisk (or a wooden spoon and some elbow)",
+    "a jug and a fork",
+    "a large metal spoon and a spatula",
+    "a skewer or thin knife",
+    "a wire rack",
+    "a vegetable peeler",
+    "a sharp knife and chopping board"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -5593,7 +7073,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -5603,7 +7084,8 @@
     {
      "ref": "apple-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored and diced (1 cm)"
     },
     {
      "ref": "cinnamon-ground",
@@ -5618,26 +7100,96 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the cake tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Draw round the tin on the paper, cut out the shape for the base, then a long strip for the sides. A dab of the soft butter on the tin holds the paper in place.",
+     "look_for": "Paper flat on the base and standing a little above the rim."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-caster}} until pale and fluffy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} into the large bowl. It must be soft. About 1 minute.",
+     "about_min": 1,
+     "how": "Soft means a finger leaves a dent without pushing hard. Hard from the fridge? Cut it into small cubes and leave it 30 minutes, or microwave in 5-second bursts.",
+     "look_for": "Soft and creamy, not melted or oily."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Eggs at room temperature mix in more smoothly. Fridge-cold? Stand them in warm water for 5 minutes first."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into a separate bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fold in diced {{ing:apple-medium}} and {{ing:cinnamon-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Peel, core and dice {{ing:apple-medium}} into 1 cm pieces. About 6 minutes.",
+     "about_min": 6,
+     "how": "Quarter each apple, cut out the core, peel, then slice and dice.",
+     "look_for": "Pieces about 1 cm, so they soften in the bake without sinking."
     },
     {
-     "instruction": "Bake 40 minutes, until a skewer comes out clean.",
-     "duration_min": 40
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}} for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "how": "Use the electric whisk on medium. Scrape the sides down with the spatula halfway. By hand it takes about 8 minutes.",
+     "look_for": "Much paler, almost cream-coloured, light and soft like whipped cream. Still yellow and grainy: keep going.",
+     "technique": "cream-butter-sugar"
     },
     {
-     "instruction": "Sprinkle with {{ing:sugar-demerara}} before baking."
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter of the egg, beat until it disappears, then add the next.",
+     "look_for": "Smooth and glossy. If it starts to look curdled or split, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the flour with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tip it in, then cut down through the middle and turn the mixture over, rotating the bowl. Gentle strokes keep the air in.",
+     "look_for": "No streaks of dry flour left. Stop as soon as it is mixed: overmixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the apple and {{ing:cinnamon-ground}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Same gentle folding as the flour, until the apple is spread through."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Scrape the batter into the tin. Level the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the spatula to get it all out of the bowl. Push it out to the edges and smooth it flat."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Scatter {{ing:sugar-demerara}} over the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Sprinkle evenly right to the edge. It bakes into a crunchy, sugary crust."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 40 minutes, until a skewer comes out clean.",
+     "duration_min": 40,
+     "look_for": "Risen, golden with a crunchy sugar top, springs back when pressed. A skewer in the middle comes out clean. The apple keeps it moist: it can need 5–10 more minutes."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The cake shrinks a little from the sides of the tin and is firm enough to lift."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Turn out onto the wire rack. Cool for at least 30 minutes.",
+     "duration_min": 30,
+     "how": "Run a knife round the edge, turn it out, peel off the paper and turn it sugar side up straight away.",
+     "look_for": "Warm, not hot, in the middle. Good warm with custard, or cold."
     }
    ]
   },
@@ -5651,12 +7203,31 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 110,
+   "wait_minutes": 1440,
+   "equipment": [
+    "scales",
+    "a 20 cm round cake tin, at least 7 cm deep",
+    "baking paper and scissors",
+    "a large mixing bowl",
+    "an electric hand whisk (or a wooden spoon and some elbow)",
+    "a jug and a fork",
+    "a large metal spoon and a spatula",
+    "a skewer or thin knife",
+    "a wire rack",
+    "a sharp knife and chopping board",
+    "a measuring spoon",
+    "foil"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -5666,7 +7237,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -5686,31 +7258,109 @@
     {
      "ref": "stem-ginger",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the cake tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Draw round the tin on the paper, cut out the shape for the base, then a long strip for the sides. A dab of the soft butter on the tin holds the paper in place.",
+     "look_for": "Paper flat on the base and standing a little above the rim."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-caster}} until pale and fluffy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} into the large bowl. It must be soft. About 1 minute.",
+     "about_min": 1,
+     "how": "Soft means a finger leaves a dent without pushing hard. Hard from the fridge? Cut it into small cubes and leave it 30 minutes, or microwave in 5-second bursts.",
+     "look_for": "Soft and creamy, not melted or oily."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Eggs at room temperature mix in more smoothly. Fridge-cold? Stand them in warm water for 5 minutes first."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into a separate bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fold in {{ing:ginger-ground}}, {{ing:golden-syrup}} and chopped {{ing:stem-ginger}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:stem-ginger}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Let the syrup drip off first. Slice thinly, then chop across.",
+     "look_for": "Pieces about the size of a grain of rice."
     },
     {
-     "instruction": "Bake 40 minutes, until a skewer comes out clean.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:golden-syrup}} into a cup. About 1 minute.",
+     "about_min": 1,
+     "how": "Dip the spoon in hot water first and the syrup slides off."
     },
     {
-     "instruction": "Wrap and leave a day; it turns stickier."
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}} for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "how": "Use the electric whisk on medium. Scrape the sides down with the spatula halfway. By hand it takes about 8 minutes.",
+     "look_for": "Much paler, almost cream-coloured, light and soft like whipped cream. Still yellow and grainy: keep going.",
+     "technique": "cream-butter-sugar"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter of the egg, beat until it disappears, then add the next.",
+     "look_for": "Smooth and glossy. If it starts to look curdled or split, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the flour with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tip it in, then cut down through the middle and turn the mixture over, rotating the bowl. Gentle strokes keep the air in.",
+     "look_for": "No streaks of dry flour left. Stop as soon as it is mixed: overmixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in {{ing:ginger-ground}}, the syrup and the stem ginger. About 1 minute.",
+     "about_min": 1,
+     "how": "Same gentle folding as the flour, until there are no ribbons of syrup."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Scrape the batter into the tin. Level the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the spatula to get it all out of the bowl. Push it out to the edges and smooth it flat."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 40 minutes, until a skewer comes out clean.",
+     "duration_min": 40,
+     "look_for": "Risen, dark golden and springs back when pressed. A skewer comes out clean. The syrup browns it fast: if dark at 30 minutes, cover loosely with foil."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The cake shrinks a little from the sides of the tin and is firm enough to lift."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Turn out onto the wire rack. Cool for 1 hour.",
+     "duration_min": 60,
+     "how": "Run a knife round the edge, turn the cake out, peel off the paper and turn it the right way up.",
+     "look_for": "Cool all the way through when you touch the base. Icing on a warm cake melts and slides off."
+    },
+    {
+     "step_group": "Keep",
+     "instruction": "Wrap in baking paper and foil. Keep for 24 hours before cutting.",
+     "duration_min": 1440,
+     "how": "Keep it somewhere cool, not the fridge. It can be eaten the same day, but it is better after a day.",
+     "look_for": "The top turns tacky and sticky and the crumb darker and more moist."
     }
    ]
   },
@@ -5724,12 +7374,28 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 120,
+   "equipment": [
+    "scales",
+    "a 20 cm round cake tin, at least 7 cm deep",
+    "baking paper and scissors",
+    "a large mixing bowl",
+    "an electric hand whisk (or a wooden spoon and some elbow)",
+    "a jug and a fork",
+    "a large metal spoon and a spatula",
+    "a skewer or thin knife",
+    "a wire rack",
+    "a sharp knife and chopping board"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -5739,7 +7405,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -5759,31 +7426,108 @@
     {
      "ref": "almonds",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the cake tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Draw round the tin on the paper, cut out the shape for the base, then a long strip for the sides. A dab of the soft butter on the tin holds the paper in place.",
+     "look_for": "Paper flat on the base and standing a little above the rim."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-caster}} until pale and fluffy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} into the large bowl. It must be soft. About 1 minute.",
+     "about_min": 1,
+     "how": "Soft means a finger leaves a dent without pushing hard. Hard from the fridge? Cut it into small cubes and leave it 30 minutes, or microwave in 5-second bursts.",
+     "look_for": "Soft and creamy, not melted or oily."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Eggs at room temperature mix in more smoothly. Fridge-cold? Stand them in warm water for 5 minutes first."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into a separate bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fold in {{ing:ground-almonds}}, then dot with {{ing:raspberries}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:almonds}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a lentil."
     },
     {
-     "instruction": "Bake 40 minutes, until a skewer comes out clean.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Check {{ing:raspberries}} over. Pick out any soft ones. About 1 minute.",
+     "about_min": 1,
+     "how": "No need to wash unless gritty. Frozen work too, straight from the freezer."
     },
     {
-     "instruction": "Scatter chopped {{ing:almonds}} before baking."
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}} for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "how": "Use the electric whisk on medium. Scrape the sides down with the spatula halfway. By hand it takes about 8 minutes.",
+     "look_for": "Much paler, almost cream-coloured, light and soft like whipped cream. Still yellow and grainy: keep going.",
+     "technique": "cream-butter-sugar"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter of the egg, beat until it disappears, then add the next.",
+     "look_for": "Smooth and glossy. If it starts to look curdled or split, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the flour with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tip it in, then cut down through the middle and turn the mixture over, rotating the bowl. Gentle strokes keep the air in.",
+     "look_for": "No streaks of dry flour left. Stop as soon as it is mixed: overmixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in {{ing:ground-almonds}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Same gentle folding as the flour. The batter will be thicker."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Scrape the batter into the tin. Level the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the spatula to get it all out of the bowl. Push it out to the edges and smooth it flat."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Dot the raspberries over. Scatter the almonds on top. About 1 minute.",
+     "about_min": 1,
+     "how": "Press the raspberries in lightly so they sit half in the batter."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 45 minutes, until a skewer comes out clean.",
+     "duration_min": 45,
+     "look_for": "Risen, golden, almonds toasted. A skewer in the cake (not a berry) comes out clean. Wet batter: 5 more minutes, foil over the top if it is browning.",
+     "note": "The berries add juice, so this needs about 5 minutes longer than the other cakes."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The cake shrinks a little from the sides of the tin and is firm enough to lift."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Turn out onto the wire rack. Cool for 1 hour.",
+     "duration_min": 60,
+     "how": "Run a knife round the edge, turn the cake out, peel off the paper and turn it the right way up.",
+     "look_for": "Cool in the middle. It is soft with fruit, so lift it with a plate rather than tipping it out."
     }
    ]
   },
@@ -5797,22 +7541,42 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 105,
+   "equipment": [
+    "scales",
+    "a 20 cm round cake tin, at least 7 cm deep",
+    "baking paper and scissors",
+    "a large mixing bowl",
+    "an electric hand whisk (or a wooden spoon and some elbow)",
+    "a jug and a fork",
+    "a large metal spoon and a spatula",
+    "a skewer or thin knife",
+    "a wire rack",
+    "a fine grater or zester",
+    "a lemon squeezer",
+    "a small pan"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, at room temperature"
     },
     {
      "ref": "sugar-caster",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "2 tbsp kept back for the syrup"
     },
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -5827,7 +7591,8 @@
     {
      "ref": "orange",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely zested, then juiced"
     },
     {
      "ref": "ground-almonds",
@@ -5837,26 +7602,98 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the cake tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Draw round the tin on the paper, cut out the shape for the base, then a long strip for the sides. A dab of the soft butter on the tin holds the paper in place.",
+     "look_for": "Paper flat on the base and standing a little above the rim."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-caster}} until pale and fluffy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} into the large bowl. It must be soft. About 1 minute.",
+     "about_min": 1,
+     "how": "Soft means a finger leaves a dent without pushing hard. Hard from the fridge? Cut it into small cubes and leave it 30 minutes, or microwave in 5-second bursts.",
+     "look_for": "Soft and creamy, not melted or oily."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Eggs at room temperature mix in more smoothly. Fridge-cold? Stand them in warm water for 5 minutes first."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into a separate bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fold in {{ing:polenta-dry}}, {{ing:ground-almonds}} and the zest of {{ing:orange}}."
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:orange}}. Juice them into the small pan. About 4 minutes.",
+     "about_min": 4,
+     "how": "Grate only the orange skin, not the white pith. Halve and squeeze, catching the pips.",
+     "look_for": "A pile of fine zest and about 150 ml juice."
     },
     {
-     "instruction": "Bake 40 minutes, until a skewer comes out clean.",
-     "duration_min": 40
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}}, keeping 2 tbsp back, for 4 minutes until pale.",
+     "about_min": 4,
+     "how": "Use the electric whisk on medium. Scrape the sides down with the spatula halfway. By hand it takes about 8 minutes.",
+     "look_for": "Much paler, almost cream-coloured, light and soft like whipped cream. Still yellow and grainy: keep going.",
+     "technique": "cream-butter-sugar"
     },
     {
-     "instruction": "Pour over the orange juice warmed with 2 tbsp sugar."
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter of the egg, beat until it disappears, then add the next.",
+     "look_for": "Smooth and glossy. If it starts to look curdled or split, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the flour with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tip it in, then cut down through the middle and turn the mixture over, rotating the bowl. Gentle strokes keep the air in.",
+     "look_for": "No streaks of dry flour left. Stop as soon as it is mixed: overmixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in {{ing:polenta-dry}}, {{ing:ground-almonds}} and the orange zest. About 1 minute.",
+     "about_min": 1,
+     "how": "Same gentle folding as the flour. The batter is thick and slightly gritty: that is the polenta."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Scrape the batter into the tin. Level the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the spatula to get it all out of the bowl. Push it out to the edges and smooth it flat."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 40 minutes, until a skewer comes out clean.",
+     "duration_min": 40,
+     "look_for": "Risen, deep golden and firm to touch. A skewer in the middle comes out clean. Wet batter: 5 more minutes."
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "On a low heat, warm the juice with the 2 tbsp sugar for 3 minutes.",
+     "duration_min": 3,
+     "while_waiting": true,
+     "how": "Do this near the end of the bake. Stir until the sugar has gone.",
+     "look_for": "Clear, warm syrup with no sugar grains. Do not let it boil hard."
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Prick the hot cake all over. Spoon the syrup over. About 3 minutes.",
+     "about_min": 3,
+     "how": "Leave it in the tin. Skewer holes 2 cm apart, then spoon the syrup over slowly so it all soaks in.",
+     "look_for": "All the syrup soaked in, the top glossy."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Cool to touch. It is a crumbly cake, so lift it out by the paper only once cold."
     }
    ]
   },
