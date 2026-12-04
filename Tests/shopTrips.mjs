@@ -168,6 +168,32 @@ check('sends just that, asking nicely', shared && /^Could you get these\?/.test(
   check('only known words are remembered', !SC.readChoices().wibble);
 }
 
+// ---- 4 Dec 2026: Hearth round — use-by, probably due ---------------------------
+{
+  const U = await imp('js/lib/useBy.js');
+  check('apples keep 10–14 days, bananas 2–5', JSON.stringify(U.keepsDays('Gala apples', 'food_fresh')) === '{"low":10,"high":14,"from":"food"}' && U.keepsDays('Bananas', 'food_fresh').high === 5);
+  check('fish keeps a day or two; frozen fish keeps by its kind', U.keepsDays('Salmon fillets', 'food_fresh').low === 1 && U.keepsDays('Fish fingers', 'food_frozen').from === 'kind' && U.keepsDays('Frozen peas', null) === null);
+  check('the use-by is the low end from the day bought', U.useByFor('Gala apples', 'food_fresh', '2026-12-04').iso === '2026-12-14');
+  check('keeps reads plainly', U.keepsWords({ low: 10, high: 14 }) === 'keeps about 10–14 days' && U.keepsWords({ low: 2, high: 2 }) === 'keeps about 2 days' && U.keepsWords({ low: 365, high: 365 }) === 'keeps for months');
+  const B = await imp('js/data/buyHistory.js');
+  B.resetBuysForTests();
+  for (const d of ['2026-10-01', '2026-10-15', '2026-10-29', '2026-11-12']) B.recordBuy('tp', 'Toilet roll', d);
+  B.recordBuy('tp', 'Toilet roll', '2026-11-12');
+  for (const d of ['2026-11-01', '2026-11-20']) B.recordBuy('bleach', 'Bleach', d);
+  check('a buy is noted once a day', B.readBuys().tp.days.length === 4);
+  const due = B.dueSoon(B.readBuys(), '2026-11-25');
+  check('bought every 2 weeks: due again near the fortnight', due.length === 1 && due[0].name === 'Toilet roll' && due[0].every === 14);
+  check('not yet due, not offered', B.dueSoon(B.readBuys(), '2026-11-15').length === 0);
+  check('on the list already, not offered', B.dueSoon(B.readBuys(), '2026-11-25', new Set(['tp'])).length === 0);
+  check('two buys are not enough to guess', !B.dueSoon(B.readBuys(), '2026-12-30').some((d) => d.food_id === 'bleach'));
+  check('how often reads plainly', B.everyWords(14) === 'every 2 weeks' && B.everyWords(7) === 'every week' && B.everyWords(5) === 'every 5 days');
+  B.resetBuysForTests();
+  const PC = await imp('js/views/planCook.js');
+  check('the ask reads plainly', PC.askWords('Dinner', '2026-12-04', '2026-12-04') === 'Can you cook dinner tonight? Here’s the recipe.' && /^Can you cook lunch on /.test(PC.askWords('Lunch', '2026-12-05', '2026-12-04')));
+  const txt = PC.recipeText({ message: 'Can you cook?', title: 'Sea bass', when: 'Friday', plan: { rows: [{ part: 'Sea bass', instruction: 'Bake it', minutes: 12 }] }, link: 'https://x' });
+  check('the message carries the steps and a link', /1\. Sea bass: Bake it \(12 min\)/.test(txt) && /Open it in Home: https:\/\/x/.test(txt));
+}
+
 if (typeof cleanup === 'function') cleanup();
 if (failures.length) {
   console.log(`FAIL — ${failures.length} of ${checks} checks`);

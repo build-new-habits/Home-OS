@@ -92,7 +92,7 @@ Status values are deliberately blunt:
 | 042_your_home | APPLIED | 1 Dec 2026 | run against "Home OS" (screenshot 10:53), then VERIFY (10:53): four PASS. Rooms and pets sync to the household |
 | 043_recipe_detail | APPLIED | 1 Dec 2026 | run against "Home OS", then VERIFY (screenshot 14:42): three PASS. Saved recipes now keep how, look_for, technique, about_min and ingredient prep |
 | 044_upkeep_pace | APPLIED | 1 Dec 2026 | run against "Home OS" (screenshot 22:28), then VERIFY (22:28): two PASS. Ranges like "Every 5–7 days" now sync to the household |
-| 045_event_shopping | NOT YET RUN | 4 Dec 2026 | written; until it runs, a list's shopping days stay on the phone that set them |
+| 045_event_shopping | APPLIED | 4 Dec 2026 | run against "Home OS", then VERIFY (screenshot 10:39): two PASS. Event lists' shopping days sync to the household |
 
 ## The honest caveat
 

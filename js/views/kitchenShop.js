@@ -1,4 +1,6 @@
-// js/views/kitchenShop.js — 4 Dec 2026 v19
+// js/views/kitchenShop.js — 4 Dec 2026 v20
+// v20 (Hearth): use-by estimated from what a food is when you put it away;
+// Probably due about now, from how often you buy things.
 // v19 (Graeme's sketch, 4 Dec 2026; Hearth): smart choice. A vague thing
 // (greens, potatoes) asks which kind: your usual ticked, the common kinds,
 // your own; tick more than one. Remembered; ••• Smart choices asks again.
@@ -85,7 +87,7 @@ import { setShopper, pullTrips, readTrips, liveTrips, setTrips, clearTrips, move
 import { shortDay, longDay, addDays, myUserId } from '../data/planLists.js';
 import { getHousehold, findSelf } from '../data/household.js';
 import { shopperWords } from '../data/claims.js';
-import { listItems, setStatus, clearAll, restoreItems, setFor, canSplit } from '../data/shopping.js';
+import { listItems, setStatus, clearAll, restoreItems, setFor, canSplit, addItem } from '../data/shopping.js';
 import { buildWeekIntoList } from '../data/planShopping.js';
 import { confirmDialog } from '../components/confirmDialog.js';
 import { shelfFor, loadShelfChoices } from '../data/foodShelves.js';
@@ -99,6 +101,8 @@ import { arrange, readSort, saveSort, SORTS } from '../lib/shopSections.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { vagueKey, optionsFor, pickedNames, readChoices, writeChoice } from '../lib/smartChoice.js';
 import { confirmChoice } from '../data/smartChoice.js';
+import { useByFor, keepsWords } from '../lib/useBy.js';
+import { recordBuy, readBuys, dueSoon, everyWords } from '../data/buyHistory.js';
 import { showHearthCard } from '../components/hearthCard.js';
 import { LISTS, listOf, readBuild, buildDue, runWeeklyBuild, listFavourites, addFavouriteToList } from '../data/favourites.js';
 
@@ -288,6 +292,11 @@ export function render(mountEl) {
   smartWrap.hidden = true;
   mountEl.appendChild(smartWrap);
   const leftAlone = new Set();
+  // v20: things you buy every so often, probably due again (Hearth).
+  const dueWrap = el('section', { class: 'smart-check shop-due', 'aria-labelledby': 'shop-due-h' });
+  dueWrap.hidden = true;
+  mountEl.appendChild(dueWrap);
+  const estimatedFor = new Set();
 
   const listWrap = el('div', { class: 'shop-groups' });
   mountEl.appendChild(listWrap);
@@ -658,6 +667,7 @@ export function render(mountEl) {
     allBtn.hidden = needed.length < 2;
 
     paintSmart(needed);
+    paintDue();
     listWrap.replaceChildren();
     if (needed.length === 0) {
       const empty = el('div', { class: 'shop-empty' });
@@ -710,6 +720,38 @@ export function render(mountEl) {
     cupboardList.replaceChildren(...have.map(haveRow));
 
     doneBtn.hidden = bought.length === 0;
+  }
+
+  // ---- v20: probably due about now -------------------------------------------
+  function paintDue() {
+    if (dueWrap.contains(document.activeElement)) return;
+    const onList = new Set(items.filter((i) => i.status === 'needed').map((i) => i.food_id));
+    const due = isHearth() ? dueSoon(readBuys(), todayIso(), onList).slice(0, 5) : [];
+    dueWrap.hidden = !due.length;
+    dueWrap.replaceChildren();
+    if (!due.length) return;
+    dueWrap.appendChild(el('h2', { id: 'shop-due-h', class: 'smart-check-h', text: 'Probably due about now' }));
+    const ul = el('ul', { class: 'shop-due-list' });
+    for (const d of due) {
+      const add = el('button', { type: 'button', class: 'btn btn-small', text: 'Add' });
+      add.setAttribute('aria-label', `Add ${d.name} to the list`);
+      add.addEventListener('click', async () => {
+        add.disabled = true;
+        const res = await addItem({ food_id: d.food_id, qty_needed: null, unit: 'item', source: 'usual' });
+        if (destroyed) return;
+        if (!res.ok) { add.disabled = false; showToast('That did not save. Try again.'); return; }
+        const msg = `${d.name} added.`;
+        showToast(msg); announce(msg);
+        await load();
+      });
+      ul.appendChild(el('li', { class: 'shop-due-line' }, [
+        el('span', { class: 'plan-home-name' }, [
+          el('span', { class: 'plan-home-meal', text: d.name }),
+          el('span', { class: 'plan-home-note', text: `You buy it ${everyWords(d.every)}` })
+        ]), add
+      ]));
+    }
+    dueWrap.appendChild(ul);
   }
 
   // ---- v19: smart choice ---------------------------------------------------
@@ -1061,12 +1103,21 @@ export function render(mountEl) {
       li.appendChild(fields);
       return li;
     }
-    if (!useBy.value && keeps) {
-      const est = new Date(Date.now() + keeps * 86400000)
-        .toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-      const hintId = `useby-hint-${line.id}`;
-      dateWrap.appendChild(el('span', { id: hintId, class: 'shop-putaway-hint', text: `Blank: about ${est}` }));
-      useBy.setAttribute('aria-describedby', hintId);
+    // v20 (Graeme, 4 Dec 2026; Hearth): the use-by is estimated from what
+    // the food is (apples keep 10–14 days, bananas 2–5) and filled in for
+    // you, once; change it if the pack says different. Free fills it in by hand.
+    if (!useBy.value && isHearth()) {
+      const est = useByFor(nameOf(line), line.foods && line.foods.category, todayIso());
+      if (est) {
+        useBy.value = est.iso;
+        const hintId = `useby-hint-${line.id}`;
+        dateWrap.appendChild(el('span', { id: hintId, class: 'shop-putaway-hint', text: `Estimated: ${nameOf(line).toLowerCase()} ${keepsWords(est)}. Change it if the pack says different.` }));
+        useBy.setAttribute('aria-describedby', hintId);
+        if (!estimatedFor.has(line.id)) {
+          estimatedFor.add(line.id);
+          putAway(line, { use_by: est.iso }).catch(() => null);
+        }
+      }
     }
     fields.append(kind, dateWrap, saved);
     li.appendChild(fields);
@@ -1142,6 +1193,7 @@ export function render(mountEl) {
 
     // Bought means it is in the cupboard (Phase 11). Never for a queued
     // write: stock for a purchase the server has not heard of yet.
+    if (next === 'bought' && before !== 'bought') recordBuy(line.food_id, nameOf(line), todayIso());
     if (next === 'bought' && before !== 'bought' && !result.queued) {
       const done = await restockFromPurchase(asBought(line), line.foods || {});
       if (destroyed) return;

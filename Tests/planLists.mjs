@@ -648,6 +648,26 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   await settle();
 }
 
+// ---- 4 Dec 2026: Free plans for one, Hearth for the household ------------------
+{
+  const MP = await imp('js/data/mealPlan.js');
+  const made = await (await imp('js/data/mealIdeas.js')).createIdea('Portions test');
+  const mealId = made.ok ? made.data.id : null;
+  if (mealId) {
+    hearth.setHearthForTests(false);
+    const free = await MP.addPlanEntry({ meal_id: mealId, day_of_week: 'mon', slot: 'dinner', week_start: '2026-12-07' });
+    check('Free: a planned meal is for one until you change it', free.ok && free.data.serves_override === 1);
+    const chosen = await MP.addPlanEntry({ meal_id: mealId, day_of_week: 'tue', slot: 'dinner', week_start: '2026-12-07', serves_override: 3 });
+    check('Free: a size you choose is kept', chosen.ok && chosen.data.serves_override === 3);
+    hearth.setHearthForTests(true);
+    const fam = await MP.addPlanEntry({ meal_id: mealId, day_of_week: 'wed', slot: 'dinner', week_start: '2026-12-07' });
+    check('Hearth: sized for the household', fam.ok && (fam.data.serves_override == null));
+    for (const e of [free, chosen, fam]) if (e.ok) await MP.removePlanEntry(e.data.id);
+  } else {
+    check('a meal to plan with exists in the test data', false);
+  }
+}
+
 // ---- 4 Dec 2026: a meal is a plate ------------------------------------------
 {
   const P = await imp('js/lib/plate.js');
