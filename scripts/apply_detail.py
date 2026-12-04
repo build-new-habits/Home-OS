@@ -1,4 +1,6 @@
-# scripts/apply_detail.py — 01 Dec 2026 v1
+# scripts/apply_detail.py — 04 Dec 2026 v2
+# v2: rebuilds the parts of recipes (scripts/build_parts.py) after applying,
+#     so a rewritten dish's sauce or mash is rewritten with it.
 # Merges full-detail rewrites (RECIPE_STEP_STYLE.md v2) into the library.
 #
 #   python3 scripts/apply_detail.py rewrites.json [more.json ...]
@@ -73,3 +75,7 @@ missing = set(patches) - seen
 if missing:
     sys.exit(f'Not found in the library: {sorted(missing)}')
 print(f'Applied {len(seen)} rewrites.')
+
+# v2: parts of recipes follow their dishes.
+import os, subprocess
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_parts.py')], check=True)

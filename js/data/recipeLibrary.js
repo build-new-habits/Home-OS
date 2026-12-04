@@ -1,4 +1,5 @@
-// js/data/recipeLibrary.js — 01 Dec 2026 v11
+// js/data/recipeLibrary.js — 04 Dec 2026 v12
+// v12: parts of recipes are found by search or asked for (filterRecipes parts).
 // v11: the full-detail standard — saved recipes keep how, look_for,
 //      technique, about_min and each ingredient's prep (migration 043), and
 //      their prep and cook minutes. Saves without them until 043 is applied.
@@ -203,11 +204,21 @@ export function methodsCached(recipe) {
 }
 
 /** Filters a recipe list. Every filter is optional and they combine. */
+// v12: parts of recipes (data/recipe_library/parts.json: a dish's sauce,
+// mash or pastry on its own) are found by searching, or asked for with
+// parts: 'only'. Browsing without a search leaves them out, so the library
+// still reads as dishes. parts: 'all' keeps everything.
+export function isPart(recipe) {
+  return Boolean(recipe && recipe.part_of);
+}
+
 export function filterRecipes(recipes = [], {
-  cuisine = '', budget_tier = '', default_slot = '', dietary = [], term = '', proteins = [], course = '', method = ''
+  cuisine = '', budget_tier = '', default_slot = '', dietary = [], term = '', proteins = [], course = '', method = '', parts = 'search'
 } = {}) {
   const q = normalise(term);
   return recipes.filter((r) => {
+    if (parts === 'only' && !isPart(r)) return false;
+    if (parts === 'search' && isPart(r) && q.length < 2) return false;
     if (cuisine && r.cuisine !== cuisine) return false;
     if (budget_tier && r.budget_tier !== budget_tier) return false;
     if (default_slot && r.default_slot !== default_slot) return false;

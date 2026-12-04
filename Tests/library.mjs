@@ -133,9 +133,36 @@ for (const file of files) {
     // to scroll back mid-cook.
     const tokenCount = (recipe.steps || [])
       .reduce((n, s) => n + [...String(s.instruction || '').matchAll(/\{\{ing:/g)].length, 0);
+    // 4 Dec 2026: a part of a recipe (data/recipe_library/parts.json,
+    // scripts/build_parts.py) keeps its dish's own words, which restated
+    // the amounts earlier in the dish. Its short ingredient list sits right
+    // above its steps, so it is exempt; the token check above still holds.
     check(`${id} restates quantities in its steps`,
-      recipe.ingredients.length < 3 || tokenCount >= 2,
+      Boolean(recipe.part_of) || recipe.ingredients.length < 3 || tokenCount >= 2,
       `${tokenCount} ingredient tokens across ${recipe.steps.length} steps`);
+  }
+}
+
+// 4 Dec 2026: parts of recipes point at a dish that is in the library, and
+// parts.json is what scripts/build_parts.py makes from it today.
+{
+  const partsPath = path.join(REPO, 'data', 'recipe_library', 'parts.json');
+  const before = await readFile(partsPath, 'utf8').catch(() => null);
+  if (before) {
+    const parts = JSON.parse(before).recipes || [];
+    check('parts of recipes exist', parts.length > 100, `${parts.length}`);
+    for (const p of parts) {
+      check(`parts.json:${p.slug} names the dish it came from`, Boolean(p.part_of && p.part_of.slug && p.part_of.name));
+      check(`parts.json:${p.slug} dish is in the library`, allSlugs.has(p.part_of && p.part_of.slug));
+      check(`parts.json:${p.slug} says what it is`, typeof p.part === 'string' && p.name.startsWith(p.part));
+    }
+    const { execFileSync } = await import('node:child_process');
+    try {
+      execFileSync('python3', [path.join(REPO, 'scripts', 'build_parts.py')], { cwd: REPO, stdio: 'pipe' });
+      check('parts.json is up to date with the library (run scripts/build_parts.py)', (await readFile(partsPath, 'utf8')) === before);
+    } catch (error) {
+      check('scripts/build_parts.py runs', false, String(error && error.message).slice(0, 200));
+    }
   }
 }
 

@@ -1,4 +1,5 @@
-// scripts/detail_queue.mjs — 01 Dec 2026 v2
+// scripts/detail_queue.mjs — 04 Dec 2026 v3
+// v3: skips parts.json (generated from the rest of the library).
 // v2: --from-end takes the batch from the BACK of the queue. Batches done
 //     in the chat use it, so they never pick the same recipes as a
 //     scheduled run, which always takes from the front.
@@ -24,7 +25,8 @@ const count = Number(args.find((a) => /^\d+$/.test(a))) || 20;
 
 const images = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'recipe_images.json'), 'utf8')).images || {};
 const all = new Map();
-const files = fs.readdirSync(LIB).filter((f) => f.endsWith('.json') && f !== 'index.json').sort();
+// v3: parts.json is made from the rest (scripts/build_parts.py), never rewritten itself.
+const files = fs.readdirSync(LIB).filter((f) => f.endsWith('.json') && f !== 'index.json' && f !== 'parts.json').sort();
 for (const file of files) {
   const doc = JSON.parse(fs.readFileSync(path.join(LIB, file), 'utf8'));
   for (const r of doc.recipes || []) if (!all.has(r.slug)) all.set(r.slug, { file, r });
