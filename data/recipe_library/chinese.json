@@ -122,37 +122,56 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 15,
+   "equipment": [
+    "a wok or your widest frying pan",
+    "a large saucepan",
+    "a colander",
+    "a sharp knife and chopping board",
+    "a peeler",
+    "a fine grater",
+    "a small cup",
+    "tongs"
+   ],
    "method_note": "Chop everything before the pan goes on. It cooks in six minutes.",
    "ingredients": [
     {
      "ref": "chicken-breast-skinless",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced across the grain (5 mm)"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into thin strips"
     },
     {
      "ref": "broccoli-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into thin matchsticks"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "soy-sauce",
@@ -177,50 +196,94 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:chicken-breast-skinless}} thinly.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:chicken-breast-skinless}} across the grain, about 5 mm thick.",
+     "about_min": 5,
+     "how": "Wash the board, knife and your hands afterwards."
     },
     {
-     "instruction": "Cut {{ing:pepper-bell}}, {{ing:carrot-medium}} and {{ing:broccoli-head}} into small pieces.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into thin strips.",
+     "about_min": 3
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and grate {{ing:ginger-fresh}}.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into small florets.",
+     "about_min": 3,
+     "look_for": "Florets about the size of a large grape, so they cook in 3 minutes."
     },
     {
-     "instruction": "Mix {{ing:soy-sauce}} and {{ing:honey}} in a cup.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Cut into thin matchsticks.",
+     "about_min": 3
     },
     {
-     "instruction": "Boil {{ing:egg-noodles-dry}} for the time on the packet.",
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:garlic-clove}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}} and finely grate it.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:soy-sauce}} and {{ing:honey}} in a small cup.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Line everything up by the hob in the order it goes in.",
+     "about_min": 1,
+     "note": "Once the wok is hot, everything happens in about 6 minutes. There is no time to chop then."
+    },
+    {
+     "step_group": "Noodles",
+     "instruction": "On a high heat, cook {{ing:egg-noodles-dry}} in boiling water for the packet time, about 4 minutes.",
      "duration_min": 4,
-     "step_group": "Noodles"
+     "look_for": "Soft but still springy when bitten.",
+     "technique": "cook-pasta"
     },
     {
-     "instruction": "Put a wide pan on a high heat with {{ing:vegetable-oil}}.",
-     "step_group": "Fry"
+     "step_group": "Noodles",
+     "instruction": "Drain the noodles in the colander.",
+     "about_min": 1,
+     "how": "Run them under the cold tap if they have to wait, so they do not stick together."
     },
     {
-     "instruction": "Fry the chicken 4 minutes, until white through.",
+     "step_group": "Fry",
+     "instruction": "On a high heat, warm {{ing:vegetable-oil}} in the wok for 1 minute, until shimmering.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and a strip of chicken sizzles hard when it goes in."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Stir-fry the chicken for 4 minutes, until white all through.",
      "duration_min": 4,
-     "step_group": "Fry"
+     "look_for": "Golden at the edges. 75C in the thickest piece, or cut one open: white all the way through with clear juices.",
+     "technique": "stir-fry"
     },
     {
-     "instruction": "Add the vegetables. Fry 3 minutes.",
-     "note": "They should still have a bite.",
+     "step_group": "Fry",
+     "instruction": "Add the vegetables. Stir-fry for 3 minutes.",
      "duration_min": 3,
-     "step_group": "Fry"
+     "look_for": "Bright colours, crisp-tender. Dull and floppy has gone too far.",
+     "note": "They should still have a bite."
     },
     {
-     "instruction": "Add the garlic and ginger. Stir 30 seconds.",
+     "step_group": "Fry",
+     "instruction": "Add the garlic and ginger. Stir for 30 seconds.",
      "duration_min": 1,
-     "step_group": "Fry"
+     "look_for": "A strong fresh smell. Browned garlic turns bitter."
     },
     {
-     "instruction": "Add the sauce and the drained noodles. Toss 1 minute.",
+     "step_group": "Fry",
+     "instruction": "Add the sauce and the noodles. Toss for 1 minute, until coated and hot.",
      "duration_min": 1,
-     "step_group": "Fry"
+     "how": "Use tongs to lift and turn the noodles through everything.",
+     "look_for": "Noodles glossy and evenly brown, steaming hot."
     }
    ],
    "swaps": [
@@ -354,12 +417,25 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "equipment": [
+    "a wok or large frying pan",
+    "a saucepan with a lid",
+    "a sieve",
+    "a sharp knife and chopping board",
+    "two bowls",
+    "a small jug",
+    "a wooden spoon"
+   ],
    "method_note": "Sweet, sour and gently hot. Cut everything before the pan goes on: it cooks fast.",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm chunks"
     },
     {
      "ref": "cornflour",
@@ -384,27 +460,32 @@
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and cut into thin matchsticks"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into 2 cm pieces"
     },
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm lengths"
     },
     {
      "ref": "peanuts",
@@ -419,38 +500,101 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     }
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in a sieve until the water runs clearer.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into 2 cm chunks.",
+     "about_min": 4
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Toss the chicken with {{ing:cornflour}} and 1 tablespoon of {{ing:soy-sauce}}.",
+     "about_min": 1,
+     "look_for": "A thin, even coating with no dry powder left."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Mix the rest of the soy with {{ing:rice-vinegar}}, {{ing:honey}} and 3 tablespoons of water.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:garlic-clove}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}}. Cut into thin matchsticks.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:chilli-fresh}}.",
+     "about_min": 1,
+     "how": "Take the seeds out for a milder dish. Wash your hands after."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 2 cm pieces.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:spring-onion}} into 3 cm lengths.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Line everything up by the hob in the order it goes in.",
+     "about_min": 1,
+     "note": "Sweet, sour and gently hot. Once the wok is hot, it cooks fast."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Cook the rice in a lidded pan for 12 minutes, following the packet.",
      "duration_min": 12,
+     "look_for": "Water gone, little steam holes on top, grains soft.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a high heat, warm {{ing:vegetable-oil}} in the wok for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and a piece of chicken sizzles hard.",
      "while_waiting": true
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks. Toss with {{ing:cornflour}} and 1 tablespoon of the soy."
+     "step_group": "Cook",
+     "instruction": "Stir-fry the chicken for 6 minutes, until golden and cooked through.",
+     "duration_min": 6,
+     "look_for": "Golden and crisp in places. 75C in the thickest piece, or cut one open: white all the way through with clear juices.",
+     "technique": "stir-fry"
     },
     {
-     "instruction": "Mix the rest of {{ing:soy-sauce}}, {{ing:rice-vinegar}} and {{ing:honey}} with 3 tablespoons of water."
+     "step_group": "Cook",
+     "instruction": "Add the garlic, ginger, chilli and pepper. Stir-fry for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Pepper bright and slightly softened, garlic fragrant but not brown."
     },
     {
-     "instruction": "Slice {{ing:garlic-clove}}, {{ing:ginger-fresh}}, {{ing:chilli-fresh}}, {{ing:pepper-bell}} and {{ing:spring-onion}}."
+     "step_group": "Cook",
+     "instruction": "Pour in the sauce. Bubble for 1 minute, until glossy.",
+     "duration_min": 1,
+     "look_for": "A shiny sauce clinging to the chicken. Too thick: add a splash of water."
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wok on a high heat. Fry the chicken 6 minutes.",
-     "duration_min": 6
-    },
-    {
-     "instruction": "Add garlic, ginger, chilli and pepper. Stir-fry 2 minutes.",
-     "duration_min": 2
-    },
-    {
-     "instruction": "Pour in the sauce. Bubble 1 minute, until glossy.",
-     "duration_min": 1
-    },
-    {
-     "instruction": "Stir in {{ing:peanuts}} and the spring onion. Serve with the rice."
+     "step_group": "To serve",
+     "instruction": "Stir in {{ing:peanuts}} and the spring onion. Serve with the rice.",
+     "about_min": 1
     }
    ],
    "swaps": [

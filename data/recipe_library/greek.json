@@ -87,22 +87,38 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 15,
+   "wait_minutes": 20,
+   "equipment": [
+    "a griddle pan or large frying pan",
+    "two bowls",
+    "a sharp knife and chopping board",
+    "a coarse grater",
+    "a garlic crusher or fine grater",
+    "tongs",
+    "a toaster"
+   ],
    "method_note": "Marinate in the morning if you can. Twenty minutes still helps.",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "dried-oregano",
@@ -122,12 +138,14 @@
     {
      "ref": "cucumber",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "coarsely grated and squeezed"
     },
     {
      "ref": "fresh-mint",
      "quantity": 5,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "pitta-bread",
@@ -137,57 +155,86 @@
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "red-onion",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks. Put in a bowl.",
-     "step_group": "Chicken"
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. Keep one clove's worth aside for the tzatziki.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add the juice of half of {{ing:lemon}}, 2 crushed garlic cloves and {{ing:dried-oregano}}.",
-     "step_group": "Chicken"
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. Put them in a bowl.",
+     "about_min": 4
     },
     {
-     "instruction": "Stir in {{ing:olive-oil}}. Leave for at least 20 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Add the juice of half of {{ing:lemon}}, the rest of the garlic and {{ing:dried-oregano}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Marinate",
+     "instruction": "Stir in {{ing:olive-oil}}. Cover and leave for at least 20 minutes.",
      "duration_min": 20,
-     "step_group": "Chicken"
+     "look_for": "Every piece coated and glossy.",
+     "note": "Marinate in the fridge if it is longer than 30 minutes."
     },
     {
-     "instruction": "Grate {{ing:cucumber}}. Squeeze out the water in your hands.",
      "step_group": "Tzatziki",
+     "instruction": "Coarsely grate {{ing:cucumber}}. Squeeze out the water in your hands, about 2 minutes.",
+     "about_min": 2,
+     "look_for": "A tight green ball that no longer drips.",
      "while_waiting": true
     },
     {
-     "instruction": "Mix the cucumber into {{ing:greek-yoghurt}} with the last garlic clove, crushed.",
-     "step_group": "Tzatziki"
+     "step_group": "Tzatziki",
+     "instruction": "Mix the cucumber and the saved garlic into {{ing:greek-yoghurt}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:fresh-mint}}. Stir it in.",
-     "step_group": "Tzatziki"
+     "step_group": "Tzatziki",
+     "instruction": "Finely chop {{ing:fresh-mint}}. Stir it in.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a griddle or frying pan on a high heat.",
-     "step_group": "Cook"
+     "step_group": "Tzatziki",
+     "instruction": "Thinly slice {{ing:tomato-medium}} and {{ing:red-onion}}.",
+     "about_min": 3,
+     "while_waiting": true
     },
     {
+     "step_group": "Cook",
+     "instruction": "On a high heat, heat the griddle pan for 3 minutes, until very hot.",
+     "duration_min": 3,
+     "look_for": "A drop of water skitters and vanishes at once."
+    },
+    {
+     "step_group": "Cook",
      "instruction": "Cook the chicken for 10 minutes, turning, until charred and cooked through.",
      "duration_min": 10,
-     "step_group": "Cook"
+     "how": "Shake off the extra marinade. Leave each side for 2 minutes before turning so it chars.",
+     "look_for": "Dark char lines and no pink. 75C in the thickest piece, or cut one open: white all the way through with clear juices."
     },
     {
-     "instruction": "Warm {{ing:pitta-bread}} in a toaster. Slice {{ing:tomato-medium}} and {{ing:red-onion}}.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Warm {{ing:pitta-bread}} in the toaster for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Puffed and soft. Split each one open along one side."
     },
     {
+     "step_group": "To serve",
      "instruction": "Fill each pitta with chicken, salad and tzatziki.",
-     "step_group": "To serve"
+     "about_min": 2
     }
    ],
    "swaps": [

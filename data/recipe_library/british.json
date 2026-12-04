@@ -320,17 +320,31 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 55,
+   "equipment": [
+    "an ovenproof dish (about 1.5 litres)",
+    "a wide pan",
+    "a sharp knife and chopping board",
+    "a colander",
+    "a measuring jug",
+    "a wooden spoon",
+    "a whisk"
+   ],
    "method_note": "The filling should be thick before the pastry goes on.",
    "ingredients": [
     {
      "ref": "chicken-breast-skinless",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2-3 cm pieces"
     },
     {
      "ref": "leek",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced into 1 cm rounds and rinsed"
     },
     {
      "ref": "butter-block",
@@ -360,52 +374,73 @@
    ],
    "steps": [
     {
+     "step_group": "Get ready",
      "instruction": "Heat the oven to 200C.",
-     "step_group": "Prep"
+     "about_min": 1
     },
     {
-     "instruction": "Slice {{ing:leek}} into rounds. Rinse them.",
-     "note": "Grit hides between the layers.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:leek}} into 1 cm rounds. Rinse them well in a colander.",
+     "about_min": 4,
+     "note": "Grit hides between the layers. Separate the rings under the tap."
     },
     {
-     "instruction": "Cut {{ing:chicken-breast-skinless}} into bite-sized pieces.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-breast-skinless}} into bite-sized pieces, about 2-3 cm.",
+     "about_min": 4,
+     "how": "Wash the board, knife and your hands afterwards, before touching anything else."
     },
     {
-     "instruction": "Melt {{ing:butter-block}} in a wide pan on a medium heat.",
-     "step_group": "Filling"
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:milk-whole}} and {{ing:stock-chicken}} into a jug.",
+     "about_min": 1
     },
     {
-     "instruction": "Add the leeks. Cook 8 minutes, until soft.",
+     "step_group": "The filling",
+     "instruction": "On a medium heat, melt {{ing:butter-block}} in the wide pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Melted and foaming gently, not browning."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Add the leeks. Cook for 8 minutes, stirring now and then, until soft.",
      "duration_min": 8,
-     "step_group": "Filling"
+     "look_for": "Soft, bright and collapsed. Brown edges mean the heat is too high.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add the chicken. Cook 6 minutes, until white all over.",
+     "step_group": "The filling",
+     "instruction": "Add the chicken. Cook for 6 minutes, until white all over.",
      "duration_min": 6,
-     "step_group": "Filling"
+     "look_for": "No pink left on the outside. It finishes cooking in the oven."
     },
     {
-     "instruction": "Stir in {{ing:flour-plain}}. Cook 2 minutes.",
-     "note": "It should look like wet sand.",
+     "step_group": "The filling",
+     "instruction": "Stir in {{ing:flour-plain}}. Cook for 2 minutes, stirring.",
      "duration_min": 2,
-     "step_group": "Filling"
+     "look_for": "It coats everything and looks like wet sand. It should smell biscuity, not raw.",
+     "technique": "roux"
     },
     {
-     "instruction": "Add {{ing:milk-whole}} and {{ing:stock-chicken}} slowly, stirring.",
-     "note": "Slowly is what stops lumps.",
-     "step_group": "Filling"
+     "step_group": "The filling",
+     "instruction": "Pour in the milk and stock a splash at a time, stirring, for about 3 minutes.",
+     "duration_min": 3,
+     "how": "Add a little, stir until smooth, then add more. Slowly is what stops lumps. If lumps appear, use the whisk.",
+     "look_for": "A smooth, creamy sauce with no lumps."
     },
     {
-     "instruction": "Add {{ing:mustard-dijon}}. Simmer 8 minutes, until thick.",
+     "step_group": "The filling",
+     "instruction": "Stir in {{ing:mustard-dijon}}. Simmer on a low heat for 8 minutes, until thick.",
      "duration_min": 8,
-     "step_group": "Filling"
+     "look_for": "Thick enough to coat the back of a spoon. A line drawn through it stays. Too thick: add a splash of water.",
+     "note": "The filling should be thick before it goes in the oven.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Tip into an oven dish. Bake 25 minutes.",
+     "step_group": "Bake",
+     "instruction": "Tip into the dish. Bake at 200C for 25 minutes.",
      "duration_min": 25,
-     "step_group": "Bake"
+     "look_for": "Bubbling at the edges and golden on top. 75C in the thickest piece, or cut one open: white all the way through with clear juices."
     }
    ],
    "swaps": [

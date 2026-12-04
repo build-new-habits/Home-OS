@@ -14,6 +14,18 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 65,
+   "equipment": [
+    "a large, heavy pan with a lid",
+    "a saucepan with a lid",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a tin opener",
+    "a small cup",
+    "a wooden spoon"
+   ],
    "method_note": "Better the next day. Make double if you have the pan.",
    "ingredients": [
     {
@@ -24,7 +36,8 @@
     {
      "ref": "kidney-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -34,17 +47,20 @@
     {
      "ref": "onion-large",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and diced (1 cm)"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "chilli-powder",
@@ -59,7 +75,8 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "vegetable-oil",
@@ -69,47 +86,92 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-large}} and {{ing:pepper-bell}}.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-large}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a large pan on a medium heat with {{ing:vegetable-oil}}.",
-     "step_group": "Chilli"
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 1 cm dice.",
+     "about_min": 3
     },
     {
-     "instruction": "Cook the onion and pepper 8 minutes.",
-     "duration_min": 8,
-     "step_group": "Chilli"
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:garlic-clove}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it. Cook 1 minute.",
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:chilli-powder}} and {{ing:cumin-ground}} into a small cup.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:kidney-beans-tinned}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in a sieve until the water runs clearer.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The chilli",
+     "instruction": "On a medium heat, warm {{ing:vegetable-oil}} in the large pan for 1 minute.",
      "duration_min": 1,
-     "step_group": "Chilli"
+     "look_for": "The oil shimmers and moves like water."
     },
     {
-     "instruction": "Add {{ing:beef-mince-20-fat}}. Break it up. Cook 8 minutes.",
+     "step_group": "The chilli",
+     "instruction": "Cook the onion and pepper for 8 minutes, until soft.",
      "duration_min": 8,
-     "step_group": "Chilli"
+     "look_for": "Onion see-through and soft, pepper floppy. Dark brown means the heat is too high.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add {{ing:chilli-powder}} and {{ing:cumin-ground}}. Stir 30 seconds.",
+     "step_group": "The chilli",
+     "instruction": "Add the garlic. Cook for 1 minute.",
      "duration_min": 1,
-     "step_group": "Chilli"
+     "look_for": "Smelling fresh and sharp, not browned."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}. Simmer 30 minutes.",
+     "step_group": "The chilli",
+     "instruction": "Turn the heat to medium-high. Add {{ing:beef-mince-20-fat}}. Cook for 8 minutes, breaking it up.",
+     "duration_min": 8,
+     "how": "Spread it out and leave it a minute between stirs so it browns rather than steams.",
+     "look_for": "No pink left and brown, crispy bits here and there.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "The chilli",
+     "instruction": "Stir in the spices for 30 seconds.",
+     "duration_min": 1,
+     "look_for": "A warm, toasty smell. Burnt means the heat is too high.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The chilli",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}}. Cover and simmer on a low heat for 30 minutes.",
      "duration_min": 30,
-     "step_group": "Chilli"
+     "how": "Stir every 10 minutes. Add a splash of water if it starts to catch.",
+     "look_for": "Thick and rich, the fat glistening on top.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Drain {{ing:kidney-beans-tinned}} and add them. Cook 10 minutes.",
+     "step_group": "The chilli",
+     "instruction": "Stir in the beans. Cook uncovered for 10 minutes.",
      "duration_min": 10,
-     "step_group": "Chilli"
+     "look_for": "Beans hot through and the sauce thick enough to sit on a spoon.",
+     "note": "Better the next day. Make double if you have the pan."
     },
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} in 600 ml water, covered, 12 minutes.",
-     "duration_min": 12,
      "step_group": "Rice",
+     "instruction": "Cook the rice in 600 ml water, covered, for 12 minutes.",
+     "duration_min": 12,
+     "how": "Bring to the boil, then turn to the lowest heat with the lid on.",
+     "look_for": "Water gone, little steam holes on top, grains soft.",
+     "technique": "cook-rice",
      "while_waiting": true
     }
    ],
@@ -258,22 +320,36 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 15,
+   "equipment": [
+    "a large frying pan",
+    "a second frying pan for the tortillas",
+    "a sharp knife and chopping board",
+    "a bowl",
+    "tongs",
+    "a clean tea towel"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "chicken-breast-skinless",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into thin strips"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into strips"
     },
     {
      "ref": "onion-large",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and thinly sliced"
     },
     {
      "ref": "tortilla-wrap",
@@ -293,7 +369,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "vegetable-oil",
@@ -303,39 +380,67 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:chicken-breast-skinless}} into strips.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:chicken-breast-skinless}} into thin strips, about 1 cm wide.",
+     "about_min": 5,
+     "how": "Wash the board, knife and your hands afterwards."
     },
     {
-     "instruction": "Slice {{ing:pepper-bell}} and {{ing:onion-large}}.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into strips.",
+     "about_min": 3
     },
     {
-     "instruction": "Toss the chicken with {{ing:paprika}} and {{ing:cumin-ground}}.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:onion-large}}. Halve it and slice thinly.",
+     "about_min": 3
     },
     {
-     "instruction": "Put a wide pan on a high heat with {{ing:vegetable-oil}}.",
-     "step_group": "Cook"
+     "step_group": "Get ready",
+     "instruction": "Toss the chicken with {{ing:paprika}} and {{ing:cumin-ground}} in a bowl.",
+     "about_min": 2,
+     "look_for": "Every strip evenly coated in red-brown spice."
     },
     {
-     "instruction": "Fry the chicken 6 minutes, until white through and browned.",
-     "duration_min": 6,
-     "step_group": "Cook"
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Add the peppers and onion. Fry 5 minutes.",
-     "duration_min": 5,
-     "step_group": "Cook"
-    },
-    {
-     "instruction": "Squeeze {{ing:lime}} over.",
-     "step_group": "Cook"
-    },
-    {
-     "instruction": "Warm {{ing:tortilla-wrap}} in a dry pan for 20 seconds each.",
+     "step_group": "Cook",
+     "instruction": "On a high heat, warm {{ing:vegetable-oil}} in the large frying pan for 1 minute.",
      "duration_min": 1,
-     "step_group": "To serve"
+     "look_for": "The oil shimmers and moves like water."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Fry the chicken for 6 minutes, turning, until browned and cooked through.",
+     "duration_min": 6,
+     "how": "Spread it out in one layer and let it sit for a minute between turns so it colours.",
+     "look_for": "Browned edges. 75C in the thickest piece, or cut one open: white all the way through with clear juices."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add the peppers and onion. Fry for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Softened with charred edges, still with some bite."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Squeeze the lime over. Toss for a few seconds.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "On a medium heat, warm {{ing:tortilla-wrap}} in the dry pan, 20 seconds a side.",
+     "duration_min": 3,
+     "how": "All eight take about 3 minutes. Stack them in a folded tea towel to keep warm and soft.",
+     "look_for": "Soft and warm with a few light brown spots. Crisp means too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fill the tortillas with the chicken and vegetables.",
+     "about_min": 2
     }
    ],
    "swaps": [

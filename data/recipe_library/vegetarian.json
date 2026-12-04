@@ -115,12 +115,23 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep pan",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "coconut-milk-tinned",
@@ -130,17 +141,20 @@
     {
      "ref": "spinach",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "curry-powder",
@@ -160,32 +174,64 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a pan on a medium heat with {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:garlic-clove}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook the onion 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:chickpeas-tinned}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it with {{ing:curry-powder}}.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}} and {{ing:coconut-milk-tinned}}.",
+     "about_min": 1,
+     "how": "Stir the coconut milk in its tin if it has separated."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:coconut-milk-tinned}}."
+     "step_group": "The curry",
+     "instruction": "On a medium heat, warm {{ing:vegetable-oil}} in the pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water."
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}} and add them."
+     "step_group": "The curry",
+     "instruction": "Cook the onion for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "look_for": "Soft, see-through and golden at the edges. Dark brown means the heat is too high.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Simmer 20 minutes.",
-     "duration_min": 20
+     "step_group": "The curry",
+     "instruction": "Add the garlic and {{ing:curry-powder}}. Stir for 1 minute.",
+     "duration_min": 1,
+     "look_for": "A warm, toasty smell. Burnt means the heat is too high.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Stir in {{ing:spinach}} until it wilts.",
-     "duration_min": 3
+     "step_group": "The curry",
+     "instruction": "Pour in the tomatoes and coconut milk. Add the chickpeas.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The curry",
+     "instruction": "Simmer on a low heat for 20 minutes, stirring now and then.",
+     "duration_min": 20,
+     "look_for": "Thick and creamy, a little oil at the edges. Catching on the bottom: add a splash of water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The curry",
+     "instruction": "Stir in {{ing:spinach}} for 3 minutes, until wilted.",
+     "duration_min": 3,
+     "look_for": "Dark green and collapsed into the sauce."
     }
    ],
    "swaps": [

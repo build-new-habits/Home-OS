@@ -17,12 +17,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 35,
+   "equipment": [
+    "a medium saucepan",
+    "a saucepan with a lid",
+    "a frying pan",
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a wooden spoon"
+   ],
    "method_note": "Creamier and milder than a north Indian dhal. Good for children.",
    "ingredients": [
     {
      "ref": "lentils-red-dry",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "coconut-milk-tinned",
@@ -32,17 +45,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "turmeric-ground",
@@ -57,7 +73,8 @@
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "vegetable-oil",
@@ -72,42 +89,96 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     }
    ],
    "steps": [
     {
-     "instruction": "Rinse {{ing:lentils-red-dry}}. Put in a pan with 600 ml water and {{ing:turmeric-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:lentils-red-dry}} in a sieve until the water runs clearer.",
+     "about_min": 2
     },
     {
-     "instruction": "Simmer (small bubbles) 15 minutes, until soft.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} the same way.",
+     "about_min": 2
     },
     {
-     "instruction": "Stir in {{ing:coconut-milk-tinned}}. Simmer 5 minutes more.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:onion-medium}}.",
+     "about_min": 3
     },
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}.",
+     "about_min": 1,
+     "technique": "crush-garlic"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}} and finely grate it.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:chilli-fresh}}.",
+     "about_min": 1,
+     "how": "Take the seeds out for a milder dhal. Wash your hands after."
+    },
+    {
+     "step_group": "The dhal",
+     "instruction": "Put the lentils in the medium saucepan with 600 ml water and {{ing:turmeric-ground}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The dhal",
+     "instruction": "On a medium heat, bring to the boil, then simmer on low for 15 minutes.",
+     "duration_min": 15,
+     "how": "Skim off any foam. Stir now and then so the lentils do not stick.",
+     "look_for": "Lentils collapsed and soft, thick like porridge.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The dhal",
+     "instruction": "Stir in {{ing:coconut-milk-tinned}}. Simmer for 5 minutes more.",
+     "duration_min": 5,
+     "look_for": "Creamy and pale yellow. Too thick: add a splash of water."
+    },
+    {
+     "step_group": "The dhal",
+     "instruction": "Cook the rice in a lidded pan for 12 minutes, following the packet.",
      "duration_min": 12,
+     "look_for": "Water gone, little steam holes on top, grains soft.",
+     "technique": "cook-rice",
      "while_waiting": true
     },
     {
-     "instruction": "Slice {{ing:onion-medium}}. Crush {{ing:garlic-clove}}. Grate {{ing:ginger-fresh}}. Slice {{ing:chilli-fresh}}."
+     "step_group": "The topping",
+     "instruction": "On a medium heat, fry the onion, garlic, ginger and chilli in {{ing:vegetable-oil}} for 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Onion golden and soft, smelling sweet. Dark brown means the heat is too high.",
+     "technique": "sweat-onions",
+     "while_waiting": true
     },
     {
-     "instruction": "Fry them in {{ing:vegetable-oil}} 8 minutes, until the onion is golden.",
-     "duration_min": 8
+     "step_group": "The topping",
+     "instruction": "Stir in {{ing:curry-powder}}. Cook for 1 minute.",
+     "duration_min": 1,
+     "look_for": "A warm, toasty smell.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Stir in {{ing:curry-powder}}. Cook 1 minute.",
-     "duration_min": 1
+     "step_group": "To serve",
+     "instruction": "Tip the onion mix into the dhal. Stir in {{ing:spinach}} for 2 minutes, until wilted.",
+     "duration_min": 2,
+     "look_for": "Spinach dark green and collapsed."
     },
     {
-     "instruction": "Tip the onion mix into the dhal. Stir in {{ing:spinach}} until wilted."
-    },
-    {
-     "instruction": "Serve with the rice."
+     "step_group": "To serve",
+     "instruction": "Serve the dhal with the rice.",
+     "about_min": 1
     }
    ],
    "swaps": [

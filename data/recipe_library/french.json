@@ -306,12 +306,23 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 3,
+   "equipment": [
+    "a small non-stick frying pan (about 20 cm)",
+    "a bowl and a fork",
+    "a grater",
+    "a silicone spatula",
+    "a warm plate"
+   ],
    "method_note": "Two minutes, start to finish. Have the plate ready.",
    "ingredients": [
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten with the salt"
     },
     {
      "ref": "butter-block",
@@ -321,7 +332,8 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     },
     {
      "ref": "salt",
@@ -331,27 +343,48 @@
    ],
    "steps": [
     {
-     "instruction": "Beat {{ing:egg-medium}} with {{ing:salt}} until no streaks are left."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. Put the plate by the hob.",
+     "about_min": 1,
+     "note": "Once the eggs are in the pan there is no time for anything else."
     },
     {
-     "instruction": "Melt {{ing:butter-block}} in a small pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} with {{ing:salt}} for about 1 minute, until no streaks are left.",
+     "about_min": 1,
+     "how": "Use a fork and lift as you beat, so the whites break up.",
+     "look_for": "An even yellow with a few small bubbles. No clear strings of white."
     },
     {
-     "instruction": "Pour the eggs in. Leave 20 seconds.",
-     "duration_min": 1
+     "step_group": "Cook",
+     "instruction": "On a medium heat, melt {{ing:butter-block}} in the small pan for 1 minute, until foaming.",
+     "duration_min": 1,
+     "look_for": "Foaming, with the foam starting to settle. Brown flecks mean it is too hot: lift the pan off for a moment."
     },
     {
-     "instruction": "Push the set edges into the middle. Tilt to fill the gaps."
+     "step_group": "Cook",
+     "instruction": "Pour in the eggs. Leave them untouched for 20 seconds.",
+     "duration_min": 1,
+     "look_for": "The edges turn pale and set while the middle is still runny."
     },
     {
-     "instruction": "Cook 1 minute more, until the top is barely wet.",
-     "duration_min": 1
+     "step_group": "Cook",
+     "instruction": "Push the set edges into the middle, tilting the pan, for about 1 minute.",
+     "duration_min": 1,
+     "how": "Draw the spatula from the edge to the middle, then tilt so the runny egg fills the gap. Go round the pan.",
+     "look_for": "Soft folds with the top still slightly wet and shiny. Dry and firm means it has gone too far."
     },
     {
-     "instruction": "Grate {{ing:cheddar-cheese}} over one half."
+     "step_group": "Cook",
+     "instruction": "Scatter the cheese over one half. Cook for 30 seconds more.",
+     "duration_min": 1,
+     "look_for": "The cheese starting to melt and the underside pale gold, not brown."
     },
     {
-     "instruction": "Fold it over and slide onto the plate."
+     "step_group": "Cook",
+     "instruction": "Fold the bare half over the cheese. Slide the omelette onto the plate.",
+     "about_min": 1,
+     "how": "Tip the pan towards the plate and use the spatula to flip the bare half over as it slides."
     }
    ],
    "swaps": [
