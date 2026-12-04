@@ -416,6 +416,22 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 20,
+   "equipment": [
+    "a fine grater",
+    "a garlic crusher",
+    "a sharp knife and chopping board",
+    "a large mixing bowl",
+    "a tray or large plate",
+    "a heatproof bowl and a plate to cover it",
+    "a kettle",
+    "a large frying pan",
+    "tongs",
+    "a fork",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "Wet hands stop the mince sticking as you roll.",
    "ingredients": [
     {
@@ -426,17 +442,20 @@
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely grated"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves finely chopped"
     },
     {
      "ref": "dried-oregano",
@@ -461,7 +480,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "couscous-dry",
@@ -471,36 +491,67 @@
     {
      "ref": "stock-vegetable",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made with boiling water"
     }
    ],
    "steps": [
     {
-     "instruction": "Grate {{ing:red-onion}}. Crush {{ing:garlic-clove}}. Chop {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:red-onion}}. Crush {{ing:garlic-clove}}. Finely chop the leaves of {{ing:fresh-mint}}.",
+     "about_min": 5
     },
     {
-     "instruction": "Mix with {{ing:lamb-mince}}, {{ing:breadcrumbs-dried}}, {{ing:egg-medium}} and {{ing:dried-oregano}}."
+     "step_group": "Get ready",
+     "instruction": "In the large bowl, mix them with {{ing:lamb-mince}}, {{ing:breadcrumbs-dried}}, {{ing:egg-medium}}, {{ing:dried-oregano}} and a pinch of salt.",
+     "about_min": 3,
+     "look_for": "Evenly mixed and a little sticky, with no streaks of egg."
     },
     {
-     "instruction": "Roll into 20 balls, each about the size of a walnut."
+     "step_group": "Get ready",
+     "instruction": "With wet hands, roll into 20 balls, each about the size of a walnut. Lay on the tray.",
+     "about_min": 10,
+     "look_for": "Smooth, round balls with no cracks, all a similar size so they cook evenly."
     },
     {
-     "instruction": "Heat {{ing:olive-oil}} in a frying pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:couscous-dry}} in the heatproof bowl. Cut {{ing:lemon}} into wedges.",
+     "about_min": 2
     },
     {
+     "step_group": "Get ready",
+     "instruction": "Boil the kettle. Make up {{ing:stock-vegetable}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Meatballs",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the frying pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "Meatballs",
      "instruction": "Fry the meatballs for 12 minutes, turning, until brown and cooked through.",
-     "duration_min": 12
+     "duration_min": 12,
+     "how": "Leave space round each one; cook in two batches if needed. Roll them with tongs every 2 or 3 minutes.",
+     "look_for": "Brown all over and firm. Cut one open: no pink and clear juices, or 70C on a thermometer."
     },
     {
-     "instruction": "Put {{ing:couscous-dry}} in a bowl. Pour over {{ing:stock-vegetable}}, boiling.",
+     "step_group": "Couscous",
+     "instruction": "Pour the hot stock over the couscous. Cover and leave for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Stock all soaked up and the grains plump.",
      "while_waiting": true
     },
     {
-     "instruction": "Cover. Leave 5 minutes, until the stock is absorbed. Fluff with a fork.",
-     "duration_min": 5
+     "step_group": "To serve",
+     "instruction": "Fluff the couscous with a fork. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Serve the meatballs on the couscous with wedges of {{ing:lemon}}."
+     "step_group": "To serve",
+     "instruction": "Serve the meatballs on the couscous with the lemon wedges.",
+     "about_min": 1
     }
    ],
    "swaps": [

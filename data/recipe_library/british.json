@@ -756,17 +756,29 @@
    "default_slot": "lunch",
    "default_serves": 2,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 62,
+   "equipment": [
+    "a fork",
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "a grater",
+    "oven gloves"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "potato-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed and dried"
     },
     {
      "ref": "tuna-tinned-in-spring-water",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "mayonnaise",
@@ -776,38 +788,61 @@
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "cheddar-cheese",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C.",
+     "about_min": 1
     },
     {
-     "instruction": "Prick {{ing:potato-large}} all over with a fork.",
-     "note": "Steam needs somewhere to go."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:potato-large}}, dry well and prick all over with a fork.",
+     "about_min": 2,
+     "note": "Steam needs somewhere to go, or the skin can split."
     },
     {
-     "instruction": "Bake 60 minutes, until the skin is crisp and a knife slides in.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Drain {{ing:tuna-tinned-in-spring-water}} and mix with {{ing:mayonnaise}}.",
-     "while_waiting": true
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tuna-tinned-in-spring-water}}. In the bowl, mix with {{ing:mayonnaise}} and the spring onion.",
+     "about_min": 2,
+     "look_for": "Flaked tuna bound together but not swimming in mayonnaise.",
+     "note": "Keep it in the fridge until the potatoes are ready."
     },
     {
-     "instruction": "Slice {{ing:spring-onion}} and stir it in."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Split the potatoes. Spoon the tuna in."
+     "step_group": "Potatoes",
+     "instruction": "Put the potatoes on the oven shelf. Bake at 200C for 60 minutes.",
+     "duration_min": 60,
+     "look_for": "Skin crisp and crackly, and a knife slides into the middle with no resistance. Still firm in the centre needs 10 more minutes."
     },
     {
-     "instruction": "Grate {{ing:cheddar-cheese}} over."
+     "step_group": "To serve",
+     "instruction": "Cut a cross in each potato. Squeeze the sides to open it.",
+     "about_min": 1,
+     "how": "Hold the potato in a cloth: it is very hot."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the tuna in. Top with the cheese.",
+     "about_min": 1
     }
    ],
    "swaps": [

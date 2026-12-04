@@ -478,12 +478,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "equipment": [
+    "a sieve",
+    "a medium saucepan with a lid",
+    "a sharp knife and chopping board",
+    "a serving bowl and a small bowl",
+    "a large non-stick frying pan",
+    "a fish slice"
+   ],
    "method_note": "The salsa cools the spice. Make it first so the flavours mix.",
    "ingredients": [
     {
      "ref": "salmon-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "paprika",
@@ -513,7 +525,8 @@
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "one juiced, one cut into wedges"
     },
     {
      "ref": "olive-oil",
@@ -523,59 +536,100 @@
     {
      "ref": "mango",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and diced (1 cm)"
     },
     {
      "ref": "red-onion",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely diced"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     }
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in the sieve until the water runs clearer.",
+     "about_min": 2,
+     "how": "Swirl the rice under the cold tap with your fingers. Rinsing washes off loose starch so the grains stay separate.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:mango}}. Cut the flesh off the stone into 1 cm dice.",
+     "about_min": 5,
+     "how": "Slice down either side of the flat stone, then trim the skin off each cheek and dice. Cut round the stone for the rest."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely dice {{ing:red-onion}}. Chop {{ing:fresh-coriander}}.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "In the serving bowl, mix the mango, onion and coriander with the juice of one of {{ing:lime}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut the second lime into wedges.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, mix {{ing:paprika}}, {{ing:dried-thyme}}, {{ing:cinnamon-ground}}, {{ing:chilli-powder}} and {{ing:sugar-soft-brown}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:salmon-fillet}} dry. Rub with {{ing:olive-oil}}, then the spice mix on the flesh side.",
+     "about_min": 3,
+     "look_for": "An even, rust-red coat over the top and sides."
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Bring the rice and 600 ml water to the boil, then cover. Cook on a low heat for 12 minutes.",
      "duration_min": 12,
+     "how": "Use the medium pan on a high heat. Once it boils, turn to the lowest heat, put the lid on and leave it alone.",
+     "look_for": "Water all gone, small holes across the surface, grains tender. A scorched smell means the heat was too high.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Salmon",
+     "instruction": "On a medium-high heat, fry the salmon skin side down for 4 minutes, until crisp.",
+     "duration_min": 4,
+     "how": "No extra oil: the fillets are oiled. Press each one flat for the first 10 seconds so the skin stays in contact.",
+     "look_for": "Skin crisp and the flesh turning opaque up the sides. Spices blackening fast means turn it down to medium.",
      "while_waiting": true
     },
     {
-     "instruction": "Dice {{ing:mango}} and {{ing:red-onion}}. Chop {{ing:fresh-coriander}}.",
-     "step_group": "Salsa"
-    },
-    {
-     "instruction": "Mix with the juice of one of {{ing:lime}}. Set aside.",
-     "step_group": "Salsa"
-    },
-    {
-     "instruction": "Mix {{ing:paprika}}, {{ing:dried-thyme}}, {{ing:cinnamon-ground}}, {{ing:chilli-powder}} and {{ing:sugar-soft-brown}}.",
-     "step_group": "Salmon"
-    },
-    {
-     "instruction": "Rub {{ing:salmon-fillet}} with {{ing:olive-oil}}, then the spice mix.",
-     "step_group": "Salmon"
-    },
-    {
-     "instruction": "Fry skin side down on a medium-high heat 4 minutes, until crisp.",
-     "duration_min": 4,
-     "step_group": "Salmon"
-    },
-    {
-     "instruction": "Turn. Cook 3 minutes, until it flakes.",
+     "step_group": "Salmon",
+     "instruction": "Turn the salmon. Cook for 3 minutes, until it flakes.",
      "duration_min": 3,
-     "step_group": "Salmon"
+     "look_for": "Opaque all through and flaking at the thickest point when pressed. Glassy in the middle needs another minute."
     },
     {
-     "instruction": "Serve with the rice, the salsa and the second lime in wedges.",
-     "step_group": "To serve"
+     "step_group": "Rice",
+     "instruction": "Take the rice off the heat. Leave it covered for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Fluffy grains that come apart with a fork."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the salmon on the rice with the salsa and lime wedges.",
+     "about_min": 1
     }
    ],
    "swaps": [

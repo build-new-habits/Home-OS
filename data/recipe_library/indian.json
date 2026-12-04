@@ -711,12 +711,26 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 35,
+   "equipment": [
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a frying pan (about 24 cm)",
+    "a slotted spoon",
+    "a small saucepan",
+    "a bowl of cold water",
+    "a large, wide pan with a lid",
+    "a wooden spoon"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "cod-fillet",
@@ -731,7 +745,8 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "curry-powder",
@@ -751,55 +766,97 @@
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:cod-fillet}} in a pan with {{ing:milk-whole}}.",
-     "step_group": "Fish"
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in the sieve until the water runs clearer.",
+     "about_min": 2,
+     "how": "Swirl the rice under the cold tap with your fingers. Rinsing washes off loose starch so the grains stay separate.",
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Bring to a bare simmer. Cook 6 minutes, until it flakes.",
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-parsley}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Fill a bowl with cold water for the eggs. Boil the kettle.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Lay {{ing:cod-fillet}} in the frying pan. Pour over {{ing:milk-whole}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Fish",
+     "instruction": "On a medium-low heat, bring the milk to a bare simmer. Poach for 6 minutes.",
      "duration_min": 6,
-     "step_group": "Fish"
+     "how": "A bare simmer is the odd lazy bubble, never a boil: boiling milk catches and splits.",
+     "look_for": "Fish white all through and coming apart in flakes when pressed. Translucent in the middle needs another minute."
     },
     {
-     "instruction": "Lift the fish out and keep it.",
-     "step_group": "Fish"
+     "step_group": "Fish",
+     "instruction": "Lift the fish onto a plate with the slotted spoon. Flake into large pieces.",
+     "about_min": 2,
+     "note": "Pick out any bones as you go. The milk is not needed again."
     },
     {
-     "instruction": "Boil {{ing:egg-medium}} for 8 minutes. Cool under the tap and peel.",
-     "duration_min": 8,
      "step_group": "Eggs",
+     "instruction": "On a medium-high heat, lower {{ing:egg-medium}} into boiling water in the small pan. Boil for 8 minutes.",
+     "duration_min": 8,
+     "how": "Use the kettle water. Lower each egg on a spoon so it does not crack.",
+     "look_for": "Firm white and a set yolk that is still a little soft at the very centre.",
      "while_waiting": true
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}.",
-     "step_group": "Rice"
+     "step_group": "Eggs",
+     "instruction": "Cool the eggs in the cold water for 2 minutes, then peel.",
+     "duration_min": 2,
+     "look_for": "Cool enough to hold, the shell coming away in big pieces."
     },
     {
-     "instruction": "Melt {{ing:butter-block}} in a wide pan. Cook the onion 8 minutes.",
+     "step_group": "Rice",
+     "instruction": "On a medium-low heat, melt {{ing:butter-block}} in the wide pan. Cook the onion for 8 minutes.",
      "duration_min": 8,
-     "step_group": "Rice"
+     "look_for": "Soft, see-through and pale gold. Brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add {{ing:curry-powder}}. Stir 30 seconds.",
+     "step_group": "Rice",
+     "instruction": "Stir in {{ing:curry-powder}} for 1 minute.",
      "duration_min": 1,
-     "step_group": "Rice"
+     "look_for": "Smells warm and toasty and coats the onion. A sharp burnt smell means it caught: turn the heat down.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Add {{ing:rice-basmati-dry}} and 600 ml water. Simmer 12 minutes, covered.",
+     "step_group": "Rice",
+     "instruction": "Add the rice and 600 ml water. Cover and simmer on a low heat for 12 minutes.",
      "duration_min": 12,
-     "step_group": "Rice"
+     "look_for": "Water absorbed, grains tender, small holes across the surface.",
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Flake the fish in. Quarter the eggs on top.",
-     "step_group": "Finish"
+     "step_group": "To serve",
+     "instruction": "Gently fold the fish into the rice. Quarter the eggs and lay them on top.",
+     "about_min": 2,
+     "how": "Fold with a big spoon, lifting from the bottom, so the flakes stay in large pieces."
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}} over.",
-     "step_group": "Finish"
+     "step_group": "To serve",
+     "instruction": "Scatter over the parsley and serve.",
+     "about_min": 1
     }
    ],
    "swaps": [

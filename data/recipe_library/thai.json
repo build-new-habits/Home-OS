@@ -17,6 +17,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 25,
+   "equipment": [
+    "a sieve",
+    "a medium saucepan with a lid",
+    "a large, wide frying pan or wok",
+    "a sharp knife and chopping board",
+    "a wooden spoon",
+    "a tin opener"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -32,22 +43,26 @@
     {
      "ref": "green-beans",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and halved"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 2 cm pieces"
     },
     {
      "ref": "aubergine",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm chunks"
     },
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "fish-sauce",
@@ -57,7 +72,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "vegetable-oil",
@@ -67,45 +83,86 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:aubergine}} and {{ing:pepper-bell}} into chunks.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in the sieve until the water runs clearer.",
+     "about_min": 2,
+     "how": "Swirl the rice under the cold tap with your fingers. Rinsing washes off loose starch so the grains stay separate.",
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Put a wide pan on a medium heat with {{ing:vegetable-oil}}.",
-     "step_group": "Curry"
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:aubergine}} into 2 cm chunks.",
+     "about_min": 3,
+     "look_for": "Even cubes, about the size of a dice, so they soften at the same rate."
     },
     {
-     "instruction": "Add {{ing:curry-paste}}. Fry 2 minutes, until it smells strong.",
-     "duration_min": 2,
-     "step_group": "Curry"
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 2 cm pieces.",
+     "about_min": 2
     },
     {
-     "instruction": "Pour in {{ing:coconut-milk-tinned}}. Stir until smooth.",
-     "step_group": "Curry"
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:green-beans}} and cut them in half.",
+     "about_min": 3
     },
     {
-     "instruction": "Add the aubergine. Simmer 10 minutes.",
-     "duration_min": 10,
-     "step_group": "Curry"
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:coconut-milk-tinned}} and stir it. Halve {{ing:lime}}. Measure out {{ing:curry-paste}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Add the pepper and {{ing:green-beans}}. Cook 6 minutes.",
-     "duration_min": 6,
-     "step_group": "Curry"
-    },
-    {
-     "instruction": "Cook {{ing:rice-basmati-dry}} in 600 ml water, covered, 12 minutes.",
-     "duration_min": 12,
      "step_group": "Rice",
+     "instruction": "Bring the rice and 600 ml water to the boil, then cover. Cook on a low heat for 12 minutes.",
+     "duration_min": 12,
+     "how": "Use the medium pan on a high heat. Once it boils, turn to the lowest heat, put the lid on and leave it alone.",
+     "look_for": "Water all gone, small holes across the surface, grains tender. A scorched smell means the heat was too high.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Curry",
+     "instruction": "On a medium heat, fry the curry paste in {{ing:vegetable-oil}} for 2 minutes.",
+     "duration_min": 2,
+     "how": "Use the wide pan. Stir all the time so the paste does not catch on the bottom.",
+     "look_for": "Smells strong and fragrant, and the oil turns green at the edges. A burnt smell means the heat is too high.",
      "while_waiting": true
     },
     {
-     "instruction": "Add {{ing:fish-sauce}} to the curry. Taste.",
-     "step_group": "Finish"
+     "step_group": "Curry",
+     "instruction": "Pour in the coconut milk. Stir for 1 minute, until smooth.",
+     "duration_min": 1,
+     "look_for": "One smooth, pale green sauce with no lumps of paste."
     },
     {
-     "instruction": "Squeeze {{ing:lime}} in.",
-     "step_group": "Finish"
+     "step_group": "Curry",
+     "instruction": "Add the aubergine. Simmer on a medium-low heat for 10 minutes.",
+     "duration_min": 10,
+     "how": "Small bubbles round the edge, not a rolling boil. Stir now and then so every piece sits in the sauce.",
+     "look_for": "Aubergine soft and see-through at the edges, squashing with the spoon against the side of the pan.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Take the rice off the heat. Leave it covered for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Fluffy grains that come apart with a fork."
+    },
+    {
+     "step_group": "Curry",
+     "instruction": "Add the pepper and beans. Simmer for 6 minutes, until tender.",
+     "duration_min": 6,
+     "look_for": "Beans bright green and tender with a little bite. Grey-green beans have gone too far."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir in {{ing:fish-sauce}}. Taste and add salt if it needs it.",
+     "about_min": 1,
+     "note": "Fish sauce is not vegan. To keep this vegan, use the same amount of soy sauce, and check the curry paste has no shrimp.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the lime juice. Serve over the rice.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -936,12 +993,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 45,
+   "equipment": [
+    "a peeler",
+    "two chopping boards (one for raw chicken) and a sharp knife",
+    "a sieve",
+    "a measuring jug",
+    "a large, deep pan or casserole",
+    "a medium saucepan with a lid",
+    "a wooden spoon",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "Mild, rich and slightly sweet, with warm spice. A good first Thai curry for children.",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 4 cm pieces"
     },
     {
      "ref": "massaman-curry-paste",
@@ -956,12 +1027,14 @@
     {
      "ref": "potato-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 4 cm chunks"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "cinnamon-ground",
@@ -971,7 +1044,8 @@
     {
      "ref": "peanuts",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "fish-sauce",
@@ -986,7 +1060,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "vegetable-oil",
@@ -996,44 +1071,96 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     }
    ],
    "steps": [
     {
-     "instruction": "Peel {{ing:potato-medium}}. Cut into large chunks. Cut {{ing:onion-medium}} into wedges."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Cut into 4 cm chunks.",
+     "about_min": 5
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into large pieces."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:onion-medium}} into 8 wedges.",
+     "about_min": 2
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "On the second board, cut {{ing:chicken-thigh-boneless}} into 4 cm pieces.",
+     "about_min": 4,
+     "note": "Wash your hands, the knife and the board after raw chicken."
     },
     {
-     "instruction": "Fry {{ing:massaman-curry-paste}} 2 minutes, until fragrant.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:peanuts}}. Halve {{ing:lime}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Add the chicken. Stir 4 minutes, until sealed.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in the sieve until the water runs clearer.",
+     "about_min": 2,
+     "how": "Swirl the rice under the cold tap with your fingers. Rinsing washes off loose starch so the grains stay separate.",
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Add potatoes, onion, {{ing:coconut-milk-tinned}}, {{ing:cinnamon-ground}} and 150 ml water."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:coconut-milk-tinned}} into the jug with 150 ml water.",
+     "about_min": 1
     },
     {
-     "instruction": "Simmer (small bubbles) 30 minutes, until the potatoes are soft.",
-     "duration_min": 30
+     "step_group": "Curry",
+     "instruction": "On a medium heat, fry {{ing:massaman-curry-paste}} in {{ing:vegetable-oil}} for 2 minutes.",
+     "duration_min": 2,
+     "how": "Stir all the time so the paste does not catch.",
+     "look_for": "Sizzling and fragrant, the oil turning red. A burnt smell means the heat is too high."
     },
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
+     "step_group": "Curry",
+     "instruction": "Add the chicken. Stir for 4 minutes, until sealed all over.",
+     "duration_min": 4,
+     "look_for": "No raw pink on the outside and every piece coated in paste."
+    },
+    {
+     "step_group": "Curry",
+     "instruction": "Add the potatoes, onion, the coconut milk and water, and {{ing:cinnamon-ground}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Curry",
+     "instruction": "Simmer on a low heat for 30 minutes, until the potatoes are soft.",
+     "duration_min": 30,
+     "how": "Small bubbles, not a boil. Stir every 10 minutes so nothing sticks.",
+     "look_for": "Potatoes soft right through and the sauce a little thicker. Chicken reaches 75C in the middle with no pink.",
+     "note": "Chicken must reach 75C.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Bring the rice and 600 ml water to the boil, then cover. Cook on a low heat for 12 minutes.",
      "duration_min": 12,
+     "how": "Use the medium pan on a high heat. Once it boils, turn to the lowest heat, put the lid on and leave it alone.",
+     "look_for": "Water all gone, small holes across the surface, grains tender. A scorched smell means the heat was too high.",
+     "technique": "cook-rice",
      "while_waiting": true
     },
     {
-     "instruction": "Stir in {{ing:fish-sauce}}, {{ing:sugar-soft-brown}} and most of {{ing:peanuts}}."
+     "step_group": "Rice",
+     "instruction": "Take the rice off the heat. Leave it covered for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Fluffy grains that come apart with a fork."
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}. Serve with rice and the last peanuts on top."
+     "step_group": "To serve",
+     "instruction": "Stir in {{ing:fish-sauce}}, {{ing:sugar-soft-brown}} and most of the peanuts. Taste.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the lime. Serve with the rice and the last peanuts on top.",
+     "about_min": 1
     }
    ],
    "swaps": [

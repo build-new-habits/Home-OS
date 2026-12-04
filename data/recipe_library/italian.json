@@ -504,12 +504,25 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 42,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a peeler",
+    "a sieve",
+    "a measuring jug",
+    "a large saucepan",
+    "a wooden spoon",
+    "a ladle"
+   ],
    "method_note": "Thick soup, not broth. Add water at the end if you want it looser.",
    "ingredients": [
     {
      "ref": "cannellini-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -519,22 +532,26 @@
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, diced (1 cm)"
     },
     {
      "ref": "celery-stick",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (1 cm)"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "penne-dry",
@@ -544,7 +561,8 @@
     {
      "ref": "stock-vegetable",
      "quantity": 1000,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "olive-oil",
@@ -554,45 +572,65 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}}, {{ing:carrot-medium}} and {{ing:celery-stick}} small.",
-     "note": "Small pieces cook evenly and eat better in a spoon.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:olive-oil}}.",
-     "step_group": "Soup"
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Dice the carrot and {{ing:celery-stick}} into 1 cm pieces.",
+     "about_min": 6,
+     "note": "Small pieces cook evenly and fit on a spoon."
     },
     {
-     "instruction": "Add the chopped vegetables. Cook 10 minutes, until softened.",
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:cannellini-beans-tinned}}. Make up {{ing:stock-vegetable}}, hot.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Soup",
+     "instruction": "On a medium heat, cook the onion, carrot and celery in {{ing:olive-oil}} for 10 minutes.",
      "duration_min": 10,
-     "step_group": "Soup"
+     "look_for": "Softened and shrunk down, the onion see-through. Browning fast means turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it. Cook 1 minute.",
+     "step_group": "Soup",
+     "instruction": "Add the garlic. Cook for 1 minute.",
      "duration_min": 1,
-     "step_group": "Soup"
+     "look_for": "Smells sweet and stays pale."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:stock-vegetable}}.",
-     "step_group": "Soup"
+     "step_group": "Soup",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and the stock. On a high heat, bring to a simmer, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Small bubbles breaking the surface all over."
     },
     {
-     "instruction": "Bring to a simmer. Small bubbles, not a rolling boil.",
-     "step_group": "Soup"
-    },
-    {
-     "instruction": "Cook 15 minutes.",
+     "step_group": "Soup",
+     "instruction": "Turn to medium-low. Simmer for 15 minutes, until the carrot is tender.",
      "duration_min": 15,
-     "step_group": "Soup"
+     "look_for": "Carrot soft when pressed with the spoon. A rolling boil means turn it down.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Drain {{ing:cannellini-beans-tinned}} and add them.",
-     "step_group": "Soup"
-    },
-    {
-     "instruction": "Add {{ing:penne-dry}}. Cook 10 minutes more.",
+     "step_group": "Soup",
+     "instruction": "Add the beans and {{ing:penne-dry}}. Simmer for 10 minutes more, stirring now and then.",
      "duration_min": 10,
-     "step_group": "Soup"
+     "how": "Stir every few minutes so the pasta does not stick to the bottom.",
+     "look_for": "Pasta tender and the soup thick. Too thick for you: add a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and season with salt and pepper. Ladle into bowls.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ],
    "swaps": [
@@ -712,6 +750,21 @@
    "default_slot": "dinner",
    "default_serves": 6,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 120,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a peeler",
+    "a fine grater",
+    "a measuring jug",
+    "a large, heavy pan with a lid",
+    "a medium saucepan",
+    "a balloon whisk",
+    "a wooden spoon",
+    "a deep baking dish (about 20 x 30 cm)",
+    "oven gloves"
+   ],
    "method_note": "A long one. The ragu is most of the work and can be made ahead.",
    "ingredients": [
     {
@@ -727,22 +780,26 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, finely chopped"
     },
     {
      "ref": "celery-stick",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "butter-block",
@@ -762,7 +819,8 @@
     {
      "ref": "parmesan",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     },
     {
      "ref": "olive-oil",
@@ -772,68 +830,116 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}}, {{ing:carrot-medium}} and {{ing:celery-stick}} small.",
-     "step_group": "Ragu"
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a large pan on a medium heat with {{ing:olive-oil}}.",
-     "step_group": "Ragu"
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:carrot-medium}}. Finely chop {{ing:celery-stick}}.",
+     "about_min": 6,
+     "look_for": "Pieces about the size of a pea, so they melt into the sauce."
     },
     {
-     "instruction": "Cook the vegetables 10 minutes, until soft.",
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. Measure {{ing:milk-whole}} into the jug.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Get out the lasagne sheets: about 8 dried sheets for two layers.",
+     "about_min": 1,
+     "note": "Lasagne sheets are not in the ingredient list. Add a 250 g box to your shopping."
+    },
+    {
+     "step_group": "Ragu",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the large pan. Cook the vegetables for 10 minutes.",
      "duration_min": 10,
-     "step_group": "Ragu"
+     "look_for": "Soft, shrunk down and smelling sweet, the onion see-through. Browning fast means turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it. Cook 1 minute.",
+     "step_group": "Ragu",
+     "instruction": "Add the garlic. Cook for 1 minute, stirring.",
      "duration_min": 1,
-     "step_group": "Ragu"
+     "look_for": "Smells sweet and stays pale. It should not brown."
     },
     {
-     "instruction": "Add {{ing:beef-mince-20-fat}}. Break it up. Cook 10 minutes.",
+     "step_group": "Ragu",
+     "instruction": "Turn up to medium-high. Add {{ing:beef-mince-20-fat}} and cook for 10 minutes, breaking it up.",
      "duration_min": 10,
-     "step_group": "Ragu"
+     "look_for": "No pink left, browned in places, most of the liquid gone.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}. Simmer 40 minutes.",
-     "note": "Longer is better if you have it.",
+     "step_group": "Ragu",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}}. Half-cover and simmer on a low heat for 40 minutes.",
      "duration_min": 40,
-     "step_group": "Ragu"
+     "how": "Stir every 10 minutes, scraping the bottom. Add a splash of water if it starts to catch.",
+     "look_for": "Thick and rich, with fat glistening on top; a spoon leaves a trail. Too wet: simmer uncovered 10 minutes more.",
+     "note": "Longer is better if you have it. The ragu keeps in the fridge for 2 days.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Melt {{ing:butter-block}} in a clean pan.",
-     "step_group": "White sauce"
+     "step_group": "White sauce",
+     "instruction": "On a medium-low heat, melt {{ing:butter-block}} in the medium pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Melted and foaming, not browning.",
+     "while_waiting": true
     },
     {
-     "instruction": "Stir in {{ing:flour-plain}}. Cook 2 minutes.",
+     "step_group": "White sauce",
+     "instruction": "Stir in {{ing:flour-plain}}. Cook for 2 minutes, stirring.",
      "duration_min": 2,
-     "step_group": "White sauce"
+     "look_for": "A smooth paste that bubbles and smells a little like biscuits, still pale.",
+     "technique": "roux"
     },
     {
-     "instruction": "Add {{ing:milk-whole}} a splash at a time, whisking, until smooth.",
-     "step_group": "White sauce"
+     "step_group": "White sauce",
+     "instruction": "Whisk in the milk a splash at a time, about 4 minutes.",
+     "about_min": 4,
+     "how": "Whisk hard after each splash until smooth before adding the next. Once half is in, the rest can go faster.",
+     "look_for": "Smooth with no lumps at every stage."
     },
     {
-     "instruction": "Cook 6 minutes, until it coats a spoon.",
+     "step_group": "White sauce",
+     "instruction": "On a medium-low heat, cook for 6 minutes, stirring, until it coats a spoon.",
      "duration_min": 6,
-     "step_group": "White sauce"
+     "look_for": "Thick as custard. A finger drawn across the coated spoon leaves a clean line. Whisk out any lumps."
     },
     {
+     "step_group": "Assemble",
      "instruction": "Heat the oven to 190C.",
-     "step_group": "Assemble"
+     "about_min": 1
     },
     {
-     "instruction": "Layer ragu, pasta sheets and white sauce twice in a dish.",
-     "step_group": "Assemble"
+     "step_group": "Assemble",
+     "instruction": "In the dish, layer half the ragu, a layer of sheets, then half the white sauce.",
+     "about_min": 4,
+     "how": "Snap the sheets to fit. They can touch but should not overlap much, or the edges stay hard."
     },
     {
-     "instruction": "Grate {{ing:parmesan}} over the top.",
-     "step_group": "Assemble"
+     "step_group": "Assemble",
+     "instruction": "Repeat once more, ending with white sauce. Scatter over the parmesan.",
+     "about_min": 4
     },
     {
-     "instruction": "Bake 40 minutes, until browned and bubbling.",
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 40 minutes, until browned and bubbling.",
      "duration_min": 40,
-     "step_group": "Assemble"
+     "look_for": "Golden brown on top, bubbling at the edges, and a knife slides through the pasta with no resistance."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 10 minutes before cutting.",
+     "duration_min": 10,
+     "look_for": "It holds its layers when cut. Cut straight away and it slides apart."
     }
    ],
    "swaps": [
@@ -940,7 +1046,20 @@
    "dietary_tags": [
     "vegetarian"
    ],
-   "method_note": "The dough needs an hour to rise. Start early.",
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "wait_minutes": 20,
+   "equipment": [
+    "two large baking trays",
+    "a large mixing bowl",
+    "a measuring jug",
+    "a rolling pin",
+    "a sharp knife",
+    "a spoon",
+    "oven gloves"
+   ],
+   "method_note": "There is no yeast in this dough, so it bakes into a thin, crisp base, more flatbread than puffy crust.",
    "ingredients": [
     {
      "ref": "flour-strong-white-bread",
@@ -955,7 +1074,8 @@
     {
      "ref": "mozzarella",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, torn and patted dry"
     },
     {
      "ref": "olive-oil",
@@ -965,7 +1085,8 @@
     {
      "ref": "fresh-basil",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "salt",
@@ -975,53 +1096,79 @@
     {
      "ref": "water",
      "quantity": 180,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "lukewarm"
     }
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:flour-strong-white-bread}} and {{ing:salt}} in a bowl.",
-     "step_group": "Dough"
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:flour-strong-white-bread}} and {{ing:salt}} in the large bowl.",
+     "about_min": 1
     },
     {
+     "step_group": "Get ready",
      "instruction": "Add {{ing:water}} and {{ing:olive-oil}}. Mix to a rough dough.",
-     "step_group": "Dough"
+     "about_min": 2,
+     "look_for": "A shaggy ball with no dry flour left. Too sticky to handle: add a spoonful of flour."
     },
     {
-     "instruction": "Knead 8 minutes, until smooth and springy.",
+     "step_group": "Get ready",
+     "instruction": "Knead on a floured worktop for 8 minutes, until smooth and springy.",
      "duration_min": 8,
-     "step_group": "Dough"
+     "look_for": "Smooth, a little shiny, and it springs back slowly when poked. If it tears when stretched, keep going.",
+     "technique": "knead"
     },
     {
-     "instruction": "Cover and leave 60 minutes, until doubled.",
-     "duration_min": 60,
-     "step_group": "Dough"
+     "step_group": "Get ready",
+     "instruction": "Cover with the upturned bowl. Rest for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Softer and relaxed, so it stretches without springing back.",
+     "note": "With no yeast it will not rise. The rest makes it easier to roll thin."
     },
     {
-     "instruction": "Heat the oven as high as it goes.",
-     "step_group": "Bake"
+     "step_group": "Get ready",
+     "instruction": "While it rests, heat the oven as high as it goes, with both trays inside.",
+     "about_min": 1
     },
     {
-     "instruction": "Stretch the dough onto a floured tray.",
-     "step_group": "Bake"
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:mozzarella}}, tear into pieces and pat dry.",
+     "about_min": 2
     },
     {
-     "instruction": "Spread {{ing:passata}} to the edges.",
-     "step_group": "Bake"
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Tear {{ing:mozzarella}} over.",
-     "step_group": "Bake"
+     "step_group": "Bake",
+     "instruction": "Halve the dough. Roll each piece into a thin round, about 3 mm.",
+     "about_min": 5,
+     "look_for": "Thin enough that you can nearly see the worktop through it. Thin is what makes it crisp."
     },
     {
-     "instruction": "Bake 10 minutes, until the edges are blistered.",
+     "step_group": "Bake",
+     "instruction": "Lift out the hot trays, dust with flour and lay a base on each.",
+     "about_min": 1,
+     "how": "Use oven gloves. A hot tray crisps the base from underneath."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Spread {{ing:passata}} to within 1 cm of the edges. Scatter over the mozzarella.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake on the hottest setting for 10 minutes, until the edges blister.",
      "duration_min": 10,
-     "step_group": "Bake"
+     "look_for": "Crisp underneath, edges golden and blistered, cheese bubbling with brown spots. Pale and soft underneath needs 2 or 3 more minutes."
     },
     {
-     "instruction": "Tear {{ing:fresh-basil}} over after it comes out.",
-     "note": "Basil burns in the oven.",
-     "step_group": "Bake"
+     "step_group": "To serve",
+     "instruction": "Scatter over the basil and cut into slices.",
+     "about_min": 1,
+     "note": "Basil burns in the oven, so it goes on after."
     }
    ]
   },
@@ -1037,12 +1184,27 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 40,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a peeler",
+    "a sieve",
+    "a measuring jug",
+    "a large saucepan with a lid",
+    "a large pan for the pasta",
+    "a colander",
+    "a wooden spoon",
+    "tongs"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "lentils-red-dry",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -1052,22 +1214,26 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "stock-vegetable",
      "quantity": 500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "olive-oil",
@@ -1087,41 +1253,67 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:carrot-medium}} small.",
-     "step_group": "Sauce"
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a pan on a medium heat with {{ing:olive-oil}}.",
-     "step_group": "Sauce"
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:carrot-medium}}.",
+     "about_min": 4,
+     "look_for": "Pieces about the size of a pea."
     },
     {
-     "instruction": "Cook the vegetables 10 minutes, until soft.",
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:lentils-red-dry}} in the sieve until the water runs clearer.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}}, hot. Open {{ing:chopped-tomatoes-tinned}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "On a medium heat, cook the onion and carrot in {{ing:olive-oil}} for 10 minutes, until soft.",
      "duration_min": 10,
-     "step_group": "Sauce"
+     "look_for": "Onion see-through and the carrot soft enough to squash. Browning fast means turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it with {{ing:dried-oregano}}.",
+     "step_group": "Sauce",
+     "instruction": "Add the garlic and {{ing:dried-oregano}}. Cook for 1 minute.",
      "duration_min": 1,
-     "step_group": "Sauce"
+     "look_for": "Smells sweet and herby, the garlic still pale."
     },
     {
-     "instruction": "Add {{ing:lentils-red-dry}}, {{ing:chopped-tomatoes-tinned}} and {{ing:stock-vegetable}}.",
-     "step_group": "Sauce"
-    },
-    {
-     "instruction": "Simmer 25 minutes, until the lentils collapse.",
+     "step_group": "Sauce",
+     "instruction": "Add the lentils, tomatoes and stock. Simmer on a low heat for 25 minutes.",
      "duration_min": 25,
-     "step_group": "Sauce"
+     "how": "Bring it to the boil first, then turn down to small bubbles with the lid half on. Stir every 5 minutes: lentils stick.",
+     "look_for": "Lentils collapsed into a thick sauce. Too thick: add a splash of water. Too wet: lid off for 5 minutes.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Cook {{ing:spaghetti-dry}} for the time on the packet.",
-     "duration_min": 10,
      "step_group": "Pasta",
+     "instruction": "On a high heat, cook {{ing:spaghetti-dry}} in salted boiling water for 10 minutes.",
+     "duration_min": 10,
+     "how": "Put the water on about 10 minutes into the sauce. Use the time on the packet if it is different.",
+     "look_for": "Tender with a slight bite in the middle.",
+     "technique": "cook-pasta",
      "while_waiting": true
     },
     {
-     "instruction": "Drain and stir through the ragu.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Drain, keeping a mugful of the water. Toss the spaghetti through the ragu.",
+     "about_min": 2,
+     "look_for": "Every strand coated. Loosen with a splash of pasta water if it looks dry."
     }
    ],
    "swaps": [
@@ -1306,6 +1498,18 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 35,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a lemon squeezer",
+    "a medium saucepan",
+    "a ladle",
+    "a wide, heavy pan (about 28 cm)",
+    "a wooden spoon"
+   ],
    "method_note": "Risotto needs stirring. Put something on to listen to.",
    "ingredients": [
     {
@@ -1321,12 +1525,14 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "stock-vegetable",
@@ -1336,12 +1542,14 @@
     {
      "ref": "butter-block",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cubed"
     },
     {
      "ref": "parmesan",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     },
     {
      "ref": "olive-oil",
@@ -1351,50 +1559,66 @@
    ],
    "steps": [
     {
-     "instruction": "Heat {{ing:stock-vegetable}} in a pan and keep it warm.",
-     "note": "Cold stock stalls the rice each time.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} finely.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. Zest, then juice {{ing:lemon}}.",
+     "about_min": 3
     },
     {
-     "instruction": "Put a wide pan on a medium heat with {{ing:olive-oil}}.",
-     "step_group": "Risotto"
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:rice-arborio-dry}} and {{ing:peas-frozen}}. Cut {{ing:butter-block}} into cubes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook the onion 6 minutes, until see-through.",
+     "step_group": "Stock",
+     "instruction": "On a low heat, warm {{ing:stock-vegetable}} in the saucepan for 5 minutes. Keep it hot.",
+     "duration_min": 5,
+     "look_for": "Steaming, with small bubbles at the edge.",
+     "note": "Cold stock stalls the rice each time it goes in."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "On a medium heat, cook the onion in {{ing:olive-oil}} for 6 minutes, until see-through.",
      "duration_min": 6,
-     "step_group": "Risotto"
+     "look_for": "Soft and see-through with no colour. Browning means turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add {{ing:rice-arborio-dry}}. Stir 1 minute, until glassy at the edges.",
+     "step_group": "Risotto",
+     "instruction": "Add the rice. Stir for 1 minute, until glassy at the edges.",
      "duration_min": 1,
-     "step_group": "Risotto"
+     "look_for": "Grains see-through at the edges with a white dot in the middle, smelling a little nutty."
     },
     {
-     "instruction": "Add a ladle of stock. Stir until it has almost gone.",
-     "step_group": "Risotto"
-    },
-    {
-     "instruction": "Keep adding stock a ladle at a time for 16 minutes.",
-     "duration_min": 16,
-     "step_group": "Risotto"
-    },
-    {
-     "instruction": "Stir in {{ing:peas-frozen}}. Cook 3 minutes more.",
-     "duration_min": 3,
-     "step_group": "Risotto"
-    },
-    {
-     "instruction": "Take off the heat. Add {{ing:butter-block}} and grate in {{ing:parmesan}}.",
-     "step_group": "Finish"
-    },
-    {
-     "instruction": "Zest and squeeze {{ing:lemon}} in. Rest 2 minutes.",
+     "step_group": "Risotto",
+     "instruction": "Add a ladle of stock. Stir for 2 minutes, until almost absorbed.",
      "duration_min": 2,
-     "step_group": "Finish"
+     "look_for": "A spoon drawn across the pan leaves a path that fills slowly."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Keep adding stock a ladle at a time, stirring, for 16 minutes.",
+     "duration_min": 16,
+     "how": "Wait until each ladle is nearly gone before adding the next. Stir often, keeping a lively simmer.",
+     "look_for": "Rice tender with a slight bite at the centre, creamy and loose. Chalky in the middle needs a few more minutes."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Stir in the peas. Cook for 3 minutes more.",
+     "duration_min": 3,
+     "look_for": "Peas bright green and hot through."
+    },
+    {
+     "step_group": "Finish",
+     "instruction": "Off the heat, beat in the butter, parmesan, lemon zest and juice. Rest for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Glossy and loose, slumping gently when spooned onto a plate. Add a splash of stock if it stiffens.",
+     "technique": "season-taste"
     }
    ],
    "swaps": [

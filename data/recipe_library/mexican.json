@@ -600,22 +600,37 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 12,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large bowl",
+    "a small bowl and a fork",
+    "a large frying pan (about 28 cm)",
+    "a second frying pan for the wraps",
+    "tongs",
+    "a clean tea towel"
+   ],
    "method_note": "Squeaky halloumi takes on the spice like chicken does.",
    "ingredients": [
     {
      "ref": "halloumi",
      "quantity": 225,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 1 cm strips"
     },
     {
      "ref": "pepper-bell",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 1 cm strips"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved, cut into thin wedges"
     },
     {
      "ref": "paprika",
@@ -645,12 +660,14 @@
     {
      "ref": "avocado",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved, stone removed"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "natural-yoghurt",
@@ -660,23 +677,61 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:halloumi}}, {{ing:pepper-bell}} and {{ing:red-onion}} into strips."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}} and cut into 1 cm strips.",
+     "about_min": 4
     },
     {
-     "instruction": "Toss with {{ing:paprika}}, {{ing:cumin-ground}}, {{ing:chilli-powder}} and {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:red-onion}} and cut it into thin wedges.",
+     "about_min": 2
     },
     {
-     "instruction": "Fry in a hot pan 8 minutes, until the halloumi is golden and the peppers soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:halloumi}} into 1 cm strips. Pat dry with kitchen paper.",
+     "about_min": 2
     },
     {
-     "instruction": "Mash {{ing:avocado}} with the juice of {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "In the large bowl, mix {{ing:paprika}}, {{ing:cumin-ground}}, {{ing:chilli-powder}} and {{ing:vegetable-oil}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm {{ing:tortilla-wrap}} in a dry pan, 20 seconds each side."
+     "step_group": "Get ready",
+     "instruction": "Toss the peppers, onion and halloumi in the spiced oil.",
+     "about_min": 1,
+     "look_for": "Everything lightly coated and orange-red."
     },
     {
-     "instruction": "Fill with halloumi and peppers, avocado and {{ing:natural-yoghurt}}."
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, mash {{ing:avocado}} with the juice of {{ing:lime}} and a pinch of salt.",
+     "about_min": 3,
+     "look_for": "Mostly smooth with a few soft lumps. The lime stops it browning."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:natural-yoghurt}} and {{ing:tortilla-wrap}} by the hob.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium-high heat, fry everything for 8 minutes, turning, until golden.",
+     "duration_min": 8,
+     "how": "Spread it across the big pan so it fries rather than steams. Turn with tongs every couple of minutes.",
+     "look_for": "Halloumi golden at the edges, peppers soft and charred in places, onion floppy. Lots of smoke means turn the heat down."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "In the dry second pan on a medium heat, warm each wrap for 20 seconds a side.",
+     "duration_min": 3,
+     "how": "Stack them inside the folded tea towel as they come out so they stay soft.",
+     "look_for": "Soft, bendy and lightly speckled. Stiff wraps that crack have been in too long.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fill each wrap with halloumi and peppers, avocado and a spoonful of yoghurt.",
+     "about_min": 3
     }
    ],
    "swaps": [

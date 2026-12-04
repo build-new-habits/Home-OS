@@ -1433,12 +1433,27 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 30,
+   "equipment": [
+    "a baking tray lined with baking paper",
+    "a large saucepan",
+    "a medium saucepan",
+    "a fine grater",
+    "a small bowl",
+    "a sharp knife and chopping board",
+    "a pastry brush or teaspoon",
+    "a colander",
+    "a fork"
+   ],
    "method_note": "The mustard holds the crumbs on. Press them down firmly.",
    "ingredients": [
     {
      "ref": "salmon-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "breadcrumbs-dried",
@@ -1448,12 +1463,14 @@
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then cut into wedges"
     },
     {
      "ref": "mustard-dijon",
@@ -1468,12 +1485,14 @@
     {
      "ref": "potato-medium",
      "quantity": 5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks, skin on is fine"
     },
     {
      "ref": "green-beans",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed"
     },
     {
      "ref": "salt",
@@ -1483,49 +1502,88 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C. Line a baking tray.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Line the baking tray with baking paper.",
+     "about_min": 2
     },
     {
-     "instruction": "Cut {{ing:potato-medium}} into chunks. Boil 18 minutes, until a knife slides in.",
-     "duration_min": 18,
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:potato-medium}} into 3 cm chunks. Put in the large pan and cover with cold water.",
+     "about_min": 6
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}}.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely grate the zest of {{ing:lemon}}. Cut the lemon into wedges.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:olive-oil}}: 1 tablespoon for the crust, the rest for the potatoes.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, mix the parsley, zest, {{ing:breadcrumbs-dried}} and the tablespoon of oil.",
+     "about_min": 2,
+     "look_for": "Damp green crumbs that clump a little when squeezed."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:green-beans}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:salmon-fillet}} dry. Lay skin side down on the tray.",
+     "about_min": 1
+    },
+    {
      "step_group": "Potatoes",
+     "instruction": "On a high heat, bring the potatoes to the boil. Simmer for 18 minutes, until tender.",
+     "duration_min": 18,
+     "look_for": "A knife slides into a chunk with no resistance. Ragged edges are fine: they get crushed."
+    },
+    {
+     "step_group": "Salmon",
+     "instruction": "Brush the tops of the salmon with {{ing:mustard-dijon}}.",
+     "about_min": 1,
+     "how": "Use a pastry brush or the back of a teaspoon. A thin, even layer is the glue for the crumbs.",
      "while_waiting": true
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}} finely. Grate the zest of {{ing:lemon}}.",
-     "step_group": "Crust"
+     "step_group": "Salmon",
+     "instruction": "Press the crumbs firmly onto the mustard.",
+     "about_min": 2,
+     "look_for": "A thick, even crust with no gaps."
     },
     {
-     "instruction": "Mix parsley, zest and {{ing:breadcrumbs-dried}} with 1 tablespoon of the oil.",
-     "step_group": "Crust"
-    },
-    {
-     "instruction": "Put {{ing:salmon-fillet}} on the tray. Brush the tops with {{ing:mustard-dijon}}.",
-     "step_group": "Salmon"
-    },
-    {
-     "instruction": "Press the crumbs onto the mustard.",
-     "step_group": "Salmon"
-    },
-    {
-     "instruction": "Bake 12 minutes, until the crust is golden and the fish flakes.",
+     "step_group": "Salmon",
+     "instruction": "Bake at 200C for 12 minutes, until the crust is golden and the fish flakes.",
      "duration_min": 12,
-     "step_group": "Salmon"
+     "look_for": "Crust golden and crisp, salmon opaque all through and flaking at the thickest point. Glassy in the middle needs 2 more minutes."
     },
     {
-     "instruction": "Boil {{ing:green-beans}} for 4 minutes, until tender.",
-     "duration_min": 4,
      "step_group": "Beans",
+     "instruction": "In the medium pan of boiling water on a high heat, cook the beans for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Bright green and tender with a slight bite. Dull, grey beans have gone too long.",
      "while_waiting": true
     },
     {
-     "instruction": "Drain the potatoes. Crush lightly with a fork, the rest of {{ing:olive-oil}} and {{ing:salt}}.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Drain the potatoes. Crush with a fork, the rest of the oil and {{ing:salt}}.",
+     "about_min": 2,
+     "look_for": "Roughly broken, glossy chunks, not a smooth mash."
     },
     {
-     "instruction": "Serve the salmon on the potatoes, with beans and lemon wedges.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Drain the beans. Serve the salmon on the potatoes, with beans and lemon wedges.",
+     "about_min": 2
     }
    ],
    "swaps": [

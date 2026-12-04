@@ -211,12 +211,27 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 60,
+   "equipment": [
+    "two baking trays",
+    "a pastry brush",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a bowl and a fork",
+    "a large frying pan",
+    "a wooden spoon",
+    "a baking dish (about 20 x 30 cm)",
+    "oven gloves"
+   ],
    "method_note": "Roasting the aubergine first stops it going spongy.",
    "ingredients": [
     {
      "ref": "aubergine",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced into 1 cm rounds"
     },
     {
      "ref": "lamb-mince",
@@ -226,12 +241,14 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "cinnamon-ground",
@@ -266,48 +283,93 @@
     {
      "ref": "fresh-mint",
      "quantity": 5,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C.",
+     "about_min": 1
     },
     {
-     "instruction": "Slice {{ing:aubergine}} into rounds. Brush with {{ing:olive-oil}} on a tray."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:aubergine}} into 1 cm rounds. Lay in one layer on the trays.",
+     "about_min": 4
     },
     {
-     "instruction": "Roast 20 minutes, until soft and golden.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Brush both sides with {{ing:olive-oil}} and season with salt.",
+     "about_min": 2,
+     "note": "All the oil goes on the aubergine. The lamb cooks in its own fat."
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Crush {{ing:garlic-clove}}.",
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. Crush {{ing:garlic-clove}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "In the bowl, beat {{ing:greek-yoghurt}} with {{ing:egg-medium}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Chop the leaves of {{ing:fresh-mint}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Aubergine",
+     "instruction": "Roast at 200C for 20 minutes, until soft and golden.",
+     "duration_min": 20,
+     "look_for": "Soft and floppy, golden underneath. Pale and firm needs 5 more minutes.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Lamb",
+     "instruction": "On a high heat, fry {{ing:lamb-mince}} in the dry frying pan for 8 minutes, until browned.",
+     "duration_min": 8,
+     "how": "Break it up with the spoon, then leave it to colour before stirring. Spoon off excess fat if there is a lot.",
+     "look_for": "Brown and crumbly with crisp bits, no pink left. Grey and wet means the pan is crowded or not hot enough.",
+     "technique": "brown-meat",
      "while_waiting": true
     },
     {
-     "instruction": "Fry {{ing:lamb-mince}} in a pan on a high heat for 8 minutes, until browned.",
-     "duration_min": 8
+     "step_group": "Lamb",
+     "instruction": "Turn to medium. Add the onion, garlic, {{ing:cinnamon-ground}} and {{ing:cumin-ground}}. Fry for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Onion soft and the spices smelling warm. If it catches, add a splash of water."
     },
     {
-     "instruction": "Add onion, garlic, {{ing:cinnamon-ground}} and {{ing:cumin-ground}}. Fry 5 minutes.",
-     "duration_min": 5
+     "step_group": "Lamb",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}}. Simmer on a medium-low heat for 10 minutes, until thick.",
+     "duration_min": 10,
+     "look_for": "Thick enough that a spoon drawn through leaves a clear path for a second.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}. Simmer 10 minutes, until thick.",
-     "duration_min": 10
+     "step_group": "Assemble",
+     "instruction": "In the dish, layer half the aubergine, all the lamb, then the rest of the aubergine.",
+     "about_min": 3
     },
     {
-     "instruction": "Layer the lamb and aubergine in a baking dish."
+     "step_group": "Assemble",
+     "instruction": "Spread the yoghurt mix evenly over the top.",
+     "about_min": 1
     },
     {
-     "instruction": "Beat {{ing:greek-yoghurt}} with {{ing:egg-medium}}. Spread over the top."
+     "step_group": "Assemble",
+     "instruction": "Bake at 200C for 25 minutes, until the top is set and golden.",
+     "duration_min": 25,
+     "look_for": "Top set, a little puffed and golden in patches, edges bubbling. Wet and wobbly in the middle needs 5 more minutes."
     },
     {
-     "instruction": "Bake 25 minutes, until the top is set and golden.",
-     "duration_min": 25
-    },
-    {
-     "instruction": "Scatter chopped {{ing:fresh-mint}} to serve."
+     "step_group": "To serve",
+     "instruction": "Rest for 5 minutes. Scatter over the mint.",
+     "duration_min": 5,
+     "look_for": "Bubbling has stopped, so it cuts into neat squares."
     }
    ],
    "swaps": [

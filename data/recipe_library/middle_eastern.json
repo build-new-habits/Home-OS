@@ -278,6 +278,21 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 15,
+   "wait_minutes": 20,
+   "equipment": [
+    "a coarse grater",
+    "a clean tea towel",
+    "a sharp knife and chopping board",
+    "a large mixing bowl",
+    "a plate lined with cling film",
+    "a large frying pan",
+    "tongs",
+    "a toaster",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -288,12 +303,14 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "coarsely grated, liquid squeezed out"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "cumin-ground",
@@ -303,12 +320,14 @@
     {
      "ref": "coriander-ground",
      "quantity": 10,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured out"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "pitta-bread",
@@ -323,28 +342,61 @@
    ],
    "steps": [
     {
-     "instruction": "Grate {{ing:onion-medium}} and squeeze out the liquid.",
+     "step_group": "Get ready",
+     "instruction": "Coarsely grate {{ing:onion-medium}}. Squeeze out the liquid in the tea towel.",
+     "about_min": 4,
+     "look_for": "A small, fairly dry ball of onion, with plenty of juice squeezed out.",
      "note": "Wet onion makes koftas fall apart."
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and {{ing:fresh-parsley}} finely."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}} and {{ing:fresh-parsley}}.",
+     "about_min": 4
     },
     {
-     "instruction": "Mix with {{ing:lamb-mince}}, {{ing:cumin-ground}} and {{ing:coriander-ground}}."
+     "step_group": "Get ready",
+     "instruction": "In the large bowl, mix the onion, garlic, parsley, {{ing:lamb-mince}}, {{ing:cumin-ground}}, {{ing:coriander-ground}} and a pinch of salt.",
+     "about_min": 3,
+     "how": "Squeeze it through your fingers for a minute or two.",
+     "look_for": "Sticky and evenly flecked with green. Sticky is what holds the koftas together."
     },
     {
-     "instruction": "Shape into eight sausages around your hand."
+     "step_group": "Get ready",
+     "instruction": "Shape into 8 sausages, about 10 cm long. Lay on the lined plate.",
+     "about_min": 5,
+     "how": "Wet your hands so the mince does not stick. Press firmly so there are no cracks."
     },
     {
-     "instruction": "Chill 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Chill the koftas for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Firm to the touch and holding their shape."
     },
     {
-     "instruction": "Fry in {{ing:vegetable-oil}} 10 minutes, turning, until browned all over.",
-     "duration_min": 10
+     "step_group": "Cook",
+     "instruction": "On a medium heat, warm {{ing:vegetable-oil}} in the frying pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
     },
     {
-     "instruction": "Warm {{ing:pitta-bread}} and split them open."
+     "step_group": "Cook",
+     "instruction": "Fry the koftas for 10 minutes, turning every 2 minutes, until browned all over.",
+     "duration_min": 10,
+     "how": "Turn with tongs a quarter turn at a time so every side browns.",
+     "look_for": "Browned all over and firm, juices clear, no pink inside. A thermometer in the middle reads 70C.",
+     "note": "Lamb mince must be cooked right through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Toast {{ing:pitta-bread}} for 2 minutes. Split each one open.",
+     "duration_min": 2,
+     "look_for": "Warm and puffed, soft enough to open without tearing.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tuck two koftas into each pitta.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -370,6 +422,16 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 18,
+   "equipment": [
+    "a kettle",
+    "a large heatproof bowl and a plate to cover it",
+    "a sharp knife and chopping board",
+    "a fork",
+    "a lemon squeezer"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -380,22 +442,26 @@
     {
      "ref": "fresh-parsley",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "tomato-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (1 cm)"
     },
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely sliced"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "olive-oil",
@@ -405,32 +471,61 @@
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (1 cm)"
     }
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:couscous-dry}} in a bowl. Pour over 250 ml boiling water."
+     "step_group": "Get ready",
+     "instruction": "Boil the kettle. Put {{ing:couscous-dry}} in the large bowl.",
+     "about_min": 1
     },
     {
-     "instruction": "Cover and leave 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}}.",
+     "about_min": 8,
+     "how": "Pat it dry first. Bunch it tight, slice across, then rock the knife through the pile until fine.",
+     "look_for": "Fine green flecks with no long strands. This is a parsley salad, so there should be a lot of it."
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}} finely.",
-     "while_waiting": true
+     "step_group": "Get ready",
+     "instruction": "Dice {{ing:tomato-medium}} into 1 cm pieces.",
+     "about_min": 4
     },
     {
-     "instruction": "Chop {{ing:tomato-medium}}, {{ing:cucumber}} and {{ing:spring-onion}} small."
+     "step_group": "Get ready",
+     "instruction": "Dice {{ing:cucumber}} into 1 cm pieces.",
+     "about_min": 3
     },
     {
-     "instruction": "Fluff the couscous with a fork."
+     "step_group": "Get ready",
+     "instruction": "Finely slice {{ing:spring-onion}}. Juice {{ing:lemon}}.",
+     "about_min": 3
     },
     {
-     "instruction": "Mix everything together."
+     "step_group": "Couscous",
+     "instruction": "Pour 250 ml boiling water over the couscous. Cover with the plate for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Water all soaked up, grains plump and tender."
     },
     {
-     "instruction": "Squeeze {{ing:lemon}} in and add {{ing:olive-oil}}."
+     "step_group": "Couscous",
+     "instruction": "Fluff with a fork. Leave to cool for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Separate, fluffy grains, warm rather than hot. Hot couscous wilts the parsley."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir in the parsley, tomato, cucumber and spring onion.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Add the lemon juice, {{ing:olive-oil}} and a pinch of salt. Mix and taste.",
+     "about_min": 1,
+     "look_for": "Bright, sharp and very green. Flat-tasting means it needs a little more salt or lemon.",
+     "technique": "season-taste"
     }
    ],
    "swaps": [

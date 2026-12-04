@@ -203,22 +203,38 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 25,
+   "wait_minutes": 60,
+   "equipment": [
+    "a sieve",
+    "a small saucepan with a lid",
+    "a large plate",
+    "a sharp knife and chopping board",
+    "a large frying pan or wok",
+    "a small non-stick frying pan",
+    "a wooden spoon"
+   ],
    "method_note": "Day-old cooked rice fries best. Fresh rice goes sticky. Most kimchi has fish in it; vegan kimchi makes this vegetarian.",
    "ingredients": [
     {
      "ref": "rice-basmati-dry",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cooked and chilled"
     },
     {
      "ref": "kimchi",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped, juice kept"
     },
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "egg-medium",
@@ -243,32 +259,76 @@
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet. Cool it, ideally overnight in the fridge.",
-     "note": "Already have cooked rice? Use about 400 g."
+     "step_group": "Get ready (the day before)",
+     "instruction": "Rinse {{ing:rice-basmati-dry}}. Boil with 300 ml water, cover, then cook on a low heat for 12 minutes.",
+     "duration_min": 12,
+     "look_for": "Water all gone and the grains tender.",
+     "note": "Already have cooked rice? Use about 400 g and start at the next stage.",
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Chop {{ing:kimchi}}. Slice {{ing:spring-onion}}."
+     "step_group": "Get ready (the day before)",
+     "instruction": "Spread the rice on the plate to cool. Chill for at least 1 hour, ideally overnight.",
+     "duration_min": 60,
+     "look_for": "Cold, firm grains that break apart. Warm rice turns sticky in the pan.",
+     "note": "Get cooked rice into the fridge within an hour."
     },
     {
-     "instruction": "Put a large frying pan on a high heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:kimchi}} into bite-sized pieces, keeping its juice.",
+     "about_min": 2
     },
     {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. Keep a handful of green tops for the end.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Break up the cold rice with your fingers.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:soy-sauce}}, {{ing:sesame-oil}} and {{ing:egg-medium}} by the hob.",
+     "about_min": 1,
+     "note": "Once the pan is hot this takes about 10 minutes. There is no time to chop then."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "On a high heat, warm {{ing:vegetable-oil}} in the large pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely. A wisp of smoke is fine.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Fry",
      "instruction": "Fry the kimchi for 2 minutes, until sizzling.",
-     "duration_min": 2
+     "duration_min": 2,
+     "look_for": "Sizzling hard, edges catching a little, smelling sour and savoury."
     },
     {
+     "step_group": "Fry",
      "instruction": "Add the rice. Fry for 5 minutes, stirring, until hot all through.",
-     "duration_min": 5
+     "duration_min": 5,
+     "how": "Press it flat, leave it 30 seconds, then turn it over. That gives crisp bits.",
+     "look_for": "Red-stained, steaming grains with some crisp bits. The rice must be piping hot right through."
     },
     {
-     "instruction": "Stir in {{ing:soy-sauce}}, {{ing:sesame-oil}} and most of the spring onion."
+     "step_group": "Fry",
+     "instruction": "Stir in the soy sauce, sesame oil and most of the spring onion. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fry {{ing:egg-medium}} in a second pan for 3 minutes, until the whites set.",
-     "duration_min": 3
+     "step_group": "Eggs",
+     "instruction": "In the small pan on a medium heat, fry the eggs for 3 minutes, until the whites set.",
+     "duration_min": 3,
+     "look_for": "Whites set and opaque with crisp edges, yolks still runny."
     },
     {
-     "instruction": "Serve the rice topped with an egg and the last spring onion."
+     "step_group": "To serve",
+     "instruction": "Serve the rice with an egg on top and the last spring onion.",
+     "about_min": 1
     }
    ],
    "swaps": [
