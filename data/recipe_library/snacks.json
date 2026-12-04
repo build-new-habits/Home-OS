@@ -255,6 +255,19 @@
     "vegetarian",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 32,
+   "wait_minutes": 30,
+   "equipment": [
+    "two large baking trays lined with baking paper",
+    "a sharp knife and chopping board",
+    "a large mixing bowl",
+    "a small saucepan",
+    "a wooden spoon",
+    "oven gloves",
+    "an airtight jar or tub"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -265,7 +278,8 @@
     {
      "ref": "almonds",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "pumpkin-seeds",
@@ -295,30 +309,67 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 160C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 160C. Line two baking trays with baking paper.",
+     "about_min": 2
     },
     {
-     "instruction": "Chop {{ing:almonds}} roughly."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:almonds}}.",
+     "about_min": 3,
+     "look_for": "Pieces about a third of an almond. A little dust is fine."
     },
     {
-     "instruction": "Mix {{ing:oats-rolled}}, the almonds, {{ing:pumpkin-seeds}} and {{ing:cinnamon-ground}}."
+     "step_group": "Get ready",
+     "instruction": "In the large bowl, mix {{ing:oats-rolled}}, the almonds, {{ing:pumpkin-seeds}} and {{ing:cinnamon-ground}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Warm {{ing:honey}} and {{ing:vegetable-oil}} together in a pan."
+     "step_group": "Get ready",
+     "instruction": "Weigh out {{ing:raisins}} and set them aside for the end.",
+     "about_min": 1
     },
     {
-     "instruction": "Pour over the oats and stir until coated."
+     "step_group": "Bake",
+     "instruction": "On a low heat, warm {{ing:honey}} and {{ing:vegetable-oil}} in the small pan for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Runny and blended, warm but not bubbling. Boiling honey can catch and burn."
     },
     {
-     "instruction": "Spread on a tray. Bake 25 minutes, stirring twice.",
-     "duration_min": 25
+     "step_group": "Bake",
+     "instruction": "Pour over the oats. Stir for about 2 minutes, until everything is coated.",
+     "about_min": 2,
+     "look_for": "No dry, pale oats left: every flake glossy."
     },
     {
-     "instruction": "Stir in {{ing:raisins}} after it comes out.",
-     "note": "Raisins burn if they go in the oven."
+     "step_group": "Bake",
+     "instruction": "Spread thinly over the two trays.",
+     "about_min": 2,
+     "look_for": "One even layer. Thick heaps stay soft in the middle."
     },
     {
-     "instruction": "Cool completely before storing."
+     "step_group": "Bake",
+     "instruction": "Bake at 160C for 25 minutes, stirring every 8 minutes.",
+     "duration_min": 25,
+     "how": "Stir the edges into the middle, as they colour first. Swap the trays between shelves each time you stir.",
+     "look_for": "Even golden brown and smelling toasty. Dark brown edges mean it should come out now."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Stir the raisins in while the granola is hot on the trays.",
+     "about_min": 1,
+     "note": "Raisins go hard and bitter if they bake."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Leave on the trays for 30 minutes to cool and crisp up.",
+     "duration_min": 30,
+     "look_for": "Crunchy all through once cold. Still soft means it needed a few more minutes in the oven."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Store in the airtight jar for up to 2 weeks.",
+     "about_min": 1
     }
    ],
    "swaps": [

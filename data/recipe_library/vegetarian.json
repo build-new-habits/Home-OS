@@ -512,32 +512,46 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 38,
+   "equipment": [
+    "a large roasting tray (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "a spatula",
+    "oven gloves"
+   ],
    "method_note": "One tray. Nothing to watch.",
    "ingredients": [
     {
      "ref": "halloumi",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm cubes"
     },
     {
      "ref": "courgette",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm pieces"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "left whole"
     },
     {
      "ref": "olive-oil",
@@ -552,24 +566,60 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:courgette}}, {{ing:pepper-bell}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:courgette}} lengthways. Cut into 2 cm chunks.",
+     "about_min": 3
     },
     {
-     "instruction": "Toss on a tray with {{ing:olive-oil}} and {{ing:dried-oregano}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 3 cm pieces.",
+     "about_min": 3
     },
     {
-     "instruction": "Roast 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} into 8 wedges through the root.",
+     "about_min": 2,
+     "how": "Leave the root on: it holds each wedge together in the oven."
     },
     {
-     "instruction": "Cube {{ing:halloumi}} and add it with {{ing:cherry-tomato}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:halloumi}} into 2 cm cubes. Set aside with {{ing:cherry-tomato}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Roast 15 minutes more, until the halloumi is golden.",
-     "duration_min": 15
+     "step_group": "Roast",
+     "instruction": "On the tray, toss the vegetables with {{ing:olive-oil}}, {{ing:dried-oregano}} and a pinch of salt.",
+     "about_min": 2,
+     "look_for": "Everything glossy and in one layer with a little space. Crowded veg steams instead of browning: use two trays if needed."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Courgette softening and the onion edges starting to char.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Add the halloumi and tomatoes. Turn everything once with the spatula.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes more, until the halloumi is golden.",
+     "duration_min": 15,
+     "look_for": "Halloumi golden at the corners, tomatoes split and slumped. Black edges on the veg mean it should come out now."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon onto plates with the juices from the tray. Serve hot.",
+     "about_min": 1,
+     "note": "Halloumi turns rubbery as it cools."
     }
    ]
   },
@@ -1020,17 +1070,33 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 85,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a colander",
+    "a peeler",
+    "a grater",
+    "a frying pan",
+    "a wooden spoon",
+    "a baking dish (about 20 x 30 cm)",
+    "foil",
+    "oven gloves"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "leek",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced into 1 cm rounds, washed"
     },
     {
      "ref": "potato-large",
      "quantity": 5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, sliced 3 mm thick"
     },
     {
      "ref": "single-cream",
@@ -1040,7 +1106,8 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     },
     {
      "ref": "butter-block",
@@ -1050,40 +1117,75 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C.",
+     "about_min": 1
     },
     {
-     "instruction": "Slice {{ing:leek}} into rounds and rinse them."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:leek}} into 1 cm rounds. Rinse well in the colander and drain.",
+     "about_min": 5,
+     "look_for": "No grit between the rings. Soil hides near the green end."
     },
     {
-     "instruction": "Peel {{ing:potato-large}} and slice thinly."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-large}}. Slice them about 3 mm thick.",
+     "about_min": 12,
+     "look_for": "Thin, even slices, about the thickness of two coins. Thick slices stay hard in the middle."
     },
     {
-     "instruction": "Melt {{ing:butter-block}} and cook the leeks 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. Grate {{ing:cheddar-cheese}}.",
+     "about_min": 3
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it. Cook 1 minute.",
-     "duration_min": 1
+     "step_group": "Leeks",
+     "instruction": "On a medium-low heat, melt {{ing:butter-block}} in the frying pan. Cook the leeks for 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Soft, bright and collapsed, not browned.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Layer the potato and leeks in a dish."
+     "step_group": "Leeks",
+     "instruction": "Add the garlic. Cook for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells sweet and stays pale."
     },
     {
-     "instruction": "Pour {{ing:single-cream}} over."
+     "step_group": "Assemble",
+     "instruction": "Layer the potato and leeks in the dish, ending with potato.",
+     "about_min": 4,
+     "how": "Overlap the slices like roof tiles and season each layer with a little salt and pepper."
     },
     {
-     "instruction": "Cover with foil. Bake 45 minutes.",
-     "duration_min": 45
+     "step_group": "Assemble",
+     "instruction": "Pour {{ing:single-cream}} evenly over the top.",
+     "about_min": 1,
+     "look_for": "Cream comes about two-thirds of the way up. Press the top layer down with your hand."
     },
     {
-     "instruction": "Uncover, grate {{ing:cheddar-cheese}} on top, bake 20 minutes.",
-     "duration_min": 20
+     "step_group": "Bake",
+     "instruction": "Cover with foil. Bake at 190C for 45 minutes.",
+     "duration_min": 45,
+     "look_for": "A knife goes through the middle of the dish with no resistance. Still firm needs 10 more minutes."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Remove the foil. Scatter over the cheese and bake for 20 minutes more.",
+     "duration_min": 20,
+     "look_for": "Golden, bubbling top, the cream thick at the edges."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The cream settles so it cuts cleanly."
     }
    ],
    "swaps": [

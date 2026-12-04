@@ -99,6 +99,15 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 4,
+   "equipment": [
+    "a peeler",
+    "a sharp knife and chopping board",
+    "a toaster or grill",
+    "a serving bowl and a large plate"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -109,17 +118,20 @@
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into sticks"
     },
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into sticks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into strips"
     },
     {
      "ref": "pitta-bread",
@@ -129,13 +141,37 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:carrot-medium}}, {{ing:cucumber}} and {{ing:pepper-bell}} into sticks."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Cut into sticks about 1 cm thick.",
+     "about_min": 4,
+     "look_for": "Sticks about the length of a finger, sturdy enough to scoop with."
     },
     {
-     "instruction": "Warm {{ing:pitta-bread}} and cut into strips."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cucumber}} into sticks the same size.",
+     "about_min": 2,
+     "how": "Cut it in half, then each half into quarters lengthways. Scoop out the wet seeds with a teaspoon if you like."
     },
     {
-     "instruction": "Put {{ing:hummus}} in a bowl in the middle."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into strips.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Spoon {{ing:hummus}} into the bowl. Set it in the middle of the plate.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Toast {{ing:pitta-bread}} on a medium setting for 2 minutes, until warm and puffed.",
+     "duration_min": 2,
+     "look_for": "Hot, soft and lightly golden. Hard and brown means it will snap rather than scoop."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut each pitta into strips. Arrange the vegetables and pitta round the hummus.",
+     "about_min": 2
     }
    ]
   },
@@ -417,12 +453,24 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 64,
+   "equipment": [
+    "a fork",
+    "a grater",
+    "a small saucepan",
+    "a wooden spoon",
+    "a sharp knife",
+    "oven gloves"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "potato-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed and dried"
     },
     {
      "ref": "baked-beans",
@@ -432,7 +480,8 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     },
     {
      "ref": "butter-block",
@@ -442,25 +491,45 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C.",
+     "about_min": 1
     },
     {
-     "instruction": "Prick {{ing:potato-large}} all over with a fork."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:potato-large}}, dry well and prick all over with a fork.",
+     "about_min": 2,
+     "note": "Steam needs somewhere to go, or the skin can split."
     },
     {
-     "instruction": "Bake 60 minutes, until a knife slides in.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. Put out {{ing:butter-block}} to soften.",
+     "about_min": 2
     },
     {
-     "instruction": "Heat {{ing:baked-beans}} in a pan 5 minutes.",
+     "step_group": "Potatoes",
+     "instruction": "Put the potatoes on the oven shelf. Bake at 200C for 60 minutes.",
+     "duration_min": 60,
+     "look_for": "Skin crisp and crackly, and a knife slides into the middle with no resistance. Still firm in the centre needs 10 more minutes."
+    },
+    {
+     "step_group": "Beans",
+     "instruction": "On a medium-low heat, warm {{ing:baked-beans}} in the small pan for 5 minutes.",
      "duration_min": 5,
+     "how": "Start them when the potatoes have about 5 minutes left. Stir every minute: beans catch on the bottom.",
+     "look_for": "Steaming and bubbling gently at the edges. A thick crust on the bottom means the heat is too high.",
      "while_waiting": true
     },
     {
-     "instruction": "Split the potatoes and add {{ing:butter-block}}."
+     "step_group": "To serve",
+     "instruction": "Cut a cross in each potato. Squeeze the sides to open it.",
+     "about_min": 1,
+     "how": "Hold the potato in a cloth: it is very hot."
     },
     {
-     "instruction": "Spoon the beans over. Grate {{ing:cheddar-cheese}} on top."
+     "step_group": "To serve",
+     "instruction": "Push the butter into the potatoes. Spoon the beans over and top with the cheese.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -590,12 +659,24 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 15,
+   "equipment": [
+    "a kettle",
+    "a heatproof bowl and a plate to cover it",
+    "a sharp knife and chopping board",
+    "a non-stick frying pan",
+    "a fish slice",
+    "a fork"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "halloumi",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced 1 cm thick"
     },
     {
      "ref": "couscous-dry",
@@ -605,17 +686,20 @@
     {
      "ref": "cherry-tomato",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved"
     },
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (1 cm)"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "olive-oil",
@@ -625,33 +709,62 @@
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:couscous-dry}} in a bowl. Pour over 200 ml boiling water."
+     "step_group": "Get ready",
+     "instruction": "Boil the kettle. Put {{ing:couscous-dry}} in the heatproof bowl.",
+     "about_min": 1
     },
     {
-     "instruction": "Cover and leave 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. Dice {{ing:cucumber}} into 1 cm pieces.",
+     "about_min": 4
     },
     {
-     "instruction": "Slice {{ing:halloumi}} and fry 3 minutes a side, until golden.",
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:halloumi}} about 1 cm thick. Pat dry with kitchen paper.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-parsley}}. Juice {{ing:lemon}}.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Couscous",
+     "instruction": "Pour 200 ml boiling water over the couscous. Cover and leave for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "All the water soaked up and the grains swollen and soft. Still hard means 2 more minutes under the plate."
+    },
+    {
+     "step_group": "Halloumi",
+     "instruction": "On a medium-high heat, dry-fry the halloumi for 3 minutes a side.",
      "duration_min": 6,
+     "how": "No oil needed in a non-stick pan. Lay the slices flat with space between and turn them once with the fish slice.",
+     "look_for": "A deep golden crust on both sides, soft inside. Black patches mean the heat is too high.",
      "while_waiting": true
     },
     {
-     "instruction": "Halve {{ing:cherry-tomato}} and chop {{ing:cucumber}}."
+     "step_group": "To serve",
+     "instruction": "Fluff the couscous with a fork. Mix in the tomato and cucumber.",
+     "about_min": 2,
+     "look_for": "Separate, fluffy grains with no clumps."
     },
     {
-     "instruction": "Fluff the couscous. Mix in the vegetables."
+     "step_group": "To serve",
+     "instruction": "Stir in {{ing:olive-oil}}, the lemon juice and a pinch of salt.",
+     "about_min": 1,
+     "technique": "season-taste"
     },
     {
-     "instruction": "Add {{ing:olive-oil}} and squeeze in {{ing:lemon}}."
-    },
-    {
-     "instruction": "Lay the halloumi on top. Chop {{ing:fresh-parsley}} over."
+     "step_group": "To serve",
+     "instruction": "Lay the hot halloumi on top. Scatter over the parsley.",
+     "about_min": 1,
+     "note": "Halloumi turns rubbery as it cools, so eat it straight away."
     }
    ],
    "swaps": [

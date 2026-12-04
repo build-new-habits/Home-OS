@@ -16,6 +16,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 23,
+   "equipment": [
+    "an ovenproof non-stick frying pan (about 24 cm)",
+    "a sharp knife and chopping board",
+    "a large mixing bowl",
+    "a fork",
+    "a spatula",
+    "oven gloves"
+   ],
    "method_note": "It is meant to be more herb than egg. Very green inside.",
    "ingredients": [
     {
@@ -26,22 +37,26 @@
     {
      "ref": "fresh-parsley",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves and thin stalks, finely chopped"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves and thin stalks, finely chopped"
     },
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely sliced"
     },
     {
      "ref": "walnuts",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "turmeric-ground",
@@ -61,33 +76,66 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C, with a shelf in the middle.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}}, {{ing:fresh-coriander}} and {{ing:spring-onion}} finely."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}} and {{ing:fresh-coriander}}, thin stalks and all.",
+     "about_min": 8,
+     "how": "Pat the herbs dry first. Bunch them tight, slice across, then rock the knife back and forth through the pile.",
+     "look_for": "Fine green flecks with no long strands. A dark, wet paste means the herbs were wet or the knife is blunt."
     },
     {
-     "instruction": "Chop {{ing:walnuts}} roughly."
+     "step_group": "Get ready",
+     "instruction": "Finely slice {{ing:spring-onion}}, green tops included.",
+     "about_min": 2
     },
     {
-     "instruction": "Beat {{ing:egg-medium}} with {{ing:turmeric-ground}} and {{ing:baking-powder}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:walnuts}}.",
+     "about_min": 1,
+     "look_for": "Pieces about the size of a pea."
     },
     {
-     "instruction": "Stir in the herbs, spring onion and walnuts."
+     "step_group": "Get ready",
+     "instruction": "In the large bowl, beat {{ing:egg-medium}} with {{ing:turmeric-ground}}, {{ing:baking-powder}} and a pinch of salt.",
+     "about_min": 2,
+     "how": "Beat with a fork until no streaks of white are left. The baking powder helps it puff a little in the oven."
     },
     {
-     "instruction": "Heat {{ing:olive-oil}} in an ovenproof frying pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Stir the herbs, spring onion and walnuts into the egg.",
+     "about_min": 1,
+     "look_for": "Much more green than yellow: a thick, speckled mix. That is how it should be."
     },
     {
-     "instruction": "Pour in the mix. Cook 5 minutes, until the edges set.",
-     "duration_min": 5
+     "step_group": "Cook",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the ovenproof pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan. Smoke means it is too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Bake 15 minutes, until firm in the middle.",
-     "duration_min": 15
+     "step_group": "Cook",
+     "instruction": "Pour in the egg mix and level it. Cook on a medium heat for 5 minutes.",
+     "duration_min": 5,
+     "how": "Spread it to the edges with the spatula, then leave it alone so the bottom sets.",
+     "look_for": "Edges set and pulling away from the pan, middle still wet. Lift an edge: the underside should be brown, not black."
     },
     {
-     "instruction": "Cut into wedges. Good warm or cold."
+     "step_group": "Cook",
+     "instruction": "Move the pan to the oven. Bake at 180C for 15 minutes, until firm in the middle.",
+     "duration_min": 15,
+     "how": "Use oven gloves. The handle gets very hot and stays hot afterwards.",
+     "look_for": "Firm when pressed in the middle, with no wet egg showing. A knife pushed into the centre comes out clean."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest in the pan for 2 minutes. Loosen the edges and cut into wedges.",
+     "duration_min": 2,
+     "look_for": "It slides out in one piece and cuts cleanly. Good warm or at room temperature.",
+     "note": "Keep a cloth over the hot handle."
     }
    ],
    "swaps": [

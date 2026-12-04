@@ -119,6 +119,16 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 8,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a medium saucepan",
+    "a ladle",
+    "chopsticks or a teaspoon"
+   ],
    "method_note": "Miso is added off the boil. Boiling it dulls the flavour.",
    "ingredients": [
     {
@@ -134,12 +144,14 @@
     {
      "ref": "tofu-firm",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained, cut into 1.5 cm cubes"
     },
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "spinach",
@@ -154,23 +166,48 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:tofu-firm}} into small cubes. Slice {{ing:spring-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tofu-firm}}, pat dry and cut into 1.5 cm cubes.",
+     "about_min": 2
     },
     {
-     "instruction": "Bring {{ing:water}} to a simmer (small bubbles) in a pan."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Add the tofu and {{ing:spinach}}. Cook 2 minutes, until the spinach wilts.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:miso-paste}}, {{ing:spinach}} and {{ing:soy-sauce}} by the hob.",
+     "about_min": 1
     },
     {
-     "instruction": "Take off the heat. Put {{ing:miso-paste}} in a ladle."
+     "step_group": "Soup",
+     "instruction": "On a medium-high heat, bring {{ing:water}} to a simmer, about 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Small bubbles rising steadily, not a rolling boil."
     },
     {
-     "instruction": "Lower the ladle into the soup. Stir until the miso dissolves."
+     "step_group": "Soup",
+     "instruction": "Add the tofu and spinach. Cook for 2 minutes, until the spinach wilts.",
+     "duration_min": 2,
+     "look_for": "Spinach dark green and floppy, tofu warmed through."
     },
     {
-     "instruction": "Stir in {{ing:soy-sauce}}. Serve topped with the spring onion."
+     "step_group": "Soup",
+     "instruction": "Take the pan off the heat. Put the miso in the ladle.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Soup",
+     "instruction": "Lower the ladle into the soup. Stir the miso until it dissolves, about 1 minute.",
+     "about_min": 1,
+     "how": "Stir with chopsticks or a teaspoon inside the ladle, letting hot soup in, until it is all loose.",
+     "look_for": "Soup cloudy and evenly golden, with no lumps of miso."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir in the soy sauce. Serve topped with the spring onion.",
+     "about_min": 1
     }
    ],
    "swaps": [
