@@ -147,6 +147,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 38,
+   "equipment": [
+    "a large dry frying pan",
+    "a large saucepan (at least 3 litres)",
+    "tongs",
+    "two forks",
+    "a heatproof bowl",
+    "a colander",
+    "a ladle",
+    "a sharp knife and chopping board",
+    "4 deep bowls",
+    "a meat thermometer (optional)"
+   ],
    "method_note": "The broth is the point. Taste it before serving and add lime or fish sauce to suit.",
    "ingredients": [
     {
@@ -157,12 +172,14 @@
     {
      "ref": "ginger-fresh",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sliced (5 mm), skin on"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and halved"
     },
     {
      "ref": "cinnamon-ground",
@@ -187,77 +204,115 @@
     {
      "ref": "beansprouts",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Halve {{ing:onion-medium}}. Slice {{ing:ginger-fresh}}.",
-     "step_group": "Broth"
+     "step_group": "Get ready",
+     "instruction": "Peel and halve {{ing:onion-medium}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a dry frying pan on a high heat. Char the onion and ginger 5 minutes.",
-     "note": "Blackened in places is right. It sweetens the broth.",
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:ginger-fresh}} about 5 mm thick. No need to peel it.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:beansprouts}}. Drain them well.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-coriander}} and {{ing:fresh-mint}}.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:chilli-fresh}}. Cut {{ing:lime}} into wedges.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Broth",
+     "instruction": "On a high heat, char the onion and ginger in the dry frying pan for 5 minutes.",
      "duration_min": 5,
-     "step_group": "Broth"
+     "how": "Onion cut side down. Turn the ginger once.",
+     "look_for": "Blackened in patches and smelling sweet and smoky.",
+     "note": "Blackened in places is right. It sweetens the broth."
     },
     {
-     "instruction": "Put them in a large pan with {{ing:stock-chicken}} and {{ing:cinnamon-ground}}.",
-     "step_group": "Broth"
+     "step_group": "Broth",
+     "instruction": "Put them in the large pan with {{ing:stock-chicken}} and {{ing:cinnamon-ground}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:chicken-breast-skinless}} whole. Simmer (small bubbles) 20 minutes.",
+     "step_group": "Broth",
+     "instruction": "Add {{ing:chicken-breast-skinless}} whole. Simmer on a medium-low heat for 20 minutes.",
      "duration_min": 20,
-     "step_group": "Broth"
+     "how": "Bring it up to small bubbles, then hold it there. A hard boil makes chicken tough.",
+     "look_for": "Chicken white all through when cut at the thickest point, or 75C on a thermometer.",
+     "technique": "check-chicken"
     },
     {
-     "instruction": "Lift out the chicken. Shred it with two forks.",
-     "step_group": "Broth"
-    },
-    {
-     "instruction": "Stir {{ing:fish-sauce}} into the broth.",
-     "step_group": "Broth"
-    },
-    {
-     "instruction": "Soak {{ing:rice-noodles-dry}} following the packet. Drain.",
-     "step_group": "To serve",
+     "step_group": "Broth",
+     "instruction": "Soak {{ing:rice-noodles-dry}} for about 8 minutes, or the packet time. Drain.",
+     "duration_min": 8,
+     "look_for": "Soft and slippery with no hard white centre. Rinse under cold water if they start to stick.",
      "while_waiting": true
     },
     {
-     "instruction": "Share noodles and chicken between four bowls.",
-     "step_group": "To serve"
+     "step_group": "Broth",
+     "instruction": "Lift out the chicken. Shred it with two forks, about 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Ladle the broth over, leaving the onion and ginger behind.",
-     "step_group": "To serve"
+     "step_group": "Broth",
+     "instruction": "Stir {{ing:fish-sauce}} into the broth. Taste it.",
+     "about_min": 1,
+     "how": "It should taste savoury and bright. Add a squeeze of the lime if it needs lifting.",
+     "note": "The broth is the point. Taste it before serving and add lime or fish sauce to suit.",
+     "technique": "season-taste"
     },
     {
-     "instruction": "Top with {{ing:beansprouts}}, {{ing:fresh-coriander}}, {{ing:fresh-mint}} and sliced {{ing:chilli-fresh}}.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Share the noodles and chicken between the four bowls.",
+     "about_min": 2
     },
     {
-     "instruction": "Serve with wedges of {{ing:lime}}.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Ladle the hot broth over, leaving the onion and ginger behind.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top with the beansprouts, coriander, mint and chilli. Serve with the lime wedges.",
+     "about_min": 1
     }
    ],
    "swaps": [

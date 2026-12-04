@@ -14,6 +14,18 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 42,
+   "wait_minutes": 60,
+   "equipment": [
+    "a 20 cm square baking tin",
+    "baking paper",
+    "a medium saucepan",
+    "a wooden spoon",
+    "a metal spoon",
+    "a sharp knife"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -24,7 +36,8 @@
     {
      "ref": "butter-block",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into cubes"
     },
     {
      "ref": "golden-syrup",
@@ -39,27 +52,69 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 170C. Line a tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 170C.",
+     "about_min": 1
     },
     {
-     "instruction": "Melt {{ing:butter-block}}, {{ing:golden-syrup}} and {{ing:sugar-soft-brown}} in a pan."
+     "step_group": "Get ready",
+     "instruction": "Line the tin with baking paper.",
+     "about_min": 3,
+     "how": "Cut a square a little bigger than the tin and press it into the corners, letting it come up the sides."
     },
     {
-     "instruction": "Stir until the sugar has dissolved."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-block}} into cubes.",
+     "about_min": 1,
+     "how": "Small cubes melt evenly, so the sugar does not catch first."
     },
     {
-     "instruction": "Take off the heat. Stir in {{ing:oats-rolled}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:oats-rolled}}.",
+     "about_min": 1
     },
     {
-     "instruction": "Press into the tin firmly.",
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:golden-syrup}} and {{ing:sugar-soft-brown}} into the pan.",
+     "about_min": 1,
+     "how": "Wipe the spoon with a little oil first and the syrup slides off."
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Add the butter. Melt everything on a low heat for 5 minutes, stirring.",
+     "duration_min": 5,
+     "look_for": "All melted and the sugar dissolved: no gritty feel on the spoon. Do not let it boil; that makes hard flapjacks."
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Take off the heat. Stir in the oats until every one is coated.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Tip into the tin. Press it down firmly and evenly.",
+     "about_min": 2,
+     "how": "Use the back of the metal spoon and push into the corners.",
      "note": "Loose flapjack crumbles when you cut it."
     },
     {
-     "instruction": "Bake 25 minutes, until golden at the edges.",
-     "duration_min": 25
+     "step_group": "Bake",
+     "instruction": "Bake at 170C for 25 minutes, until golden at the edges.",
+     "duration_min": 25,
+     "look_for": "Golden at the edges, a little paler in the middle and still soft; it firms as it cools. Dark brown means overbaked and hard."
     },
     {
-     "instruction": "Cut into squares while warm. Cool in the tin."
+     "step_group": "Bake",
+     "instruction": "Leave in the tin for 10 minutes, then cut into 12 squares.",
+     "duration_min": 10,
+     "how": "Cut while warm; cold flapjack shatters. Leave the pieces in the tin.",
+     "look_for": "The knife goes through cleanly with a little pressure."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Cool completely in the tin for 1 hour before lifting out.",
+     "duration_min": 60,
+     "look_for": "Firm and holding together when lifted. Keep in a sealed tin for up to 5 days."
     }
    ],
    "swaps": [
@@ -85,12 +140,24 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 15,
+   "wait_minutes": 30,
+   "equipment": [
+    "a food processor",
+    "a spatula",
+    "a shallow bowl",
+    "a plate lined with baking paper",
+    "a sealed box for storing"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "dates-pitted",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "checked for stones"
     },
     {
      "ref": "oats-rolled",
@@ -115,23 +182,55 @@
    ],
    "steps": [
     {
-     "instruction": "Blitz {{ing:dates-pitted}} until they form a paste."
+     "step_group": "Get ready",
+     "instruction": "Check {{ing:dates-pitted}} for stones. Pull out any you find.",
+     "about_min": 2,
+     "how": "Squeeze each one gently; a stone feels hard. Very dry dates: soak in hot water for 10 minutes and drain well."
     },
     {
-     "instruction": "Add {{ing:oats-rolled}}, {{ing:peanut-butter}} and {{ing:cocoa-powder}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:oats-rolled}}, {{ing:peanut-butter}} and {{ing:cocoa-powder}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Blitz again until it holds together when pressed."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:desiccated-coconut}} into the shallow bowl.",
+     "about_min": 1
     },
     {
-     "instruction": "Roll into balls the size of a walnut."
+     "step_group": "Get ready",
+     "instruction": "Line a plate with baking paper.",
+     "about_min": 1
     },
     {
-     "instruction": "Roll them in {{ing:desiccated-coconut}}."
+     "step_group": "Mix",
+     "instruction": "Blitz the dates in the food processor for about 1 minute, into a paste.",
+     "about_min": 1,
+     "look_for": "A thick, sticky paste that balls up around the blade. Scrape down the sides once."
     },
     {
-     "instruction": "Chill 30 minutes before eating.",
-     "duration_min": 30
+     "step_group": "Mix",
+     "instruction": "Add the oats, peanut butter and cocoa. Blitz for about 1 minute more.",
+     "about_min": 1,
+     "look_for": "Holds together when pinched; dark and sticky. Still crumbly: add a teaspoon of water and blitz again."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Roll the mixture into walnut-sized balls, about 10 minutes.",
+     "about_min": 10,
+     "how": "About a heaped tablespoon each. Damp hands stop it sticking.",
+     "look_for": "Smooth, round balls with no cracks."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Roll each ball in the coconut, about 3 minutes in all.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Chill on the lined plate for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Firm and holding their shape. Keep them in the sealed box in the fridge for up to a week."
     }
    ],
    "swaps": [
@@ -522,12 +621,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 36,
+   "equipment": [
+    "a large baking tray",
+    "a sieve",
+    "a clean tea towel or kitchen paper",
+    "a spoon"
+   ],
    "method_note": "Dry them well. Wet chickpeas steam instead of crisping.",
    "ingredients": [
     {
      "ref": "chickpeas-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, rinsed and patted dry"
     },
     {
      "ref": "olive-oil",
@@ -552,22 +661,41 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C.",
+     "about_min": 1
     },
     {
-     "instruction": "Drain and rinse {{ing:chickpeas-tinned}}. Pat dry with kitchen roll."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:chickpeas-tinned}} in the sieve.",
+     "about_min": 1
     },
     {
-     "instruction": "Toss on a baking tray with {{ing:olive-oil}}, {{ing:paprika}}, {{ing:cumin-ground}} and {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Pat the chickpeas dry with the tea towel or kitchen paper.",
+     "about_min": 3,
+     "how": "Roll them gently in the towel. Throw away any loose skins that slip off; they burn.",
+     "look_for": "Dry to the touch, with no shine of water.",
+     "note": "Dry them well. Wet chickpeas steam instead of crisping."
     },
     {
-     "instruction": "Roast for 30 minutes, until crunchy. Shake the tray halfway.",
-     "duration_min": 30
+     "step_group": "Roast",
+     "instruction": "Toss them on the tray with {{ing:olive-oil}}, {{ing:paprika}}, {{ing:cumin-ground}} and {{ing:salt}}.",
+     "about_min": 1,
+     "how": "Spread them in one layer with space around each one."
     },
     {
-     "instruction": "Cool for 5 minutes on the tray.",
-     "note": "They crisp up more as they cool.",
-     "duration_min": 5
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 30 minutes, shaking the tray halfway.",
+     "duration_min": 30,
+     "look_for": "Deep golden and rattling on the tray; one bitten should crunch. Soft in the middle: 5 more minutes. Dark brown and bitter: too long."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Leave them to cool on the tray for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Crunchier as they cool. Eat them the same day; they soften in a sealed box.",
+     "note": "They crisp up more as they cool."
     }
    ]
   },

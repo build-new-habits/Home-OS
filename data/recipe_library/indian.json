@@ -828,12 +828,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 28,
+   "equipment": [
+    "a sieve",
+    "a saucepan with a lid, for the rice",
+    "a large, wide frying pan or sauté pan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a small bowl",
+    "a wooden spoon"
+   ],
    "method_note": "Tangy and coconutty. The fish goes in last and only needs a few minutes.",
    "ingredients": [
     {
      "ref": "cod-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 4 cm chunks"
     },
     {
      "ref": "coconut-milk-tinned",
@@ -843,17 +856,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -873,7 +889,8 @@
     {
      "ref": "coriander-ground",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured out"
     },
     {
      "ref": "chilli-powder",
@@ -883,7 +900,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "vegetable-oil",
@@ -893,41 +911,114 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}}. Crush {{ing:garlic-clove}}. Grate {{ing:ginger-fresh}}."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in a sieve until the water runs clearer.",
+     "about_min": 2,
+     "how": "Swirl it under the cold tap with your fingers. Rinsing washes off loose starch so the grains cook separate, not gluey."
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wide pan. Fry the onion 8 minutes, until golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add garlic, ginger, {{ing:turmeric-ground}}, {{ing:cumin-ground}}, {{ing:coriander-ground}} and {{ing:chilli-powder}}. Stir 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}.",
+     "about_min": 1,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:coconut-milk-tinned}}. Simmer 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}} and finely grate it.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon. It gets round the knobbly bits better than a peeler."
     },
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:turmeric-ground}}, {{ing:cumin-ground}}, {{ing:coriander-ground}} and {{ing:chilli-powder}} into the small bowl.",
+     "about_min": 1,
+     "how": "They all go in at once, and ground spice catches fast in hot oil. Having them in one bowl means no hunting for jars."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cod-fillet}} into 4 cm chunks. Keep them in the fridge.",
+     "about_min": 3,
+     "how": "Run your fingertips along the flesh and pull out any small bones. Wash your hands and the board afterwards.",
+     "look_for": "Even chunks about the size of a small matchbox, so they all cook in the same time."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}, stalks and all.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium heat, fry the onion in {{ing:vegetable-oil}} for 8 minutes, until golden.",
+     "duration_min": 8,
+     "how": "Heat the oil in the wide pan for a minute first. Stir every minute or two so the onion colours evenly.",
+     "look_for": "Soft and golden at the edges, smelling sweet. Dark brown or black bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the garlic, ginger and spices. Stir for 1 minute on a medium heat.",
+     "duration_min": 1,
+     "how": "Keep it moving so nothing sits on the hot base.",
+     "look_for": "A warm, toasty smell and the onion turns yellow. A sharp, burnt smell means it went too far: add a splash of water.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Stir in {{ing:chopped-tomatoes-tinned}} and {{ing:coconut-milk-tinned}}. Simmer on a medium-low heat for 10 minutes.",
+     "duration_min": 10,
+     "how": "Shake the coconut tin before opening; it separates. Scrape the bottom of the pan as you stir. Small bubbles, not a rolling boil.",
+     "look_for": "A little thicker, coating the back of the spoon, orange-gold. Oily spots splitting out mean it boiled too hard: turn it down.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Cook the rice in the lidded pan for 12 minutes, following the packet.",
      "duration_min": 12,
+     "look_for": "Water gone, small steam holes on the surface, grains soft with no chalky middle.",
+     "technique": "cook-rice",
      "while_waiting": true
     },
     {
-     "instruction": "Cut {{ing:cod-fillet}} into chunks. Lay in the sauce. Simmer 6 minutes, until it flakes.",
-     "duration_min": 6
+     "step_group": "The fish",
+     "instruction": "Lay the cod in the sauce. Simmer on a low heat for 6 minutes, until it flakes.",
+     "duration_min": 6,
+     "how": "Push each piece under the sauce, then leave them alone: stirring breaks them up. Spoon sauce over any that poke out.",
+     "look_for": "White all through with no glassy centre, and it flakes when pressed with a fork. Falling into shreds means it went too long."
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}. Scatter {{ing:fresh-coriander}}. Serve with the rice."
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime into the curry. Taste it.",
+     "about_min": 1,
+     "how": "Add a little at a time. It should taste bright and tangy against the coconut.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the coriander over. Serve with the rice.",
+     "about_min": 1
     }
    ],
    "swaps": [

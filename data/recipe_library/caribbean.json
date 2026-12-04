@@ -208,6 +208,21 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 32,
+   "equipment": [
+    "a medium saucepan",
+    "a slotted spoon",
+    "a large frying pan",
+    "a mixing bowl",
+    "a measuring jug",
+    "a fork or whisk",
+    "a sharp knife and chopping board",
+    "a tablespoon",
+    "a fish slice",
+    "a plate lined with kitchen paper"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -228,17 +243,20 @@
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "water",
      "quantity": 180,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "cold, measured into a jug"
     },
     {
      "ref": "vegetable-oil",
@@ -248,30 +266,78 @@
    ],
    "steps": [
     {
-     "instruction": "Poach {{ing:cod-fillet}} in simmering water 6 minutes. Drain and flake.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:spring-onion}}.",
+     "about_min": 2
     },
     {
-     "instruction": "Chop {{ing:spring-onion}} and {{ing:chilli-fresh}} finely."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:chilli-fresh}}.",
+     "about_min": 1,
+     "how": "Take the seeds out for less heat. Wash your hands after."
     },
     {
-     "instruction": "Mix {{ing:flour-plain}} and {{ing:baking-powder}} in a bowl."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:flour-plain}} and {{ing:baking-powder}} in the bowl.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:water}} slowly to make a thick batter."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:water}} into the jug.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in the fish, spring onion and chilli."
+     "step_group": "Get ready",
+     "instruction": "Line a plate with kitchen paper.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a frying pan on a medium heat."
+     "step_group": "The fish",
+     "instruction": "Bring the medium pan of water to a gentle simmer on a medium heat, about 5 minutes.",
+     "about_min": 5
     },
     {
-     "instruction": "Drop in spoonfuls. Fry 3 minutes a side, until golden.",
-     "duration_min": 6
+     "step_group": "The fish",
+     "instruction": "Lower in {{ing:cod-fillet}}. Poach on a low heat for 6 minutes.",
+     "duration_min": 6,
+     "look_for": "Fish white all through and flaking when pressed. Keep the water barely bubbling."
     },
     {
-     "instruction": "Lift onto kitchen paper."
+     "step_group": "The fish",
+     "instruction": "Lift the fish onto a plate. Cool for 5 minutes, then flake it.",
+     "duration_min": 5,
+     "how": "Use the slotted spoon. Pull off any skin and feel for bones as you flake.",
+     "look_for": "Small flakes, about the size of a fingernail."
+    },
+    {
+     "step_group": "Batter",
+     "instruction": "Whisk the water into the flour a little at a time, to a thick batter.",
+     "about_min": 2,
+     "look_for": "Like thick yoghurt: it drops slowly off the spoon."
+    },
+    {
+     "step_group": "Batter",
+     "instruction": "Stir in the fish, spring onion and chilli.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "On a medium heat, heat {{ing:vegetable-oil}} in the frying pan for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "A drop of batter sizzles and floats within a few seconds. Smoking: too hot, lift the pan off for a moment.",
+     "note": "Hot oil spits. Lower the batter in gently, away from you."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Drop in tablespoons of batter. Fry for 3 minutes a side, until golden.",
+     "duration_min": 6,
+     "how": "Fry 5 or 6 at a time with space between; crowding cools the oil. Turn with the fish slice.",
+     "look_for": "Deep golden on both sides and puffed. Cut one open: no wet batter inside. Browning in under 2 minutes: turn the heat down."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Lift onto the kitchen paper. Drain for 1 minute before serving.",
+     "about_min": 1
     }
    ],
    "swaps": [

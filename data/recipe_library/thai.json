@@ -520,32 +520,48 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 17,
+   "cook_minutes": 5,
+   "equipment": [
+    "a large mixing bowl",
+    "a small bowl or jug",
+    "a fork or small whisk",
+    "a sharp knife and chopping board",
+    "a coarse grater",
+    "a lemon squeezer (optional)"
+   ],
    "method_note": "Keeps its crunch for a day, so it packs well for lunches.",
    "ingredients": [
     {
      "ref": "cabbage-white",
      "quantity": 0.25,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and finely shredded"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and coarsely grated"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and thinly sliced"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "peanuts",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "peanut-butter",
@@ -555,7 +571,8 @@
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "soy-sauce",
@@ -570,24 +587,75 @@
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Shred {{ing:cabbage-white}} finely. Grate {{ing:carrot-medium}}. Slice {{ing:pepper-bell}} thinly."
+     "step_group": "Get ready",
+     "instruction": "Cut the core out of {{ing:cabbage-white}}. Shred it as finely as you can.",
+     "about_min": 5,
+     "how": "Lay the flat side down, cut it in half again, then slice across as thinly as you can manage.",
+     "look_for": "Fine ribbons no wider than about 3 mm."
     },
     {
-     "instruction": "Whisk {{ing:peanut-butter}}, the juice of {{ing:lime}}, {{ing:soy-sauce}} and {{ing:maple-syrup}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and coarsely grate {{ing:carrot-medium}}.",
+     "about_min": 3
     },
     {
-     "instruction": "Chop {{ing:chilli-fresh}} finely. Stir into the dressing."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Slice it into thin strips.",
+     "about_min": 3,
+     "look_for": "Strips about as thin as the cabbage, so every forkful mixes."
     },
     {
-     "instruction": "Toss the vegetables with the dressing and {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}, stalks and all.",
+     "about_min": 1
     },
     {
-     "instruction": "Scatter {{ing:peanuts}} over."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:peanuts}}.",
+     "about_min": 2,
+     "how": "Or tip them into a bag and bash them with a rolling pin."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}.",
+     "about_min": 2,
+     "how": "Roll each lime hard on the board first; it gives more juice."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:chilli-fresh}}.",
+     "about_min": 1,
+     "how": "Take the seeds out for less heat. Wash your hands after, before touching your eyes."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Whisk {{ing:peanut-butter}}, the lime juice, {{ing:soy-sauce}} and {{ing:maple-syrup}} in the small bowl for 1 minute.",
+     "about_min": 1,
+     "look_for": "Smooth and pourable, like single cream. Too thick to pour: whisk in a teaspoon of water."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Stir the chilli into the dressing.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Toss",
+     "instruction": "Toss the cabbage, carrot, pepper and coriander with the dressing in the large bowl.",
+     "about_min": 2,
+     "how": "Use clean hands or two spoons, lifting from the bottom.",
+     "look_for": "Every strand lightly glossy with dressing."
+    },
+    {
+     "step_group": "Toss",
+     "instruction": "Scatter the peanuts over to serve.",
+     "about_min": 1,
+     "how": "If packing it for later, keep the peanuts separate so they stay crunchy."
     }
    ],
    "swaps": [
