@@ -1,4 +1,5 @@
-// js/data/planShopping.js — 4 Dec 2026 v6
+// js/data/planShopping.js — 4 Dec 2026 v7
+// v7: meals on a list with shopping days are left to those days.
 // v6: a vague word's chosen kinds (Shop's smart choice) are applied.
 // v5: what you said about each planned meal (data/plannedHave.js) is applied.
 // v4: 'this' and 'next' mean your food week.
@@ -32,6 +33,7 @@ import { computeShortfall } from '../lib/shortfall.js';
 import { readOverrides } from './plannedHave.js';
 import { todayIso } from '../lib/dates.js';
 import { applyChoices, readChoices } from '../lib/smartChoice.js';
+import { eventEntryIdsNow } from './eventShopping.js';
 
 /**
  * Reads everything a build needs for one week.
@@ -51,6 +53,12 @@ export async function gatherForWeek(weekStart) {
     windowed ? planForList({ includeNext: next }) : listPlan(weekStart),
     listStock(), listFoods()
   ]);
+  // v7: meals on a list with shopping days are bought on those days
+  // (data/eventShopping.js), so the everyday list leaves them out.
+  if (plan.ok) {
+    const events = eventEntryIdsNow();
+    if (events.size) plan.data = (plan.data || []).filter((e) => !events.has(e.id));
+  }
   const ingredients = plan.ok ? await ingredientsForEntries(plan.data || [], { awaitRepair: true }) : { ok: false };
 
   // A failed household read is not fatal. An empty member list falls back to

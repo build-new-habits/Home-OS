@@ -1,5 +1,5 @@
 # Home PWA: Schema (Canonical)
-1 Dec 2026 v40
+4 Dec 2026 v41
 
 **This is the single source of truth for the database.** Every phase reads
 this before writing code. If live code and this document disagree, stop and
@@ -13,6 +13,18 @@ policies**, 3 trigger functions, 26 update triggers.
 ownership; 5 remain personal. See §0f and §4.
 
 ---
+
+## 0al. Revision 45 — shopping days for an event list (4 Dec 2026)
+
+`plan_lists.shopping jsonb`, nullable; check: an object whose `days` is an
+array of at most 4. Shape: `{ "days": [{ "id", "on" (date), "label",
+"sent_at" }], "moved": { "<food id>": "<day id>" } }`. Each thing a list's
+placed meals need goes on one of its shopping days (data/eventShopping.js);
+"Put on the shopping list" adds that day's things with source `holiday`, and
+the everyday list built from the plan leaves those meals out. The list's
+row policies already decide who sees it. The phone keeps it until 045 runs.
+
+Migration: `migrations/045_event_shopping.sql`.
 
 ## 0ak. Revision 44 — how often a job comes round (1 Dec 2026)
 
