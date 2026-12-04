@@ -93,7 +93,8 @@ def main():
     parts, seen, slugs = [], set(), set()
     for f in index['files']:
         path = os.path.join(ROOT, f['path'])
-        if os.path.basename(path) == OUT_NAME:
+        # The Basics are already elements on their own (scripts/build_basics.py).
+        if os.path.basename(path) in (OUT_NAME, 'basics.json'):
             continue
         doc = json.load(open(path))
         licence = licence or doc.get('licence')

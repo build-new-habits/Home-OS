@@ -1,4 +1,5 @@
-// js/views/planPlate.js — 4 Dec 2026 v1
+// js/views/planPlate.js — 4 Dec 2026 v2
+// v2: + Item offers ready-made Basics and parts from the library as you type.
 // v1: a meal is a plate (Graeme's sketch and the agreed canvas, 4 Dec 2026).
 // One screen per meal: type anything, + Meal (a recipe), + Item (broccoli,
 // chips: just a name, your own quick steps, or a recipe), + Out. What is on
@@ -14,7 +15,7 @@ import { openDaySheet } from '../components/daySheet.js';
 import { openLeftoverSheet } from '../components/leftoverSheet.js';
 import { portionsControl } from '../components/portionsControl.js';
 import { showHearthCard } from '../components/hearthCard.js';
-import { loadHearth, isHearth } from '../data/hearth.js';
+import { loadHearth, isHearth, libraryOpen } from '../data/hearth.js';
 import { listPlan, addPlanEntry, removePlanEntry, isLeftover, leftoversReady } from '../data/mealPlan.js';
 import { getHousehold } from '../data/household.js';
 import { planKeys, longDay, moveEntries } from '../data/planLists.js';
@@ -24,7 +25,8 @@ import { isIdea, sideIdea, saveIdeaSteps } from '../data/mealIdeas.js';
 import { listStepsForMeals } from '../data/mealSteps.js';
 import { readDraft, writeDraft, clearDraft } from '../lib/planDraft.js';
 import { navigate } from '../router.js';
-import { readPlace, plateHref, cookHref, plateOrigin, placeFromOrigin, PLATE_WORDS, clockWords, cleanSteps, stepMinutes } from '../lib/plate.js';
+import { readPlace, plateHref, cookHref, plateOrigin, placeFromOrigin, PLATE_WORDS, clockWords, cleanSteps, stepMinutes, readyMatches } from '../lib/plate.js';
+import { loadAllRecipes, addLibraryRecipe } from '../data/recipeLibrary.js';
 import { mainsAndSides, sideNames, recipeHrefFor } from './planHome.js';
 
 /** What a part of the plate is, in a few words. Pure. */
@@ -225,8 +227,47 @@ export function render(mountEl) {
       build(body, api) {
         let nameIn = null;
         if (!meal) {
-          nameIn = el('input', { type: 'text', id: 'plate-item-name', maxlength: '60', autocomplete: 'off' });
+          nameIn = el('input', { type: 'text', id: 'plate-item-name', maxlength: '60', autocomplete: 'off', 'aria-describedby': 'plate-ready-h' });
           body.appendChild(field('What is it?', nameIn));
+          // v2: ready-made from the library as you type: Steamed broccoli,
+          // Boiled basmati rice, Salsa verde. One tap puts it on the plate.
+          const readyWrap = el('section', { class: 'plate-ready', 'aria-labelledby': 'plate-ready-h' });
+          const readyH = el('h3', { class: 'plate-ready-h', id: 'plate-ready-h', text: 'Ready to cook, from the library' });
+          const readyUl = el('ul', { class: 'plan-home-actions plate-ready-list', 'aria-live': 'polite' });
+          readyWrap.append(readyH, readyUl);
+          readyWrap.hidden = true;
+          body.appendChild(readyWrap);
+          let timer = null;
+          nameIn.addEventListener('input', () => {
+            clearTimeout(timer);
+            timer = setTimeout(async () => {
+              const lib = await library();
+              if (destroyed) return;
+              const found = readyMatches(lib, nameIn.value, 6);
+              readyUl.replaceChildren();
+              readyWrap.hidden = !found.length;
+              for (const recipe of found) {
+                const mins = (Number(recipe.prep_minutes) || 0) + (Number(recipe.cook_minutes) || 0);
+                const b = el('button', { type: 'button', class: 'plan-home-action plate-ready-item' }, [
+                  el('span', { class: 'plan-home-name' }, [
+                    el('span', { class: 'plan-home-meal', text: recipe.name }),
+                    el('span', { class: 'plan-home-note', text: [mins ? clockWords(mins) : '', recipe.part_of ? 'part of a dish' : 'step by step, with how-tos'].filter(Boolean).join(' · ') })
+                  ]),
+                  el('span', { class: 'plan-home-note', 'aria-hidden': 'true', text: 'Add' })
+                ]);
+                b.setAttribute('aria-label', `Add ${recipe.name} to the plate`);
+                b.addEventListener('click', async () => {
+                  if (!libraryOpen(recipe.slug, lib.map((r) => r.slug))) { api.close(); showHearthCard('library'); return; }
+                  b.disabled = true;
+                  const ok = await addReady(recipe);
+                  if (destroyed) return;
+                  b.disabled = false;
+                  if (ok) api.close();
+                });
+                readyUl.appendChild(el('li', {}, [b]));
+              }
+            }, 200);
+          });
         }
         const how = el('fieldset', { class: 'plate-how' }, [el('legend', { text: 'How do you want it?' })]);
         const howRow = el('div', { class: 'plate-how-row' });
@@ -332,6 +373,29 @@ export function render(mountEl) {
         (nameIn || radios[0]).focus();
       }
     });
+  }
+
+  // ---- v2: the library, read once, for ready-made items ----------------------
+  let libraryCache = null;
+  async function library() {
+    if (!libraryCache) {
+      const res = await loadAllRecipes().catch(() => null);
+      libraryCache = res && res.ok ? res.data : [];
+    }
+    return libraryCache;
+  }
+
+  async function addReady(recipe) {
+    const saved = await addLibraryRecipe(recipe);
+    const meal = saved.ok ? saved.data : saved.existing;
+    if (!meal) { showToast('That could not be added. Check your signal.'); return false; }
+    const res = await addPlanEntry({ meal_id: meal.id, day_of_week: keys.day_of_week, slot, week_start: keys.week_start });
+    if (!res.ok) { showToast('That did not save. Try again.'); return false; }
+    requestListSync();
+    await load();
+    const msg = `${recipe.name} on the plate.`;
+    showToast(msg); announce(msg);
+    return true;
   }
 
   // ---- A recipe (or eating out, or something cooked already) ---------------

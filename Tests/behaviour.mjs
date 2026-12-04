@@ -1143,6 +1143,8 @@ eq('cuisine narrows', filterRecipes(libRecipes, { cuisine: 'Italian' }).length, 
   const month = H.libraryThisMonth(slugs, new Date('2026-12-04'), 5);
   const withParts = [...slugs, ...slugs.map((s) => `part-${s}-sauce`)];
   eq('parts never take a dish\'s place in Free\'s month', JSON.stringify(H.libraryThisMonth(withParts, new Date('2026-12-04'), 5)), JSON.stringify(month));
+  eq('the Basics never take a dish\'s place either', JSON.stringify(H.libraryThisMonth([...slugs, 'basic-steamed-broccoli'], new Date('2026-12-04'), 5)), JSON.stringify(month));
+  eq('and are open to everyone', H.libraryOpen('basic-steamed-broccoli', slugs), true);
 }
 eq('slot narrows', filterRecipes(libRecipes, { default_slot: 'lunch' }).length, 1);
 eq('filters combine', filterRecipes(libRecipes, { cuisine: 'Indian', default_slot: 'dinner' }).length, 1);

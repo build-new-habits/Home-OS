@@ -1,4 +1,5 @@
-// js/lib/plate.js — 4 Dec 2026 v1
+// js/lib/plate.js — 4 Dec 2026 v2
+// v2: the Basics and parts of recipes count as sides on a plate (isSideMeal).
 // v1: a meal is a plate (Graeme's sketch, 4 Dec 2026). One screen per meal:
 // type anything, + Meal, + Item, + Out. Each part is a recipe, your own
 // quick steps, or just a name; together they make one recipe for the meal,
@@ -114,4 +115,26 @@ export function cleanSteps(rows = []) {
     .map((r) => ({ instruction: String(r.instruction || '').replace(/\s+/g, ' ').trim().slice(0, 300), duration_min: Math.max(0, Math.min(1440, Math.round(Number(r.minutes) || 0))) || null }))
     .filter((r) => r.instruction)
     .slice(0, 12);
+}
+
+// v2: a basic that is a meal's main part (chicken, salmon, eggs, mince…).
+const BASIC_MAINS = /^basic-(pan-fried-(chicken|salmon|pork|steak|prawns|tofu)|roast-chicken|baked-(salmon|cod)|oven-(sausages|fish-fingers)|grilled-bacon|browned-mince|fried-halloumi|.*eggs|plain-omelette|toast)/;
+
+/** True for something that goes beside a meal: an idea, a basic side, or a part of a recipe. Pure. */
+export function isSideMeal(meal, isIdea = () => false) {
+  if (!meal) return false;
+  if (isIdea(meal)) return true;
+  const ref = String(meal.library_ref || '');
+  if (ref.startsWith('part-')) return true;
+  return ref.startsWith('basic-') && !BASIC_MAINS.test(ref);
+}
+
+/** Words typed → library basics and parts whose names hold every word, best first, at most n. Pure. */
+export function readyMatches(recipes = [], text = '', n = 6) {
+  const words = String(text || '').toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter((w) => w.length >= 2);
+  if (!words.length) return [];
+  const stem = (w) => w.replace(/(es|s)$/, '');
+  const hits = recipes.filter((r) => (String(r.slug || '').startsWith('basic-') || r.part_of) && words.every((w) => String(r.name || '').toLowerCase().includes(stem(w))));
+  // Basics before parts, then shorter names (the plainer one) first.
+  return hits.sort((a, b) => (a.part_of ? 1 : 0) - (b.part_of ? 1 : 0) || a.name.length - b.name.length).slice(0, n);
 }

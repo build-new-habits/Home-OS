@@ -1,5 +1,6 @@
 // js/data/hearth.js — 4 Dec 2026 v7
 // v7: parts of recipes never take a place in Free's month; a part is open with its dish.
+// v7: the Basics are open to everyone and never take a dish's place.
 // v6: Free is a good notebook; Hearth is a second pair of eyes (Graeme, 30 Nov
 // 2026). prepAhead and freshTrips: the app thinking ahead for you.
 // v5: upkeepOccasion card; the Upkeep week card says Hearth fits the week to your time each day.
@@ -212,12 +213,15 @@ export function libraryThisMonth(slugs = [], now = new Date(), size = FREE_LIMIT
   const key = monthKey(now);
   // 4 Dec 2026: parts of recipes (parts.json, slugs 'part-<dish>-…') never
   // take a dish's place in Free's month; a part is open when its dish is.
-  return [...new Set(slugs)].filter((x) => !String(x).startsWith('part-')).sort((a, b) => hash(`${key}:${a}`) - hash(`${key}:${b}`) || a.localeCompare(b)).slice(0, size);
+  return [...new Set(slugs)].filter((x) => !String(x).startsWith('part-') && !String(x).startsWith('basic-')).sort((a, b) => hash(`${key}:${a}`) - hash(`${key}:${b}`) || a.localeCompare(b)).slice(0, size);
 }
 
 /** Can a library recipe be opened and planned this month? */
 export function libraryOpen(slug, allSlugs, now = new Date()) {
   if (isHearth()) return true;
+  // 4 Dec 2026: the Basics (steamed broccoli, boiled rice) are open to all,
+  // a skills resource for first-time cooks; they never take a dish's place.
+  if (String(slug).startsWith('basic-')) return true;
   const month = libraryThisMonth(allSlugs, now);
   if (String(slug).startsWith('part-')) return month.some((dish) => String(slug).startsWith(`part-${dish}-`));
   return month.includes(slug);
