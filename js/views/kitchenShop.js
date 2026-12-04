@@ -1,4 +1,7 @@
-// js/views/kitchenShop.js — 30 Nov 2026 v18
+// js/views/kitchenShop.js — 4 Dec 2026 v19
+// v19 (Graeme's sketch, 4 Dec 2026; Hearth): smart choice. A vague thing
+// (greens, potatoes) asks which kind: your usual ticked, the common kinds,
+// your own; tick more than one. Remembered; ••• Smart choices asks again.
 // v18 (sharing): Split the list under ••• (who's getting what, then send it
 // to them); a line says who's getting it; the basket says who got it.
 // v17 (quality review, wave 2, from the canvas): the shared head with a To
@@ -94,6 +97,8 @@ import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import { arrange, readSort, saveSort, SORTS } from '../lib/shopSections.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
+import { vagueKey, optionsFor, pickedNames, readChoices, writeChoice } from '../lib/smartChoice.js';
+import { confirmChoice } from '../data/smartChoice.js';
 import { showHearthCard } from '../components/hearthCard.js';
 import { LISTS, listOf, readBuild, buildDue, runWeeklyBuild, listFavourites, addFavouriteToList } from '../data/favourites.js';
 
@@ -277,6 +282,12 @@ export function render(mountEl) {
 
   const status = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
   mountEl.appendChild(status);
+
+  // v19: smart choice (Hearth): a vague thing is asked about, one at a time.
+  const smartWrap = el('section', { class: 'smart-check', 'aria-labelledby': 'smart-check-h' });
+  smartWrap.hidden = true;
+  mountEl.appendChild(smartWrap);
+  const leftAlone = new Set();
 
   const listWrap = el('div', { class: 'shop-groups' });
   mountEl.appendChild(listWrap);
@@ -545,6 +556,11 @@ export function render(mountEl) {
           b.addEventListener('click', () => { api.close(); setTimeout(() => original.click(), 0); });
           ul.appendChild(el('li', {}, [b]));
         }
+        if (isHearth()) {
+          const smart = el('button', { type: 'button', class: 'plan-home-action', text: 'Smart choices' });
+          smart.addEventListener('click', () => { api.close(); setTimeout(() => openChoices(opener), 0); });
+          ul.appendChild(el('li', {}, [smart]));
+        }
         const plan = el('a', { class: 'plan-home-action', href: '#/plan-this-week', text: 'Change the plan' });
         ul.appendChild(el('li', {}, [plan]));
         body.append(el('p', { class: 'shop-sort__legend', text: 'Arrange the list' }), sortRow, ul);
@@ -641,6 +657,7 @@ export function render(mountEl) {
     progressFill.style.width = total ? `${Math.round((bought.length / total) * 100)}%` : '0%';
     allBtn.hidden = needed.length < 2;
 
+    paintSmart(needed);
     listWrap.replaceChildren();
     if (needed.length === 0) {
       const empty = el('div', { class: 'shop-empty' });
@@ -693,6 +710,97 @@ export function render(mountEl) {
     cupboardList.replaceChildren(...have.map(haveRow));
 
     doneBtn.hidden = bought.length === 0;
+  }
+
+  // ---- v19: smart choice ---------------------------------------------------
+  function paintSmart(needed) {
+    if (smartWrap.contains(document.activeElement)) return;
+    const line = isHearth() ? needed.find((i) => !leftAlone.has(i.id) && vagueKey(nameOf(i))) : null;
+    smartWrap.hidden = !line;
+    smartWrap.replaceChildren();
+    if (!line) return;
+    const key = vagueKey(nameOf(line));
+    const known = [...stockByFood.values()].map((r) => (r.foods && r.foods.name) || '')
+      .concat(items.filter((i) => i.status !== 'needed').map(nameOf));
+    const options = optionsFor(key, known);
+    const remembered = readChoices()[key] || [];
+    const amount = formatQty(line);
+    const qty = amount ? `, ${amount}` : '';
+    smartWrap.appendChild(el('h2', { id: 'smart-check-h', class: 'smart-check-h', text: 'Check this one' }));
+    smartWrap.appendChild(el('p', { class: 'smart-check-q', text: `${nameOf(line)}${qty}. Which kind? Tick all you want.` }));
+    const set = el('fieldset', { class: 'smart-check-set' }, [el('legend', { class: 'visually-hidden', text: `Which ${nameOf(line).toLowerCase()}?` })]);
+    const chips = el('div', { class: 'smart-check-chips' });
+    const boxes = options.map((o, i) => {
+      const id = `smart-${i}`;
+      const box = el('input', { type: 'checkbox', id, value: o.name });
+      box.checked = remembered.length ? remembered.includes(o.name) : (o.usual && options.filter((x) => x.usual)[0] === o);
+      chips.appendChild(el('label', { for: id, class: 'smart-check-chip' }, [box, el('span', { text: o.usual ? `${o.name} · usual` : o.name })]));
+      return box;
+    });
+    set.appendChild(chips);
+    smartWrap.appendChild(set);
+    const own = el('input', { type: 'text', id: 'smart-own', maxlength: '120', autocomplete: 'off' });
+    smartWrap.appendChild(field('Or add your own', own));
+    const err = el('p', { class: 'field-error', role: 'alert' });
+    const yes = el('button', { type: 'button', class: 'btn btn-primary', text: 'That’s it' });
+    const leave = el('button', { type: 'button', class: 'btn', text: 'Leave it as it is' });
+    smartWrap.append(err, el('div', { class: 'list-add-buttons' }, [yes, leave]));
+    leave.addEventListener('click', () => {
+      leftAlone.add(line.id);
+      announce(`${nameOf(line)} left as it is.`);
+      paint();
+    });
+    yes.addEventListener('click', async () => {
+      err.textContent = '';
+      const names = pickedNames(boxes.filter((b) => b.checked).map((b) => b.value), own.value);
+      if (!names.length) { err.textContent = 'Tick a kind or add your own.'; return; }
+      yes.disabled = true;
+      const res = await confirmChoice(line, key, names);
+      if (destroyed) return;
+      yes.disabled = false;
+      if (!res.ok) { err.textContent = (res.error && res.error.message) || 'That did not save. Try again.'; return; }
+      const msg = `${nameOf(line)}: ${names.join(', ')}. Remembered for next time.`;
+      showToast(msg); announce(msg);
+      own.blur();
+      await load();
+    });
+  }
+
+  function formatQty(line) {
+    const q = Number(line.qty_needed);
+    if (!Number.isFinite(q) || q <= 0) return '';
+    if (line.unit === 'g') return q >= 1000 ? `${Math.round(q / 100) / 10} kg` : `${Math.round(q)} g`;
+    if (line.unit === 'ml') return q >= 1000 ? `${Math.round(q / 100) / 10} litres` : `${Math.round(q)} ml`;
+    return `${Math.round(q * 10) / 10}`;
+  }
+
+  /** v19: the kinds remembered for vague words, each can be asked again. */
+  function openChoices(opener) {
+    openDetailSheet({
+      title: 'Smart choices',
+      subtitle: 'What you chose for a vague word. Ask again and the next list asks you.',
+      returnFocusTo: opener,
+      build(body) {
+        const ul = el('ul', { class: 'plan-home-actions' });
+        const paintList = () => {
+          ul.replaceChildren();
+          const all = readChoices();
+          const keys = Object.keys(all);
+          if (!keys.length) { ul.appendChild(el('li', { class: 'plate-empty' }, [el('p', { text: 'None yet. Shop asks when something on the list could be more than one kind.' })])); return; }
+          for (const k of keys) {
+            const b = el('button', { type: 'button', class: 'plan-home-action' }, [
+              el('span', { class: 'plan-home-name' }, [el('span', { class: 'plan-home-meal', text: k.charAt(0).toUpperCase() + k.slice(1) }), el('span', { class: 'plan-home-note', text: all[k].join(', ') })]),
+              el('span', { class: 'plan-home-note', text: 'Ask again' })
+            ]);
+            b.setAttribute('aria-label', `${k}: ${all[k].join(', ')}. Ask again`);
+            b.addEventListener('click', () => { writeChoice(k, []); announce(`Shop will ask about ${k} again.`); paintList(); });
+            ul.appendChild(el('li', {}, [b]));
+          }
+        };
+        paintList();
+        body.appendChild(ul);
+      }
+    });
   }
 
   // ---- v13: trips ---------------------------------------------------------

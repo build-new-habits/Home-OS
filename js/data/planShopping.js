@@ -1,4 +1,5 @@
-// js/data/planShopping.js — 17 Oct 2026 v5
+// js/data/planShopping.js — 4 Dec 2026 v6
+// v6: a vague word's chosen kinds (Shop's smart choice) are applied.
 // v5: what you said about each planned meal (data/plannedHave.js) is applied.
 // v4: 'this' and 'next' mean your food week.
 // v3: ingredients for the planned meals only, repairing empty library meals first.
@@ -30,6 +31,7 @@ import { replaceGeneratedItems } from './shopping.js';
 import { computeShortfall } from '../lib/shortfall.js';
 import { readOverrides } from './plannedHave.js';
 import { todayIso } from '../lib/dates.js';
+import { applyChoices, readChoices } from '../lib/smartChoice.js';
 
 /**
  * Reads everything a build needs for one week.
@@ -73,7 +75,9 @@ export async function gatherForWeek(weekStart) {
     overrides: readOverrides()
   });
 
-  return { ok: true, data: { items, skipped, planned: plan.data.length } };
+  // v6: kinds you chose on Shop for a vague word (lib/smartChoice.js).
+  const chosen = applyChoices(items, readChoices(), foodList.data || []);
+  return { ok: true, data: { items: chosen, skipped, planned: plan.data.length } };
 }
 
 /**
