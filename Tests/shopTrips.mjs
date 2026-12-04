@@ -146,6 +146,28 @@ byText('button', /^Send 1$/, sheet()).click();
 await settle();
 check('sends just that, asking nicely', shared && /^Could you get these\?/.test(shared.text) && /Salmon/.test(shared.text) && !/Onions/.test(shared.text), shared && shared.text);
 
+// ---- 4 Dec 2026: smart choice (Hearth) ------------------------------------
+{
+  const SC = await imp('js/lib/smartChoice.js');
+  check('vague words are known, specific ones are not', SC.vagueKey('Potatoes') === 'potatoes' && SC.vagueKey('potato') === 'potatoes' && SC.vagueKey('Greens') === 'greens' && SC.vagueKey('Maris Piper potatoes') === '' && SC.vagueKey('Broccoli') === '');
+  const opts = SC.optionsFor('potatoes', ['Maris Piper potatoes', 'Milk']);
+  check('your usual comes first, marked', opts[0].name === 'Maris Piper potatoes' && opts[0].usual === true && opts.filter((o) => o.usual).length === 1);
+  check('ticked and typed, tidied, no repeats, at most 4', JSON.stringify(SC.pickedNames(['Kale', 'Peas'], 'kale, spring greens')) === '["Kale","Peas","Spring greens"]');
+  check('an amount is shared between kinds', SC.shareOf(1500, 2) === 750 && SC.shareOf(1, 2) === 0.5 && SC.shareOf(null, 2) === null);
+  const foods = [{ id: 'f1', name: 'Potatoes' }, { id: 'f2', name: 'Maris Piper potatoes' }, { id: 'f3', name: 'Baby new potatoes' }, { id: 'f4', name: 'Milk' }];
+  const items = [{ food: foods[0], unit: 'g', needed: 1500, shortfall: 1500 }, { food: foods[3], unit: 'ml', needed: 1000, shortfall: 1000 }];
+  const applied = SC.applyChoices(items, { potatoes: ['Maris Piper potatoes', 'Baby new potatoes'] }, foods);
+  check('a remembered choice shapes the next list', applied.length === 3 && applied[0].food.id === 'f2' && applied[0].shortfall === 750 && applied[1].food.id === 'f3' && applied[2].food.id === 'f4');
+  check('no choice yet: the line stays as it is', SC.applyChoices(items, {}, foods)[0].food.id === 'f1');
+  check('a choice for a kind with no food yet leaves the line', SC.applyChoices(items, { potatoes: ['Purple potatoes'] }, foods)[0].food.id === 'f1');
+  SC.writeChoice('potatoes', ['Maris Piper potatoes']);
+  check('remembered on this phone', JSON.stringify(SC.readChoices().potatoes) === '["Maris Piper potatoes"]');
+  SC.writeChoice('potatoes', []);
+  check('and asked again when cleared', !SC.readChoices().potatoes);
+  SC.writeChoice('wibble', ['x']);
+  check('only known words are remembered', !SC.readChoices().wibble);
+}
+
 if (typeof cleanup === 'function') cleanup();
 if (failures.length) {
   console.log(`FAIL — ${failures.length} of ${checks} checks`);
