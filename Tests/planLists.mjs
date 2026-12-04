@@ -627,6 +627,12 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   check('a step\'s own words give its time', P.saidMinutes('Bake for 20–25 minutes') === 25 && P.saidMinutes('Simmer for 1 hour') === 60 && P.stepMinutes({ instruction: 'Stir' }) === 0);
   check('typed steps are tidied, empty ones dropped', JSON.stringify(P.cleanSteps([{ instruction: ' Cut into florets ', minutes: '2' }, { instruction: '', minutes: '5' }])) === '[{"instruction":"Cut into florets","duration_min":2}]');
   check('times read as a clock', P.atWords(65) === '1:05' && P.clockWords(70) === '1 hr 10 min' && P.clockWords(45) === '45 min');
+  const lib = [{ slug: 'basic-steamed-broccoli', name: 'Steamed broccoli' }, { slug: 'basic-roast-broccoli', name: 'Roast broccoli' },
+    { slug: 'broccoli-almonds', name: 'Broccoli with toasted almonds' }, { slug: 'part-x-salsa-verde', name: 'Salsa verde (from Sea bass)', part_of: { slug: 'x' } },
+    { slug: 'basic-boiled-basmati-rice', name: 'Boiled basmati rice' }];
+  check('typing finds ready-made basics, not whole dishes', JSON.stringify(P.readyMatches(lib, 'broccoli').map((r) => r.slug)) === '["basic-roast-broccoli","basic-steamed-broccoli"]');
+  check('and parts of dishes, and plurals', P.readyMatches(lib, 'salsa verde')[0].slug === 'part-x-salsa-verde' && P.readyMatches(lib, 'rices').length === 1 && P.readyMatches(lib, 'b').length === 0);
+  check('basics and parts sit beside the main', P.isSideMeal({ library_ref: 'basic-steamed-broccoli' }) && P.isSideMeal({ library_ref: 'part-x-salsa-verde' }) && !P.isSideMeal({ library_ref: 'basic-pan-fried-chicken-breasts' }) && !P.isSideMeal({ library_ref: 'sea-bass-salsa-verde' }));
   const PP = await imp('js/views/planPlate.js');
   const idea = (await imp('js/data/mealIdeas.js')).IDEA_NOTE;
   check('a part says what it is', PP.partNote({ meals: { name: 'Roast potatoes', method_note: idea } }, []) === 'Just the name · add steps or a recipe'

@@ -1,4 +1,5 @@
-/* css/components.css — 04 Dec 2026 v129 */
+/* css/components.css — 04 Dec 2026 v130 */
+/* v130: ready-made items on + Item. */
 /* v129: smart choice on Shop. */
 /* v128: a meal is a plate; the meal in order; the Plan calendar. */
 /* v127: Plan moves a week at a time; sides under a meal, and the sides sheet. */
@@ -5961,3 +5962,10 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .smart-check-chip:has(input:checked) { border: 2px solid var(--color-accent); background: var(--color-neutral-chip); font-weight: 700; }
 .smart-check-chip input { width: 20px; height: 20px; margin: 0; accent-color: var(--color-accent); }
 .smart-check .field { margin: 0; }
+
+/* v130: + Item: ready-made Basics and parts from the library. */
+.plate-ready { margin: 0 0 var(--space-3); }
+.plate-ready[hidden] { display: none; }
+.plate-ready-h { margin: 0 0 var(--space-2); font-size: var(--text-base); }
+.plate-ready-list { margin: 0; }
+.plate-ready-item { min-height: 56px; }

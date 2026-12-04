@@ -59,7 +59,7 @@ import { requestListSync } from '../data/listSync.js';
 import { isGoingOut } from '../data/goingOut.js';
 import { isIdea } from '../data/mealIdeas.js';
 import { readDraft, clearDraft } from '../lib/planDraft.js';
-import { plateHref } from '../lib/plate.js';
+import { plateHref, isSideMeal } from '../lib/plate.js';
 import { navigate } from '../router.js';
 import { daysFrom, entriesOn, entryWords, swapMoves } from './planDays.js';
 import { openFillSheet } from '../components/fillSheet.js';
@@ -85,7 +85,8 @@ export const QUICK_SIDES = ['Chips', 'New potatoes', 'Mash', 'Rice', 'Peas', 'Gr
  */
 export function mainsAndSides(here = []) {
   if (!here.length) return { mains: [], sides: [] };
-  const real = here.filter((e) => !isIdea(e.meals) && !isGoingOut(e.meals));
+  // 4 Dec 2026: basics (Steamed broccoli) and parts (Salsa verde) are sides too.
+  const real = here.filter((e) => !isSideMeal(e.meals, isIdea) && !isGoingOut(e.meals));
   if (!real.length) return { mains: [here[0]], sides: here.slice(1) };
   return { mains: real, sides: here.filter((e) => !real.includes(e)) };
 }

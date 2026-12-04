@@ -1,4 +1,5 @@
-// js/views/meals/library.js — 4 Dec 2026 v10
+// js/views/meals/library.js — 4 Dec 2026 v11
+// v11: Basics chip: every vegetable, potato, grain and simple main, in full.
 // v10: Sauces, sides and parts: parts of dishes on their own (parts.json).
 // v9: How it's cooked: roast, oven-baked, traybake, one pot, on the hob,
 // pan-fried, stir-fry, grilled, slow-cooked, steamed, microwave, no cooking,
@@ -258,6 +259,8 @@ function renderLibrary() {
     ['Vegan', () => (libraryFilters.dietary || [])[0] === 'vegan', (on) => { libraryFilters.dietary = on ? [] : ['vegan']; }],
     ['30 minutes or less', () => libraryFilters.quick === true, (on) => { libraryFilters.quick = !on; }],
     ['Puddings', () => libraryFilters.course === 'pudding', (on) => { libraryFilters.course = on ? '' : 'pudding'; }],
+    // v11 (Graeme, 4 Dec 2026): the Basics, step by step for a first-time cook.
+    ['Basics: veg, rice, potatoes', () => libraryFilters.cuisine === 'Basics', (on) => { libraryFilters.cuisine = on ? '' : 'Basics'; }],
     // v10 (Graeme, 4 Dec 2026): a dish's salsa verde, mash or pastry on its own.
     ['Sauces, sides and parts', () => libraryFilters.parts === 'only', (on) => { libraryFilters.parts = on ? 'search' : 'only'; }]
   ];
