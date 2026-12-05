@@ -1,5 +1,5 @@
 # Home PWA: Schema (Canonical)
-4 Dec 2026 v42
+5 Dec 2026 v43
 
 **This is the single source of truth for the database.** Every phase reads
 this before writing code. If live code and this document disagree, stop and
@@ -13,6 +13,19 @@ policies**, 3 trigger functions, 26 update triggers.
 ownership; 5 remain personal. See §0f and §4.
 
 ---
+
+## 0an. Revision 47 — your own menus (5 Dec 2026)
+
+`my_menus`: a menu the household builds. `courses jsonb` holds up to six
+courses in the shape of the ready-made menus (data/menus.js): `{ course
+(starter|main|pudding), recipe (library slug) or meal_id (your recipe), name,
+sides: [slug], pairing: { soft: { text, recipe? }, alcoholic: { text,
+recipe? } } }`. Nothing copies a recipe. Drinks are suggested from the 723
+pairings in the ready-made menus (data/myMenus.js suggestDrinks). Free keeps
+one; Hearth any number. Until 047 runs, menus are kept on the phone and
+move up the first time the app sees the table.
+
+Migration: `migrations/047_my_menus.sql`.
 
 ## 0am. Revision 46 — linked homes (4 Dec 2026)
 
@@ -1629,6 +1642,17 @@ RLS: the inviting home only (all). Read by others only through
 
 RLS: both homes read; the sender inserts on a live link with send_meals on
 and deletes; the receiver updates.
+
+### my_menus
+| Column | Type | Notes |
+|---|---|---|
+| household_id | uuid | not null, default my_household_id(), on delete cascade |
+| name | text | not null; check length 1–80 |
+| serves | smallint | not null, default 4; check 1–24 |
+| courses | jsonb | not null, default '[]'; an array of at most 6 (revision 47) |
+| from_menu | text | nullable; "occasion:slug" of the ready-made menu it started from |
+
+RLS: household access only.
 
 ### meal_steps
 | Column | Type | Notes |

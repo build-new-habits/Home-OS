@@ -1,4 +1,5 @@
-// js/data/household.js — 01 Sep 2026 v2
+// js/data/household.js — 05 Dec 2026 v3
+// v3: personLabel on each diet, for the person form ("Is vegetarian (no meat or fish)"); describeMember says "eats 0.5 of an adult portion".
 // Phase 18. Who is in this house.
 //
 // ---- What changed underneath this ----
@@ -30,11 +31,11 @@ export const ROLES = [
 ];
 
 export const DIETARY_TAGS = [
-  { value: 'vegetarian', label: 'Vegetarian' },
-  { value: 'vegan', label: 'Vegan' },
-  { value: 'gluten_free', label: 'Gluten free' },
-  { value: 'dairy_free', label: 'Dairy free' },
-  { value: 'nut_free', label: 'Nut free' }
+  { value: 'vegetarian', label: 'Vegetarian', personLabel: 'Is vegetarian (no meat or fish)' },
+  { value: 'vegan', label: 'Vegan', personLabel: 'Is vegan (no animal foods)' },
+  { value: 'gluten_free', label: 'Gluten free', personLabel: 'Needs gluten free' },
+  { value: 'dairy_free', label: 'Dairy free', personLabel: 'Needs dairy free' },
+  { value: 'nut_free', label: 'Nut free', personLabel: 'Needs nut free' }
 ];
 
 /**
@@ -275,7 +276,7 @@ export function describeMember(member) {
   const role = ROLES.find((r) => r.value === member.role);
   if (role) parts.push(role.label);
   if (Number(member.portion_factor) !== 1) {
-    parts.push(`${member.portion_factor} of an adult portion`);
+    parts.push(`eats ${member.portion_factor} of an adult portion`);
   }
   if (!member.user_id) parts.push('No sign-in');
   for (const tag of member.dietary_tags || []) {

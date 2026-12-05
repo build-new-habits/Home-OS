@@ -89,6 +89,7 @@ run "Lists — write, choose, group, put on days, move, undo" planLists.mjs
 run "Shopping trips — fresh things later, move, send some" shopTrips.mjs
 run "List privacy — hidden lists never leak before 037" listPrivacy.mjs
 run "Linked homes — link, accept, send a meal, share, copy" linkedHomes.mjs
+run "Your own menus — build, drinks to match, keep, plan" myMenus.mjs
 run "Live schema check — SCHEMA_VERIFY.sql in step with schema.md" schemaVerify.mjs
 run "Platform — what only breaks on a device"        platform.mjs
 run "Snapshots — every view's structure, frozen"      snapshot.mjs

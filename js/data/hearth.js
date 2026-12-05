@@ -72,6 +72,7 @@ export const WHAT_HEARTH_ADDS = {
   hiddenLists: 'Hearth keeps a list from someone in the house, like presents, so their phone is never sent it.',
   lists: 'Hearth keeps as many lists as you like: Christmas, birthdays, holidays, presents, all at once.',
   sendRecipe: 'Hearth sends a meal’s recipe to someone, on WhatsApp or anywhere: “Can you cook dinner tonight? Here’s the recipe”, and says who’s cooking on everyone’s plan.',
+  myMenus: 'Hearth keeps as many menus of your own as you like: one for Christmas Day, one for birthdays, one for Sunday lunch, each with drinks to match.',
   linkedHomes: 'Hearth links up to 3 homes to yours, like a son or daughter at university: they plan and shop for their own home, you share family recipes and send them meals, and they get Hearth too.',
   aiImport: 'Hearth reads a recipe from a photo of a cookbook page or card, or from a messy caption, and rewrites the steps plainly, with vegetarian and vegan swaps.'
 };

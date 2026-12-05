@@ -1,10 +1,12 @@
-// js/views/menu.js — 27 Nov 2026 v1
+// js/views/menu.js — 5 Dec 2026 v2
+// v2: Make it my own: copies this menu into Your menus to change (views/myMenu.js).
 // Phase 38. One menu (#/menu?o=christmas&m=<slug>).
 //
 // Starter, main with its sides, pudding: each a card that opens the recipe.
 // Under each course, what to drink with it: a soft drink and a drink with
 // alcohol, linked to the recipe where the app has one.
 //
+// One menu of your own, from this one. A literal, for the reachability gate.
 // One primary action: Add this menu to My meals, so every dish (and every
 // drink the app has a recipe for) can be planned and shopped for. That is a
 // Hearth feature; Free sees the Hearth card once, when it taps.
@@ -154,6 +156,9 @@ export function render(mountEl) {
       body.appendChild(section);
     }
 
+    const mine = el('a', { class: 'btn btn-block', href: `#/my-menu?from=${encodeURIComponent(`${occasion}:${menu.slug}`)}`, text: 'Make it my own' });
+    body.appendChild(el('p', { class: 'field-hint', text: 'Swap any course and keep the drinks to match.' }));
+    body.appendChild(mine);
     if (menu.note) body.appendChild(el('p', { class: 'field-hint', text: menu.note }));
     if (doc.data.drinks_note) body.appendChild(el('p', { class: 'field-hint', text: doc.data.drinks_note }));
   })().catch((err) => console.error('Menu:', err));

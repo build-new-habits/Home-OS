@@ -1,4 +1,5 @@
-// js/views/occasions.js — 27 Nov 2026 v2
+// js/views/occasions.js — 5 Dec 2026 v3
+// v3: Your menus first: menus you build, with drinks to match (views/myMenu.js, migration 047).
 // v2: Coming up next month, between In season now and the rest (Phase 42).
 // Phase 40. Seasons and occasions (#/occasions).
 //
@@ -13,9 +14,12 @@
 import { el } from '../lib/dom.js';
 import { createActionBar } from '../components/actionBar.js';
 import { OCCASIONS, inSeason, comingUp, occasionOrder } from '../data/menus.js';
+import { listMyMenus, myMenuLine } from '../data/myMenus.js';
 
 // One occasion's menus. A literal, so the reachability gate can see it.
 const MENUS_PAGE = '#/menus';
+// Build your own. A literal, for the reachability gate.
+const MY_MENU_PAGE = '#/my-menu';
 
 function card(key) {
   const meta = OCCASIONS[key];
@@ -39,6 +43,26 @@ export function render(mountEl) {
     class: 'field-hint',
     text: 'Recipes and whole menus for each time of year, from starter to pudding, with drinks to match.'
   }));
+
+  // Your menus (5 Dec 2026): starter, main and pudding of your choosing.
+  const mineSection = el('section', { 'aria-labelledby': 'occasions-mine-h' });
+  mineSection.appendChild(el('h2', { id: 'occasions-mine-h', text: 'Your menus' }));
+  const mineList = el('ul', { class: 'hub-list' });
+  const build = el('a', { class: 'btn btn-block', href: MY_MENU_PAGE, text: '+ Build a menu' });
+  mineSection.append(mineList, build);
+  mountEl.appendChild(mineSection);
+  listMyMenus().then((res) => {
+    if (controller.signal.aborted || !res.ok) return;
+    for (const m of res.data) {
+      const li = el('li', { class: 'hub-item' });
+      const a = el('a', { class: 'hub-link', href: `${MY_MENU_PAGE}?id=${encodeURIComponent(m.id)}` });
+      const text = el('span', { class: 'hub-text' });
+      text.append(el('span', { class: 'hub-title', text: m.name }), el('span', { class: 'hub-blurb', text: myMenuLine(m) }));
+      a.append(text, el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
+      li.appendChild(a);
+      mineList.appendChild(li);
+    }
+  }, () => null);
 
   const nowSection = el('section', { 'aria-labelledby': 'occasions-now-h' });
   nowSection.appendChild(el('h2', { id: 'occasions-now-h', text: 'In season now' }));
