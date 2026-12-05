@@ -1,4 +1,7 @@
-// js/data/planLists.js — 4 Dec 2026 v6
+// js/data/planLists.js — 5 Dec 2026 v7
+// v7: ideas lists. A food list named for a meal ("Lunch ideas", "Dinner", "Breakfasts")
+// is a standing set of options for that meal: it shows on every plate of that meal,
+// picking from it never uses it up, and it does not count towards Free's lists.
 // v6 (Graeme, 4 Dec 2026: "Lists are for events like planning meals over
 // Christmas, but I should be able to assign shopping days too"): a list's
 // shopping days (list.shopping; plan_lists.shopping, migration 045). Until
@@ -117,9 +120,38 @@ export async function mayStartList() {
   return { ok: isHearth() || used < FREE_LIMITS.lists, used, limit: FREE_LIMITS.lists };
 }
 
-/** Lists that count against Free's limit: yours, live, not the app's own. Pure. */
+/** Lists that count against Free's limit: yours, live, not the app's own, not ideas lists. Pure. */
 export function countedLists(lists = []) {
-  return lists.filter((l) => !l.archived && l.title !== COOKED_TITLE && l.title !== 'Not on a day yet').length;
+  return lists.filter((l) => !l.archived && l.title !== COOKED_TITLE && l.title !== 'Not on a day yet' && !ideasSlotOf(l)).length;
+}
+
+// ---- Ideas lists (5 Dec 2026) ---------------------------------------------
+// Graeme: "I've seen a soup I think would be good for lunch. I add it to my
+// list and then I can select them into my meal plans."
+export const IDEA_SLOTS = Object.freeze([
+  { value: 'breakfast', label: 'Breakfast' },
+  { value: 'lunch', label: 'Lunch' },
+  { value: 'dinner', label: 'Dinner' },
+  { value: 'snack', label: 'Snacks' }
+]);
+const IDEAS_RE = /^\s*(breakfast|lunch|dinner|snack)(?:es|s)?(?:\s+(?:ideas|options|list))?\s*$/i;
+
+/** The meal a list holds ideas for, from its name, or null. Pure. */
+export function ideasSlotOf(list) {
+  if (!list || list.kind === 'things' || list.archived) return null;
+  const m = String(list.title || '').match(IDEAS_RE);
+  return m ? m[1].toLowerCase() : null;
+}
+
+/** "Lunch ideas". Pure. */
+export function ideasTitle(slot) {
+  const s = IDEA_SLOTS.find((x) => x.value === slot);
+  return s ? `${s.label === 'Snacks' ? 'Snack' : s.label} ideas` : 'Ideas';
+}
+
+/** The ideas list for a meal, if there is one. Pure. */
+export function ideasListFor(lists = [], slot) {
+  return lists.find((l) => ideasSlotOf(l) === slot) || null;
 }
 export const MAX_NAME = 120;
 export const MAX_GROUP = 60;

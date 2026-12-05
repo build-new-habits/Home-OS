@@ -1,4 +1,5 @@
-// js/views/menu.js — 5 Dec 2026 v3
+// js/views/menu.js — 5 Dec 2026 v4
+// v4: + A list beside + My menu: the dish onto Lunch ideas and the like.
 // v3: + My menu under each course: that dish, its sides and its drinks into a
 // menu of yours. Recipe links carry the menu, so the recipe page brings these drinks too.
 // v2: Make it my own: copies this menu into Your menus to change (views/myMenu.js).
@@ -18,6 +19,7 @@ import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
 import { openAddToMenu } from '../components/addToMenuSheet.js';
+import { openAddToList } from '../components/addToListSheet.js';
 import { showHearthCard } from '../components/hearthCard.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { loadAllRecipes, addLibraryRecipe } from '../data/recipeLibrary.js';
@@ -160,7 +162,10 @@ export function render(mountEl) {
         const toMine = el('button', { type: 'button', class: 'btn btn-small menu-to-mine', text: '+ My menu', 'aria-haspopup': 'dialog' });
         toMine.setAttribute('aria-label', `Add the ${c.label.toLowerCase()}, ${c.dish.name}, to a menu of yours, with its drinks`);
         toMine.addEventListener('click', () => openAddToMenu({ opener: toMine, course: { ...course, name: c.dish.name } }), { signal });
-        section.appendChild(toMine);
+        const toList = el('button', { type: 'button', class: 'btn btn-small menu-to-mine', text: '+ A list', 'aria-haspopup': 'dialog' });
+        toList.setAttribute('aria-label', `Add ${c.dish.name} to a list, such as lunch ideas`);
+        toList.addEventListener('click', () => openAddToList(toList, { slug: course.recipe, name: c.dish.name }), { signal });
+        section.appendChild(el('div', { class: 'menu-course-adds' }, [toMine, toList]));
       }
       body.appendChild(section);
     }

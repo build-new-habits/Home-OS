@@ -1,4 +1,5 @@
-// service-worker.js — 5 Dec 2026 v229
+// service-worker.js — 5 Dec 2026 v230
+// v230: ideas lists (components/addToListSheet.js, new; planLists, planPlate v4, planList v9, recipe v26, menu v4). Shell v278.
 // v229: + My menu and a smarter dish picker (lib/menuMatch.js, components/addToMenuSheet.js, new; myMenu v2, menu v3, recipe v25). Shell v277.
 // v228: your own menus (data/myMenus.js, views/myMenu.js, new; occasions, menu v2, routes v25, hearth; migration 047). Shell v276.
 // v227: how many a meal is for (lib/cookFor.js, components/cookForSection.js, new; planPlate v3, mealPlan v12, settings v27). Shell v275.
@@ -373,7 +374,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v277';
+const CACHE_NAME = 'home-os-shell-v278';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -439,6 +440,7 @@ const SHELL_FILES = [
   './js/views/myMenu.js',
   './js/lib/menuMatch.js',
   './js/components/addToMenuSheet.js',
+  './js/components/addToListSheet.js',
   './js/components/cookForSection.js',
   './js/views/linkedHome.js',
   './js/views/linkAccept.js',
@@ -491,9 +493,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=277',
-  './css/base.css?v=277',
-  './css/components.css?v=277',
+  './css/tokens.css?v=278',
+  './css/base.css?v=278',
+  './css/components.css?v=278',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

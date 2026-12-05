@@ -1,4 +1,6 @@
-// js/views/planPlate.js — 5 Dec 2026 v3
+// js/views/planPlate.js — 5 Dec 2026 v4
+// v4: "Your lunch ideas" under the add buttons: the meal's ideas list (planLists
+// ideasSlotOf), folded; tap one to put it on the plate. The list keeps it.
 // v3: "For 4 people · Change" under On the plate: sizes every part of the meal at once; on Free it can become how many you usually cook for (lib/cookFor.js).
 // v2: + Item offers ready-made Basics and parts from the library as you type.
 // v1: a meal is a plate (Graeme's sketch and the agreed canvas, 4 Dec 2026).
@@ -21,7 +23,7 @@ import { showHearthCard } from '../components/hearthCard.js';
 import { loadHearth, isHearth, libraryOpen } from '../data/hearth.js';
 import { listPlan, addPlanEntry, removePlanEntry, updatePlanEntry, isLeftover, leftoversReady } from '../data/mealPlan.js';
 import { getHousehold } from '../data/household.js';
-import { planKeys, longDay, moveEntries } from '../data/planLists.js';
+import { planKeys, longDay, moveEntries, readListsNow, loadLists, itemsOf, ideasListFor } from '../data/planLists.js';
 import { requestListSync } from '../data/listSync.js';
 import { isGoingOut, goingOutMeal } from '../data/goingOut.js';
 import { isIdea, sideIdea, saveIdeaSteps } from '../data/mealIdeas.js';
@@ -90,6 +92,8 @@ export function render(mountEl) {
   addItem.setAttribute('aria-label', 'Add an item: a name, quick steps or a recipe');
   addOut.setAttribute('aria-label', 'Eating out');
   const adds = el('div', { class: 'plate-adds' }, [addMeal, addItem, addOut]);
+  // v4: the ideas list for this meal, folded.
+  const ideasWrap = el('div', { class: 'plate-ideas-wrap' });
 
   const partsH = el('h2', { class: 'plate-h', id: 'plate-parts-h', text: 'On the plate' });
   const partsUl = el('ul', { class: 'plan-home-meals', 'aria-labelledby': 'plate-parts-h' });
@@ -100,7 +104,7 @@ export function render(mountEl) {
   const cook = el('a', { class: 'btn btn-primary btn-block', href: cookHref(iso, slot), text: `Open the ${slotWord.toLowerCase()} recipe` });
   const moveAll = el('button', { type: 'button', class: 'btn btn-block', text: 'Move to another day', 'aria-haspopup': 'dialog' });
   const foot = el('div', { class: 'plate-foot' }, [cook, moveAll]);
-  page.append(top, typeWrap, adds, partsH, sizeBtn, partsUl, status, foot);
+  page.append(top, typeWrap, adds, ideasWrap, partsH, sizeBtn, partsUl, status, foot);
 
   function hearth() { return isHearth(); }
   function locked() { return slot !== 'dinner' && !hearth() && !entries.length; }
@@ -219,6 +223,55 @@ export function render(mountEl) {
       }
     });
   });
+
+  // ---- Ideas for this meal (v4) -------------------------------------------
+  function paintIdeas({ lists = [], items = [] } = {}) {
+    ideasWrap.replaceChildren();
+    const list = ideasListFor(lists, slot === 'snack' ? 'snack' : slot);
+    const ideas = list ? itemsOf(items, list.id) : [];
+    if (!list || !ideas.length) return;
+    const fold = el('details', { class: 'plate-ideas' });
+    const few = ideas.slice(0, 2).map((i) => i.name).join(', ');
+    fold.appendChild(el('summary', { text: `${list.title} (${ideas.length})${few ? `: ${few}${ideas.length > 2 ? '…' : ''}` : ''}` }));
+    const ul = el('ul', { class: 'plain-list plate-ideas-list' });
+    for (const item of ideas) {
+      const b = el('button', { type: 'button', class: 'plate-idea', text: `+ ${item.name}` });
+      b.setAttribute('aria-label', `Put ${item.name} on the plate`);
+      b.addEventListener('click', async () => {
+        if (gate()) return;
+        b.disabled = true;
+        const ok = await addIdea(item);
+        if (destroyed) return;
+        b.disabled = false;
+        if (ok) b.focus();
+      });
+      ul.appendChild(el('li', {}, [b]));
+    }
+    fold.append(ul, el('a', { class: 'field-hint', href: `#/plan-list?id=${encodeURIComponent(list.id)}`, text: `Change ${list.title}` }));
+    ideasWrap.appendChild(fold);
+  }
+
+  async function addIdea(item) {
+    if (item.library_slug) {
+      const recipe = (await library()).find((r) => r.slug === item.library_slug);
+      if (recipe) return addReady(recipe);
+    }
+    let mealId = item.meal_id;
+    if (!mealId) {
+      const made = await sideIdea(item.name);
+      if (!made.ok) { showToast('That could not be added. Check your signal.'); return false; }
+      mealId = made.data.id;
+    }
+    const res = await addPlanEntry({ meal_id: mealId, day_of_week: keys.day_of_week, slot, week_start: keys.week_start });
+    if (!res.ok) { showToast('That did not save. Try again.'); return false; }
+    requestListSync();
+    await load();
+    const msg = `${item.name} on the plate.`;
+    showToast(msg); announce(msg);
+    return true;
+  }
+  paintIdeas(readListsNow());
+  loadLists().then((res) => { if (!destroyed && res && res.data) paintIdeas(res.data); }, () => null);
 
   async function load() {
     const res = await listPlan(keys.week_start);
