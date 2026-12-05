@@ -13960,6 +13960,110 @@
    ]
   },
   {
+   "slug": "part-bday-vegan-cookies-dough",
+   "name": "Dough (from Vegan chocolate chip cookies)",
+   "part": "Dough",
+   "part_of": {
+    "slug": "bday-vegan-cookies",
+    "name": "Vegan chocolate chip cookies"
+   },
+   "cuisine": "Birthday",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 12,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 13,
+   "cook_minutes": 0,
+   "method_note": "Part of Vegan chocolate chip cookies, on its own.",
+   "ingredients": [
+    {
+     "ref": "dairy-free-spread",
+     "quantity": 125,
+     "unit": "g",
+     "prep": "at room temperature"
+    },
+    {
+     "ref": "sugar-soft-brown",
+     "quantity": 150,
+     "unit": "g"
+    },
+    {
+     "ref": "oat-milk",
+     "quantity": 45,
+     "unit": "ml"
+    },
+    {
+     "ref": "vanilla-extract",
+     "quantity": 5,
+     "unit": "ml"
+    },
+    {
+     "ref": "flour-plain",
+     "quantity": 200,
+     "unit": "g"
+    },
+    {
+     "ref": "bicarbonate-of-soda",
+     "quantity": 2.5,
+     "unit": "ml"
+    },
+    {
+     "ref": "dark-chocolate-70",
+     "quantity": 100,
+     "unit": "g",
+     "prep": "chopped into chunks"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:dark-chocolate-70}} into chunks. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about the size of a pea, some smaller shards."
+    },
+    {
+     "step_group": "Dough",
+     "instruction": "Beat {{ing:dairy-free-spread}} and {{ing:sugar-soft-brown}} together. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Smooth and creamy with no lumps of sugar.",
+     "technique": "cream-butter-sugar"
+    },
+    {
+     "step_group": "Dough",
+     "instruction": "Beat in {{ing:oat-milk}} and {{ing:vanilla-extract}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Dough",
+     "instruction": "Stir in {{ing:flour-plain}}, {{ing:bicarbonate-of-soda}} and the chocolate. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A soft dough with no dry flour. Chill it 10 minutes if too sticky to roll."
+    },
+    {
+     "step_group": "Dough",
+     "instruction": "Roll into 16 balls. Space well apart on the trays. About 5 minutes.",
+     "about_min": 5,
+     "how": "Eight per tray, about 5 cm apart; they spread.",
+     "look_for": "Balls about the size of a walnut."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "scales",
+    "two baking trays",
+    "baking paper",
+    "a large mixing bowl",
+    "a wooden spoon",
+    "a sharp knife and chopping board",
+    "a palette knife",
+    "a wire rack"
+   ]
+  },
+  {
    "slug": "part-bk-pizza-vegan-veg-dough",
    "name": "Dough (from Vegan garden vegetable pizza)",
    "part": "Dough",
@@ -16091,12 +16195,15 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "prep_minutes": 11,
+   "cook_minutes": 5,
    "method_note": "Part of Chocolate birthday cake, on its own.",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened, 225 g for the cake and 75 g for the icing"
     },
     {
      "ref": "sugar-caster",
@@ -16116,16 +16223,57 @@
     {
      "ref": "dark-chocolate",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into pieces"
     }
    ],
    "steps": [
     {
-     "instruction": "Beat the rest of the butter with {{ing:icing-sugar}}, the rest of the cocoa and melted {{ing:dark-chocolate}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}}: 225 g for the cake, 75 g for the icing. About 2 minutes.",
+     "about_min": 2,
+     "how": "Both should be soft enough to dent with a finger."
     },
     {
-     "instruction": "Sandwich and cover the cakes. Add candles."
+     "step_group": "Icing",
+     "instruction": "Melt {{ing:dark-chocolate}} in the bowl over barely simmering water on low, about 5 minutes.",
+     "duration_min": 5,
+     "how": "The bowl must not touch the water. Stir now and then. Take it off and cool for 10 minutes.",
+     "look_for": "Smooth and glossy with no lumps. Grainy or stiff means too hot.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Icing",
+     "instruction": "Beat the 75 g butter, {{ing:icing-sugar}}, 25 g cocoa and melted chocolate. About 3 minutes.",
+     "about_min": 3,
+     "how": "Start on low so the icing sugar does not fly, then go up to high.",
+     "look_for": "Smooth, glossy and spreadable. Add a teaspoon of hot water if too stiff."
+    },
+    {
+     "step_group": "Icing",
+     "instruction": "Sandwich the cakes with a third of the icing. Spread the rest over. About 5 minutes.",
+     "about_min": 5,
+     "how": "Put the flatter cake on top, flat side up. Smooth the top and sides with the palette knife."
+    },
+    {
+     "step_group": "Icing",
+     "instruction": "Add the candles. About 1 minute.",
+     "about_min": 1
     }
+   ],
+   "detail": 2,
+   "equipment": [
+    "scales",
+    "two 20 cm round sandwich tins",
+    "baking paper and scissors",
+    "a large mixing bowl",
+    "an electric hand whisk (or a wooden spoon)",
+    "a sieve",
+    "a large metal spoon",
+    "a wire rack",
+    "a heatproof bowl and a small saucepan",
+    "a palette knife",
+    "candles"
    ]
   },
   {
@@ -16218,6 +16366,255 @@
     "a heatproof bowl and a small saucepan",
     "a second bowl for the cream",
     "a fork"
+   ]
+  },
+  {
+   "slug": "part-bday-funfetti-cake-icing",
+   "name": "Icing (from Sprinkle vanilla birthday cake)",
+   "part": "Icing",
+   "part_of": {
+    "slug": "bday-funfetti-cake",
+    "name": "Sprinkle vanilla birthday cake"
+   },
+   "cuisine": "Birthday",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 12,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 9,
+   "cook_minutes": 4,
+   "method_note": "Part of Sprinkle vanilla birthday cake, on its own.",
+   "ingredients": [
+    {
+     "ref": "butter-unsalted",
+     "quantity": 375,
+     "unit": "g",
+     "prep": "softened, 225 g for the cake and 150 g for the icing"
+    },
+    {
+     "ref": "sugar-caster",
+     "quantity": 225,
+     "unit": "g"
+    },
+    {
+     "ref": "vanilla-extract",
+     "quantity": 10,
+     "unit": "ml"
+    },
+    {
+     "ref": "sprinkles",
+     "quantity": 60,
+     "unit": "ml"
+    },
+    {
+     "ref": "icing-sugar",
+     "quantity": 300,
+     "unit": "g"
+    },
+    {
+     "ref": "milk-whole",
+     "quantity": 30,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}}: 225 g for the cake, 150 g for the icing. About 2 minutes.",
+     "about_min": 2,
+     "how": "Both should be soft enough to dent with a finger."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Split {{ing:vanilla-extract}} and {{ing:sprinkles}} in half: one half each for cake and icing. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Icing",
+     "instruction": "Beat the 150 g butter, {{ing:icing-sugar}}, {{ing:milk-whole}} and remaining vanilla for 4 minutes.",
+     "duration_min": 4,
+     "how": "Start on low so the icing sugar does not fly, then go up to high.",
+     "look_for": "Pale, fluffy and spreadable, holding soft peaks."
+    },
+    {
+     "step_group": "Icing",
+     "instruction": "Sandwich the cakes with a third of the icing. Spread the rest over. About 5 minutes.",
+     "about_min": 5,
+     "how": "Put the flatter cake on top, flat side up. Smooth the top and sides with the palette knife."
+    },
+    {
+     "step_group": "Icing",
+     "instruction": "Shower the top with the remaining sprinkles. About 1 minute.",
+     "about_min": 1,
+     "how": "Do it straight away, while the icing is soft enough for them to stick."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "scales",
+    "two 20 cm round sandwich tins",
+    "baking paper and scissors",
+    "a large mixing bowl",
+    "an electric hand whisk (or a wooden spoon)",
+    "a large metal spoon",
+    "a wire rack",
+    "a second mixing bowl",
+    "a palette knife"
+   ]
+  },
+  {
+   "slug": "part-bday-cupcakes-icing",
+   "name": "Icing (from Vanilla cupcakes with buttercream)",
+   "part": "Icing",
+   "part_of": {
+    "slug": "bday-cupcakes",
+    "name": "Vanilla cupcakes with buttercream"
+   },
+   "cuisine": "Birthday",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 12,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 8,
+   "cook_minutes": 4,
+   "method_note": "Part of Vanilla cupcakes with buttercream, on its own.",
+   "ingredients": [
+    {
+     "ref": "butter-unsalted",
+     "quantity": 275,
+     "unit": "g",
+     "prep": "softened, 125 g for the cakes and 150 g for the icing"
+    },
+    {
+     "ref": "sugar-caster",
+     "quantity": 125,
+     "unit": "g"
+    },
+    {
+     "ref": "icing-sugar",
+     "quantity": 250,
+     "unit": "g"
+    },
+    {
+     "ref": "sprinkles",
+     "quantity": 30,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}}: 125 g for the cakes, 150 g for the icing. About 2 minutes.",
+     "about_min": 2,
+     "how": "Both should be soft enough to dent with a finger."
+    },
+    {
+     "step_group": "Icing",
+     "instruction": "Beat the 150 g butter with {{ing:icing-sugar}} for 4 minutes, until fluffy.",
+     "duration_min": 4,
+     "how": "Start on low so the icing sugar does not fly, then go up to high. Add a teaspoon of water if very stiff.",
+     "look_for": "Pale, light and holding its shape in soft peaks.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Icing",
+     "instruction": "Pipe or spread the icing on top. Add {{ing:sprinkles}}. About 6 minutes.",
+     "about_min": 6,
+     "how": "Pipe in a spiral from the edge in. Sprinkle straight away while the icing is soft."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "scales",
+    "a 12-hole bun or muffin tin and 12 paper cases",
+    "a large mixing bowl",
+    "an electric hand whisk (or a wooden spoon)",
+    "a large metal spoon",
+    "two teaspoons",
+    "a wire rack",
+    "a second mixing bowl",
+    "a piping bag with a star nozzle, or a butter knife"
+   ]
+  },
+  {
+   "slug": "part-bday-vegan-chocolate-cake-icing",
+   "name": "Icing (from Vegan chocolate birthday cake)",
+   "part": "Icing",
+   "part_of": {
+    "slug": "bday-vegan-chocolate-cake",
+    "name": "Vegan chocolate birthday cake"
+   },
+   "cuisine": "Birthday",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 12,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 6,
+   "cook_minutes": 3,
+   "method_note": "Part of Vegan chocolate birthday cake, on its own.",
+   "ingredients": [
+    {
+     "ref": "sugar-caster",
+     "quantity": 250,
+     "unit": "g"
+    },
+    {
+     "ref": "cocoa-powder",
+     "quantity": 75,
+     "unit": "g"
+    },
+    {
+     "ref": "dairy-free-spread",
+     "quantity": 150,
+     "unit": "g",
+     "prep": "at room temperature"
+    },
+    {
+     "ref": "icing-sugar",
+     "quantity": 300,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:cocoa-powder}}: 50 g for the cake, 25 g for the icing. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Icing",
+     "instruction": "Beat {{ing:dairy-free-spread}}, {{ing:icing-sugar}} and 25 g cocoa for 3 minutes.",
+     "duration_min": 3,
+     "how": "Start on low so the icing sugar does not fly, then go to high.",
+     "look_for": "Smooth, glossy and spreadable. A teaspoon of oat milk loosens it if stiff.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Icing",
+     "instruction": "Sandwich the cakes with a third of the icing. Spread the rest over. About 5 minutes.",
+     "about_min": 5,
+     "how": "Flatter cake on top, flat side up. Smooth with the palette knife."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "scales",
+    "two 20 cm round sandwich tins",
+    "baking paper and scissors",
+    "a large mixing bowl",
+    "a measuring jug and a fork",
+    "a wooden spoon or whisk",
+    "a wire rack",
+    "a second mixing bowl and an electric hand whisk",
+    "a palette knife"
    ]
   },
   {
@@ -22470,6 +22867,73 @@
    ]
   },
   {
+   "slug": "part-bday-sundaes-sauce",
+   "name": "Sauce (from Build-your-own ice cream sundaes)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "bday-sundaes",
+    "name": "Build-your-own ice cream sundaes"
+   },
+   "cuisine": "Birthday",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 2,
+   "cook_minutes": 5,
+   "method_note": "Part of Build-your-own ice cream sundaes, on its own.",
+   "ingredients": [
+    {
+     "ref": "ice-cream-vanilla",
+     "quantity": 8,
+     "unit": "item"
+    },
+    {
+     "ref": "dark-chocolate",
+     "quantity": 80,
+     "unit": "g",
+     "prep": "finely chopped"
+    },
+    {
+     "ref": "double-cream",
+     "quantity": 100,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:dark-chocolate}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Small pieces so it melts evenly in the warm cream."
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "On a low heat, warm {{ing:double-cream}} for 3 minutes, until steaming.",
+     "duration_min": 3,
+     "look_for": "Small bubbles at the edge and steam rising. Do not let it boil."
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "Off the heat, stir in the chocolate for 2 minutes, until smooth. Pour into the jug.",
+     "duration_min": 2,
+     "look_for": "Glossy and smooth, coating the back of the spoon."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a small saucepan",
+    "a wooden spoon",
+    "a small serving jug",
+    "an ice cream scoop",
+    "4 tall glasses or bowls and long spoons"
+   ]
+  },
+  {
    "slug": "part-bk-gratin-cauli-broccoli-sauce",
    "name": "Sauce (from Cauliflower and broccoli cheese)",
    "part": "Sauce",
@@ -24306,6 +24770,114 @@
      "instruction": "Add drained {{ing:lentils-tinned}}, {{ing:passata}} and {{ing:dried-oregano}}. Simmer 20 minutes.",
      "duration_min": 20
     }
+   ]
+  },
+  {
+   "slug": "part-bday-lentil-bolognese-sauce",
+   "name": "Sauce (from Lentil bolognese)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "bday-lentil-bolognese",
+    "name": "Lentil bolognese"
+   },
+   "cuisine": "Birthday",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 3,
+   "cook_minutes": 40,
+   "method_note": "Part of Lentil bolognese, on its own.",
+   "ingredients": [
+    {
+     "ref": "olive-oil",
+     "quantity": 30,
+     "unit": "ml"
+    },
+    {
+     "ref": "garlic-clove",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "crushed"
+    },
+    {
+     "ref": "lentils-red-dry",
+     "quantity": 200,
+     "unit": "g",
+     "prep": "rinsed"
+    },
+    {
+     "ref": "chopped-tomatoes-tinned",
+     "quantity": 2,
+     "unit": "item"
+    },
+    {
+     "ref": "stock-vegetable",
+     "quantity": 400,
+     "unit": "ml"
+    },
+    {
+     "ref": "dried-oregano",
+     "quantity": 5,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Rinse {{ing:lentils-red-dry}} in the sieve. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rinse the lentils until the water runs clear. It washes off the dusty starch.",
+     "technique": "crush-garlic"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Measure {{ing:stock-vegetable}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium-low heat, cook the vegetables in {{ing:olive-oil}} for 10 minutes, until soft.",
+     "duration_min": 10,
+     "how": "Stir every couple of minutes, scraping the bottom.",
+     "look_for": "Soft, glossy and sweet-smelling; the onion is see-through. Dark brown edges mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the garlic. Cook on medium-low for 1 minute, stirring.",
+     "duration_min": 1,
+     "look_for": "It smells sweet and strong. Browned garlic turns bitter, so do not leave it."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Stir in the lentils, tomatoes, stock and {{ing:dried-oregano}}. Bring to the boil on high, about 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Bubbling all over the surface."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn to low. Simmer for 25 minutes, lid off, until thick.",
+     "duration_min": 25,
+     "how": "Stir every 5 minutes, scraping the bottom where lentils stick. Add a splash of water if it gets too thick before the lentils are soft.",
+     "look_for": "The lentils have collapsed and the sauce holds a trail when you drag the spoon. Catching on the bottom means stir more and lower the heat.",
+     "technique": "simmer"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a sieve",
+    "a large heavy saucepan or casserole with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a very large pan for the pasta",
+    "a colander"
    ]
   },
   {
