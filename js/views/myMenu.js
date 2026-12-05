@@ -1,4 +1,7 @@
-// js/views/myMenu.js — 5 Dec 2026 v1
+// js/views/myMenu.js — 5 Dec 2026 v2
+// v2 (Graeme: "it's just a long list"): choosing a course is smart. Goes well with
+// what is on the menu first, with why; Narrow it down by type, light or rich,
+// effort and budget; each dish says Light · Easy · 25 min · Fish (lib/menuMatch.js).
 // Build your own menu (#/my-menu, #/my-menu?id=, #/my-menu?from=<occasion>:<slug>).
 // Graeme, 5 Dec 2026: starters, mains and puddings, and keep the drink pairings.
 //
@@ -18,6 +21,9 @@ import { confirmDialog } from '../components/confirmDialog.js';
 import { showHearthCard } from '../components/hearthCard.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { loadAllRecipes, addLibraryRecipe } from '../data/recipeLibrary.js';
+import { referenceBySlug } from '../data/foodReference.js';
+import { recipeNutrition } from '../data/nutrition.js';
+import { TYPES, FEELS, EFFORTS, BUDGETS, facts, factLine, menuLinks, rankDishes } from '../lib/menuMatch.js';
 import { listMeals } from '../data/meals.js';
 import { addPlanEntry } from '../data/mealPlan.js';
 import { planKeys, longDay } from '../data/planLists.js';
@@ -25,7 +31,7 @@ import { requestListSync } from '../data/listSync.js';
 import { OCCASIONS, COURSE_WORDS, loadMenus, recipeHref } from '../data/menus.js';
 import {
   COURSES, FREE_MENUS, cleanMenu, fromReadyMade, getMyMenu, listMyMenus, saveMyMenu, deleteMyMenu,
-  pairingPool, suggestDrinks, loadAllMenuDocs, myMenuHref
+  pairingPool, suggestDrinks, myMenuHref
 } from '../data/myMenus.js';
 import { navigate } from '../router.js';
 import { todayIso } from '../lib/dates.js';
@@ -64,6 +70,9 @@ export function render(mountEl) {
   let ownById = new Map();
   let everything = [];
   let pool = [];
+  let factsOf = new Map();
+  let links = { together: new Map(), occasions: new Map() };
+  let filters = { type: '', feel: '', effort: '', budget: '' };
   let onPhone = false;
 
   const name = el('input', { type: 'text', id: 'my-menu-name', maxlength: '80', autocomplete: 'off' });
@@ -157,23 +166,79 @@ export function render(mountEl) {
 
   // ---- Choosing dishes ---------------------------------------------------------------
   function openPicker(courseKey, opener, onPick) {
-    const words = courseKey === 'side' ? 'Add a side' : PICK_WORDS[courseKey];
+    if (courseKey === 'side') return openSidePicker(opener, onPick);
+    const chosen = menu.courses.filter((c) => c.course !== courseKey).map(dishOf).filter(Boolean);
     openDetailSheet({
-      title: words,
-      subtitle: courseKey === 'side' ? 'Basics, parts of recipes and your own' : 'From the library and your own recipes',
+      title: PICK_WORDS[courseKey],
+      subtitle: chosen.length ? `Best with ${chosen.map((r) => r.name).join(' and ')} first` : 'From the library and your own recipes',
       returnFocusTo: opener,
       build(body, api) {
         const search = el('input', { type: 'search', id: 'my-menu-search', autocomplete: 'off', enterkeyhint: 'search' });
         const list = el('ul', { class: 'plain-list my-menu-picks', 'aria-label': 'Dishes' });
         const count = el('p', { class: 'field-hint', role: 'status', 'aria-live': 'polite' });
-        const show = () => {
-          const hits = pickList(everything, courseKey, search.value);
-          count.textContent = hits.length ? '' : 'Nothing matches. Try another word.';
-          list.replaceChildren(...hits.map((r) => {
-            const b = el('button', { type: 'button', class: 'my-menu-pick' }, [
-              el('span', { text: r.name }),
+        // Narrow it down: folded away, and says what is on.
+        const fold = el('details', { class: 'my-menu-filters' });
+        const summary = el('summary', { text: 'Narrow it down' });
+        fold.appendChild(summary);
+        const groups = [['type', 'Type', TYPES], ['feel', 'Light or rich', FEELS], ['effort', 'Effort', EFFORTS], ['budget', 'Budget', BUDGETS]];
+        const paintSummary = () => {
+          const on = groups.filter(([k]) => filters[k]).map(([k, , opts]) => opts.find((o) => o.value === filters[k]).label);
+          summary.textContent = on.length ? `Narrow it down: ${on.join(', ')}` : 'Narrow it down';
+        };
+        for (const [key, label, opts] of groups) {
+          const gid = `my-filter-${key}`;
+          const row = el('div', { class: 'my-menu-chips', role: 'group', 'aria-labelledby': gid });
+          const paintRow = () => row.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === filters[key])));
+          for (const o of opts) {
+            const b = el('button', { type: 'button', class: 'chip-toggle', text: o.label });
+            b.dataset.v = o.value;
+            b.addEventListener('click', () => { filters[key] = o.value; paintRow(); paintSummary(); show(); });
+            row.appendChild(b);
+          }
+          paintRow();
+          fold.append(el('p', { class: 'my-menu-filter-h', id: gid, text: label }), row);
+        }
+        paintSummary();
+        if (Object.values(filters).some(Boolean)) fold.open = true;
+        function show() {
+          const hits = rankDishes(everything, { course: courseKey, term: search.value, filters, chosen, factsOf, links });
+          count.textContent = hits.length
+            ? (chosen.length && !search.value ? 'Best matches first.' : '')
+            : 'Nothing matches. Try another word, or fewer filters.';
+          list.replaceChildren(...hits.map(({ recipe: r, facts: f, reasons }) => {
+            const b = el('button', { type: 'button', class: 'my-menu-pick my-menu-pick-rich' }, [
+              el('span', { class: 'my-menu-pick-name' }, [
+                el('span', { text: r.name }),
+                el('span', { class: 'my-menu-pick-facts', text: factLine(f) }),
+                reasons.length ? el('span', { class: 'my-menu-pick-why', text: `Goes well: ${reasons.join('; ')}` }) : null
+              ].filter(Boolean)),
               r.own ? el('span', { class: 'my-menu-own', text: 'Yours' }) : null
             ].filter(Boolean));
+            b.addEventListener('click', () => { api.close(); onPick(r); });
+            return el('li', {}, [b]);
+          }));
+        }
+        search.addEventListener('input', show);
+        body.append(field('Search', search), fold, count, list);
+        show();
+      }
+    });
+  }
+
+  function openSidePicker(opener, onPick) {
+    openDetailSheet({
+      title: 'Add a side',
+      subtitle: 'Basics and parts of recipes',
+      returnFocusTo: opener,
+      build(body, api) {
+        const search = el('input', { type: 'search', id: 'my-menu-search', autocomplete: 'off', enterkeyhint: 'search' });
+        const list = el('ul', { class: 'plain-list my-menu-picks', 'aria-label': 'Sides' });
+        const count = el('p', { class: 'field-hint', role: 'status', 'aria-live': 'polite' });
+        const show = () => {
+          const hits = pickList(everything, 'side', search.value);
+          count.textContent = hits.length ? '' : 'Nothing matches. Try another word.';
+          list.replaceChildren(...hits.map((r) => {
+            const b = el('button', { type: 'button', class: 'my-menu-pick', text: r.name });
             b.addEventListener('click', () => { api.close(); onPick(r); });
             return el('li', {}, [b]);
           }));
@@ -181,7 +246,6 @@ export function render(mountEl) {
         search.addEventListener('input', show);
         body.append(field('Search', search), count, list);
         show();
-        search.focus();
       }
     });
   }
@@ -317,7 +381,9 @@ export function render(mountEl) {
 
   (async () => {
     await loadHearth().catch(() => null);
-    const [library, own, docs] = await Promise.all([loadAllRecipes(), listMeals().catch(() => ({ ok: false })), loadAllMenuDocs()]);
+    const [library, own, docsByKey] = await Promise.all([loadAllRecipes(), listMeals().catch(() => ({ ok: false })),
+      Promise.all(Object.keys(OCCASIONS).map((k) => loadMenus(k).then((d) => (d.ok ? d.data : null), () => null)))]);
+    const docs = docsByKey.filter(Boolean);
     if (destroyed) return;
     const recipes = (library.ok && library.data) || [];
     bySlug = new Map(recipes.map((r) => [r.slug, r]));
@@ -325,6 +391,11 @@ export function render(mountEl) {
     ownById = new Map(mine.map((m) => [m.id, m]));
     everything = [...recipes, ...mine.map((m) => ({ ...m, own: true }))];
     pool = pairingPool(docs, bySlug);
+    const refs = await referenceBySlug().catch(() => new Map());
+    if (destroyed) return;
+    const kcalOf = (r) => { try { const n = recipeNutrition(r, refs); return n && n.perServing ? n.perServing.calories : null; } catch { return null; } };
+    factsOf = facts(everything.filter((r) => ['starter', 'main', 'pudding'].includes(r.course) || r.own), kcalOf);
+    links = menuLinks(Object.fromEntries(Object.keys(OCCASIONS).map((k, i) => [k, docsByKey[i]])));
 
     const id = param('id');
     const from = param('from');

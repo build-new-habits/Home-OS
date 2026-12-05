@@ -1,4 +1,6 @@
-// js/views/menu.js — 5 Dec 2026 v2
+// js/views/menu.js — 5 Dec 2026 v3
+// v3: + My menu under each course: that dish, its sides and its drinks into a
+// menu of yours. Recipe links carry the menu, so the recipe page brings these drinks too.
 // v2: Make it my own: copies this menu into Your menus to change (views/myMenu.js).
 // Phase 38. One menu (#/menu?o=christmas&m=<slug>).
 //
@@ -15,6 +17,7 @@ import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
+import { openAddToMenu } from '../components/addToMenuSheet.js';
 import { showHearthCard } from '../components/hearthCard.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { loadAllRecipes, addLibraryRecipe } from '../data/recipeLibrary.js';
@@ -140,7 +143,7 @@ export function render(mountEl) {
       section.appendChild(el('h2', { id, text: c.label }));
       if (c.dish) {
         const dishList = el('ul', { class: 'hub-list' });
-        dishList.appendChild(cardLink(c.href, c.dish.name, tagsLine(c.dish) || c.dish.method_note || ''));
+        dishList.appendChild(cardLink(`${c.href}&menu=${encodeURIComponent(`${occasion}:${menu.slug}`)}`, c.dish.name, tagsLine(c.dish) || c.dish.method_note || ''));
         section.appendChild(dishList);
       }
       if (c.sides.length) {
@@ -153,6 +156,12 @@ export function render(mountEl) {
       const drinks = el('ul', { class: 'menu-drinks' });
       drinks.append(drinkRow('Soft', c.soft), drinkRow('With alcohol', c.alcoholic));
       section.appendChild(drinks);
+      if (c.dish) {
+        const toMine = el('button', { type: 'button', class: 'btn btn-small menu-to-mine', text: '+ My menu', 'aria-haspopup': 'dialog' });
+        toMine.setAttribute('aria-label', `Add the ${c.label.toLowerCase()}, ${c.dish.name}, to a menu of yours, with its drinks`);
+        toMine.addEventListener('click', () => openAddToMenu({ opener: toMine, course: { ...course, name: c.dish.name } }), { signal });
+        section.appendChild(toMine);
+      }
       body.appendChild(section);
     }
 
