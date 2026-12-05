@@ -14,6 +14,15 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "wait_minutes": 480,
+   "equipment": [
+    "two jars or bowls with lids",
+    "a spoon",
+    "measuring jug and spoons"
+   ],
    "method_note": "Made the night before. Nothing to do in the morning.",
    "ingredients": [
     {
@@ -49,19 +58,27 @@
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:oats-rolled}} and {{ing:chia-seeds}} in a jar."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:oats-rolled}} and {{ing:chia-seeds}} between the jars. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:natural-yoghurt}} and {{ing:milk-semi-skimmed}}."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Add {{ing:natural-yoghurt}}, {{ing:milk-semi-skimmed}} and {{ing:honey}}. Stir well. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir right down to the bottom so no dry oats are left.",
+     "look_for": "Loose and runny. It thickens a lot overnight."
     },
     {
-     "instruction": "Stir in {{ing:honey}}."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Cover and chill overnight, at least 8 hours.",
+     "duration_min": 480,
+     "look_for": "Thick and spoonable in the morning, the oats soft. Too thick? Stir in a splash of milk."
     },
     {
-     "instruction": "Cover and chill overnight."
-    },
-    {
-     "instruction": "In the morning, top with {{ing:blueberries}}."
+     "step_group": "To serve",
+     "instruction": "In the morning, top with {{ing:blueberries}}. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -471,6 +488,14 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 0,
+   "equipment": [
+    "a bowl",
+    "a small knife",
+    "a spoon"
+   ],
    "method_note": "A three-step breakfast. It is meant to stay that way.",
    "ingredients": [
     {
@@ -486,7 +511,8 @@
     {
      "ref": "strawberries",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled and halved"
     },
     {
      "ref": "honey",
@@ -496,13 +522,20 @@
    ],
    "steps": [
     {
-     "instruction": "Spoon {{ing:greek-yoghurt}} into a bowl."
+     "step_group": "Get ready",
+     "instruction": "Hull and halve {{ing:strawberries}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Scatter {{ing:raisin-and-oat-granola}} over."
+     "step_group": "To serve",
+     "instruction": "Spoon {{ing:greek-yoghurt}} into the bowl. Scatter over {{ing:raisin-and-oat-granola}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Add the granola last so it stays crunchy."
     },
     {
-     "instruction": "Add {{ing:strawberries}} and drizzle {{ing:honey}} on top."
+     "step_group": "To serve",
+     "instruction": "Add the strawberries. Drizzle over {{ing:honey}}. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -641,22 +674,36 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 9,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a frying pan",
+    "a wooden spoon",
+    "a toaster",
+    "2 plates"
+   ],
    "method_note": "Turmeric gives it colour. It tastes of the spring onion and pepper, not of tofu.",
    "ingredients": [
     {
      "ref": "tofu-firm",
      "quantity": 280,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained and patted dry"
     },
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "turmeric-ground",
@@ -686,35 +733,51 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:spring-onion}}. Halve {{ing:cherry-tomato}}.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tofu-firm}}. Pat dry with kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Press gently with the paper. Drier tofu browns better."
     },
     {
-     "instruction": "Put a frying pan on a medium heat. Add {{ing:olive-oil}}.",
-     "step_group": "Cook"
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:spring-onion}}. Halve {{ing:cherry-tomato}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Crumble {{ing:tofu-firm}} into the pan with your fingers.",
-     "step_group": "Cook"
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:turmeric-ground}}, {{ing:soy-sauce}} and {{ing:black-pepper-ground}}. Put {{ing:wholemeal-bread-slice}} by the toaster. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fry for 5 minutes, until the tofu is hot and starting to brown.",
-     "duration_min": 5,
-     "step_group": "Cook"
-    },
-    {
-     "instruction": "Add the spring onion, tomatoes and {{ing:turmeric-ground}}. Cook 2 minutes.",
-     "duration_min": 2,
-     "step_group": "Cook"
-    },
-    {
-     "instruction": "Toast {{ing:wholemeal-bread-slice}}.",
      "step_group": "Cook",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Crumble in the tofu. Fry on medium for 5 minutes, until hot and browning.",
+     "duration_min": 5,
+     "how": "Break it into pieces about the size of scrambled egg with your fingers. Stir every minute.",
+     "look_for": "Hot through, with golden patches underneath. Sticking means a splash more oil."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add the spring onion, tomatoes and turmeric. Cook on medium for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Tofu evenly yellow, tomatoes softening and juicy."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Toast the bread, about 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Golden and crisp.",
      "while_waiting": true
     },
     {
-     "instruction": "Stir in {{ing:soy-sauce}} and {{ing:black-pepper-ground}}. Spoon onto the toast.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Stir in the soy sauce and pepper. Spoon onto the toast. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
