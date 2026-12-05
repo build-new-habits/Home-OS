@@ -14,6 +14,17 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 15,
+   "equipment": [
+    "2 baking trays",
+    "a small bowl and a spoon",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a few small bowls for toppings",
+    "a pizza wheel or knife"
+   ],
    "method_note": "Children can make their own. Lay the toppings out in bowls.",
    "course": "starter",
    "ingredients": [
@@ -35,35 +46,84 @@
     {
      "ref": "mozzarella",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn into small pieces and patted dry"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-basil",
      "quantity": 5,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C. Lay {{ing:pitta-bread}} on a tray."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "how": "Two shelves, top and middle."
     },
     {
-     "instruction": "Mix {{ing:passata}} with {{ing:dried-oregano}}. Spread over the pittas."
+     "step_group": "Get ready",
+     "instruction": "Lay {{ing:pitta-bread}} on the two baking trays. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Tear over {{ing:mozzarella}}. Add halved {{ing:cherry-tomato}}."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:passata}} with {{ing:dried-oregano}} in a small bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 10 minutes, until the cheese bubbles.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:mozzarella}} into small pieces. Pat dry on kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a grape. Wet mozzarella makes the pitta soggy."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-basil}}. Cut into quarters."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Put the toppings out in small bowls. About 2 minutes.",
+     "about_min": 2,
+     "note": "Children can build their own."
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Spread the tomato sauce over each pitta, leaving a thin edge. About 2 minutes.",
+     "about_min": 2,
+     "how": "About a tablespoon each, spread thin. Too much makes the middle soggy."
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Top with the mozzarella and tomatoes. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 10 minutes, until the cheese bubbles.",
+     "duration_min": 10,
+     "how": "Swap the trays round halfway so both brown evenly.",
+     "look_for": "Cheese melted and bubbling with golden patches, pitta edges crisp. Dark edges mean take them out now."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the basil. Cut each into quarters. About 2 minutes.",
+     "about_min": 2,
+     "note": "Melted cheese stays very hot. Give them 2 minutes before children dive in."
     }
    ]
   },
@@ -77,6 +137,17 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "equipment": [
+    "2 baking trays lined with baking paper",
+    "a small bowl and a fork",
+    "a grater",
+    "a pastry brush",
+    "a sharp knife or pizza wheel",
+    "a wire rack"
+   ],
    "course": "starter",
    "ingredients": [
     {
@@ -87,12 +158,14 @@
     {
      "ref": "egg-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "cheddar-cheese",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     },
     {
      "ref": "paprika",
@@ -102,20 +175,68 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C. Unroll {{ing:puff-pastry}}."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Line two baking trays with baking paper. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Brush with beaten {{ing:egg-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:puff-pastry}} out of the fridge. About 1 minute.",
+     "about_min": 1,
+     "how": "Ten minutes out stops it cracking as you unroll it. Any longer and it goes soft and sticky."
     },
     {
-     "instruction": "Scatter half with grated {{ing:cheddar-cheese}} and {{ing:paprika}}. Fold the other half over. Press down."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in a small bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut into 1 cm strips. Twist each one."
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:cheddar-cheese}}. Mix in {{ing:paprika}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Lay on a lined tray. Bake 12 minutes, until golden and crisp.",
-     "duration_min": 12
+     "step_group": "Shape",
+     "instruction": "Unroll the pastry on its paper. Brush all over with egg. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep about a tablespoon of egg back for the tops."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Scatter the cheese over one half. Fold the other half over. Press down. About 2 minutes.",
+     "about_min": 2,
+     "how": "Press with a rolling pin or the flat of your hands so the layers stick together."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Cut across into 1 cm strips. About 3 minutes.",
+     "about_min": 3,
+     "how": "A sharp knife or pizza wheel, pressed straight down rather than dragged.",
+     "look_for": "Strips about 1 cm wide and roughly 12 cm long."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Twist each strip. Lay on the trays, 2 cm apart. About 5 minutes.",
+     "about_min": 5,
+     "how": "Hold both ends and twist the opposite ways 3 or 4 times. Press the ends onto the paper so they do not unwind.",
+     "look_for": "Neat spirals with the cheese showing in the turns."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Brush the tops with the last of the egg. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 12 minutes, until golden and crisp.",
+     "duration_min": 12,
+     "look_for": "Puffed and deep golden, crisp when tapped. Pale ones are soft inside: 2 minutes more. Cheese going dark brown means take them out."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Cool on the tray for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Firm enough to lift without bending. They crisp up more as they cool. Then move them to the rack."
     }
    ]
   },
@@ -129,12 +250,22 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 30,
+   "equipment": [
+    "a roasting tray",
+    "kitchen scissors",
+    "a mixing bowl and a spoon",
+    "cocktail sticks"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "chipolatas",
      "quantity": 24,
-     "unit": "item"
+     "unit": "item",
+     "prep": "twisted and snipped in half"
     },
     {
      "ref": "honey",
@@ -154,21 +285,51 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C. Twist each of {{ing:chipolatas}} in the middle to make two."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Snip apart. Roast on a tray 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Twist each of {{ing:chipolatas}} in the middle. Snip apart. About 6 minutes.",
+     "about_min": 6,
+     "how": "Pinch the middle, twist 2 or 3 times, then cut through the twist with scissors.",
+     "look_for": "Two little sausages from each, with sealed ends."
     },
     {
-     "instruction": "Mix {{ing:honey}} and {{ing:wholegrain-mustard}}. Toss with the hot sausages."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:honey}} and {{ing:wholegrain-mustard}} in the mixing bowl. About 1 minute.",
+     "about_min": 1,
+     "how": "Use a bowl big enough to toss all the sausages in."
     },
     {
-     "instruction": "Roast 5 minutes more, until sticky.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:sesame-seeds}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Scatter with {{ing:sesame-seeds}}. Serve on sticks."
+     "step_group": "Roast",
+     "instruction": "Spread the sausages on the tray. Roast at 200C for 20 minutes.",
+     "duration_min": 20,
+     "how": "One layer. Shake the tray halfway so they colour evenly.",
+     "look_for": "Browned all over and sizzling."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Tip the hot sausages into the honey mix. Toss to coat. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Return to the tray. Roast at 200C for 5 minutes more, until sticky.",
+     "duration_min": 5,
+     "look_for": "Glaze bubbling, dark golden and sticky. Cut one: no pink, 70C in the middle. Black spots mean the honey is burning."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the sesame seeds. Cool for 2 minutes, then put on sticks.",
+     "about_min": 2,
+     "note": "The glaze is very hot straight from the oven."
     }
    ]
   },
@@ -182,13 +343,27 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 20,
+   "wait_minutes": 30,
+   "equipment": [
+    "12 wooden skewers",
+    "a sharp knife and a separate board for raw chicken",
+    "a mixing bowl",
+    "a juicer",
+    "a grill pan lined with foil",
+    "a small pan and a whisk",
+    "a meat thermometer if you have one"
+   ],
    "method_note": "Peanuts: tell guests, and keep these well apart if anyone has an allergy.",
    "course": "starter",
    "ingredients": [
     {
      "ref": "chicken-breast-skinless",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into long strips, 1 cm thick"
     },
     {
      "ref": "soy-sauce",
@@ -208,12 +383,14 @@
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken, half used"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sweet-chilli-sauce",
@@ -223,22 +400,74 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:chicken-breast-skinless}} into strips. Toss with {{ing:soy-sauce}} and {{ing:curry-powder}}."
+     "step_group": "Get ready",
+     "instruction": "Soak 12 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Weigh them down with a mug so they stay under.",
+     "look_for": "Fully soaked and darker in colour. Dry skewers catch fire under the grill."
     },
     {
-     "instruction": "Thread onto skewers."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-breast-skinless}} into long strips, about 1 cm thick. About 5 minutes.",
+     "about_min": 5,
+     "how": "Use a separate board for raw chicken and wash your hands afterwards.",
+     "look_for": "Even strips, about 1 cm thick and 2 cm wide, so they cook at the same rate."
     },
     {
-     "instruction": "Grill on a high heat 8 minutes, turning, until cooked through.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Toss the chicken with {{ing:soy-sauce}} and {{ing:curry-powder}} in the bowl. About 1 minute.",
+     "about_min": 1,
+     "how": "It sits in this while the skewers soak."
     },
     {
-     "instruction": "Warm {{ing:peanut-butter}} with half of {{ing:coconut-milk-tinned}} until smooth.",
-     "step_group": "Sauce"
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in the juice of {{ing:lime}} and {{ing:sweet-chilli-sauce}}. Serve for dipping.",
-     "step_group": "Sauce"
+     "step_group": "Get ready",
+     "instruction": "Shake and open {{ing:coconut-milk-tinned}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Half goes in the sauce. Keep the rest in a covered tub in the fridge for a curry."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the chicken onto the skewers. About 6 minutes.",
+     "about_min": 6,
+     "how": "Weave each strip on like a ribbon, in and out. Leave a bare handle at one end."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat the grill to high for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The grill element glowing red."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill on high for 8 minutes, turning halfway, until cooked through.",
+     "duration_min": 8,
+     "how": "About 8 cm under the heat, on the foil-lined pan.",
+     "look_for": "Browned with dark edges. Cut the thickest: white all through, juices clear, 75C. Any pink, 2 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a low heat, warm {{ing:peanut-butter}} with half the coconut milk for 3 minutes.",
+     "duration_min": 3,
+     "how": "Whisk all the time: peanut butter catches on the bottom of the pan.",
+     "look_for": "Smooth, glossy and pourable, gently steaming.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Stir in the lime juice and {{ing:sweet-chilli-sauce}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Tangy and a little sweet. Too thick? A splash more coconut milk."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pile the skewers on a plate with the sauce for dipping. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -252,27 +481,43 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 15,
+   "equipment": [
+    "a food processor or mini chopper",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a large plate",
+    "a large frying pan",
+    "a fish slice",
+    "a plate lined with kitchen paper"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "king-prawns-raw",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "patted dry"
     },
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "roughly chopped"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "egg-white",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "separated"
     },
     {
      "ref": "soy-sauce",
@@ -297,20 +542,80 @@
    ],
    "steps": [
     {
-     "instruction": "Blend {{ing:king-prawns-raw}}, {{ing:spring-onion}}, {{ing:ginger-fresh}}, {{ing:egg-white}} and {{ing:soy-sauce}} to a paste."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:king-prawns-raw}} dry with kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pull out any dark vein along the back with the tip of a knife."
     },
     {
-     "instruction": "Spread thickly over {{ing:bread-slice-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:spring-onion}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Press the paste side into {{ing:sesame-seeds}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with a teaspoon."
     },
     {
-     "instruction": "Shallow-fry in {{ing:vegetable-oil}}, paste side down, 2 minutes. Turn. Fry 1 minute more.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Separate {{ing:egg-white}} from the yolk. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep the yolk covered in the fridge for another dish."
     },
     {
-     "instruction": "Drain on kitchen paper. Cut into triangles."
+     "step_group": "Get ready",
+     "instruction": "Blend the prawns, spring onion, ginger, egg white and {{ing:soy-sauce}} to a paste. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Thick and sticky, spreadable like soft butter, with a few small flecks of green."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Spread the paste thickly over {{ing:bread-slice-medium}}, right to the edges. About 3 minutes.",
+     "about_min": 3,
+     "how": "Slightly stale bread soaks up less oil."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:sesame-seeds}} onto a plate. Press the paste side in. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "The paste fully covered in seeds."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Line a plate with kitchen paper. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "On a medium heat, warm {{ing:vegetable-oil}} in the frying pan for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "A crumb of bread sizzles at once and browns in about 30 seconds. Smoking means too hot: take it off the heat for a minute."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Fry two slices, paste side down, for 2 minutes.",
+     "duration_min": 2,
+     "how": "Lay them in away from you so the oil does not splash towards you.",
+     "look_for": "Seeds golden. Seeds going dark brown means the oil is too hot."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Turn. Fry for 1 minute more, until the bread is golden.",
+     "duration_min": 1,
+     "look_for": "Golden toast, and the paste pink and firm all through, with no grey left."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Drain on the kitchen paper. Fry the other two the same way, 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Same as the first pair: golden seeds and toast, paste pink and firm."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut each slice into 4 triangles. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -322,6 +627,19 @@
    "default_slot": "dinner",
    "default_serves": 8,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 0,
+   "wait_minutes": 60,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a teaspoon",
+    "a mixing bowl and a spoon",
+    "a butter knife",
+    "cling film",
+    "a serrated knife"
+   ],
    "course": "starter",
    "ingredients": [
     {
@@ -332,17 +650,20 @@
     {
      "ref": "cream-cheese",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "fresh-dill",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested"
     },
     {
      "ref": "smoked-salmon",
@@ -352,25 +673,69 @@
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into thin strips"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:cream-cheese}} with chopped {{ing:fresh-dill}} and the zest of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-dill}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Spread over {{ing:tortilla-wrap}}."
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:lemon}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep the zested lemon for another dish."
     },
     {
-     "instruction": "Lay {{ing:smoked-salmon}} on top. Add thin strips of {{ing:cucumber}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cucumber}} into long, thin strips. About 4 minutes.",
+     "about_min": 4,
+     "how": "Halve lengthways and scoop out the seeds with a teaspoon, then cut strips about 5 mm wide.",
+     "look_for": "Thin strips with no watery seeds. The seeds make the wraps soggy."
     },
     {
-     "instruction": "Roll up tightly. Wrap in cling film. Chill 1 hour.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Lay out {{ing:tortilla-wrap}} and {{ing:smoked-salmon}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Slice into rounds."
+     "step_group": "Roll",
+     "instruction": "Mix {{ing:cream-cheese}} with the dill and lemon zest. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Evenly flecked with green and soft enough to spread."
+    },
+    {
+     "step_group": "Roll",
+     "instruction": "Spread thinly over each wrap, right to the edges. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Roll",
+     "instruction": "Lay the salmon over the cheese. Add a row of cucumber along one edge. About 3 minutes.",
+     "about_min": 3,
+     "how": "One layer of salmon. Leave a 2 cm strip of bare cheese along the far edge."
+    },
+    {
+     "step_group": "Roll",
+     "instruction": "Roll up tightly from the cucumber edge. Wrap in cling film. About 3 minutes.",
+     "about_min": 3,
+     "how": "Keep it tight as you go. The bare strip of cheese at the end glues it shut."
+    },
+    {
+     "step_group": "Roll",
+     "instruction": "Chill for 1 hour, until firm.",
+     "duration_min": 60,
+     "look_for": "Firm logs that hold their round shape when pressed. Still soft? 30 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Trim the ends. Slice into rounds 2 cm thick. About 4 minutes.",
+     "about_min": 4,
+     "how": "Use a serrated knife with the cling film still on, then peel it off each slice.",
+     "look_for": "Neat spirals that hold together."
     }
    ]
   },
@@ -386,6 +751,15 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 12,
+   "equipment": [
+    "a large baking tray",
+    "a sieve",
+    "a small bowl",
+    "a sharp knife and chopping board"
+   ],
    "course": "starter",
    "ingredients": [
     {
@@ -396,7 +770,8 @@
     {
      "ref": "black-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "cumin-ground",
@@ -416,30 +791,61 @@
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Spread {{ing:tortilla-chips}} on a tray."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Drain {{ing:black-beans-tinned}}. Toss with {{ing:cumin-ground}}. Scatter over."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:black-beans-tinned}}. Toss with {{ing:cumin-ground}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake the sieve well so they are not wet."
     },
     {
-     "instruction": "Bake 8 minutes, until warm.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Spoon over {{ing:salsa-dip}} and {{ing:guacamole}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:chilli-fresh}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Scrape out the seeds for less heat. Wash your hands afterwards."
     },
     {
-     "instruction": "Scatter sliced {{ing:spring-onion}} and {{ing:chilli-fresh}}."
+     "step_group": "Get ready",
+     "instruction": "Spread {{ing:tortilla-chips}} over the baking tray. About 1 minute.",
+     "about_min": 1,
+     "how": "One layer, slightly overlapping."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Scatter the beans over the chips. Bake at 180C for 8 minutes, until warm.",
+     "duration_min": 8,
+     "look_for": "Chips warm and a shade darker, beans hot. Brown edges mean take it out now."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon over {{ing:salsa-dip}} and {{ing:guacamole}} in dollops. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the spring onion and chilli. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "note": "The chips soften under the toppings within about 10 minutes."
     }
    ]
   },
@@ -455,6 +861,15 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "6 small cups or glasses",
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a tablespoon"
+   ],
    "method_note": "One cup each means no double dipping.",
    "course": "starter",
    "ingredients": [
@@ -466,17 +881,20 @@
     {
      "ref": "carrot-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into long sticks"
     },
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into long sticks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into long strips"
     },
     {
      "ref": "breadsticks",
@@ -486,13 +904,39 @@
    ],
    "steps": [
     {
-     "instruction": "Spoon {{ing:hummus}} into the bottom of 6 small cups."
+     "step_group": "Get ready",
+     "instruction": "Set out 6 small cups or glasses. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:carrot-medium}}, {{ing:cucumber}} and {{ing:pepper-bell}} into long sticks."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Cut into long sticks. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Sticks about 1 cm thick and a little taller than the cups."
     },
     {
-     "instruction": "Stand the sticks and {{ing:breadsticks}} in the hummus."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cucumber}} into long sticks. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "About the same size as the carrot."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into long strips. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Spoon {{ing:hummus}} into the bottom of each cup. About 2 minutes.",
+     "about_min": 2,
+     "how": "About 2 heaped tablespoons each."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Stand the vegetable sticks and {{ing:breadsticks}} in the hummus. About 3 minutes.",
+     "about_min": 3,
+     "how": "Snap the breadsticks in half if they are much taller than the cups.",
+     "look_for": "A mix of colours in each cup, all standing up."
     }
    ]
   },
@@ -504,6 +948,18 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 15,
+   "equipment": [
+    "a box grater",
+    "a mixing bowl",
+    "a sharp knife and chopping board",
+    "a griddle pan or large frying pan",
+    "a fish slice",
+    "a plate",
+    "a meat thermometer if you have one"
+   ],
    "method_note": "The dip stops them doming as they cook.",
    "course": "main",
    "ingredients": [
@@ -515,7 +971,8 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "grated"
     },
     {
      "ref": "mustard-dijon",
@@ -530,43 +987,93 @@
     {
      "ref": "burger-bun",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "cheddar-cheese",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 4 slices"
     },
     {
      "ref": "lettuce-iceberg",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "shredded"
     },
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Grate {{ing:onion-medium}}. Mix into {{ing:beef-mince-20-fat}} with {{ing:mustard-dijon}} and {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:onion-medium}} on the coarse side of the grater. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "A wet pulp. Keep the juice: it keeps the burgers moist."
     },
     {
-     "instruction": "Shape into 4 burgers, a little wider than {{ing:burger-bun}}. Press a dip in the middle."
+     "step_group": "Get ready",
+     "instruction": "Mix the onion into {{ing:beef-mince-20-fat}} with {{ing:mustard-dijon}} and {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use your hands, lightly. Squeezing hard makes the burgers tough.",
+     "look_for": "Evenly mixed, with the onion all through."
     },
     {
-     "instruction": "Put a griddle pan on a high heat."
+     "step_group": "Get ready",
+     "instruction": "Shape into 4 burgers, a little wider than {{ing:burger-bun}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "About 2 cm thick with smooth edges and no cracks. They shrink as they cook.",
+     "note": "Wash your hands after handling raw meat."
     },
     {
-     "instruction": "Cook the burgers 4 minutes each side.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Press a dip in the middle of each with your thumb. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add a slice of {{ing:cheddar-cheese}} for the last minute."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:cheddar-cheese}} into 4. Shred {{ing:lettuce-iceberg}}. Slice {{ing:tomato-medium}}. About 5 minutes.",
+     "about_min": 5
     },
     {
-     "instruction": "Serve in toasted buns with {{ing:lettuce-iceberg}} and sliced {{ing:tomato-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Halve the buns. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Heat the griddle pan on high for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Smoking faintly. A drop of water skitters and vanishes."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Cook the burgers on high for 4 minutes without moving them.",
+     "duration_min": 4,
+     "look_for": "A dark brown crust underneath, and they lift cleanly. Stuck to the pan? Another minute."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Turn. Cook on high for 4 minutes, adding the cheese for the last minute.",
+     "duration_min": 4,
+     "look_for": "Cheese melted, juices clear, no pink in the middle, 70C. Still pink? 2 minutes more, then check again."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Rest the burgers for 2 minutes. Toast the buns cut side down in the pan.",
+     "duration_min": 2,
+     "look_for": "Buns golden and warm from the burger fat.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Build each burger with lettuce, tomato and a burger. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -578,22 +1085,37 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 15,
+   "equipment": [
+    "a sharp knife and a separate board for raw chicken",
+    "a large bowl",
+    "foil",
+    "a large frying pan",
+    "a wooden spoon",
+    "a small serving bowl",
+    "a meat thermometer if you have one"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-breast-skinless",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced into 1 cm strips"
     },
     {
      "ref": "pepper-bell",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and sliced into 1 cm strips"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into thin wedges"
     },
     {
      "ref": "smoked-paprika",
@@ -613,7 +1135,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "tortilla-wrap",
@@ -628,23 +1151,69 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:chicken-breast-skinless}}, {{ing:pepper-bell}} and {{ing:red-onion}} into strips."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "It warms the tortillas.",
+     "note": "Once the pan is hot, everything cooks in about 12 minutes. Have it all cut first."
     },
     {
-     "instruction": "Toss with {{ing:smoked-paprika}}, {{ing:cumin-ground}} and {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Slice into 1 cm strips. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Put a large frying pan on a high heat."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:red-onion}}. Cut into thin wedges. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Fry 10 minutes, stirring, until the chicken is cooked and the peppers charred.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:chicken-breast-skinless}} into 1 cm strips. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut the chicken last, on its own board. Wash your hands afterwards.",
+     "look_for": "Even strips so they cook at the same rate."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Toss everything with {{ing:smoked-paprika}}, {{ing:cumin-ground}} and {{ing:olive-oil}} in the bowl. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Serve in warm {{ing:tortilla-wrap}} with {{ing:soured-cream}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lime}} into wedges. Wrap {{ing:tortilla-wrap}} in foil. Spoon {{ing:soured-cream}} into a bowl. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Warm the foil-wrapped tortillas in the oven for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Soft, warm and bendy, with steam when you open the foil.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Heat the frying pan on high for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Very hot: a strip of pepper sizzles hard as it goes in."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Fry the chicken and vegetables on high for 10 minutes, stirring, until cooked.",
+     "duration_min": 10,
+     "how": "Spread them out in one layer; cook in two batches if the pan is crowded. Leave a minute between stirs so they char.",
+     "look_for": "Peppers soft with blackened patches. Cut the thickest chicken: white all through, 75C.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Squeeze the lime wedges over the pan. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fill the warm tortillas with the chicken and soured cream. About 3 minutes.",
+     "about_min": 3
     }
    ]
   },
@@ -656,6 +1225,19 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a fine grater",
+    "a large mixing bowl",
+    "a sharp knife and chopping board",
+    "a large, deep frying pan or casserole with a lid",
+    "tongs",
+    "a large pan for the pasta",
+    "a colander",
+    "a wooden spoon"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -671,12 +1253,14 @@
     {
      "ref": "egg-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     },
     {
      "ref": "olive-oil",
@@ -686,7 +1270,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "passata",
@@ -696,7 +1281,8 @@
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     },
     {
      "ref": "spaghetti-dry",
@@ -706,25 +1292,106 @@
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:beef-mince-5-fat}}, {{ing:breadcrumbs-dried}}, {{ing:egg-medium}} and half of {{ing:parmesan}}. Roll 20 balls."
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. Split into two piles. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} 8 minutes, turning. Lift out.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Fry sliced {{ing:garlic-clove}} 1 minute. Add {{ing:passata}}. Simmer 10 minutes.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the large bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Return the meatballs. Simmer 15 minutes, until cooked through.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Add {{ing:beef-mince-5-fat}}, {{ing:breadcrumbs-dried}} and half the parmesan. Mix with your hands. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Evenly mixed and holds together when squeezed. Mix lightly: overworked meatballs turn tough."
     },
     {
-     "instruction": "Cook {{ing:spaghetti-dry}} for the time on the packet."
+     "step_group": "Get ready",
+     "instruction": "Roll into 20 balls, about the size of a walnut. About 8 minutes.",
+     "about_min": 8,
+     "how": "Wet hands stop it sticking. Lay them on a plate.",
+     "note": "Wash your hands after handling raw meat."
     },
     {
-     "instruction": "Serve with the sauce, torn {{ing:fresh-basil}} and the rest of the parmesan."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:passata}}. Weigh out {{ing:spaghetti-dry}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Meatballs",
+     "instruction": "On a medium-high heat, brown the meatballs in {{ing:olive-oil}} for 8 minutes, turning.",
+     "duration_min": 8,
+     "how": "One layer in the deep pan; two batches if crowded. Turn with tongs every 2 minutes.",
+     "look_for": "Brown on most sides. Still pink inside is fine: they finish in the sauce.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "Meatballs",
+     "instruction": "Lift the meatballs onto a plate. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium-low heat, fry the garlic for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells sweet and the edges are barely golden. Brown garlic is bitter: turn it down."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the passata. Simmer on medium-low for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Small, lazy bubbles and a little thicker. Spitting hard means it is too hot.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Return the meatballs. Cover. Simmer for 15 minutes, until cooked through.",
+     "duration_min": 15,
+     "look_for": "Cut one: no pink in the middle, juices clear, 70C. Sauce thick enough to coat a spoon."
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "On a high heat, bring a large pan of salted water to the boil, about 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Big rolling bubbles that keep going when you stir.",
+     "technique": "boil-water",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Cook the spaghetti for the time on the packet, about 10 minutes.",
+     "duration_min": 10,
+     "how": "Stir in the first minute so it does not clump.",
+     "look_for": "Tender with a slight bite in the middle. Soft and swollen means too long.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Drain the spaghetti. Keep a mugful of the water. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Toss the spaghetti with some sauce, adding pasta water if dry. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top with the meatballs, basil and the rest of the parmesan. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -738,12 +1405,26 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 20,
+   "equipment": [
+    "a baking tray",
+    "a pastry brush",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "3 plates or shallow bowls and a fork",
+    "a fine grater",
+    "a small bowl",
+    "a fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "cod-fillet",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry and cut into thick fingers"
     },
     {
      "ref": "flour-plain",
@@ -753,7 +1434,8 @@
     {
      "ref": "egg-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "panko",
@@ -768,7 +1450,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested"
     },
     {
      "ref": "mayonnaise",
@@ -778,20 +1461,50 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 220C. Cut {{ing:cod-fillet}} into thick fingers."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 220C. Brush the tray with a little of {{ing:vegetable-oil}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Roll in {{ing:flour-plain}}. Dip in beaten {{ing:egg-medium}}. Press into {{ing:panko}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry. Cut into thick fingers. About 4 minutes.",
+     "about_min": 4,
+     "how": "Run your fingertips over the fish and pull out any bones you feel.",
+     "look_for": "Even fingers about 2 cm thick, so they cook together."
     },
     {
-     "instruction": "Lay on an oiled tray. Drizzle with {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Set out three plates: {{ing:flour-plain}}, beaten {{ing:egg-medium}}, then {{ing:panko}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Bake 15 minutes, turning once, until golden.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Zest {{ing:lemon}} into {{ing:mayonnaise}}. Stir. Put in the fridge. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Stir the zest of {{ing:lemon}} into {{ing:mayonnaise}} for dipping."
+     "step_group": "Coat",
+     "instruction": "Roll each finger in flour, then egg, then press into the panko. About 6 minutes.",
+     "about_min": 6,
+     "how": "Keep one hand for the flour and crumbs and the other for the egg, so your fingers do not get coated.",
+     "look_for": "Fully covered in crumbs, no bare patches."
+    },
+    {
+     "step_group": "Coat",
+     "instruction": "Lay on the oiled tray. Drizzle with the rest of the oil. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 220C for 15 minutes, turning once halfway, until golden.",
+     "duration_min": 15,
+     "look_for": "Crisp and golden on both sides. Pull one apart: white, opaque and flaking all through.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve with the lemon mayonnaise for dipping. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -805,12 +1518,26 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 20,
+   "equipment": [
+    "a sieve",
+    "a pan with a lid for the rice",
+    "a fine grater",
+    "a jug",
+    "a sharp knife and chopping board",
+    "a large frying pan",
+    "a steamer, or a pan with a lid",
+    "a fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "rice-jasmine-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "soy-sauce",
@@ -830,7 +1557,8 @@
     {
      "ref": "ginger-fresh",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "salmon-fillet",
@@ -840,7 +1568,8 @@
     {
      "ref": "broccoli-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets"
     },
     {
      "ref": "sesame-seeds",
@@ -850,25 +1579,72 @@
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:rice-jasmine-dry}} for the time on the packet."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-jasmine-dry}} in a sieve until the water runs clear. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Mix {{ing:soy-sauce}}, {{ing:honey}}, {{ing:mirin}} and {{ing:ginger-fresh}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with a teaspoon."
     },
     {
-     "instruction": "Fry {{ing:salmon-fillet}} skin side down 4 minutes. Turn.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:soy-sauce}}, {{ing:honey}}, {{ing:mirin}} and the ginger in the jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pour in the sauce. Bubble 3 minutes, spooning it over, until sticky.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into small florets. About 4 minutes.",
+     "about_min": 4,
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Steam {{ing:broccoli-head}} florets 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:salmon-fillet}} dry with kitchen paper. About 1 minute.",
+     "about_min": 1,
+     "how": "Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Serve with the rice. Sprinkle {{ing:sesame-seeds}}."
+     "step_group": "Rice",
+     "instruction": "Cook the rice for the time on the packet, about 12 minutes.",
+     "duration_min": 12,
+     "look_for": "Water absorbed, little holes on the surface, grains tender. Leave it covered off the heat until needed.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Salmon",
+     "instruction": "On a medium-high heat, fry the salmon skin side down in a dry pan for 4 minutes.",
+     "duration_min": 4,
+     "how": "Press each fillet flat for the first 10 seconds so the skin crisps evenly.",
+     "look_for": "Skin crisp and letting go of the pan, the pale colour creeping two-thirds up the side.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "Salmon",
+     "instruction": "Steam the broccoli for 4 minutes, until tender.",
+     "duration_min": 4,
+     "look_for": "Bright green, and a knife slides into the stalk with a little give. Dull olive green means too long.",
+     "technique": "steam-veg",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Salmon",
+     "instruction": "Turn the salmon. Turn the heat to medium. Pour in the sauce. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Salmon",
+     "instruction": "On a medium heat, bubble for 3 minutes, spooning the sauce over, until sticky.",
+     "duration_min": 3,
+     "look_for": "Sauce glossy and syrupy; salmon opaque and flaking in the middle. A burnt smell means the honey has caught: off the heat.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the salmon on the rice with the broccoli. Sprinkle with {{ing:sesame-seeds}}. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -883,6 +1659,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 40,
+   "equipment": [
+    "a kettle and a measuring jug",
+    "a sharp knife and chopping board",
+    "a paella pan or large, wide frying pan (about 30 cm)",
+    "a wooden spoon",
+    "foil",
+    "a clean tea towel"
+   ],
    "method_note": "No stirring after the stock goes in. The crust on the bottom is the best bit.",
    "course": "main",
    "ingredients": [
@@ -894,17 +1681,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and diced (1 cm)"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "smoked-paprika",
@@ -924,7 +1714,8 @@
     {
      "ref": "stock-vegetable",
      "quantity": 900,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up hot"
     },
     {
      "ref": "king-prawns-raw",
@@ -939,32 +1730,100 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Fry chopped {{ing:onion-medium}} and {{ing:pepper-bell}} in {{ing:olive-oil}} in a wide pan 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} with boiling water. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep it in the jug, hot."
     },
     {
-     "instruction": "Add {{ing:garlic-clove}}, {{ing:smoked-paprika}} and {{ing:saffron}}. Fry 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:saffron}} into the hot stock. About 1 minute.",
+     "about_min": 1,
+     "look_for": "The stock turns golden orange as it sits."
     },
     {
-     "instruction": "Stir in {{ing:rice-arborio-dry}}. Add {{ing:stock-vegetable}}. Do not stir again."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Simmer 15 minutes.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Dice it, about 1 cm. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Push {{ing:king-prawns-raw}} and {{ing:peas-frozen}} into the rice. Cook 5 minutes, until the prawns are pink.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. About 1 minute.",
+     "about_min": 1,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Rest 5 minutes. Serve with {{ing:lemon}} wedges.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Set out {{ing:smoked-paprika}}, {{ing:rice-arborio-dry}}, {{ing:king-prawns-raw}} and {{ing:peas-frozen}} by the hob. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep the prawns in the fridge until you need them."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium heat, fry the onion and pepper in {{ing:olive-oil}} for 8 minutes.",
+     "duration_min": 8,
+     "how": "Stir every minute or two.",
+     "look_for": "Soft and sweet-smelling, onion see-through and golden at the edges. Browning fast? Turn it down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the garlic and paprika. Fry for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells smoky and the oil turns red. Do not let it scorch."
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Stir in the rice to coat it in the oil. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Pour in the saffron stock. Stir once, then leave it alone. About 1 minute.",
+     "about_min": 1,
+     "note": "No stirring from here on. The crust on the bottom is the best bit."
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Simmer on medium-low for 15 minutes without stirring.",
+     "duration_min": 15,
+     "look_for": "Small bubbles across the top, most of the stock soaked up, little craters forming. A faint crackle means the crust is forming; a burnt smell means take it off.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Push the prawns and peas into the rice. Cook for 5 minutes, until the prawns are pink.",
+     "duration_min": 5,
+     "how": "Cover the pan with foil so they steam.",
+     "look_for": "Prawns pink all through and curled, with no grey left. Rice tender with a slight bite."
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Take off the heat. Rest under a tea towel for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The last of the liquid soaked up and the rice glossy and separate."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve from the pan with the lemon wedges. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -977,6 +1836,19 @@
    "default_serves": 4,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 20,
+   "equipment": [
+    "2 baking trays",
+    "a pastry brush",
+    "a garlic crusher",
+    "a small bowl",
+    "kitchen paper",
+    "a mixing bowl",
+    "a rolling pin and 2 sheets of baking paper",
+    "a pizza wheel or knife"
    ],
    "method_note": "No yeast and no waiting: the yoghurt makes it rise.",
    "course": "main",
@@ -999,17 +1871,20 @@
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "mozzarella",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn into small pieces and patted dry"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "olive-oil",
@@ -1019,24 +1894,75 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 240C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 240C. About 1 minute.",
+     "about_min": 1,
+     "how": "Two shelves, top and middle."
     },
     {
-     "instruction": "Mix {{ing:flour-self-raising}} and {{ing:greek-yoghurt}} to a soft dough. Knead 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Oil the two trays with a little of {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Split in two. Roll each thinly. Lay on oiled trays."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Stir into {{ing:passata}} in a small bowl. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Spread with {{ing:passata}} mixed with crushed {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:mozzarella}} into small pieces. Pat dry on kitchen paper. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about the size of a grape. Wet mozzarella makes the base soggy."
     },
     {
-     "instruction": "Tear over {{ing:mozzarella}}. Drizzle with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 12 minutes, until crisp. Scatter {{ing:fresh-basil}}.",
-     "duration_min": 12
+     "step_group": "The dough",
+     "instruction": "Mix {{ing:flour-self-raising}} and {{ing:greek-yoghurt}} to a soft dough. About 3 minutes.",
+     "about_min": 3,
+     "how": "Stir with a spoon, then squeeze it together with your hand.",
+     "look_for": "Shaggy at first, then a soft ball, a little sticky."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Knead on a clean worktop for 1 minute, until smooth.",
+     "about_min": 1,
+     "look_for": "Smooth and soft; it springs back slowly when poked.",
+     "note": "No yeast and no waiting: the yoghurt makes it rise.",
+     "technique": "knead"
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Split in two. Roll each thinly, about 30 cm across. About 4 minutes.",
+     "about_min": 4,
+     "how": "Roll between two sheets of baking paper so it does not stick, turning it a quarter each time."
+    },
+    {
+     "step_group": "Top",
+     "instruction": "Lay on the oiled trays. Spread with the garlic passata, leaving an edge. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Top",
+     "instruction": "Scatter over the mozzarella. Drizzle with the rest of the oil. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 240C for 12 minutes, until crisp.",
+     "duration_min": 12,
+     "how": "Swap the trays round halfway.",
+     "look_for": "Base golden and crisp underneath, cheese bubbling with brown spots. Lift an edge: pale and soft means 2–3 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the basil. Cut into slices. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -1050,22 +1976,37 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 20,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "kitchen paper",
+    "foil",
+    "a large frying pan",
+    "tongs",
+    "a small serving bowl"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "halloumi",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry and cut into fingers"
     },
     {
      "ref": "pepper-bell",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and sliced into 1 cm strips"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into thin wedges"
     },
     {
      "ref": "smoked-paprika",
@@ -1090,29 +2031,78 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:halloumi}} into fingers. Slice {{ing:pepper-bell}} and {{ing:red-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "It warms the tortillas."
     },
     {
-     "instruction": "Toss the vegetables with {{ing:smoked-paprika}} and {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Slice into 1 cm strips. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Fry in a hot pan 8 minutes, until charred. Push to one side.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:red-onion}}. Cut into thin wedges. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Fry the halloumi 2 minutes each side, until golden.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables with {{ing:smoked-paprika}} and {{ing:olive-oil}} in the bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:halloumi}} dry. Cut into fingers about 1 cm thick. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Serve in warm {{ing:tortilla-wrap}} with {{ing:guacamole}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lime}} into wedges. Wrap {{ing:tortilla-wrap}} in foil. Spoon {{ing:guacamole}} into a bowl. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Warm the foil-wrapped tortillas in the oven for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Soft, warm and bendy, with steam when you open the foil.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Heat the frying pan on high for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Very hot: a strip of pepper sizzles hard as it goes in."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Fry the vegetables on high for 8 minutes, until charred. Push to one side.",
+     "duration_min": 8,
+     "how": "Leave a minute between stirs so they catch.",
+     "look_for": "Peppers soft with blackened patches, onion floppy and sweet. Burning before softening? Turn to medium-high."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium-high heat, fry the halloumi for 2 minutes each side.",
+     "duration_min": 4,
+     "how": "Leave it still until it lets go of the pan, then turn with tongs.",
+     "look_for": "A deep golden crust on both sides, soft inside. Pale and squeaky means another minute."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Squeeze the lime wedges over everything. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fill the warm tortillas with vegetables, halloumi and guacamole. About 3 minutes.",
+     "about_min": 3
     }
    ]
   },

@@ -3654,17 +3654,29 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 30,
+   "equipment": [
+    "a barbecue, charcoal and lighting kit",
+    "a sharp knife and chopping board",
+    "foil",
+    "tongs",
+    "4 teaspoons"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "banana-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "slit lengthways, skin on"
     },
     {
      "ref": "dark-chocolate-70",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into small squares"
     },
     {
      "ref": "raspberries",
@@ -3674,20 +3686,55 @@
    ],
    "steps": [
     {
-     "instruction": "Slit {{ing:banana-medium}} lengthways through the skin, not right through."
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on medium-high with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Push squares of {{ing:dark-chocolate-70}} and {{ing:raspberries}} into the slit."
+     "step_group": "Get ready",
+     "instruction": "Slit {{ing:banana-medium}} lengthways through the skin, not right through. About 2 minutes.",
+     "about_min": 2,
+     "how": "Leave the skin on. Cut along the inside curve, down through the flesh, stopping before the skin on the far side.",
+     "look_for": "A deep pocket along each banana, still in one piece."
     },
     {
-     "instruction": "Wrap each in foil."
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:dark-chocolate-70}} into small squares. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook on the barbecue 8 minutes, until the chocolate melts.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Push the chocolate and {{ing:raspberries}} into each slit. About 2 minutes.",
+     "about_min": 2,
+     "how": "Ease the slit open with your thumbs and press them in along the length. Share them out evenly between the four."
     },
     {
-     "instruction": "Eat from the skin with a spoon."
+     "step_group": "Get ready",
+     "instruction": "Wrap each banana loosely in foil, slit side up. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrunch the edges together well so the melting chocolate stays inside."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for about 5 seconds: that is medium."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Cook the parcels slit side up on medium coals for 8 minutes, until the chocolate melts.",
+     "duration_min": 8,
+     "how": "Lid down if your barbecue has one. They stay the same way up the whole time.",
+     "look_for": "Open one with tongs: chocolate glossy and runny, banana soft, skin gone dark. Still-firm chocolate needs 2 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Open the foil. Eat from the skin with a spoon. About 1 minute.",
+     "about_min": 1,
+     "note": "The filling is very hot. Let the parcels sit for a minute before little hands go in."
     }
    ]
   },
@@ -3704,12 +3751,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 30,
+   "equipment": [
+    "a barbecue, charcoal and lighting kit",
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "2 small bowls and a pastry brush",
+    "a serving bowl",
+    "tongs"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "peach",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and stoned"
     },
     {
      "ref": "maple-syrup",
@@ -3729,22 +3788,64 @@
     {
      "ref": "pecans",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Halve and stone {{ing:peach}}."
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on medium-high with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Brush with {{ing:maple-syrup}} mixed with {{ing:cinnamon-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Halve and stone {{ing:peach}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut round the seam down to the stone, twist the halves apart and lever the stone out with a teaspoon.",
+     "look_for": "Ripe but still firm, so they keep their shape on the grill."
     },
     {
-     "instruction": "Grill cut side down 4 minutes, until caramelised.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:maple-syrup}} and {{ing:cinnamon-ground}} in a small bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Serve with {{ing:coconut-yoghurt}}. Scatter chopped {{ing:pecans}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:pecans}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a pea."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Spoon {{ing:coconut-yoghurt}} into a serving bowl. Keep it in the fridge. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for about 4 seconds: that is medium-hot."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Brush the cut sides with half the maple mix. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill cut side down over medium-hot coals for 4 minutes, until caramelised.",
+     "duration_min": 4,
+     "how": "Leave them still so the sugar can catch and they let go of the bars.",
+     "look_for": "Sticky, dark golden char lines and soft, juicy fruit. Black and smelling bitter means too hot: move them to the cooler side."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Brush with the rest of the maple mix. Serve with the yoghurt and pecans. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -3758,17 +3859,31 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 35,
+   "wait_minutes": 210,
+   "equipment": [
+    "a 23 cm loose-bottomed tart or pie tin",
+    "a freezer bag and rolling pin, or a food processor",
+    "a small pan",
+    "a fine grater and a juicer",
+    "2 mixing bowls and a whisk",
+    "a wire rack"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "digestive-biscuit",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed to fine crumbs"
     },
     {
      "ref": "butter-unsalted",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "melted"
     },
     {
      "ref": "condensed-milk",
@@ -3778,12 +3893,14 @@
     {
      "ref": "lime",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "egg-yolk",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "separated, whites kept for another dish"
     },
     {
      "ref": "double-cream",
@@ -3793,22 +3910,101 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 170C. Crush {{ing:digestive-biscuit}}. Mix with melted {{ing:butter-unsalted}}."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 170C. About 1 minute.",
+     "about_min": 1,
+     "how": "Shelf in the middle."
     },
     {
-     "instruction": "Press into a 23 cm tin. Bake 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:digestive-biscuit}} to fine crumbs. About 4 minutes.",
+     "about_min": 4,
+     "how": "In a freezer bag with a rolling pin, or a few pulses in a food processor. Tip into a mixing bowl.",
+     "look_for": "Like sand, with no lumps bigger than a pea."
     },
     {
-     "instruction": "Whisk {{ing:condensed-milk}}, {{ing:egg-yolk}} and the zest and juice of {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Zest, then juice {{ing:lime}}. About 5 minutes.",
+     "about_min": 5,
+     "how": "Zest first: it is much harder once the lime is squeezed. Pick out any pips.",
+     "look_for": "Fine green zest with none of the white pith, which is bitter."
     },
     {
-     "instruction": "Pour onto the base. Bake 15 minutes, until barely set.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Separate {{ing:egg-yolk}} from the whites. About 3 minutes.",
+     "about_min": 3,
+     "how": "Crack each egg over a cup and pass the yolk between the shell halves. Keep the whites in a covered tub for meringue or an omelette."
     },
     {
-     "instruction": "Chill 3 hours. Top with whipped {{ing:double-cream}}.",
-     "duration_min": 180
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:double-cream}} into a bowl. Keep it in the fridge. About 1 minute.",
+     "about_min": 1,
+     "how": "Cold cream whips better."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a low heat, melt {{ing:butter-unsalted}} in a small pan for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Fully melted and liquid. Bubbling or turning brown means the heat is too high."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir the butter into the crumbs. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Every crumb damp. Squeezed in your hand, it holds together like wet sand."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Press into the 23 cm tin, over the base and up the sides. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pack it down hard with the bottom of a glass so the base holds when you slice it."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Bake at 170C for 10 minutes, until lightly golden.",
+     "duration_min": 10,
+     "look_for": "A shade darker and smelling toasty. Dark brown edges mean it has gone too long."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Whisk {{ing:condensed-milk}} with the egg yolks until smooth. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Whisk in the lime zest and juice. About 1 minute.",
+     "about_min": 1,
+     "look_for": "It thickens as you whisk: the lime does that. Pale and smooth, like custard."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Pour onto the hot base. Bake at 170C for 15 minutes, until barely set.",
+     "duration_min": 15,
+     "look_for": "Set at the edges with a slight wobble in the middle, like jelly. No browning. Cracks on top mean it went too long."
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Cool on the rack for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "The tin feels only slightly warm. Putting it in the fridge hot makes the base go soggy."
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Chill in the fridge for 3 hours, until firm.",
+     "duration_min": 180,
+     "look_for": "Firm when touched in the middle and sliceable. Still soft? Give it another hour."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Whip the cream to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "It holds a soft peak that flops over at the tip. Stiff and grainy means it has gone too far."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spread the cream over the pie. Cut into 8 slices. About 3 minutes.",
+     "about_min": 3,
+     "how": "Run a knife round the edge before you push the base up out of the tin."
     }
    ]
   },
@@ -3822,22 +4018,37 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 5,
+   "wait_minutes": 240,
+   "equipment": [
+    "a 20 cm loose-bottomed cake tin",
+    "baking paper",
+    "a freezer bag and rolling pin, or a food processor",
+    "a small pan",
+    "2 mixing bowls, a whisk or electric beaters and a spatula",
+    "a sharp knife and chopping board"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "digestive-biscuit",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed to fine crumbs"
     },
     {
      "ref": "butter-unsalted",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "melted"
     },
     {
      "ref": "cream-cheese",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened at room temperature"
     },
     {
      "ref": "icing-sugar",
@@ -3857,25 +4068,85 @@
     {
      "ref": "strawberries",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled and halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Crush {{ing:digestive-biscuit}}. Mix with melted {{ing:butter-unsalted}}. Press into a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:cream-cheese}} out of the fridge. About 1 minute.",
+     "about_min": 1,
+     "how": "It softens while you make the base, and soft cream cheese beats smooth without lumps."
     },
     {
-     "instruction": "Beat {{ing:cream-cheese}}, {{ing:icing-sugar}} and {{ing:vanilla-extract}} until smooth."
+     "step_group": "Get ready",
+     "instruction": "Line the base of the 20 cm tin with baking paper. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Whip {{ing:double-cream}} to soft peaks. Fold in."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:digestive-biscuit}} to fine crumbs. About 4 minutes.",
+     "about_min": 4,
+     "how": "In a freezer bag with a rolling pin, or a few pulses in a food processor. Tip into a mixing bowl.",
+     "look_for": "Like sand, with no lumps bigger than a pea."
     },
     {
-     "instruction": "Spread over the base. Chill 4 hours, until set.",
-     "duration_min": 240
+     "step_group": "The base",
+     "instruction": "On a low heat, melt {{ing:butter-unsalted}} in a small pan for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Fully melted and liquid. Bubbling or turning brown means the heat is too high."
     },
     {
-     "instruction": "Top with halved {{ing:strawberries}}."
+     "step_group": "The base",
+     "instruction": "Stir the butter into the crumbs. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Every crumb damp. Squeezed in your hand, it holds together like wet sand."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Press firmly into the tin. Put it in the fridge. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pack it down hard with the bottom of a glass so the base holds when you slice it."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Beat the cream cheese, {{ing:icing-sugar}} and {{ing:vanilla-extract}} until smooth. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Smooth and thick with no lumps. Stop there: beaten too long, cream cheese turns runny."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "In the second bowl, whip {{ing:double-cream}} to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "It holds a soft peak that flops over at the tip. Stiff and grainy means it has gone too far."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Fold the cream into the cheese mix. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut down through the middle with a spatula, scoop under and turn over. Keep going round the bowl.",
+     "look_for": "Even and pale with no white streaks, still thick and airy.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Spread over the base. Chill for 4 hours, until set.",
+     "duration_min": 240,
+     "how": "Smooth the top with the back of a spoon. Cover the tin once it is in the fridge.",
+     "look_for": "Firm to a light touch and it does not wobble when you tilt the tin. Still soft? Give it another hour."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Hull and halve {{ing:strawberries}}. About 5 minutes.",
+     "about_min": 5,
+     "note": "Done at the end so they stay fresh and do not bleed into the cream."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Unclip the tin. Top with the strawberries. Cut into 8 slices. About 3 minutes.",
+     "about_min": 3,
+     "how": "Run a knife round the edge first. Dip the knife in hot water and wipe it between slices for clean cuts."
     }
    ]
   },
@@ -3892,12 +4163,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 5,
+   "wait_minutes": 260,
+   "equipment": [
+    "a sharp knife, a vegetable peeler and chopping board",
+    "a juicer",
+    "a small pan",
+    "a blender or stick blender",
+    "a shallow freezer box with a lid",
+    "a fork"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "mango",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into chunks"
     },
     {
      "ref": "sugar-caster",
@@ -3907,7 +4191,8 @@
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "water",
@@ -3917,17 +4202,61 @@
    ],
    "steps": [
     {
-     "instruction": "Peel and chop {{ing:mango}}."
+     "step_group": "Get ready",
+     "instruction": "Put a shallow freezer box in the freezer to chill. About 1 minute.",
+     "about_min": 1,
+     "how": "A cold box starts the freezing faster, so the ice crystals stay small."
     },
     {
-     "instruction": "Warm {{ing:sugar-caster}} in {{ing:water}} until dissolved. Cool."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:mango}}. Cut the flesh off the stone in chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Slice down either side of the flat stone, then cut round it. Scrape what is left on the stone into the bowl too.",
+     "look_for": "Chunks about 2 cm."
     },
     {
-     "instruction": "Blend the mango, syrup and the juice of {{ing:lime}} until smooth."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pick out any pips."
     },
     {
-     "instruction": "Freeze in a shallow box 4 hours, forking every hour.",
-     "duration_min": 240
+     "step_group": "The syrup",
+     "instruction": "On a medium heat, warm {{ing:sugar-caster}} in {{ing:water}} for 3 minutes, until dissolved.",
+     "duration_min": 3,
+     "how": "Stir now and then. It does not have to boil.",
+     "look_for": "Clear liquid with no grains when you tilt the pan."
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Cool the syrup for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Barely warm when you touch the pan. Hot syrup warms the mango and the sorbet freezes grainy."
+    },
+    {
+     "step_group": "Freeze",
+     "instruction": "Blend the mango, syrup and lime juice until smooth. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Silky, with no strings or lumps."
+    },
+    {
+     "step_group": "Freeze",
+     "instruction": "Pour into the cold box. Freeze for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Frozen round the edges, still soft in the middle."
+    },
+    {
+     "step_group": "Freeze",
+     "instruction": "Fork the frozen edges into the middle every hour for 3 hours more.",
+     "duration_min": 180,
+     "how": "Scrape and stir hard with the fork each time, then put the lid back on.",
+     "look_for": "After the last fork, smooth, pale orange and scoopable with no big crystals. Rock hard? Leave it out 10 minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scoop into bowls. About 2 minutes.",
+     "about_min": 2,
+     "note": "It keeps a month in the freezer. Take it out 10 minutes before scooping."
     }
    ]
   },
@@ -3944,21 +4273,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a juicer",
+    "a mixing bowl and a potato masher",
+    "a sieve",
+    "a large jug",
+    "plenty of ice"
+   ],
    "ingredients": [
     {
      "ref": "strawberries",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled and halved"
     },
     {
      "ref": "fresh-basil",
      "quantity": 5,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     },
     {
      "ref": "lemon",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sugar-caster",
@@ -3968,18 +4311,56 @@
     {
      "ref": "sparkling-water",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Crush {{ing:strawberries}} and {{ing:fresh-basil}} with {{ing:sugar-caster}}."
+     "step_group": "Get ready",
+     "instruction": "Hull and halve {{ing:strawberries}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Add the juice of {{ing:lemon}}. Sieve into a jug."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pick out any pips."
     },
     {
-     "instruction": "Top up with {{ing:sparkling-water}} and ice."
+     "step_group": "Get ready",
+     "instruction": "Tear the leaves from {{ing:fresh-basil}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:sparkling-water}} in the fridge. Get out plenty of ice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Mash the strawberries, basil and {{ing:sugar-caster}} in the bowl. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press down hard with the masher. You want the juice out of the fruit and the oil out of the basil.",
+     "look_for": "Juicy red pulp, the sugar starting to dissolve, and a strong smell of basil."
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Stir in the lemon juice. Leave for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The sugar fully dissolved, with no grit at the bottom of the bowl."
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Press through the sieve into the jug. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bright red syrup in the jug; only seeds and basil left in the sieve."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Add a big handful of ice. Top up with the sparkling water. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour slowly down the side and stir once, gently, so it keeps its fizz."
     }
    ]
   },
@@ -3996,16 +4377,28 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large jug",
+    "a rolling pin",
+    "a clean tea towel",
+    "4 glasses"
+   ],
    "ingredients": [
     {
      "ref": "lime",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "fresh-mint",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "sugar-caster",
@@ -4015,18 +4408,45 @@
     {
      "ref": "sparkling-water",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:lime}} into wedges. Crush in a jug with {{ing:fresh-mint}} and {{ing:sugar-caster}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lime}} into wedges. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Fill with crushed ice."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep 4 small sprigs to put on top."
     },
     {
-     "instruction": "Top up with {{ing:sparkling-water}}."
+     "step_group": "Get ready",
+     "instruction": "Crush a tray of ice. Chill {{ing:sparkling-water}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Put the ice in a clean tea towel and bash it with a rolling pin."
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Crush the lime and mint with {{ing:sugar-caster}} in the jug. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the end of a rolling pin. Press and twist: you want juice from the lime and oil from the mint.",
+     "look_for": "A strong smell of mint and the sugar mostly dissolved. Mint shredded to green bits turns bitter."
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Fill the jug with the crushed ice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up with the sparkling water. Stir once. Add the mint sprigs. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour slowly down the side so it keeps its fizz."
     }
    ]
   },
@@ -4043,17 +4463,29 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large jug",
+    "a rolling pin",
+    "a clean tea towel",
+    "4 glasses"
+   ],
    "method_note": "The spirit is white rum.",
    "ingredients": [
     {
      "ref": "lime",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "fresh-mint",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "sugar-caster",
@@ -4068,18 +4500,51 @@
     {
      "ref": "sparkling-water",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:lime}} into wedges. Crush in a jug with {{ing:fresh-mint}} and {{ing:sugar-caster}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lime}} into wedges. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:spirit-40}}. Fill with crushed ice."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep 4 small sprigs to put on top."
     },
     {
-     "instruction": "Top up with {{ing:sparkling-water}}."
+     "step_group": "Get ready",
+     "instruction": "Crush a tray of ice. Chill {{ing:sparkling-water}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Put the ice in a clean tea towel and bash it with a rolling pin."
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Crush the lime and mint with {{ing:sugar-caster}} in the jug. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the end of a rolling pin. Press and twist: you want juice from the lime and oil from the mint.",
+     "look_for": "A strong smell of mint and the sugar mostly dissolved. Mint shredded to green bits turns bitter."
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Pour in {{ing:spirit-40}}. Stir. About 1 minute.",
+     "about_min": 1,
+     "how": "This is white rum."
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Fill the jug with the crushed ice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up with the sparkling water. Stir once. Add the mint sprigs. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour slowly down the side so it keeps its fizz."
     }
    ]
   },
@@ -4096,12 +4561,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "wait_minutes": 120,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a tray lined with baking paper",
+    "a juicer",
+    "a blender",
+    "4 glasses"
+   ],
    "method_note": "The spirit is tequila.",
    "ingredients": [
     {
      "ref": "strawberries",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled, halved and frozen"
     },
     {
      "ref": "spirit-40",
@@ -4116,7 +4593,8 @@
     {
      "ref": "lime",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sugar-caster",
@@ -4126,17 +4604,44 @@
    ],
    "steps": [
     {
-     "instruction": "Hull {{ing:strawberries}}. Freeze 2 hours.",
-     "duration_min": 120
+     "step_group": "Get ready",
+     "instruction": "Hull and halve {{ing:strawberries}}. About 5 minutes.",
+     "about_min": 5
     },
     {
-     "instruction": "Blend with {{ing:spirit-40}}, {{ing:orange-liqueur}}, the juice of {{ing:lime}} and {{ing:sugar-caster}}."
+     "step_group": "Get ready",
+     "instruction": "Spread on the lined tray. Freeze for 2 hours, until solid.",
+     "duration_min": 120,
+     "how": "One layer, not touching, so they do not freeze into a block.",
+     "look_for": "Hard all through; they rattle on the tray."
     },
     {
-     "instruction": "Add a handful of ice. Blend until slushy."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pick out any pips."
     },
     {
-     "instruction": "Pour into glasses."
+     "step_group": "Get ready",
+     "instruction": "Put 4 glasses in the fridge to chill. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Blend",
+     "instruction": "Blend the frozen strawberries, {{ing:spirit-40}}, {{ing:orange-liqueur}}, lime juice and {{ing:sugar-caster}}. About 1 minute.",
+     "about_min": 1,
+     "how": "The spirit is tequila."
+    },
+    {
+     "step_group": "Blend",
+     "instruction": "Add a handful of ice. Blend until slushy. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Thick and slushy and pours slowly, with no lumps of ice. Too thick: a splash of water. Too thin: more ice."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour into the cold glasses. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   }
