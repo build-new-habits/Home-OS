@@ -22396,6 +22396,21 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 30,
+   "equipment": [
+    "scales and measuring spoons",
+    "a 12-hole muffin tin and 12 paper cases",
+    "a vegetable peeler, a sharp knife and chopping board",
+    "a coarse grater",
+    "a large mixing bowl",
+    "a measuring jug and a fork",
+    "a large metal spoon",
+    "two dessert spoons",
+    "a skewer or thin knife",
+    "a wire rack"
+   ],
    "course": "pudding",
    "ingredients": [
     {
@@ -22406,7 +22421,8 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "milk-whole",
@@ -22426,7 +22442,8 @@
     {
      "ref": "pumpkin",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled, deseeded and coarsely grated"
     },
     {
      "ref": "mixed-spice",
@@ -22436,20 +22453,76 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C. Put 12 cases in a muffin tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put 12 paper cases in the muffin tin. About 2 minutes.",
+     "about_min": 2,
+     "how": "Set a shelf in the middle of the oven. A hot oven makes them rise into domes."
     },
     {
-     "instruction": "Mix {{ing:flour-self-raising}} and {{ing:sugar-caster}} in a bowl."
+     "step_group": "Get ready",
+     "instruction": "Peel and deseed {{ing:pumpkin}}. Grate it coarsely. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut a wedge, scrape out the seeds with a spoon, slice off the skin with the knife, then grate the flesh on the big holes.",
+     "look_for": "Fluffy orange shreds. Squeeze out any pool of liquid; wet pumpkin makes heavy muffins."
     },
     {
-     "instruction": "Whisk {{ing:egg-medium}}, {{ing:milk-whole}} and {{ing:vegetable-oil}}. Stir in lightly."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:flour-self-raising}}, {{ing:sugar-caster}} and {{ing:mixed-spice}} in the large bowl. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir with the metal spoon so the spice is spread evenly, with no brown streaks."
     },
     {
-     "instruction": "Fold in {{ing:pumpkin}} and {{ing:mixed-spice}}, chopped or grated as needed."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Divide between the cases. Bake 20 minutes, until risen and golden.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Add {{ing:milk-whole}} and {{ing:vegetable-oil}} to the jug. Whisk with the fork. About 1 minute.",
+     "about_min": 1,
+     "look_for": "One even, pale yellow liquid with no streaks of egg."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Make a hollow in the flour. Pour in the egg mixture. About 1 minute.",
+     "about_min": 1,
+     "how": "Push the flour to the sides of the bowl with the metal spoon so there is a well in the middle."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Add the pumpkin. Stir for about 30 seconds, until barely mixed.",
+     "about_min": 1,
+     "how": "Stir slowly, 12 to 15 strokes, scraping dry flour up from the bottom. Stop while it still looks lumpy.",
+     "look_for": "Thick and lumpy, orange flecks all through, a few streaks of flour left. Smooth, glossy batter was overmixed and bakes tough.",
+     "technique": "fold",
+     "note": "A lumpy batter makes a light muffin."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Spoon the batter into the cases, filling each about three-quarters full. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use one dessert spoon to scoop and the other to push the batter off. Go round once, then share out what is left.",
+     "look_for": "All twelve cases filled to the same level, so they bake in the same time."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 20 minutes, until risen and golden.",
+     "duration_min": 20,
+     "look_for": "Domed, deep golden and springy when pressed. A skewer in the middle comes out clean. Wet batter on it: 3 more minutes.",
+     "note": "Pumpkin keeps them moist, so they can look done a minute or two early. Trust the skewer."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Leave in the tin for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The cases pull away a little from the tin and the muffins lift out without squashing."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Lift onto the wire rack. Cool for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Warm and set, coming away cleanly from the cases.",
+     "note": "Keep in a tin for up to 3 days."
     }
    ]
   },
@@ -22461,6 +22534,18 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 50,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a baking dish (about 20 × 30 cm)",
+    "a sharp knife and chopping board",
+    "a coarse grater",
+    "a large frying pan and a wooden spoon",
+    "a medium saucepan and a balloon whisk"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -22471,12 +22556,14 @@
     {
      "ref": "bacon-rasher-back",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 1 cm strips"
     },
     {
      "ref": "leek",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, washed and thinly sliced"
     },
     {
      "ref": "milk-whole",
@@ -22491,27 +22578,103 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "coarsely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put a large pan of salted water on a high heat. About 1 minute.",
+     "about_min": 1,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Cook {{ing:penne-dry}} 2 minutes less than the packet says. Drain. Tip into a baking dish.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:bacon-rasher-back}} into 1 cm strips. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stack the rashers and cut across with the knife, or snip with scissors."
     },
     {
-     "instruction": "Fry chopped {{ing:bacon-rasher-back}} and sliced {{ing:leek}} 8 minutes. Whisk {{ing:milk-whole}} and {{ing:flour-plain}} into a sauce.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:leek}}. Slice thinly, then wash in the colander. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off the root and the dark, tough tops. Halve lengthways, slice into half-moons, then rinse well and shake dry.",
+     "look_for": "Pale and pale-green slices with no grit between the layers.",
+     "technique": "wash-leeks"
     },
     {
-     "instruction": "Mix in. Scatter {{ing:cheddar-cheese}}."
+     "step_group": "Get ready",
+     "instruction": "Coarsely grate {{ing:cheddar-cheese}}. Keep a handful aside for the top. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Bake 25 minutes, until bubbling and golden.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Whisk {{ing:flour-plain}} into {{ing:milk-whole}} in the medium pan, off the heat. About 1 minute.",
+     "about_min": 1,
+     "how": "Add the flour a spoonful at a time to the cold milk and whisk until no lumps are left.",
+     "look_for": "Smooth, thin and creamy-coloured, with no dry flour floating."
+    },
+    {
+     "step_group": "The bacon and leek",
+     "instruction": "On a medium heat, fry the bacon in the dry frying pan for 4 minutes.",
+     "duration_min": 4,
+     "how": "No oil needed; the bacon gives off its own fat. Stir now and then.",
+     "look_for": "Fat running out and the edges starting to crisp and turn golden."
+    },
+    {
+     "step_group": "The bacon and leek",
+     "instruction": "Add the leek. Cook on a medium heat for 6 minutes, until soft.",
+     "duration_min": 6,
+     "how": "Stir every minute so the leek picks up the bacon fat. Turn the heat down if it starts to brown.",
+     "look_for": "Leek soft, bright and floppy, not brown. Crisp brown edges on the leek mean the heat is too high."
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Cook {{ing:penne-dry}} for 2 minutes less than the packet says, about 9 minutes.",
+     "duration_min": 9,
+     "while_waiting": true,
+     "how": "Wait for a rolling boil before adding it. Stir in the first minute so it does not stick.",
+     "look_for": "Bendy, with a firm, slightly chalky centre when you bite it. It finishes cooking in the oven.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium heat, whisk the milk for 6 minutes, until thick.",
+     "duration_min": 6,
+     "while_waiting": true,
+     "how": "Whisk all the time, getting into the corners. The flour forms lumps if you stop.",
+     "look_for": "Smooth, bubbling gently and thick enough to coat a spoon. Lumps: take it off the heat and whisk hard."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Off the heat, stir in most of the cheese until melted. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Smooth and glossy with no strings of cheese."
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Drain the pasta in the colander. Tip into the baking dish. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Stir in the bacon, leek and cheese sauce. Scatter the kept cheese on top. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape every bit of bacon fat from the pan into the dish; it carries the flavour."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 25 minutes, until bubbling and golden.",
+     "duration_min": 25,
+     "look_for": "Sauce bubbling at the edges and the top golden in patches. Crisp brown pasta tips are good; black means too long."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The sauce has stopped bubbling and settled, so it spoons out in one piece."
     }
    ]
   },
@@ -22525,6 +22688,17 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 45,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a baking dish (about 20 × 30 cm)",
+    "a sharp knife and chopping board",
+    "a large frying pan and a wooden spoon",
+    "a fine grater"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -22535,7 +22709,8 @@
     {
      "ref": "mushroom-chestnut",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     },
     {
      "ref": "spinach",
@@ -22550,26 +22725,81 @@
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put a large pan of salted water on a high heat. About 1 minute.",
+     "about_min": 1,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Cook {{ing:penne-dry}} 2 minutes less than the packet says. Drain. Tip into a baking dish.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:mushroom-chestnut}} about 5 mm thick. About 4 minutes.",
+     "about_min": 4,
+     "how": "Wipe off any soil with damp kitchen paper rather than washing them; wet mushrooms steam instead of browning.",
+     "look_for": "Even slices, about the thickness of a pound coin."
     },
     {
-     "instruction": "Stir sliced {{ing:mushroom-chestnut}}, {{ing:spinach}} and {{ing:creme-fraiche}} through the pasta."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:spinach}} in the colander. Set it in the sink. About 1 minute.",
+     "about_min": 1,
+     "note": "The hot pasta is drained over it, which wilts it without another pan."
     },
     {
-     "instruction": "Grate over {{ing:parmesan}}."
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Bake 25 minutes, until bubbling and golden.",
-     "duration_min": 25
+     "step_group": "The mushrooms",
+     "instruction": "On a medium-high heat, cook the mushrooms in the dry frying pan for 8 minutes.",
+     "duration_min": 8,
+     "how": "No oil needed. Spread them out and leave them to sit for a minute between stirs. They give off water, then it cooks away.",
+     "look_for": "Shrunk by half, the liquid gone and golden brown at the edges. Still swimming in juice: 2 more minutes."
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Cook {{ing:penne-dry}} for 2 minutes less than the packet says, about 9 minutes.",
+     "duration_min": 9,
+     "while_waiting": true,
+     "how": "Wait for a rolling boil before adding it. Stir in the first minute so it does not stick.",
+     "look_for": "Bendy, with a firm, slightly chalky centre when you bite it. It finishes cooking in the oven.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Drain the pasta over the spinach in the colander. Leave for 1 minute.",
+     "duration_min": 1,
+     "how": "Pour slowly so the hot water runs over all the leaves.",
+     "look_for": "Spinach dark green and collapsed. Any leaves still stiff wilt when you stir.",
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Tip into the baking dish. Stir in the mushrooms and {{ing:creme-fraiche}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Fold until the crème fraîche coats every piece and the spinach is spread through."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Scatter the parmesan over the top. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 25 minutes, until bubbling and golden.",
+     "duration_min": 25,
+     "look_for": "Sauce bubbling at the edges and the top golden in patches. Crisp brown pasta tips are good; black means too long."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The sauce has stopped bubbling and settled, so it spoons out in one piece."
     }
    ],
    "swaps": [
@@ -22589,6 +22819,16 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 50,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a baking dish (about 20 × 30 cm)",
+    "a sharp knife and chopping board",
+    "a medium saucepan with a lid and a wooden spoon"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -22599,7 +22839,8 @@
     {
      "ref": "aubergine",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (2 cm)"
     },
     {
      "ref": "passata",
@@ -22609,31 +22850,95 @@
     {
      "ref": "mozzarella",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn and patted dry"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked and torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put a large pan of salted water on a high heat. About 1 minute.",
+     "about_min": 1,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Cook {{ing:penne-dry}} 2 minutes less than the packet says. Drain. Tip into a baking dish.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:aubergine}} into 2 cm cubes. About 4 minutes.",
+     "about_min": 4,
+     "how": "Trim the stalk, slice lengthways into 2 cm slabs, then into strips, then across.",
+     "look_for": "Even cubes about the size of a sugar lump, so they soften at the same rate."
     },
     {
-     "instruction": "Stir diced {{ing:aubergine}}, {{ing:passata}} and {{ing:fresh-basil}} through the pasta."
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:mozzarella}} into small pieces. Pat dry on kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Drying it stops the top going watery."
     },
     {
-     "instruction": "Tear over {{ing:mozzarella}}."
+     "step_group": "Get ready",
+     "instruction": "Pick and tear {{ing:fresh-basil}} leaves. Keep a few small ones for the top. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 25 minutes, until bubbling and golden.",
-     "duration_min": 25
+     "step_group": "The sauce",
+     "instruction": "Put the aubergine and {{ing:passata}} in the medium pan. Bring to a simmer on a medium heat, about 3 minutes.",
+     "about_min": 3,
+     "how": "Stir so every cube is coated in tomato.",
+     "look_for": "Small bubbles breaking at the edges."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Cover. Simmer on a low heat for 15 minutes, until the aubergine is soft.",
+     "duration_min": 15,
+     "how": "Stir every 5 minutes so it does not catch on the bottom.",
+     "look_for": "Aubergine soft right through when pressed with the spoon, the sauce a little thicker. Firm and white in the middle: 5 more minutes.",
+     "technique": "simmer",
+     "note": "Raw aubergine stays spongy in a 25-minute bake, so it is softened first."
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Cook {{ing:penne-dry}} for 2 minutes less than the packet says, about 9 minutes.",
+     "duration_min": 9,
+     "while_waiting": true,
+     "how": "Wait for a rolling boil before adding it. Stir in the first minute so it does not stick.",
+     "look_for": "Bendy, with a firm, slightly chalky centre when you bite it. It finishes cooking in the oven.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Drain in the colander. Tip into the baking dish. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Stir the aubergine sauce and most of the basil through the pasta. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Every piece of pasta coated, aubergine spread through."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Dot the mozzarella over the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it out to the edges so every portion gets some."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 25 minutes, until bubbling and golden.",
+     "duration_min": 25,
+     "look_for": "Mozzarella melted and golden in spots, sauce bubbling at the edges. Brown is good; black means too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 5 minutes. Scatter over the kept basil.",
+     "duration_min": 5,
+     "look_for": "The sauce has settled so it spoons out in one piece. Basil goes on last so it stays green."
     }
    ]
   },
@@ -22645,6 +22950,18 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 45,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a baking dish (about 20 × 30 cm)",
+    "a sharp knife and chopping board",
+    "two forks",
+    "a coarse grater",
+    "a wooden spoon"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -22655,12 +22972,14 @@
     {
      "ref": "chicken-breast-roast",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "shredded"
     },
     {
      "ref": "broccoli-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets"
     },
     {
      "ref": "creme-fraiche",
@@ -22670,26 +22989,81 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "coarsely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put a large pan of salted water on a high heat. About 1 minute.",
+     "about_min": 1,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Cook {{ing:penne-dry}} 2 minutes less than the packet says. Drain. Tip into a baking dish.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Shred {{ing:chicken-breast-roast}} into bite-sized pieces. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pull it apart with two forks, along the grain. Take off any skin.",
+     "look_for": "Strips about the size of your little finger."
     },
     {
-     "instruction": "Stir shredded {{ing:chicken-breast-roast}}, {{ing:broccoli-head}} florets and {{ing:creme-fraiche}} through the pasta."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into small florets. About 4 minutes.",
+     "about_min": 4,
+     "how": "Peel the stalk and slice it into coins; it cooks with the florets.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Scatter {{ing:cheddar-cheese}}."
+     "step_group": "Get ready",
+     "instruction": "Coarsely grate {{ing:cheddar-cheese}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Bake 25 minutes, until bubbling and golden.",
-     "duration_min": 25
+     "step_group": "The pasta",
+     "instruction": "Cook {{ing:penne-dry}} for 6 minutes on a high heat.",
+     "duration_min": 6,
+     "how": "Wait for a rolling boil before adding it. Stir in the first minute so it does not stick.",
+     "look_for": "Still quite firm in the middle. The broccoli goes in next.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Add the broccoli to the pasta. Cook for 3 minutes more.",
+     "duration_min": 3,
+     "look_for": "Broccoli bright green and tender but still firm; the pasta firm but bendy. Olive-green broccoli has gone too long.",
+     "technique": "boil-veg"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Drain in the colander. Tip into the baking dish. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Stir the chicken and {{ing:creme-fraiche}} through the pasta. About 2 minutes.",
+     "about_min": 2,
+     "how": "Fold gently so the broccoli does not break up.",
+     "look_for": "Every piece coated, chicken spread evenly."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Scatter the cheddar over the top. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 25 minutes, until bubbling, golden and piping hot.",
+     "duration_min": 25,
+     "look_for": "Cheese golden, sauce bubbling at the edges, and steaming hot in the middle. The chicken was cooked before, so it must be piping hot all through.",
+     "note": "Using leftover roast chicken? It must have been chilled within 2 hours of cooking and used within 2 days."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The sauce has stopped bubbling and settled, so it spoons out in one piece."
     }
    ]
   },
@@ -22701,6 +23075,17 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 55,
+   "equipment": [
+    "a large saucepan",
+    "a colander and a sieve",
+    "a baking dish (about 20 × 30 cm)",
+    "a large frying pan or wide saucepan and a wooden spoon",
+    "a coarse grater",
+    "a tin opener"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -22716,7 +23101,8 @@
     {
      "ref": "kidney-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "passata",
@@ -22731,26 +23117,93 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "coarsely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put a large pan of salted water on a high heat. About 1 minute.",
+     "about_min": 1,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Cook {{ing:penne-dry}} 2 minutes less than the packet says. Drain. Tip into a baking dish.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:kidney-beans-tinned}} in the sieve. About 1 minute.",
+     "about_min": 1,
+     "how": "Rinse until the water runs clear and no longer foams."
     },
     {
-     "instruction": "Brown {{ing:beef-mince-5-fat}}. Add {{ing:kidney-beans-tinned}}, {{ing:passata}} and {{ing:chilli-powder}}. Stir through the pasta."
+     "step_group": "Get ready",
+     "instruction": "Coarsely grate {{ing:cheddar-cheese}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Scatter {{ing:cheddar-cheese}}."
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:chilli-powder}} and open {{ing:passata}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Chilli powders vary a lot. Use half if yours is hot or children are eating."
     },
     {
-     "instruction": "Bake 25 minutes, until bubbling and golden.",
-     "duration_min": 25
+     "step_group": "The chilli",
+     "instruction": "On a medium-high heat, brown {{ing:beef-mince-5-fat}} in the dry pan for 8 minutes.",
+     "duration_min": 8,
+     "how": "Spread it out and leave it to sit for a minute before breaking it up. Lean mince needs a non-stick pan or a splash of water if it catches.",
+     "look_for": "Browned all over with crisp bits, no pink left. Grey and wet means the pan is too crowded or not hot enough.",
+     "technique": "brown-mince"
+    },
+    {
+     "step_group": "The chilli",
+     "instruction": "Stir in the chilli powder. Cook for 1 minute on a medium heat.",
+     "duration_min": 1,
+     "look_for": "The mince coated and smelling warm and toasty. Burnt, bitter smell: the heat is too high."
+    },
+    {
+     "step_group": "The chilli",
+     "instruction": "Add the beans and passata. Simmer on a low heat for 10 minutes.",
+     "duration_min": 10,
+     "how": "Bring to a bubble, then turn down so it blips gently. Stir now and then.",
+     "look_for": "Thick and rich, the beans warmed through. Spitting: turn it down.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Cook {{ing:penne-dry}} for 2 minutes less than the packet says, about 9 minutes.",
+     "duration_min": 9,
+     "while_waiting": true,
+     "how": "Wait for a rolling boil before adding it. Stir in the first minute so it does not stick.",
+     "look_for": "Bendy, with a firm, slightly chalky centre when you bite it. It finishes cooking in the oven.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Drain in the colander. Tip into the baking dish. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Stir the chilli through the pasta. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Every piece of pasta coated in red sauce."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Scatter the cheddar over the top. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 25 minutes, until bubbling and golden.",
+     "duration_min": 25,
+     "look_for": "Cheese melted and golden, sauce bubbling at the edges. Pale cheese: 5 more minutes."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The sauce has stopped bubbling and settled, so it spoons out in one piece."
     }
    ]
   },
@@ -22766,6 +23219,19 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 55,
+   "equipment": [
+    "a large roasting tin and baking paper",
+    "a large saucepan",
+    "a colander and a sieve",
+    "a baking dish (about 20 × 30 cm)",
+    "a sharp knife and chopping board",
+    "a wooden spoon",
+    "a tin opener"
+   ],
+   "method_note": "No oil is listed, so the vegetables roast on baking paper. They still soften and catch at the edges.",
    "course": "main",
    "ingredients": [
     {
@@ -22776,17 +23242,20 @@
     {
      "ref": "courgette",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into 2 cm pieces"
     },
     {
      "ref": "lentils-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "passata",
@@ -22801,21 +23270,83 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Line the roasting tin with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook {{ing:penne-dry}} 2 minutes less than the packet says. Drain. Tip into a baking dish.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:courgette}} into 2 cm chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Trim the ends, quarter lengthways, then cut across.",
+     "look_for": "Chunks about the size of a sugar lump."
     },
     {
-     "instruction": "Stir chopped {{ing:courgette}}, {{ing:pepper-bell}}, drained {{ing:lentils-tinned}} and {{ing:passata}} through the pasta."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 2 cm pieces. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pull out the stalk and seeds, cut into strips, then across.",
+     "look_for": "Pieces about the same size as the courgette, so they cook together."
     },
     {
-     "instruction": "Sprinkle with {{ing:nutritional-yeast}}."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:lentils-tinned}} in the sieve. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 25 minutes, until bubbling and golden.",
-     "duration_min": 25
+     "step_group": "Roast",
+     "instruction": "Spread the courgette and pepper in the tin. Roast at 200C for 20 minutes.",
+     "duration_min": 20,
+     "how": "One layer, with space between the pieces, so they roast rather than steam.",
+     "look_for": "Soft when pressed, browned and wrinkled at the edges. Pale and firm: 5 more minutes.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Put a large pan of salted water on a high heat to boil. About 1 minute.",
+     "about_min": 1,
+     "while_waiting": true,
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Cook {{ing:penne-dry}} for 2 minutes less than the packet says, about 9 minutes.",
+     "duration_min": 9,
+     "while_waiting": true,
+     "how": "Wait for a rolling boil before adding it. Stir in the first minute so it does not stick.",
+     "look_for": "Bendy, with a firm, slightly chalky centre when you bite it. It finishes cooking in the oven.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Drain in the colander. Tip into the baking dish. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Stir in the roast vegetables, lentils and {{ing:passata}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape any brown bits from the baking paper into the dish; they are full of flavour.",
+     "look_for": "Every piece coated, vegetables and lentils spread through."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Sprinkle {{ing:nutritional-yeast}} over the top. About 1 minute.",
+     "about_min": 1,
+     "how": "It gives a cheesy, savoury crust."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 25 minutes, until bubbling.",
+     "duration_min": 25,
+     "look_for": "Sauce bubbling at the edges, the top golden and a little crisp. Dark brown at the corners: take it out."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Rest for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The sauce has stopped bubbling and settled, so it spoons out in one piece."
     }
    ]
   },
@@ -22829,12 +23360,24 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 22,
+   "equipment": [
+    "a baking dish that holds the mushrooms in one layer",
+    "a sharp knife and chopping board",
+    "a garlic crusher or fine grater",
+    "a fine grater for the cheese",
+    "a mixing bowl and a spoon",
+    "a pastry brush (or your fingers)"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "portobello-mushroom",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "stalks removed and finely chopped"
     },
     {
      "ref": "breadcrumbs-dried",
@@ -22844,12 +23387,14 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "olive-oil",
@@ -22859,25 +23404,69 @@
     {
      "ref": "parmesan",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve or hollow out {{ing:portobello-mushroom}}. Keep any scooped flesh, chopped."
+     "step_group": "Get ready",
+     "instruction": "Twist out the stalks of {{ing:portobello-mushroom}}. Chop the stalks finely. About 3 minutes.",
+     "about_min": 3,
+     "how": "Wipe the caps with damp kitchen paper. Hold each cap and wiggle the stalk until it snaps out.",
+     "look_for": "Stalks chopped to small crumbs, about the size of a lentil."
     },
     {
-     "instruction": "Mix the flesh with {{ing:breadcrumbs-dried}}, {{ing:garlic-clove}}, {{ing:fresh-parsley}}, {{ing:olive-oil}} and {{ing:parmesan}}."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Finely chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Pile into the shells. Sit in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Bake 35 minutes, until tender and golden.",
-     "duration_min": 35
+     "step_group": "The filling",
+     "instruction": "Mix {{ing:breadcrumbs-dried}}, the chopped stalks, garlic, parsley and parmesan in the bowl. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Stir in two-thirds of {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Damp crumbs that clump when squeezed. Still dusty: a little more of the oil."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Brush the caps with the last of the oil. Sit gill side up in the dish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Oil on the outside stops them drying out and sticking."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Pile the filling into the caps. Press down lightly. About 2 minutes.",
+     "about_min": 2,
+     "how": "Share it out evenly and press so it holds together, mounded a little in the middle."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 20 minutes, until tender and golden.",
+     "duration_min": 20,
+     "look_for": "Mushrooms soft and juicy when pierced with a knife, the crumb crisp and golden. Firm mushroom: 5 more minutes. Dark brown crumb: cover with foil.",
+     "note": "Large flat mushrooms are tender in about 20 minutes; longer and they shrink and dry."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave for 2 minutes, then lift out with a fish slice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spoon any juices in the dish over the top."
     }
    ],
    "swaps": [
@@ -22898,12 +23487,22 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 27,
+   "equipment": [
+    "a baking dish that holds 6 tomatoes snugly",
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "a mixing bowl and a spoon"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "tomato-medium",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "tops cut off, insides scooped out and chopped"
     },
     {
      "ref": "rice-white-cooked",
@@ -22913,12 +23512,14 @@
     {
      "ref": "feta",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves finely chopped"
     },
     {
      "ref": "olive-oil",
@@ -22928,20 +23529,59 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve or hollow out {{ing:tomato-medium}}. Keep any scooped flesh, chopped."
+     "step_group": "Get ready",
+     "instruction": "Cut the tops off {{ing:tomato-medium}}. Keep them as lids. About 2 minutes.",
+     "about_min": 2,
+     "how": "Slice about 1 cm down from the stalk end. Cut a thin sliver off each base too if they wobble, without making a hole."
     },
     {
-     "instruction": "Mix the flesh with {{ing:rice-white-cooked}}, {{ing:feta}}, {{ing:fresh-mint}} and {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Scoop out the insides with the teaspoon. Chop them finely. About 5 minutes.",
+     "about_min": 5,
+     "how": "Run the spoon round inside the wall and lift out the seeds and soft middle into the bowl. Chop any firm bits.",
+     "look_for": "Hollow shells with walls about 5 mm thick and no holes."
     },
     {
-     "instruction": "Pile into the shells. Sit in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:feta}}. Finely chop {{ing:fresh-mint}} leaves. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Bake 35 minutes, until tender and golden.",
-     "duration_min": 35
+     "step_group": "The filling",
+     "instruction": "Mix {{ing:rice-white-cooked}}, the chopped tomato, feta, mint and half of {{ing:olive-oil}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Squeeze the rice pouch to break up clumps before opening it.",
+     "look_for": "Loose, damp rice with feta and mint all through. A pool of juice in the bowl is fine; it goes in too.",
+     "note": "Using leftover rice? It must have been cooled and chilled within an hour of cooking, and used within a day."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Sit the shells in the dish. Fill with the rice, then put the lids on. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pack the filling in firmly and pile it a little above the rim. Spoon any leftover filling and juice around them."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Drizzle the rest of the oil over the tomatoes. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 25 minutes, until the tomatoes are soft.",
+     "duration_min": 25,
+     "look_for": "Skins wrinkled and splitting a little, tomatoes soft but holding their shape, filling piping hot. Collapsing flat: take them out.",
+     "note": "Medium tomatoes soften faster than peppers, so they need less time."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave for 2 minutes, then lift onto plates. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use a large spoon under each one. Spoon the juices from the dish over the top."
     }
    ]
   },
@@ -22955,12 +23595,23 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 50,
+   "equipment": [
+    "a baking dish that holds 8 courgette halves in one layer",
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "a large frying pan and a wooden spoon",
+    "a tin opener"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "courgette",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved lengthways, middles scooped out and chopped"
     },
     {
      "ref": "lamb-mince",
@@ -22975,30 +23626,82 @@
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves finely chopped"
     },
     {
      "ref": "feta",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve or hollow out {{ing:courgette}}. Keep any scooped flesh, chopped."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:courgette}} lengthways. Scoop out the middles with the teaspoon. About 4 minutes.",
+     "about_min": 4,
+     "how": "Run the spoon down the seedy centre, leaving a wall about 1 cm thick.",
+     "look_for": "Eight boats with a long groove down each, no holes in the bottom."
     },
     {
-     "instruction": "Mix the flesh with {{ing:lamb-mince}}, {{ing:chopped-tomatoes-tinned}}, {{ing:fresh-mint}} and {{ing:feta}}. Cook any raw grain or meat in a pan first."
+     "step_group": "Get ready",
+     "instruction": "Chop the scooped courgette finely. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Pile into the shells. Sit in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-mint}} leaves. Crumble {{ing:feta}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Bake 35 minutes, until tender and golden.",
-     "duration_min": 35
+     "step_group": "The filling",
+     "instruction": "On a medium-high heat, brown {{ing:lamb-mince}} in the dry pan for 6 minutes.",
+     "duration_min": 6,
+     "how": "No oil needed; lamb gives off plenty of fat. Break it up as it sizzles. Spoon off any big pool of fat.",
+     "look_for": "Browned all over with crisp bits and no pink left.",
+     "technique": "brown-mince"
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Add the chopped courgette. Cook on a medium heat for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "The courgette softened and the pan looking wetter."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}}. Simmer on a low heat for 10 minutes, until thick.",
+     "duration_min": 10,
+     "how": "Stir now and then so it does not catch.",
+     "look_for": "Thick enough that a spoon dragged through leaves a gap. Watery filling makes the boats soggy.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Off the heat, stir in most of the mint. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Sit the courgette boats in the dish. Spoon in the lamb. Scatter over the feta. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pile the filling high along each groove; it does not spill as the courgette softens."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 30 minutes, until the courgettes are tender.",
+     "duration_min": 30,
+     "look_for": "A knife slides into the courgette with no push, the feta golden at the edges and the filling bubbling. Firm courgette: 5 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter over the last of the mint. Serve after 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -23013,12 +23716,23 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 47,
+   "equipment": [
+    "a baking tray or dish that holds 4 aubergine halves",
+    "a sharp knife and chopping board",
+    "a pastry brush (or your fingers)",
+    "a spoon",
+    "a mixing bowl"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "aubergine",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved lengthways, flesh scored"
     },
     {
      "ref": "olive-oil",
@@ -23033,30 +23747,78 @@
     {
      "ref": "mozzarella",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn and patted dry"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked and torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve or hollow out {{ing:aubergine}}. Keep any scooped flesh, chopped."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:aubergine}} lengthways. Score the flesh in a criss-cross. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut a diamond pattern about 2 cm apart, deep into the flesh but not through the skin.",
+     "look_for": "A grid of cuts that opens up a little; the skin whole underneath."
     },
     {
-     "instruction": "Mix the flesh with {{ing:olive-oil}}, {{ing:passata}}, {{ing:mozzarella}} and {{ing:fresh-basil}}."
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:mozzarella}} into small pieces. Pat dry on kitchen paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Pile into the shells. Sit in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Pick and tear {{ing:fresh-basil}} leaves. Keep a few for the top. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 35 minutes, until tender and golden.",
-     "duration_min": 35
+     "step_group": "Roast",
+     "instruction": "Brush the cut sides with {{ing:olive-oil}}. Sit cut side up in the dish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Work the oil into the cuts. Aubergine drinks it up, so use it all."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 190C for 30 minutes, until the flesh is soft.",
+     "duration_min": 30,
+     "look_for": "Flesh golden and soft enough to scoop with a spoon. Firm and pale: 5 more minutes."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Scoop out most of the soft flesh into the bowl. Leave a 1 cm wall. About 3 minutes.",
+     "about_min": 3,
+     "how": "Hold each half with a cloth; it is hot. Chop the flesh roughly with the spoon.",
+     "look_for": "Four shells that hold their shape, the flesh in a soft heap."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Stir {{ing:passata}} and most of the basil into the flesh. Spoon back into the shells. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Top with the mozzarella. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 15 minutes, until bubbling and golden.",
+     "duration_min": 15,
+     "look_for": "Mozzarella melted, bubbling and golden in spots, the filling hot right through. Pale cheese: 3 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter over the kept basil. Serve after 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -23073,17 +23835,32 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 60,
+   "equipment": [
+    "a large roasting tin",
+    "a large, heavy knife and chopping board",
+    "a dessert spoon",
+    "a pastry brush (or your fingers)",
+    "a sieve",
+    "a small saucepan with a lid",
+    "a small frying pan",
+    "a mixing bowl and a fork"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "butternut-squash",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved lengthways and deseeded"
     },
     {
      "ref": "quinoa-dry",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "dried-cranberries",
@@ -23103,20 +23880,95 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve or hollow out {{ing:butternut-squash}}. Keep any scooped flesh, chopped."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:butternut-squash}} lengthways. Scoop out the seeds. About 5 minutes.",
+     "about_min": 5,
+     "how": "Squash is hard: trim the stalk, stand it upright and press the heavy knife down through the middle. Scrape out seeds and strings with the spoon.",
+     "look_for": "Four clean halves with a smooth hollow in the round end.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Mix the flesh with {{ing:quinoa-dry}}, {{ing:dried-cranberries}}, {{ing:pumpkin-seeds}} and {{ing:olive-oil}}. Cook any raw grain or meat in a pan first."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:quinoa-dry}} in the sieve. About 1 minute.",
+     "about_min": 1,
+     "how": "Rinse under the cold tap for 30 seconds. It washes off a bitter coating."
     },
     {
-     "instruction": "Pile into the shells. Sit in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:dried-cranberries}} and {{ing:pumpkin-seeds}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 35 minutes, until tender and golden.",
-     "duration_min": 35
+     "step_group": "Roast",
+     "instruction": "Brush the cut sides with half of {{ing:olive-oil}}. Sit cut side up in the tin. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 190C for 45 minutes, until soft right through.",
+     "duration_min": 45,
+     "look_for": "A knife slides into the thickest part of the neck with no push, edges golden. Hard in the neck: 10 more minutes.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "The quinoa",
+     "instruction": "Put the quinoa and 300 ml water in the small pan. Boil on a high heat, about 3 minutes.",
+     "about_min": 3,
+     "while_waiting": true
+    },
+    {
+     "step_group": "The quinoa",
+     "instruction": "Cover. Simmer on a low heat for 15 minutes.",
+     "duration_min": 15,
+     "while_waiting": true,
+     "look_for": "Water absorbed and each grain showing a little white curl. Crunchy: 3 more minutes with a splash of water.",
+     "technique": "cook-grains"
+    },
+    {
+     "step_group": "The quinoa",
+     "instruction": "Take off the heat. Leave covered for 5 minutes, then fluff with the fork.",
+     "duration_min": 5,
+     "while_waiting": true,
+     "look_for": "Light, separate grains with no water at the bottom."
+    },
+    {
+     "step_group": "The quinoa",
+     "instruction": "On a medium heat, toast the pumpkin seeds in the dry frying pan for 3 minutes.",
+     "duration_min": 3,
+     "while_waiting": true,
+     "how": "Shake the pan often.",
+     "look_for": "Puffed, popping and lightly browned. Dark brown: tip them out at once.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Scoop a spoonful of soft flesh from each half to widen the hollow. Chop it roughly. About 3 minutes.",
+     "about_min": 3,
+     "how": "Hold the squash with a cloth; it is hot. Leave a wall about 2 cm thick.",
+     "look_for": "A deep, wide hollow in each half, the skin whole."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Mix the quinoa, chopped squash, cranberries, seeds and the rest of the oil. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Quinoa glossy, cranberries and seeds spread through."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Pile the filling into the squash halves. About 2 minutes.",
+     "about_min": 2,
+     "how": "Press it in and mound it up; any extra goes round the sides of the tin."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 10 minutes, until hot through.",
+     "duration_min": 10,
+     "look_for": "The filling hot and the quinoa tips crisp. Cranberries dark and hard: they have gone too long."
     }
    ]
   },
@@ -23130,12 +23982,27 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 65,
+   "equipment": [
+    "a kettle",
+    "a large saucepan",
+    "a slotted spoon",
+    "a baking dish that holds 4 onions snugly",
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "a mixing bowl",
+    "a meat thermometer (if you have one)",
+    "kitchen foil"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "onion-large",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, top and root trimmed, then par-boiled and hollowed"
     },
     {
      "ref": "sausagemeat",
@@ -23145,7 +24012,8 @@
     {
      "ref": "fresh-sage",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "breadcrumbs-dried",
@@ -23155,20 +24023,76 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Fill and boil the kettle. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Halve or hollow out {{ing:onion-large}}. Keep any scooped flesh, chopped."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:onion-large}}. Slice 1 cm off the tops. Trim the roots flat. About 4 minutes.",
+     "about_min": 4,
+     "how": "Take only a thin sliver off the root so the layers stay joined at the bottom.",
+     "look_for": "Four peeled onions that stand up on their own, the layers held together at the base."
     },
     {
-     "instruction": "Mix the flesh with {{ing:sausagemeat}}, {{ing:fresh-sage}} and {{ing:breadcrumbs-dried}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-sage}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pile into the shells. Sit in a baking dish."
+     "step_group": "Soften the onions",
+     "instruction": "Put the onions in the large pan. Cover with the boiling water. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 35 minutes, until tender and golden.",
-     "duration_min": 35
+     "step_group": "Soften the onions",
+     "instruction": "Simmer on a medium heat for 12 minutes, until the outsides soften.",
+     "duration_min": 12,
+     "look_for": "A knife slides into the outer layers with no push; the middle still firm. Falling apart: lift them out at once.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Soften the onions",
+     "instruction": "Lift out with the slotted spoon. Keep 100 ml of the cooking water. Cool for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Cool enough to hold in your hand."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Push out the middle layers with the teaspoon. Leave 2 or 3 outer layers. About 4 minutes.",
+     "about_min": 4,
+     "how": "Work from the top. Ease the centre out in pieces; the inside layers come away once softened.",
+     "look_for": "Four cups with walls about 1 cm thick and the bottoms whole."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Finely chop the scooped-out onion. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Mix {{ing:sausagemeat}}, the chopped onion, sage and {{ing:breadcrumbs-dried}} in the bowl. About 2 minutes.",
+     "about_min": 2,
+     "how": "Squish it together with your hands. Wash them well afterwards: this is raw pork.",
+     "look_for": "An even mix that holds together, with the onion and sage spread through."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Pack the filling into the onions, piling it above the top. Sit them in the dish. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press firmly so there are no air pockets. Pour the kept cooking water around them; it stops the bases catching."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 40 minutes, until the sausagemeat is cooked through.",
+     "duration_min": 40,
+     "look_for": "Filling browned and firm, juices clear, 70C in the middle on a thermometer. No pink. Browning too fast: cover with foil.",
+     "note": "This is pork, so it must reach 70C in the centre."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave for 3 minutes. Spoon the juices over. About 3 minutes.",
+     "about_min": 3
     }
    ]
   },
@@ -23180,6 +24104,17 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 15,
+   "equipment": [
+    "a baking dish that holds 4 fillets in one layer",
+    "a fine grater or zester",
+    "a sharp knife and chopping board",
+    "a small saucepan or a microwave-safe bowl",
+    "a mixing bowl and a spoon",
+    "kitchen paper"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -23195,32 +24130,75 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then cut into wedges"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "butter-unsalted",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "melted"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Lay {{ing:cod-fillet}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry. Lay skin side down in the dish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Run a finger along each fillet and pull out any bones you feel. Dry fish lets the crumb stick."
     },
     {
-     "instruction": "Top or surround with {{ing:breadcrumbs-dried}}, {{ing:lemon}}, {{ing:fresh-parsley}} and {{ing:butter-unsalted}}, mixed or sliced as needed."
+     "step_group": "Get ready",
+     "instruction": "Zest {{ing:lemon}}. Cut it into wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Grate only the yellow skin; the white pith underneath is bitter."
     },
     {
-     "instruction": "Bake 15 minutes, until the fish flakes.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Melt {{ing:butter-unsalted}} on a low heat, or in the microwave, about 1 minute.",
+     "about_min": 1,
+     "look_for": "Melted and runny, not browned or spitting."
+    },
+    {
+     "step_group": "The crumb",
+     "instruction": "Mix {{ing:breadcrumbs-dried}}, the zest, parsley and melted butter in the bowl. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Damp, green-flecked crumbs that clump when squeezed."
+    },
+    {
+     "step_group": "The crumb",
+     "instruction": "Press the crumb onto the top of each fillet. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pat it on in an even layer about 5 mm thick, so it browns before the fish overcooks."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 15 minutes, until the fish flakes.",
+     "duration_min": 15,
+     "look_for": "Crumb golden and crisp, the fish white all through and flaking when pressed with a fork. Glassy in the middle: 2 more minutes.",
+     "note": "Thin fillets cook in about 10 minutes; thick loins can take 18.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift onto plates with a fish slice. Add the lemon wedges. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -23233,6 +24211,18 @@
    "default_serves": 4,
    "dietary_tags": [
     "dairy_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 14,
+   "wait_minutes": 10,
+   "equipment": [
+    "a baking dish that holds 4 fillets in one layer",
+    "kitchen foil",
+    "a fine grater",
+    "a small bowl and a spoon",
+    "a small frying pan",
+    "a fish slice"
    ],
    "course": "main",
    "ingredients": [
@@ -23254,7 +24244,8 @@
     {
      "ref": "ginger-fresh",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "sesame-seeds",
@@ -23264,17 +24255,55 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Line the dish with foil. About 2 minutes.",
+     "about_min": 2,
+     "how": "The honey turns sticky in the oven; foil saves scrubbing."
     },
     {
-     "instruction": "Lay {{ing:salmon-fillet}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon, then grate on the fine holes."
     },
     {
-     "instruction": "Top or surround with {{ing:soy-sauce}}, {{ing:honey}}, {{ing:ginger-fresh}} and {{ing:sesame-seeds}}, mixed or sliced as needed."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:soy-sauce}}, {{ing:honey}} and the ginger in the small bowl. About 1 minute.",
+     "about_min": 1,
+     "look_for": "The honey fully stirred in, no thick blob at the bottom."
     },
     {
-     "instruction": "Bake 15 minutes, until the fish flakes.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Lay {{ing:salmon-fillet}} skin side down in the dish. Spoon over the sauce. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Leave to soak up the sauce for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The salmon darker at the edges where the sauce has soaked in.",
+     "note": "Skip this if you are short of time; it is still good."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 12 minutes, spooning the sauce over at 6 minutes.",
+     "duration_min": 12,
+     "look_for": "Glazed and shiny, the flesh pale pink and flaking in the middle. Dark orange and glassy: 2 more minutes. Burnt sauce at the edges is fine.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "On a medium heat, toast {{ing:sesame-seeds}} in the dry frying pan for 2 minutes.",
+     "duration_min": 2,
+     "while_waiting": true,
+     "how": "Shake the pan often.",
+     "look_for": "Golden and smelling nutty. Brown is too far.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift onto plates. Spoon over the sauce. Scatter with the sesame seeds. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -23288,17 +24317,28 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 17,
+   "equipment": [
+    "a baking dish that holds the fish in one layer",
+    "a sharp knife and chopping board",
+    "kitchen scissors",
+    "a fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "haddock-smoked",
      "quantity": 500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 4 pieces"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "double-cream",
@@ -23308,22 +24348,50 @@
     {
      "ref": "chives",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "snipped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Lay {{ing:haddock-smoked}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:haddock-smoked}} into 4 pieces. Lay skin side down in the dish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Feel for bones with a finger and pull them out."
     },
     {
-     "instruction": "Top or surround with {{ing:cherry-tomato}}, {{ing:double-cream}} and {{ing:chives}}, mixed or sliced as needed."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. Scatter round the fish. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Bake 15 minutes, until the fish flakes.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Snip {{ing:chives}} with the scissors. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Pour {{ing:double-cream}} over the fish. About 1 minute.",
+     "about_min": 1,
+     "note": "No salt: smoked haddock is salty already."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 15 minutes, until the fish flakes.",
+     "duration_min": 15,
+     "look_for": "Fish opaque all through and flaking when pressed, the cream bubbling and the tomatoes softened. Glassy in the middle: 2 more minutes.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the chives over. Rest for 2 minutes, then spoon onto plates.",
+     "duration_min": 2,
+     "look_for": "The sauce thickened a little as it settles."
     }
    ]
   },
@@ -23337,6 +24405,18 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 45,
+   "equipment": [
+    "a roasting tin or baking dish and baking paper",
+    "kitchen foil",
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "rubber gloves (beetroot stains)",
+    "a small bowl and a spoon",
+    "a fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -23347,7 +24427,8 @@
     {
      "ref": "beetroot",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into thin wedges"
     },
     {
      "ref": "horseradish-sauce",
@@ -23362,17 +24443,46 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Line the tin with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Lay {{ing:mackerel-fillet}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:beetroot}}. Cut each into 8 thin wedges. About 5 minutes.",
+     "about_min": 5,
+     "how": "Wear gloves and use a board you do not mind turning pink.",
+     "look_for": "Wedges no thicker than 1.5 cm, so they cook in time.",
+     "note": "Using ready-cooked beetroot (not in vinegar)? Skip the first roast; it goes in with the fish."
     },
     {
-     "instruction": "Top or surround with {{ing:beetroot}}, {{ing:horseradish-sauce}} and {{ing:creme-fraiche}}, mixed or sliced as needed."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:horseradish-sauce}} and {{ing:creme-fraiche}} in the small bowl. Chill. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 15 minutes, until the fish flakes.",
-     "duration_min": 15
+     "step_group": "Roast",
+     "instruction": "Spread the beetroot in the tin. Cover with foil. Roast at 200C for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "A knife slides in with only a little push. Still hard: 10 more minutes."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Take off the foil. Lay {{ing:mackerel-fillet}} skin side up on the beetroot. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Bake at 200C for 12 minutes, until the fish flakes.",
+     "duration_min": 12,
+     "look_for": "Skin crisp and blistered, flesh opaque and flaking when pressed. Pink and glassy: 2 more minutes.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve with the cold horseradish cream on the side. About 2 minutes.",
+     "about_min": 2,
+     "how": "A spoonful on each plate. It is served cold so it does not split."
     }
    ]
   },
@@ -23385,6 +24495,19 @@
    "default_serves": 8,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 35,
+   "wait_minutes": 30,
+   "equipment": [
+    "a large baking tray and baking paper",
+    "a large mixing bowl",
+    "a coarse grater",
+    "a sharp knife and chopping board",
+    "a table knife or wooden spoon",
+    "a wire rack",
+    "a clean tea towel"
    ],
    "side": true,
    "ingredients": [
@@ -23401,12 +24524,14 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "coarsely grated"
     },
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed and thinly sliced"
     },
     {
      "ref": "natural-yoghurt",
@@ -23416,20 +24541,68 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C. Line a baking tray."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Line the tray with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Mix {{ing:flour-plain}}, {{ing:bicarbonate-of-soda}} and {{ing:cheddar-cheese}} in a bowl."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-plain}} into the bowl. Take out 1 tbsp for shaping. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:spring-onion}} and {{ing:natural-yoghurt}}. Bring together to a soft dough or batter."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:bicarbonate-of-soda}} into the flour. About 1 minute.",
+     "about_min": 1,
+     "how": "Rub any lumps of bicarbonate between your fingers. A lump leaves a bitter yellow spot in the bread."
     },
     {
-     "instruction": "Shape or spread on the tray, or into a tin."
+     "step_group": "Get ready",
+     "instruction": "Coarsely grate {{ing:cheddar-cheese}}. Keep a small handful for the top. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Bake 25 minutes, until risen and golden. Scones need 12.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the white and most of the green; trim off the roots and any limp tips."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Stir the cheese and spring onion into the flour. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Add {{ing:natural-yoghurt}}. Stir for about 1 minute to a soft, sticky dough.",
+     "about_min": 1,
+     "how": "Stop as soon as there is no dry flour. Work straight away: the bicarbonate starts rising as soon as it is wet.",
+     "look_for": "Soft and shaggy. Dry and crumbly: a tablespoon of water at a time."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Dust your hands with the kept flour. Shape into a round about 18 cm across. About 1 minute.",
+     "about_min": 1,
+     "how": "Tip it onto the lined tray and tuck the edges under lightly. No kneading."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Cut a deep cross on top. Scatter over the kept cheese. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut about halfway down. The deep cross lets the heat into the middle."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 35 minutes, until it sounds hollow underneath.",
+     "duration_min": 35,
+     "look_for": "Risen, deep golden, the cheese crisp. Turn it over and tap the bottom: a hollow knock means done. A dull thud: 5 more minutes."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool on the wire rack under the tea towel for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Warm, not hot. Cut too soon and the middle is gummy.",
+     "note": "Best the day it is made. Toast it the next day."
     }
    ]
   },
@@ -23445,6 +24618,17 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 20,
+   "equipment": [
+    "a large baking tray and baking paper",
+    "a large mixing bowl",
+    "a measuring jug",
+    "a wooden spoon",
+    "a pastry brush (or your fingers)"
+   ],
+   "method_note": "No liquid is listed, so the dough uses about 175 ml cold water from the tap.",
    "side": true,
    "ingredients": [
     {
@@ -23460,7 +24644,8 @@
     {
      "ref": "fresh-rosemary",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves picked"
     },
     {
      "ref": "salt",
@@ -23470,20 +24655,62 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C. Line a baking tray."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Line the tray with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Mix {{ing:flour-self-raising}}, {{ing:olive-oil}} and {{ing:fresh-rosemary}} in a bowl."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-rosemary}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Run your fingers down the stalk from the top; the leaves strip off."
     },
     {
-     "instruction": "Add {{ing:salt}}. Bring together to a soft dough or batter."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:olive-oil}} and 175 ml cold water into separate cups. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Shape or spread on the tray, or into a tin."
+     "step_group": "The dough",
+     "instruction": "Mix {{ing:flour-self-raising}} and half of {{ing:salt}} in the bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 25 minutes, until risen and golden. Scones need 12.",
-     "duration_min": 25
+     "step_group": "The dough",
+     "instruction": "Add the water and 2 tbsp of the oil. Stir for about 2 minutes to a soft dough.",
+     "about_min": 2,
+     "how": "Stir with the spoon, then bring it together with your hand. Do not knead it.",
+     "look_for": "Soft, sticky and with no dry flour. Stiff: a splash more water."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Brush 1 tbsp of the oil on the paper. Press the dough out about 1.5 cm thick. About 2 minutes.",
+     "about_min": 2,
+     "how": "Oil your fingers and push it into a rough oblong, about 20 × 30 cm."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Press deep dimples all over with your fingertips. About 1 minute.",
+     "about_min": 1,
+     "how": "Push down almost to the tray. They hold the oil."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Drizzle over the rest of the oil. Scatter the rosemary and remaining salt. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 20 minutes, until risen and golden.",
+     "duration_min": 20,
+     "look_for": "Puffed, golden brown on top and underneath, the rosemary crisp. Pale underneath: 3 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cool on the tray for 5 minutes, then tear or cut.",
+     "duration_min": 5,
+     "look_for": "Firm enough to lift but still warm.",
+     "note": "Best eaten warm, the day it is baked."
     }
    ]
   },
@@ -23496,6 +24723,19 @@
    "default_serves": 8,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 35,
+   "equipment": [
+    "a 20 cm square cake tin",
+    "a small saucepan or microwave-safe bowl",
+    "a pastry brush (or kitchen paper)",
+    "a large mixing bowl",
+    "a measuring jug and a fork",
+    "a large spoon",
+    "a skewer",
+    "a wire rack"
    ],
    "side": true,
    "ingredients": [
@@ -23517,7 +24757,8 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "milk-whole",
@@ -23527,25 +24768,63 @@
     {
      "ref": "butter-unsalted",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "melted"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C. Line a baking tray."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Mix {{ing:polenta-dry}}, {{ing:flour-plain}} and {{ing:baking-powder}} in a bowl."
+     "step_group": "Get ready",
+     "instruction": "Melt {{ing:butter-unsalted}} on a low heat, or in the microwave, about 1 minute.",
+     "about_min": 1,
+     "look_for": "Melted and runny, not browned."
     },
     {
-     "instruction": "Add {{ing:egg-medium}}, {{ing:milk-whole}} and {{ing:butter-unsalted}}. Bring together to a soft dough or batter."
+     "step_group": "Get ready",
+     "instruction": "Brush the tin with a little of the butter. About 1 minute.",
+     "about_min": 1,
+     "how": "Get into the corners. The rest goes into the batter."
     },
     {
-     "instruction": "Shape or spread on the tray, or into a tin."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:polenta-dry}}, {{ing:flour-plain}} and {{ing:baking-powder}} in the large bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "One even colour, no white streaks of flour."
     },
     {
-     "instruction": "Bake 25 minutes, until risen and golden. Scones need 12.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} with {{ing:milk-whole}} in the jug. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Pour the egg mix and the rest of the butter into the bowl. Stir for about 1 minute.",
+     "about_min": 1,
+     "how": "Stir only until there is no dry flour.",
+     "look_for": "A thick, pourable batter, a few lumps left. Overmixed batter bakes tough."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Pour into the tin. Level the top. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 22 minutes, until golden and firm.",
+     "duration_min": 22,
+     "look_for": "Golden on top, pulling away at the edges, and a skewer in the middle comes out clean. Wet crumbs on it: 3 more minutes."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 10 minutes, then cut into squares.",
+     "duration_min": 10,
+     "look_for": "Holds together when cut.",
+     "note": "Best warm. Polenta goes dry over a day or two; toast it then."
     }
    ]
   },
@@ -23559,6 +24838,18 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 22,
+   "equipment": [
+    "a large baking tray and baking paper",
+    "a large mixing bowl",
+    "a table knife",
+    "a jug",
+    "a 6 cm round cutter (or a glass)",
+    "a pastry brush",
+    "a wire rack"
+   ],
    "course": "pudding",
    "ingredients": [
     {
@@ -23569,7 +24860,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 85,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cut into 1 cm cubes"
     },
     {
      "ref": "sugar-caster",
@@ -23589,20 +24881,73 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C. Line a baking tray."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 220C. Line the tray with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Mix {{ing:flour-self-raising}}, {{ing:butter-unsalted}} and {{ing:sugar-caster}} in a bowl."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into the bowl. Add {{ing:butter-unsalted}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut the butter into 1 cm cubes straight from the fridge. Cold butter gives taller, lighter scones."
     },
     {
-     "instruction": "Add {{ing:sultanas}} and {{ing:milk-whole}}. Bring together to a soft dough or batter."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:milk-whole}} into the jug. Weigh out {{ing:sultanas}}. About 1 minute.",
+     "about_min": 1,
+     "note": "1 tbsp of the milk is kept in the jug to brush the tops."
     },
     {
-     "instruction": "Shape or spread on the tray, or into a tin."
+     "step_group": "The dough",
+     "instruction": "Rub the butter into the flour with your fingertips for 4 minutes, until like breadcrumbs.",
+     "about_min": 4,
+     "how": "Lift the flour and butter and let it fall as you rub, so it stays cool and airy.",
+     "look_for": "Fine crumbs with no lumps of butter bigger than a pea.",
+     "technique": "rub-in"
     },
     {
-     "instruction": "Bake 25 minutes, until risen and golden. Scones need 12.",
-     "duration_min": 25
+     "step_group": "The dough",
+     "instruction": "Stir in {{ing:sugar-caster}} and the sultanas. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Pour in all but 1 tbsp of the milk. Mix with the knife to a soft dough. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the mix with the table knife rather than stirring; it keeps the dough light.",
+     "look_for": "Soft and a little sticky, no dry flour at the bottom. Dry and crumbly: a splash more of the milk."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Tip onto the baking paper. Pat gently to 3 cm thick. About 1 minute.",
+     "about_min": 1,
+     "how": "Use your hands, not a rolling pin, and do not knead. The less it is handled, the higher it rises."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Cut out rounds with the cutter. Re-pat the trimmings to make 8. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press straight down and lift; do not twist. Twisting seals the edge and stops the rise. Push in any sultanas poking out; they burn.",
+     "look_for": "8 straight-sided rounds, about 3 cm tall."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Space out on the tray. Brush the tops with the last of the milk. About 1 minute.",
+     "about_min": 1,
+     "how": "Brush only the tops. Milk running down the sides glues them and they rise lopsided."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 220C for 12 minutes, until risen and golden.",
+     "duration_min": 12,
+     "look_for": "Risen tall, golden on top, a hollow sound when tapped underneath. Pale and doughy at the sides: 2 more minutes."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool on the wire rack for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Warm, not hot, and they pull apart cleanly by hand.",
+     "note": "Best eaten the day they are baked. Freeze any extras."
     }
    ]
   },
@@ -23614,6 +24959,19 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 16,
+   "cook_minutes": 17,
+   "equipment": [
+    "2 large baking trays",
+    "baking paper",
+    "a mixing bowl and wooden spoon",
+    "a rolling pin",
+    "a sharp knife and chopping board",
+    "a spoon for spreading",
+    "two forks",
+    "kitchen paper"
+   ],
    "method_note": "No yeast and no waiting.",
    "course": "main",
    "ingredients": [
@@ -23635,7 +24993,8 @@
     {
      "ref": "chicken-breast-roast",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "shredded"
     },
     {
      "ref": "pesto",
@@ -23645,33 +25004,92 @@
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and thinly sliced"
     },
     {
      "ref": "mozzarella",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn and patted dry"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 240C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 240C, with shelves near the top and middle. About 1 minute.",
+     "about_min": 1,
+     "how": "As hot as your oven goes, up to 240C. A thin base needs fierce heat to crisp before the topping dries.",
+     "note": "Let the oven heat for a full 15 minutes while you prepare."
     },
     {
-     "instruction": "Mix {{ing:flour-self-raising}} and {{ing:greek-yoghurt}} to a soft dough."
+     "step_group": "Get ready",
+     "instruction": "Cut 4 sheets of baking paper the size of the trays. About 1 minute.",
+     "about_min": 1,
+     "note": "You roll the dough between two sheets, so there is no need for extra flour."
     },
     {
-     "instruction": "Split in two. Roll each thin. Lay on floured trays."
+     "step_group": "Get ready",
+     "instruction": "Shred {{ing:chicken-breast-roast}} into small pieces. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pull it apart with two forks, along the grain. Take off any skin.",
+     "look_for": "Strips about the size of your little finger."
     },
     {
-     "instruction": "Spread with {{ing:passata}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:red-onion}}. Slice thinly into half-moons. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut off the root and top, peel, halve from top to root, then slice across each half.",
+     "look_for": "Slices about 3 mm thick, pulled apart into strands. Thick pieces stay crunchy and sharp."
     },
     {
-     "instruction": "Top with {{ing:chicken-breast-roast}}, {{ing:pesto}}, {{ing:red-onion}} and {{ing:mozzarella}}, sliced or torn as needed."
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:mozzarella}} into small pieces. Pat dry on kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Drying it stops puddles of water on the pizza."
     },
     {
-     "instruction": "Bake 12 minutes, until crisp and bubbling.",
-     "duration_min": 12
+     "step_group": "The dough",
+     "instruction": "Mix {{ing:flour-self-raising}} and {{ing:greek-yoghurt}} to a soft dough. About 3 minutes.",
+     "about_min": 3,
+     "how": "Stir with the spoon, then bring it together with your hands. Knead in the bowl for 1 minute.",
+     "look_for": "Soft, smooth and a little tacky. Dry and cracking: a splash of water. Sticky is fine; the paper stops it clinging.",
+     "technique": "knead"
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Split in two. Roll each between two sheets of paper, about 30 cm across. About 4 minutes.",
+     "about_min": 4,
+     "how": "Roll from the middle outwards, turning the paper a little each time. Peel off the top sheet.",
+     "look_for": "Thin and even, about 3 mm. Thick in the middle means a doughy centre."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Slide each base, on its paper, onto a tray. Spread over {{ing:passata}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spoon half on each and spread in circles with the back of the spoon. Leave a 1 cm edge.",
+     "look_for": "A thin layer with the dough faintly showing through. Too much sauce makes it soggy."
+    },
+    {
+     "step_group": "The topping",
+     "instruction": "Scatter the chicken, onion and mozzarella. Dot over {{ing:pesto}} in small spoonfuls. About 3 minutes.",
+     "about_min": 3,
+     "how": "Spread everything out to the edges. Little dots of pesto spread as they heat; big blobs turn oily.",
+     "look_for": "Sauce showing between the toppings, chicken and onion spread evenly."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 240C for 12 minutes, swapping the trays halfway, until crisp and bubbling.",
+     "duration_min": 12,
+     "how": "Swap top and middle trays at 6 minutes so both cook evenly.",
+     "look_for": "Edge golden and crisp, base firm underneath, cheese bubbling and golden in spots, chicken piping hot. Pale underneath: 2 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave for 2 minutes, then slide onto a board and cut. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a big knife or pizza cutter. Pull off the paper as you slide it.",
+     "look_for": "The base firms a little as it cools, so slices hold their shape."
     }
    ],
    "swaps": [
@@ -23690,6 +25108,22 @@
    "default_serves": 4,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 16,
+   "cook_minutes": 17,
+   "equipment": [
+    "2 large baking trays",
+    "baking paper",
+    "a mixing bowl and wooden spoon",
+    "a rolling pin",
+    "a sharp knife and chopping board",
+    "a spoon for spreading",
+    "a kettle",
+    "a colander",
+    "a garlic crusher or fine grater",
+    "a small bowl",
+    "kitchen paper"
    ],
    "method_note": "No yeast and no waiting.",
    "course": "main",
@@ -23712,7 +25146,8 @@
     {
      "ref": "spinach",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "wilted, squeezed dry and chopped"
     },
     {
      "ref": "ricotta",
@@ -23722,33 +25157,98 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "mozzarella",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn and patted dry"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 240C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 240C, with shelves near the top and middle. About 1 minute.",
+     "about_min": 1,
+     "how": "As hot as your oven goes, up to 240C. A thin base needs fierce heat to crisp before the topping dries.",
+     "note": "Let the oven heat for a full 15 minutes while you prepare."
     },
     {
-     "instruction": "Mix {{ing:flour-self-raising}} and {{ing:greek-yoghurt}} to a soft dough."
+     "step_group": "Get ready",
+     "instruction": "Cut 4 sheets of baking paper the size of the trays. About 1 minute.",
+     "about_min": 1,
+     "note": "You roll the dough between two sheets, so there is no need for extra flour."
     },
     {
-     "instruction": "Split in two. Roll each thin. Lay on floured trays."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:spinach}} in the colander. Pour over a kettle of boiling water. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Leaves dark green and collapsed."
     },
     {
-     "instruction": "Spread with {{ing:passata}}."
+     "step_group": "Get ready",
+     "instruction": "When cool enough to touch, squeeze the spinach dry. Chop roughly. About 2 minutes.",
+     "about_min": 2,
+     "how": "Squeeze handfuls hard over the sink.",
+     "look_for": "A small, firm ball with no water dripping out. Wet spinach makes a soggy pizza.",
+     "technique": "wilt-greens"
     },
     {
-     "instruction": "Top with {{ing:spinach}}, {{ing:ricotta}}, {{ing:garlic-clove}} and {{ing:mozzarella}}, sliced or torn as needed."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Stir into {{ing:ricotta}} in a small bowl. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Bake 12 minutes, until crisp and bubbling.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:mozzarella}} into small pieces. Pat dry on kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Drying it stops puddles of water on the pizza."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Mix {{ing:flour-self-raising}} and {{ing:greek-yoghurt}} to a soft dough. About 3 minutes.",
+     "about_min": 3,
+     "how": "Stir with the spoon, then bring it together with your hands. Knead in the bowl for 1 minute.",
+     "look_for": "Soft, smooth and a little tacky. Dry and cracking: a splash of water. Sticky is fine; the paper stops it clinging.",
+     "technique": "knead"
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Split in two. Roll each between two sheets of paper, about 30 cm across. About 4 minutes.",
+     "about_min": 4,
+     "how": "Roll from the middle outwards, turning the paper a little each time. Peel off the top sheet.",
+     "look_for": "Thin and even, about 3 mm. Thick in the middle means a doughy centre."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Slide each base, on its paper, onto a tray. Spread over {{ing:passata}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spoon half on each and spread in circles with the back of the spoon. Leave a 1 cm edge.",
+     "look_for": "A thin layer with the dough faintly showing through. Too much sauce makes it soggy."
+    },
+    {
+     "step_group": "The topping",
+     "instruction": "Scatter the spinach and mozzarella. Dot over the garlic ricotta in teaspoonfuls. About 3 minutes.",
+     "about_min": 3,
+     "how": "Spread the spinach thinly to the edges. Small dots of ricotta warm through; big ones stay cold in the middle.",
+     "look_for": "Sauce showing between the toppings, ricotta spread evenly over both."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 240C for 12 minutes, swapping the trays halfway, until crisp and bubbling.",
+     "duration_min": 12,
+     "how": "Swap top and middle trays at 6 minutes so both cook evenly.",
+     "look_for": "Edge golden and crisp, base firm underneath, mozzarella bubbling and the ricotta tinged golden. Pale underneath: 2 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave for 2 minutes, then slide onto a board and cut. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a big knife or pizza cutter. Pull off the paper as you slide it.",
+     "look_for": "The base firms a little as it cools, so slices hold their shape."
     }
    ]
   },
@@ -23760,6 +25260,18 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 17,
+   "equipment": [
+    "2 large baking trays",
+    "baking paper",
+    "a mixing bowl and wooden spoon",
+    "a rolling pin",
+    "a sharp knife and chopping board",
+    "a spoon for spreading",
+    "kitchen paper"
+   ],
    "method_note": "No yeast and no waiting.",
    "course": "main",
    "ingredients": [
@@ -23781,38 +25293,98 @@
     {
      "ref": "chorizo",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skinned and thinly sliced"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into thin strips"
     },
     {
      "ref": "mozzarella",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn and patted dry"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 240C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 240C, with shelves near the top and middle. About 1 minute.",
+     "about_min": 1,
+     "how": "As hot as your oven goes, up to 240C. A thin base needs fierce heat to crisp before the topping dries.",
+     "note": "Let the oven heat for a full 15 minutes while you prepare."
     },
     {
-     "instruction": "Mix {{ing:flour-self-raising}} and {{ing:greek-yoghurt}} to a soft dough."
+     "step_group": "Get ready",
+     "instruction": "Cut 4 sheets of baking paper the size of the trays. About 1 minute.",
+     "about_min": 1,
+     "note": "You roll the dough between two sheets, so there is no need for extra flour."
     },
     {
-     "instruction": "Split in two. Roll each thin. Lay on floured trays."
+     "step_group": "Get ready",
+     "instruction": "Peel the skin off {{ing:chorizo}}. Slice thinly. About 3 minutes.",
+     "about_min": 3,
+     "how": "Nick the skin with the knife and pull it off; it stays chewy.",
+     "look_for": "Rounds about 3 mm thick, so they crisp in the oven."
     },
     {
-     "instruction": "Spread with {{ing:passata}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Slice into thin strips. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pull out the stalk and seeds, then cut strips about 5 mm wide.",
+     "look_for": "Thin strips. Thick ones stay crunchy after 12 minutes."
     },
     {
-     "instruction": "Top with {{ing:chorizo}}, {{ing:pepper-bell}} and {{ing:mozzarella}}, sliced or torn as needed."
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:mozzarella}} into small pieces. Pat dry on kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Drying it stops puddles of water on the pizza."
     },
     {
-     "instruction": "Bake 12 minutes, until crisp and bubbling.",
-     "duration_min": 12
+     "step_group": "The dough",
+     "instruction": "Mix {{ing:flour-self-raising}} and {{ing:greek-yoghurt}} to a soft dough. About 3 minutes.",
+     "about_min": 3,
+     "how": "Stir with the spoon, then bring it together with your hands. Knead in the bowl for 1 minute.",
+     "look_for": "Soft, smooth and a little tacky. Dry and cracking: a splash of water. Sticky is fine; the paper stops it clinging.",
+     "technique": "knead"
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Split in two. Roll each between two sheets of paper, about 30 cm across. About 4 minutes.",
+     "about_min": 4,
+     "how": "Roll from the middle outwards, turning the paper a little each time. Peel off the top sheet.",
+     "look_for": "Thin and even, about 3 mm. Thick in the middle means a doughy centre."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Slide each base, on its paper, onto a tray. Spread over {{ing:passata}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spoon half on each and spread in circles with the back of the spoon. Leave a 1 cm edge.",
+     "look_for": "A thin layer with the dough faintly showing through. Too much sauce makes it soggy."
+    },
+    {
+     "step_group": "The topping",
+     "instruction": "Scatter the pepper, then the mozzarella, then the chorizo over both pizzas. About 2 minutes.",
+     "about_min": 2,
+     "how": "Chorizo goes on top so its edges crisp and its red oil runs over the cheese.",
+     "look_for": "Sauce showing between the toppings, chorizo spread evenly to the edges."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 240C for 12 minutes, swapping the trays halfway, until crisp and bubbling.",
+     "duration_min": 12,
+     "how": "Swap top and middle trays at 6 minutes so both cook evenly.",
+     "look_for": "Edge golden and crisp, base firm underneath, chorizo curled and crisp at the edges, cheese bubbling. Pale underneath: 2 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave for 2 minutes, then slide onto a board and cut. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a big knife or pizza cutter. Pull off the paper as you slide it.",
+     "look_for": "The base firms a little as it cools, so slices hold their shape."
     }
    ]
   },
@@ -23824,6 +25396,20 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 17,
+   "equipment": [
+    "2 large baking trays",
+    "baking paper",
+    "a mixing bowl and wooden spoon",
+    "a rolling pin",
+    "a sharp knife and chopping board",
+    "a spoon for spreading",
+    "a tin opener",
+    "a sieve",
+    "kitchen paper"
+   ],
    "method_note": "No yeast and no waiting.",
    "course": "main",
    "ingredients": [
@@ -23845,43 +25431,109 @@
     {
      "ref": "tuna-tinned-in-spring-water",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and flaked"
     },
     {
      "ref": "sweetcorn-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and thinly sliced"
     },
     {
      "ref": "mozzarella",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn and patted dry"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 240C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 240C, with shelves near the top and middle. About 1 minute.",
+     "about_min": 1,
+     "how": "As hot as your oven goes, up to 240C. A thin base needs fierce heat to crisp before the topping dries.",
+     "note": "Let the oven heat for a full 15 minutes while you prepare."
     },
     {
-     "instruction": "Mix {{ing:flour-self-raising}} and {{ing:greek-yoghurt}} to a soft dough."
+     "step_group": "Get ready",
+     "instruction": "Cut 4 sheets of baking paper the size of the trays. About 1 minute.",
+     "about_min": 1,
+     "note": "You roll the dough between two sheets, so there is no need for extra flour."
     },
     {
-     "instruction": "Split in two. Roll each thin. Lay on floured trays."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tuna-tinned-in-spring-water}}. Flake into chunks. About 1 minute.",
+     "about_min": 1,
+     "how": "Press the lid down on the tin over the sink to squeeze out the water."
     },
     {
-     "instruction": "Spread with {{ing:passata}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:sweetcorn-tinned}} in the sieve. About 1 minute.",
+     "about_min": 1,
+     "how": "Shake it well and leave it to drip. Wet corn makes the base soggy."
     },
     {
-     "instruction": "Top with {{ing:tuna-tinned-in-spring-water}}, {{ing:sweetcorn-tinned}}, {{ing:red-onion}} and {{ing:mozzarella}}, sliced or torn as needed."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:red-onion}}. Slice thinly into half-moons. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut off the root and top, peel, halve from top to root, then slice across each half.",
+     "look_for": "Slices about 3 mm thick, pulled apart into strands. Thick pieces stay crunchy and sharp."
     },
     {
-     "instruction": "Bake 12 minutes, until crisp and bubbling.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:mozzarella}} into small pieces. Pat dry on kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Drying it stops puddles of water on the pizza."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Mix {{ing:flour-self-raising}} and {{ing:greek-yoghurt}} to a soft dough. About 3 minutes.",
+     "about_min": 3,
+     "how": "Stir with the spoon, then bring it together with your hands. Knead in the bowl for 1 minute.",
+     "look_for": "Soft, smooth and a little tacky. Dry and cracking: a splash of water. Sticky is fine; the paper stops it clinging.",
+     "technique": "knead"
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Split in two. Roll each between two sheets of paper, about 30 cm across. About 4 minutes.",
+     "about_min": 4,
+     "how": "Roll from the middle outwards, turning the paper a little each time. Peel off the top sheet.",
+     "look_for": "Thin and even, about 3 mm. Thick in the middle means a doughy centre."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Slide each base, on its paper, onto a tray. Spread over {{ing:passata}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spoon half on each and spread in circles with the back of the spoon. Leave a 1 cm edge.",
+     "look_for": "A thin layer with the dough faintly showing through. Too much sauce makes it soggy."
+    },
+    {
+     "step_group": "The topping",
+     "instruction": "Scatter the tuna, sweetcorn, onion, then the mozzarella over both pizzas. About 3 minutes.",
+     "about_min": 3,
+     "how": "Spread everything thinly to the edges. The cheese on top holds the corn in place.",
+     "look_for": "Sauce showing between the toppings, spread evenly over both."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 240C for 12 minutes, swapping the trays halfway, until crisp and bubbling.",
+     "duration_min": 12,
+     "how": "Swap top and middle trays at 6 minutes so both cook evenly.",
+     "look_for": "Edge golden and crisp, base firm underneath, cheese melted and golden in spots. Pale underneath: 2 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave for 2 minutes, then slide onto a board and cut. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a big knife or pizza cutter. Pull off the paper as you slide it.",
+     "look_for": "The base firms a little as it cools, so slices hold their shape."
     }
    ]
   },
