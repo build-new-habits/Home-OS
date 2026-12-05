@@ -1,4 +1,6 @@
-// js/views/recipe.js — 5 Dec 2026 v25
+// js/views/recipe.js — 5 Dec 2026 v26
+// v26: Add to a list moved to components/addToListSheet.js, which opens with
+// "Ideas for" Breakfast, Lunch, Dinner, Snacks.
 // v25: + My menu on a library starter, main or pudding: the course goes into a
 // menu of yours with its drinks (components/addToMenuSheet.js); from a ready-made
 // menu (?menu=occasion:slug) it brings that menu's drinks.
@@ -105,7 +107,7 @@ import { overridesFor, setOverride } from '../data/plannedHave.js';
 import { computeShortfall } from '../lib/shortfall.js';
 import { todayIso } from '../lib/dates.js';
 import { onListSync, describeListSync } from '../data/listSync.js';
-import { readListsNow, loadLists, listOrder, createList, addItems, mayStartList } from '../data/planLists.js';
+import { openAddToList } from '../components/addToListSheet.js';
 
 const SLOT_WORDS = {
   breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack', drink: 'Drink'
@@ -1282,61 +1284,6 @@ export function render(mountEl) {
     destroyed = true;
     controller.abort();
   };
-}
-
-/**
- * Add to a list: choose one of your lists, or start one, and the recipe
- * goes in it. No day yet — that is the list's job.
- */
-function openAddToList(opener, meal) {
-  const today = todayIso();
-  openDetailSheet({
-    title: 'Add to a list',
-    subtitle: meal.name,
-    returnFocusTo: opener,
-    build(body, api) {
-      const wrap = el('div', { class: 'recipe-to-list' });
-      body.appendChild(wrap);
-      async function put(listId, title) {
-        const res = await addItems(listId, '', { meal });
-        if (!res.ok) { showToast(res.error.message); return; }
-        api.close();
-        showToast(`${meal.name} is on ${title}.`);
-        announce(`${meal.name} added to ${title}.`);
-      }
-      function paint({ lists }) {
-        wrap.replaceChildren();
-        const ordered = listOrder(lists, today).filter((l) => l.kind !== 'things');
-        if (ordered.length) {
-          const ul = el('ul', { class: 'recipe-to-list-lists' });
-          for (const list of ordered) {
-            const b = el('button', { type: 'button', class: 'btn', text: list.title });
-            b.addEventListener('click', () => put(list.id, list.title));
-            ul.appendChild(el('li', {}, [b]));
-          }
-          wrap.appendChild(ul);
-        }
-        const name = el('input', { id: 'recipe-new-list', type: 'text', maxlength: '80', autocomplete: 'off' });
-        const start = el('button', { type: 'button', class: 'btn btn-primary', text: 'Start a list with it' });
-        start.addEventListener('click', async () => {
-          const title = name.value.trim();
-          if (!title) { announce('Give the list a name first.'); name.focus(); return; }
-          const room = await mayStartList();
-          if (!room.ok) { await showHearthCard('lists', { fact: `Free keeps ${room.limit} lists at a time; deleting one makes room.` }); return; }
-          const made = await createList({ title });
-          if (!made.ok) { showToast(made.error.message); return; }
-          await put(made.data.id, made.data.title);
-        });
-        const label = el('label', { for: 'recipe-new-list', text: ordered.length ? 'Or a new list' : 'New list' });
-        wrap.append(el('div', { class: 'field' }, [label, name]), start);
-      }
-      const first = readListsNow();
-      paint(first);
-      // Repainted only if the household's lists differ, so focus is not lost.
-      const key = (lists) => lists.filter((l) => !l.archived).map((l) => `${l.id}:${l.title}`).sort().join('|');
-      loadLists().then((res) => { if (wrap.isConnected && key(res.data.lists) !== key(first.lists)) paint(res.data); });
-    }
-  });
 }
 
 /** A technique's written how-to, in the slide-out sheet. */

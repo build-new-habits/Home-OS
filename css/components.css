@@ -1,4 +1,5 @@
-/* css/components.css — 05 Dec 2026 v136 */
+/* css/components.css — 05 Dec 2026 v137 */
+/* v137: ideas lists (Lunch ideas) on the plate and in Add to a list. */
 /* v136: smarter dish picker; + My menu. */
 /* v135: your own menus (myMenu.js). */
 /* v134: plate size line; Meals are for. */
@@ -6053,3 +6054,14 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .my-menu-pick-facts { font-size: var(--text-sm); color: var(--color-text-muted); font-weight: 400; }
 .my-menu-pick-why { font-size: var(--text-sm); color: var(--color-text); font-weight: 400; }
 .menu-to-mine { margin-top: var(--space-2); }
+
+/* ---- Ideas lists (addToListSheet, planPlate v4) ------------------------------- */
+.list-ideas-h { font-size: var(--text-base); margin: 0; }
+.list-ideas { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.menu-course-adds { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.plate-ideas-wrap:empty { display: none; }
+.plate-ideas { margin: var(--space-2) 0 var(--space-3); padding: var(--space-2) var(--space-3); border-radius: 12px; background: var(--color-surface); }
+.plate-ideas > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+.plate-ideas-list { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0; }
+.plate-idea { min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-bg, transparent); color: var(--color-text); font: inherit; cursor: pointer; text-align: left; }
+.plate-idea:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }

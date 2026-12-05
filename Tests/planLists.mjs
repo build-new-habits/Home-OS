@@ -657,6 +657,11 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
     hearth.setHearthForTests(false);
     const free = await MP.addPlanEntry({ meal_id: mealId, day_of_week: 'mon', slot: 'dinner', week_start: '2026-12-07' });
     check('Free: a planned meal is for one until you change it', free.ok && free.data.serves_override === 1);
+    // 5 Dec 2026: ideas lists.
+    check('a list named for a meal holds ideas for it', ['Lunch ideas', 'lunch', 'Lunches', 'Dinner options', 'Breakfast list', 'Snacks'].map((t) => L.ideasSlotOf({ title: t, kind: 'food' })).join() === 'lunch,lunch,lunch,dinner,breakfast,snack');
+    check('an event list is not an ideas list', [L.ideasSlotOf({ title: 'Christmas dinner', kind: 'food' }), L.ideasSlotOf({ title: 'Lunch ideas', kind: 'things' }), L.ideasSlotOf({ title: 'Lunch ideas', kind: 'food', archived: true })].every((x) => x === null));
+    check('ideas lists do not count towards Free', L.countedLists([{ title: 'Lunch ideas', kind: 'food' }, { title: 'Christmas', kind: 'food' }]) === 1);
+    check('the ideas list names itself', L.ideasTitle('lunch') === 'Lunch ideas' && L.ideasTitle('snack') === 'Snack ideas' && L.ideasSlotOf({ title: L.ideasTitle('snack') }) === 'snack');
     // 5 Dec 2026: Free's "Meals are for", set by hand.
     const CF = await imp('js/lib/cookFor.js');
     CF.writeCookFor(4);

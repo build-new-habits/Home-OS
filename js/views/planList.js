@@ -1,4 +1,6 @@
-// js/views/planList.js — 4 Dec 2026 v8
+// js/views/planList.js — 5 Dec 2026 v9
+// v9: an ideas list ("Lunch ideas") says what it is: it shows on every lunch plate,
+// and picking from it there never uses it up. No shopping days for it.
 // v8 (Graeme, 4 Dec 2026): shopping days for an event list. Each thing the
 // list's meals need goes on one; move any; put a day's things on the list.
 // v7 (quality review, wave 1): the list's things come first and the Add box
@@ -54,8 +56,7 @@ import {
   loadLists, readListsNow, itemsOf, groupsOf, summaryOf, isPlaced, shortDay, longDay,
   addItems, updateItem, updateList, setGroup, removeItems, restoreItems, placeItems, takeOff, SLOTS, MAX_GROUP,
   copyList, sameDayNextYear, copiedDays, setItemsDone, canManage, myUserId, visibilityWords, VISIBILITY, mayStartList,
-  MAX_SHOP_DAYS, SHOP_DAY_LABELS, addDays as addDaysIso
-} from '../data/planLists.js';
+  MAX_SHOP_DAYS, SHOP_DAY_LABELS, addDays as addDaysIso, ideasSlotOf } from '../data/planLists.js';
 import { eventShopping, addShopDay, removeShopDay, moveToDay, sendDay, countWords } from '../data/eventShopping.js';
 
 function todayIso(now = new Date()) {
@@ -160,9 +161,12 @@ export function render(mountEl) {
     meta.textContent = [theList.occasion_date ? longDay(theList.occasion_date) : '',
       things ? (items.length ? `${doneCount} of ${items.length} done` : 'Nothing written yet') : summaryOf(items),
       visibilityWords(theList, members)].filter(Boolean).join('. ');
+    const ideasFor = ideasSlotOf(theList);
+    if (ideasFor) meta.textContent = `Shows on every ${ideasFor} plate, ready to pick. Picking one keeps it here. ${summaryOf(items)}`;
     if (things) { shopWrap.hidden = true; paintThings(items); return; }
     for (const node of [chooseRow, actions, bar.element]) node.hidden = false;
     paintShop(theList, items);
+    if (ideasFor) shopWrap.hidden = true;
 
     const focusedId = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.item : null;
     groupsWrap.replaceChildren();
