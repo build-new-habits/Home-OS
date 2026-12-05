@@ -15,13 +15,27 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 60,
+   "equipment": [
+    "a barbecue with a lid, charcoal and lighting kit",
+    "kitchen paper",
+    "a large bowl",
+    "two pairs of tongs (one for raw chicken)",
+    "a small bowl and a pastry brush",
+    "a sharp knife and chopping board",
+    "a clean serving plate",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "Sauce goes on at the end. Sugar burns if it goes on early.",
    "course": "starter",
    "ingredients": [
     {
      "ref": "chicken-wings",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "bbq-sauce",
@@ -36,28 +50,69 @@
     {
      "ref": "garlic-powder",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "mixed with the paprika"
     },
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Toss {{ing:chicken-wings}} with {{ing:smoked-paprika}} and {{ing:garlic-powder}}."
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 25 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on medium with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Cook over medium coals 25 minutes, turning often, until cooked through.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:chicken-wings}} dry with kitchen paper. About 3 minutes.",
+     "about_min": 3,
+     "how": "Dry skin crisps; wet skin steams.",
+     "note": "Wash your hands after handling raw chicken. Keep it in the fridge until it goes on."
     },
     {
-     "instruction": "Brush with {{ing:bbq-sauce}}. Cook 5 minutes more, turning, until sticky and charred.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Toss the wings with {{ing:smoked-paprika}}, {{ing:garlic-powder}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Toss in the large bowl with your hands until every wing is coated.",
+     "look_for": "An even red-brown dusting all over."
     },
     {
-     "instruction": "Scatter with sliced {{ing:spring-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. Pour {{ing:bbq-sauce}} into the small bowl. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "The fire",
+     "instruction": "Leave the coals to burn for 25 minutes, until covered in grey ash.",
+     "duration_min": 25,
+     "how": "Spread them out once they are grey, keeping a cooler side with fewer coals.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for 5 seconds: that is medium."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the wings over medium coals for 25 minutes, turning every 5 minutes.",
+     "duration_min": 25,
+     "how": "Use the raw-chicken tongs. If they flare or char fast, move them to the cooler side and put the lid on.",
+     "look_for": "Crisp, browned skin and juices running clear. Thermometer in the thickest part, not touching bone: 75C.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Brush with the sauce. Grill for 5 minutes more, turning, until sticky.",
+     "duration_min": 5,
+     "how": "Switch to the clean tongs. Brush on a thin coat, turn, brush again.",
+     "look_for": "Glossy, sticky and charred in spots. Black and bitter means too hot: move them to the cooler side."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pile onto the clean plate. Scatter the spring onion over. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -72,23 +127,39 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 30,
+   "wait_minutes": 30,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "a shallow tray of water",
+    "a barbecue, charcoal and lighting kit",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a pastry brush",
+    "tongs"
+   ],
    "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
    "course": "starter",
    "ingredients": [
     {
      "ref": "halloumi",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, cut into 2.5 cm cubes"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm squares"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges, layers separated"
     },
     {
      "ref": "olive-oil",
@@ -103,25 +174,78 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:halloumi}}, {{ing:pepper-bell}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak the wooden skewers in the tray of water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them flat so they are covered. Metal skewers need no soaking.",
+     "look_for": "Wood darker and heavy with water, so it chars rather than burns."
     },
     {
-     "instruction": "Thread onto skewers."
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. The coals need about 20 minutes to be ready.",
+     "note": "On a gas barbecue, heat it on high with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Brush with {{ing:olive-oil}}. Sprinkle with {{ing:dried-oregano}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:halloumi}} dry. Cut into 2.5 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pieces this size hold on the skewer and soften without falling apart."
     },
     {
-     "instruction": "Grill over hot coals 8 minutes, turning, until charred.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 3 cm squares. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} into 8 wedges. Separate into pieces two layers thick. About 3 minutes.",
+     "about_min": 3,
+     "how": "Peel it, halve through the root, then cut each half into 4 wedges.",
+     "look_for": "Curved pieces about the same size as the pepper."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The skewers",
+     "instruction": "Thread the halloumi, pepper and onion onto the skewers in turn. About 6 minutes.",
+     "about_min": 6,
+     "how": "Push the halloumi on gently through its middle so it does not split. Leave a little gap between pieces so the heat gets round."
+    },
+    {
+     "step_group": "The skewers",
+     "instruction": "Brush with {{ing:olive-oil}}. Sprinkle with {{ing:dried-oregano}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Brush all sides. Oil stops the halloumi sticking to the grill."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for only 2–3 seconds: that is hot."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill over the hot coals for 8 minutes, turning every 2 minutes.",
+     "duration_min": 8,
+     "how": "Leave each side alone until it lets go of the grill; forced too soon, the halloumi tears.",
+     "look_for": "Dark char stripes on the halloumi, pepper and onion softened and blackened at the edges. Halloumi collapsing means too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "note": "Halloumi turns squeaky and firm as it cools, so eat it hot."
     }
    ]
   },
