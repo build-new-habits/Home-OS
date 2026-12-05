@@ -261,6 +261,20 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 30,
+   "equipment": [
+    "a barbecue, charcoal and lighting kit",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a measuring jug and a small bowl",
+    "a large mixing bowl and a wooden spoon",
+    "a rolling pin and two sheets of baking paper",
+    "tongs",
+    "a pastry brush",
+    "a clean tea towel"
+   ],
    "course": "starter",
    "ingredients": [
     {
@@ -281,12 +295,14 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "salt",
@@ -296,21 +312,81 @@
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:flour-self-raising}}, {{ing:baking-powder}} and {{ing:salt}}. Add 2 tbsp of {{ing:olive-oil}} and 180 ml warm water."
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on high with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Knead 2 minutes to a soft dough. Split into 6.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Mix 2 tbsp of {{ing:olive-oil}} with 180 ml warm water in the jug. About 2 minutes.",
+     "about_min": 2,
+     "how": "Warm water means comfortable to dip a finger in, not hot."
     },
     {
-     "instruction": "Roll each thin."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Finely chop {{ing:fresh-parsley}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Grill over hot coals 2 minutes each side, until puffed and charred.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Stir the garlic, parsley and the rest of the oil together in the small bowl. About 1 minute.",
+     "about_min": 1,
+     "how": "It sits while you make the dough, and the garlic flavours the oil."
     },
     {
-     "instruction": "Crush {{ing:garlic-clove}} into the rest of the oil with chopped {{ing:fresh-parsley}}. Brush over."
+     "step_group": "The dough",
+     "instruction": "In the large bowl, mix {{ing:flour-self-raising}}, {{ing:baking-powder}} and {{ing:salt}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Pour in the oil and water. Stir to a soft, rough dough. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir with the wooden spoon until no dry flour is left, then bring it together with your hand.",
+     "look_for": "A soft, slightly sticky ball. Dry and crumbly: add a tablespoon more warm water."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Knead the dough on a clean worktop for 2 minutes, until smooth.",
+     "duration_min": 2,
+     "how": "Push it away with the heel of your hand, fold it back, turn it and repeat. If it sticks, rub your hands with a drop of the garlic oil.",
+     "look_for": "Smooth and soft, springing back slowly when pressed. It does not need long: this dough has no yeast.",
+     "technique": "knead"
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Cut the dough into 6. Roll each between baking paper to about 3 mm thick. About 8 minutes.",
+     "about_min": 8,
+     "how": "Rolling between two sheets of baking paper stops it sticking without extra flour. Stack them on the tea towel as you go.",
+     "look_for": "Rounds about 18 cm across, thin enough to see the paper's shadow through the edges."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for only 2–3 seconds: that is hot."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the flatbreads in batches over hot coals for 2 minutes, until puffed underneath.",
+     "duration_min": 2,
+     "how": "Peel off the paper and lay them flat on the grill with a little space between. Leave them alone until they lift off.",
+     "look_for": "Bubbles puffing up on top, dark char stripes underneath. Black all over means too hot: move them to the cooler side."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn with tongs. Grill for 2 minutes more, until cooked through.",
+     "duration_min": 2,
+     "look_for": "Charred in patches on both sides. Torn open, no damp, doughy layer in the middle."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Brush each batch with the garlic oil as it comes off. About 2 minutes.",
+     "about_min": 2,
+     "how": "Brush while hot so the oil soaks in. Wrap them in the tea towel to stay soft while the rest cook."
     }
    ]
   },
@@ -326,13 +402,27 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 65,
+   "equipment": [
+    "a barbecue, charcoal and lighting kit",
+    "long tongs",
+    "a fork",
+    "a sharp knife and chopping board",
+    "a lemon squeezer and a garlic crusher",
+    "a sieve set over a bowl",
+    "a mixing bowl and a large spoon",
+    "a serving bowl"
+   ],
    "method_note": "The charred skin is where the smoke comes from.",
    "course": "starter",
    "ingredients": [
     {
      "ref": "aubergine",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "whole, pricked a few times"
     },
     {
      "ref": "tahini",
@@ -342,12 +432,14 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "olive-oil",
@@ -367,21 +459,73 @@
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:aubergine}} whole on hot coals. Turn every few minutes for 20 minutes, until black and collapsed.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on high with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Cool. Scoop out the soft flesh. Throw away the skin."
+     "step_group": "Get ready",
+     "instruction": "Prick {{ing:aubergine}} 3 or 4 times each with the fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Steam builds up inside as they cook; the holes stop them bursting."
     },
     {
-     "instruction": "Mash with {{ing:tahini}}, the juice of {{ing:lemon}} and crushed {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Crush {{ing:garlic-clove}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Spoon into a bowl. Drizzle with {{ing:olive-oil}}. Scatter {{ing:pomegranate-seeds}}."
+     "step_group": "Char",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for only 2–3 seconds: that is hot."
     },
     {
-     "instruction": "Grill {{ing:pitta-bread}} 1 minute a side. Serve for dipping.",
-     "duration_min": 1
+     "step_group": "Char",
+     "instruction": "Lay the aubergines on the hot coals. Turn every 5 minutes for 20 minutes, until collapsed.",
+     "duration_min": 20,
+     "how": "Put them right on the embers, or on the grill bars right above. Turn with the long tongs.",
+     "look_for": "Skin black and papery all over, aubergine slumped flat and very soft when squeezed. Any firm patches need a few minutes more."
+    },
+    {
+     "step_group": "Char",
+     "instruction": "Leave the aubergines on the sieve to cool for 15 minutes.",
+     "duration_min": 15,
+     "how": "Sit them on the sieve over the bowl. Bitter brown juice drips out: throw it away.",
+     "look_for": "Cool enough to handle comfortably."
+    },
+    {
+     "step_group": "The dip",
+     "instruction": "Split them open. Scoop the soft flesh into the mixing bowl. Throw away the skin. About 4 minutes.",
+     "about_min": 4,
+     "how": "A few black flecks in the flesh are good: that is where the smoke is."
+    },
+    {
+     "step_group": "The dip",
+     "instruction": "Mash with {{ing:tahini}}, the lemon juice, the garlic and a pinch of salt. About 3 minutes.",
+     "about_min": 3,
+     "how": "Mash with the fork, then beat with the spoon for a minute.",
+     "look_for": "Creamy with some soft strands left. Taste: add more salt or lemon if it tastes flat."
+    },
+    {
+     "step_group": "The dip",
+     "instruction": "Spoon into the serving bowl. Drizzle with {{ing:olive-oil}}. Scatter {{ing:pomegranate-seeds}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Grill {{ing:pitta-bread}} over the coals for 1 minute a side, until warm.",
+     "duration_min": 2,
+     "how": "The coals will be cooler by now, which suits bread.",
+     "look_for": "Slightly puffed with char stripes. Hard and crisp all through means too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut the pitta into strips. Serve with the dip. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -396,12 +540,28 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 25,
+   "wait_minutes": 30,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "a shallow tray of water",
+    "a barbecue, charcoal and lighting kit",
+    "a mixing bowl",
+    "a fine grater and a garlic crusher",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "tongs",
+    "a serving plate"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "king-prawns-raw",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -411,7 +571,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "chilli-flakes",
@@ -421,31 +582,86 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then cut into wedges"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:olive-oil}}, crushed {{ing:garlic-clove}}, {{ing:chilli-flakes}} and the zest of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Soak the wooden skewers in the tray of water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them flat so they are covered. Metal skewers need no soaking.",
+     "look_for": "Wood darker and heavy with water, so it chars rather than burns."
     },
     {
-     "instruction": "Toss {{ing:king-prawns-raw}} in it. Leave 15 minutes.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on high with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Thread onto skewers."
+     "step_group": "Get ready",
+     "instruction": "Finely grate the zest of {{ing:lemon}} into the bowl. Cut the lemon into wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Grate only the yellow skin; the white underneath is bitter."
     },
     {
-     "instruction": "Grill over hot coals 2 minutes each side, until pink.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}} into the bowl. Chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Squeeze over the lemon. Scatter {{ing:fresh-parsley}}."
+     "step_group": "Marinate",
+     "instruction": "Stir {{ing:olive-oil}} and {{ing:chilli-flakes}} into the zest and garlic. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Marinate",
+     "instruction": "Pat {{ing:king-prawns-raw}} dry. Toss in the bowl. Chill for 15 minutes.",
+     "duration_min": 15,
+     "how": "Dry prawns hold the oil. Keep them in the fridge, covered, while the coals heat.",
+     "look_for": "Every prawn glossy and flecked with chilli and zest.",
+     "note": "Wash your hands after handling raw prawns."
+    },
+    {
+     "step_group": "The skewers",
+     "instruction": "Thread the prawns onto the skewers through the top and the tail. About 5 minutes.",
+     "about_min": 5,
+     "how": "Pushing through both ends makes a C shape that lies flat on the grill and does not spin."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for only 2–3 seconds: that is hot."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill over hot coals for 2 minutes, until pink underneath.",
+     "duration_min": 2,
+     "how": "Leave them still so they colour and let go of the grill.",
+     "look_for": "The underside turned pink with a few char marks, the top still grey."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn. Grill for 2 minutes more, until pink all through.",
+     "duration_min": 2,
+     "how": "Take them off as soon as they are done; they keep cooking on the plate.",
+     "look_for": "Pink and white all through and firm, curled into a loose C. Grey in the middle needs a minute more; a tight O means overcooked and rubbery."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon wedges over. Scatter the parsley. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -460,12 +676,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 25,
+   "equipment": [
+    "a barbecue, charcoal and lighting kit",
+    "a grill brush",
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a wide fish slice",
+    "a serving plate"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "mackerel-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin slashed 3 times"
     },
     {
      "ref": "olive-oil",
@@ -475,12 +703,14 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "salt",
@@ -490,18 +720,54 @@
    ],
    "steps": [
     {
-     "instruction": "Slash the skin of {{ing:mackerel-fillet}} 3 times. Rub with {{ing:olive-oil}} and {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on high with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Grill skin side down over hot coals 3 minutes, until crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:mackerel-fillet}} dry. Slash the skin 3 times. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use the tip of the knife and cut through the skin only, not deep into the flesh. It stops the fillets curling on the grill."
     },
     {
-     "instruction": "Turn. Cook 1 minute more.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Rub the fillets with {{ing:olive-oil}} and {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rub most of it into the skin side. Oiled, salted skin crisps and does not stick."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}. Scatter chopped {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. Chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Brush the grill clean while it heats. A clean, hot grill is what stops fish sticking.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for only 2–3 seconds: that is hot."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill skin side down over hot coals for 3 minutes, until the skin is crisp.",
+     "duration_min": 3,
+     "how": "Lay them down and do not move them. The skin lets go of the grill on its own when it is ready.",
+     "look_for": "Skin blistered and crisp, flesh turning white two-thirds of the way up the sides. Stuck fast means it needs a little longer."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn with the fish slice. Grill for 1 minute more, until cooked through.",
+     "duration_min": 1,
+     "look_for": "Opaque all through and flakes apart when pressed gently. Still glassy in the thickest part: 30 seconds more.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over. Scatter the parsley. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -516,22 +782,38 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 30,
+   "wait_minutes": 30,
+   "equipment": [
+    "12 wooden or metal skewers",
+    "a shallow tray of water",
+    "a barbecue, charcoal and lighting kit",
+    "a sharp knife and chopping board",
+    "a pastry brush",
+    "tongs",
+    "a serving plate"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "chorizo",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 2 cm chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm squares"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges, layers separated"
     },
     {
      "ref": "olive-oil",
@@ -541,25 +823,78 @@
     {
      "ref": "fresh-parsley",
      "quantity": 5,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:chorizo}} into chunks. Cut {{ing:pepper-bell}} and {{ing:red-onion}} into squares."
+     "step_group": "Get ready",
+     "instruction": "Soak the wooden skewers in the tray of water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them flat so they are covered. Metal skewers need no soaking.",
+     "look_for": "Wood darker and heavy with water, so it chars rather than burns."
     },
     {
-     "instruction": "Thread onto skewers."
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on medium with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Brush with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chorizo}} into 2 cm chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Peel off any papery skin first if it has one."
     },
     {
-     "instruction": "Grill 8 minutes, turning, until the chorizo sizzles.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 3 cm squares. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Scatter {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} into 8 wedges. Separate into pieces two layers thick. About 3 minutes.",
+     "about_min": 3,
+     "how": "Peel it, halve through the root, then cut each half into 4 wedges.",
+     "look_for": "Curved pieces about the same size as the pepper."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-parsley}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The skewers",
+     "instruction": "Thread the chorizo, pepper and onion onto the skewers in turn. About 6 minutes.",
+     "about_min": 6,
+     "how": "Leave a little gap between pieces so the heat gets round them."
+    },
+    {
+     "step_group": "The skewers",
+     "instruction": "Brush the vegetables with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "The chorizo has plenty of its own oil."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for 5 seconds: that is medium."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill over medium coals for 8 minutes, turning every 2 minutes.",
+     "duration_min": 8,
+     "how": "Chorizo fat drips and flares. If the flames jump, move the skewers to the cooler side for a moment.",
+     "look_for": "Chorizo sizzling with crisp edges and hot all through, pepper and onion soft and charred at the tips. Blackened chorizo means too hot."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the parsley over. Serve hot. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -575,32 +910,49 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 40,
+   "equipment": [
+    "a barbecue, charcoal and lighting kit",
+    "tongs",
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a lemon squeezer",
+    "a large mixing bowl",
+    "a serving bowl"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "corn-on-the-cob",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "husks and silky threads removed"
     },
     {
      "ref": "black-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "tortilla-chips",
@@ -610,20 +962,76 @@
    ],
    "steps": [
     {
-     "instruction": "Grill {{ing:corn-on-the-cob}} 10 minutes, turning, until charred.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on medium-high with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Cut the kernels off the cobs."
+     "step_group": "Get ready",
+     "instruction": "Pull the husks and silky threads off {{ing:corn-on-the-cob}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Mix with drained {{ing:black-beans-tinned}}, chopped {{ing:red-onion}} and the juice of {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:black-beans-tinned}} in the sieve. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Stir in {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:red-onion}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Pieces about the size of a pea.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Serve with {{ing:tortilla-chips}}."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}} over the onion in the mixing bowl. About 2 minutes.",
+     "about_min": 2,
+     "how": "Sitting in the juice while the corn cooks takes the harsh edge off the onion."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-coriander}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for about 4 seconds: that is medium-hot."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the corn over medium-hot coals for 10 minutes, turning every 2 minutes.",
+     "duration_min": 10,
+     "how": "Turn with tongs so every side gets a turn over the heat.",
+     "look_for": "Kernels bright yellow and juicy, with dark brown patches all round. Popping and blackening fast means too hot."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the corn to cool for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Cool enough to hold by one end."
+    },
+    {
+     "step_group": "The salsa",
+     "instruction": "Cut the kernels off the cobs. About 3 minutes.",
+     "about_min": 3,
+     "how": "Stand each cob upright in the mixing bowl and run the knife down from top to bottom, close to the core."
+    },
+    {
+     "step_group": "The salsa",
+     "instruction": "Stir in the beans, the coriander and a pinch of salt. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Taste: add more salt if the lime tastes too sharp."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into the serving bowl. Serve with {{ing:tortilla-chips}}. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -635,13 +1043,28 @@
    "default_slot": "dinner",
    "default_serves": 8,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 395,
+   "equipment": [
+    "a small bowl",
+    "kitchen paper",
+    "a deep roasting tin",
+    "foil",
+    "two forks",
+    "a large bowl",
+    "a large spoon",
+    "a bread knife",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "Cook it the day before. It reheats on the barbecue in a foil parcel.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-shoulder",
      "quantity": 2000,
-     "unit": "g"
+     "unit": "g",
+     "prep": "patted dry"
     },
     {
      "ref": "smoked-paprika",
@@ -656,7 +1079,8 @@
     {
      "ref": "garlic-powder",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "mixed into the rub"
     },
     {
      "ref": "salt",
@@ -676,28 +1100,80 @@
     {
      "ref": "burger-bun",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "split"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C. Mix {{ing:smoked-paprika}}, {{ing:sugar-soft-brown}}, {{ing:garlic-powder}} and {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Rub all over {{ing:pork-shoulder}}. Sit in a roasting tin. Pour in {{ing:cider-dry}}."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:smoked-paprika}}, {{ing:sugar-soft-brown}}, {{ing:garlic-powder}} and {{ing:salt}} in the small bowl. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rub out any lumps of sugar with your fingers so it spreads evenly."
     },
     {
-     "instruction": "Cover tightly with foil. Cook 6 hours, until it falls apart.",
-     "duration_min": 360
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:pork-shoulder}} dry. Rub the spice mix all over it. About 4 minutes.",
+     "about_min": 4,
+     "how": "Press it into every side, into any cuts and under any loose flaps.",
+     "note": "Wash your hands after handling raw pork."
     },
     {
-     "instruction": "Shred with two forks. Throw away the fat."
+     "step_group": "Roast",
+     "instruction": "Sit the pork in the roasting tin. Pour {{ing:cider-dry}} around it. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour it around, not over, so the rub stays on the meat."
     },
     {
-     "instruction": "Stir through {{ing:bbq-sauce}} and some of the juices."
+     "step_group": "Roast",
+     "instruction": "Cover the tin tightly with foil. About 2 minutes.",
+     "about_min": 2,
+     "how": "Crimp it round the edges so no steam escapes. The steam keeps the meat moist through the long cook."
     },
     {
-     "instruction": "Pile into {{ing:burger-bun}}."
+     "step_group": "Roast",
+     "instruction": "Cook in the oven at 150C for 6 hours, until it falls apart.",
+     "duration_min": 360,
+     "how": "Leave it alone for the first 5 hours. Then lift a corner of foil and check.",
+     "look_for": "A fork twists into the meat with no push, and strands pull away. Still firm: 30 minutes more. Tin dry: add a splash of water."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Rest the pork, still covered, for 15 minutes.",
+     "duration_min": 15,
+     "how": "Take the tin out and leave the foil on.",
+     "look_for": "Cool enough to pull with forks; the juices settle back into the meat.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "Pull",
+     "instruction": "Lift the pork into the large bowl. Shred with two forks. Throw away the fat. About 10 minutes.",
+     "about_min": 10,
+     "how": "Hold it with one fork and pull along the grain with the other. Lift out any bone, skin and soft white fat.",
+     "look_for": "Long, juicy strands with no chewy lumps."
+    },
+    {
+     "step_group": "Pull",
+     "instruction": "Spoon the fat off the juices in the tin. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tilt the tin; the fat floats to the low corner where a spoon can reach it."
+    },
+    {
+     "step_group": "Pull",
+     "instruction": "Stir {{ing:bbq-sauce}} and about 100 ml of the tin juices through the pork. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Moist and glossy, not swimming. Dry in places: add more juice a spoonful at a time."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Split {{ing:burger-bun}}. Pile in the pork. About 4 minutes.",
+     "about_min": 4,
+     "note": "Made ahead: cool, chill overnight, then reheat in a sealed foil parcel on the barbecue for 20 minutes, until piping hot."
     }
    ]
   },
@@ -712,13 +1188,27 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 170,
+   "equipment": [
+    "a small bowl",
+    "kitchen paper",
+    "a roasting tin",
+    "foil",
+    "a barbecue, charcoal and lighting kit",
+    "a second small bowl and a pastry brush",
+    "tongs",
+    "a chopping board and a large sharp knife"
+   ],
    "method_note": "900 g of meat is a rack of about 1.5 kg on the bone.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-ribs",
      "quantity": 900,
-     "unit": "g"
+     "unit": "g",
+     "prep": "patted dry"
     },
     {
      "ref": "smoked-paprika",
@@ -733,7 +1223,8 @@
     {
      "ref": "garlic-powder",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "mixed into the rub"
     },
     {
      "ref": "bbq-sauce",
@@ -748,26 +1239,74 @@
     {
      "ref": "apple-juice",
      "quantity": 150,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "poured around the ribs"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C. Rub {{ing:pork-ribs}} with {{ing:smoked-paprika}}, {{ing:sugar-soft-brown}} and {{ing:garlic-powder}}."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Wrap in foil with {{ing:apple-juice}}. Cook 2 hours 30 minutes, until tender.",
-     "duration_min": 120
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:smoked-paprika}}, {{ing:sugar-soft-brown}} and {{ing:garlic-powder}} in the small bowl. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Mix {{ing:bbq-sauce}} and {{ing:honey}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:pork-ribs}} dry. Rub the spice mix all over. About 3 minutes.",
+     "about_min": 3,
+     "how": "If there is a thin, shiny skin on the bone side, grip a corner with kitchen paper and peel it off. The rub gets in better.",
+     "note": "Wash your hands after handling raw pork."
     },
     {
-     "instruction": "Unwrap the ribs. Brush with the glaze."
+     "step_group": "Oven",
+     "instruction": "Lay the ribs on a large sheet of foil in the tin. Pour {{ing:apple-juice}} around. Seal. About 3 minutes.",
+     "about_min": 3,
+     "how": "Fold up the sides before pouring so the juice stays in. Fold the edges over twice to seal."
     },
     {
-     "instruction": "Finish over medium coals 10 minutes, turning and brushing, until sticky and charred.",
-     "duration_min": 10
+     "step_group": "Oven",
+     "instruction": "Cook at 150C for 2 hours 30 minutes, until tender.",
+     "duration_min": 150,
+     "how": "Leave the parcel sealed the whole time.",
+     "look_for": "Meat shrunk back from the bone ends and a knife slides in with no push. Still tough: reseal and give it 20 minutes more."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "With 30 minutes to go, light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Spread it out once the coals turn grey, keeping one cooler side.",
+     "note": "On a gas barbecue, heat it on medium with the lid down for 10 minutes instead.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Mix {{ing:bbq-sauce}} and {{ing:honey}} in the second small bowl. About 1 minute.",
+     "about_min": 1,
+     "while_waiting": true
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Unwrap the ribs. About 2 minutes.",
+     "about_min": 2,
+     "how": "Open the far side first so the steam goes away from you."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Brush with the glaze. Grill over medium coals for 10 minutes, turning and brushing, until sticky.",
+     "duration_min": 10,
+     "how": "Turn every 2 minutes and brush on another thin coat each time.",
+     "look_for": "Glossy, sticky and charred at the edges. Black and bitter means too hot: move them to the cooler side.",
+     "note": "The coals are medium when you can hold your hand 10 cm above the grill for 5 seconds."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest the ribs for 5 minutes. Cut between the bones.",
+     "duration_min": 5,
+     "look_for": "The glaze sets slightly tacky. Cut with the bone side up so you can see where to cut."
     }
    ]
   },
@@ -782,23 +1321,41 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 60,
+   "wait_minutes": 60,
+   "equipment": [
+    "strong kitchen scissors",
+    "a chopping board for raw chicken",
+    "a sharp knife and a second chopping board",
+    "a lemon squeezer",
+    "a blender, or a stick blender and jug",
+    "a large dish and cling film",
+    "a barbecue with a lid, charcoal and lighting kit",
+    "two pairs of tongs (one for raw chicken)",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "Indoors: roast at 200C for 45 minutes.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-whole",
      "quantity": 1500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "spatchcocked (backbone out, pressed flat)"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "stalks removed, roughly chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled"
     },
     {
      "ref": "smoked-paprika",
@@ -808,7 +1365,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "olive-oil",
@@ -823,26 +1381,73 @@
    ],
    "steps": [
     {
-     "instruction": "Turn {{ing:chicken-whole}} breast down. Cut out the backbone with scissors. Press flat."
+     "step_group": "Get ready",
+     "instruction": "Turn {{ing:chicken-whole}} breast down. Cut out the backbone with the scissors. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut along both sides of the backbone from tail to neck. Freeze the bone for stock if you like.",
+     "note": "Use the raw-chicken board. Wash your hands, scissors and board afterwards."
     },
     {
-     "instruction": "Blend {{ing:chilli-fresh}}, {{ing:garlic-clove}}, {{ing:smoked-paprika}}, the juice of {{ing:lemon}}, {{ing:olive-oil}} and {{ing:dried-oregano}}."
+     "step_group": "Get ready",
+     "instruction": "Turn it over. Press down hard on the breastbone to flatten it. About 1 minute.",
+     "about_min": 1,
+     "look_for": "The chicken lies flat, legs out to the sides, roughly the same thickness all over so it cooks evenly."
     },
     {
-     "instruction": "Rub all over the chicken. Leave 1 hour.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:chilli-fresh}}. Peel {{ing:garlic-clove}}. Juice {{ing:lemon}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Leave the chilli seeds in for heat, or scrape them out for a milder sauce."
     },
     {
-     "instruction": "Grill skin side up over medium coals with the lid on 25 minutes.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Blend the chilli, garlic, lemon juice, {{ing:smoked-paprika}}, {{ing:olive-oil}} and {{ing:dried-oregano}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A smooth, loose, orange-red paste."
     },
     {
-     "instruction": "Turn. Cook 20 minutes more, until the juices run clear.",
-     "duration_min": 20
+     "step_group": "Marinate",
+     "instruction": "Rub the paste all over the chicken. Cover and chill for 1 hour.",
+     "duration_min": 60,
+     "how": "Lay it in the dish. Push some paste under the breast skin with your fingers. Gloves help: chilli stings.",
+     "look_for": "Coated all over, top and bottom."
     },
     {
-     "instruction": "Rest 10 minutes before cutting.",
-     "duration_min": 10
+     "step_group": "Marinate",
+     "instruction": "With 30 minutes to go, light the barbecue with the coals on one side only. About 5 minutes.",
+     "about_min": 5,
+     "how": "The chicken cooks on the empty side, away from direct flame, with the lid on. Like an oven.",
+     "note": "On a gas barbecue, heat one side on medium and leave the other side off.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill skin side up on the cooler side, lid on, for 25 minutes.",
+     "duration_min": 25,
+     "how": "Medium heat, lid down, vents half open. Use the raw-chicken tongs to put it on.",
+     "look_for": "Underside browned and the paste darkening. Flare-ups or burning: move it further from the coals."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn. Grill for 20 minutes more, lid on, until the juices run clear.",
+     "duration_min": 20,
+     "how": "Switch to the clean tongs. Skin side down now, still on the cooler side.",
+     "look_for": "Skin crisp and browned. Thermometer in the thickest part of the thigh, not touching bone: 75C. Pink juices: 5 minutes more and check again.",
+     "note": "Indoors: roast at 200C for 45 minutes, to the same 75C.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest the chicken on a clean board for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Juices settle back in, so they stay in the meat when you cut.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut into pieces: legs, thighs and breasts. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut down through the middle of the breastbone, then cut each leg away from its breast."
     }
    ]
   },
@@ -856,12 +1461,27 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 395,
+   "equipment": [
+    "a small bowl",
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a kettle and a measuring jug",
+    "a deep roasting tin",
+    "foil",
+    "a barbecue, charcoal and lighting kit",
+    "a tray, two fish slices and a pastry brush",
+    "a carving board and a long sharp knife"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "beef-brisket",
      "quantity": 1800,
-     "unit": "g"
+     "unit": "g",
+     "prep": "patted dry"
     },
     {
      "ref": "smoked-paprika",
@@ -886,12 +1506,14 @@
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thickly sliced"
     },
     {
      "ref": "stock-cube",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "dissolved in 300 ml boiling water"
     },
     {
      "ref": "bbq-sauce",
@@ -901,24 +1523,90 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 140C. Mix {{ing:smoked-paprika}}, {{ing:sugar-muscovado}}, {{ing:black-pepper-ground}} and {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 140C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Rub over {{ing:beef-brisket}}."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:smoked-paprika}}, {{ing:sugar-muscovado}}, {{ing:black-pepper-ground}} and {{ing:salt}} in the small bowl. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rub out the lumps of sugar with your fingers so it spreads evenly."
     },
     {
-     "instruction": "Slice {{ing:onion-large}}. Put in a tin. Sit the beef on top. Add {{ing:stock-cube}} in 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:beef-brisket}} dry. Rub the spice mix all over it. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Cover with foil. Cook 6 hours, until it pulls apart.",
-     "duration_min": 360
+     "step_group": "Get ready",
+     "instruction": "Thickly slice {{ing:onion-large}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Rings about 1 cm thick. They become the bed the beef sits on."
     },
     {
-     "instruction": "Brush with {{ing:bbq-sauce}}. Char over hot coals 5 minutes a side.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Dissolve {{ing:stock-cube}} in 300 ml boiling water in the jug. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Slice across the grain."
+     "step_group": "Roast",
+     "instruction": "Spread the onion in the tin. Sit the beef on top, fat up. Pour the stock around. About 2 minutes.",
+     "about_min": 2,
+     "how": "Fat side up so it melts down through the meat as it cooks."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Cover the tin tightly with foil. About 1 minute.",
+     "about_min": 1,
+     "how": "Crimp it round the edges so no steam escapes."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Cook in the oven at 140C for 6 hours, until it pulls apart.",
+     "duration_min": 360,
+     "how": "Leave it alone for the first 5 hours, then lift a corner of foil and check.",
+     "look_for": "Very dark outside; a fork twists in with no push. Still firm: 30 minutes more. Tin dry: add a splash of water."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "With 30 minutes to go, light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. You want hot coals: hand 10 cm above for only 2–3 seconds.",
+     "note": "On a gas barbecue, heat it on high with the lid down for 10 minutes instead.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Lift the beef onto the tray. Brush with {{ing:bbq-sauce}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use both fish slices: it is very tender and breaks apart. Keep the tin with its onions and juices."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Char over hot coals for 5 minutes, until dark and sticky underneath.",
+     "duration_min": 5,
+     "how": "Lay it on gently and leave it still so it does not tear.",
+     "look_for": "Dark, sticky crust with crisp edges. Black and smelling bitter means too long or too hot."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn carefully. Char for 5 minutes more.",
+     "duration_min": 5,
+     "look_for": "Both sides crusted and glossy."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest the beef on the board for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The crust firms a little and the juices settle back in.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Slice across the grain, about 1 cm thick. Spoon the onions and juices over. About 5 minutes.",
+     "about_min": 5,
+     "how": "Look for the lines running through the meat and cut across them, not along. Across the grain is what makes each slice tender."
     }
    ]
   },
@@ -932,6 +1620,18 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a barbecue with a lid, charcoal and lighting kit",
+    "foil, cut into four 30 cm squares",
+    "a sharp knife and chopping board",
+    "a lemon squeezer and a garlic crusher",
+    "a small bowl and a spoon",
+    "tongs",
+    "4 plates"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -942,17 +1642,20 @@
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "soy-sauce",
@@ -967,25 +1670,77 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Lay each of {{ing:salmon-fillet}} on a square of foil."
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on medium with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Mix the juice of {{ing:lime}}, chopped {{ing:chilli-fresh}}, crushed {{ing:garlic-clove}}, {{ing:soy-sauce}} and {{ing:honey}}."
+     "step_group": "Get ready",
+     "instruction": "Tear off four 30 cm squares of foil. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Spoon over the fish. Fold the foil into loose parcels."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}} into the small bowl. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook on the barbecue 12 minutes, until the fish flakes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:chilli-fresh}}. Crush {{ing:garlic-clove}}. Add both to the bowl. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrape out the seeds for a milder sauce. Wash your hands after chopping chilli."
     },
     {
-     "instruction": "Open carefully. Scatter {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The parcels",
+     "instruction": "Stir {{ing:soy-sauce}} and {{ing:honey}} into the lime mix. About 1 minute.",
+     "about_min": 1,
+     "look_for": "The honey fully mixed in, no thick blob at the bottom."
+    },
+    {
+     "step_group": "The parcels",
+     "instruction": "Lay each {{ing:salmon-fillet}} skin side down on a foil square. Spoon the sauce over. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The parcels",
+     "instruction": "Fold the foil into loose, sealed parcels. About 3 minutes.",
+     "about_min": 3,
+     "how": "Bring two sides up over the fish, fold the edges over twice, then fold in the ends. Leave space above the fish for steam.",
+     "look_for": "Tight seams, no gaps. A leak lets the sauce run out and burn."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for 5 seconds: that is medium."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Cook the parcels over medium coals, lid on, for 12 minutes, until the fish flakes.",
+     "duration_min": 12,
+     "how": "Lift one parcel off with tongs, open a corner away from you and check the thickest fillet.",
+     "look_for": "Parcel puffed and sizzling. Salmon pale pink and opaque all through, flaking when pressed. Dark and glassy in the middle: reseal, 2 minutes more.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Open the parcels carefully. Scatter the coriander. About 2 minutes.",
+     "about_min": 2,
+     "how": "Open the side away from you: the steam is very hot. Serve in the foil so no sauce is lost, or slide onto plates."
     }
    ]
   },
@@ -1000,13 +1755,27 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 30,
+   "equipment": [
+    "a barbecue, charcoal and lighting kit",
+    "a grill brush",
+    "a sharp knife and chopping board",
+    "a lemon squeezer",
+    "a mixing bowl",
+    "kitchen paper and a pastry brush",
+    "tongs",
+    "4 plates"
+   ],
    "method_note": "Tuna dries out fast. Take it off while the middle is still pink.",
    "course": "main",
    "ingredients": [
     {
      "ref": "tuna-steak",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -1016,41 +1785,97 @@
     {
      "ref": "mango",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, diced (1 cm)"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, finely chopped"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Dice {{ing:mango}}. Mix with chopped {{ing:red-onion}}, {{ing:chilli-fresh}}, {{ing:fresh-coriander}} and the juice of {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 25 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on high with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Brush {{ing:tuna-steak}} with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:mango}}. Cut the flesh off the stone into 1 cm dice. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut down either side of the flat stone, then trim the rest off the edges.",
+     "look_for": "Even cubes about the size of a dice."
     },
     {
-     "instruction": "Grill over very hot coals 90 seconds a side, for pink in the middle."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:red-onion}}. About 3 minutes.",
+     "about_min": 3,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Serve with the salsa."
+     "step_group": "Get ready",
+     "instruction": "Deseed and finely chop {{ing:chilli-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Wash your hands after chopping chilli."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. Chop {{ing:fresh-coriander}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "The salsa",
+     "instruction": "Mix the mango, onion, chilli, coriander, lime juice and a pinch of salt in the bowl. About 2 minutes.",
+     "about_min": 2,
+     "how": "Leave it to sit while the coals heat; the flavours blend.",
+     "look_for": "Taste: add more salt or lime until it tastes bright."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 25 minutes in all, until covered in grey ash.",
+     "duration_min": 25,
+     "how": "You want the coals as hot as they get. Brush the grill clean while it heats.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for only 2–3 seconds: that is hot."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Pat {{ing:tuna-steak}} dry. Brush with {{ing:olive-oil}}. Season with salt. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill over very hot coals for 90 seconds a side, 3 minutes in all.",
+     "duration_min": 3,
+     "how": "Lay them down and leave them still, then turn once with tongs.",
+     "look_for": "Dark stripes outside, a thin cooked band at the edges, pink in the middle. Pale grey all through means overcooked and dry.",
+     "note": "Tuna dries out fast. Take it off while the middle is still pink."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the tuna with the salsa spooned over. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1062,12 +1887,28 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 30,
+   "wait_minutes": 30,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "a shallow tray of water",
+    "a barbecue, charcoal and lighting kit",
+    "a large sharp knife and chopping board",
+    "a lemon squeezer",
+    "two mixing bowls",
+    "tongs",
+    "a clean tea towel",
+    "a small serving bowl"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "king-prawns-raw",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "patted dry"
     },
     {
      "ref": "smoked-paprika",
@@ -1082,7 +1923,8 @@
     {
      "ref": "pineapple",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled; a quarter cut into 1 cm slices"
     },
     {
      "ref": "tortilla-wrap",
@@ -1092,12 +1934,14 @@
     {
      "ref": "red-cabbage",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely shredded"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "soured-cream",
@@ -1107,23 +1951,91 @@
    ],
    "steps": [
     {
-     "instruction": "Toss {{ing:king-prawns-raw}} with {{ing:smoked-paprika}} and {{ing:olive-oil}}. Thread onto skewers."
+     "step_group": "Get ready",
+     "instruction": "Soak the wooden skewers in the tray of water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them flat so they are covered. Metal skewers need no soaking.",
+     "look_for": "Wood darker and heavy with water, so it chars rather than burns."
     },
     {
-     "instruction": "Cut a quarter of {{ing:pineapple}} into rings."
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on high with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Grill the pineapple 2 minutes a side and the prawns 2 minutes a side.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:pineapple}}. Cut a quarter into 1 cm slices. Wrap and keep the rest. About 6 minutes.",
+     "about_min": 6,
+     "how": "Slice off the top and base, stand it up and cut the skin off in strips. Cut out any brown eyes.",
+     "look_for": "Slices about 1 cm thick, so they char outside and warm through."
     },
     {
-     "instruction": "Chop the pineapple. Shred {{ing:red-cabbage}}. Toss the cabbage with the juice of {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Finely shred {{ing:red-cabbage}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Thin ribbons, about 2 mm.",
+     "technique": "shred-cabbage"
     },
     {
-     "instruction": "Warm {{ing:tortilla-wrap}} on the grill 20 seconds a side."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}} over the cabbage in a bowl. Toss. About 2 minutes.",
+     "about_min": 2,
+     "how": "It softens a little and turns bright pink while you cook."
     },
     {
-     "instruction": "Fill with prawns, pineapple, cabbage and {{ing:soured-cream}}."
+     "step_group": "Get ready",
+     "instruction": "Spoon {{ing:soured-cream}} into the small bowl. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The prawns",
+     "instruction": "Pat {{ing:king-prawns-raw}} dry. Toss with {{ing:smoked-paprika}} and {{ing:olive-oil}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Wash your hands after handling raw prawns."
+    },
+    {
+     "step_group": "The prawns",
+     "instruction": "Thread the prawns onto the skewers through the top and tail. About 4 minutes.",
+     "about_min": 4,
+     "how": "Through both ends, so each one curls into a C and lies flat."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for only 2–3 seconds: that is hot."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the pineapple and prawns over hot coals for 2 minutes, until marked underneath.",
+     "duration_min": 2,
+     "look_for": "Pineapple with brown stripes, prawns pink underneath."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn both. Grill for 2 minutes more, until the prawns are pink all through.",
+     "duration_min": 2,
+     "look_for": "Prawns pink and white all through and firm. Grey in the middle needs a minute more; tight O shapes mean overcooked."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Warm {{ing:tortilla-wrap}} on the grill, 20 seconds a side. About 3 minutes in batches.",
+     "about_min": 3,
+     "how": "Stack them in the tea towel as they come off to keep them soft and warm.",
+     "look_for": "Soft and bendy with a few toasted spots. Stiff and crackly means too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Chop the pineapple into small pieces. Slide the prawns off the skewers. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fill the tortillas with prawns, pineapple, cabbage and soured cream. About 3 minutes.",
+     "about_min": 3
     }
    ]
   },
@@ -1137,12 +2049,26 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 35,
+   "equipment": [
+    "a barbecue, charcoal and lighting kit",
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small bowl and a pastry brush",
+    "tongs",
+    "a bread knife",
+    "a knife for spreading"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "portobello-mushroom",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "wiped, stalks trimmed level"
     },
     {
      "ref": "olive-oil",
@@ -1152,17 +2078,20 @@
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "halloumi",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, cut into 4 slices"
     },
     {
      "ref": "burger-bun",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "split"
     },
     {
      "ref": "rocket",
@@ -1177,21 +2106,77 @@
    ],
    "steps": [
     {
-     "instruction": "Brush {{ing:portobello-mushroom}} with {{ing:olive-oil}} and crushed {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on medium with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Grill gill side down 4 minutes. Turn. Grill 4 minutes more.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Wipe {{ing:portobello-mushroom}} with damp kitchen paper. Trim the stalks level. About 3 minutes.",
+     "about_min": 3,
+     "how": "Do not wash them: they soak up water and go soggy."
     },
     {
-     "instruction": "Slice {{ing:halloumi}} into 4. Grill 2 minutes a side.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}} into {{ing:olive-oil}} in the small bowl. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Toast {{ing:burger-bun}} on the grill."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:halloumi}} dry. Cut into 4 slices. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut across the block so each slice is about the size of a mushroom."
     },
     {
-     "instruction": "Spread with {{ing:pesto}}. Fill with mushroom, halloumi and {{ing:rocket}}."
+     "step_group": "Get ready",
+     "instruction": "Split {{ing:burger-bun}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for 5 seconds: that is medium."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Brush the mushrooms all over with the garlic oil. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep a little oil back for the halloumi."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill gill side down over medium coals for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Gills browned and the mushrooms starting to soften and shrink."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the mushrooms. Grill for 4 minutes more, until tender.",
+     "duration_min": 4,
+     "look_for": "Soft all the way through when pressed, with dark juices pooling in the cup. Shrivelled and dry means too long."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Brush the halloumi with the last of the oil. Grill beside the mushrooms, 2 minutes a side.",
+     "duration_min": 4,
+     "how": "Put it on when you turn the mushrooms. Leave each side until it lets go of the grill.",
+     "look_for": "Dark char stripes, soft in the middle. Halloumi collapsing means too long.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Toast the buns cut side down for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Golden stripes. They catch fast: watch them."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spread the buns with {{ing:pesto}}. Fill with mushroom, halloumi and {{ing:rocket}}. About 2 minutes.",
+     "about_min": 2
     }
    ],
    "swaps": [
@@ -1211,12 +2196,27 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 30,
+   "wait_minutes": 30,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "a shallow tray of water",
+    "a barbecue, charcoal and lighting kit",
+    "a fine grater and a lemon squeezer",
+    "a large mixing bowl",
+    "a sharp knife and chopping board",
+    "cling film",
+    "tongs"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "paneer",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2.5 cm cubes"
     },
     {
      "ref": "natural-yoghurt",
@@ -1236,22 +2236,26 @@
     {
      "ref": "ginger-fresh",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled, finely grated"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm squares"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges, layers separated"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "naan-bread",
@@ -1261,24 +2265,80 @@
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:natural-yoghurt}}, {{ing:garam-masala}}, {{ing:chilli-powder}}, {{ing:ginger-fresh}} and the juice of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Soak the wooden skewers in the tray of water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them flat so they are covered. Metal skewers need no soaking.",
+     "look_for": "Wood darker and heavy with water, so it chars rather than burns."
     },
     {
-     "instruction": "Cube {{ing:paneer}}. Cut {{ing:pepper-bell}} and {{ing:red-onion}} into squares."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:ginger-fresh}}. Juice {{ing:lemon}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrape the skin off the ginger with a teaspoon, then grate on the fine side."
     },
     {
-     "instruction": "Coat in the yoghurt. Leave 30 minutes.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:natural-yoghurt}}, {{ing:garam-masala}}, {{ing:chilli-powder}}, the ginger and lemon juice in the bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "An even, pale orange paste. Add a pinch of salt."
     },
     {
-     "instruction": "Thread onto skewers."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:paneer}} into 2.5 cm cubes. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Grill over hot coals 10 minutes, turning, until charred.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 3 cm squares. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} on the grill. Serve together."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} into 8 wedges. Separate into pieces two layers thick. About 3 minutes.",
+     "about_min": 3,
+     "how": "Peel it, halve through the root, then cut each half into 4 wedges."
+    },
+    {
+     "step_group": "Marinate",
+     "instruction": "Coat the paneer, pepper and onion in the yoghurt. Cover and chill for 30 minutes.",
+     "duration_min": 30,
+     "how": "Turn gently with your hands so the paneer does not break.",
+     "look_for": "Every piece coated in a thick layer."
+    },
+    {
+     "step_group": "Marinate",
+     "instruction": "While it chills, light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. The coals need about 20 minutes to be ready.",
+     "note": "On a gas barbecue, heat it on high with the lid down for 10 minutes instead.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The skewers",
+     "instruction": "Thread the paneer, pepper and onion onto the skewers in turn. About 6 minutes.",
+     "about_min": 6,
+     "how": "Push the paneer on gently through its middle. Leave small gaps so the heat gets round."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for only 2–3 seconds: that is hot."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill over hot coals for 10 minutes, turning every 2 minutes, until charred.",
+     "duration_min": 10,
+     "how": "Leave each side until it lets go of the grill; the yoghurt sticks if moved too soon.",
+     "look_for": "Charred black at the edges, the paneer golden and hot right through. Black all over means too hot: move to the cooler side."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Warm {{ing:naan-bread}} on the grill for 1 minute a side. Serve together.",
+     "duration_min": 2,
+     "look_for": "Soft, warm and lightly marked. Crisp and hard means too long."
     }
    ]
   },
@@ -1294,12 +2354,28 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 30,
+   "wait_minutes": 45,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "a shallow tray of water",
+    "a clean tea towel and a heavy pan",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a large mixing bowl",
+    "a barbecue, charcoal and lighting kit",
+    "a pastry brush",
+    "tongs"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "tofu-firm",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pressed, cut into 2.5 cm cubes"
     },
     {
      "ref": "soy-sauce",
@@ -1319,17 +2395,20 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "courgette",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2.5 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges, layers separated"
     },
     {
      "ref": "olive-oil",
@@ -1339,21 +2418,86 @@
    ],
    "steps": [
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into cubes."
+     "step_group": "Get ready",
+     "instruction": "Soak the wooden skewers in the tray of water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them flat so they are covered. Metal skewers need no soaking.",
+     "look_for": "Wood darker and heavy with water, so it chars rather than burns."
     },
     {
-     "instruction": "Mix {{ing:soy-sauce}}, {{ing:maple-syrup}}, {{ing:smoked-paprika}} and crushed {{ing:garlic-clove}}. Toss the tofu. Leave 30 minutes.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Wrap {{ing:tofu-firm}} in the tea towel. Press under the heavy pan for 15 minutes.",
+     "duration_min": 15,
+     "how": "Pressing squeezes the water out so the tofu soaks up the marinade and holds on the skewer.",
+     "look_for": "The towel damp and the tofu firmer and slightly flatter."
     },
     {
-     "instruction": "Cut {{ing:courgette}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}} into the bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Thread onto skewers with the tofu. Brush with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Add {{ing:soy-sauce}}, {{ing:maple-syrup}} and {{ing:smoked-paprika}}. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Grill 10 minutes, turning and brushing with the marinade, until charred.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Cut the tofu into 2.5 cm cubes. Toss in the marinade. About 3 minutes.",
+     "about_min": 3,
+     "how": "Turn it gently with a spoon so the cubes keep their corners."
+    },
+    {
+     "step_group": "Marinate",
+     "instruction": "Leave the tofu in the marinade for 30 minutes, turning once.",
+     "duration_min": 30,
+     "look_for": "Cubes darker brown on the outside."
+    },
+    {
+     "step_group": "Marinate",
+     "instruction": "While it sits, light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. The coals need about 20 minutes to be ready.",
+     "note": "On a gas barbecue, heat it on medium-high with the lid down for 10 minutes instead.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Marinate",
+     "instruction": "Cut {{ing:courgette}} into 2.5 cm chunks. About 3 minutes.",
+     "about_min": 3,
+     "while_waiting": true
+    },
+    {
+     "step_group": "Marinate",
+     "instruction": "Cut {{ing:red-onion}} into 8 wedges. Separate into pieces two layers thick. About 3 minutes.",
+     "about_min": 3,
+     "while_waiting": true
+    },
+    {
+     "step_group": "The skewers",
+     "instruction": "Thread the tofu, courgette and onion onto the skewers. Keep the marinade. About 6 minutes.",
+     "about_min": 6,
+     "how": "Push the tofu on gently through its middle so it does not split."
+    },
+    {
+     "step_group": "The skewers",
+     "instruction": "Brush the skewers all over with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Oil stops the tofu sticking to the grill."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for about 4 seconds: that is medium-hot."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill over medium-hot coals for 10 minutes, turning and brushing with the marinade.",
+     "duration_min": 10,
+     "how": "Turn every 2 minutes and brush with the leftover marinade each time.",
+     "look_for": "Tofu crisp and charred at the edges, courgette soft with dark stripes. The maple syrup burns fast: blackening means move them to the cooler side."
     }
    ]
   },
@@ -1370,13 +2514,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a barbecue with a lid, charcoal and lighting kit",
+    "a large sharp knife and chopping board",
+    "a small bowl and a pastry brush",
+    "a jar or bowl for the chimichurri",
+    "a wide fish slice",
+    "a serving plate"
+   ],
    "method_note": "Use the leftover florets in a soup or curry.",
    "course": "main",
    "ingredients": [
     {
      "ref": "cauliflower-head",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves off, each cut into 2 thick slices through the stalk"
     },
     {
      "ref": "olive-oil",
@@ -1391,12 +2547,14 @@
     {
      "ref": "fresh-parsley",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "chilli-flakes",
@@ -1411,23 +2569,67 @@
    ],
    "steps": [
     {
-     "instruction": "Cut each of {{ing:cauliflower-head}} into 2 thick slices through the stalk."
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on medium with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Brush with 2 tbsp of {{ing:olive-oil}}. Sprinkle {{ing:smoked-paprika}}."
+     "step_group": "Get ready",
+     "instruction": "Cut each of {{ing:cauliflower-head}} into 2 slices, 2.5 cm thick, through the stalk. About 5 minutes.",
+     "about_min": 5,
+     "how": "Trim off the leaves, keep the stalk on, stand it upright and cut down through the middle. The stalk holds each slice together.",
+     "look_for": "Two steaks per head that hold together. Keep the loose florets from the sides for another meal."
     },
     {
-     "instruction": "Grill over medium coals 8 minutes a side, until tender and charred.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Pour 2 tbsp of {{ing:olive-oil}} into the small bowl. Keep the rest. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}} and {{ing:garlic-clove}} finely."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}}. Finely chop {{ing:garlic-clove}}. About 6 minutes.",
+     "about_min": 6,
+     "look_for": "Parsley chopped small but still green and fresh, not a wet paste."
     },
     {
-     "instruction": "Mix with {{ing:chilli-flakes}}, {{ing:white-wine-vinegar}} and the rest of the oil."
+     "step_group": "Chimichurri",
+     "instruction": "Mix the parsley, garlic, {{ing:chilli-flakes}}, {{ing:white-wine-vinegar}} and the rest of the oil in the jar. About 2 minutes.",
+     "about_min": 2,
+     "how": "Add a pinch of salt. It improves as it sits while the cauliflower cooks.",
+     "look_for": "Loose and bright green, with the oil coating the herbs."
     },
     {
-     "instruction": "Spoon over the steaks."
+     "step_group": "Grill",
+     "instruction": "Brush the steaks with the 2 tbsp oil. Sprinkle with {{ing:smoked-paprika}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for 5 seconds: that is medium."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill over medium coals, lid on, for 8 minutes, until charred underneath.",
+     "duration_min": 8,
+     "how": "Lid on traps the heat so the thick middle cooks through.",
+     "look_for": "Dark brown char marks underneath. Burning before 8 minutes: move to the cooler side."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn with the fish slice. Grill for 8 minutes more, lid on, until tender.",
+     "duration_min": 8,
+     "how": "Slide the fish slice right under the steak so it stays in one piece.",
+     "look_for": "A knife slides into the thick stalk with no push. Still firm: 3 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift onto the plate. Spoon the chimichurri over. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -1443,6 +2645,21 @@
     "vegan",
     "gluten_free",
     "dairy_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 30,
+   "cook_minutes": 40,
+   "wait_minutes": 30,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "a shallow tray of water",
+    "a barbecue, charcoal and lighting kit",
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a medium saucepan with a lid",
+    "a colander and a sieve",
+    "a large mixing bowl",
+    "tongs"
    ],
    "method_note": "Check the jerk paste label; most are vegan.",
    "course": "main",
@@ -1460,59 +2677,158 @@
     {
      "ref": "sweet-potato",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 2.5 cm cubes"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm squares"
     },
     {
      "ref": "pineapple",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled; half cut into 3 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges, layers separated"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "kidney-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     }
    ],
    "steps": [
     {
-     "instruction": "Dice {{ing:sweet-potato}}. Boil 5 minutes. Drain.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Soak the wooden skewers in the tray of water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them flat so they are covered. Metal skewers need no soaking.",
+     "look_for": "Wood darker and heavy with water, so it chars rather than burns."
     },
     {
-     "instruction": "Mix {{ing:jerk-paste}} and {{ing:olive-oil}}. Toss with the potato, chunks of {{ing:pepper-bell}}, {{ing:red-onion}} and half of {{ing:pineapple}}."
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on medium with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Thread onto skewers."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:sweet-potato}}. Cut into 2.5 cm cubes. About 6 minutes.",
+     "about_min": 6,
+     "look_for": "Even cubes, so they cook at the same speed."
     },
     {
-     "instruction": "Grill 12 minutes, turning, until charred.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 3 cm squares. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}}. Stir in drained {{ing:kidney-beans-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} into 8 wedges. Separate into pieces two layers thick. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Serve with {{ing:lime}} wedges."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:pineapple}}. Cut half into 3 cm chunks. Wrap and keep the rest. About 6 minutes.",
+     "about_min": 6,
+     "how": "Slice off the top and base, cut the skin off in strips, then quarter it and cut away the hard core."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lime}} into wedges. Drain and rinse {{ing:kidney-beans-tinned}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in the sieve until the water runs nearly clear. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The skewers",
+     "instruction": "Boil the sweet potato on a high heat for 5 minutes, until the edges soften.",
+     "duration_min": 5,
+     "how": "Put it in the saucepan, cover with boiling water and boil.",
+     "look_for": "A knife goes in with a little push; still firm in the middle. Falling apart means too long."
+    },
+    {
+     "step_group": "The skewers",
+     "instruction": "Drain in the colander. Leave to steam dry for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Dry and matt on the outside, so the paste sticks."
+    },
+    {
+     "step_group": "The skewers",
+     "instruction": "Mix {{ing:jerk-paste}} and {{ing:olive-oil}} in the bowl. Toss in the potato, pepper, onion and pineapple. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The skewers",
+     "instruction": "Thread onto the skewers, mixing the pieces. About 6 minutes.",
+     "about_min": 6,
+     "how": "Push the sweet potato on gently; it can split."
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Rinse the saucepan. Bring the rice and 600 ml water to the boil on high, about 3 minutes.",
+     "duration_min": 3,
+     "how": "Add a pinch of salt.",
+     "look_for": "Bubbling hard across the whole surface.",
+     "technique": "cook-rice",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Cover. Cook on the lowest heat for 12 minutes. Do not lift the lid.",
+     "duration_min": 12,
+     "look_for": "Small holes on the surface and no water left at the bottom.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Stir in the beans. Cover off the heat for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Beans warmed through, rice tender and fluffy.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for 5 seconds: that is medium."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the skewers over medium coals for 12 minutes, turning every 3 minutes.",
+     "duration_min": 12,
+     "how": "The paste has sugar in it, so watch for burning.",
+     "look_for": "Charred edges, sweet potato soft right through, pineapple caramel brown. Black and bitter: move to the cooler side."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the skewers on the rice with the lime wedges. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -1529,27 +2845,41 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 40,
+   "equipment": [
+    "a barbecue, charcoal and lighting kit",
+    "tongs",
+    "a sharp knife and chopping board",
+    "a lemon squeezer",
+    "a large serving bowl"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "corn-on-the-cob",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "husks and silky threads removed"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "olive-oil",
@@ -1559,22 +2889,73 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Grill {{ing:corn-on-the-cob}} 10 minutes, turning, until charred.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on medium-high with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Cut off the kernels."
+     "step_group": "Get ready",
+     "instruction": "Pull the husks and silky threads off {{ing:corn-on-the-cob}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Halve {{ing:cherry-tomato}}. Slice {{ing:spring-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Toss with the juice of {{ing:lime}}, {{ing:olive-oil}} and {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. Chop {{ing:fresh-coriander}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for about 4 seconds: that is medium-hot."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the corn over medium-hot coals for 10 minutes, turning every 2 minutes.",
+     "duration_min": 10,
+     "look_for": "Bright yellow, juicy kernels with dark brown patches all round. Popping and blackening fast means too hot."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the corn to cool for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Cool enough to hold by one end."
+    },
+    {
+     "step_group": "The salad",
+     "instruction": "Cut the kernels off the cobs into the serving bowl. About 3 minutes.",
+     "about_min": 3,
+     "how": "Stand each cob upright in the bowl and run the knife down close to the core."
+    },
+    {
+     "step_group": "The salad",
+     "instruction": "Add the tomatoes, spring onion, lime juice, {{ing:olive-oil}} and a pinch of salt. Toss. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Taste: add more salt if the lime tastes too sharp."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the coriander over. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1590,22 +2971,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "wait_minutes": 10,
+   "equipment": [
+    "a large sharp knife and chopping board",
+    "a box grater",
+    "a vegetable peeler",
+    "a large mixing bowl"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "cabbage-white",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "a quarter finely shredded"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, coarsely grated"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "very thinly sliced"
     },
     {
      "ref": "mayonnaise",
@@ -1620,16 +3014,48 @@
    ],
    "steps": [
     {
-     "instruction": "Shred a quarter of {{ing:cabbage-white}} finely."
+     "step_group": "Get ready",
+     "instruction": "Put out the knife, board, grater, peeler and large bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Grate {{ing:carrot-medium}}. Slice {{ing:onion-medium}} very thinly."
+     "step_group": "Get ready",
+     "instruction": "Finely shred a quarter of {{ing:cabbage-white}}. Wrap and keep the rest. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut out the hard core, lay it flat side down and slice across as thinly as you can.",
+     "look_for": "Thin ribbons about 2 mm wide. Thick chunks stay tough.",
+     "technique": "shred-cabbage"
     },
     {
-     "instruction": "Stir {{ing:white-wine-vinegar}} into {{ing:mayonnaise}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and coarsely grate {{ing:carrot-medium}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Toss everything together."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:onion-medium}} very thinly. About 3 minutes.",
+     "about_min": 3,
+     "how": "Halve it through the root, lay each half flat and slice across into fine half-moons.",
+     "look_for": "Slices thin enough to see light through."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Stir {{ing:white-wine-vinegar}} into {{ing:mayonnaise}} in the large bowl. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Smooth, with no streaks of vinegar."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Add the cabbage, carrot and onion. Toss until coated. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Every strand lightly coated, nothing swimming. Add a pinch of salt and pepper."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave for 10 minutes. Toss again and serve.",
+     "duration_min": 10,
+     "how": "Keep it in the fridge if it is a hot day.",
+     "look_for": "The cabbage softened slightly and the dressing creamier."
     }
    ]
   },
@@ -1646,6 +3072,15 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 35,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a small bowl",
+    "a medium saucepan and a wooden spoon"
+   ],
    "side": true,
    "ingredients": [
     {
@@ -1656,7 +3091,8 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "smoked-paprika",
@@ -1666,7 +3102,8 @@
     {
      "ref": "cannellini-beans-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "passata",
@@ -1691,19 +3128,60 @@
    ],
    "steps": [
     {
-     "instruction": "Fry chopped {{ing:onion-medium}} in {{ing:olive-oil}} 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces, about the size of a pea.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:smoked-paprika}}. Fry 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:cannellini-beans-tinned}} in the sieve. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add drained {{ing:cannellini-beans-tinned}}, {{ing:passata}}, {{ing:sugar-soft-brown}}, {{ing:mustard-dijon}} and {{ing:white-wine-vinegar}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:sugar-soft-brown}}, {{ing:mustard-dijon}} and {{ing:white-wine-vinegar}} into the small bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Simmer 20 minutes, until thick.",
-     "duration_min": 20
+     "step_group": "The beans",
+     "instruction": "On a medium-low heat, cook the onion in {{ing:olive-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt. Stir every minute or two.",
+     "look_for": "Soft, see-through and lightly golden. Dark brown edges mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The beans",
+     "instruction": "Stir in {{ing:smoked-paprika}}. Cook for 1 minute on medium-low.",
+     "duration_min": 1,
+     "look_for": "Smells smoky and turns the onion brick red. A burnt, bitter smell means too hot."
+    },
+    {
+     "step_group": "The beans",
+     "instruction": "Add the beans, {{ing:passata}} and the sugar mix. Stir. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The beans",
+     "instruction": "On a medium heat, bring to a gentle bubble. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking across the surface."
+    },
+    {
+     "step_group": "The beans",
+     "instruction": "Turn to low. Simmer for 20 minutes, stirring now and then, until thick.",
+     "duration_min": 20,
+     "how": "Uncovered, so it thickens. Scrape the bottom when you stir.",
+     "look_for": "Sauce clings to the beans and a spoon drawn through leaves a trail. Catching on the bottom: add a splash of water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste. Add salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ]
   },
@@ -1720,12 +3198,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a barbecue, charcoal and lighting kit",
+    "a sharp knife and chopping board",
+    "a lemon squeezer",
+    "a small bowl and a pastry brush",
+    "a shallow serving dish",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "courgette",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, sliced lengthways 5 mm thick"
     },
     {
      "ref": "olive-oil",
@@ -1735,12 +3225,14 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     },
     {
      "ref": "chilli-flakes",
@@ -1750,17 +3242,68 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:courgette}} lengthways into strips."
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on high with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Brush with 1 tbsp of {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:courgette}}. Slice lengthways into 5 mm strips. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Long, even strips about as thick as a pound coin stacked three high. Thin ones fall through the grill."
     },
     {
-     "instruction": "Grill 2 minutes a side, until striped.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Pour 1 tbsp of {{ing:olive-oil}} into the small bowl. Keep the rest. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Dress with the rest of the oil, the juice of {{ing:lemon}}, torn {{ing:fresh-mint}} and {{ing:chilli-flakes}}."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Tear the leaves of {{ing:fresh-mint}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Mix the rest of the oil, the lemon juice and a pinch of salt in the dish. About 1 minute.",
+     "about_min": 1,
+     "how": "The hot courgettes go straight into this and soak it up."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for only 2–3 seconds: that is hot."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Brush the courgette strips with the 1 tbsp oil. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill in batches over hot coals for 2 minutes, until striped underneath.",
+     "duration_min": 2,
+     "how": "Lay them across the bars, not along, so they do not fall through.",
+     "look_for": "Dark stripes underneath, the strips starting to bend."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn. Grill for 2 minutes more, until tender.",
+     "duration_min": 2,
+     "look_for": "Striped on both sides and floppy but not mushy. Pale and stiff needs another minute."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lay each batch in the dressing as it comes off. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the mint and {{ing:chilli-flakes}} over. Serve warm. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1777,43 +3320,94 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "wait_minutes": 10,
+   "equipment": [
+    "a large sharp knife and chopping board",
+    "a lemon squeezer",
+    "a small bowl",
+    "a large serving bowl"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "watermelon",
      "quantity": 600,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rind removed, cut into 2.5 cm cubes"
     },
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved lengthways, sliced"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "very thinly sliced"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Cube {{ing:watermelon}}. Slice {{ing:cucumber}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:red-onion}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Halve it through the root, lay each half flat and slice across into fine half-moons.",
+     "look_for": "Slices thin enough to see light through."
     },
     {
-     "instruction": "Slice {{ing:red-onion}} thinly."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}} over the onion in the small bowl. Leave for 10 minutes.",
+     "duration_min": 10,
+     "how": "The juice softens the onion's bite while you cut the rest.",
+     "look_for": "Onion turned bright pink and softer, the smell milder."
     },
     {
-     "instruction": "Toss with the juice of {{ing:lime}} and torn {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "Cut the rind off {{ing:watermelon}}. Cut into 2.5 cm cubes. About 6 minutes.",
+     "about_min": 6,
+     "how": "Pick out any black seeds you see as you go.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cucumber}} lengthways. Slice into half-moons. About 3 minutes.",
+     "about_min": 3,
+     "while_waiting": true
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Tear the leaves of {{ing:fresh-mint}}. About 1 minute.",
+     "about_min": 1,
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Put the melon and cucumber in the serving bowl. Add the onion and lime juice. Toss gently. About 1 minute.",
+     "about_min": 1,
+     "how": "Toss with your hands so the melon does not break up.",
+     "note": "Mix it right before serving. The melon weeps juice if it sits."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the mint over. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1830,13 +3424,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a barbecue, charcoal and lighting kit",
+    "a large sharp knife and chopping board",
+    "a small round cutter or apple corer",
+    "a lemon squeezer",
+    "a small bowl and a pastry brush",
+    "tongs",
+    "6 bowls"
+   ],
    "method_note": "The spirit is rum. Leave it out for children.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "pineapple",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 6 thick rings, cored"
     },
     {
      "ref": "sugar-soft-brown",
@@ -1851,7 +3458,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "coconut-yoghurt",
@@ -1861,20 +3469,65 @@
    ],
    "steps": [
     {
-     "instruction": "Peel {{ing:pineapple}}. Cut into thick rings."
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on medium with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Mix {{ing:sugar-soft-brown}}, {{ing:spirit-40}} and the juice of {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:pineapple}}. About 5 minutes.",
+     "about_min": 5,
+     "how": "Slice off the top and base, stand it up and cut the skin off in strips. Cut out any brown eyes with the tip of the knife."
     },
     {
-     "instruction": "Brush over the pineapple."
+     "step_group": "Get ready",
+     "instruction": "Cut into 6 rings, 2 cm thick. Cut out the hard core. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Thick rings that hold together on the grill. The core is the pale, fibrous circle in the middle."
     },
     {
-     "instruction": "Grill 3 minutes a side, until caramelised.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Serve warm with {{ing:coconut-yoghurt}}."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:sugar-soft-brown}}, {{ing:spirit-40}} and the lime juice in the small bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "The sugar mostly dissolved into a thin, dark syrup."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for 5 seconds: that is medium."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Brush the rings with the glaze. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep the rest of the glaze for turning and serving.",
+     "note": "Brush away from the grill. The rum can flare if it drips onto hot coals."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill over medium coals for 3 minutes, until caramelised underneath.",
+     "duration_min": 3,
+     "look_for": "Dark golden stripes and bubbling sugar. Black and bitter means too hot: move to the cooler side."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn. Brush with more glaze. Grill for 3 minutes more.",
+     "duration_min": 3,
+     "look_for": "Both sides sticky and caramel brown, the pineapple warm and slightly soft."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve warm with {{ing:coconut-yoghurt}} and the last of the glaze. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -1889,12 +3542,24 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 30,
+   "equipment": [
+    "a barbecue, charcoal and lighting kit",
+    "a sharp knife and chopping board",
+    "a mixing bowl and a wooden spoon",
+    "a pastry brush",
+    "tongs",
+    "4 plates"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "peach",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and stoned"
     },
     {
      "ref": "olive-oil",
@@ -1919,22 +3584,60 @@
     {
      "ref": "pistachios",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Halve and stone {{ing:peach}}. Brush with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Light the barbecue. About 5 minutes.",
+     "about_min": 5,
+     "how": "Light the charcoal as the packet says. Do this first: the coals need about 20 minutes before you cook.",
+     "note": "On a gas barbecue, heat it on medium-high with the lid down for 10 minutes instead."
     },
     {
-     "instruction": "Grill cut side down 4 minutes, until charred.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Halve and stone {{ing:peach}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut round the seam down to the stone, twist the halves apart and lever the stone out with a teaspoon.",
+     "look_for": "Ripe but still firm, so they keep their shape on the grill."
     },
     {
-     "instruction": "Beat {{ing:mascarpone}} with {{ing:honey}} and {{ing:vanilla-extract}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:pistachios}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Spoon onto the peaches. Scatter chopped {{ing:pistachios}}."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:mascarpone}} with {{ing:honey}} and {{ing:vanilla-extract}} in the bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Smooth and soft. Stop once mixed: beaten too long it turns grainy."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Leave the coals to burn for 20 minutes in all, until covered in grey ash.",
+     "duration_min": 20,
+     "how": "Spread them out once they are grey, with fewer coals on one side so you have a cooler spot.",
+     "look_for": "Coals glowing under white-grey ash, no flames. You can hold your hand 10 cm above the grill for about 4 seconds: that is medium-hot."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Brush the cut sides with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Oil stops them sticking."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill cut side down over medium-hot coals for 4 minutes, until charred.",
+     "duration_min": 4,
+     "how": "Leave them still so they mark and let go of the grill.",
+     "look_for": "Dark char lines on the cut side and the fruit softened and juicy. Turning to mush means too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Turn onto plates cut side up. Spoon over the mascarpone. Scatter the pistachios. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },

@@ -12446,6 +12446,96 @@
    ]
   },
   {
+   "slug": "part-bbq-flatbreads-dough",
+   "name": "Dough (from Grilled garlic flatbreads)",
+   "part": "Dough",
+   "part_of": {
+    "slug": "bbq-flatbreads",
+    "name": "Grilled garlic flatbreads"
+   },
+   "cuisine": "BBQ",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 13,
+   "cook_minutes": 2,
+   "method_note": "Part of Grilled garlic flatbreads, on its own.",
+   "ingredients": [
+    {
+     "ref": "flour-self-raising",
+     "quantity": 300,
+     "unit": "g"
+    },
+    {
+     "ref": "baking-powder",
+     "quantity": 5,
+     "unit": "ml"
+    },
+    {
+     "ref": "olive-oil",
+     "quantity": 75,
+     "unit": "ml"
+    },
+    {
+     "ref": "salt",
+     "quantity": 2.5,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Mix 2 tbsp of {{ing:olive-oil}} with 180 ml warm water in the jug. About 2 minutes.",
+     "about_min": 2,
+     "how": "Warm water means comfortable to dip a finger in, not hot."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "In the large bowl, mix {{ing:flour-self-raising}}, {{ing:baking-powder}} and {{ing:salt}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Pour in the oil and water. Stir to a soft, rough dough. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir with the wooden spoon until no dry flour is left, then bring it together with your hand.",
+     "look_for": "A soft, slightly sticky ball. Dry and crumbly: add a tablespoon more warm water."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Knead the dough on a clean worktop for 2 minutes, until smooth.",
+     "duration_min": 2,
+     "how": "Push it away with the heel of your hand, fold it back, turn it and repeat. If it sticks, rub your hands with a drop of the garlic oil.",
+     "look_for": "Smooth and soft, springing back slowly when pressed. It does not need long: this dough has no yeast.",
+     "technique": "knead"
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Cut the dough into 6. Roll each between baking paper to about 3 mm thick. About 8 minutes.",
+     "about_min": 8,
+     "how": "Rolling between two sheets of baking paper stops it sticking without extra flour. Stack them on the tea towel as you go.",
+     "look_for": "Rounds about 18 cm across, thin enough to see the paper's shadow through the edges."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a barbecue, charcoal and lighting kit",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a measuring jug and a small bowl",
+    "a large mixing bowl and a wooden spoon",
+    "a rolling pin and two sheets of baking paper",
+    "tongs",
+    "a pastry brush",
+    "a clean tea towel"
+   ]
+  },
+  {
    "slug": "part-chef-gougeres-gruyere-dough",
    "name": "Dough (from Gruyère gougères)",
    "part": "Dough",
@@ -19407,6 +19497,84 @@
     "a sieve",
     "a sharp knife and chopping board",
     "a slotted spoon"
+   ]
+  },
+  {
+   "slug": "part-bbq-jerk-veg-skewers-rice",
+   "name": "Rice (from Jerk vegetable and pineapple skewers)",
+   "part": "Rice",
+   "part_of": {
+    "slug": "bbq-jerk-veg-skewers",
+    "name": "Jerk vegetable and pineapple skewers"
+   },
+   "cuisine": "BBQ",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 2,
+   "cook_minutes": 20,
+   "method_note": "Part of Jerk vegetable and pineapple skewers, on its own.",
+   "ingredients": [
+    {
+     "ref": "rice-basmati-dry",
+     "quantity": 300,
+     "unit": "g",
+     "prep": "rinsed"
+    },
+    {
+     "ref": "kidney-beans-tinned",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "drained and rinsed"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in the sieve until the water runs nearly clear. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Rinse the saucepan. Bring the rice and 600 ml water to the boil on high, about 3 minutes.",
+     "duration_min": 3,
+     "how": "Add a pinch of salt.",
+     "look_for": "Bubbling hard across the whole surface.",
+     "technique": "cook-rice",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Cover. Cook on the lowest heat for 12 minutes. Do not lift the lid.",
+     "duration_min": 12,
+     "look_for": "Small holes on the surface and no water left at the bottom.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Stir in the beans. Cover off the heat for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Beans warmed through, rice tender and fluffy.",
+     "while_waiting": true
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "a shallow tray of water",
+    "a barbecue, charcoal and lighting kit",
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a medium saucepan with a lid",
+    "a colander and a sieve",
+    "a large mixing bowl",
+    "tongs"
    ]
   },
   {
