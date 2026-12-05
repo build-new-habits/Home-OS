@@ -1,4 +1,5 @@
-// js/views/kitchen.js — 4 Dec 2026 v7
+// js/views/kitchen.js — 5 Dec 2026 v8
+// v8: the Menus row opens Seasons and occasions.
 // v7: Sent from home, under Tonight: meals sent from a linked home (046).
 // v6 (quality review, wave 2): rebuilt from the approved canvas, "Home: a
 // calmer design, Free and Hearth". Kitchen is recipes and what's in:
@@ -35,7 +36,7 @@ function todayDayIndex() {
   return day === 0 ? 6 : day - 1;
 }
 
-const ICON_FOR = { 'meals-home': 'meal', library: 'search', tonight: 'timer', pantry: 'pantry', menus: 'meal' };
+const ICON_FOR = { 'meals-home': 'meal', library: 'search', tonight: 'timer', pantry: 'pantry', menus: 'meal', occasions: 'meal' };
 
 /** The recipe address for a planned entry's meal, or null. Pure. */
 export function tonightHref(entry, meal) {

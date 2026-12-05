@@ -94,7 +94,7 @@ Status values are deliberately blunt:
 | 044_upkeep_pace | APPLIED | 1 Dec 2026 | run against "Home OS" (screenshot 22:28), then VERIFY (22:28): two PASS. Ranges like "Every 5–7 days" now sync to the household |
 | 045_event_shopping | APPLIED | 4 Dec 2026 | run against "Home OS", then VERIFY (screenshot 10:39): two PASS. Event lists' shopping days sync to the household |
 | 046_linked_homes | APPLIED | 5 Dec 2026 | run against "Home OS" (screenshot 07:01, success), then VERIFY (07:05): nine PASS. Linked homes, sent meals and linked recipes now sync |
-| 047_my_menus | NOT YET RUN | 5 Dec 2026 | your own menus: my_menus. Run against "Home OS", then VERIFY: four PASS |
+| 047_my_menus | APPLIED | 5 Dec 2026 | run against "Home OS", then VERIFY (screenshot 07:34): four PASS. Your own menus sync to the household; phone copies move up on next open |
 
 ## The honest caveat
 

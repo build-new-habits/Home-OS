@@ -48,7 +48,7 @@ export function render(mountEl) {
   const mineSection = el('section', { 'aria-labelledby': 'occasions-mine-h' });
   mineSection.appendChild(el('h2', { id: 'occasions-mine-h', text: 'Your menus' }));
   const mineList = el('ul', { class: 'hub-list' });
-  const build = el('a', { class: 'btn btn-block', href: MY_MENU_PAGE, text: '+ Build a menu' });
+  const build = el('a', { class: 'btn btn-block occasions-build', href: MY_MENU_PAGE, text: '+ Build a menu' });
   mineSection.append(mineList, build);
   mountEl.appendChild(mineSection);
   listMyMenus().then((res) => {
