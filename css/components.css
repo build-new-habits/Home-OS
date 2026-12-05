@@ -1,4 +1,5 @@
-/* css/components.css — 04 Dec 2026 v133 */
+/* css/components.css — 05 Dec 2026 v134 */
+/* v134: plate size line; Meals are for. */
 /* v133: linked homes; sent from home. */
 /* v132: probably due about now; send a recipe. */
 /* v131: shopping days on an event list. */
@@ -6010,3 +6011,11 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .sent-name { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); }
 .sent-note { margin: 0; color: var(--color-text-muted); font-style: italic; }
 .sent-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+
+/* ---- How many a meal is for (planPlate v3, cookForSection) ------------------ */
+.plate-size { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; min-height: 48px; margin: 0 0 var(--space-2); padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); color: var(--color-text); font: inherit; text-align: left; cursor: pointer; }
+.plate-size:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
+.plate-size-n { font-weight: 700; }
+.plate-size-change { color: var(--color-text); text-decoration: underline; }
+.cook-for { min-width: 0; }
+.cook-for-body { display: flex; flex-direction: column; gap: var(--space-2); }

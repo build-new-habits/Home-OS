@@ -1,4 +1,5 @@
-// service-worker.js — 4 Dec 2026 v226
+// service-worker.js — 5 Dec 2026 v227
+// v227: how many a meal is for (lib/cookFor.js, components/cookForSection.js, new; planPlate v3, mealPlan v12, settings v27). Shell v275.
 // v226: linked homes (data/linkedHomes.js, lib/linkRoutes.js, views/linkedHome.js, views/linkAccept.js, components/linkedHomesSection.js, components/sentMealsCard.js, new; settings v26, kitchen v7, hearth v8, routes v24; migration 046). Shell v274.
 // v225: Hearth round: Free plans for one (mealPlan v11); use-by from what a food is (lib/useBy.js), probably due (data/buyHistory.js), send a meal (planCook v2); kitchenShop v20. Shell v273.
 // v224: shopping days for an event list (data/eventShopping.js, new; planLists v6, planList v8, planShopping v7; migration 045). Shell v272.
@@ -370,7 +371,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v274';
+const CACHE_NAME = 'home-os-shell-v275';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -431,6 +432,8 @@ const SHELL_FILES = [
   './js/data/buyHistory.js',
   './js/data/linkedHomes.js',
   './js/lib/linkRoutes.js',
+  './js/lib/cookFor.js',
+  './js/components/cookForSection.js',
   './js/views/linkedHome.js',
   './js/views/linkAccept.js',
   './js/components/linkedHomesSection.js',
@@ -482,9 +485,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=274',
-  './css/base.css?v=274',
-  './css/components.css?v=274',
+  './css/tokens.css?v=275',
+  './css/base.css?v=275',
+  './css/components.css?v=275',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

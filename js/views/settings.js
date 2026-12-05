@@ -1,4 +1,5 @@
-// js/views/settings.js — 04 Dec 2026 v26
+// js/views/settings.js — 05 Dec 2026 v27
+// v27: "Meals are for" under Household (components/cookForSection.js).
 // v26: Linked homes under Household (Hearth, migration 046).
 // v25: Recipe steps — Full detail or Simple, kept on this phone (lib/recipeDetail.js).
 // v24: Text size, first in How it looks, which now names it (revision 33).
@@ -41,6 +42,7 @@ import {
 } from '../data/household.js';
 import { confirmDialog } from '../components/confirmDialog.js';
 import { buildLinkedHomesSection } from '../components/linkedHomesSection.js';
+import { buildCookForSection } from '../components/cookForSection.js';
 import { isLocalMode, leaveLocalMode } from '../lib/localClient.js';
 import { WEEK_START_CHOICES, foodWeekStartDay, setFoodWeekStartDay } from '../lib/foodWeek.js';
 import { requestListSync } from '../data/listSync.js';
@@ -706,6 +708,7 @@ export function render(mountEl) {
       controller,
       onChanged: () => loadHousehold(slot)
     }));
+    slot.appendChild(buildCookForSection({ members: (result.data && result.data.members) || [] }));
     if (!isLocalMode()) slot.appendChild(buildLinkedHomesSection({ household: result.data, signal: controller.signal }));
   }
 
