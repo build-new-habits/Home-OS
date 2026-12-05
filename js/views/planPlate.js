@@ -1,4 +1,5 @@
-// js/views/planPlate.js — 4 Dec 2026 v2
+// js/views/planPlate.js — 5 Dec 2026 v3
+// v3: "For 4 people · Change" under On the plate: sizes every part of the meal at once; on Free it can become how many you usually cook for (lib/cookFor.js).
 // v2: + Item offers ready-made Basics and parts from the library as you type.
 // v1: a meal is a plate (Graeme's sketch and the agreed canvas, 4 Dec 2026).
 // One screen per meal: type anything, + Meal (a recipe), + Item (broccoli,
@@ -14,9 +15,11 @@ import { openDetailSheet } from '../components/detailSheet.js';
 import { openDaySheet } from '../components/daySheet.js';
 import { openLeftoverSheet } from '../components/leftoverSheet.js';
 import { portionsControl } from '../components/portionsControl.js';
+import { entryPortions, peoplePortions, MAX_PORTIONS } from '../data/portions.js';
+import { readCookFor, writeCookFor, peopleWords } from '../lib/cookFor.js';
 import { showHearthCard } from '../components/hearthCard.js';
 import { loadHearth, isHearth, libraryOpen } from '../data/hearth.js';
-import { listPlan, addPlanEntry, removePlanEntry, isLeftover, leftoversReady } from '../data/mealPlan.js';
+import { listPlan, addPlanEntry, removePlanEntry, updatePlanEntry, isLeftover, leftoversReady } from '../data/mealPlan.js';
 import { getHousehold } from '../data/household.js';
 import { planKeys, longDay, moveEntries } from '../data/planLists.js';
 import { requestListSync } from '../data/listSync.js';
@@ -90,11 +93,14 @@ export function render(mountEl) {
 
   const partsH = el('h2', { class: 'plate-h', id: 'plate-parts-h', text: 'On the plate' });
   const partsUl = el('ul', { class: 'plan-home-meals', 'aria-labelledby': 'plate-parts-h' });
+  // v3: how many this meal is for, in plain sight, so "1 egg" never surprises.
+  const sizeBtn = el('button', { type: 'button', class: 'plate-size', 'aria-haspopup': 'dialog' });
+  sizeBtn.hidden = true;
   const status = el('p', { class: 'field-hint', role: 'status' });
   const cook = el('a', { class: 'btn btn-primary btn-block', href: cookHref(iso, slot), text: `Open the ${slotWord.toLowerCase()} recipe` });
   const moveAll = el('button', { type: 'button', class: 'btn btn-block', text: 'Move to another day', 'aria-haspopup': 'dialog' });
   const foot = el('div', { class: 'plate-foot' }, [cook, moveAll]);
-  page.append(top, typeWrap, adds, partsH, partsUl, status, foot);
+  page.append(top, typeWrap, adds, partsH, sizeBtn, partsUl, status, foot);
 
   function hearth() { return isHearth(); }
   function locked() { return slot !== 'dinner' && !hearth() && !entries.length; }
@@ -125,8 +131,94 @@ export function render(mountEl) {
     }
     const cookable = ordered.some((e) => !isGoingOut(e.meals));
     cook.hidden = !cookable;
+    paintSize();
     moveAll.hidden = !ordered.length;
   }
+
+  // ---- How many it is for (v3) ---------------------------------------------
+  function sizable() { return entries.filter((e) => !isLeftover(e) && !isGoingOut(e.meals)); }
+  function mealSize() {
+    const parts = sizable();
+    return parts.length ? Math.max(...parts.map((e) => entryPortions(e, members))) : 0;
+  }
+  function paintSize() {
+    const n = mealSize();
+    sizeBtn.hidden = !n;
+    if (!n) return;
+    sizeBtn.replaceChildren(
+      el('span', { class: 'plate-size-n', text: `For ${peopleWords(n)}` }),
+      el('span', { class: 'plate-size-change', text: 'Change' })
+    );
+    sizeBtn.setAttribute('aria-label', `This ${slotWord.toLowerCase()} is for ${peopleWords(n)}. Change how many.`);
+  }
+  async function setSize(n) {
+    const next = Math.max(1, Math.min(MAX_PORTIONS, Math.round(n)));
+    let failed = 0;
+    for (const entry of sizable()) {
+      if (entryPortions(entry, members) === next && entry.serves_override === next) continue;
+      const before = entry.serves_override;
+      entry.serves_override = next;
+      const res = await updatePlanEntry(entry.id, { serves_override: next });
+      if (!res.ok) { entry.serves_override = before; failed += 1; }
+    }
+    requestListSync();
+    paint();
+    return failed === 0;
+  }
+  sizeBtn.addEventListener('click', () => {
+    let n = mealSize();
+    openDetailSheet({
+      title: 'How many is it for?',
+      subtitle: `${slotWord}, ${longDay(iso)}`,
+      returnFocusTo: sizeBtn,
+      build(body, api) {
+        const value = el('span', { class: 'portions-value', id: 'plate-size-value', 'aria-live': 'polite' });
+        const minus = el('button', { type: 'button', class: 'btn btn-small portions-step', text: '−', 'aria-label': 'One fewer' });
+        const plus = el('button', { type: 'button', class: 'btn btn-small portions-step', text: '+', 'aria-label': 'One more' });
+        const chips = el('div', { class: 'portions-chips' });
+        const paintSheet = () => {
+          value.textContent = peopleWords(n);
+          minus.disabled = n <= 1; plus.disabled = n >= MAX_PORTIONS;
+          chips.replaceChildren(...sizeChoices(members)
+            .map((c) => {
+              const b = el('button', { type: 'button', class: 'chip-toggle portions-chip', text: c.label, 'aria-pressed': String(c.value === n) });
+              b.addEventListener('click', () => { n = c.value; paintSheet(); });
+              return b;
+            }));
+        };
+        minus.addEventListener('click', () => { n = Math.max(1, n - 1); paintSheet(); });
+        plus.addEventListener('click', () => { n = Math.min(MAX_PORTIONS, n + 1); paintSheet(); });
+        body.append(el('div', { class: 'portions', role: 'group', 'aria-labelledby': 'plate-size-value' }, [
+          el('div', { class: 'portions-row' }, [minus, value, plus]), chips
+        ]));
+        body.appendChild(el('p', { class: 'field-hint', text: 'Every part of this meal changes together, and the shopping list follows.' }));
+        let usual = null;
+        if (!hearth()) {
+          usual = el('input', { type: 'checkbox', id: 'plate-size-usual' });
+          usual.checked = !readCookFor();
+          body.appendChild(el('div', { class: 'check-row' }, [usual, el('label', { for: 'plate-size-usual', text: 'Use this for new meals too' })]));
+        } else if (members.length <= 1) {
+          const hint = el('p', { class: 'field-hint' });
+          hint.append('Meals start at the size of everyone living here. Add your family in ', el('a', { href: '#/settings', text: 'Settings' }), '.');
+          body.appendChild(hint);
+        }
+        const save = el('button', { type: 'button', class: 'btn btn-primary btn-block', text: 'Save' });
+        body.appendChild(save);
+        paintSheet();
+        save.addEventListener('click', async () => {
+          save.disabled = true;
+          const ok = await setSize(n);
+          if (destroyed) return;
+          save.disabled = false;
+          if (usual && usual.checked) writeCookFor(n);
+          if (!ok) { showToast('Some of that did not save. Try again.'); return; }
+          api.close();
+          const msg = `This ${slotWord.toLowerCase()} is for ${peopleWords(n)}. The shopping list will follow.`;
+          showToast(msg); announce(msg);
+        });
+      }
+    });
+  });
 
   async function load() {
     const res = await listPlan(keys.week_start);
@@ -480,4 +572,16 @@ export function render(mountEl) {
   h1.focus();
 
   return () => { destroyed = true; };
+}
+
+/** Quick choices for how many a meal is for: 1 to 6, and everyone. Pure. */
+export function sizeChoices(members = []) {
+  const out = [1, 2, 3, 4, 5, 6].map((n) => ({ value: n, label: n === 1 ? 'Just me (1)' : String(n) }));
+  const everyone = members.length > 1 ? Math.ceil(peoplePortions({ member_ids: [] }, members) || 0) : 0;
+  if (everyone > 1) {
+    const same = out.find((c) => c.value === everyone);
+    if (same) same.label = `Everyone (${everyone})`;
+    else out.push({ value: everyone, label: `Everyone (${everyone})` });
+  }
+  return out;
 }

@@ -657,6 +657,18 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
     hearth.setHearthForTests(false);
     const free = await MP.addPlanEntry({ meal_id: mealId, day_of_week: 'mon', slot: 'dinner', week_start: '2026-12-07' });
     check('Free: a planned meal is for one until you change it', free.ok && free.data.serves_override === 1);
+    // 5 Dec 2026: Free's "Meals are for", set by hand.
+    const CF = await imp('js/lib/cookFor.js');
+    CF.writeCookFor(4);
+    const four = await MP.addPlanEntry({ meal_id: mealId, day_of_week: 'thu', slot: 'lunch', week_start: '2026-12-07' });
+    check('Free: once set by hand, new meals are for that many', four.ok && four.data.serves_override === 4 && CF.readCookFor() === 4);
+    if (four.ok) await MP.removePlanEntry(four.data.id);
+    try { localStorage.removeItem('home-os-cook-for'); } catch { /* fine */ }
+    check('Free: never set reads as not set', CF.readCookFor() === null && CF.peopleWords(1) === '1 person' && CF.peopleWords(4) === '4 people');
+    const PP = await imp('js/views/planPlate.js');
+    const ch = PP.sizeChoices([{ id: 'a', portion_factor: 1 }, { id: 'b', portion_factor: 1 }, { id: 'c', portion_factor: 1 }, { id: 'd', portion_factor: 1 }]);
+    check('the plate offers 1 to 6, with everyone named', ch.length === 6 && ch.find((c) => c.value === 4).label === 'Everyone (4)' && ch[0].label === 'Just me (1)');
+    check('a family of eight adds everyone', PP.sizeChoices(Array.from({ length: 8 }, (_, i) => ({ id: String(i), portion_factor: 1 }))).at(-1).label === 'Everyone (8)');
     const chosen = await MP.addPlanEntry({ meal_id: mealId, day_of_week: 'tue', slot: 'dinner', week_start: '2026-12-07', serves_override: 3 });
     check('Free: a size you choose is kept', chosen.ok && chosen.data.serves_override === 3);
     hearth.setHearthForTests(true);
