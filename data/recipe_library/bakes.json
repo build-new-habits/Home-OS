@@ -14937,6 +14937,17 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 17,
+   "equipment": [
+    "2 large baking trays",
+    "baking paper",
+    "a mixing bowl and wooden spoon",
+    "a rolling pin",
+    "a sharp knife and chopping board",
+    "a spoon for spreading"
+   ],
    "method_note": "No yeast and no waiting.",
    "course": "main",
    "ingredients": [
@@ -14958,12 +14969,14 @@
     {
      "ref": "red-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and thinly sliced"
     },
     {
      "ref": "goats-cheese",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "rocket",
@@ -14973,23 +14986,79 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 240C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 240C, with shelves near the top and middle. About 1 minute.",
+     "about_min": 1,
+     "how": "As hot as your oven goes, up to 240C. A thin base needs fierce heat to crisp before the topping dries.",
+     "note": "Let the oven heat for a full 15 minutes while you prepare."
     },
     {
-     "instruction": "Mix {{ing:flour-self-raising}} and {{ing:greek-yoghurt}} to a soft dough."
+     "step_group": "Get ready",
+     "instruction": "Cut 4 sheets of baking paper the size of the trays. About 1 minute.",
+     "about_min": 1,
+     "note": "You roll the dough between two sheets, so there is no need for extra flour."
     },
     {
-     "instruction": "Split in two. Roll each thin. Lay on floured trays."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:red-onion}}. Slice thinly into half-moons. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut off the root and top, peel, halve from top to root, then slice across each half.",
+     "look_for": "Slices about 3 mm thick, pulled apart into strands. Thick pieces stay crunchy and sharp."
     },
     {
-     "instruction": "Spread with {{ing:passata}}."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:goats-cheese}} into small pieces. About 2 minutes.",
+     "about_min": 2,
+     "how": "Break it up with your fingers. A log with a rind can be cut into thin rounds instead."
     },
     {
-     "instruction": "Top with {{ing:red-onion}}, {{ing:goats-cheese}} and {{ing:rocket}}, sliced or torn as needed."
+     "step_group": "The dough",
+     "instruction": "Mix {{ing:flour-self-raising}} and {{ing:greek-yoghurt}} to a soft dough. About 3 minutes.",
+     "about_min": 3,
+     "how": "Stir with the spoon, then bring it together with your hands. Knead in the bowl for 1 minute.",
+     "look_for": "Soft, smooth and a little tacky. Dry and cracking: a splash of water. Sticky is fine; the paper stops it clinging.",
+     "technique": "knead"
     },
     {
-     "instruction": "Bake 12 minutes, until crisp and bubbling.",
-     "duration_min": 12
+     "step_group": "The dough",
+     "instruction": "Split in two. Roll each between two sheets of paper, about 30 cm across. About 4 minutes.",
+     "about_min": 4,
+     "how": "Roll from the middle outwards, turning the paper a little each time. Peel off the top sheet.",
+     "look_for": "Thin and even, about 3 mm. Thick in the middle means a doughy centre."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Slide each base, on its paper, onto a tray. Spread over {{ing:passata}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spoon half on each and spread in circles with the back of the spoon. Leave a 1 cm edge.",
+     "look_for": "A thin layer with the dough faintly showing through. Too much sauce makes it soggy."
+    },
+    {
+     "step_group": "The topping",
+     "instruction": "Scatter the onion, then the goats cheese, over both pizzas. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread the onion thinly so it softens and browns, then dot the cheese in small clumps so it melts in patches.",
+     "look_for": "Sauce showing between the onion, cheese spread evenly to the edges."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 240C for 12 minutes, swapping the trays halfway, until crisp and bubbling.",
+     "duration_min": 12,
+     "how": "Swap top and middle trays at 6 minutes so both cook evenly.",
+     "look_for": "Edge golden and crisp, base firm underneath, onion soft and browned at the tips, cheese melting and golden in spots. Pale underneath: 2 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pile {{ing:rocket}} over the hot pizzas. About 1 minute.",
+     "about_min": 1,
+     "how": "It goes on after baking so it stays fresh and peppery; in the oven it shrivels to nothing."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave for 2 minutes, then slide onto a board and cut. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a big knife or pizza cutter. Pull off the paper as you slide it.",
+     "look_for": "The base firms a little as it cools, so slices hold their shape."
     }
    ]
   },
@@ -15002,6 +15071,16 @@
    "default_serves": 4,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 40,
+   "equipment": [
+    "a baking dish about 20 x 25 cm (1.5 litre)",
+    "baking paper",
+    "a jug and a fork or small whisk",
+    "a plate and fork for mashing",
+    "a spoon"
    ],
    "ingredients": [
     {
@@ -15037,25 +15116,62 @@
     {
      "ref": "banana-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "mashed"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Line the baking dish with baking paper. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrunch the paper into a ball, flatten it out, then press it into the dish so it sits in the corners. Nothing is listed to grease with, so the paper stops sticking."
     },
     {
-     "instruction": "Mix {{ing:oats-rolled}} and {{ing:baking-powder}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:oats-rolled}} and {{ing:baking-powder}} in the lined dish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir them together in the dish so the baking powder is spread through; it gives a lighter, cakey set.",
+     "look_for": "Everything evenly mixed, no lumps of powder."
     },
     {
-     "instruction": "Whisk {{ing:milk-semi-skimmed}}, {{ing:egg-medium}} and {{ing:maple-syrup}}. Pour over."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:banana-medium}}. Mash it on a plate with a fork. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Mostly smooth with a few small lumps. A spotty, ripe banana mashes best and adds sweetness."
     },
     {
-     "instruction": "Stir in {{ing:blueberries}} and {{ing:banana-medium}}, chopped or mashed as needed."
+     "step_group": "Get ready",
+     "instruction": "Whisk {{ing:milk-semi-skimmed}}, {{ing:egg-medium}}, {{ing:maple-syrup}} and the banana in the jug. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "One even pale colour, no streaks of egg white."
     },
     {
-     "instruction": "Bake 35 minutes, until set and golden.",
-     "duration_min": 35
+     "step_group": "Mix",
+     "instruction": "Pour the milk mixture over the oats. Stir well and level. About 1 minute.",
+     "about_min": 1,
+     "how": "Push any dry oats under with the spoon so they all sit in the liquid.",
+     "look_for": "Every oat wet and covered. It looks very sloppy; the oats soak it up in the oven."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Scatter {{ing:blueberries}} over the top. Press them in gently. About 1 minute.",
+     "about_min": 1,
+     "how": "Push them half under with the back of the spoon so they bake into the oats rather than drying on top.",
+     "note": "Frozen blueberries work straight from the freezer; bake 5 minutes longer."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until set and golden.",
+     "duration_min": 35,
+     "look_for": "Golden on top, firm at the edges, no wobble in the middle when you shake the dish. A knife in the centre comes out without wet milk. Still liquid: 5 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave to stand for 5 minutes before spooning out.",
+     "duration_min": 5,
+     "look_for": "Firmed up a little and no longer steaming hard. It cuts into squares or spoons into bowls.",
+     "note": "Keeps 3 days in the fridge. Eat cold, or warm a portion in the microwave for 1 minute."
     }
    ]
   },
@@ -15068,6 +15184,16 @@
    "default_serves": 4,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 40,
+   "equipment": [
+    "a baking dish about 20 x 25 cm (1.5 litre)",
+    "baking paper",
+    "a jug and a fork or small whisk",
+    "a sharp knife and chopping board",
+    "a spoon"
    ],
    "ingredients": [
     {
@@ -15098,7 +15224,8 @@
     {
      "ref": "apple-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and diced (1 cm), skin on"
     },
     {
      "ref": "cinnamon-ground",
@@ -15108,20 +15235,56 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Line the baking dish with baking paper. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrunch the paper into a ball, flatten it out, then press it into the dish so it sits in the corners. Nothing is listed to grease with, so the paper stops sticking."
     },
     {
-     "instruction": "Mix {{ing:oats-rolled}} and {{ing:baking-powder}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:oats-rolled}}, {{ing:baking-powder}} and {{ing:cinnamon-ground}} in the lined dish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir them together in the dish so the baking powder is spread through; it gives a lighter, cakey set.",
+     "look_for": "Everything evenly mixed, no lumps of powder."
     },
     {
-     "instruction": "Whisk {{ing:milk-semi-skimmed}}, {{ing:egg-medium}} and {{ing:maple-syrup}}. Pour over."
+     "step_group": "Get ready",
+     "instruction": "Quarter and core {{ing:apple-medium}}. Cut into 1 cm dice. About 4 minutes.",
+     "about_min": 4,
+     "how": "Leave the skin on; it softens in the oven and adds colour.",
+     "look_for": "Cubes about 1 cm. Small pieces soften as it bakes; big chunks stay hard."
     },
     {
-     "instruction": "Stir in {{ing:apple-medium}} and {{ing:cinnamon-ground}}, chopped or mashed as needed."
+     "step_group": "Get ready",
+     "instruction": "Whisk {{ing:milk-semi-skimmed}}, {{ing:egg-medium}} and {{ing:maple-syrup}} in the jug. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "One even pale colour, no streaks of egg white."
     },
     {
-     "instruction": "Bake 35 minutes, until set and golden.",
-     "duration_min": 35
+     "step_group": "Mix",
+     "instruction": "Pour the milk mixture over the oats. Stir well and level. About 1 minute.",
+     "about_min": 1,
+     "how": "Push any dry oats under with the spoon so they all sit in the liquid.",
+     "look_for": "Every oat wet and covered. It looks very sloppy; the oats soak it up in the oven."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Stir the apple through the soaked oats. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Apple spread evenly, none piled up in one corner."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until set and golden.",
+     "duration_min": 35,
+     "look_for": "Golden on top, firm at the edges, no wobble in the middle when you shake the dish. A knife in the centre comes out without wet milk. Still liquid: 5 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave to stand for 5 minutes before spooning out.",
+     "duration_min": 5,
+     "look_for": "Firmed up a little and no longer steaming hard. It cuts into squares or spoons into bowls.",
+     "note": "Keeps 3 days in the fridge. Eat cold, or warm a portion in the microwave for 1 minute."
     }
    ]
   },
@@ -15134,6 +15297,17 @@
    "default_serves": 4,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 40,
+   "equipment": [
+    "a baking dish about 20 x 25 cm (1.5 litre)",
+    "baking paper",
+    "a jug and a fork or small whisk",
+    "a sharp knife and chopping board",
+    "a plate and fork for mashing",
+    "a spoon"
    ],
    "ingredients": [
     {
@@ -15164,30 +15338,67 @@
     {
      "ref": "banana-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "1 mashed, 1 sliced into rounds"
     },
     {
      "ref": "cocoa-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "sifted"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Line the baking dish with baking paper. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrunch the paper into a ball, flatten it out, then press it into the dish so it sits in the corners. Nothing is listed to grease with, so the paper stops sticking."
     },
     {
-     "instruction": "Mix {{ing:oats-rolled}} and {{ing:baking-powder}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:oats-rolled}}, {{ing:baking-powder}} and {{ing:cocoa-powder}} in the lined dish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Sieve the cocoa in so there are no lumps, then stir until the oats are evenly brown.",
+     "look_for": "Everything evenly mixed, no lumps of powder."
     },
     {
-     "instruction": "Whisk {{ing:milk-semi-skimmed}}, {{ing:egg-medium}} and {{ing:maple-syrup}}. Pour over."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:banana-medium}}. Mash one on a plate; slice the other into rounds. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Mash mostly smooth; slices about 5 mm thick."
     },
     {
-     "instruction": "Stir in {{ing:banana-medium}} and {{ing:cocoa-powder}}, chopped or mashed as needed."
+     "step_group": "Get ready",
+     "instruction": "Whisk {{ing:milk-semi-skimmed}}, {{ing:egg-medium}}, {{ing:maple-syrup}} and the mashed banana in the jug. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "One even pale colour, no streaks of egg white."
     },
     {
-     "instruction": "Bake 35 minutes, until set and golden.",
-     "duration_min": 35
+     "step_group": "Mix",
+     "instruction": "Pour the milk mixture over the oats. Stir well and level. About 1 minute.",
+     "about_min": 1,
+     "how": "Push any dry oats under with the spoon so they all sit in the liquid.",
+     "look_for": "Every oat wet and covered. It looks very sloppy; the oats soak it up in the oven."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Lay the banana slices over the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Press them in lightly so they sit level with the oats; they caramelise a little in the oven."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until set and firm at the edges.",
+     "duration_min": 35,
+     "look_for": "Risen a little, firm at the edges, no wobble in the middle when you shake the dish. A knife in the centre comes out without wet milk. Still liquid: 5 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave to stand for 5 minutes before spooning out.",
+     "duration_min": 5,
+     "look_for": "Firmed up a little and no longer steaming hard. It cuts into squares or spoons into bowls.",
+     "note": "Keeps 3 days in the fridge. Eat cold, or warm a portion in the microwave for 1 minute."
     }
    ]
   },
@@ -15200,6 +15411,15 @@
    "default_serves": 4,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 40,
+   "equipment": [
+    "a baking dish about 20 x 25 cm (1.5 litre)",
+    "baking paper",
+    "a jug and a fork or small whisk",
+    "a spoon"
    ],
    "ingredients": [
     {
@@ -15240,20 +15460,50 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Line the baking dish with baking paper. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrunch the paper into a ball, flatten it out, then press it into the dish so it sits in the corners. Nothing is listed to grease with, so the paper stops sticking."
     },
     {
-     "instruction": "Mix {{ing:oats-rolled}} and {{ing:baking-powder}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:oats-rolled}}, {{ing:baking-powder}} and {{ing:desiccated-coconut}} in the lined dish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir them together in the dish so the baking powder is spread through; it gives a lighter, cakey set.",
+     "look_for": "Everything evenly mixed, no lumps of powder."
     },
     {
-     "instruction": "Whisk {{ing:milk-semi-skimmed}}, {{ing:egg-medium}} and {{ing:maple-syrup}}. Pour over."
+     "step_group": "Get ready",
+     "instruction": "Whisk {{ing:milk-semi-skimmed}}, {{ing:egg-medium}} and {{ing:maple-syrup}} in the jug. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "One even pale colour, no streaks of egg white."
     },
     {
-     "instruction": "Stir in {{ing:raspberries}} and {{ing:desiccated-coconut}}, chopped or mashed as needed."
+     "step_group": "Mix",
+     "instruction": "Pour the milk mixture over the oats. Stir well and level. About 1 minute.",
+     "about_min": 1,
+     "how": "Push any dry oats under with the spoon so they all sit in the liquid.",
+     "look_for": "Every oat wet and covered. It looks very sloppy; the oats soak it up in the oven."
     },
     {
-     "instruction": "Bake 35 minutes, until set and golden.",
-     "duration_min": 35
+     "step_group": "Mix",
+     "instruction": "Scatter {{ing:raspberries}} over the top. Press them in gently. About 1 minute.",
+     "about_min": 1,
+     "how": "Push them half under with the back of the spoon. Stirring breaks them up and turns everything pink.",
+     "note": "Frozen raspberries work straight from the freezer; bake 5 minutes longer."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until set and golden.",
+     "duration_min": 35,
+     "look_for": "Golden on top, firm at the edges, no wobble in the middle when you shake the dish. A knife in the centre comes out without wet milk. Still liquid: 5 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave to stand for 5 minutes before spooning out.",
+     "duration_min": 5,
+     "look_for": "Firmed up a little and no longer steaming hard. It cuts into squares or spoons into bowls.",
+     "note": "Keeps 3 days in the fridge. Eat cold, or warm a portion in the microwave for 1 minute."
     }
    ]
   },
@@ -15266,6 +15516,16 @@
    "default_serves": 4,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 40,
+   "equipment": [
+    "a baking dish about 20 x 25 cm (1.5 litre)",
+    "baking paper",
+    "a jug and a fork or small whisk",
+    "a sharp knife and chopping board",
+    "a spoon"
    ],
    "ingredients": [
     {
@@ -15296,7 +15556,8 @@
     {
      "ref": "pear",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and diced (1 cm), skin on"
     },
     {
      "ref": "ginger-ground",
@@ -15306,20 +15567,56 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Line the baking dish with baking paper. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrunch the paper into a ball, flatten it out, then press it into the dish so it sits in the corners. Nothing is listed to grease with, so the paper stops sticking."
     },
     {
-     "instruction": "Mix {{ing:oats-rolled}} and {{ing:baking-powder}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:oats-rolled}}, {{ing:baking-powder}} and {{ing:ginger-ground}} in the lined dish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir them together in the dish so the baking powder is spread through; it gives a lighter, cakey set.",
+     "look_for": "Everything evenly mixed, no lumps of powder."
     },
     {
-     "instruction": "Whisk {{ing:milk-semi-skimmed}}, {{ing:egg-medium}} and {{ing:maple-syrup}}. Pour over."
+     "step_group": "Get ready",
+     "instruction": "Quarter and core {{ing:pear}}. Cut into 1 cm dice. About 4 minutes.",
+     "about_min": 4,
+     "how": "Leave the skin on. Ripe pears give the best flavour; hard ones stay firm.",
+     "look_for": "Cubes about 1 cm, all a similar size so they soften together."
     },
     {
-     "instruction": "Stir in {{ing:pear}} and {{ing:ginger-ground}}, chopped or mashed as needed."
+     "step_group": "Get ready",
+     "instruction": "Whisk {{ing:milk-semi-skimmed}}, {{ing:egg-medium}} and {{ing:maple-syrup}} in the jug. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "One even pale colour, no streaks of egg white."
     },
     {
-     "instruction": "Bake 35 minutes, until set and golden.",
-     "duration_min": 35
+     "step_group": "Mix",
+     "instruction": "Pour the milk mixture over the oats. Stir well and level. About 1 minute.",
+     "about_min": 1,
+     "how": "Push any dry oats under with the spoon so they all sit in the liquid.",
+     "look_for": "Every oat wet and covered. It looks very sloppy; the oats soak it up in the oven."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Stir the pear through the soaked oats. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Pear spread evenly through the dish."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until set and golden.",
+     "duration_min": 35,
+     "look_for": "Golden on top, firm at the edges, no wobble in the middle when you shake the dish. A knife in the centre comes out without wet milk. Still liquid: 5 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave to stand for 5 minutes before spooning out.",
+     "duration_min": 5,
+     "look_for": "Firmed up a little and no longer steaming hard. It cuts into squares or spoons into bowls.",
+     "note": "Keeps 3 days in the fridge. Eat cold, or warm a portion in the microwave for 1 minute."
     }
    ]
   },
@@ -15332,6 +15629,17 @@
    "default_serves": 4,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 40,
+   "equipment": [
+    "a baking dish about 20 x 25 cm (1.5 litre)",
+    "baking paper",
+    "a jug and a fork or small whisk",
+    "a sharp knife and chopping board",
+    "a plate and fork for mashing",
+    "a spoon"
    ],
    "ingredients": [
     {
@@ -15367,25 +15675,61 @@
     {
      "ref": "banana-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "1 mashed, 1 sliced into rounds"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Line the baking dish with baking paper. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrunch the paper into a ball, flatten it out, then press it into the dish so it sits in the corners. Nothing is listed to grease with, so the paper stops sticking."
     },
     {
-     "instruction": "Mix {{ing:oats-rolled}} and {{ing:baking-powder}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:oats-rolled}} and {{ing:baking-powder}} in the lined dish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir them together in the dish so the baking powder is spread through; it gives a lighter, cakey set.",
+     "look_for": "Everything evenly mixed, no lumps of powder."
     },
     {
-     "instruction": "Whisk {{ing:milk-semi-skimmed}}, {{ing:egg-medium}} and {{ing:maple-syrup}}. Pour over."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:banana-medium}}. Mash one on a plate; slice the other into rounds. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Mash mostly smooth; slices about 5 mm thick."
     },
     {
-     "instruction": "Stir in {{ing:peanut-butter}} and {{ing:banana-medium}}, chopped or mashed as needed."
+     "step_group": "Get ready",
+     "instruction": "Whisk {{ing:egg-medium}} and {{ing:peanut-butter}} in the jug, then {{ing:milk-semi-skimmed}}, {{ing:maple-syrup}} and the mashed banana. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Smooth, with only small flecks of peanut butter. Stiff peanut butter: warm it 10 seconds in the microwave first."
     },
     {
-     "instruction": "Bake 35 minutes, until set and golden.",
-     "duration_min": 35
+     "step_group": "Mix",
+     "instruction": "Pour the milk mixture over the oats. Stir well and level. About 1 minute.",
+     "about_min": 1,
+     "how": "Push any dry oats under with the spoon so they all sit in the liquid.",
+     "look_for": "Every oat wet and covered. It looks very sloppy; the oats soak it up in the oven."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Lay the banana slices over the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Press them in lightly so they sit level with the oats; they caramelise a little in the oven."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until set and golden.",
+     "duration_min": 35,
+     "look_for": "Golden on top, firm at the edges, no wobble in the middle when you shake the dish. A knife in the centre comes out without wet milk. Still liquid: 5 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave to stand for 5 minutes before spooning out.",
+     "duration_min": 5,
+     "look_for": "Firmed up a little and no longer steaming hard. It cuts into squares or spoons into bowls.",
+     "note": "Keeps 3 days in the fridge. Eat cold, or warm a portion in the microwave for 1 minute."
     }
    ]
   },
@@ -15397,17 +15741,31 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 25,
+   "equipment": [
+    "a baking dish about 20 x 30 cm",
+    "a mixing bowl and two forks",
+    "a sieve",
+    "a jug and spoon",
+    "a grater",
+    "a fish slice"
+   ],
+   "method_note": "The chicken is already cooked, so it needs to be piping hot all through.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-breast-roast",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "shredded"
     },
     {
      "ref": "black-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "tortilla-wrap",
@@ -15427,25 +15785,76 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Shred {{ing:chicken-breast-roast}}. Mix with drained {{ing:black-beans-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Shred {{ing:chicken-breast-roast}} into the mixing bowl with two forks. About 5 minutes.",
+     "about_min": 5,
+     "how": "Pull the meat apart along the grain. Leave out any skin or gristle.",
+     "look_for": "Thin strands about the length of a finger, no big lumps."
     },
     {
-     "instruction": "Roll up in {{ing:tortilla-wrap}}. Lay in a dish."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:black-beans-tinned}} in the sieve. Add to the chicken. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake off the water well so the filling is not wet."
     },
     {
-     "instruction": "Mix {{ing:passata}} with {{ing:chilli-powder}}. Pour over."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Scatter {{ing:cheddar-cheese}}. Bake 20 minutes, until bubbling.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:chilli-powder}} into {{ing:passata}} in the jug. About 1 minute.",
+     "about_min": 1,
+     "note": "Chilli powders vary a lot. Taste a drop; if yours is fierce, the sauce will be too."
+    },
+    {
+     "step_group": "Fill and roll",
+     "instruction": "Spread 4 tbsp of the sauce over the base of the dish. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the back of the spoon. It stops the wraps sticking and keeps their bottoms soft."
+    },
+    {
+     "step_group": "Fill and roll",
+     "instruction": "Stir 4 tbsp more sauce into the chicken and beans. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Filling lightly coated and holding together, not swimming in sauce."
+    },
+    {
+     "step_group": "Fill and roll",
+     "instruction": "Spoon the filling down the middle of {{ing:tortilla-wrap}}. Roll each up. About 5 minutes.",
+     "about_min": 5,
+     "how": "Split the filling into 8 equal heaps first. Roll firmly, not tight, and lay each seam side down in the dish.",
+     "look_for": "8 snug rolls side by side, seams underneath so they stay closed."
+    },
+    {
+     "step_group": "Fill and roll",
+     "instruction": "Pour the rest of the sauce over the rolls. Scatter the cheese. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cover the ends of the wraps too. Bare tortilla turns hard and brittle in the oven."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 20 minutes, until bubbling and piping hot.",
+     "duration_min": 20,
+     "look_for": "Cheese melted and golden in places, sauce bubbling at the edges. A knife pushed into the middle roll for 5 seconds comes out hot. Not hot: 5 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave to stand for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The sauce stops bubbling and thickens a little, so each roll lifts out whole with a fish slice."
     }
    ]
   },
@@ -15459,17 +15868,32 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 50,
+   "equipment": [
+    "a large baking tray and baking paper",
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a mixing bowl and spoon",
+    "a baking dish about 20 x 30 cm",
+    "a grater",
+    "a fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "sweet-potato",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and diced (1.5 cm)"
     },
     {
      "ref": "black-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "tortilla-wrap",
@@ -15489,26 +15913,80 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C. Dice {{ing:sweet-potato}}. Roast 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Line the baking tray with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Mix with drained {{ing:black-beans-tinned}} and {{ing:cumin-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:sweet-potato}}. Cut into 1.5 cm dice. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut a thin slice off one side so it sits flat, then slice, cut into sticks and cut across.",
+     "look_for": "Even cubes about 1.5 cm. Small bits burn before big ones soften.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Roll up in {{ing:tortilla-wrap}}. Lay in a dish."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:black-beans-tinned}} in the sieve. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake off the water well so the filling is not wet."
     },
     {
-     "instruction": "Pour over {{ing:passata}}. Scatter {{ing:cheddar-cheese}}."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Bake 20 minutes, until bubbling.",
-     "duration_min": 20
+     "step_group": "Roast",
+     "instruction": "Spread the sweet potato on the tray. Roast at 200C for 20 minutes, until tender.",
+     "duration_min": 20,
+     "how": "One layer with space between, so it roasts rather than steams. No oil is listed, so the paper stops it sticking.",
+     "look_for": "A knife slides in with no push and the edges are starting to brown. Hard in the middle: 5 more minutes.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Fill and roll",
+     "instruction": "Tip the sweet potato into the bowl. Stir in the beans and {{ing:cumin-ground}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Squash about a third of the cubes with the back of the spoon; it holds the filling together.",
+     "look_for": "Chunky, part-mashed and evenly flecked with cumin."
+    },
+    {
+     "step_group": "Fill and roll",
+     "instruction": "Spread 4 tbsp of {{ing:passata}} over the base of the baking dish. About 1 minute.",
+     "about_min": 1,
+     "how": "It stops the wraps sticking and keeps their bottoms soft."
+    },
+    {
+     "step_group": "Fill and roll",
+     "instruction": "Spoon the filling down the middle of {{ing:tortilla-wrap}}. Roll each up. About 5 minutes.",
+     "about_min": 5,
+     "how": "Split the filling into 8 equal heaps first. Roll firmly, not tight, and lay each seam side down in the dish.",
+     "look_for": "8 snug rolls side by side, seams underneath so they stay closed."
+    },
+    {
+     "step_group": "Fill and roll",
+     "instruction": "Pour the rest of the passata over the rolls. Scatter the cheese. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cover the ends of the wraps too. Bare tortilla turns hard and brittle in the oven."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 20 minutes, until bubbling and piping hot.",
+     "duration_min": 20,
+     "look_for": "Cheese melted and golden in places, sauce bubbling at the edges. A knife pushed into the middle roll for 5 seconds comes out hot. Not hot: 5 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave to stand for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The sauce stops bubbling and thickens a little, so each roll lifts out whole with a fish slice."
     }
    ]
   },
@@ -15523,12 +16001,26 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 75,
+   "equipment": [
+    "2 large baking trays and baking paper",
+    "a sharp knife and chopping board",
+    "a pastry brush",
+    "a sieve",
+    "2 mixing bowls",
+    "a whisk or fork",
+    "a fine grater",
+    "a baking dish about 20 x 25 cm (2 litre)"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "aubergine",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced into 1 cm rounds"
     },
     {
      "ref": "olive-oil",
@@ -15538,7 +16030,8 @@
     {
      "ref": "lentils-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -15563,26 +16056,88 @@
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C. Slice {{ing:aubergine}}. Brush with {{ing:olive-oil}}. Roast 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Line both trays with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Mix drained {{ing:lentils-tinned}}, {{ing:chopped-tomatoes-tinned}} and {{ing:cinnamon-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:aubergine}}. Slice into 1 cm rounds. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Even rounds about the width of your little finger. Thin slices burn; thick ones stay spongy."
     },
     {
-     "instruction": "Layer lentils and aubergine in a dish."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:lentils-tinned}} in the sieve. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Whisk {{ing:greek-yoghurt}}, {{ing:egg-medium}} and {{ing:parmesan}}. Spread on top."
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Bake 35 minutes, until golden.",
-     "duration_min": 35
+     "step_group": "The aubergine",
+     "instruction": "Lay the slices on the trays. Brush both sides with {{ing:olive-oil}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "One layer, not overlapping. Brush thinly and share the oil across every slice: aubergine soaks it up like a sponge."
+    },
+    {
+     "step_group": "The aubergine",
+     "instruction": "Roast at 200C for 20 minutes, turning halfway, until soft and golden.",
+     "duration_min": 20,
+     "how": "Turn the slices with tongs or a fork at 10 minutes and swap the trays round.",
+     "look_for": "Soft and floppy when pressed, golden brown on both sides. Pale and firm in the middle: 5 more minutes.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Mix the lentils, {{ing:chopped-tomatoes-tinned}} and {{ing:cinnamon-ground}} in a bowl. About 2 minutes.",
+     "about_min": 2,
+     "note": "Cinnamon is the classic warm spice in moussaka. It adds depth, not sweetness.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Whisk {{ing:greek-yoghurt}}, {{ing:egg-medium}} and the parmesan in the second bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Smooth and thick like soft cream cheese, no streaks of egg.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Layer",
+     "instruction": "Spread half the lentils in the dish. Cover with half the aubergine. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Layer",
+     "instruction": "Repeat with the rest of the lentils, then the rest of the aubergine. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Lentils hidden under an even layer of aubergine."
+    },
+    {
+     "step_group": "Layer",
+     "instruction": "Spread the yoghurt topping over the top, right to the edges. About 1 minute.",
+     "about_min": 1,
+     "how": "Spoon it on in dollops, then join them up gently with the back of the spoon so it seals in the filling."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 35 minutes, until golden and set.",
+     "duration_min": 35,
+     "look_for": "Topping puffed, set and golden brown in patches, sauce bubbling at the sides. Wobbly, liquid topping: 5 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave to stand for 10 minutes before cutting.",
+     "duration_min": 10,
+     "look_for": "The layers settle, so portions hold together rather than sliding apart."
     }
    ],
    "swaps": [
@@ -15603,27 +16158,40 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 37,
+   "equipment": [
+    "a roasting tin or baking dish that holds 8 pepper halves snugly",
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a spoon"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "pepper-bell",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved through the stalk, seeds removed"
     },
     {
      "ref": "rice-white-cooked",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "a pouch, broken up"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "quartered"
     },
     {
      "ref": "feta",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "dried-oregano",
@@ -15638,17 +16206,58 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C. Halve {{ing:pepper-bell}}. Take out the seeds."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Mix {{ing:rice-white-cooked}}, chopped {{ing:cherry-tomato}}, crumbled {{ing:feta}} and {{ing:dried-oregano}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:pepper-bell}} through the stalk. Pull out the seeds and white ribs. About 4 minutes.",
+     "about_min": 4,
+     "how": "Keep the stalk on each half; it helps the cup hold its shape.",
+     "look_for": "Clean cups with no seeds left inside."
     },
     {
-     "instruction": "Fill the peppers. Drizzle with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Quarter {{ing:cherry-tomato}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Bake 35 minutes, until soft.",
-     "duration_min": 35
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:feta}} into the mixing bowl. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Small pieces, about the size of a pea."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Add {{ing:rice-white-cooked}}, the tomatoes and {{ing:dried-oregano}} to the feta. Stir together. About 2 minutes.",
+     "about_min": 2,
+     "how": "Squeeze the rice pouch to break up clumps before opening it.",
+     "look_for": "Rice loose and grainy with feta and tomato all through.",
+     "note": "Using leftover rice? It must have been cooled and chilled within an hour of cooking, and used within a day."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Sit the pepper halves cut side up in the tin. Fill with the rice mixture. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press the filling in firmly and pile it a little above the rim; it settles as it bakes."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Drizzle {{ing:olive-oil}} over the peppers and filling. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until the peppers are soft.",
+     "duration_min": 35,
+     "look_for": "Peppers soft and slumped, charred at the edges in spots, feta golden on top and the rice piping hot. Firm, shiny pepper: 5 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave for 2 minutes, then lift onto plates. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use a fish slice under each half, with a spoon to steady it. Spoon any juices from the tin over the top."
     }
    ]
   },
@@ -15663,6 +16272,17 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 25,
+   "equipment": [
+    "a colander",
+    "a large frying pan",
+    "a wooden spoon",
+    "an ovenproof baking dish about 20 x 25 cm",
+    "a cup for cracking eggs",
+    "a small bowl"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -15673,7 +16293,8 @@
     {
      "ref": "spinach",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -15693,25 +16314,76 @@
     {
      "ref": "feta",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Mix wilted {{ing:spinach}}, {{ing:chopped-tomatoes-tinned}}, {{ing:cumin-ground}} and {{ing:olive-oil}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:spinach}} in the colander. Shake off most of the water. About 2 minutes.",
+     "about_min": 2,
+     "how": "A little water left on the leaves helps them wilt in the pan."
     },
     {
-     "instruction": "Make 4 dips. Crack in {{ing:egg-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:feta}} into the small bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 12 minutes, until the whites set.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Measure {{ing:cumin-ground}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Crumble over {{ing:feta}}."
+     "step_group": "The sauce",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} and the cumin for 30 seconds, until fragrant. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Smells warm and toasty. Darkening or smoking: take it off the heat.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the tomatoes. Simmer on a medium heat for 5 minutes, until a little thicker.",
+     "duration_min": 5,
+     "look_for": "Bubbling gently, thicker and less watery. Spitting hard: turn it down.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the spinach a handful at a time. Stir for 2 minutes, until wilted.",
+     "duration_min": 2,
+     "look_for": "Dark green, collapsed and soft, stirred all through the sauce.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "The eggs",
+     "instruction": "Pour the sauce into the baking dish. Make 4 dips with the back of a spoon. About 1 minute.",
+     "about_min": 1,
+     "how": "Space the dips out so each egg has room to spread."
+    },
+    {
+     "step_group": "The eggs",
+     "instruction": "Crack {{ing:egg-medium}} into the dips, one at a time. About 2 minutes.",
+     "about_min": 2,
+     "how": "Crack each egg into the cup first, then slide it in. Bits of shell are easier to fish out of a cup."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 12 minutes, until the whites are set.",
+     "duration_min": 12,
+     "look_for": "Whites fully white and firm, no clear jelly left; yolks glossy and soft. Clear white near the yolk: 2 more minutes.",
+     "note": "Like firm yolks? Bake 3 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the feta over the top. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -15725,12 +16397,22 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 42,
+   "equipment": [
+    "a metal roasting tin about 20 x 30 cm (not glass)",
+    "a mixing bowl and whisk",
+    "a jug",
+    "oven gloves"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "plant-sausages",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thawed, if the packet says to"
     },
     {
      "ref": "vegetable-oil",
@@ -15755,18 +16437,44 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 220C. Put {{ing:plant-sausages}} and {{ing:vegetable-oil}} in a tin. Bake 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 220C, with a shelf in the middle. About 1 minute.",
+     "about_min": 1,
+     "how": "Leave space above the shelf: the batter rises a long way."
     },
     {
-     "instruction": "Whisk {{ing:flour-plain}}, {{ing:egg-medium}} and {{ing:milk-whole}} to a batter."
+     "step_group": "Get ready",
+     "instruction": "Whisk {{ing:flour-plain}} and {{ing:egg-medium}}, then {{ing:milk-whole}}, to a smooth batter. About 4 minutes.",
+     "about_min": 4,
+     "how": "Make a well in the flour, add the eggs and whisk to a thick paste, then add the milk a splash at a time so no lumps form.",
+     "look_for": "Smooth, like single cream, no lumps. Pour it into the jug.",
+     "note": "The batter rests while the sausages cook, which helps it rise."
     },
     {
-     "instruction": "Pour round the sausages at once, while the fat sizzles."
+     "step_group": "The sausages",
+     "instruction": "Put {{ing:plant-sausages}} and {{ing:vegetable-oil}} in the tin. Bake at 220C for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Oil shimmering and very hot, sausages starting to colour.",
+     "note": "The fat must be very hot or the batter will not puff up."
     },
     {
-     "instruction": "Bake 30 minutes, until risen and golden.",
-     "duration_min": 30
+     "step_group": "The batter",
+     "instruction": "Pour the batter round the sausages at once, while the fat sizzles. About 1 minute.",
+     "about_min": 1,
+     "how": "Pull the shelf out a little with oven gloves and pour straight in. It should sizzle as it hits the oil.",
+     "note": "Hot oil spits: keep your face back and wear oven gloves."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 220C for 30 minutes, until risen and golden. Keep the door shut.",
+     "duration_min": 30,
+     "look_for": "Puffed high, deep golden and crisp at the edges, firm in the middle. Pale and soft: 5 more minutes. Opening the door early makes it sink."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut into 4 and serve straight away. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Crisp edges, soft underneath around the sausages. It sinks a little as it cools; that is normal."
     }
    ]
   },
@@ -15778,6 +16486,20 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 75,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a grater",
+    "a large frying pan or wide saucepan",
+    "a wooden spoon",
+    "a medium saucepan and a whisk",
+    "a large saucepan for the pasta",
+    "a colander",
+    "a baking dish about 20 x 30 cm"
+   ],
+   "method_note": "Made with penne as a baked pasta lasagne, so no sheets are needed.",
    "course": "main",
    "ingredients": [
     {
@@ -15788,7 +16510,8 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "passata",
@@ -15813,32 +16536,110 @@
     {
      "ref": "butter-unsalted",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cubed"
     },
     {
      "ref": "cheddar-cheese",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Brown {{ing:beef-mince-5-fat}} with chopped {{ing:onion-medium}}. Add {{ing:passata}}. Simmer 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small even pieces, about 5 mm.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Whisk {{ing:milk-whole}}, {{ing:flour-plain}} and {{ing:butter-unsalted}} in a pan until thick."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Cook {{ing:penne-dry}} 2 minutes less than the packet says. Drain.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:milk-whole}}, {{ing:flour-plain}} and {{ing:butter-unsalted}} in the medium saucepan. About 2 minutes.",
+     "about_min": 2,
+     "how": "All three go in cold. You whisk them as they heat, which gives a smooth sauce with no lumps."
     },
     {
-     "instruction": "Heat the oven to 200C. Layer pasta, meat and sauce in a dish."
+     "step_group": "The meat",
+     "instruction": "On a medium-high heat, brown {{ing:beef-mince-5-fat}} in the large pan for 8 minutes.",
+     "duration_min": 8,
+     "how": "No oil needed; the mince gives out its own fat. Break it up with the spoon and leave it a minute between stirs so it colours.",
+     "look_for": "No pink left, brown and crumbly with dark crusty bits. Grey and wet: turn the heat up.",
+     "technique": "brown-mince"
     },
     {
-     "instruction": "Top with {{ing:cheddar-cheese}}. Bake 30 minutes.",
-     "duration_min": 30
+     "step_group": "The meat",
+     "instruction": "Add the onion. Cook on a medium heat for 5 minutes, until soft.",
+     "duration_min": 5,
+     "look_for": "Onion see-through and soft. Scrape up the brown bits as it softens.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Stir in {{ing:passata}}. Simmer on a low heat for 20 minutes, until thick.",
+     "duration_min": 20,
+     "how": "Small bubbles, not a rolling boil. Stir every 5 minutes.",
+     "look_for": "Thick enough to leave a trail when you draw the spoon across. Catching on the bottom: add a splash of water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Heat the oven to 200C. Put the large pan of water on a high heat. About 2 minutes.",
+     "about_min": 2,
+     "technique": "boil-water",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Cook {{ing:penne-dry}} in the boiling water for 2 minutes less than the packet, about 9 minutes.",
+     "duration_min": 9,
+     "look_for": "Bendy but still firm in the middle when bitten. It finishes cooking in the oven.",
+     "technique": "cook-pasta",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The white sauce",
+     "instruction": "On a medium heat, whisk the milk, flour and butter for 8 minutes, until thick.",
+     "duration_min": 8,
+     "how": "Whisk all the time, getting into the edges. Once it bubbles, turn to low and cook 2 minutes more to lose the floury taste.",
+     "look_for": "Smooth, glossy and thick enough to coat the back of a spoon. Lumps: whisk hard off the heat.",
+     "technique": "roux",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Drain the pasta in the colander. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "Layer",
+     "instruction": "Spread half the meat in the dish. Add half the pasta, then half the white sauce. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Layer",
+     "instruction": "Repeat the layers with the rest. Scatter the cheese over the top. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pasta covered by white sauce, so no tubes poke out to dry and burn."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 30 minutes, until golden and bubbling.",
+     "duration_min": 30,
+     "look_for": "Cheese golden brown, sauce bubbling up at the edges. Pale on top: 5 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave to stand for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "Bubbling stops and the layers firm up, so portions hold together."
     }
    ]
   },
@@ -15852,6 +16653,19 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 27,
+   "equipment": [
+    "a large baking tray and baking paper",
+    "a large mixing bowl",
+    "a table knife",
+    "a jug",
+    "a 6 cm round cutter (or a glass)",
+    "a pastry brush",
+    "a wire rack",
+    "a bowl and whisk for the cream"
+   ],
    "course": "pudding",
    "ingredients": [
     {
@@ -15862,7 +16676,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 85,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cut into 1 cm cubes"
     },
     {
      "ref": "sugar-caster",
@@ -15882,25 +16697,91 @@
     {
      "ref": "double-cream",
      "quantity": 150,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 220C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 220C. Line the tray with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Rub {{ing:butter-unsalted}} into {{ing:flour-self-raising}}. Stir in {{ing:sugar-caster}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into the bowl. Add {{ing:butter-unsalted}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut the butter into 1 cm cubes straight from the fridge. Cold butter gives taller, lighter scones."
     },
     {
-     "instruction": "Add {{ing:milk-whole}}. Bring together lightly. Pat to 3 cm thick."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:milk-whole}} into the jug. About 1 minute.",
+     "about_min": 1,
+     "note": "1 tbsp of it is kept in the jug to brush the tops."
     },
     {
-     "instruction": "Cut into 8 rounds. Bake 12 minutes, until risen and golden.",
-     "duration_min": 12
+     "step_group": "The dough",
+     "instruction": "Rub the butter into the flour with your fingertips for 4 minutes, until like breadcrumbs.",
+     "about_min": 4,
+     "how": "Lift the flour and butter and let it fall as you rub, so it stays cool and airy.",
+     "look_for": "Fine crumbs with no lumps of butter bigger than a pea.",
+     "technique": "rub-in"
     },
     {
-     "instruction": "Serve with {{ing:jam-strawberry}} and whipped {{ing:double-cream}}."
+     "step_group": "The dough",
+     "instruction": "Stir in {{ing:sugar-caster}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Pour in all but 1 tbsp of the milk. Mix with the knife to a soft dough. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the mix with the table knife rather than stirring; it keeps the dough light.",
+     "look_for": "Soft and a little sticky, no dry flour at the bottom. Dry and crumbly: add a splash more of the milk."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Tip onto the baking paper. Pat gently to 3 cm thick. About 1 minute.",
+     "about_min": 1,
+     "how": "Use your hands, not a rolling pin, and do not knead. The less it is handled, the higher it rises."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Cut out rounds with the cutter. Re-pat the trimmings to make 8. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press straight down and lift; do not twist. Twisting seals the edge and stops the rise.",
+     "look_for": "8 straight-sided rounds, about 3 cm tall."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Space out on the tray. Brush the tops with the last of the milk. About 1 minute.",
+     "about_min": 1,
+     "how": "Brush only the tops. Milk running down the sides glues them and they rise lopsided."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 220C for 12 minutes, until risen and golden.",
+     "duration_min": 12,
+     "look_for": "Risen tall, golden on top, a hollow sound when tapped underneath. Pale and doughy at the sides: 2 more minutes."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Cool on the wire rack for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Warm, not hot, and they pull apart cleanly by hand."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Whisk {{ing:double-cream}} for about 3 minutes, to soft peaks.",
+     "about_min": 3,
+     "look_for": "Thick, holding soft peaks that flop over at the tip. Grainy or stiff: stop now, it is turning to butter.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Split the scones. Serve with {{ing:jam-strawberry}} and the cream. About 2 minutes.",
+     "about_min": 2,
+     "note": "Best eaten the day they are baked."
     }
    ]
   },
@@ -15914,6 +16795,19 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 22,
+   "equipment": [
+    "a large baking tray and baking paper",
+    "a grater",
+    "a large mixing bowl",
+    "a jug and fork",
+    "a table knife",
+    "a 6 cm round cutter (or a glass)",
+    "a pastry brush",
+    "a wire rack"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -15924,12 +16818,14 @@
     {
      "ref": "butter-unsalted",
      "quantity": 75,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cut into 1 cm cubes"
     },
     {
      "ref": "cheddar-cheese",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated, 30 g kept for the tops"
     },
     {
      "ref": "mustard-dijon",
@@ -15944,20 +16840,78 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 220C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 220C. Line the tray with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Rub {{ing:butter-unsalted}} into {{ing:flour-self-raising}}. Stir in most of {{ing:cheddar-cheese}}."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. Set a small handful (about 30 g) aside for the tops. About 3 minutes.",
+     "about_min": 3,
+     "note": "A strong, mature cheddar gives the most flavour."
     },
     {
-     "instruction": "Add {{ing:milk-whole}} with {{ing:mustard-dijon}}. Bring together lightly."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into the bowl. Add {{ing:butter-unsalted}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut the butter into 1 cm cubes straight from the fridge. Cold butter gives taller, lighter scones."
     },
     {
-     "instruction": "Cut into 8 rounds. Top with the rest of the cheese."
+     "step_group": "Get ready",
+     "instruction": "Whisk {{ing:mustard-dijon}} into {{ing:milk-whole}} in the jug. About 1 minute.",
+     "about_min": 1,
+     "note": "1 tbsp of it is kept in the jug to brush the tops."
     },
     {
-     "instruction": "Bake 12 minutes, until golden.",
-     "duration_min": 12
+     "step_group": "The dough",
+     "instruction": "Rub the butter into the flour with your fingertips for 4 minutes, until like breadcrumbs.",
+     "about_min": 4,
+     "how": "Lift the flour and butter and let it fall as you rub, so it stays cool and airy.",
+     "look_for": "Fine crumbs with no lumps of butter bigger than a pea.",
+     "technique": "rub-in"
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Stir in the larger heap of cheese. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Pour in all but 1 tbsp of the milk. Mix with the knife to a soft dough. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the mix with the table knife rather than stirring; it keeps the dough light.",
+     "look_for": "Soft and a little sticky, no dry flour at the bottom. Dry and crumbly: add a splash more of the milk."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Tip onto the baking paper. Pat gently to 3 cm thick. About 1 minute.",
+     "about_min": 1,
+     "how": "Use your hands, not a rolling pin, and do not knead. The less it is handled, the higher it rises."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Cut out rounds with the cutter. Re-pat the trimmings to make 8. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press straight down and lift; do not twist. Twisting seals the edge and stops the rise."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Space out on the tray. Brush with the last milk. Top with the kept cheese. About 2 minutes.",
+     "about_min": 2,
+     "how": "Brush only the tops, then press the cheese on lightly so it stays put."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 220C for 12 minutes, until risen and golden.",
+     "duration_min": 12,
+     "look_for": "Risen, cheese melted and golden brown, a hollow sound when tapped underneath. Pale at the sides: 2 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cool on the wire rack for 10 minutes. Serve warm.",
+     "duration_min": 10,
+     "look_for": "Warm, not hot, and they split cleanly by hand.",
+     "note": "Best eaten the day they are baked."
     }
    ]
   },
@@ -15971,12 +16925,25 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 65,
+   "equipment": [
+    "a large baking tray and baking paper",
+    "a large mixing bowl",
+    "a jug",
+    "a wooden spoon or table knife",
+    "a sharp knife",
+    "a wire rack",
+    "a clean tea towel"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "flour-plain",
      "quantity": 500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "1 tbsp kept back for shaping"
     },
     {
      "ref": "bicarbonate-of-soda",
@@ -16001,20 +16968,58 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Line the tray with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Mix {{ing:flour-plain}}, {{ing:bicarbonate-of-soda}} and {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-plain}} into the bowl. Take out 1 tbsp for shaping. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Stir in {{ing:natural-yoghurt}} and {{ing:milk-whole}} to a soft dough."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:bicarbonate-of-soda}} and {{ing:salt}} into the flour. About 1 minute.",
+     "about_min": 1,
+     "how": "Rub any lumps of bicarbonate between your fingers. A lump leaves a bitter yellow spot in the bread."
     },
     {
-     "instruction": "Shape into a round. Cut a deep cross on top."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:milk-whole}} into {{ing:natural-yoghurt}} in the jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 35 minutes, until it sounds hollow underneath.",
-     "duration_min": 35
+     "step_group": "The dough",
+     "instruction": "Pour the yoghurt mix into the flour. Stir for 1 minute to a soft, sticky dough.",
+     "about_min": 1,
+     "how": "Stop as soon as there is no dry flour. Work straight away: the bicarbonate starts rising as soon as it is wet.",
+     "look_for": "Soft, shaggy and sticky. Overmixing makes a heavy loaf."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Dust your hands with the kept flour. Shape into a round about 18 cm across. About 1 minute.",
+     "about_min": 1,
+     "how": "Tip it onto the lined tray and tuck the edges under lightly. No kneading.",
+     "look_for": "A rough dome about 4 cm high."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Cut a deep cross on top, about halfway down. About 1 minute.",
+     "about_min": 1,
+     "how": "Dip the knife in the last of the kept flour so it does not drag. The deep cross lets the heat into the middle."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 35 minutes, until it sounds hollow underneath.",
+     "duration_min": 35,
+     "look_for": "Deep golden crust, a hollow knock when you turn it over and tap the base. A dull thud: 5 more minutes, straight on the shelf."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool on the wire rack under the tea towel for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Cool enough to cut cleanly. Hot bread squashes and turns gummy.",
+     "note": "The tea towel keeps the crust soft. Best eaten the same day; it toasts well after."
     }
    ]
   },
@@ -16028,12 +17033,24 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 100,
+   "equipment": [
+    "a 20 cm square tin",
+    "baking paper and scissors",
+    "a medium saucepan",
+    "a wooden spoon",
+    "a measuring spoon",
+    "a sharp knife"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 125,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cubed"
     },
     {
      "ref": "sugar-soft-brown",
@@ -16053,20 +17070,59 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm square tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the square tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut one strip to cover the base and two opposite sides, with extra hanging over to lift the slab out."
     },
     {
-     "instruction": "Melt {{ing:butter-unsalted}}, {{ing:sugar-soft-brown}} and {{ing:golden-syrup}}."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:butter-unsalted}}, {{ing:sugar-soft-brown}} and {{ing:golden-syrup}} in the saucepan. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dip the measuring spoon in hot water first and the syrup slides off cleanly."
     },
     {
-     "instruction": "Stir in {{ing:oats-rolled}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:oats-rolled}} into a bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Press into the tin. Bake 25 minutes, until golden.",
-     "duration_min": 25
+     "step_group": "The mix",
+     "instruction": "On a low heat, melt the butter mixture for 4 minutes, stirring, until smooth.",
+     "duration_min": 4,
+     "look_for": "Butter melted, sugar nearly dissolved, glossy and smooth. Do not let it boil, or the flapjacks set rock hard."
     },
     {
-     "instruction": "Cut into 12 while warm. Cool in the tin."
+     "step_group": "The mix",
+     "instruction": "Take off the heat. Stir in the oats. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Every oat coated and shiny, no dry patches."
+    },
+    {
+     "step_group": "The mix",
+     "instruction": "Tip into the tin. Press down firmly and level. About 1 minute.",
+     "about_min": 1,
+     "how": "Press with the back of the spoon right into the corners. Firm pressing helps them hold together."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 25 minutes, until golden.",
+     "duration_min": 25,
+     "look_for": "Golden all over, a little darker at the edges, still soft in the middle; it firms as it cools. Dark brown edges mean hard flapjacks."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 10 minutes, then cut into 12 pieces.",
+     "duration_min": 10,
+     "how": "Cut right through to the base while still warm. Cut once cold and they crack.",
+     "look_for": "Still soft and warm, firm enough for a clean cut that holds its line."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Leave in the tin for 1 hour, until cold and firm.",
+     "duration_min": 60,
+     "look_for": "Firm all through, and the slab lifts out on its paper in one piece.",
+     "note": "Keeps a week in a tin."
     }
    ]
   },
@@ -16080,12 +17136,27 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 95,
+   "equipment": [
+    "a 20 cm square tin",
+    "baking paper and scissors",
+    "a sharp knife and chopping board",
+    "a jug and fork",
+    "a small saucepan",
+    "a large mixing bowl",
+    "a wooden spoon",
+    "a large metal spoon",
+    "a skewer"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cubed"
     },
     {
      "ref": "sugar-soft-brown",
@@ -16095,7 +17166,8 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "flour-plain",
@@ -16105,22 +17177,75 @@
     {
      "ref": "white-chocolate",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped into small chunks"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm square tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the square tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut one strip to cover the base and two opposite sides, with extra hanging over to lift the slab out."
     },
     {
-     "instruction": "Melt {{ing:butter-unsalted}}. Beat in {{ing:sugar-soft-brown}} and {{ing:egg-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:white-chocolate}} into small chunks. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about the size of a hazelnut."
     },
     {
-     "instruction": "Fold in {{ing:flour-plain}} and chopped {{ing:white-chocolate}}."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 25 minutes, until barely set in the middle.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-plain}} into a bowl. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "On a low heat, melt {{ing:butter-unsalted}} for 3 minutes. Pour into the large bowl.",
+     "duration_min": 3,
+     "look_for": "Fully melted and golden, not sizzling or browning."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Leave the butter to cool for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Warm, not hot, when you touch the bowl. Hot butter scrambles the eggs."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Beat in {{ing:sugar-soft-brown}} for 1 minute, then the eggs. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Glossy, smooth and toffee-coloured, no streaks of egg."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the flour and white chocolate with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "No dry flour left. Stop as soon as it disappears; overmixing makes them cakey.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Spread into the tin and level the top. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 25 minutes, until barely set in the middle.",
+     "duration_min": 25,
+     "look_for": "Golden and crackly on top, firm at the edges, a gentle wobble in the centre. A skewer comes out with moist crumbs, not wet batter."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 1 hour, then cut into 16 squares.",
+     "duration_min": 60,
+     "look_for": "Firm and fudgy all through. Cut warm and they fall apart.",
+     "note": "Keeps 4 days in a tin."
     }
    ]
   },
@@ -16134,12 +17259,28 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 110,
+   "equipment": [
+    "scales and measuring spoons",
+    "a 20 cm square tin, at least 5 cm deep",
+    "baking paper and scissors",
+    "a large mixing bowl and a smaller bowl",
+    "an electric hand whisk (or a wooden spoon and some elbow)",
+    "a jug and a fork",
+    "a large metal spoon and a spatula",
+    "a skewer or thin knife",
+    "a wire rack",
+    "a small saucepan and a spoon"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -16149,7 +17290,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -16169,26 +17311,96 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut one strip to cover the base and two opposite sides, with extra hanging over to lift the cake out. A dab of the soft butter holds it in place.",
+     "look_for": "Paper flat on the base and standing a little above the rim."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-caster}} until pale and fluffy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} into the large bowl. It must be soft. About 1 minute.",
+     "about_min": 1,
+     "how": "Soft means a finger leaves a dent without pushing hard. Hard from the fridge? Cut it small and leave 30 minutes, or microwave in 5-second bursts.",
+     "look_for": "Soft and creamy, not melted or oily."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Eggs at room temperature mix in more smoothly. Fridge-cold? Stand them in warm water for 5 minutes first."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into a bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Spread with {{ing:jam-strawberry}} once baked."
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}} for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "how": "Use the electric whisk on medium. Scrape the sides down with the spatula halfway. By hand it takes about 8 minutes.",
+     "look_for": "Much paler, almost cream-coloured, light and soft. Still yellow and grainy: keep going.",
+     "technique": "cream-butter-sugar"
     },
     {
-     "instruction": "Bake 40 minutes, until a skewer comes out clean.",
-     "duration_min": 40
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter of the egg, beat until it disappears, then add the next.",
+     "look_for": "Smooth and glossy. If it starts to look curdled, beat in a spoonful of the flour."
     },
     {
-     "instruction": "Scatter with {{ing:desiccated-coconut}}."
+     "step_group": "The batter",
+     "instruction": "Fold in the flour with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut down through the middle and turn the mixture over, rotating the bowl. Gentle strokes keep the air in.",
+     "look_for": "No streaks of dry flour left. Stop as soon as it is mixed: overmixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Spoon into the tin. Level the top with the spatula. About 1 minute.",
+     "about_min": 1,
+     "how": "Push it into the corners and make a slight dip in the middle so it rises flat."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 35 minutes, until a skewer comes out clean.",
+     "duration_min": 35,
+     "look_for": "Golden, risen and springs back when pressed. A skewer in the middle comes out clean. Wet batter on it: 5 more minutes, then test again."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The cake shrinks a little from the sides and is firm enough to lift."
+    },
+    {
+     "step_group": "Topping",
+     "instruction": "On a low heat, warm {{ing:jam-strawberry}} in a small pan for 1 minute, until runny.",
+     "duration_min": 1,
+     "look_for": "Loose and spreadable, not bubbling. A microwave works too: 15 seconds."
+    },
+    {
+     "step_group": "Topping",
+     "instruction": "Spread the jam over the warm cake in the tin. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the back of a spoon, right to the edges. Warm cake takes the jam in a little."
+    },
+    {
+     "step_group": "Topping",
+     "instruction": "Scatter {{ing:desiccated-coconut}} over the jam. Press lightly. About 1 minute.",
+     "about_min": 1,
+     "how": "Press with your palm so it sticks while the jam is still warm.",
+     "look_for": "An even white layer with no bare patches of jam."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 1 hour, then lift out and cut into 10. About 3 minutes.",
+     "duration_min": 60,
+     "look_for": "Jam set and tacky, not runny, and the cake cool through.",
+     "note": "Keeps 3 days in a tin."
     }
    ]
   },
@@ -16202,12 +17414,29 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 145,
+   "equipment": [
+    "scales and measuring spoons",
+    "a 900 g (2 lb) loaf tin",
+    "baking paper and scissors",
+    "a large mixing bowl and a smaller bowl",
+    "an electric hand whisk (or a wooden spoon and some elbow)",
+    "a jug and a fork",
+    "a large metal spoon and a spatula",
+    "a skewer or thin knife",
+    "a wire rack",
+    "a fine grater and a sieve",
+    "a microwave-safe bowl and a teaspoon"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -16217,7 +17446,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -16227,41 +17457,122 @@
     {
      "ref": "cocoa-powder",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sifted"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then 2 tbsp juiced"
     },
     {
      "ref": "dark-chocolate",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into pieces"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut one long strip to cover the base and both long sides, with extra hanging over to lift the loaf out. A dab of the soft butter holds it.",
+     "look_for": "Paper flat on the base and long sides, overhanging a little to lift with."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-caster}} until pale and fluffy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} into the large bowl. It must be soft. About 1 minute.",
+     "about_min": 1,
+     "how": "Soft means a finger leaves a dent without pushing hard. Hard from the fridge? Cut it small and leave 30 minutes, or microwave in 5-second bursts.",
+     "look_for": "Soft and creamy, not melted or oily."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Eggs at room temperature mix in more smoothly. Fridge-cold? Stand them in warm water for 5 minutes first."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into a bowl. Sift in {{ing:cocoa-powder}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Fold in {{ing:cocoa-powder}} and the zest of {{ing:orange}}."
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:orange}}. Squeeze 2 tbsp of its juice. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use the fine side of the grater and take only the orange skin; the white pith underneath is bitter."
     },
     {
-     "instruction": "Bake 40 minutes, until a skewer comes out clean.",
-     "duration_min": 40
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}} for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "how": "Use the electric whisk on medium. Scrape the sides down with the spatula halfway. By hand it takes about 8 minutes.",
+     "look_for": "Much paler, almost cream-coloured, light and soft. Still yellow and grainy: keep going.",
+     "technique": "cream-butter-sugar"
     },
     {
-     "instruction": "Drizzle with melted {{ing:dark-chocolate}}."
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter of the egg, beat until it disappears, then add the next.",
+     "look_for": "Smooth and glossy. If it starts to look curdled, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the flour and cocoa with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut down through the middle and turn the mixture over, rotating the bowl. Gentle strokes keep the air in.",
+     "look_for": "No streaks of dry flour left. Stop as soon as it is mixed: overmixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Stir in the orange zest and 2 tbsp juice. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Soft enough to drop off the spoon when tapped. Stiff: add a little more of the juice."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Spoon into the tin. Level the top with the spatula. About 1 minute.",
+     "about_min": 1,
+     "how": "Push it into the corners and make a slight dip in the middle so it rises flat."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 50 minutes, until a skewer comes out clean.",
+     "duration_min": 50,
+     "look_for": "Risen and cracked along the top, springs back when pressed. A skewer in the middle comes out clean. Wet batter on it: 5 more minutes, then test again."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The cake shrinks a little from the sides and is firm enough to lift."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Turn out onto the wire rack. Cool for 1 hour before slicing.",
+     "duration_min": 60,
+     "how": "Lift the loaf out by its paper, peel the paper away and sit it on the rack.",
+     "look_for": "Cool all through when you touch the base. Warm cake crumbles when cut.",
+     "note": "Keeps 3 days in a tin."
+    },
+    {
+     "step_group": "To finish",
+     "instruction": "Melt {{ing:dark-chocolate}} in the microwave in 20-second bursts. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir between each burst; the last pieces melt in the heat of the rest.",
+     "look_for": "Smooth and glossy. Thick and grainy means it overheated."
+    },
+    {
+     "step_group": "To finish",
+     "instruction": "Drizzle the chocolate over the loaf. Leave 20 minutes to set.",
+     "duration_min": 20,
+     "how": "Flick it off a teaspoon in thin lines from side to side.",
+     "look_for": "Chocolate firm and matt, no longer sticky to touch."
     }
    ]
   },
@@ -16275,12 +17586,31 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 65,
+   "equipment": [
+    "scales and measuring spoons",
+    "a 20 cm round cake tin with a fixed base (not loose-bottomed)",
+    "baking paper and scissors",
+    "a large mixing bowl and a smaller bowl",
+    "an electric hand whisk (or a wooden spoon and some elbow)",
+    "a jug and a fork",
+    "a large metal spoon and a spatula",
+    "a skewer or thin knife",
+    "a wire rack",
+    "a large serrated or sharp knife and chopping board",
+    "kitchen paper",
+    "a serving plate",
+    "oven gloves"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -16290,7 +17620,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -16300,7 +17631,8 @@
     {
      "ref": "pineapple",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 1 cm rings and cored"
     },
     {
      "ref": "golden-syrup",
@@ -16315,26 +17647,103 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Draw round the tin on the paper, cut out the base, then a long strip for the sides. A dab of the soft butter on the tin holds the paper in place.",
+     "look_for": "Paper flat on the base and standing a little above the rim."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-caster}} until pale and fluffy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} into the large bowl. It must be soft. About 1 minute.",
+     "about_min": 1,
+     "how": "Soft means a finger leaves a dent without pushing hard. Hard from the fridge? Cut it small and leave 30 minutes, or microwave in 5-second bursts.",
+     "look_for": "Soft and creamy, not melted or oily."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Eggs at room temperature mix in more smoothly. Fridge-cold? Stand them in warm water for 5 minutes first."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into a bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Lay rings of {{ing:pineapple}} and {{ing:glace-cherries}} over {{ing:golden-syrup}} in the tin first."
+     "step_group": "Get ready",
+     "instruction": "Cut the top, base and skin off {{ing:pineapple}}. About 5 minutes.",
+     "about_min": 5,
+     "how": "Stand it on the board and slice the skin off from top to bottom. Dig out any brown eyes with the knife tip."
     },
     {
-     "instruction": "Bake 40 minutes, until a skewer comes out clean.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Slice into 1 cm rings. Cut out the woody cores. About 4 minutes.",
+     "about_min": 4,
+     "how": "Use an apple corer or a small round cutter, or cut round the core with the knife. Pat the rings dry with kitchen paper.",
+     "note": "You need about 7 rings to cover the tin. Keep the rest of the fruit for another day."
     },
     {
-     "instruction": "Turn out upside down while warm."
+     "step_group": "The tin",
+     "instruction": "Spread {{ing:golden-syrup}} over the paper in the tin. About 1 minute.",
+     "about_min": 1,
+     "how": "Dip the spoon in hot water first and the syrup slides off cleanly."
+    },
+    {
+     "step_group": "The tin",
+     "instruction": "Lay the rings on the syrup. Put {{ing:glace-cherries}} in the centres and gaps. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Rings snug in one layer, a cherry in each hole. This side becomes the top."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}} for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "how": "Use the electric whisk on medium. Scrape the sides down with the spatula halfway. By hand it takes about 8 minutes.",
+     "look_for": "Much paler, almost cream-coloured, light and soft. Still yellow and grainy: keep going.",
+     "technique": "cream-butter-sugar"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter of the egg, beat until it disappears, then add the next.",
+     "look_for": "Smooth and glossy. If it starts to look curdled, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the flour with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut down through the middle and turn the mixture over, rotating the bowl. Gentle strokes keep the air in.",
+     "look_for": "No streaks of dry flour left. Stop as soon as it is mixed: overmixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Spoon the batter over the fruit. Spread level. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dollop it all over, then spread gently with the spatula so the rings stay in place."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 45 minutes, until a skewer comes out clean.",
+     "duration_min": 45,
+     "look_for": "Golden, risen and springs back when pressed. A skewer in the middle comes out clean. Wet batter on it: 5 more minutes, then test again."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The syrup stops bubbling at the edge. Wait too long and it sets, gluing the fruit to the paper."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Turn out upside down onto a plate while warm. Peel off the paper. About 1 minute.",
+     "about_min": 1,
+     "how": "Run a knife round the edge, put the plate on top, then flip with oven gloves holding both.",
+     "look_for": "Fruit on top, glossy with syrup. Any stuck pieces can be pressed back on.",
+     "note": "Serve warm, or leave 30 minutes to cool. Keeps 2 days in the fridge."
     }
    ]
   },
@@ -16348,12 +17757,28 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 115,
+   "equipment": [
+    "scales and measuring spoons",
+    "a 20 cm springform or loose-bottomed tin, at least 7 cm deep",
+    "baking paper and scissors",
+    "a large mixing bowl and a smaller bowl",
+    "an electric hand whisk (or a wooden spoon and some elbow)",
+    "a jug and a fork",
+    "a large metal spoon and a spatula",
+    "a skewer or thin knife",
+    "a wire rack",
+    "a sharp knife and chopping board"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -16363,7 +17788,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -16373,7 +17799,8 @@
     {
      "ref": "rhubarb",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and cut into 2 cm pieces"
     },
     {
      "ref": "custard-powder",
@@ -16383,26 +17810,91 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Draw round the base on the paper and cut it out. Clip the paper under the ring, or sit it on the base. A dab of the soft butter on the sides helps it release.",
+     "look_for": "Paper flat on the base and standing a little above the rim."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-caster}} until pale and fluffy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} into the large bowl. It must be soft. About 1 minute.",
+     "about_min": 1,
+     "how": "Soft means a finger leaves a dent without pushing hard. Hard from the fridge? Cut it small and leave 30 minutes, or microwave in 5-second bursts.",
+     "look_for": "Soft and creamy, not melted or oily."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Eggs at room temperature mix in more smoothly. Fridge-cold? Stand them in warm water for 5 minutes first."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into a bowl. Stir in {{ing:custard-powder}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fold in {{ing:custard-powder}}. Dot with chopped {{ing:rhubarb}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:rhubarb}}. Cut into 2 cm pieces. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off the leaf end and the root end and throw them away; the leaves are poisonous.",
+     "look_for": "Even pieces about 2 cm long."
     },
     {
-     "instruction": "Bake 40 minutes, until a skewer comes out clean.",
-     "duration_min": 40
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}} for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "how": "Use the electric whisk on medium. Scrape the sides down with the spatula halfway. By hand it takes about 8 minutes.",
+     "look_for": "Much paler, almost cream-coloured, light and soft. Still yellow and grainy: keep going.",
+     "technique": "cream-butter-sugar"
     },
     {
-     "instruction": "Cool before slicing."
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter of the egg, beat until it disappears, then add the next.",
+     "look_for": "Smooth and glossy. If it starts to look curdled, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the flour and custard powder with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut down through the middle and turn the mixture over, rotating the bowl. Gentle strokes keep the air in.",
+     "look_for": "No streaks of dry flour left. Stop as soon as it is mixed: overmixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Spoon into the tin. Level the top with the spatula. About 1 minute.",
+     "about_min": 1,
+     "how": "Push it into the corners and make a slight dip in the middle so it rises flat."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Scatter the rhubarb over the top. Press in lightly. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Rhubarb half-sunk and evenly spread; it sinks further as the cake rises."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 45 minutes, until a skewer comes out clean.",
+     "duration_min": 45,
+     "look_for": "Golden, risen round the fruit and springs back when pressed. A skewer in the middle comes out clean, apart from rhubarb juice. Wet batter: 5 more minutes."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The cake shrinks a little from the sides and is firm enough to lift."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Turn out onto the wire rack. Cool for 1 hour before slicing.",
+     "duration_min": 60,
+     "how": "Unclip the ring and slide the cake, on its base and paper, onto the rack. The fruit stays on top.",
+     "look_for": "Cool all through when you touch the base. Warm cake crumbles when cut.",
+     "note": "Keeps 3 days in a tin."
     }
    ]
   },
@@ -16416,22 +17908,41 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 115,
+   "equipment": [
+    "scales and measuring spoons",
+    "a 20 cm springform or loose-bottomed tin, at least 7 cm deep",
+    "baking paper and scissors",
+    "a large mixing bowl and a smaller bowl",
+    "an electric hand whisk (or a wooden spoon and some elbow)",
+    "a jug and a fork",
+    "a large metal spoon and a spatula",
+    "a skewer or thin knife",
+    "a wire rack",
+    "a sharp knife and chopping board",
+    "a cup"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, at room temperature"
     },
     {
      "ref": "sugar-caster",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "1 tbsp kept back for the top"
     },
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -16441,7 +17952,8 @@
     {
      "ref": "plums",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and stoned"
     },
     {
      "ref": "ground-almonds",
@@ -16451,26 +17963,101 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Draw round the base on the paper and cut it out. Clip the paper under the ring, or sit it on the base. A dab of the soft butter on the sides helps it release.",
+     "look_for": "Paper flat on the base and standing a little above the rim."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-caster}} until pale and fluffy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} into the large bowl. It must be soft. About 1 minute.",
+     "about_min": 1,
+     "how": "Soft means a finger leaves a dent without pushing hard. Hard from the fridge? Cut it small and leave 30 minutes, or microwave in 5-second bursts.",
+     "look_for": "Soft and creamy, not melted or oily."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:sugar-caster}}. Put 1 tbsp of it in a cup for the top. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Eggs at room temperature mix in more smoothly. Fridge-cold? Stand them in warm water for 5 minutes first."
     },
     {
-     "instruction": "Fold in {{ing:ground-almonds}}. Press halved {{ing:plums}} into the top."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into a bowl. Stir in {{ing:ground-almonds}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 40 minutes, until a skewer comes out clean.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:plums}}. Twist out the stones. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut round each plum along the line, twist the halves apart and lever the stone out with the knife tip."
     },
     {
-     "instruction": "Dust with sugar to serve."
+     "step_group": "The batter",
+     "instruction": "Beat the butter with the rest of the sugar for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "how": "Use the electric whisk on medium. Scrape the sides down with the spatula halfway. By hand it takes about 8 minutes.",
+     "look_for": "Much paler, almost cream-coloured, light and soft. Still yellow and grainy: keep going.",
+     "technique": "cream-butter-sugar"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter of the egg, beat until it disappears, then add the next.",
+     "look_for": "Smooth and glossy. If it starts to look curdled, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the flour and almonds with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut down through the middle and turn the mixture over, rotating the bowl. Gentle strokes keep the air in.",
+     "look_for": "No streaks of dry flour left. Stop as soon as it is mixed: overmixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Spoon into the tin. Level the top with the spatula. About 1 minute.",
+     "about_min": 1,
+     "how": "Push it into the corners and make a slight dip in the middle so it rises flat."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Press the plum halves into the top, cut side up. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Plums half-sunk, close together; they sink further as it bakes."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 45 minutes, until a skewer comes out clean.",
+     "duration_min": 45,
+     "look_for": "Golden, risen round the plums and springs back when pressed. A skewer in the middle comes out clean, apart from plum juice. Wet batter: 5 more minutes."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Sprinkle the kept 1 tbsp sugar over the hot cake. About 1 minute.",
+     "about_min": 1,
+     "how": "Straight from the oven, so it sticks and sparkles on top."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The cake shrinks a little from the sides and is firm enough to lift."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Turn out onto the wire rack. Cool for 1 hour before slicing.",
+     "duration_min": 60,
+     "how": "Unclip the ring and slide the cake, on its base and paper, onto the rack. The fruit stays on top.",
+     "look_for": "Cool all through when you touch the base. Warm cake crumbles when cut.",
+     "note": "Keeps 3 days in a tin."
     }
    ]
   },
@@ -16484,12 +18071,30 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 115,
+   "equipment": [
+    "scales and measuring spoons",
+    "a 20 cm springform or loose-bottomed tin, at least 7 cm deep",
+    "baking paper and scissors",
+    "a large mixing bowl and a smaller bowl",
+    "an electric hand whisk (or a wooden spoon and some elbow)",
+    "a jug and a fork",
+    "a large metal spoon and a spatula",
+    "a skewer or thin knife",
+    "a wire rack",
+    "a cup and a teaspoon",
+    "a vegetable peeler",
+    "a sharp knife and chopping board"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soft, at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -16499,7 +18104,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -16509,36 +18115,118 @@
     {
      "ref": "pear",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored and thinly sliced"
     },
     {
      "ref": "cocoa-powder",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "mixed to a paste with 3 tbsp hot water"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the tin with baking paper. About 4 minutes.",
+     "about_min": 4,
+     "how": "Draw round the base on the paper and cut it out. Clip the paper under the ring, or sit it on the base. A dab of the soft butter on the sides helps it release.",
+     "look_for": "Paper flat on the base and standing a little above the rim."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-caster}} until pale and fluffy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} into the large bowl. It must be soft. About 1 minute.",
+     "about_min": 1,
+     "how": "Soft means a finger leaves a dent without pushing hard. Hard from the fridge? Cut it small and leave 30 minutes, or microwave in 5-second bursts.",
+     "look_for": "Soft and creamy, not melted or oily."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1,
+     "how": "Eggs at room temperature mix in more smoothly. Fridge-cold? Stand them in warm water for 5 minutes first."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into a bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fold in {{ing:cocoa-powder}}. Press sliced {{ing:pear}} into the top."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:cocoa-powder}} with 3 tbsp hot water in a cup to a smooth paste. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use water from a kettle that has boiled and stood a minute. Press out lumps with the back of a teaspoon.",
+     "look_for": "Thick, glossy and smooth. No dry lumps.",
+     "note": "Dry cocoa stirred into the batter stiffens it and leaves dusty pockets."
     },
     {
-     "instruction": "Bake 40 minutes, until a skewer comes out clean.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Peel and core {{ing:pear}}. Slice thinly, about 5 mm. About 4 minutes.",
+     "about_min": 4,
+     "how": "Quarter each pear, cut out the core, then slice each quarter lengthways.",
+     "note": "Slice the pears last; they turn brown if left sitting."
     },
     {
-     "instruction": "Cool before slicing."
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}} for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "how": "Use the electric whisk on medium. Scrape the sides down with the spatula halfway. By hand it takes about 8 minutes.",
+     "look_for": "Much paler, almost cream-coloured, light and soft. Still yellow and grainy: keep going.",
+     "technique": "cream-butter-sugar"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter of the egg, beat until it disappears, then add the next.",
+     "look_for": "Smooth and glossy. If it starts to look curdled, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the flour with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut down through the middle and turn the mixture over, rotating the bowl. Gentle strokes keep the air in.",
+     "look_for": "No streaks of dry flour left. Stop as soon as it is mixed: overmixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in the cocoa paste. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Evenly chocolate-brown with no pale streaks."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Spoon into the tin. Level the top with the spatula. About 1 minute.",
+     "about_min": 1,
+     "how": "Push it into the corners and make a slight dip in the middle so it rises flat."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fan the pear slices over the top. Press in lightly. About 2 minutes.",
+     "about_min": 2,
+     "how": "Overlap them in a circle round the edge, then fill the middle.",
+     "look_for": "Pears half-sunk in a neat ring; they sink a little more as it bakes."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 45 minutes, until a skewer comes out clean.",
+     "duration_min": 45,
+     "look_for": "Risen round the pears and springs back when pressed. A skewer in the middle comes out clean, apart from pear juice. Wet batter: 5 more minutes."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool in the tin for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The cake shrinks a little from the sides and is firm enough to lift."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Turn out onto the wire rack. Cool for 1 hour before slicing.",
+     "duration_min": 60,
+     "how": "Unclip the ring and slide the cake, on its base and paper, onto the rack. The fruit stays on top.",
+     "look_for": "Cool all through when you touch the base. Warm cake crumbles when cut.",
+     "note": "Keeps 3 days in a tin."
     }
    ]
   },
