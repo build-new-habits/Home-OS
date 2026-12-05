@@ -13539,6 +13539,56 @@
    ]
   },
   {
+   "slug": "part-bday-quick-pizza-dough",
+   "name": "Dough (from Quick margherita pizza)",
+   "part": "Dough",
+   "part_of": {
+    "slug": "bday-quick-pizza",
+    "name": "Quick margherita pizza"
+   },
+   "cuisine": "Birthday",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 8,
+   "method_note": "Part of Quick margherita pizza, on its own.",
+   "ingredients": [
+    {
+     "ref": "flour-self-raising",
+     "quantity": 300,
+     "unit": "g"
+    },
+    {
+     "ref": "greek-yoghurt",
+     "quantity": 300,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "instruction": "Mix {{ing:flour-self-raising}} and {{ing:greek-yoghurt}} to a soft dough. About 3 minutes.",
+     "about_min": 3,
+     "how": "Stir with a spoon, then squeeze it together with your hand.",
+     "look_for": "Shaggy at first, then a soft ball, a little sticky."
+    },
+    {
+     "instruction": "Knead on a clean worktop for 1 minute, until smooth.",
+     "about_min": 1,
+     "look_for": "Smooth and soft; it springs back slowly when poked.",
+     "note": "No yeast and no waiting: the yoghurt makes it rise.",
+     "technique": "knead"
+    },
+    {
+     "instruction": "Split in two. Roll each thinly, about 30 cm across. About 4 minutes.",
+     "about_min": 4,
+     "how": "Roll between two sheets of baking paper so it does not stick, turning it a quarter each time."
+    }
+   ]
+  },
+  {
    "slug": "part-bk-bread-focaccia-quick-dough",
    "name": "Dough (from Quick rosemary flatbread)",
    "part": "Dough",
@@ -23029,6 +23079,8 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "prep_minutes": 3,
+   "cook_minutes": 3,
    "method_note": "Part of Chicken satay skewers, on its own.",
    "ingredients": [
     {
@@ -23044,12 +23096,14 @@
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken, half used"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sweet-chilli-sauce",
@@ -23059,11 +23113,40 @@
    ],
    "steps": [
     {
-     "instruction": "Warm {{ing:peanut-butter}} with half of {{ing:coconut-milk-tinned}} until smooth."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in the juice of {{ing:lime}} and {{ing:sweet-chilli-sauce}}. Serve for dipping."
+     "step_group": "Get ready",
+     "instruction": "Shake and open {{ing:coconut-milk-tinned}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Half goes in the sauce. Keep the rest in a covered tub in the fridge for a curry."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a low heat, warm {{ing:peanut-butter}} with half the coconut milk for 3 minutes.",
+     "duration_min": 3,
+     "how": "Whisk all the time: peanut butter catches on the bottom of the pan.",
+     "look_for": "Smooth, glossy and pourable, gently steaming.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Stir in the lime juice and {{ing:sweet-chilli-sauce}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Tangy and a little sweet. Too thick? A splash more coconut milk."
     }
+   ],
+   "detail": 2,
+   "equipment": [
+    "12 wooden skewers",
+    "a sharp knife and a separate board for raw chicken",
+    "a mixing bowl",
+    "a juicer",
+    "a grill pan lined with foil",
+    "a small pan and a whisk",
+    "a meat thermometer if you have one"
    ]
   },
   {
@@ -25938,6 +26021,73 @@
    ]
   },
   {
+   "slug": "part-bday-spaghetti-meatballs-sauce",
+   "name": "Sauce (from Spaghetti and meatballs)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "bday-spaghetti-meatballs",
+    "name": "Spaghetti and meatballs"
+   },
+   "cuisine": "Birthday",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [],
+   "prep_minutes": 2,
+   "cook_minutes": 26,
+   "method_note": "Part of Spaghetti and meatballs, on its own.",
+   "ingredients": [
+    {
+     "ref": "garlic-clove",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "thinly sliced"
+    },
+    {
+     "ref": "passata",
+     "quantity": 700,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium-low heat, fry the garlic for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells sweet and the edges are barely golden. Brown garlic is bitter: turn it down."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the passata. Simmer on medium-low for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Small, lazy bubbles and a little thicker. Spitting hard means it is too hot.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Return the meatballs. Cover. Simmer for 15 minutes, until cooked through.",
+     "duration_min": 15,
+     "look_for": "Cut one: no pink in the middle, juices clear, 70C. Sauce thick enough to coat a spoon."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a fine grater",
+    "a large mixing bowl",
+    "a sharp knife and chopping board",
+    "a large, deep frying pan or casserole with a lid",
+    "tongs",
+    "a large pan for the pasta",
+    "a colander",
+    "a wooden spoon"
+   ]
+  },
+  {
    "slug": "part-carbonara-sauce",
    "name": "Sauce (from Spaghetti carbonara)",
    "part": "Sauce",
@@ -28076,6 +28226,52 @@
      "instruction": "Take off the heat. Cool for 20 minutes.",
      "duration_min": 20,
      "look_for": "Room temperature, so it does not cook the fruit."
+    }
+   ]
+  },
+  {
+   "slug": "part-bbq-vegan-mango-sorbet-syrup",
+   "name": "Syrup (from Mango and lime sorbet)",
+   "part": "Syrup",
+   "part_of": {
+    "slug": "bbq-vegan-mango-sorbet",
+    "name": "Mango and lime sorbet"
+   },
+   "cuisine": "BBQ",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "cook_minutes": 23,
+   "method_note": "Part of Mango and lime sorbet, on its own.",
+   "ingredients": [
+    {
+     "ref": "sugar-caster",
+     "quantity": 80,
+     "unit": "g"
+    },
+    {
+     "ref": "water",
+     "quantity": 150,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "instruction": "On a medium heat, warm {{ing:sugar-caster}} in {{ing:water}} for 3 minutes, until dissolved.",
+     "duration_min": 3,
+     "how": "Stir now and then. It does not have to boil.",
+     "look_for": "Clear liquid with no grains when you tilt the pan."
+    },
+    {
+     "instruction": "Cool the syrup for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Barely warm when you touch the pan. Hot syrup warms the mango and the sorbet freezes grainy."
     }
    ]
   },
