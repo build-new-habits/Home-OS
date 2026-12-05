@@ -2134,6 +2134,70 @@
    ]
   },
   {
+   "slug": "part-bk-bread-cornbread-batter",
+   "name": "Batter (from Cornbread)",
+   "part": "Batter",
+   "part_of": {
+    "slug": "bk-bread-cornbread",
+    "name": "Cornbread"
+   },
+   "cuisine": "British",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 8,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 3,
+   "cook_minutes": 0,
+   "method_note": "Part of Cornbread, on its own.",
+   "ingredients": [
+    {
+     "ref": "egg-medium",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "beaten"
+    },
+    {
+     "ref": "butter-unsalted",
+     "quantity": 60,
+     "unit": "g",
+     "prep": "melted"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Melt {{ing:butter-unsalted}} on a low heat, or in the microwave, about 1 minute.",
+     "about_min": 1,
+     "look_for": "Melted and runny, not browned."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Pour the egg mix and the rest of the butter into the bowl. Stir for about 1 minute.",
+     "about_min": 1,
+     "how": "Stir only until there is no dry flour.",
+     "look_for": "A thick, pourable batter, a few lumps left. Overmixed batter bakes tough."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Pour into the tin. Level the top. About 1 minute.",
+     "about_min": 1
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a 20 cm square cake tin",
+    "a small saucepan or microwave-safe bowl",
+    "a pastry brush (or kitchen paper)",
+    "a large mixing bowl",
+    "a measuring jug and a fork",
+    "a large spoon",
+    "a skewer",
+    "a wire rack"
+   ]
+  },
+  {
    "slug": "part-bk-muffin-courgette-feta-batter",
    "name": "Batter (from Courgette and feta muffins)",
    "part": "Batter",
@@ -5066,6 +5130,98 @@
     "a wire rack",
     "a vegetable peeler",
     "a coarse grater"
+   ]
+  },
+  {
+   "slug": "part-bk-muffin-pumpkin-spice-m-batter",
+   "name": "Batter (from Spiced pumpkin muffins)",
+   "part": "Batter",
+   "part_of": {
+    "slug": "bk-muffin-pumpkin-spice-m",
+    "name": "Spiced pumpkin muffins"
+   },
+   "cuisine": "British",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 12,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 11,
+   "cook_minutes": 0,
+   "method_note": "Part of Spiced pumpkin muffins, on its own.",
+   "ingredients": [
+    {
+     "ref": "flour-self-raising",
+     "quantity": 250,
+     "unit": "g"
+    },
+    {
+     "ref": "egg-medium",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "beaten"
+    },
+    {
+     "ref": "pumpkin",
+     "quantity": 200,
+     "unit": "g",
+     "prep": "peeled, deseeded and coarsely grated"
+    },
+    {
+     "ref": "mixed-spice",
+     "quantity": 5,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and deseed {{ing:pumpkin}}. Grate it coarsely. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut a wedge, scrape out the seeds with a spoon, slice off the skin with the knife, then grate the flesh on the big holes.",
+     "look_for": "Fluffy orange shreds. Squeeze out any pool of liquid; wet pumpkin makes heavy muffins."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the jug with a fork. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Make a hollow in the flour. Pour in the egg mixture. About 1 minute.",
+     "about_min": 1,
+     "how": "Push the flour to the sides of the bowl with the metal spoon so there is a well in the middle."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Add the pumpkin. Stir for about 30 seconds, until barely mixed.",
+     "about_min": 1,
+     "how": "Stir slowly, 12 to 15 strokes, scraping dry flour up from the bottom. Stop while it still looks lumpy.",
+     "look_for": "Thick and lumpy, orange flecks all through, a few streaks of flour left. Smooth, glossy batter was overmixed and bakes tough.",
+     "technique": "fold",
+     "note": "A lumpy batter makes a light muffin."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Spoon the batter into the cases, filling each about three-quarters full. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use one dessert spoon to scoop and the other to push the batter off. Go round once, then share out what is left.",
+     "look_for": "All twelve cases filled to the same level, so they bake in the same time."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "scales and measuring spoons",
+    "a 12-hole muffin tin and 12 paper cases",
+    "a vegetable peeler, a sharp knife and chopping board",
+    "a coarse grater",
+    "a large mixing bowl",
+    "a measuring jug and a fork",
+    "a large metal spoon",
+    "two dessert spoons",
+    "a skewer or thin knife",
+    "a wire rack"
    ]
   },
   {
@@ -10276,6 +10432,101 @@
    ]
   },
   {
+   "slug": "part-bk-bread-cheese-soda-dough",
+   "name": "Dough (from Cheese and onion soda bread)",
+   "part": "Dough",
+   "part_of": {
+    "slug": "bk-bread-cheese-soda",
+    "name": "Cheese and onion soda bread"
+   },
+   "cuisine": "British",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 8,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 11,
+   "cook_minutes": 0,
+   "method_note": "Part of Cheese and onion soda bread, on its own.",
+   "ingredients": [
+    {
+     "ref": "flour-plain",
+     "quantity": 450,
+     "unit": "g"
+    },
+    {
+     "ref": "cheddar-cheese",
+     "quantity": 120,
+     "unit": "g",
+     "prep": "coarsely grated"
+    },
+    {
+     "ref": "spring-onion",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "trimmed and thinly sliced"
+    },
+    {
+     "ref": "natural-yoghurt",
+     "quantity": 400,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-plain}} into the bowl. Take out 1 tbsp for shaping. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Coarsely grate {{ing:cheddar-cheese}}. Keep a small handful for the top. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the white and most of the green; trim off the roots and any limp tips."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Stir the cheese and spring onion into the flour. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Add {{ing:natural-yoghurt}}. Stir for about 1 minute to a soft, sticky dough.",
+     "about_min": 1,
+     "how": "Stop as soon as there is no dry flour. Work straight away: the bicarbonate starts rising as soon as it is wet.",
+     "look_for": "Soft and shaggy. Dry and crumbly: a tablespoon of water at a time."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Dust your hands with the kept flour. Shape into a round about 18 cm across. About 1 minute.",
+     "about_min": 1,
+     "how": "Tip it onto the lined tray and tuck the edges under lightly. No kneading."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Cut a deep cross on top. Scatter over the kept cheese. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut about halfway down. The deep cross lets the heat into the middle."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large baking tray and baking paper",
+    "a large mixing bowl",
+    "a coarse grater",
+    "a sharp knife and chopping board",
+    "a table knife or wooden spoon",
+    "a wire rack",
+    "a clean tea towel"
+   ]
+  },
+  {
    "slug": "part-bk-bake-cheese-scones-dough",
    "name": "Dough (from Cheese scones)",
    "part": "Dough",
@@ -11098,6 +11349,116 @@
     "a wire rack",
     "a sharp knife and chopping board",
     "a sieve"
+   ]
+  },
+  {
+   "slug": "part-bk-bread-fruit-scones-dough",
+   "name": "Dough (from Fruit scones)",
+   "part": "Dough",
+   "part_of": {
+    "slug": "bk-bread-fruit-scones",
+    "name": "Fruit scones"
+   },
+   "cuisine": "British",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 8,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "method_note": "Part of Fruit scones, on its own.",
+   "ingredients": [
+    {
+     "ref": "flour-self-raising",
+     "quantity": 350,
+     "unit": "g"
+    },
+    {
+     "ref": "butter-unsalted",
+     "quantity": 85,
+     "unit": "g",
+     "prep": "cold, cut into 1 cm cubes"
+    },
+    {
+     "ref": "sugar-caster",
+     "quantity": 45,
+     "unit": "ml"
+    },
+    {
+     "ref": "sultanas",
+     "quantity": 80,
+     "unit": "g"
+    },
+    {
+     "ref": "milk-whole",
+     "quantity": 175,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} into the bowl. Add {{ing:butter-unsalted}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut the butter into 1 cm cubes straight from the fridge. Cold butter gives taller, lighter scones."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:milk-whole}} into the jug. Weigh out {{ing:sultanas}}. About 1 minute.",
+     "about_min": 1,
+     "note": "1 tbsp of the milk is kept in the jug to brush the tops."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Rub the butter into the flour with your fingertips for 4 minutes, until like breadcrumbs.",
+     "about_min": 4,
+     "how": "Lift the flour and butter and let it fall as you rub, so it stays cool and airy.",
+     "look_for": "Fine crumbs with no lumps of butter bigger than a pea.",
+     "technique": "rub-in"
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Stir in {{ing:sugar-caster}} and the sultanas. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Pour in all but 1 tbsp of the milk. Mix with the knife to a soft dough. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the mix with the table knife rather than stirring; it keeps the dough light.",
+     "look_for": "Soft and a little sticky, no dry flour at the bottom. Dry and crumbly: a splash more of the milk."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Tip onto the baking paper. Pat gently to 3 cm thick. About 1 minute.",
+     "about_min": 1,
+     "how": "Use your hands, not a rolling pin, and do not knead. The less it is handled, the higher it rises."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Cut out rounds with the cutter. Re-pat the trimmings to make 8. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press straight down and lift; do not twist. Twisting seals the edge and stops the rise. Push in any sultanas poking out; they burn.",
+     "look_for": "8 straight-sided rounds, about 3 cm tall."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Space out on the tray. Brush the tops with the last of the milk. About 1 minute.",
+     "about_min": 1,
+     "how": "Brush only the tops. Milk running down the sides glues them and they rise lopsided."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large baking tray and baking paper",
+    "a large mixing bowl",
+    "a table knife",
+    "a jug",
+    "a 6 cm round cutter (or a glass)",
+    "a pastry brush",
+    "a wire rack"
    ]
   },
   {
@@ -12304,6 +12665,71 @@
     "a pastry brush",
     "a wire rack",
     "a bowl and whisk for the cream"
+   ]
+  },
+  {
+   "slug": "part-bk-bread-focaccia-quick-dough",
+   "name": "Dough (from Quick rosemary flatbread)",
+   "part": "Dough",
+   "part_of": {
+    "slug": "bk-bread-focaccia-quick",
+    "name": "Quick rosemary flatbread"
+   },
+   "cuisine": "British",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 8,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 0,
+   "method_note": "Part of Quick rosemary flatbread, on its own.",
+   "ingredients": [
+    {
+     "ref": "flour-self-raising",
+     "quantity": 300,
+     "unit": "g"
+    },
+    {
+     "ref": "olive-oil",
+     "quantity": 60,
+     "unit": "ml"
+    },
+    {
+     "ref": "salt",
+     "quantity": 5,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:olive-oil}} and 175 ml cold water into separate cups. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Mix {{ing:flour-self-raising}} and half of {{ing:salt}} in the bowl. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Add the water and 2 tbsp of the oil. Stir for about 2 minutes to a soft dough.",
+     "about_min": 2,
+     "how": "Stir with the spoon, then bring it together with your hand. Do not knead it.",
+     "look_for": "Soft, sticky and with no dry flour. Stiff: a splash more water."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large baking tray and baking paper",
+    "a large mixing bowl",
+    "a measuring jug",
+    "a wooden spoon",
+    "a pastry brush (or your fingers)"
    ]
   },
   {
@@ -20066,6 +20492,71 @@
    ]
   },
   {
+   "slug": "part-bk-pastabake-aubergine-bake-sauce",
+   "name": "Sauce (from Aubergine and mozzarella pasta bake)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "bk-pastabake-aubergine-bake",
+    "name": "Aubergine and mozzarella pasta bake"
+   },
+   "cuisine": "Italian",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 7,
+   "cook_minutes": 15,
+   "method_note": "Part of Aubergine and mozzarella pasta bake, on its own.",
+   "ingredients": [
+    {
+     "ref": "aubergine",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "diced (2 cm)"
+    },
+    {
+     "ref": "passata",
+     "quantity": 700,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:aubergine}} into 2 cm cubes. About 4 minutes.",
+     "about_min": 4,
+     "how": "Trim the stalk, slice lengthways into 2 cm slabs, then into strips, then across.",
+     "look_for": "Even cubes about the size of a sugar lump, so they soften at the same rate."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Put the aubergine and {{ing:passata}} in the medium pan. Bring to a simmer on a medium heat, about 3 minutes.",
+     "about_min": 3,
+     "how": "Stir so every cube is coated in tomato.",
+     "look_for": "Small bubbles breaking at the edges."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Cover. Simmer on a low heat for 15 minutes, until the aubergine is soft.",
+     "duration_min": 15,
+     "how": "Stir every 5 minutes so it does not catch on the bottom.",
+     "look_for": "Aubergine soft right through when pressed with the spoon, the sauce a little thicker. Firm and white in the middle: 5 more minutes.",
+     "technique": "simmer",
+     "note": "Raw aubergine stays spongy in a 25-minute bake, so it is softened first."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a baking dish (about 20 × 30 cm)",
+    "a sharp knife and chopping board",
+    "a medium saucepan with a lid and a wooden spoon"
+   ]
+  },
+  {
    "slug": "part-hob-pasta-aubergine-tomato-sauce",
    "name": "Sauce (from Aubergine and tomato pasta (alla Norma))",
    "part": "Sauce",
@@ -20273,6 +20764,67 @@
     "an oven dish (about 20 × 30 cm)",
     "a fine grater",
     "kitchen paper"
+   ]
+  },
+  {
+   "slug": "part-bk-pastabake-mac-bacon-sauce",
+   "name": "Sauce (from Bacon and leek macaroni bake)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "bk-pastabake-mac-bacon",
+    "name": "Bacon and leek macaroni bake"
+   },
+   "cuisine": "British",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [],
+   "prep_minutes": 4,
+   "cook_minutes": 6,
+   "method_note": "Part of Bacon and leek macaroni bake, on its own.",
+   "ingredients": [
+    {
+     "ref": "milk-whole",
+     "quantity": 600,
+     "unit": "ml"
+    },
+    {
+     "ref": "cheddar-cheese",
+     "quantity": 150,
+     "unit": "g",
+     "prep": "coarsely grated"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Coarsely grate {{ing:cheddar-cheese}}. Keep a handful aside for the top. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium heat, whisk the milk for 6 minutes, until thick.",
+     "duration_min": 6,
+     "while_waiting": true,
+     "how": "Whisk all the time, getting into the corners. The flour forms lumps if you stop.",
+     "look_for": "Smooth, bubbling gently and thick enough to coat a spoon. Lumps: take it off the heat and whisk hard."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Off the heat, stir in most of the cheese until melted. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Smooth and glossy with no strings of cheese."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a baking dish (about 20 × 30 cm)",
+    "a sharp knife and chopping board",
+    "a coarse grater",
+    "a large frying pan and a wooden spoon",
+    "a medium saucepan and a balloon whisk"
    ]
   },
   {
