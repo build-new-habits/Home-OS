@@ -1,4 +1,5 @@
-// js/routes.js — 4 Dec 2026 v24
+// js/routes.js — 5 Dec 2026 v25
+// v25: appends 'my-menu' (build your own menu; migration 047).
 // v24: appends 'link' (accept a linked home) and 'linked-home' (migration 046).
 // v23: appends 'plan-plate' and 'plan-cook' (a meal is a plate).
 // v22: appends 'upkeep-stopped' (Jobs you’ve stopped: bring them back).
@@ -376,7 +377,8 @@ export const routes = [
   { path: 'plan-plate', title: 'A meal', load: () => import('./views/planPlate.js') },
   { path: 'plan-cook', title: 'The meal, in order', load: () => import('./views/planCook.js') },
   { path: 'link', title: 'Link your home', load: () => import('./views/linkAccept.js') },
-  { path: 'linked-home', title: 'Linked home', load: () => import('./views/linkedHome.js') }
+  { path: 'linked-home', title: 'Linked home', load: () => import('./views/linkedHome.js') },
+  { path: 'my-menu', title: 'Your menu', load: () => import('./views/myMenu.js') }
 ];
 
 export function findRoute(path) {

@@ -1,4 +1,7 @@
-// js/views/settings.js — 05 Dec 2026 v27
+// js/views/settings.js — 05 Dec 2026 v28
+// v28 (Graeme, 5 Dec): "Who eats with you" heads the people list with a count; a
+// person's portion is "How much they eat" (it was read as family size); "Does not
+// eat" became "Their diet" (it read as "does not eat vegetarian food").
 // v27: "Meals are for" under Household (components/cookForSection.js).
 // v26: Linked homes under Household (Hearth, migration 046).
 // v25: Recipe steps — Full detail or Simple, kept on this phone (lib/recipeDetail.js).
@@ -251,7 +254,13 @@ function buildHouseholdSection({ household, onChanged, signal, controller }) {
   fieldset.appendChild(nameWrap);
 
   // ---- Members ----
+  // v28: a heading and a count, so "how many eat here" has one obvious answer.
+  const eatH = el('h3', { class: 'members-h', id: 'members-h', text: 'Who eats with you' });
+  const n = household.members.length;
+  const eatHint = el('p', { class: 'field-hint', text: `Add each person who regularly eats with you, children too. Meals and shopping are sized for everyone here: ${n} ${n === 1 ? 'person' : 'people'} so far.` });
+  fieldset.append(eatH, eatHint);
   const list = document.createElement('ul');
+  list.setAttribute('aria-labelledby', 'members-h');
   list.className = 'plain-list member-list';
 
   for (const member of household.members) {
@@ -440,7 +449,7 @@ function buildHouseholdSection({ household, onChanged, signal, controller }) {
   // Behind a details, so the everyday view is a list rather than a form.
   const details = document.createElement('details');
   const summary = document.createElement('summary');
-  summary.textContent = 'Add someone';
+  summary.textContent = '+ Add someone who eats with you';
   details.appendChild(summary);
 
   const addHint = document.createElement('p');
@@ -501,7 +510,7 @@ function buildMemberForm({ member, onDone, onCancel, signal }) {
   portionWrap.className = 'field';
   const portionLabel = document.createElement('label');
   portionLabel.setAttribute('for', `member-portion-${uid}`);
-  portionLabel.textContent = 'Portion size';
+  portionLabel.textContent = 'How much they eat';
   const portionInput = document.createElement('input');
   portionInput.id = `member-portion-${uid}`;
   portionInput.type = 'number';
@@ -514,8 +523,8 @@ function buildMemberForm({ member, onDone, onCancel, signal }) {
   portionHint.className = 'field-hint';
   portionHint.id = `member-portion-hint-${uid}`;
   // Says what the number DOES. "0.6" means nothing without this line.
-  portionHint.textContent = '1 is an adult portion. Around 0.6 suits a younger child. '
-    + 'This scales the shopping list, not anyone\'s target.';
+  portionHint.textContent = 'For this person only, not the whole family. 1 is an adult portion, '
+    + '0.5 a young child, 1.5 a big eater. Add each person who eats with you to the list.';
   portionInput.setAttribute('aria-describedby', portionHint.id);
   portionWrap.append(portionLabel, portionInput, portionHint);
   form.appendChild(portionWrap);
@@ -523,8 +532,9 @@ function buildMemberForm({ member, onDone, onCancel, signal }) {
   const dietFieldset = document.createElement('fieldset');
   dietFieldset.className = 'diet-tags';
   const dietLegend = document.createElement('legend');
-  dietLegend.textContent = 'Does not eat';
+  dietLegend.textContent = 'Their diet';
   dietFieldset.appendChild(dietLegend);
+  dietFieldset.appendChild(el('p', { class: 'field-hint', text: 'Tick what is true of them. Meals they eat are checked against it.' }));
   const boxes = [];
   for (const tag of DIETARY_TAGS) {
     const row = document.createElement('div');
@@ -536,7 +546,7 @@ function buildMemberForm({ member, onDone, onCancel, signal }) {
     if (member && (member.dietary_tags || []).includes(tag.value)) box.checked = true;
     const label = document.createElement('label');
     label.setAttribute('for', box.id);
-    label.textContent = tag.label;
+    label.textContent = tag.personLabel || tag.label;
     row.append(box, label);
     dietFieldset.appendChild(row);
     boxes.push(box);

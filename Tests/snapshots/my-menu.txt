@@ -1,0 +1,24 @@
+a.back-link"Seasons and occasions"
+h1"My menu"
+p.field-hint[role=status]
+div.menu-page.my-menu
+  div.my-menu-head
+    div.field
+      label"Menu name"
+      input[type=text]
+    div.field
+      label"For how many people"
+      input[type=number]
+  div.my-menu-courses
+    section.menu-course
+      h2"Starter"
+      button.btn.btn-block[type=button]"Choose a starter"
+    section.menu-course
+      h2"Main"
+      button.btn.btn-block[type=button]"Choose a main"
+    section.menu-course
+      h2"Pudding"
+      button.btn.btn-block[type=button]"Choose a pudding"
+  div.my-menu-foot[hidden=]
+    button.btn.btn-block.btn-primary[type=button]"Put this menu on a day"
+    button.btn.btn-block.btn-danger[type=button][hidden=]"Delete this menu"
