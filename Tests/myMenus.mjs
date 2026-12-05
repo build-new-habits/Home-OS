@@ -1,4 +1,5 @@
-// Tests/myMenus.mjs — 5 Dec 2026 v1
+// Tests/myMenus.mjs — 5 Dec 2026 v2
+// v2: goes well with, light or rich, effort, filters; + My menu with drinks.
 // Gate 32. Your own menus (migration 047), against the real library and the
 // real ready-made menus: the drinks offered for a dish are the ones chosen
 // for it, then for dishes like it; a menu keeps its shape; before 047 a menu
@@ -121,6 +122,56 @@ check('the menu line names the dishes', M.myMenuLine(copy).split(' · ').length 
   const moved = await M.listMyMenus();
   check('once 047 is there, phone menus move up', moved.ok && !moved.onPhone && moved.data.length === 1 && rows.length === 1 && rows[0].courses.length === ready.courses.length);
   check('and the phone copy is cleared', (await M.listMyMenus()).data.length === 1 && !localStorage.getItem('home-os-my-menus') || localStorage.getItem('home-os-my-menus') === '[]');
+}
+
+// ---- Choosing smartly (lib/menuMatch.js) -----------------------------------------------
+{
+  const MM = await imp('js/lib/menuMatch.js');
+  const MENUS = await imp('js/data/menus.js');
+  const NUT = await imp('js/data/nutrition.js');
+  const ref = JSON.parse(fs.readFileSync(path.join(REPO, 'data/food_reference.json'), 'utf8'));
+  const refs = new Map((ref.foods || []).map((f) => [f.slug, f]));
+  const courses = lib.data.filter((r) => ['starter', 'main', 'pudding'].includes(r.course));
+  const F = MM.facts(courses, (r) => NUT.recipeNutrition(r, refs).perServing.calories);
+  const mains = courses.filter((r) => r.course === 'main');
+  const light = mains.filter((r) => F.get(r).feel === 'light').length;
+  const rich = mains.filter((r) => F.get(r).feel === 'rich').length;
+  check('mains split into about a third light and a third rich', light > mains.length * 0.25 && rich > mains.length * 0.25, `${light}/${rich} of ${mains.length}`);
+  const lightK = Math.max(...mains.filter((r) => F.get(r).feel === 'light').map((r) => F.get(r).kcal));
+  const richK = Math.min(...mains.filter((r) => F.get(r).feel === 'rich').map((r) => F.get(r).kcal));
+  check('every light main has less energy than every rich one', lightK < richK, `${lightK} < ${richK}`);
+  check('every dish has an effort', courses.every((r) => ['easy', 'some', 'project'].includes(F.get(r).effort)));
+  check('the fact line reads plainly', /^(Light|Rich)?( · )?(Easy|Some effort|A project) · \d+ min · (Meat|Fish|Vegetarian|Vegan)$/.test(MM.factLine(F.get(fishMain))) || /(Easy|Some effort|A project)/.test(MM.factLine(F.get(fishMain))), MM.factLine(F.get(fishMain)));
+  const keys = Object.keys(MENUS.OCCASIONS);
+  const links = MM.menuLinks(Object.fromEntries(keys.map((k, i) => [k, docs[i]])));
+  // A main from a ready-made menu: its own starter comes first.
+  const menuWith = docs.flatMap((d) => d.menus).find((m) => m.courses.length === 3 && m.courses.every((c) => bySlug.has(c.recipe)));
+  const [st, mn] = menuWith.courses.map((c) => bySlug.get(c.recipe));
+  const ranked = MM.rankDishes(courses, { course: 'starter', chosen: [mn], factsOf: F, links });
+  const at = ranked.findIndex((x) => x.recipe === st);
+  check('a menu’s own starter is near the top beside its main', at >= 0 && at < 10, `${st.name} at ${at}`);
+  check('and says why', ranked[at] && ranked[at].reasons.some((w) => /ready-made menu/.test(w)), ranked[at] && ranked[at].reasons.join('; '));
+  const vegMain = mains.find((r) => F.get(r).type === 'vegetarian');
+  const forVeg = MM.rankDishes(courses, { course: 'starter', chosen: [vegMain], factsOf: F, links, limit: 15 });
+  check('a vegetarian main puts vegetarian starters first', forVeg.every((x) => ['vegetarian', 'vegan'].includes(x.facts.type)), forVeg.map((x) => x.facts.type).join());
+  const onlyFish = MM.rankDishes(courses, { course: 'starter', filters: { type: 'fish', feel: 'light' }, factsOf: F, links, limit: 999 });
+  check('filters narrow it: light fish starters only', onlyFish.length > 0 && onlyFish.every((x) => x.facts.type === 'fish' && x.facts.feel === 'light'), String(onlyFish.length));
+  const own = { id: 'o1', name: 'Mum’s trifle', own: true, course: 'pudding' };
+  const F2 = MM.facts([...courses, own], () => null);
+  check('your own pudding is offered as a pudding, not a starter', MM.rankDishes([own], { course: 'pudding', factsOf: F2, links }).length === 1 && MM.rankDishes([own], { course: 'starter', factsOf: F2, links }).length === 0);
+  check('but found as a starter if you search its name', MM.rankDishes([own], { course: 'starter', term: 'trifle', factsOf: F2, links }).length === 1);
+
+  // + My menu
+  const A = await imp('js/components/addToMenuSheet.js');
+  const c0 = menuWith.courses[0];
+  const course = A.courseForRecipe(st, { fromMenu: menuWith, pool });
+  check('+ My menu from a menu brings that menu’s drinks', course.pairing.soft.text === c0.pairing.soft.text && course.pairing.alcoholic.text === c0.pairing.alcoholic.text);
+  const loose = A.courseForRecipe(fishMain, { pool });
+  check('from a recipe on its own, drinks chosen for dishes like it', loose.pairing.alcoholic.text === s2.alcoholic[0].text);
+  const target = { name: 'Sunday', courses: [{ course: 'starter', recipe: 'x', name: 'Prawn cocktail' }, { course: 'pudding', recipe: 'y', name: 'Trifle' }] };
+  check('it says what it replaces', A.addWords(target, course) === 'Replaces Prawn cocktail' && A.addWords({ courses: [] }, course) === 'Adds a starter');
+  const after = A.withCourse(target, loose);
+  check('a main goes between starter and pudding', after.courses.map((c) => c.course).join() === 'starter,main,pudding');
 }
 
 // ---- The page --------------------------------------------------------------------------

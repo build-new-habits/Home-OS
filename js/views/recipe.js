@@ -1,4 +1,7 @@
-// js/views/recipe.js — 4 Dec 2026 v24
+// js/views/recipe.js — 5 Dec 2026 v25
+// v25: + My menu on a library starter, main or pudding: the course goes into a
+// menu of yours with its drinks (components/addToMenuSheet.js); from a ready-made
+// menu (?menu=occasion:slug) it brings that menu's drinks.
 // v24: a part of a dish (parts.json) links to its dish under the title.
 // v23: the full-detail standard (RECIPE_STEP_STYLE.md v2) — prep, cook and
 // total at the top, What you need, how each ingredient is cut, the method in
@@ -89,6 +92,7 @@ import { showToast } from '../components/toast.js';
 import { localIdFromHash, getLocal, linkLocal, deleteLocal } from '../data/localRecipes.js';
 import { buildNameIndex, draftToRecipe, saveDraft, measuredOnly } from '../data/ownRecipe.js';
 import { listFoods } from '../data/foods.js';
+import { openAddToMenu, loadCourseForRecipe } from '../components/addToMenuSheet.js';
 import { confirmDialog } from '../components/confirmDialog.js';
 import { loadImages } from '../data/recipeImages.js';
 import { DIETS, dietsFor, switchRecipe, dietFromHash } from '../data/dietSwitch.js';
@@ -615,6 +619,21 @@ export function render(mountEl) {
       // A library recipe stays as it is; your version is kept on this phone.
       const fromHref = `#/recipe-edit?from=${encodeURIComponent(recipe.source_slug || recipe.slug)}${recipe.diet ? `&diet=${recipe.diet}` : ''}`;
       actions.appendChild(el('a', { class: 'btn', href: fromHref, text: 'Make your own version' }));
+      // v25: a course, with its drinks, into a menu of yours.
+      if (['starter', 'main', 'pudding'].includes(recipe.course)) {
+        const toMenu = el('button', { type: 'button', class: 'btn', text: '+ My menu', 'aria-haspopup': 'dialog' });
+        toMenu.setAttribute('aria-label', `Add ${recipe.name} to a menu of yours, with its drinks`);
+        toMenu.addEventListener('click', async () => {
+          toMenu.disabled = true;
+          const menuRef = new URLSearchParams(String(window.location.hash).split('?')[1] || '').get('menu') || '';
+          const course = await loadCourseForRecipe(recipe, menuRef).catch(() => null);
+          toMenu.disabled = false;
+          if (destroyed) return;
+          if (!course) { showToast('That could not be added just now. Try again.'); return; }
+          openAddToMenu({ opener: toMenu, course });
+        }, { signal });
+        actions.appendChild(toMenu);
+      }
     }
     body.appendChild(actions);
     const status = el('p', { class: 'field-hint', role: 'status' });
