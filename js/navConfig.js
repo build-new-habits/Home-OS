@@ -1,4 +1,5 @@
-// js/navConfig.js — 1 Dec 2026 v21
+// js/navConfig.js — 5 Dec 2026 v22
+// v22: Kitchen's Menus opens Seasons and occasions (your menus first), not Christmas (Graeme, 5 Dec).
 // v21: Upkeep: Jobs you’ve stopped.
 // v20: Kitchen hub: The next seven days, after Lists.
 // v19: Kitchen hub: Lists, after the shopping list (revision 35).
@@ -193,7 +194,7 @@ export const KITCHEN_PAGES = [
 
 /** Kitchen's Hearth row: shown on Hearth only, under its own small heading. */
 export const KITCHEN_HEARTH_PAGES = [
-  { path: 'menus', title: 'Menus', blurb: 'Christmas, Sunday lunch, a birthday: whole menus, drinks included.' }
+  { path: 'occasions', title: 'Menus', blurb: 'Build your own, or pick one for any season or occasion. Drinks included.' }
 ];
 
 /**
