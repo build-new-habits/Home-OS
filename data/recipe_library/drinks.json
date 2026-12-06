@@ -392,12 +392,23 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 7,
+   "equipment": [
+    "a small saucepan",
+    "a fine grater",
+    "a measuring jug and spoons",
+    "a small whisk",
+    "2 mugs"
+   ],
    "method_note": "Warm, not boiling. Boiled milk forms a skin.",
    "ingredients": [
     {
      "ref": "milk-semi-skimmed",
      "quantity": 500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "turmeric-ground",
@@ -412,7 +423,8 @@
     {
      "ref": "ginger-fresh",
      "quantity": 5,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     },
     {
      "ref": "honey",
@@ -427,20 +439,37 @@
    ],
    "steps": [
     {
-     "instruction": "Grate {{ing:ginger-fresh}} into a small pan."
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:ginger-fresh}} straight into the small pan. About 1 minute.",
+     "about_min": 1,
+     "how": "No need to peel it. Grate on the finest side of the grater, and scrape off what clings to the back."
     },
     {
-     "instruction": "Add {{ing:milk-semi-skimmed}}, {{ing:turmeric-ground}}, {{ing:cinnamon-ground}} and {{ing:black-pepper-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Add {{ing:milk-semi-skimmed}}, {{ing:turmeric-ground}}, {{ing:cinnamon-ground}} and {{ing:black-pepper-ground}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Give it a stir so the spices are not sitting in a dry clump on top.",
+     "note": "The pepper helps your body take up the turmeric. You will not taste it."
     },
     {
-     "instruction": "Put on a low heat for 5 minutes, until steaming but not bubbling.",
-     "duration_min": 5
+     "step_group": "Warm",
+     "instruction": "On a low heat, warm the milk for 5 minutes, until steaming but not bubbling.",
+     "duration_min": 5,
+     "how": "Stir now and then so the spices do not settle on the bottom.",
+     "look_for": "Wisps of steam and tiny bubbles at the edge only. A skin or a rising froth means it is too hot: take it off."
     },
     {
-     "instruction": "Whisk for 30 seconds, until frothy."
+     "step_group": "Warm",
+     "instruction": "Take off the heat. Whisk for 30 seconds, until frothy.",
+     "about_min": 1,
+     "how": "Tilt the pan a little and whisk fast, side to side.",
+     "look_for": "A light layer of small bubbles across the top, golden yellow all through."
     },
     {
-     "instruction": "Stir in {{ing:honey}}. Pour into two mugs.",
+     "step_group": "To serve",
+     "instruction": "Stir in {{ing:honey}}. Pour into two mugs. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour slowly; the ginger tends to settle at the bottom of the pan, and you can leave it there or tip it in.",
      "note": "Oat milk and maple syrup make it vegan."
     }
    ],
@@ -466,12 +495,22 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 8,
+   "equipment": [
+    "a small saucepan",
+    "a measuring jug and spoons",
+    "a wooden spoon or small whisk",
+    "2 mugs"
+   ],
    "method_note": "Mixing the cocoa to a paste first stops lumps.",
    "ingredients": [
     {
      "ref": "milk-whole",
      "quantity": 500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "cocoa-powder",
@@ -486,7 +525,8 @@
     {
      "ref": "dark-chocolate",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into small pieces"
     },
     {
      "ref": "vanilla-extract",
@@ -496,23 +536,46 @@
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:cocoa-powder}} and {{ing:sugar-caster}} in a small pan."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:milk-whole}}. Break {{ing:dark-chocolate}} into small pieces. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pieces about the size of a fingernail melt fastest."
     },
     {
-     "instruction": "Add 3 tablespoons of the milk. Stir to a smooth paste."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:cocoa-powder}} and {{ing:sugar-caster}} in the small pan. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in the rest of {{ing:milk-whole}}."
+     "step_group": "The paste",
+     "instruction": "Stir in 3 tablespoons of the milk to make a smooth paste. About 1 minute.",
+     "about_min": 1,
+     "how": "Press out any lumps against the side of the pan with the back of the spoon.",
+     "look_for": "Thick, glossy and dark, like melted chocolate, with no dry powder left."
     },
     {
-     "instruction": "Put on a low heat for 5 minutes, until steaming.",
-     "duration_min": 5
+     "step_group": "The paste",
+     "instruction": "Stir in the rest of the milk a little at a time. About 1 minute.",
+     "about_min": 1,
+     "how": "A splash at first, stirring, then the rest. Added all at once, the paste floats in lumps."
     },
     {
-     "instruction": "Break in {{ing:dark-chocolate}}. Stir until melted."
+     "step_group": "Warm",
+     "instruction": "On a low heat, warm for 5 minutes, stirring, until steaming.",
+     "duration_min": 5,
+     "how": "Stir every minute, scraping the bottom where the cocoa likes to settle.",
+     "look_for": "Steam rising and a few small bubbles at the edge. A rolling boil means it is too hot and may catch."
     },
     {
-     "instruction": "Stir in {{ing:vanilla-extract}}. Pour into two mugs."
+     "step_group": "Warm",
+     "instruction": "Still on low, stir in the chocolate for 1 minute, until melted.",
+     "duration_min": 1,
+     "look_for": "No pieces left, and the drink looks richer and slightly thicker."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir in {{ing:vanilla-extract}}. Pour into two mugs. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -534,12 +597,23 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 8,
+   "equipment": [
+    "a kettle",
+    "a teapot or large heatproof jug",
+    "a small knife and chopping board",
+    "a teaspoon",
+    "2 mugs"
+   ],
    "method_note": "Leave the leaves whole. Torn leaves turn the tea bitter.",
    "ingredients": [
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "whole sprigs, rinsed"
     },
     {
      "ref": "water",
@@ -554,25 +628,38 @@
     {
      "ref": "lemon",
      "quantity": 0.25,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 thin slices"
     }
    ],
    "steps": [
     {
-     "instruction": "Boil {{ing:water}} in a kettle."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:water}} on to boil in the kettle. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put {{ing:fresh-mint}} in a teapot or large jug."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:fresh-mint}}. Put the sprigs whole in the teapot. About 1 minute.",
+     "about_min": 1,
+     "how": "Shake off the water. Keep the leaves on their stalks and do not tear them."
     },
     {
-     "instruction": "Pour the boiling water over the mint."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into two thin slices. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Leave for 5 minutes, until pale green and fragrant.",
-     "duration_min": 5
+     "step_group": "Brew",
+     "instruction": "Pour the boiling water over the mint. Leave for 5 minutes.",
+     "duration_min": 5,
+     "how": "Put the lid on the pot, or a saucer over the jug, to keep the heat and the scent in.",
+     "look_for": "Pale green water and a strong mint smell. Much longer and it starts to taste stewed."
     },
     {
-     "instruction": "Stir in {{ing:honey}}. Pour into two mugs with a slice of {{ing:lemon}}.",
+     "step_group": "To serve",
+     "instruction": "Stir in {{ing:honey}}. Pour into the mugs with a lemon slice each. About 1 minute.",
+     "about_min": 1,
      "note": "Maple syrup instead of honey makes it vegan."
     }
    ],
@@ -595,17 +682,29 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 14,
+   "equipment": [
+    "a small saucepan",
+    "a sharp knife and chopping board",
+    "a lemon squeezer",
+    "a sieve",
+    "2 mugs"
+   ],
    "method_note": "Good when you have a cold, or after a big meal.",
    "ingredients": [
     {
      "ref": "ginger-fresh",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thinly sliced, unpeeled"
     },
     {
      "ref": "lemon",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "honey",
@@ -620,20 +719,40 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:ginger-fresh}} thinly. No need to peel it."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:ginger-fresh}}. No need to peel it. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Slices about as thin as a coin. Thinner slices give more flavour."
     },
     {
-     "instruction": "Put the ginger in a small pan with {{ing:water}}."
+     "step_group": "Get ready",
+     "instruction": "Squeeze the juice from {{ing:lemon}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Catch the pips in your fingers or squeeze it through the sieve."
     },
     {
-     "instruction": "Simmer (small bubbles) for 10 minutes, until the water tastes of ginger.",
-     "duration_min": 10
+     "step_group": "Simmer",
+     "instruction": "Put the ginger and {{ing:water}} in the small pan. On a high heat, bring to the boil. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Squeeze in the juice from {{ing:lemon}}."
+     "step_group": "Simmer",
+     "instruction": "Turn to medium-low. Simmer for 10 minutes, until the water tastes of ginger.",
+     "duration_min": 10,
+     "technique": "simmer",
+     "how": "Small, lazy bubbles, not a rolling boil. Leave the lid off.",
+     "look_for": "Faintly golden water with a warming kick when you taste a drop. If it tastes weak, give it 5 minutes more."
     },
     {
-     "instruction": "Stir in {{ing:honey}}. Pour through a sieve into two mugs."
+     "step_group": "To serve",
+     "instruction": "Off the heat, stir in the lemon juice and {{ing:honey}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Adding the lemon off the heat keeps it fresh-tasting."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour through the sieve into two mugs. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -655,6 +774,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 8,
+   "wait_minutes": 60,
+   "equipment": [
+    "a kettle",
+    "a large heatproof jug (at least 1.2 litres)",
+    "a sharp knife and chopping board",
+    "a spoon",
+    "4 glasses and ice"
+   ],
    "method_note": "Brewed strong, because the ice waters it down.",
    "ingredients": [
     {
@@ -665,12 +795,14 @@
     {
      "ref": "water",
      "quantity": 1000,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "half boiling, half cold"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "honey",
@@ -680,20 +812,43 @@
    ],
    "steps": [
     {
-     "instruction": "Boil half of {{ing:water}} in a kettle."
+     "step_group": "Get ready",
+     "instruction": "Boil half of {{ing:water}} in the kettle. Keep the other half cold. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pour it over {{ing:tea-bags}} in a jug. Leave 5 minutes.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:lemon}}. Pick out the pips. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Take out the tea bags. Stir in {{ing:honey}}."
+     "step_group": "Brew",
+     "instruction": "Pour the boiling water over {{ing:tea-bags}} in the jug. Leave for 5 minutes.",
+     "duration_min": 5,
+     "how": "Do not squeeze the bags as you take them out; that makes it bitter.",
+     "look_for": "Very dark, almost like strong coffee. It needs to be strong because the ice and cold water dilute it."
     },
     {
-     "instruction": "Add the rest of the water, cold. Slice {{ing:lemon}} into the jug."
+     "step_group": "Brew",
+     "instruction": "Lift out the tea bags. Stir in {{ing:honey}} while hot. About 1 minute.",
+     "about_min": 1,
+     "how": "The honey dissolves in hot tea. In cold tea it sinks in a lump."
     },
     {
-     "instruction": "Chill at least 1 hour. Serve over ice."
+     "step_group": "Brew",
+     "instruction": "Add the cold water and the lemon slices. Stir. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Chill in the fridge for at least 1 hour.",
+     "duration_min": 60,
+     "look_for": "Cold right through when you touch the jug. It keeps in the fridge for 2 days."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour over ice in four glasses. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -716,12 +871,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 5,
+   "wait_minutes": 20,
+   "equipment": [
+    "a small saucepan",
+    "a lemon squeezer",
+    "a sharp knife and chopping board",
+    "a large jug (at least 1.2 litres)",
+    "a sieve",
+    "4 glasses and ice"
+   ],
    "method_note": "Roll the lemons on the worktop before squeezing. You get more juice.",
    "ingredients": [
     {
      "ref": "lemon",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "rolled, then juiced"
     },
     {
      "ref": "sugar-caster",
@@ -736,22 +904,46 @@
     {
      "ref": "sparkling-water",
      "quantity": 800,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Squeeze the juice from {{ing:lemon}} into a jug."
+     "step_group": "Get ready",
+     "instruction": "Roll {{ing:lemon}} hard on the worktop. Halve them. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down with the flat of your hand as you roll. It breaks up the inside so more juice comes out."
     },
     {
-     "instruction": "Warm {{ing:sugar-caster}} in {{ing:water}} for 3 minutes, stirring, until dissolved.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Squeeze the juice through the sieve into the jug. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "About 150 ml of juice, pips and most pulp left in the sieve."
     },
     {
-     "instruction": "Pour the syrup into the jug. Leave to cool."
+     "step_group": "The syrup",
+     "instruction": "On a low heat, stir {{ing:sugar-caster}} into {{ing:water}} for 3 minutes, until dissolved.",
+     "duration_min": 3,
+     "how": "It only needs to warm, not boil. Stir all the time.",
+     "look_for": "Clear liquid with no grains when you tilt the pan. Bubbling means it is hotter than it needs."
     },
     {
-     "instruction": "Top up with {{ing:sparkling-water}}. Serve over ice."
+     "step_group": "The syrup",
+     "instruction": "Pour the syrup into the lemon juice. Leave to cool for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Cool enough to hold the jug comfortably. Warm syrup knocks the fizz out of the water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up with {{ing:sparkling-water}}. Stir gently. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour slowly down the side of the jug to keep the bubbles."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour over ice in four glasses. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -768,41 +960,77 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 3,
+   "equipment": [
+    "a blender",
+    "a small knife and chopping board",
+    "a lemon squeezer",
+    "a large jug (at least 1.2 litres)",
+    "4 glasses and ice"
+   ],
    "method_note": "No added sugar. Ripe strawberries are sweet enough.",
    "ingredients": [
     {
      "ref": "strawberries",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled"
     },
     {
      "ref": "fresh-mint",
      "quantity": 8,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked and torn"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sparkling-water",
      "quantity": 800,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Hull {{ing:strawberries}}. Blend until smooth."
+     "step_group": "Get ready",
+     "instruction": "Rinse and hull {{ing:strawberries}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Push the tip of the small knife in beside the green top and twist it out in a little cone."
     },
     {
-     "instruction": "Pour into a jug. Squeeze in the juice of {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. Pick the leaves from {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Tear in {{ing:fresh-mint}}."
+     "step_group": "Blend",
+     "instruction": "Blend the strawberries for 1 minute, until smooth.",
+     "duration_min": 1,
+     "look_for": "A smooth, bright red purée with no lumps of fruit. Scrape down the sides and blend again if any are left."
     },
     {
-     "instruction": "Top up with {{ing:sparkling-water}}. Stir. Serve over ice."
+     "step_group": "Blend",
+     "instruction": "Pour into the jug. Add the lime juice. Tear in the mint. About 1 minute.",
+     "about_min": 1,
+     "how": "Tear the leaves over the jug so their scent goes in with them."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up with {{ing:sparkling-water}}. Stir gently. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour slowly down the side of the jug to keep the bubbles."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour over ice in four glasses. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
