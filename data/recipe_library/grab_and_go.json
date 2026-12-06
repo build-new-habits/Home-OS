@@ -1167,6 +1167,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 10,
+   "equipment": [
+    "a baking tray",
+    "an oven, only if it has gone cold"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1177,11 +1184,34 @@
    ],
    "steps": [
     {
-     "instruction": "Eat {{ing:sausage-bap}} warm, as bought."
+     "step_group": "Get ready",
+     "instruction": "Check whether {{ing:sausage-bap}} is still warm. About 1 minute.",
+     "about_min": 1,
+     "how": "Hold the wrapped bap in your hand. Eaten fresh from the counter, it needs nothing more.",
+     "look_for": "Warm all the way through. If it is cold in the middle, warm it in the oven below.",
+     "note": "A bought sausage bap is best eaten within an hour of buying. After that, keep it in the fridge."
     },
     {
-     "instruction": "If it has cooled, warm it in the oven at 180C for 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "If it has gone cold, heat the oven to 180C. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the baking tray on the middle shelf while the oven heats, so it goes onto a warm tray.",
+     "look_for": "The oven light goes off or the oven says it is up to heat, usually after about 10 minutes."
+    },
+    {
+     "step_group": "Warm through",
+     "instruction": "Warm the cold bap on the tray at 180C for 8 minutes, until hot through.",
+     "duration_min": 8,
+     "how": "Take off any paper bag or plastic first. Loosely wrap it in foil if the top is browning before the middle is hot.",
+     "look_for": "Steaming when broken open, sausage hot in the very middle. A hard, dark crust means it has had too long.",
+     "note": "Reheat it only once. If it has sat out of the fridge for hours, throw it out."
+    },
+    {
+     "step_group": "To eat",
+     "instruction": "Leave it 1 minute on a plate, then eat it while warm.",
+     "about_min": 1,
+     "how": "The filling holds heat longer than the outside, so give it that minute before the first bite.",
+     "look_for": "Hot but not scalding when you bite."
     }
    ]
   },
@@ -1193,6 +1223,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 10,
+   "equipment": [
+    "a baking tray",
+    "an oven, only if it has gone cold"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1203,11 +1240,34 @@
    ],
    "steps": [
     {
-     "instruction": "Eat {{ing:croissant-ham-cheese}} warm, as bought."
+     "step_group": "Get ready",
+     "instruction": "Check whether {{ing:croissant-ham-cheese}} is still warm. About 1 minute.",
+     "about_min": 1,
+     "how": "Hold the wrapped croissant in your hand. Eaten fresh from the counter, it needs nothing more.",
+     "look_for": "Warm all the way through. If it is cold in the middle, warm it in the oven below.",
+     "note": "Best eaten within an hour of buying. After that, keep it in the fridge and warm it before eating."
     },
     {
-     "instruction": "If it has cooled, warm it in the oven at 180C for 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "If it has gone cold, heat the oven to 180C. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the baking tray on the middle shelf while the oven heats, so it goes onto a warm tray.",
+     "look_for": "The oven light goes off or the oven says it is up to heat, usually after about 10 minutes."
+    },
+    {
+     "step_group": "Warm through",
+     "instruction": "Warm the cold croissant on the tray at 180C for 8 minutes, until hot through.",
+     "duration_min": 8,
+     "how": "Take off any paper bag or plastic first. Loosely wrap it in foil if the top is browning before the middle is hot.",
+     "look_for": "Flaky and crisp outside, cheese melted and the ham hot in the middle. Dark brown flakes at the tips mean it has had too long.",
+     "note": "Reheat it only once. If it has sat out of the fridge for hours, throw it out."
+    },
+    {
+     "step_group": "To eat",
+     "instruction": "Leave it 1 minute on a plate, then eat it while warm.",
+     "about_min": 1,
+     "how": "The filling holds heat longer than the outside, so give it that minute before the first bite.",
+     "look_for": "Hot but not scalding when you bite."
     }
    ]
   },
@@ -1219,6 +1279,14 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 10,
+   "equipment": [
+    "a large non-stick frying pan",
+    "a fish slice or spatula",
+    "a chopping board and knife"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1229,15 +1297,33 @@
    ],
    "steps": [
     {
-     "instruction": "Heat a dry frying pan over a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:toastie-ham-cheese}} out of all its packaging. About 1 minute.",
+     "about_min": 1,
+     "how": "Take off all the packaging, including any card or paper on the toastie. No oil or butter: the bread has enough.",
+     "look_for": "The pack was sealed, cold and in date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Toast {{ing:toastie-ham-cheese}} for 3 minutes on each side, until the cheese melts.",
-     "duration_min": 6
+     "step_group": "Toast",
+     "instruction": "Heat the frying pan, dry, on a medium heat for 2 minutes.",
+     "duration_min": 2,
+     "how": "An empty pan heats fast, so stay close.",
+     "look_for": "Hold your hand a little above the pan: you feel warmth rising. Smoke means it is too hot; take it off for a minute."
     },
     {
-     "instruction": "Leave it 1 minute before cutting. The filling is very hot.",
-     "duration_min": 1
+     "step_group": "Toast",
+     "instruction": "On a medium heat, toast the toastie for 3 minutes on each side.",
+     "duration_min": 6,
+     "how": "Press down with the spatula now and then so the whole face touches the pan. Turn it once.",
+     "look_for": "Deep golden and crisp on both sides, cheese oozing at the edges. Black patches mean the heat is too high: turn it down.",
+     "note": "The ham should be steaming hot in the middle. If not, give it 1 more minute each side on a lower heat."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave it on the board for 1 minute before cutting. The filling is very hot.",
+     "duration_min": 1,
+     "how": "Cut it in half on the diagonal with a sharp knife.",
+     "look_for": "Cheese soft and stringy, not running out. Steam rising from the middle."
     }
    ]
   },
@@ -1251,6 +1337,14 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 10,
+   "equipment": [
+    "a large non-stick frying pan",
+    "a fish slice or spatula",
+    "a chopping board and knife"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1261,15 +1355,33 @@
    ],
    "steps": [
     {
-     "instruction": "Heat a dry frying pan over a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:toastie-cheese}} out of all its packaging. About 1 minute.",
+     "about_min": 1,
+     "how": "Take off all the packaging, including any card or paper on the toastie. No oil or butter: the bread has enough.",
+     "look_for": "The pack was sealed, cold and in date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Toast {{ing:toastie-cheese}} for 3 minutes on each side, until the cheese melts.",
-     "duration_min": 6
+     "step_group": "Toast",
+     "instruction": "Heat the frying pan, dry, on a medium heat for 2 minutes.",
+     "duration_min": 2,
+     "how": "An empty pan heats fast, so stay close.",
+     "look_for": "Hold your hand a little above the pan: you feel warmth rising. Smoke means it is too hot; take it off for a minute."
     },
     {
-     "instruction": "Leave it 1 minute before cutting. The filling is very hot.",
-     "duration_min": 1
+     "step_group": "Toast",
+     "instruction": "On a medium heat, toast the toastie for 3 minutes on each side.",
+     "duration_min": 6,
+     "how": "Press down with the spatula now and then so the whole face touches the pan. Turn it once.",
+     "look_for": "Deep golden and crisp on both sides, cheese oozing at the edges. Black patches mean the heat is too high: turn it down.",
+     "note": "If the cheese is still firm in the middle, give it 1 more minute each side on a lower heat."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave it on the board for 1 minute before cutting. The filling is very hot.",
+     "duration_min": 1,
+     "how": "Cut it in half on the diagonal with a sharp knife.",
+     "look_for": "Cheese soft and stringy, not running out. Steam rising from the middle."
     }
    ]
   },
@@ -1283,6 +1395,14 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 10,
+   "equipment": [
+    "a large non-stick frying pan",
+    "a fish slice or spatula",
+    "a chopping board and knife"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1293,15 +1413,33 @@
    ],
    "steps": [
     {
-     "instruction": "Heat a dry frying pan over a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:panini-mozzarella-tomato}} out of all its packaging. About 1 minute.",
+     "about_min": 1,
+     "how": "Take off all the packaging, including any card or paper on the panini. No oil or butter: the bread has enough.",
+     "look_for": "The pack was sealed, cold and in date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Toast {{ing:panini-mozzarella-tomato}} for 3 minutes on each side, until the cheese melts.",
-     "duration_min": 6
+     "step_group": "Toast",
+     "instruction": "Heat the frying pan, dry, on a medium heat for 2 minutes.",
+     "duration_min": 2,
+     "how": "An empty pan heats fast, so stay close.",
+     "look_for": "Hold your hand a little above the pan: you feel warmth rising. Smoke means it is too hot; take it off for a minute."
     },
     {
-     "instruction": "Leave it 1 minute before cutting. The filling is very hot.",
-     "duration_min": 1
+     "step_group": "Toast",
+     "instruction": "On a medium heat, toast the panini for 3 minutes on each side.",
+     "duration_min": 6,
+     "how": "Press down with the spatula now and then so the whole face touches the pan. Turn it once.",
+     "look_for": "Golden ridges on both sides, mozzarella soft and stretchy. Black patches mean the heat is too high: turn it down.",
+     "note": "Tomato holds a lot of heat, so take care with the first bite."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave it on the board for 1 minute before cutting. The filling is very hot.",
+     "duration_min": 1,
+     "how": "Cut it in half on the diagonal with a sharp knife.",
+     "look_for": "Cheese soft and stringy, not running out. Steam rising from the middle."
     }
    ]
   },
@@ -1313,6 +1451,14 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 10,
+   "equipment": [
+    "a large non-stick frying pan",
+    "a fish slice or spatula",
+    "a chopping board and knife"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1323,15 +1469,33 @@
    ],
    "steps": [
     {
-     "instruction": "Heat a dry frying pan over a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:panini-chicken-pesto}} out of all its packaging. About 1 minute.",
+     "about_min": 1,
+     "how": "Take off all the packaging, including any card or paper on the panini. No oil or butter: the bread has enough.",
+     "look_for": "The pack was sealed, cold and in date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Toast {{ing:panini-chicken-pesto}} for 3 minutes on each side, until the cheese melts.",
-     "duration_min": 6
+     "step_group": "Toast",
+     "instruction": "Heat the frying pan, dry, on a medium heat for 2 minutes.",
+     "duration_min": 2,
+     "how": "An empty pan heats fast, so stay close.",
+     "look_for": "Hold your hand a little above the pan: you feel warmth rising. Smoke means it is too hot; take it off for a minute."
     },
     {
-     "instruction": "Leave it 1 minute before cutting. The filling is very hot.",
-     "duration_min": 1
+     "step_group": "Toast",
+     "instruction": "On a medium heat, toast the panini for 3 minutes on each side.",
+     "duration_min": 6,
+     "how": "Press down with the spatula now and then so the whole face touches the pan. Turn it once.",
+     "look_for": "Golden and crisp on both sides, cheese melted, chicken steaming in the middle. Black patches mean the heat is too high.",
+     "note": "The chicken should be steaming hot all the way through. If not, give it 1 more minute each side on a lower heat."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave it on the board for 1 minute before cutting. The filling is very hot.",
+     "duration_min": 1,
+     "how": "Cut it in half on the diagonal with a sharp knife.",
+     "look_for": "Cheese soft and stringy, not running out. Steam rising from the middle."
     }
    ]
   },
@@ -1343,6 +1507,14 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 10,
+   "equipment": [
+    "a large non-stick frying pan",
+    "a fish slice or spatula",
+    "a chopping board and knife"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1353,15 +1525,33 @@
    ],
    "steps": [
     {
-     "instruction": "Heat a dry frying pan over a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:panini-tuna-melt}} out of all its packaging. About 1 minute.",
+     "about_min": 1,
+     "how": "Take off all the packaging, including any card or paper on the panini. No oil or butter: the bread has enough.",
+     "look_for": "The pack was sealed, cold and in date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Toast {{ing:panini-tuna-melt}} for 3 minutes on each side, until the cheese melts.",
-     "duration_min": 6
+     "step_group": "Toast",
+     "instruction": "Heat the frying pan, dry, on a medium heat for 2 minutes.",
+     "duration_min": 2,
+     "how": "An empty pan heats fast, so stay close.",
+     "look_for": "Hold your hand a little above the pan: you feel warmth rising. Smoke means it is too hot; take it off for a minute."
     },
     {
-     "instruction": "Leave it 1 minute before cutting. The filling is very hot.",
-     "duration_min": 1
+     "step_group": "Toast",
+     "instruction": "On a medium heat, toast the panini for 3 minutes on each side.",
+     "duration_min": 6,
+     "how": "Press down with the spatula now and then so the whole face touches the pan. Turn it once.",
+     "look_for": "Golden and crisp on both sides, cheese melted into the tuna and steaming in the middle. Black patches mean the heat is too high.",
+     "note": "The tuna should be steaming hot all the way through. If not, give it 1 more minute each side on a lower heat."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave it on the board for 1 minute before cutting. The filling is very hot.",
+     "duration_min": 1,
+     "how": "Cut it in half on the diagonal with a sharp knife.",
+     "look_for": "Cheese soft and stringy, not running out. Steam rising from the middle."
     }
    ]
   },
@@ -1373,6 +1563,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "nothing: it comes ready to eat",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1383,10 +1580,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:wrap-chicken-caesar}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:wrap-chicken-caesar}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Peel the paper back as you go so the filling stays inside the wrap.",
+     "look_for": "Wrap soft and the filling cold. A dry, cracked wrap or a sour smell means it is past its best.",
+     "note": "Chicken and creamy dressing should not sit out of the fridge for hours, especially on a warm day."
     }
    ]
   },
@@ -1398,6 +1604,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "nothing: it comes ready to eat",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1408,10 +1621,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:wrap-chicken-tikka}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:wrap-chicken-tikka}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Peel the paper back as you go so the filling stays inside the wrap.",
+     "look_for": "Wrap soft and the filling cold. A dry, cracked wrap or a sour smell means it is past its best.",
+     "note": "Chicken wraps should not sit out of the fridge for hours, especially on a warm day."
     }
    ]
   },
@@ -1423,6 +1645,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "nothing: it comes ready to eat",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1433,10 +1662,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:wrap-southern-fried-chicken}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:wrap-southern-fried-chicken}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Peel the paper back as you go so the filling stays inside the wrap.",
+     "look_for": "Wrap soft and the filling cold. A dry, cracked wrap or a sour smell means it is past its best.",
+     "note": "Made to be eaten cold. Chicken should not sit out of the fridge for hours, especially on a warm day."
     }
    ]
   },
@@ -1448,6 +1686,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "nothing: it comes ready to eat",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1458,10 +1703,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:wrap-chicken-fajita}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:wrap-chicken-fajita}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Peel the paper back as you go so the filling stays inside the wrap.",
+     "look_for": "Wrap soft and the filling cold. A dry, cracked wrap or a sour smell means it is past its best.",
+     "note": "Made to be eaten cold. Chicken should not sit out of the fridge for hours, especially on a warm day."
     }
    ]
   },
@@ -1473,6 +1727,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "nothing: it comes ready to eat",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1483,10 +1744,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:wrap-hoisin-duck}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:wrap-hoisin-duck}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Peel the paper back as you go so the filling stays inside the wrap.",
+     "look_for": "Wrap soft and the filling cold. A dry, cracked wrap or a sour smell means it is past its best.",
+     "note": "Cooked duck should not sit out of the fridge for hours, especially on a warm day."
     }
    ]
   },
@@ -1502,6 +1772,13 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "nothing: it comes ready to eat",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1512,10 +1789,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:wrap-falafel-hummus}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:wrap-falafel-hummus}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Peel the paper back as you go so the filling stays inside the wrap.",
+     "look_for": "Wrap soft and the filling cold. A dry, cracked wrap or a sour smell means it is past its best.",
+     "note": "Hummus and salad still need the fridge: do not leave it out for hours."
     }
    ]
   },
@@ -1529,6 +1815,13 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "nothing: it comes ready to eat",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1539,10 +1832,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:wrap-halloumi}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:wrap-halloumi}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Peel the paper back as you go so the filling stays inside the wrap.",
+     "look_for": "Wrap soft and the filling cold. A dry, cracked wrap or a sour smell means it is past its best.",
+     "note": "Made to be eaten cold. Cheese and salad should not sit out of the fridge for hours."
     }
    ]
   },
@@ -1556,6 +1858,13 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "nothing: it comes ready to eat",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1566,10 +1875,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:wrap-spicy-bean}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:wrap-spicy-bean}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Peel the paper back as you go so the filling stays inside the wrap.",
+     "look_for": "Wrap soft and the filling cold. A dry, cracked wrap or a sour smell means it is past its best.",
+     "note": "Cooked beans and any dressing should not sit out of the fridge for hours."
     }
    ]
   },
@@ -1583,6 +1901,13 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "nothing: it comes ready to eat",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1593,10 +1918,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:wrap-plant-chicken}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:wrap-plant-chicken}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Peel the paper back as you go so the filling stays inside the wrap.",
+     "look_for": "Wrap soft and the filling cold. A dry, cracked wrap or a sour smell means it is past its best.",
+     "note": "Plant-based fillings still need the fridge: do not leave it out for hours."
     }
    ]
   },
@@ -1610,6 +1944,13 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 12,
+   "equipment": [
+    "a baking tray",
+    "an oven, if you are warming them"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1620,14 +1961,34 @@
    ],
    "steps": [
     {
-     "instruction": "Eat {{ing:samosa-vegetable}} cold, or warm it through."
+     "step_group": "Get ready",
+     "instruction": "Decide whether to eat {{ing:samosa-vegetable}} cold or warm. About 1 minute.",
+     "about_min": 1,
+     "how": "Cold, them can be eaten straight from the fridge. For crisp pastry and a hot filling, warm them in the oven below.",
+     "look_for": "The pack is sealed, cold and in date. A puffed or split pack goes in the bin.",
+     "note": "Good cold from the fridge, with a spoon of yoghurt or chutney if you have some."
     },
     {
-     "instruction": "To warm it, heat the oven to 180C."
+     "step_group": "Get ready",
+     "instruction": "To warm them, heat the oven to 180C. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the baking tray on the middle shelf while the oven heats. Take off any paper bag, film or foil tray.",
+     "look_for": "The oven light goes off or the oven says it is up to heat, usually after about 10 minutes."
     },
     {
-     "instruction": "Bake on a tray for 10 minutes, until hot in the middle.",
-     "duration_min": 10
+     "step_group": "Warm through",
+     "instruction": "Bake the samosas on the hot tray at 180C for 10 minutes, until hot in the middle.",
+     "duration_min": 10,
+     "how": "Lay a loose sheet of foil over the top if the pastry is browning before the middle is hot.",
+     "look_for": "Pastry crisp and golden, steam rising when you break one open. Dark brown corners mean they have had too long.",
+     "note": "If the middles are still cool, give them 3 more minutes."
+    },
+    {
+     "step_group": "To eat",
+     "instruction": "Leave them on a plate for 2 minutes before eating.",
+     "duration_min": 2,
+     "how": "The filling stays much hotter than the pastry, so give it time and take care with the first bite.",
+     "look_for": "Hot but not scalding when you bite. Reheat them only once."
     }
    ]
   },
@@ -1639,6 +2000,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 12,
+   "equipment": [
+    "a baking tray",
+    "an oven, if you are warming them"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1649,14 +2017,34 @@
    ],
    "steps": [
     {
-     "instruction": "Eat {{ing:samosa-meat}} cold, or warm it through."
+     "step_group": "Get ready",
+     "instruction": "Decide whether to eat {{ing:samosa-meat}} cold or warm. About 1 minute.",
+     "about_min": 1,
+     "how": "Cold, them can be eaten straight from the fridge. For crisp pastry and a hot filling, warm them in the oven below.",
+     "look_for": "The pack is sealed, cold and in date. A puffed or split pack goes in the bin.",
+     "note": "Fine cold, but keep them in the fridge until you eat them."
     },
     {
-     "instruction": "To warm it, heat the oven to 180C."
+     "step_group": "Get ready",
+     "instruction": "To warm them, heat the oven to 180C. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the baking tray on the middle shelf while the oven heats. Take off any paper bag, film or foil tray.",
+     "look_for": "The oven light goes off or the oven says it is up to heat, usually after about 10 minutes."
     },
     {
-     "instruction": "Bake on a tray for 10 minutes, until hot in the middle.",
-     "duration_min": 10
+     "step_group": "Warm through",
+     "instruction": "Bake the samosas on the hot tray at 180C for 10 minutes, until hot in the middle.",
+     "duration_min": 10,
+     "how": "Lay a loose sheet of foil over the top if the pastry is browning before the middle is hot.",
+     "look_for": "Pastry crisp and golden, meat steaming hot when you break one open. Dark brown corners mean they have had too long.",
+     "note": "If they are not steaming hot in the very middle, give them 3 to 5 more minutes. Never reheat them twice."
+    },
+    {
+     "step_group": "To eat",
+     "instruction": "Leave them on a plate for 2 minutes before eating.",
+     "duration_min": 2,
+     "how": "The filling stays much hotter than the pastry, so give it time and take care with the first bite.",
+     "look_for": "Hot but not scalding when you bite. Reheat them only once."
     }
    ]
   },
@@ -1668,6 +2056,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 14,
+   "equipment": [
+    "a baking tray",
+    "an oven, if you are warming it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1678,14 +2073,34 @@
    ],
    "steps": [
     {
-     "instruction": "Eat {{ing:cornish-pasty}} cold, or warm it through."
+     "step_group": "Get ready",
+     "instruction": "Decide whether to eat {{ing:cornish-pasty}} cold or warm. About 1 minute.",
+     "about_min": 1,
+     "how": "Cold, it can be eaten straight from the fridge. For crisp pastry and a hot filling, warm it in the oven below.",
+     "look_for": "The pack is sealed, cold and in date. A puffed or split pack goes in the bin.",
+     "note": "Fine cold, but keep it in the fridge until you eat it."
     },
     {
-     "instruction": "To warm it, heat the oven to 180C."
+     "step_group": "Get ready",
+     "instruction": "To warm it, heat the oven to 180C. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the baking tray on the middle shelf while the oven heats. Take off any paper bag, film or foil tray.",
+     "look_for": "The oven light goes off or the oven says it is up to heat, usually after about 10 minutes."
     },
     {
-     "instruction": "Bake on a tray for 10 minutes, until hot in the middle.",
-     "duration_min": 10
+     "step_group": "Warm through",
+     "instruction": "Bake the pasty on the hot tray at 180C for 12 minutes, until hot in the middle.",
+     "duration_min": 12,
+     "how": "Lay a loose sheet of foil over the top if the pastry is browning before the middle is hot.",
+     "look_for": "Pastry crisp and golden, steam rising from the middle when you cut it. Very dark crimping means it has had too long.",
+     "note": "If it is not steaming hot in the very middle, give it 3 to 5 more minutes. Never reheat it twice."
+    },
+    {
+     "step_group": "To eat",
+     "instruction": "Leave it on a plate for 2 minutes before eating.",
+     "duration_min": 2,
+     "how": "The filling stays much hotter than the pastry, so give it time and take care with the first bite.",
+     "look_for": "Hot but not scalding when you bite. Reheat it only once."
     }
    ]
   },
@@ -1699,6 +2114,13 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 12,
+   "equipment": [
+    "a baking tray",
+    "an oven, if you are warming it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1709,14 +2131,34 @@
    ],
    "steps": [
     {
-     "instruction": "Eat {{ing:pasty-cheese-onion}} cold, or warm it through."
+     "step_group": "Get ready",
+     "instruction": "Decide whether to eat {{ing:pasty-cheese-onion}} cold or warm. About 1 minute.",
+     "about_min": 1,
+     "how": "Cold, it can be eaten straight from the fridge. For crisp pastry and a hot filling, warm it in the oven below.",
+     "look_for": "The pack is sealed, cold and in date. A puffed or split pack goes in the bin.",
+     "note": "Fine cold, but keep it in the fridge until you eat it."
     },
     {
-     "instruction": "To warm it, heat the oven to 180C."
+     "step_group": "Get ready",
+     "instruction": "To warm it, heat the oven to 180C. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the baking tray on the middle shelf while the oven heats. Take off any paper bag, film or foil tray.",
+     "look_for": "The oven light goes off or the oven says it is up to heat, usually after about 10 minutes."
     },
     {
-     "instruction": "Bake on a tray for 10 minutes, until hot in the middle.",
-     "duration_min": 10
+     "step_group": "Warm through",
+     "instruction": "Bake the pasty on the hot tray at 180C for 10 minutes, until hot in the middle.",
+     "duration_min": 10,
+     "how": "Lay a loose sheet of foil over the top if the pastry is browning before the middle is hot.",
+     "look_for": "Pastry crisp and golden, cheese melted and steaming in the middle. Very dark crimping means it has had too long.",
+     "note": "If the middle is still cool, give it 3 more minutes."
+    },
+    {
+     "step_group": "To eat",
+     "instruction": "Leave it on a plate for 2 minutes before eating.",
+     "duration_min": 2,
+     "how": "The filling stays much hotter than the pastry, so give it time and take care with the first bite.",
+     "look_for": "Hot but not scalding when you bite. Reheat it only once."
     }
    ]
   },
@@ -1730,6 +2172,13 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 12,
+   "equipment": [
+    "a baking tray",
+    "an oven, if you are warming it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1740,14 +2189,34 @@
    ],
    "steps": [
     {
-     "instruction": "Eat {{ing:pasty-vegetable}} cold, or warm it through."
+     "step_group": "Get ready",
+     "instruction": "Decide whether to eat {{ing:pasty-vegetable}} cold or warm. About 1 minute.",
+     "about_min": 1,
+     "how": "Cold, it can be eaten straight from the fridge. For crisp pastry and a hot filling, warm it in the oven below.",
+     "look_for": "The pack is sealed, cold and in date. A puffed or split pack goes in the bin.",
+     "note": "Fine cold, but keep it in the fridge until you eat it."
     },
     {
-     "instruction": "To warm it, heat the oven to 180C."
+     "step_group": "Get ready",
+     "instruction": "To warm it, heat the oven to 180C. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the baking tray on the middle shelf while the oven heats. Take off any paper bag, film or foil tray.",
+     "look_for": "The oven light goes off or the oven says it is up to heat, usually after about 10 minutes."
     },
     {
-     "instruction": "Bake on a tray for 10 minutes, until hot in the middle.",
-     "duration_min": 10
+     "step_group": "Warm through",
+     "instruction": "Bake the pasty on the hot tray at 180C for 10 minutes, until hot in the middle.",
+     "duration_min": 10,
+     "how": "Lay a loose sheet of foil over the top if the pastry is browning before the middle is hot.",
+     "look_for": "Pastry crisp and golden, steam rising from the middle when you cut it. Very dark crimping means it has had too long.",
+     "note": "If the middle is still cool, give it 3 more minutes."
+    },
+    {
+     "step_group": "To eat",
+     "instruction": "Leave it on a plate for 2 minutes before eating.",
+     "duration_min": 2,
+     "how": "The filling stays much hotter than the pastry, so give it time and take care with the first bite.",
+     "look_for": "Hot but not scalding when you bite. Reheat it only once."
     }
    ]
   },
@@ -1759,6 +2228,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 12,
+   "equipment": [
+    "a baking tray",
+    "an oven, if you are warming it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1769,14 +2245,34 @@
    ],
    "steps": [
     {
-     "instruction": "Eat {{ing:steak-bake}} cold, or warm it through."
+     "step_group": "Get ready",
+     "instruction": "Decide whether to eat {{ing:steak-bake}} cold or warm. About 1 minute.",
+     "about_min": 1,
+     "how": "Cold, it can be eaten straight from the fridge. For crisp pastry and a hot filling, warm it in the oven below.",
+     "look_for": "The pack is sealed, cold and in date. A puffed or split pack goes in the bin.",
+     "note": "Fine cold, but keep it in the fridge until you eat it."
     },
     {
-     "instruction": "To warm it, heat the oven to 180C."
+     "step_group": "Get ready",
+     "instruction": "To warm it, heat the oven to 180C. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the baking tray on the middle shelf while the oven heats. Take off any paper bag, film or foil tray.",
+     "look_for": "The oven light goes off or the oven says it is up to heat, usually after about 10 minutes."
     },
     {
-     "instruction": "Bake on a tray for 10 minutes, until hot in the middle.",
-     "duration_min": 10
+     "step_group": "Warm through",
+     "instruction": "Bake the steak bake on the hot tray at 180C for 10 minutes, until hot in the middle.",
+     "duration_min": 10,
+     "how": "Lay a loose sheet of foil over the top if the pastry is browning before the middle is hot.",
+     "look_for": "Puff pastry risen, crisp and golden, gravy bubbling hot inside. Dark brown flakes on top mean it has had too long.",
+     "note": "If it is not steaming hot in the very middle, give it 3 to 5 more minutes. Never reheat it twice."
+    },
+    {
+     "step_group": "To eat",
+     "instruction": "Leave it on a plate for 2 minutes before eating.",
+     "duration_min": 2,
+     "how": "The filling stays much hotter than the pastry, so give it time and take care with the first bite.",
+     "look_for": "Hot but not scalding when you bite. Reheat it only once."
     }
    ]
   },
@@ -1788,6 +2284,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 12,
+   "equipment": [
+    "a baking tray",
+    "an oven, if you are warming it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1798,14 +2301,34 @@
    ],
    "steps": [
     {
-     "instruction": "Eat {{ing:chicken-bake}} cold, or warm it through."
+     "step_group": "Get ready",
+     "instruction": "Decide whether to eat {{ing:chicken-bake}} cold or warm. About 1 minute.",
+     "about_min": 1,
+     "how": "Cold, it can be eaten straight from the fridge. For crisp pastry and a hot filling, warm it in the oven below.",
+     "look_for": "The pack is sealed, cold and in date. A puffed or split pack goes in the bin.",
+     "note": "Fine cold, but keep it in the fridge until you eat it."
     },
     {
-     "instruction": "To warm it, heat the oven to 180C."
+     "step_group": "Get ready",
+     "instruction": "To warm it, heat the oven to 180C. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the baking tray on the middle shelf while the oven heats. Take off any paper bag, film or foil tray.",
+     "look_for": "The oven light goes off or the oven says it is up to heat, usually after about 10 minutes."
     },
     {
-     "instruction": "Bake on a tray for 10 minutes, until hot in the middle.",
-     "duration_min": 10
+     "step_group": "Warm through",
+     "instruction": "Bake the chicken bake on the hot tray at 180C for 10 minutes, until hot in the middle.",
+     "duration_min": 10,
+     "how": "Lay a loose sheet of foil over the top if the pastry is browning before the middle is hot.",
+     "look_for": "Puff pastry risen, crisp and golden, sauce steaming hot inside. Dark brown flakes on top mean it has had too long.",
+     "note": "If it is not steaming hot in the very middle, give it 3 to 5 more minutes. Never reheat it twice."
+    },
+    {
+     "step_group": "To eat",
+     "instruction": "Leave it on a plate for 2 minutes before eating.",
+     "duration_min": 2,
+     "how": "The filling stays much hotter than the pastry, so give it time and take care with the first bite.",
+     "look_for": "Hot but not scalding when you bite. Reheat it only once."
     }
    ]
   },
@@ -1817,6 +2340,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 12,
+   "equipment": [
+    "a baking tray",
+    "an oven, if you are warming it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1827,14 +2357,34 @@
    ],
    "steps": [
     {
-     "instruction": "Eat {{ing:sausage-bean-cheese-melt}} cold, or warm it through."
+     "step_group": "Get ready",
+     "instruction": "Decide whether to eat {{ing:sausage-bean-cheese-melt}} cold or warm. About 1 minute.",
+     "about_min": 1,
+     "how": "Cold, it can be eaten straight from the fridge. For crisp pastry and a hot filling, warm it in the oven below.",
+     "look_for": "The pack is sealed, cold and in date. A puffed or split pack goes in the bin.",
+     "note": "Fine cold, but keep it in the fridge until you eat it."
     },
     {
-     "instruction": "To warm it, heat the oven to 180C."
+     "step_group": "Get ready",
+     "instruction": "To warm it, heat the oven to 180C. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the baking tray on the middle shelf while the oven heats. Take off any paper bag, film or foil tray.",
+     "look_for": "The oven light goes off or the oven says it is up to heat, usually after about 10 minutes."
     },
     {
-     "instruction": "Bake on a tray for 10 minutes, until hot in the middle.",
-     "duration_min": 10
+     "step_group": "Warm through",
+     "instruction": "Bake the melt on the hot tray at 180C for 10 minutes, until hot in the middle.",
+     "duration_min": 10,
+     "how": "Lay a loose sheet of foil over the top if the pastry is browning before the middle is hot.",
+     "look_for": "Pastry crisp and golden, beans and cheese bubbling hot inside. Dark brown flakes on top mean it has had too long.",
+     "note": "If it is not steaming hot in the very middle, give it 3 to 5 more minutes. Never reheat it twice."
+    },
+    {
+     "step_group": "To eat",
+     "instruction": "Leave it on a plate for 2 minutes before eating.",
+     "duration_min": 2,
+     "how": "The filling stays much hotter than the pastry, so give it time and take care with the first bite.",
+     "look_for": "Hot but not scalding when you bite. Reheat it only once."
     }
    ]
   },
@@ -1846,6 +2396,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 12,
+   "equipment": [
+    "a baking tray",
+    "an oven, if you are warming it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -1856,14 +2413,34 @@
    ],
    "steps": [
     {
-     "instruction": "Eat {{ing:sausage-roll}} cold, or warm it through."
+     "step_group": "Get ready",
+     "instruction": "Decide whether to eat {{ing:sausage-roll}} cold or warm. About 1 minute.",
+     "about_min": 1,
+     "how": "Cold, it can be eaten straight from the fridge. For crisp pastry and a hot filling, warm it in the oven below.",
+     "look_for": "The pack is sealed, cold and in date. A puffed or split pack goes in the bin.",
+     "note": "Fine cold, but keep it in the fridge until you eat it."
     },
     {
-     "instruction": "To warm it, heat the oven to 180C."
+     "step_group": "Get ready",
+     "instruction": "To warm it, heat the oven to 180C. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the baking tray on the middle shelf while the oven heats. Take off any paper bag, film or foil tray.",
+     "look_for": "The oven light goes off or the oven says it is up to heat, usually after about 10 minutes."
     },
     {
-     "instruction": "Bake on a tray for 10 minutes, until hot in the middle.",
-     "duration_min": 10
+     "step_group": "Warm through",
+     "instruction": "Bake the sausage roll on the hot tray at 180C for 10 minutes, until hot in the middle.",
+     "duration_min": 10,
+     "how": "Lay a loose sheet of foil over the top if the pastry is browning before the middle is hot.",
+     "look_for": "Pastry puffed, crisp and golden, sausage meat steaming in the middle. Dark brown flakes mean it has had too long.",
+     "note": "If it is not steaming hot in the very middle, give it 3 to 5 more minutes. Never reheat it twice."
+    },
+    {
+     "step_group": "To eat",
+     "instruction": "Leave it on a plate for 2 minutes before eating.",
+     "duration_min": 2,
+     "how": "The filling stays much hotter than the pastry, so give it time and take care with the first bite.",
+     "look_for": "Hot but not scalding when you bite. Reheat it only once."
     }
    ]
   },
