@@ -2278,6 +2278,19 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 40,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a vegetable peeler",
+    "a sieve",
+    "a large, deep frying pan or casserole with a lid",
+    "a wooden spoon",
+    "a kettle",
+    "a heatproof bowl and a plate to cover it",
+    "a fork"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -2288,7 +2301,8 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "ras-el-hanout",
@@ -2298,12 +2312,14 @@
     {
      "ref": "carrot-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and sliced into 1 cm rounds"
     },
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -2318,7 +2334,8 @@
     {
      "ref": "stock-vegetable",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up hot"
     },
     {
      "ref": "couscous-dry",
@@ -2328,31 +2345,94 @@
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Fry chopped {{ing:onion-medium}} in {{ing:olive-oil}} 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Get out the deep pan, a sieve and a heatproof bowl for the couscous. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:ras-el-hanout}}. Fry 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Pieces about the size of a pea, so they soften evenly.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add sliced {{ing:carrot-medium}}, drained {{ing:chickpeas-tinned}}, {{ing:chopped-tomatoes-tinned}}, {{ing:dried-apricots}} and {{ing:stock-vegetable}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Slice into rounds about 1 cm thick. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Rounds of an even thickness, so they all go tender at the same time.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Simmer 25 minutes, until the carrots are tender.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:chickpeas-tinned}} in the sieve. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pour 300 ml boiling water over {{ing:couscous-dry}}. Cover 5 minutes. Fluff.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}}. Measure out {{ing:ras-el-hanout}}, {{ing:dried-apricots}} and {{ing:couscous-dry}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Serve the tagine on the couscous. Scatter {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium-low heat, cook the onion in {{ing:olive-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Warm the oil for a minute first. Stir every minute or two so the onion cooks evenly.",
+     "look_for": "Soft, see-through and pale gold. Dark brown edges mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the ras el hanout. Cook for 1 minute on medium-low, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the spice coats the onion and does not stick.",
+     "look_for": "A warm, sweet smell and the onion turned rusty red. A sharp, burnt smell means it caught: add the tomatoes straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the carrots, chickpeas, {{ing:chopped-tomatoes-tinned}}, apricots and stock. Bring to the boil on high. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking all over the surface."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer with the lid half on for 25 minutes, until the carrots are tender.",
+     "duration_min": 25,
+     "how": "Small bubbles at the edge, not a rolling boil. Stir once or twice so nothing catches on the bottom.",
+     "look_for": "A knife slides into a carrot with no push, the sauce has thickened and the apricots are plump. Dry and catching: add a splash of water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The couscous",
+     "instruction": "Boil the kettle. Pour 300 ml boiling water over the couscous. Cover for 5 minutes.",
+     "duration_min": 5,
+     "how": "Start this when the tagine has about 8 minutes left. Cover tightly with a plate so the steam stays in.",
+     "look_for": "All the water soaked up and the grains plump and tender. Still hard: 2 more minutes covered.",
+     "technique": "cook-couscous",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The couscous",
+     "instruction": "Fluff the couscous with a fork. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Loose, separate grains with no clumps."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the couscous into bowls. Ladle the tagine over. Scatter with the coriander. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -2369,12 +2449,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 50,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a lemon squeezer",
+    "a frying pan",
+    "a sieve",
+    "a wooden spoon",
+    "an ovenproof dish that holds 8 pepper halves snugly",
+    "a tablespoon"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "pepper-bell",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved through the stalk, seeds removed"
     },
     {
      "ref": "olive-oil",
@@ -2384,59 +2478,112 @@
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "lentils-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "rice-white-cooked",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "broken up in its pouch"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C. Halve {{ing:pepper-bell}}. Take out the seeds."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get out the frying pan and the ovenproof dish. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fry chopped {{ing:red-onion}} and {{ing:garlic-clove}} in 2 tbsp of {{ing:olive-oil}} 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:pepper-bell}} through the stalk. Pull out the seeds and white ribs. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Eight neat cups. Leaving the stalk on helps them hold their shape in the oven."
     },
     {
-     "instruction": "Stir in drained {{ing:lentils-tinned}}, {{ing:rice-white-cooked}}, the zest and juice of {{ing:lemon}} and chopped {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:red-onion}} and {{ing:garlic-clove}}. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Small, even pieces, so they melt into the filling.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Fill the peppers. Sit in a dish with halved {{ing:cherry-tomato}}."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:lentils-tinned}}. Squeeze {{ing:rice-white-cooked}} in its pouch to break it up. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Drizzle with the rest of the oil."
+     "step_group": "Get ready",
+     "instruction": "Zest and juice {{ing:lemon}}. Finely chop {{ing:fresh-parsley}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Only the yellow zest; the white pith underneath tastes bitter."
     },
     {
-     "instruction": "Bake 35 minutes, until the peppers are soft.",
-     "duration_min": 35
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. Measure out {{ing:olive-oil}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "On a medium-low heat, cook the onion and garlic in 2 tbsp of the oil for 8 minutes.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Garlic burns faster than onion, so keep the heat gentle.",
+     "look_for": "Soft and see-through with no dark edges. If the garlic starts to brown, turn the heat down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Off the heat, stir in the lentils, rice, lemon zest, lemon juice and parsley. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Evenly mixed with no clumps of rice. Taste it: it should be bright with lemon."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Spoon the filling into the peppers. Sit them in the dish with the tomatoes around them. About 4 minutes.",
+     "about_min": 4,
+     "how": "Press the filling in firmly and mound it a little; it settles as it bakes."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Drizzle the rest of the oil over the peppers and tomatoes. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 35 minutes, until the peppers are soft.",
+     "duration_min": 35,
+     "how": "Middle shelf. If the filling browns too fast, lay foil loosely over for the last 10 minutes.",
+     "look_for": "The peppers have slumped, are lightly charred at the edges and a knife goes through with no push. Black, papery edges mean take them out now."
     }
    ]
   },
@@ -2453,12 +2600,23 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 42,
+   "equipment": [
+    "a large roasting tin",
+    "a sharp knife and chopping board",
+    "a clean tea towel",
+    "oven gloves",
+    "a fish slice"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "new-potatoes",
      "quantity": 24,
-     "unit": "item"
+     "unit": "item",
+     "prep": "washed and halved lengthways"
     },
     {
      "ref": "olive-oil",
@@ -2468,12 +2626,14 @@
     {
      "ref": "fresh-rosemary",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sprigs, left whole"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "left whole in their skins"
     },
     {
      "ref": "salt",
@@ -2483,14 +2643,46 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Get out a large roasting tin. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:new-potatoes}}. Toss with {{ing:olive-oil}}, {{ing:fresh-rosemary}}, whole {{ing:garlic-clove}} and {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Wash {{ing:new-potatoes}}. Halve them lengthways. About 8 minutes.",
+     "about_min": 8,
+     "look_for": "Halves of a similar size, so they crisp at the same time. Cut any big ones into quarters."
     },
     {
-     "instruction": "Roast 40 minutes, shaking once, until crisp.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Pat the potatoes dry with the tea towel. About 1 minute.",
+     "about_min": 1,
+     "look_for": "No water beading on the cut sides. Dry potatoes crisp; wet ones steam."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "In the tin, toss the potatoes with {{ing:olive-oil}}, {{ing:fresh-rosemary}}, {{ing:garlic-clove}} and {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Turn the potatoes cut side down in one layer. Crowded potatoes steam instead of crisping, so use two tins if you need to."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "The cut sides are turning golden and starting to lift from the tin.",
+     "technique": "roast-potatoes"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Shake the tin to turn the potatoes. Roast for 20 minutes more, until crisp.",
+     "duration_min": 20,
+     "how": "Use oven gloves. Loosen any that stick with a fish slice rather than tearing the skin.",
+     "look_for": "Golden and crisp, and a knife slides into the middle with no push. Pick off any rosemary that has burnt black."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tip into a warm dish. Squeeze the soft garlic from its skin to eat with them. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -2507,6 +2699,16 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 6,
+   "equipment": [
+    "a kettle",
+    "a medium saucepan",
+    "a colander",
+    "a sharp knife and chopping board",
+    "a serving bowl"
+   ],
    "side": true,
    "ingredients": [
     {
@@ -2522,19 +2724,52 @@
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked and finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:peas-frozen}} in boiling water 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Boil the kettle. Get out a medium pan and a colander. About 1 minute.",
+     "about_min": 1,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Drain."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. Finely chop them. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small, even flecks. Chop close to cooking so the mint stays bright green."
     },
     {
-     "instruction": "Toss with {{ing:olive-oil}} and chopped {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:peas-frozen}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Pour the boiling water into the pan. Bring back to the boil on high. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Big bubbles rolling across the whole surface."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add the peas. Boil on high for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Bright green and soft when squashed. Dull khaki peas are overcooked.",
+     "technique": "boil-veg"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Drain the peas in the colander. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Toss the hot peas with the oil and mint. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Every pea glossy and flecked with green."
     }
    ]
   },
@@ -2550,12 +2785,23 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 36,
+   "equipment": [
+    "a large roasting tin",
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "oven gloves",
+    "a spoon"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "carrot-medium",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and halved lengthways"
     },
     {
      "ref": "olive-oil",
@@ -2575,18 +2821,45 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Get out a large roasting tin. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:carrot-medium}} lengthways. Toss with {{ing:olive-oil}} and {{ing:cumin-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Halve them lengthways. About 8 minutes.",
+     "about_min": 8,
+     "look_for": "Halves of a similar thickness. Quarter any very thick ones so they all cook at the same speed.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Roast 25 minutes.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "In the tin, toss the carrots with {{ing:olive-oil}} and {{ing:cumin-ground}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them cut side down in one layer, with a little space between, so they roast rather than steam."
     },
     {
-     "instruction": "Drizzle with {{ing:honey}}. Roast 10 minutes more, until sticky.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:honey}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 25 minutes.",
+     "duration_min": 25,
+     "look_for": "Tender at the thin ends and browned underneath. Still hard: give them 5 more minutes before the honey goes on.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Drizzle the honey over the carrots. Turn them to coat. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast for 10 minutes more, until sticky.",
+     "duration_min": 10,
+     "look_for": "Glossy and sticky, with dark caramel at the tips. Black, bitter edges mean the honey has burnt: take them out."
     }
    ]
   },
@@ -2601,6 +2874,16 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 10,
+   "equipment": [
+    "a large, deep saucepan",
+    "a wooden spoon",
+    "a sieve set over a bowl",
+    "a large spoon or ladle for pressing",
+    "a garlic crusher or sharp knife"
+   ],
    "side": true,
    "ingredients": [
     {
@@ -2611,12 +2894,14 @@
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "spinach",
      "quantity": 500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed and shaken dry"
     },
     {
      "ref": "double-cream",
@@ -2631,17 +2916,52 @@
    ],
    "steps": [
     {
-     "instruction": "Melt {{ing:butter-unsalted}} in a large pan. Add crushed {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Get out a large, deep pan. Set a sieve over a bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:spinach}} in handfuls, stirring until wilted."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. About 1 minute.",
+     "about_min": 1,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Tip into a sieve. Press out the water."
+     "step_group": "Get ready",
+     "instruction": "Wash {{ing:spinach}} unless the bag says ready to eat. Shake off the water. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Return to the pan with {{ing:double-cream}} and {{ing:nutmeg}}. Bubble 2 minutes.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:butter-unsalted}}, {{ing:double-cream}} and {{ing:nutmeg}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium heat, melt the butter. Add the garlic and cook for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The garlic sizzles gently and smells sweet. Brown garlic tastes bitter: turn the heat down."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add the spinach a handful at a time, stirring, for about 4 minutes, until wilted.",
+     "about_min": 4,
+     "how": "Let each handful collapse before adding the next. Turn it over with the spoon so it wilts evenly.",
+     "look_for": "Every leaf dark green and collapsed, with a pool of water in the pan.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Tip the spinach into the sieve. Press out the water with the spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Press hard with the back of a large spoon. It is hot, so keep your hands clear. Throw away the green water.",
+     "look_for": "Hardly any water drips when you press. Watery spinach makes a thin sauce."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Return the spinach to the pan with the cream and nutmeg. Bubble on medium for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The cream has thickened enough to cling to the leaves, with no thin pool around them."
     }
    ]
   },
@@ -2658,17 +2978,29 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 8,
+   "equipment": [
+    "a medium saucepan",
+    "a colander",
+    "a small frying pan",
+    "a sharp knife and chopping board",
+    "a serving bowl"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "broccoli-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "almonds",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "olive-oil",
@@ -2678,23 +3010,65 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:broccoli-head}} into florets. Boil 4 minutes. Drain.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Put a medium pan of water on a high heat to boil. About 1 minute.",
+     "about_min": 1,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Chop {{ing:almonds}}. Toast in {{ing:olive-oil}} 2 minutes, until golden.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into florets. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Florets about the size of a walnut, so they cook evenly. Slice the stalk into coins and use it too.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Toss with the broccoli."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:almonds}}. Halve {{ing:lemon}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Almond pieces about the size of a lentil."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:olive-oil}} into the small frying pan. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Boil the broccoli on high for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Bright green, and a knife goes into a stalk with a little give. Dull olive green means overcooked.",
+     "technique": "boil-veg"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium heat, toast the almonds in the oil for 2 minutes, until golden.",
+     "duration_min": 2,
+     "how": "Stir all the time; they colour from the edges first.",
+     "look_for": "Pale gold and smelling nutty. They turn from golden to burnt in seconds, so take the pan off the heat the moment they colour.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Drain the broccoli in the colander. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Toss the broccoli with the almonds and their oil. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -2708,13 +3082,32 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 165,
+   "wait_minutes": 120,
+   "equipment": [
+    "a 20 cm deep round cake tin",
+    "baking paper and scissors",
+    "a large mixing bowl",
+    "an electric hand whisk or wooden spoon",
+    "a medium bowl and a small bowl",
+    "a fork",
+    "a large metal spoon",
+    "a rolling pin",
+    "a skewer",
+    "a wire rack",
+    "a small saucepan",
+    "a pastry brush"
+   ],
    "method_note": "Eleven balls, for the apostles without Judas.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 175,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened to room temperature"
     },
     {
      "ref": "sugar-soft-brown",
@@ -2724,7 +3117,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "flour-plain",
@@ -2754,7 +3148,8 @@
     {
      "ref": "marzipan",
      "quantity": 500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "divided: 170 g, 230 g and 100 g"
     },
     {
      "ref": "jam-strawberry",
@@ -2764,23 +3159,116 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C. Line a 20 cm deep tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. Line the 20 cm deep tin, base and sides, with baking paper. About 6 minutes.",
+     "about_min": 6,
+     "look_for": "Paper flat on the base, with the side collar standing a little above the rim to protect the cake on its long bake."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} and {{ing:sugar-soft-brown}}. Beat in {{ing:egg-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in a small bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fold in {{ing:flour-plain}}, {{ing:mixed-spice}}, {{ing:sultanas}}, {{ing:currants}} and {{ing:mixed-peel}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} and {{ing:sugar-soft-brown}} into the large bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Butter soft enough to press a finger into. Hard butter will not beat up light."
     },
     {
-     "instruction": "Put half in the tin. Roll a third of {{ing:marzipan}} into a disc. Lay on top. Add the rest."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-plain}} and {{ing:mixed-spice}} into the medium bowl. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Bake 2 hours 15 minutes, until a skewer comes out clean. Cool.",
-     "duration_min": 120
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:sultanas}}, {{ing:currants}} and {{ing:mixed-peel}} together. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Brush with warm {{ing:jam-strawberry}}. Cover with a disc of marzipan. Roll 11 balls for the top."
+     "step_group": "Get ready",
+     "instruction": "Divide {{ing:marzipan}}: 170 g for the middle, 230 g for the top, 100 g for the balls. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roll the 170 g marzipan between baking paper into a 19 cm disc. About 4 minutes.",
+     "about_min": 4,
+     "how": "Use the tin base as a guide and trim round it with a knife.",
+     "look_for": "A round a little smaller than the tin, about as thick as a coin."
+    },
+    {
+     "step_group": "The mix",
+     "instruction": "Beat the butter and sugar for about 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "look_for": "Lighter in colour and soft like thick cream. A slightly grainy look is normal with brown sugar.",
+     "technique": "cream-butter-sugar"
+    },
+    {
+     "step_group": "The mix",
+     "instruction": "Beat in the egg a little at a time. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Smooth after each addition. If it starts to look curdled, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "The mix",
+     "instruction": "Fold in the flour and spice, then the dried fruit and peel. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "No dry pockets of flour and the fruit spread all through. A stiff mixture that drops slowly from the spoon is right.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "Fill the tin",
+     "instruction": "Spoon half the mixture into the tin. Level it. Lay the marzipan disc on top. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Fill the tin",
+     "instruction": "Spoon the rest of the mixture over. Level it, with a slight dip in the middle. About 2 minutes.",
+     "about_min": 2,
+     "how": "The dip stops the cake doming, so it bakes with a flat top for the marzipan."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 150C for 2 hours 15 minutes, until a skewer comes out clean.",
+     "duration_min": 135,
+     "how": "Middle shelf. If the top darkens fast after the first hour, lay a sheet of baking paper over it.",
+     "look_for": "Deep golden and firm. Push the skewer into the cake above the marzipan: sticky marzipan is fine, wet batter needs 10 minutes more."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Cool the cake in the tin for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Shrunk a little from the sides and firm enough to lift out."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Lift onto a wire rack. Cool completely, about 2 hours.",
+     "duration_min": 120,
+     "look_for": "Cold all the way through, base included. A warm cake softens the marzipan top."
+    },
+    {
+     "step_group": "Decorate",
+     "instruction": "In a small pan on a low heat, warm {{ing:jam-strawberry}} for 1 minute, until runny.",
+     "duration_min": 1,
+     "look_for": "Loose enough to brush. If it bubbles it is too hot: let it cool for a minute."
+    },
+    {
+     "step_group": "Decorate",
+     "instruction": "Brush the warm jam over the top of the cake. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Decorate",
+     "instruction": "Roll the 230 g marzipan into a 20 cm disc. Lay it on the jam. About 4 minutes.",
+     "about_min": 4,
+     "how": "Roll between baking paper, using the tin base as a guide. Press gently so it sticks, and crimp the edge with your fingers if you like."
+    },
+    {
+     "step_group": "Decorate",
+     "instruction": "Roll the 100 g marzipan into 11 even balls. Press them round the top edge. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Eleven balls about the size of a marble, evenly spaced."
     }
    ],
    "swaps": [
@@ -2800,17 +3288,31 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 40,
+   "wait_minutes": 15,
+   "equipment": [
+    "a 2-litre ovenproof dish",
+    "a bread knife",
+    "a butter knife",
+    "a large jug",
+    "a whisk",
+    "oven gloves"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "hot-cross-bun",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved through the middle"
     },
     {
      "ref": "butter-unsalted",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "egg-medium",
@@ -2840,21 +3342,52 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 170C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 170C. Get out a 2-litre ovenproof dish. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:hot-cross-bun}}. Spread with {{ing:butter-unsalted}}. Layer in a dish."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:hot-cross-bun}} through the middle with a bread knife. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Whisk {{ing:egg-medium}}, {{ing:milk-whole}}, {{ing:double-cream}}, {{ing:sugar-caster}} and {{ing:vanilla-extract}}."
+     "step_group": "Get ready",
+     "instruction": "Spread the cut sides with {{ing:butter-unsalted}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "A thin, even layer right to the edges, so they crisp in the oven."
     },
     {
-     "instruction": "Pour over. Leave 15 minutes to soak.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Layer the buns in the dish, buttered side up, overlapping like roof tiles. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A snug layer with the crosses showing on top."
     },
     {
-     "instruction": "Bake 35 minutes, until set and golden.",
-     "duration_min": 35
+     "step_group": "Get ready",
+     "instruction": "In the jug, whisk {{ing:egg-medium}}, {{ing:milk-whole}}, {{ing:double-cream}}, {{ing:sugar-caster}} and {{ing:vanilla-extract}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "No streaks of egg white left."
+    },
+    {
+     "step_group": "Soak",
+     "instruction": "Pour the custard evenly over the buns. Leave to soak for 15 minutes.",
+     "duration_min": 15,
+     "how": "Pour slowly over every bun, and press down any dry corners with the back of a spoon halfway through.",
+     "look_for": "The buns have drunk up most of the custard and feel soft when pressed."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 170C for 35 minutes, until set and golden.",
+     "duration_min": 35,
+     "how": "Middle shelf. If the tops brown too fast, cover loosely with foil.",
+     "look_for": "Puffed and golden with crisp tops, and the middle wobbles only slightly when you shake the dish. Liquid custard running out: 5 minutes more."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Leave to stand for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The custard has settled and holds together when spooned."
     }
    ]
   },
@@ -2868,13 +3401,25 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 15,
+   "wait_minutes": 60,
+   "equipment": [
+    "a 12-hole bun tin and 12 paper cases",
+    "a heatproof bowl that sits on a small saucepan",
+    "a small saucepan",
+    "a spatula",
+    "two teaspoons"
+   ],
    "method_note": "A good one to make with children.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "milk-chocolate-bar",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "broken into squares"
     },
     {
      "ref": "butter-unsalted",
@@ -2894,20 +3439,52 @@
    ],
    "steps": [
     {
-     "instruction": "Break {{ing:milk-chocolate-bar}} into a bowl with {{ing:butter-unsalted}} and {{ing:golden-syrup}}."
+     "step_group": "Get ready",
+     "instruction": "Put the paper cases in the bun tin. Pour 3 cm of water into the small pan. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Melt over a pan of barely simmering water, stirring."
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:milk-chocolate-bar}} into the heatproof bowl. Add {{ing:butter-unsalted}} and {{ing:golden-syrup}}. About 3 minutes.",
+     "about_min": 3,
+     "note": "Little hands can do the breaking and the spooning. An adult handles the hot pan."
     },
     {
-     "instruction": "Stir in {{ing:cornflakes}} until coated."
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:cornflakes}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Spoon into 12 paper cases. Press a dip in the middle."
+     "step_group": "Melt",
+     "instruction": "Set the bowl over the pan on a low heat. Melt for 5 minutes, stirring.",
+     "duration_min": 5,
+     "how": "The water should barely tremble, never boil, and must not touch the bowl. Stir gently with the spatula.",
+     "look_for": "Smooth and glossy with no lumps. Thick, grainy chocolate has overheated: take it off the heat."
     },
     {
-     "instruction": "Chill 1 hour, until set. Fill with small chocolate eggs.",
-     "duration_min": 60
+     "step_group": "Melt",
+     "instruction": "Lift the bowl off the pan. Stir in the cornflakes for about 2 minutes, until coated.",
+     "about_min": 2,
+     "how": "Fold gently so the flakes do not crumble to dust.",
+     "look_for": "Every flake shiny with chocolate."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Spoon the mixture into the cases. Press a dip in the middle of each. About 5 minutes.",
+     "about_min": 5,
+     "how": "Scoop with one teaspoon and push off with the other. Press the dip with the back of a spoon.",
+     "look_for": "Twelve rough nests, each with a hollow big enough for a couple of small eggs."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Chill for 1 hour, until set.",
+     "duration_min": 60,
+     "look_for": "Firm and no longer sticky to touch. Soft in the middle: 15 minutes more."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Fill the nests with small chocolate eggs, if you have some. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -2920,6 +3497,24 @@
    "default_serves": 8,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 50,
+   "wait_minutes": 60,
+   "equipment": [
+    "a 23 cm loose-bottomed tart tin",
+    "baking paper and baking beans",
+    "a fork",
+    "a fine grater and a lemon squeezer",
+    "a medium saucepan",
+    "a whisk",
+    "a large, spotlessly clean bowl and a small bowl",
+    "an electric hand whisk",
+    "a sharp knife",
+    "a large spoon",
+    "oven gloves",
+    "a wire rack"
    ],
    "course": "pudding",
    "ingredients": [
@@ -2936,44 +3531,146 @@
     {
      "ref": "sugar-caster",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "weighed into 100 g and 200 g"
     },
     {
      "ref": "lemon",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "egg-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "separated"
     },
     {
      "ref": "butter-unsalted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cubed"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C. Line a 23 cm tin with {{ing:shortcrust-pastry}}. Bake 20 minutes with baking beans.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Get out the 23 cm tart tin. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Mix {{ing:cornflour}} with 100 g of {{ing:sugar-caster}}, the zest and juice of {{ing:lemon}} and 250 ml water."
+     "step_group": "Get ready",
+     "instruction": "Line the tin with {{ing:shortcrust-pastry}}, pressing into the edges. Leave the extra hanging over. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Pastry snug in the corners with no air underneath and no tears. Patch any holes with an offcut."
     },
     {
-     "instruction": "Stir over a medium heat until thick. Take off the heat. Beat in {{ing:butter-unsalted}}."
+     "step_group": "Get ready",
+     "instruction": "Prick the base with a fork. Line with baking paper and fill with baking beans. About 2 minutes.",
+     "about_min": 2,
+     "technique": "blind-bake"
     },
     {
-     "instruction": "Separate {{ing:egg-medium}}. Beat the yolks into the lemon. Pour into the case."
+     "step_group": "Get ready",
+     "instruction": "Zest and juice {{ing:lemon}}. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Only the yellow zest; the white pith underneath is bitter."
     },
     {
-     "instruction": "Whisk the whites stiff. Whisk in the rest of the sugar a spoon at a time, until glossy."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:sugar-caster}} into 100 g for the filling and 200 g for the meringue. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Pile on top. Bake at 160C for 20 minutes, until golden.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Separate {{ing:egg-medium}}: whites into the large clean bowl, yolks into the small bowl. About 4 minutes.",
+     "about_min": 4,
+     "how": "Crack each egg over a cup first, then tip into the bowl, so one broken yolk does not spoil all the whites.",
+     "look_for": "Not a speck of yolk in the whites, or they will not whip."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:cornflour}} and 250 ml cold water. Cube {{ing:butter-unsalted}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The case",
+     "instruction": "Bake the pastry case at 190C for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "The edge is pale gold and the base looks dry, not greasy or shiny.",
+     "technique": "blind-bake"
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "In the saucepan, mix the cornflour, 100 g sugar, lemon zest, juice and water until smooth. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "No lumps of cornflour left. Lumps now stay as lumps in the filling.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Stir on a medium heat for 5 minutes, until it boils and thickens.",
+     "duration_min": 5,
+     "how": "Keep the whisk moving, reaching into the corners of the pan so nothing catches.",
+     "look_for": "It turns from cloudy to glossy and thick, like custard, with slow bubbles. Lumpy: whisk hard off the heat.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Off the heat, beat in the butter until melted. About 1 minute.",
+     "about_min": 1,
+     "while_waiting": true
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Beat in the egg yolks one at a time. About 1 minute.",
+     "about_min": 1,
+     "how": "Beat hard as each yolk goes in so it blends smoothly into the hot filling.",
+     "look_for": "Smooth, glossy and a deeper yellow.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The case",
+     "instruction": "Lift out the paper and beans. Trim the overhanging pastry. Turn the oven to 160C. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use oven gloves; the beans are very hot. Trim with a sharp knife, cutting away from you."
+    },
+    {
+     "step_group": "The case",
+     "instruction": "Pour the lemon filling into the case. Level it. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Meringue",
+     "instruction": "Whisk the egg whites for about 3 minutes, until stiff.",
+     "about_min": 3,
+     "look_for": "Stiff peaks that stand up when you lift the whisk.",
+     "technique": "whisk-egg-whites"
+    },
+    {
+     "step_group": "Meringue",
+     "instruction": "Whisk in the 200 g sugar a spoonful at a time, about 5 minutes, until glossy.",
+     "about_min": 5,
+     "look_for": "Thick, shiny and smooth. Rub a little between your fingers: no grittiness means the sugar has dissolved."
+    },
+    {
+     "step_group": "Meringue",
+     "instruction": "Pile the meringue onto the filling. Spread it to touch the pastry all round. About 2 minutes.",
+     "about_min": 2,
+     "how": "Start at the edge, sealing it to the pastry so it does not shrink back, then fill the middle. Swirl peaks with the back of a spoon."
+    },
+    {
+     "step_group": "Meringue",
+     "instruction": "Bake at 160C for 20 minutes, until golden.",
+     "duration_min": 20,
+     "look_for": "Golden peaks and a surface crisp to a light touch. Dark brown peaks mean take it out now."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cool on the rack for at least 1 hour before slicing.",
+     "duration_min": 60,
+     "look_for": "The filling has set firm enough to cut cleanly. Warm pie runs."
     }
    ]
   },
@@ -2986,6 +3683,22 @@
    "default_serves": 10,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 18,
+   "cook_minutes": 65,
+   "wait_minutes": 60,
+   "equipment": [
+    "a 20 cm deep round cake tin",
+    "baking paper",
+    "a vegetable peeler and box grater",
+    "a sharp knife and chopping board",
+    "a large bowl and a medium bowl",
+    "a whisk",
+    "a large metal spoon or spatula",
+    "a skewer",
+    "a wire rack",
+    "a palette knife"
    ],
    "course": "pudding",
    "ingredients": [
@@ -3017,12 +3730,14 @@
     {
      "ref": "carrot-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and coarsely grated"
     },
     {
      "ref": "walnuts",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "cream-cheese",
@@ -3037,23 +3752,76 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 20 cm tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the 20 cm tin with baking paper. About 5 minutes.",
+     "about_min": 5
     },
     {
-     "instruction": "Whisk {{ing:vegetable-oil}}, {{ing:sugar-soft-brown}} and {{ing:egg-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and coarsely grate {{ing:carrot-medium}}. About 6 minutes.",
+     "about_min": 6,
+     "look_for": "Short, coarse shreds from the larger holes of the grater, not mush."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}} and {{ing:cinnamon-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:walnuts}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a pea."
     },
     {
-     "instruction": "Grate {{ing:carrot-medium}}. Stir in with chopped {{ing:walnuts}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} and {{ing:cinnamon-ground}} into the medium bowl. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Bake 50 minutes, until a skewer comes out clean. Cool.",
-     "duration_min": 50
+     "step_group": "The cake",
+     "instruction": "In the large bowl, whisk {{ing:vegetable-oil}}, {{ing:sugar-soft-brown}} and {{ing:egg-medium}} for about 2 minutes.",
+     "about_min": 2,
+     "look_for": "Smooth and well blended, with no oil sitting on top."
     },
     {
-     "instruction": "Beat {{ing:cream-cheese}} with {{ing:icing-sugar}}. Spread over the top."
+     "step_group": "The cake",
+     "instruction": "Fold in the flour and cinnamon. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "No dry flour left. Stop as soon as it is mixed; over-mixing makes a tough cake.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The cake",
+     "instruction": "Stir in the carrot and walnuts. Scrape into the tin and level. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 50 minutes, until a skewer comes out clean.",
+     "duration_min": 50,
+     "how": "Middle shelf. If it browns too fast after 35 minutes, cover loosely with foil.",
+     "look_for": "Risen, deep golden and springy when pressed. Wet batter on the skewer: 5 more minutes."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Cool in the tin for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The cake has shrunk slightly from the sides."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Turn out onto the wire rack. Cool completely, about 1 hour.",
+     "duration_min": 60,
+     "look_for": "Cold underneath. Icing on a warm cake melts and slides off."
+    },
+    {
+     "step_group": "The icing",
+     "instruction": "Beat {{ing:cream-cheese}} with {{ing:icing-sugar}} for about 1 minute, until smooth.",
+     "about_min": 1,
+     "look_for": "Smooth and thick enough to hold a swirl. Stop there: over-beaten cream cheese turns runny.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The icing",
+     "instruction": "Spread the icing over the top of the cold cake. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pile it in the middle and push it outwards with the palette knife, leaving swirls."
     }
    ]
   },
@@ -3070,18 +3838,31 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 10,
+   "wait_minutes": 120,
+   "equipment": [
+    "a heatproof bowl that sits on a small saucepan",
+    "a small saucepan",
+    "a spatula",
+    "a blender or food processor",
+    "4 small glasses"
+   ],
    "method_note": "Nobody guesses the tofu.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "dark-chocolate-70",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into squares"
     },
     {
      "ref": "tofu-silken",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained"
     },
     {
      "ref": "maple-syrup",
@@ -3101,20 +3882,55 @@
    ],
    "steps": [
     {
-     "instruction": "Melt {{ing:dark-chocolate-70}} over a pan of barely simmering water."
+     "step_group": "Get ready",
+     "instruction": "Pour about 3 cm of water into the small pan. Get out the blender and 4 glasses. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Blend {{ing:tofu-silken}} until smooth."
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:dark-chocolate-70}} into the heatproof bowl. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add the chocolate, {{ing:maple-syrup}} and {{ing:vanilla-extract}}. Blend until glossy."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tofu-silken}}. Tip it into the blender. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Spoon into 4 glasses. Chill 2 hours, until set.",
-     "duration_min": 120
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:maple-syrup}} and {{ing:vanilla-extract}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Top with {{ing:raspberries}}."
+     "step_group": "Melt",
+     "instruction": "Set the bowl over the pan on a low heat. Melt the chocolate for 5 minutes, stirring.",
+     "duration_min": 5,
+     "how": "The water should barely tremble and must not touch the bowl. Stir now and then with the spatula.",
+     "look_for": "Smooth and glossy. Thick, grainy chocolate has overheated: take it off the heat."
+    },
+    {
+     "step_group": "Blend",
+     "instruction": "Blend the tofu for 1 minute, until smooth.",
+     "duration_min": 1,
+     "look_for": "Completely smooth, like thick yoghurt, with no white flecks."
+    },
+    {
+     "step_group": "Blend",
+     "instruction": "Add the warm chocolate, maple syrup and vanilla. Blend for 1 minute, until glossy.",
+     "duration_min": 1,
+     "how": "Add the chocolate while it is still warm, or it can set in specks. Scrape down the sides once.",
+     "look_for": "One even dark colour, thick and shiny, with no streaks."
+    },
+    {
+     "step_group": "Set",
+     "instruction": "Spoon into the 4 glasses. Chill for 2 hours, until set.",
+     "duration_min": 120,
+     "look_for": "Firm enough to hold a spoon upright, and the top looks matt. Still loose: 30 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top with {{ing:raspberries}} to serve. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3131,17 +3947,31 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 15,
+   "wait_minutes": 30,
+   "equipment": [
+    "a tray lined with baking paper",
+    "kitchen paper",
+    "a heatproof bowl that sits on a small saucepan",
+    "a small saucepan",
+    "a spatula",
+    "a small plate"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "dark-chocolate-70",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into squares"
     },
     {
      "ref": "strawberries",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed, dried well, stalks left on"
     },
     {
      "ref": "desiccated-coconut",
@@ -3151,17 +3981,46 @@
    ],
    "steps": [
     {
-     "instruction": "Melt {{ing:dark-chocolate-70}} over a pan of barely simmering water."
+     "step_group": "Get ready",
+     "instruction": "Line a tray with baking paper. Make space for it in the fridge. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Hold {{ing:strawberries}} by the stalk. Dip halfway into the chocolate."
+     "step_group": "Get ready",
+     "instruction": "Wash {{ing:strawberries}}. Pat completely dry with kitchen paper. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Not a drop of water left. Water makes melted chocolate seize into a thick paste."
     },
     {
-     "instruction": "Sprinkle some with {{ing:desiccated-coconut}}."
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:dark-chocolate-70}} into the bowl. Put {{ing:desiccated-coconut}} on the small plate. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Lay on baking paper. Chill 30 minutes, until set.",
-     "duration_min": 30
+     "step_group": "Dip",
+     "instruction": "Over the pan of barely simmering water on low, melt the chocolate for 5 minutes, stirring.",
+     "duration_min": 5,
+     "how": "About 3 cm of water, barely moving, not touching the bowl.",
+     "look_for": "Smooth and glossy. Thick and grainy means it got too hot."
+    },
+    {
+     "step_group": "Dip",
+     "instruction": "Hold each strawberry by the stalk. Dip it halfway, then lay it on the tray. About 8 minutes.",
+     "about_min": 8,
+     "how": "Let the extra drip back for a second or two. Tilt the bowl as the chocolate runs low.",
+     "look_for": "An even, glossy coat on the bottom half."
+    },
+    {
+     "step_group": "Dip",
+     "instruction": "Sprinkle some with the coconut while the chocolate is still wet. About 1 minute.",
+     "about_min": 1,
+     "look_for": "The coconut sticks. Once the chocolate sets, it will not."
+    },
+    {
+     "step_group": "Dip",
+     "instruction": "Chill for 30 minutes, until set.",
+     "duration_min": 30,
+     "look_for": "The chocolate is firm and lifts cleanly off the paper."
     }
    ]
   },
@@ -3177,17 +4036,33 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 65,
+   "equipment": [
+    "a 900 g loaf tin",
+    "baking paper",
+    "a large bowl and a fork or masher",
+    "a small saucepan",
+    "a sieve",
+    "a spatula",
+    "a sharp knife and chopping board",
+    "a skewer",
+    "a wire rack"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "banana-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and mashed"
     },
     {
      "ref": "dairy-free-spread",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "melted"
     },
     {
      "ref": "sugar-soft-brown",
@@ -3212,25 +4087,74 @@
     {
      "ref": "dark-chocolate-70",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 900 g loaf tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the 900 g loaf tin with baking paper. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Mash {{ing:banana-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:banana-medium}}. Mash in the large bowl with a fork. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Mostly smooth with a few small lumps. Very spotty bananas mash best."
     },
     {
-     "instruction": "Melt {{ing:dairy-free-spread}}. Mix with the banana, {{ing:sugar-soft-brown}} and {{ing:oat-milk}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:dark-chocolate-70}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Chunks about the size of a pea."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}, {{ing:cocoa-powder}} and chopped {{ing:dark-chocolate-70}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} and {{ing:cocoa-powder}} into the sieve over a bowl. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Bake 50 minutes, until a skewer comes out clean.",
-     "duration_min": 50
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:sugar-soft-brown}}. Measure {{ing:oat-milk}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "On a low heat, melt {{ing:dairy-free-spread}} for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Fully liquid. Take it off before it bubbles."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Mix the melted spread, sugar and oat milk into the banana. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Even and loose, with no streaks of spread."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Sift in the flour and cocoa. Fold in with the chocolate until no flour shows. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A thick, even brown batter. Stop as soon as the flour disappears.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Scrape into the tin. Level the top. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 50 minutes, until a skewer comes out clean.",
+     "duration_min": 50,
+     "how": "Middle shelf. Cover loosely with foil if the top darkens after 35 minutes.",
+     "look_for": "Risen with a crack along the top, and the skewer comes out free of raw batter. Melted chocolate on it is fine."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Cool in the tin for 10 minutes. Lift out onto the wire rack.",
+     "duration_min": 10,
+     "look_for": "Firm enough to lift out by the paper without sagging."
     }
    ]
   },
@@ -3247,6 +4171,16 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "equipment": [
+    "a large jug",
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "6 glasses",
+    "ice"
+   ],
    "ingredients": [
     {
      "ref": "orange-juice",
@@ -3256,23 +4190,43 @@
     {
      "ref": "passion-fruit",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "sparkling-water",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "well chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Pour {{ing:orange-juice}} into a jug."
+     "step_group": "Get ready",
+     "instruction": "Get out a large jug and 6 glasses. Have ice ready. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:passion-fruit}}. Scoop in the seeds."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:passion-fruit}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Wrinkly skins mean ripe, sweet fruit."
     },
     {
-     "instruction": "Top up with {{ing:sparkling-water}} and ice."
+     "step_group": "Mix",
+     "instruction": "Pour {{ing:orange-juice}} into the jug. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Scoop the passion fruit seeds and juice into the jug with the teaspoon. Stir. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Top up with {{ing:sparkling-water}} and a handful of ice. Pour into the glasses. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Fizzing and golden, with the seeds floating through."
     }
    ]
   },
@@ -3287,6 +4241,18 @@
     "vegetarian",
     "gluten_free",
     "dairy_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 5,
+   "wait_minutes": 90,
+   "equipment": [
+    "a kettle",
+    "a large heatproof jug (about 1.5 litres)",
+    "a spoon",
+    "a sharp knife and chopping board",
+    "6 glasses",
+    "ice"
    ],
    "ingredients": [
     {
@@ -3307,27 +4273,65 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "picked into small sprigs"
     }
    ],
    "steps": [
     {
-     "instruction": "Pour {{ing:water}}, boiling, over {{ing:tea-bags}}. Leave 4 minutes. Take out the bags.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:tea-bags}} in the large heatproof jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in {{ing:honey}}. Cool."
+     "step_group": "Get ready",
+     "instruction": "Boil {{ing:water}} in the kettle. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add sliced {{ing:lemon}} and {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:lemon}}. Pick {{ing:fresh-mint}} into small sprigs. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Chill. Serve over ice."
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:honey}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Brew",
+     "instruction": "Pour the boiling water over the tea bags. Brew for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "A clear amber colour. Much longer and it turns bitter."
+    },
+    {
+     "step_group": "Brew",
+     "instruction": "Lift out the tea bags without squeezing. Stir in the honey. About 1 minute.",
+     "about_min": 1,
+     "look_for": "The honey fully dissolved, nothing sitting on the bottom."
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Leave the tea to cool for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Barely warm to the touch. Hot tea in the fridge warms everything around it."
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Add the lemon slices and mint. Chill for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Cold right through, and smelling of lemon and mint."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour over ice in the glasses. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3344,11 +4348,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 6,
+   "wait_minutes": 180,
+   "equipment": [
+    "a small saucepan",
+    "a bowl of cold water",
+    "a slotted spoon",
+    "a sharp knife and chopping board",
+    "a blender or stick blender",
+    "a tablespoon",
+    "6 champagne flutes"
+   ],
    "ingredients": [
     {
      "ref": "peach",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and stoned"
     },
     {
      "ref": "sugar-caster",
@@ -3358,18 +4376,62 @@
     {
      "ref": "sparkling-wine",
      "quantity": 750,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Peel and stone {{ing:peach}}. Blend with {{ing:sugar-caster}} until smooth."
+     "step_group": "Get ready",
+     "instruction": "Chill {{ing:sparkling-wine}} in the fridge for 3 hours.",
+     "duration_min": 180,
+     "look_for": "The bottle feels cold all over. Warm fizz foams over and goes flat fast."
     },
     {
-     "instruction": "Put 2 spoons in each glass."
+     "step_group": "Get ready",
+     "instruction": "Put a small pan of water on high to boil. Fill a bowl with cold water. About 2 minutes.",
+     "about_min": 2,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Top up slowly with chilled {{ing:sparkling-wine}}."
+     "step_group": "Get ready",
+     "instruction": "Cut a small cross in the base of {{ing:peach}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The purée",
+     "instruction": "Lower the peaches into the boiling water on high for 30 seconds.",
+     "about_min": 1,
+     "look_for": "The skin at the cross starts to curl back."
+    },
+    {
+     "step_group": "The purée",
+     "instruction": "Lift into the cold water for 1 minute. Peel off the skins.",
+     "duration_min": 1,
+     "look_for": "The skin slips off from the cross. Still stuck: 15 seconds more in the hot water."
+    },
+    {
+     "step_group": "The purée",
+     "instruction": "Cut the peach flesh away from the stones. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The purée",
+     "instruction": "Blend the peach with {{ing:sugar-caster}} for 1 minute, until smooth.",
+     "duration_min": 1,
+     "look_for": "A smooth, thick purée with no lumps. Push it through a sieve if you want it silky."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Put 2 tablespoons of purée in each flute. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up slowly with the cold wine. Stir gently. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tilt the glass and pour down the side, a little at a time, so it does not foam over.",
+     "look_for": "Soft peach-pink from top to bottom."
     }
    ],
    "swaps": [
@@ -3392,6 +4454,16 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "wait_minutes": 180,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a measuring spoon",
+    "6 wine glasses",
+    "ice"
+   ],
    "ingredients": [
     {
      "ref": "orange-liqueur",
@@ -3401,31 +4473,61 @@
     {
      "ref": "orange-juice",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "sparkling-wine",
      "quantity": 750,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 6 thin rounds"
     }
    ],
    "steps": [
     {
-     "instruction": "Divide {{ing:orange-liqueur}} and {{ing:orange-juice}} between 6 glasses."
+     "step_group": "Get ready",
+     "instruction": "Chill {{ing:sparkling-wine}} and {{ing:orange-juice}} in the fridge for 3 hours.",
+     "duration_min": 180,
+     "look_for": "Both cold to the touch. Warm fizz foams over and goes flat fast."
     },
     {
-     "instruction": "Add ice."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:orange}} into 6 thin rounds. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Rounds about 5 mm thick, so they float."
     },
     {
-     "instruction": "Top up with {{ing:sparkling-wine}}."
+     "step_group": "Get ready",
+     "instruction": "Get out the 6 wine glasses and plenty of ice. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add a slice of {{ing:orange}}."
+     "step_group": "Mix",
+     "instruction": "Divide {{ing:orange-liqueur}} and the orange juice between the glasses. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "About 2 teaspoons of liqueur and 2 tablespoons of juice in each."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Half-fill each glass with ice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Top up with the wine, pouring slowly. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Fizz rising without foaming over the top."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Add an orange slice to each glass. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [

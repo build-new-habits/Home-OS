@@ -6552,6 +6552,127 @@
    ]
   },
   {
+   "slug": "part-eas-banana-chocolate-loaf-batter",
+   "name": "Batter (from Vegan banana and chocolate loaf)",
+   "part": "Batter",
+   "part_of": {
+    "slug": "eas-banana-chocolate-loaf",
+    "name": "Vegan banana and chocolate loaf"
+   },
+   "cuisine": "Easter",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 8,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 13,
+   "cook_minutes": 2,
+   "method_note": "Part of Vegan banana and chocolate loaf, on its own.",
+   "ingredients": [
+    {
+     "ref": "banana-medium",
+     "quantity": 3,
+     "unit": "item",
+     "prep": "peeled and mashed"
+    },
+    {
+     "ref": "dairy-free-spread",
+     "quantity": 100,
+     "unit": "g",
+     "prep": "melted"
+    },
+    {
+     "ref": "sugar-soft-brown",
+     "quantity": 120,
+     "unit": "g"
+    },
+    {
+     "ref": "oat-milk",
+     "quantity": 80,
+     "unit": "ml"
+    },
+    {
+     "ref": "flour-self-raising",
+     "quantity": 225,
+     "unit": "g"
+    },
+    {
+     "ref": "cocoa-powder",
+     "quantity": 30,
+     "unit": "ml"
+    },
+    {
+     "ref": "dark-chocolate-70",
+     "quantity": 60,
+     "unit": "g",
+     "prep": "roughly chopped"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:banana-medium}}. Mash in the large bowl with a fork. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Mostly smooth with a few small lumps. Very spotty bananas mash best."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:dark-chocolate-70}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Chunks about the size of a pea."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:flour-self-raising}} and {{ing:cocoa-powder}} into the sieve over a bowl. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:sugar-soft-brown}}. Measure {{ing:oat-milk}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "On a low heat, melt {{ing:dairy-free-spread}} for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Fully liquid. Take it off before it bubbles."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Mix the melted spread, sugar and oat milk into the banana. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Even and loose, with no streaks of spread."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Sift in the flour and cocoa. Fold in with the chocolate until no flour shows. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A thick, even brown batter. Stop as soon as the flour disappears.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Scrape into the tin. Level the top. About 1 minute.",
+     "about_min": 1
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a 900 g loaf tin",
+    "baking paper",
+    "a large bowl and a fork or masher",
+    "a small saucepan",
+    "a sieve",
+    "a spatula",
+    "a sharp knife and chopping board",
+    "a skewer",
+    "a wire rack"
+   ]
+  },
+  {
    "slug": "part-bk-bake-blondies-batter",
    "name": "Batter (from White chocolate blondies)",
    "part": "Batter",
@@ -16140,6 +16261,54 @@
    ]
   },
   {
+   "slug": "part-eas-carrot-cake-icing",
+   "name": "Icing (from Carrot cake with cream cheese icing)",
+   "part": "Icing",
+   "part_of": {
+    "slug": "eas-carrot-cake",
+    "name": "Carrot cake with cream cheese icing"
+   },
+   "cuisine": "Easter",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 10,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 4,
+   "method_note": "Part of Carrot cake with cream cheese icing, on its own.",
+   "ingredients": [
+    {
+     "ref": "sugar-soft-brown",
+     "quantity": 225,
+     "unit": "g"
+    },
+    {
+     "ref": "cream-cheese",
+     "quantity": 200,
+     "unit": "g"
+    },
+    {
+     "ref": "icing-sugar",
+     "quantity": 100,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "instruction": "Beat {{ing:cream-cheese}} with {{ing:icing-sugar}} for about 1 minute, until smooth.",
+     "about_min": 1,
+     "look_for": "Smooth and thick enough to hold a swirl. Stop there: over-beaten cream cheese turns runny.",
+     "while_waiting": true
+    },
+    {
+     "instruction": "Spread the icing over the top of the cold cake. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pile it in the middle and push it outwards with the palette knife, leaving swirls."
+    }
+   ]
+  },
+  {
    "slug": "part-bday-chocolate-birthday-cake-icing",
    "name": "Icing (from Chocolate birthday cake)",
    "part": "Icing",
@@ -17405,6 +17574,104 @@
      "duration_min": 5,
      "look_for": "Thick and shiny. Rub a little between your fingers: it should barely feel gritty."
     }
+   ]
+  },
+  {
+   "slug": "part-eas-lemon-meringue-pie-meringue",
+   "name": "Meringue (from Lemon meringue pie)",
+   "part": "Meringue",
+   "part_of": {
+    "slug": "eas-lemon-meringue-pie",
+    "name": "Lemon meringue pie"
+   },
+   "cuisine": "Easter",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 8,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 21,
+   "cook_minutes": 20,
+   "method_note": "Part of Lemon meringue pie, on its own.",
+   "ingredients": [
+    {
+     "ref": "shortcrust-pastry",
+     "quantity": 320,
+     "unit": "g"
+    },
+    {
+     "ref": "sugar-caster",
+     "quantity": 300,
+     "unit": "g",
+     "prep": "weighed into 100 g and 200 g"
+    },
+    {
+     "ref": "egg-medium",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "separated"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Line the tin with {{ing:shortcrust-pastry}}, pressing into the edges. Leave the extra hanging over. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Pastry snug in the corners with no air underneath and no tears. Patch any holes with an offcut."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:sugar-caster}} into 100 g for the filling and 200 g for the meringue. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Separate {{ing:egg-medium}}: whites into the large clean bowl, yolks into the small bowl. About 4 minutes.",
+     "about_min": 4,
+     "how": "Crack each egg over a cup first, then tip into the bowl, so one broken yolk does not spoil all the whites.",
+     "look_for": "Not a speck of yolk in the whites, or they will not whip."
+    },
+    {
+     "step_group": "Meringue",
+     "instruction": "Whisk the egg whites for about 3 minutes, until stiff.",
+     "about_min": 3,
+     "look_for": "Stiff peaks that stand up when you lift the whisk.",
+     "technique": "whisk-egg-whites"
+    },
+    {
+     "step_group": "Meringue",
+     "instruction": "Whisk in the 200 g sugar a spoonful at a time, about 5 minutes, until glossy.",
+     "about_min": 5,
+     "look_for": "Thick, shiny and smooth. Rub a little between your fingers: no grittiness means the sugar has dissolved."
+    },
+    {
+     "step_group": "Meringue",
+     "instruction": "Pile the meringue onto the filling. Spread it to touch the pastry all round. About 2 minutes.",
+     "about_min": 2,
+     "how": "Start at the edge, sealing it to the pastry so it does not shrink back, then fill the middle. Swirl peaks with the back of a spoon."
+    },
+    {
+     "step_group": "Meringue",
+     "instruction": "Bake at 160C for 20 minutes, until golden.",
+     "duration_min": 20,
+     "look_for": "Golden peaks and a surface crisp to a light touch. Dark brown peaks mean take it out now."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a 23 cm loose-bottomed tart tin",
+    "baking paper and baking beans",
+    "a fork",
+    "a fine grater and a lemon squeezer",
+    "a medium saucepan",
+    "a whisk",
+    "a large, spotlessly clean bowl and a small bowl",
+    "an electric hand whisk",
+    "a sharp knife",
+    "a large spoon",
+    "oven gloves",
+    "a wire rack"
    ]
   },
   {
@@ -21762,69 +22029,6 @@
     "an ovenproof frying pan",
     "a griddle or second frying pan",
     "a sharp knife and chopping board"
-   ]
-  },
-  {
-   "slug": "part-sea-bass-salsa-verde-salsa-verde",
-   "name": "Salsa verde (from Sea bass with salsa verde and new potatoes)",
-   "part": "Salsa verde",
-   "part_of": {
-    "slug": "sea-bass-salsa-verde",
-    "name": "Sea bass with salsa verde and new potatoes"
-   },
-   "cuisine": "French",
-   "budget_tier": "special",
-   "default_slot": "dinner",
-   "default_serves": 2,
-   "dietary_tags": [
-    "gluten_free",
-    "dairy_free"
-   ],
-   "method_note": "Part of Sea bass with salsa verde and new potatoes, on its own.",
-   "ingredients": [
-    {
-     "ref": "fresh-parsley",
-     "quantity": 20,
-     "unit": "g"
-    },
-    {
-     "ref": "fresh-basil",
-     "quantity": 10,
-     "unit": "g"
-    },
-    {
-     "ref": "capers",
-     "quantity": 15,
-     "unit": "g"
-    },
-    {
-     "ref": "garlic-clove",
-     "quantity": 1,
-     "unit": "item"
-    },
-    {
-     "ref": "lemon",
-     "quantity": 1,
-     "unit": "item"
-    },
-    {
-     "ref": "olive-oil",
-     "quantity": 60,
-     "unit": "ml"
-    },
-    {
-     "ref": "mustard-dijon",
-     "quantity": 5,
-     "unit": "ml"
-    }
-   ],
-   "steps": [
-    {
-     "instruction": "Chop {{ing:fresh-parsley}}, {{ing:fresh-basil}}, {{ing:capers}} and {{ing:garlic-clove}} very finely."
-    },
-    {
-     "instruction": "Stir in 3 tablespoons of the oil, {{ing:mustard-dijon}} and the juice of half the lemon."
-    }
    ]
   },
   {

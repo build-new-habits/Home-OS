@@ -327,27 +327,42 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 50,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large, deep frying pan or casserole (about 28 cm)",
+    "a wooden spoon",
+    "a slotted spoon",
+    "a plate",
+    "a tin opener"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "aubergine",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm chunks"
     },
     {
      "ref": "courgette",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 2 cm pieces"
     },
     {
      "ref": "onion-large",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -357,7 +372,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "olive-oil",
@@ -372,34 +388,81 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:aubergine}}, {{ing:courgette}} and {{ing:pepper-bell}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Get out a large, deep pan and a plate. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a large pan on a medium heat with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:aubergine}} into 2 cm chunks. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Chunks about the size of a dice, so they brown evenly."
     },
     {
-     "instruction": "Fry the aubergine 8 minutes, until browned. Lift it out.",
-     "note": "Aubergine drinks oil. Do it alone.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:courgette}} into 2 cm chunks. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Chop {{ing:onion-large}} and cook 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 2 cm pieces. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Add the courgette and pepper. Cook 6 minutes.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-large}}. Finely chop {{ing:garlic-clove}}. About 6 minutes.",
+     "about_min": 6,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it with {{ing:dried-thyme}}.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Measure out {{ing:dried-thyme}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and the aubergine."
+     "step_group": "Cook",
+     "instruction": "Put the pan on a medium heat with {{ing:olive-oil}}. Warm for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
     },
     {
-     "instruction": "Simmer 25 minutes, until thick.",
-     "duration_min": 25
+     "step_group": "Cook",
+     "instruction": "Fry the aubergine for 8 minutes, until browned. Lift it onto the plate.",
+     "duration_min": 8,
+     "how": "Spread it in one layer and turn every couple of minutes. If the pan looks dry, keep it moving rather than adding oil.",
+     "look_for": "Golden on most sides and soft when pressed.",
+     "note": "Aubergine drinks oil. Do it alone."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium heat, cook the onion for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Soft, see-through and lightly golden. Dark brown edges mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add the courgette and pepper. Cook on medium for 6 minutes.",
+     "duration_min": 6,
+     "look_for": "Starting to soften and colour at the edges, still holding their shape."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add the garlic and thyme. Cook for 1 minute, stirring.",
+     "duration_min": 1,
+     "look_for": "Smells fragrant. Do not let the garlic brown."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the tomatoes and the aubergine. Bring to a bubble on medium-high. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 25 minutes, stirring now and then, until thick.",
+     "duration_min": 25,
+     "look_for": "Thick and jammy, the vegetables soft but still in pieces. Watery: 5 more minutes. Catching: add a splash of water.",
+     "technique": "simmer"
     }
    ]
   },
@@ -517,32 +580,50 @@
     "gluten_free",
     "dairy_free"
    ],
-   "method_note": "Everything can be cooked ahead. Dress just before eating.",
+   "detail": 2,
+   "prep_minutes": 18,
+   "cook_minutes": 30,
+   "equipment": [
+    "a large saucepan and a small saucepan",
+    "a colander",
+    "a slotted spoon",
+    "a bowl of cold water",
+    "a sharp knife and chopping board",
+    "a tin opener",
+    "a small bowl and a whisk or fork",
+    "4 plates"
+   ],
+   "method_note": "Everything can be cooked ahead. Dress it at the last minute.",
    "ingredients": [
     {
      "ref": "potato-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "green-beans",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed"
     },
     {
      "ref": "egg-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "hard-boiled, peeled and quartered"
     },
     {
      "ref": "tuna-tinned-in-spring-water",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olives-pitted",
@@ -552,7 +633,8 @@
     {
      "ref": "lettuce-iceberg",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn into bite-sized pieces"
     },
     {
      "ref": "olive-oil",
@@ -572,29 +654,94 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:potato-medium}} into chunks. Boil 15 minutes, until tender.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Put a large pan and a small pan of water on a high heat to boil. About 2 minutes.",
+     "about_min": 2,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Add {{ing:green-beans}} for the last 4 minutes. Drain. Cool under cold water.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:potato-medium}} into 3 cm chunks. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Even chunks, so they all cook at the same speed."
     },
     {
-     "instruction": "Boil {{ing:egg-medium}} 8 minutes. Cool in cold water. Peel and quarter.",
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:green-beans}}. About 3 minutes.",
+     "about_min": 3,
+     "technique": "trim-beans"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. Tear {{ing:lettuce-iceberg}} into bite-sized pieces. About 4 minutes.",
+     "about_min": 4
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tuna-tinned-in-spring-water}}. Measure out {{ing:olives-pitted}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Lower the potatoes into the large pan. Boil on medium-high for 11 minutes.",
+     "duration_min": 11,
+     "look_for": "Nearly tender: a knife meets a little resistance in the middle."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Lower {{ing:egg-medium}} into the small pan. Boil on medium for 8 minutes.",
      "duration_min": 8,
+     "how": "Lower them in on a spoon so they do not crack. Keep a steady bubble, not a fierce boil.",
+     "look_for": "Firm white and a yolk set to the middle.",
+     "technique": "boil-egg",
      "while_waiting": true
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}}, {{ing:white-wine-vinegar}} and {{ing:mustard-dijon}}."
+     "step_group": "Cook",
+     "instruction": "Add the beans to the potatoes. Boil for 4 minutes more.",
+     "duration_min": 4,
+     "look_for": "Beans bright green with a little bite, and a knife slides through the potatoes.",
+     "technique": "boil-veg"
     },
     {
-     "instruction": "Tear {{ing:lettuce-iceberg}} onto plates. Add potatoes, beans and halved {{ing:cherry-tomato}}."
+     "step_group": "Cook",
+     "instruction": "Drain the potatoes and beans. Cool under cold running water for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Cool enough to hold. Cold water keeps the beans green.",
+     "technique": "drain-safely"
     },
     {
-     "instruction": "Drain {{ing:tuna-tinned-in-spring-water}}. Flake over with the eggs and {{ing:olives-pitted}}."
+     "step_group": "Cook",
+     "instruction": "Lift the eggs into the cold water. Cool for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Cool enough to peel comfortably."
     },
     {
-     "instruction": "Drizzle with the dressing."
+     "step_group": "Cook",
+     "instruction": "Peel the eggs. Cut each into quarters. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Dressing",
+     "instruction": "Whisk {{ing:olive-oil}}, {{ing:white-wine-vinegar}} and {{ing:mustard-dijon}} in the small bowl. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Thick and creamy-looking, not separated. Whisk again before pouring.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Put the lettuce on the plates. Add the potatoes, beans and tomatoes. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Flake the tuna over. Add the eggs and olives. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Drizzle the dressing over to serve. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -615,42 +762,62 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 25,
+   "equipment": [
+    "a medium saucepan with a lid",
+    "a colander",
+    "a large non-stick frying pan",
+    "a fish slice",
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "kitchen paper",
+    "a lemon squeezer"
+   ],
    "method_note": "Salsa verde is a sharp green herb sauce. It also lifts lamb, chicken and roast veg.",
    "ingredients": [
     {
      "ref": "sea-bass-fillet",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin scored"
     },
     {
      "ref": "potato-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "very finely chopped"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "very finely chopped"
     },
     {
      "ref": "capers",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "very finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "very finely chopped"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved: one half juiced, one cut into wedges"
     },
     {
      "ref": "olive-oil",
@@ -665,45 +832,102 @@
     {
      "ref": "green-beans",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:potato-medium}} into chunks. Boil 15 minutes, until tender.",
-     "duration_min": 15,
+     "step_group": "Get ready",
+     "instruction": "Put a medium pan of water on a high heat to boil. About 1 minute.",
+     "about_min": 1,
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:potato-medium}} into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Even chunks, so they cook at the same speed."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Very finely chop {{ing:fresh-parsley}}, {{ing:fresh-basil}}, {{ing:capers}} and {{ing:garlic-clove}} together. About 8 minutes.",
+     "about_min": 8,
+     "look_for": "A fine, damp green mix with no whole leaves or capers left."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. Juice one half. Cut the other into wedges. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:green-beans}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "trim-beans"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bass-fillet}} dry. Score the skin 3 times with a sharp knife. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Dry skin with shallow cuts. Dry skin crisps; wet skin sticks and steams."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:olive-oil}} and {{ing:mustard-dijon}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Potatoes and beans",
+     "instruction": "Boil the potatoes on medium-high for 11 minutes.",
+     "duration_min": 11,
+     "look_for": "Nearly tender: a knife meets a little resistance in the middle."
+    },
+    {
+     "step_group": "Salsa verde",
+     "instruction": "Stir 3 tbsp of the oil, the mustard and the lemon juice into the herbs. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Loose, glossy and spoonable. Taste: sharp, salty and fresh.",
      "while_waiting": true
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}}, {{ing:fresh-basil}}, {{ing:capers}} and {{ing:garlic-clove}} very finely.",
-     "step_group": "Salsa verde"
-    },
-    {
-     "instruction": "Stir in 3 tablespoons of the oil, {{ing:mustard-dijon}} and the juice of half the lemon.",
-     "step_group": "Salsa verde"
-    },
-    {
-     "instruction": "Boil {{ing:green-beans}} 4 minutes.",
+     "step_group": "Potatoes and beans",
+     "instruction": "Add the beans to the potatoes. Boil for 4 minutes more.",
      "duration_min": 4,
-     "while_waiting": true
+     "look_for": "Beans bright green with a little bite, and a knife slides into the potatoes with no push.",
+     "technique": "boil-veg"
     },
     {
-     "instruction": "Heat the rest of {{ing:olive-oil}} in a frying pan on a medium-high heat.",
-     "step_group": "Fish"
+     "step_group": "Potatoes and beans",
+     "instruction": "Drain. Return to the pan with the lid on to keep warm. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
     },
     {
-     "instruction": "Fry {{ing:sea-bass-fillet}} skin side down 3 minutes, pressing flat, until crisp.",
-     "duration_min": 3,
-     "step_group": "Fish"
-    },
-    {
-     "instruction": "Turn. Cook 1 minute.",
+     "step_group": "Fish",
+     "instruction": "Heat the rest of the oil in the frying pan on medium-high for 1 minute.",
      "duration_min": 1,
-     "step_group": "Fish"
+     "look_for": "The oil shimmers. A cool pan glues the skin on."
     },
     {
-     "instruction": "Serve with potatoes and beans. Spoon salsa verde over. Add wedges of {{ing:lemon}}.",
-     "step_group": "To serve"
+     "step_group": "Fish",
+     "instruction": "Fry the sea bass skin side down for 3 minutes, pressing flat, until crisp.",
+     "duration_min": 3,
+     "how": "Press each fillet with the fish slice for the first 30 seconds so it does not curl.",
+     "look_for": "The flesh has turned white two-thirds of the way up and the skin is golden and lifts away from the pan.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "Fish",
+     "instruction": "Turn the fish over. Cook for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Opaque all the way through and flakes when pressed. Still glassy in the middle: 30 seconds more.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Plate the potatoes, beans and fish. Spoon the salsa verde over. Add the lemon wedges. About 2 minutes.",
+     "about_min": 2
     }
    ],
    "swaps": [
