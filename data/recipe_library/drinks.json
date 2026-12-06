@@ -16,12 +16,22 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 2,
+   "equipment": [
+    "a blender",
+    "a small knife and chopping board",
+    "a measuring jug and spoons",
+    "2 glasses"
+   ],
    "method_note": "Frozen banana makes it thick and cold without ice.",
    "ingredients": [
     {
      "ref": "banana-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and broken into chunks"
     },
     {
      "ref": "oats-rolled",
@@ -46,20 +56,32 @@
    ],
    "steps": [
     {
-     "instruction": "Peel {{ing:banana-medium}}. Break into chunks."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:banana-medium}}. Break into chunks. About 1 minute.",
+     "about_min": 1,
+     "note": "Frozen banana chunks make it thick and cold without ice."
     },
     {
-     "instruction": "Put the banana in a blender with {{ing:oats-rolled}} and {{ing:oat-milk}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:oats-rolled}}. Measure {{ing:oat-milk}}, {{ing:peanut-butter}} and {{ing:cinnamon-ground}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:peanut-butter}} and {{ing:cinnamon-ground}}."
+     "step_group": "Blend",
+     "instruction": "Put everything in the blender, liquid at the bottom. About 1 minute.",
+     "about_min": 1,
+     "how": "Liquid near the blade helps everything catch and blend evenly."
     },
     {
-     "instruction": "Blend for 1 minute, until smooth with no flecks of oat.",
-     "duration_min": 1
+     "step_group": "Blend",
+     "instruction": "Blend on high for 1 minute, until smooth.",
+     "duration_min": 1,
+     "look_for": "No flecks of oat left, thick but pourable. Too thick? Add a splash more milk and blend again."
     },
     {
-     "instruction": "Pour into two glasses."
+     "step_group": "To serve",
+     "instruction": "Pour into two glasses. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -84,12 +106,22 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 2,
+   "equipment": [
+    "a blender",
+    "a small knife and chopping board",
+    "a measuring jug and spoons",
+    "2 glasses"
+   ],
    "method_note": "Frozen berries work as well as fresh and cost less.",
    "ingredients": [
     {
      "ref": "strawberries",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled, large ones halved"
     },
     {
      "ref": "blueberries",
@@ -114,18 +146,33 @@
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:strawberries}} and {{ing:blueberries}} in a blender."
+     "step_group": "Get ready",
+     "instruction": "Hull {{ing:strawberries}}, halving any large ones. Rinse {{ing:blueberries}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Slice the green tops off with a small knife. Frozen berries need nothing doing."
     },
     {
-     "instruction": "Add {{ing:natural-yoghurt}}, {{ing:milk-semi-skimmed}} and {{ing:honey}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:natural-yoghurt}}, {{ing:milk-semi-skimmed}} and {{ing:honey}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Blend for 1 minute, until smooth and pink all through.",
-     "duration_min": 1
+     "step_group": "Blend",
+     "instruction": "Put everything in the blender, liquid at the bottom. About 1 minute.",
+     "about_min": 1,
+     "how": "Liquid near the blade helps everything catch and blend evenly."
     },
     {
-     "instruction": "Pour into two glasses.",
+     "step_group": "Blend",
+     "instruction": "Blend on high for 1 minute, until smooth.",
+     "duration_min": 1,
+     "look_for": "Smooth and pink all through, with no whole berries.",
      "note": "Too thick? Add a splash more milk and blend again."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour into two glasses. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -154,12 +201,22 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 2,
+   "equipment": [
+    "a blender",
+    "a small knife and chopping board",
+    "a measuring jug and spoons",
+    "2 glasses"
+   ],
    "method_note": "A ripe mango gives way when you press it gently.",
    "ingredients": [
     {
      "ref": "mango",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "flesh cut from the stone, skin removed"
     },
     {
      "ref": "natural-yoghurt",
@@ -184,20 +241,33 @@
    ],
    "steps": [
     {
-     "instruction": "Cut the flesh from {{ing:mango}}. Throw away the stone and skin."
+     "step_group": "Get ready",
+     "instruction": "Slice the cheeks off {{ing:mango}}. Scoop out the flesh. Trim the rest from the stone. About 4 minutes.",
+     "about_min": 4,
+     "how": "Stand it on end and cut down either side of the flat stone, about 1 cm from the middle.",
+     "look_for": "A ripe mango gives a little when pressed. Throw away the skin and stone."
     },
     {
-     "instruction": "Put the mango in a blender with {{ing:natural-yoghurt}} and {{ing:milk-semi-skimmed}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:natural-yoghurt}}, {{ing:milk-semi-skimmed}}, {{ing:honey}} and {{ing:cinnamon-ground}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:honey}} and {{ing:cinnamon-ground}}."
+     "step_group": "Blend",
+     "instruction": "Put everything in the blender, liquid at the bottom. About 1 minute.",
+     "about_min": 1,
+     "how": "Liquid near the blade helps everything catch and blend evenly."
     },
     {
-     "instruction": "Blend for 1 minute, until smooth and pale orange.",
-     "duration_min": 1
+     "step_group": "Blend",
+     "instruction": "Blend on high for 1 minute, until smooth.",
+     "duration_min": 1,
+     "look_for": "Smooth and pale orange, with no strings of mango."
     },
     {
-     "instruction": "Pour into two glasses."
+     "step_group": "To serve",
+     "instruction": "Pour into two glasses. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -228,50 +298,76 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 2,
+   "equipment": [
+    "a blender",
+    "a small knife and chopping board",
+    "a measuring jug and spoons",
+    "2 glasses"
+   ],
    "method_note": "The spinach disappears into the fruit. You taste banana and apple.",
    "ingredients": [
     {
      "ref": "spinach",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "banana-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and broken into chunks"
     },
     {
      "ref": "kiwi",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled"
     },
     {
      "ref": "apple-juice",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "lime",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Peel {{ing:banana-medium}} and {{ing:kiwi}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:banana-medium}} and {{ing:kiwi}}. Break into chunks. About 2 minutes.",
+     "about_min": 2,
+     "how": "For the kiwi, cut off both ends and run a teaspoon round under the skin."
     },
     {
-     "instruction": "Put them in a blender with {{ing:spinach}} and {{ing:apple-juice}}."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:spinach}}. Juice {{ing:lime}}. Measure {{ing:apple-juice}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Squeeze in the juice from {{ing:lime}}."
+     "step_group": "Blend",
+     "instruction": "Put everything in the blender, liquid at the bottom. About 1 minute.",
+     "about_min": 1,
+     "how": "Liquid near the blade helps everything catch and blend evenly."
     },
     {
-     "instruction": "Blend for 1 minute, until bright green with no leafy bits.",
-     "duration_min": 1
+     "step_group": "Blend",
+     "instruction": "Blend on high for 1 minute, until smooth.",
+     "duration_min": 1,
+     "look_for": "Bright green with no leafy bits left."
     },
     {
-     "instruction": "Pour into two glasses."
+     "step_group": "To serve",
+     "instruction": "Pour into two glasses. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [

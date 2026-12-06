@@ -7629,47 +7629,6 @@
    ]
   },
   {
-   "slug": "part-fish-and-chips-oven-chips",
-   "name": "Chips (from Oven fish and chips)",
-   "part": "Chips",
-   "part_of": {
-    "slug": "fish-and-chips-oven",
-    "name": "Oven fish and chips"
-   },
-   "cuisine": "British",
-   "budget_tier": "everyday",
-   "default_slot": "dinner",
-   "default_serves": 4,
-   "dietary_tags": [],
-   "cook_minutes": 35,
-   "method_note": "Part of Oven fish and chips, on its own.",
-   "ingredients": [
-    {
-     "ref": "potato-large",
-     "quantity": 4,
-     "unit": "item"
-    },
-    {
-     "ref": "vegetable-oil",
-     "quantity": 45,
-     "unit": "ml"
-    }
-   ],
-   "steps": [
-    {
-     "instruction": "Cut {{ing:potato-large}} into chips, skin on."
-    },
-    {
-     "instruction": "Toss with {{ing:vegetable-oil}} and spread out on a tray.",
-     "note": "Piled chips steam instead of crisping."
-    },
-    {
-     "instruction": "Bake 35 minutes, turning once.",
-     "duration_min": 35
-    }
-   ]
-  },
-  {
    "slug": "part-lux-hazelnut-praline-profiteroles-choux",
    "name": "Choux pastry (from Profiteroles with praline cream and hot chocolate sauce)",
    "part": "Choux pastry",
@@ -17109,47 +17068,6 @@
    ]
   },
   {
-   "slug": "part-lentil-cottage-pie-mash",
-   "name": "Mash (from Lentil cottage pie)",
-   "part": "Mash",
-   "part_of": {
-    "slug": "lentil-cottage-pie",
-    "name": "Lentil cottage pie"
-   },
-   "cuisine": "Budget",
-   "budget_tier": "budget",
-   "default_slot": "dinner",
-   "default_serves": 4,
-   "dietary_tags": [
-    "vegetarian",
-    "vegan",
-    "dairy_free"
-   ],
-   "cook_minutes": 18,
-   "method_note": "Part of Lentil cottage pie, on its own.",
-   "ingredients": [
-    {
-     "ref": "potato-large",
-     "quantity": 4,
-     "unit": "item"
-    },
-    {
-     "ref": "olive-oil",
-     "quantity": 45,
-     "unit": "ml"
-    }
-   ],
-   "steps": [
-    {
-     "instruction": "Peel {{ing:potato-large}} and boil 18 minutes. Drain.",
-     "duration_min": 18
-    },
-    {
-     "instruction": "Mash the potatoes with the rest of the oil."
-    }
-   ]
-  },
-  {
    "slug": "part-shepherds-pie-mash",
    "name": "Mash (from Shepherd's pie)",
    "part": "Mash",
@@ -17162,14 +17080,10 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
-   "cook_minutes": 18,
+   "prep_minutes": 3,
+   "cook_minutes": 20,
    "method_note": "Part of Shepherd's pie, on its own.",
    "ingredients": [
-    {
-     "ref": "potato-large",
-     "quantity": 4,
-     "unit": "item"
-    },
     {
      "ref": "butter-block",
      "quantity": 50,
@@ -17183,17 +17097,25 @@
    ],
    "steps": [
     {
-     "instruction": "Peel {{ing:potato-large}} and cut into chunks."
+     "instruction": "Cover the potatoes with cold water. Boil on medium-high for 18 minutes, until tender.",
+     "duration_min": 18,
+     "how": "Add a pinch of salt. Bring to the boil, then keep it at a steady boil with the lid slightly open.",
+     "look_for": "A knife slides in with no push. Falling to pieces means drain them straight away.",
+     "technique": "test-tender"
     },
     {
-     "instruction": "Boil them 18 minutes, until a knife slides in with no resistance.",
-     "duration_min": 18
+     "instruction": "Drain the potatoes. Leave them in the colander for 2 minutes to steam dry.",
+     "duration_min": 2,
+     "look_for": "The surface turns dry and floury. Dry potatoes make a fluffier mash.",
+     "technique": "drain-safely",
+     "while_waiting": true
     },
     {
-     "instruction": "Drain the potatoes. Add {{ing:butter-block}} and {{ing:milk-semi-skimmed}}."
-    },
-    {
-     "instruction": "Mash until smooth."
+     "instruction": "Back in the pan, mash with the butter and milk for about 3 minutes, until smooth.",
+     "about_min": 3,
+     "look_for": "Smooth with no lumps. Gluey mash means it has been worked too long.",
+     "technique": "mash-potatoes",
+     "while_waiting": true
     }
    ]
   },
@@ -18839,51 +18761,6 @@
      "look_for": "Deep golden and crisp all over, crunchy when tapped with a spoon. Still pale: give them 5-10 more minutes.",
      "note": "Parboiling first gives a fluffy middle and a crisp outside.",
      "technique": "roast-vegetables"
-    }
-   ]
-  },
-  {
-   "slug": "part-sunday-roast-chicken-potatoes",
-   "name": "Potatoes (from Roast chicken with potatoes)",
-   "part": "Potatoes",
-   "part_of": {
-    "slug": "sunday-roast-chicken",
-    "name": "Roast chicken with potatoes"
-   },
-   "cuisine": "British",
-   "budget_tier": "everyday",
-   "default_slot": "dinner",
-   "default_serves": 4,
-   "dietary_tags": [],
-   "cook_minutes": 48,
-   "method_note": "Part of Roast chicken with potatoes, on its own.",
-   "ingredients": [
-    {
-     "ref": "potato-large",
-     "quantity": 5,
-     "unit": "item"
-    },
-    {
-     "ref": "vegetable-oil",
-     "quantity": 45,
-     "unit": "ml"
-    }
-   ],
-   "steps": [
-    {
-     "instruction": "Peel {{ing:potato-large}} and cut into large chunks."
-    },
-    {
-     "instruction": "Boil them 8 minutes, then drain.",
-     "duration_min": 8
-    },
-    {
-     "instruction": "Shake the colander to rough up the edges.",
-     "note": "Rough edges are what go crisp."
-    },
-    {
-     "instruction": "Tip onto a tray with {{ing:vegetable-oil}}. Roast 40 minutes.",
-     "duration_min": 40
     }
    ]
   },

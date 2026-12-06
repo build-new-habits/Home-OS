@@ -12,6 +12,20 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 70,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large saucepan",
+    "a colander",
+    "a potato masher",
+    "a large frying pan or wide saucepan",
+    "a wooden spoon",
+    "an ovenproof dish (about 20 x 30 cm)",
+    "oven gloves"
+   ],
    "method_note": "Lamb makes it shepherd's; beef makes it cottage.",
    "ingredients": [
     {
@@ -22,17 +36,20 @@
     {
      "ref": "potato-large",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into 4 cm chunks"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and finely diced"
     },
     {
      "ref": "stock-chicken",
@@ -57,60 +74,102 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put out the pans, colander, masher and oven dish. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Peel {{ing:potato-large}} and cut into chunks.",
-     "step_group": "Mash"
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-large}}. Cut into chunks about 4 cm. About 8 minutes.",
+     "about_min": 8,
+     "look_for": "Chunks roughly the same size, so they cook at the same rate.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Boil them 18 minutes, until a knife slides in with no resistance.",
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. Peel and finely dice {{ing:carrot-medium}}. About 6 minutes.",
+     "about_min": 6,
+     "look_for": "Small pieces, about 5 mm, so the carrot softens in the same time as the onion.",
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:stock-chicken}}, {{ing:butter-block}} and {{ing:milk-semi-skimmed}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Mash",
+     "instruction": "Cover the potatoes with cold water. Boil on medium-high for 18 minutes, until tender.",
      "duration_min": 18,
-     "step_group": "Mash"
+     "how": "Add a pinch of salt. Bring to the boil, then keep it at a steady boil with the lid slightly open.",
+     "look_for": "A knife slides in with no push. Falling to pieces means drain them straight away.",
+     "technique": "test-tender"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:carrot-medium}} small.",
      "step_group": "Filling",
+     "instruction": "Heat {{ing:vegetable-oil}} in the frying pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely across the pan.",
      "while_waiting": true
     },
     {
-     "instruction": "Put a pan on a medium heat with {{ing:vegetable-oil}}.",
-     "step_group": "Filling"
-    },
-    {
-     "instruction": "Cook the onion and carrot 8 minutes, until soft.",
+     "step_group": "Filling",
+     "instruction": "Cook the onion and carrot on medium for 8 minutes, until soft.",
      "duration_min": 8,
-     "step_group": "Filling"
+     "how": "Stir every minute or two, scraping the bottom.",
+     "look_for": "Onion see-through and soft, carrot bends when pressed. Dark brown edges mean the heat is too high.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add {{ing:lamb-mince}}. Break it up. Cook 8 minutes.",
+     "step_group": "Filling",
+     "instruction": "Add {{ing:lamb-mince}}. Break it up. Cook on medium-high for 8 minutes, until no pink remains.",
+     "duration_min": 8,
+     "how": "Break it up with the spoon, then let it sit for a minute between stirs so it browns.",
+     "look_for": "Brown all over with no pink left. A lot of fat in the pan? Tilt it and spoon some off.",
      "note": "Until no pink is left.",
-     "duration_min": 8,
-     "step_group": "Filling"
+     "technique": "brown-mince"
     },
     {
-     "instruction": "Pour in {{ing:stock-chicken}}. Simmer 20 minutes, until thick.",
+     "step_group": "Filling",
+     "instruction": "Pour in the stock. Simmer on medium-low for 20 minutes, until thick.",
      "duration_min": 20,
-     "step_group": "Filling"
+     "look_for": "Gravy thick enough to coat the spoon, not swimming. Catching on the bottom? Add a splash of water.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Drain the potatoes. Add {{ing:butter-block}} and {{ing:milk-semi-skimmed}}.",
-     "step_group": "Mash"
+     "step_group": "Mash",
+     "instruction": "Drain the potatoes. Leave them in the colander for 2 minutes to steam dry.",
+     "duration_min": 2,
+     "look_for": "The surface turns dry and floury. Dry potatoes make a fluffier mash.",
+     "technique": "drain-safely",
+     "while_waiting": true
     },
     {
-     "instruction": "Mash until smooth.",
-     "step_group": "Mash"
+     "step_group": "Mash",
+     "instruction": "Back in the pan, mash with the butter and milk for about 3 minutes, until smooth.",
+     "about_min": 3,
+     "look_for": "Smooth with no lumps. Gluey mash means it has been worked too long.",
+     "technique": "mash-potatoes",
+     "while_waiting": true
     },
     {
-     "instruction": "Spread the mash over the lamb in an oven dish.",
-     "note": "Work from the edges in so it does not sink.",
-     "step_group": "Assemble"
+     "step_group": "Assemble",
+     "instruction": "Spoon the lamb into the oven dish. Spread the mash over from the edges in. About 3 minutes.",
+     "about_min": 3,
+     "how": "Start round the edges so the mash seals the filling, then fill the middle. Rough the top with a fork for crisp ridges.",
+     "note": "Work from the edges in so it does not sink."
     },
     {
-     "instruction": "Bake 25 minutes, until browned in patches.",
+     "step_group": "Assemble",
+     "instruction": "Bake at 200C for 25 minutes, until browned in patches.",
      "duration_min": 25,
-     "step_group": "Assemble"
+     "look_for": "Golden ridges on the mash and gravy bubbling up at the edges. Still pale? Give it 5 more minutes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave to stand for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The bubbling settles, so it spoons out in neat portions."
     }
    ],
    "swaps": [
@@ -600,6 +659,16 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 10,
+   "equipment": [
+    "a measuring jug",
+    "a small non-stick saucepan",
+    "a wooden spoon",
+    "a small knife and chopping board",
+    "2 bowls"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -620,26 +689,41 @@
     {
      "ref": "banana-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:oats-rolled}} and {{ing:milk-semi-skimmed}} in a pan."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:oats-rolled}}. Measure {{ing:milk-semi-skimmed}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bring to a gentle simmer on a medium heat.",
-     "note": "Small bubbles, not a rolling boil."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:banana-medium}}. Put out {{ing:honey}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook 6 minutes, stirring, until it thickens.",
-     "duration_min": 6
+     "step_group": "Cook",
+     "instruction": "Put the oats and milk in the pan. Bring to a simmer on medium, about 3 minutes.",
+     "duration_min": 3,
+     "how": "Stir now and then so the oats do not settle and stick.",
+     "look_for": "Small bubbles at the edges, not a rolling boil. Foam rising fast means turn it down.",
+     "note": "Small bubbles, not a rolling boil.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Slice {{ing:banana-medium}} on top."
+     "step_group": "Cook",
+     "instruction": "Simmer on medium-low for 6 minutes, stirring, until thick and creamy.",
+     "duration_min": 6,
+     "how": "Stir every 30 seconds or so, scraping the bottom of the pan.",
+     "look_for": "Thick enough to leave a trail behind the spoon. Too thick? Add a splash of milk. Catching on the bottom means the heat is too high."
     },
     {
-     "instruction": "Drizzle over {{ing:honey}}."
+     "step_group": "To serve",
+     "instruction": "Spoon into bowls. Top with the banana and honey. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -864,6 +948,20 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 60,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large saucepan",
+    "a colander",
+    "2 roasting trays",
+    "a medium saucepan",
+    "a small saucepan",
+    "a meat thermometer, if you have one",
+    "a board and foil for resting"
+   ],
    "method_note": "Rest the chicken before carving. It matters more than any other step.",
    "ingredients": [
     {
@@ -874,12 +972,14 @@
     {
      "ref": "potato-large",
      "quantity": 5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into 5 cm chunks"
     },
     {
      "ref": "carrot-large",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into batons"
     },
     {
      "ref": "vegetable-oil",
@@ -899,50 +999,86 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put out two roasting trays, the pans and a colander. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Peel {{ing:potato-large}} and cut into large chunks.",
-     "step_group": "Potatoes"
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-large}}. Cut into large chunks, about 5 cm. About 8 minutes.",
+     "about_min": 8,
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Boil them 8 minutes, then drain.",
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-large}}. Cut into batons about the size of a finger. About 5 minutes.",
+     "about_min": 5
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Lay {{ing:chicken-breast-skinless}} on a tray. Sprinkle with {{ing:dried-thyme}}. Wash your hands. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep raw chicken away from the vegetables. Wash the board and knife if they touched it."
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "Cover the potatoes with cold water. Bring to the boil on high, then boil for 8 minutes.",
      "duration_min": 8,
-     "step_group": "Potatoes"
+     "how": "Add a pinch of salt. Start the 8 minutes once the water is boiling.",
+     "look_for": "The edges go soft when poked but the middle is still firm. Starting to fall apart? Drain now.",
+     "technique": "parboil"
     },
     {
-     "instruction": "Shake the colander to rough up the edges.",
+     "step_group": "Potatoes",
+     "instruction": "Drain. Shake the colander for about 1 minute to rough up the edges.",
+     "about_min": 1,
+     "look_for": "Fluffy, scuffed edges all over.",
      "note": "Rough edges are what go crisp.",
-     "step_group": "Potatoes"
+     "technique": "drain-safely"
     },
     {
-     "instruction": "Tip onto a tray with {{ing:vegetable-oil}}. Roast 40 minutes.",
+     "step_group": "Potatoes",
+     "instruction": "Toss with {{ing:vegetable-oil}} on the empty tray. Roast at 200C for 40 minutes.",
      "duration_min": 40,
-     "step_group": "Potatoes"
+     "how": "Spread them in one layer with space between. Turn them halfway through.",
+     "look_for": "Deep golden with crunchy edges. Still pale? Give them 5 more minutes.",
+     "technique": "roast-potatoes"
     },
     {
-     "instruction": "Cut {{ing:carrot-large}} into batons.",
-     "step_group": "Veg",
+     "step_group": "Chicken",
+     "instruction": "After 5 minutes, put the chicken in. Roast at 200C for 25 minutes, until 75C inside.",
+     "duration_min": 25,
+     "look_for": "White all the way through, with clear juices, and 75C at the thickest part. Any pink? Give it 5 more minutes.",
+     "technique": "check-chicken",
      "while_waiting": true
     },
     {
-     "instruction": "Put {{ing:chicken-breast-skinless}} on a second tray with {{ing:dried-thyme}}.",
-     "step_group": "Chicken"
-    },
-    {
-     "instruction": "Roast 25 minutes, until white all the way through.",
-     "duration_min": 25,
-     "step_group": "Chicken"
-    },
-    {
-     "instruction": "Rest the chicken 10 minutes before slicing.",
+     "step_group": "Chicken",
+     "instruction": "Rest the chicken on a board under foil for 10 minutes.",
      "duration_min": 10,
-     "step_group": "Chicken"
+     "look_for": "The juices settle back into the meat. Keep what runs onto the board for the gravy.",
+     "note": "Rest the chicken before slicing. It stays juicier.",
+     "technique": "rest-meat"
     },
     {
-     "instruction": "Heat {{ing:stock-chicken}} in a pan for the gravy.",
-     "step_group": "To serve"
+     "step_group": "Veg",
+     "instruction": "Boil the carrots in the medium pan on medium-high for 6 minutes, until tender.",
+     "duration_min": 6,
+     "look_for": "A knife goes in with a little bite left, and they are still bright orange. Soft and dull means too long.",
+     "technique": "boil-veg",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Gravy",
+     "instruction": "Heat {{ing:stock-chicken}} in the small pan on medium for 5 minutes. Add the resting juices.",
+     "duration_min": 5,
+     "look_for": "Steaming, with small bubbles at the edge.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Slice the chicken. Serve with the potatoes, carrots and gravy. About 3 minutes.",
+     "about_min": 3
     }
    ],
    "swaps": [
@@ -1122,17 +1258,31 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "2 large baking trays",
+    "baking paper",
+    "2 plates and a shallow bowl",
+    "a small saucepan",
+    "a fish slice"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "cod-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "potato-large",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 1 cm chips, skin on"
     },
     {
      "ref": "breadcrumbs-dried",
@@ -1147,7 +1297,8 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "vegetable-oil",
@@ -1162,45 +1313,61 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 220C.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 220C. Line two baking trays with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cut {{ing:potato-large}} into chips, skin on.",
-     "step_group": "Chips"
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:potato-large}}. Cut into chips about 1 cm thick, skin on. About 8 minutes.",
+     "about_min": 8,
+     "how": "Slice lengthways into 1 cm slabs, then cut each slab into chips.",
+     "look_for": "All about the same thickness, so they cook together."
     },
     {
-     "instruction": "Toss with {{ing:vegetable-oil}} and spread out on a tray.",
-     "note": "Piled chips steam instead of crisping.",
-     "step_group": "Chips"
+     "step_group": "Get ready",
+     "instruction": "Pat the chips dry. Toss with {{ing:vegetable-oil}} and spread out on one tray. About 2 minutes.",
+     "about_min": 2,
+     "note": "Piled chips steam instead of crisping."
     },
     {
-     "instruction": "Bake 35 minutes, turning once.",
-     "duration_min": 35,
-     "step_group": "Chips"
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:flour-plain}} on a plate, {{ing:egg-medium}} beaten in a bowl, {{ing:breadcrumbs-dried}} on a plate. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Put {{ing:flour-plain}} on one plate and {{ing:breadcrumbs-dried}} on another.",
-     "step_group": "Fish",
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry. Coat in flour, then egg, then crumbs. About 5 minutes.",
+     "about_min": 5,
+     "how": "Use one hand for the dry plates and one for the egg. Lay the fish on the second tray and keep it in the fridge.",
+     "look_for": "An even coat with no bare patches."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake the chips at 220C for 17 minutes.",
+     "duration_min": 17,
+     "look_for": "Starting to turn golden underneath, still pale on top."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Turn the chips. Put the fish in alongside. Bake both at 220C for 18 minutes.",
+     "duration_min": 18,
+     "look_for": "Crumbs golden, and the fish white right through, flaking when pushed with a fork. Still glassy in the middle? 3 more minutes.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "Peas",
+     "instruction": "Boil {{ing:peas-frozen}} in the small pan on high for 4 minutes.",
+     "duration_min": 4,
+     "how": "Use water from the kettle and add the peas once it is boiling.",
+     "look_for": "Bright green and tender.",
+     "technique": "boil-veg",
      "while_waiting": true
     },
     {
-     "instruction": "Beat {{ing:egg-medium}} in a bowl.",
-     "step_group": "Fish"
-    },
-    {
-     "instruction": "Coat {{ing:cod-fillet}} in flour, then egg, then crumbs.",
-     "step_group": "Fish"
-    },
-    {
-     "instruction": "Add to the oven for the last 18 minutes.",
-     "duration_min": 18,
-     "step_group": "Fish"
-    },
-    {
-     "instruction": "Boil {{ing:peas-frozen}} for 4 minutes.",
-     "duration_min": 4,
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Drain the peas. Serve with the fish and chips. About 2 minutes.",
+     "about_min": 2
     }
    ],
    "swaps": [
@@ -1228,12 +1395,24 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 7,
+   "equipment": [
+    "a grill and grill pan",
+    "a box grater",
+    "a mixing bowl",
+    "a fork",
+    "a knife for spreading",
+    "oven gloves"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "cheddar-cheese",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     },
     {
      "ref": "bread-slice-medium",
@@ -1258,26 +1437,45 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the grill to high."
+     "step_group": "Get ready",
+     "instruction": "Heat the grill to high. Put out the grill pan, grater and a bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Grate {{ing:cheddar-cheese}} into a bowl."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}} into the bowl. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:mustard-dijon}}, {{ing:worcestershire-sauce}} and {{ing:milk-whole}}."
+     "step_group": "Get ready",
+     "instruction": "Mix in {{ing:mustard-dijon}}, {{ing:worcestershire-sauce}} and {{ing:milk-whole}} to a thick paste. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Thick and spreadable, holding its shape on the fork."
     },
     {
-     "instruction": "Mix to a thick paste."
+     "step_group": "Grill",
+     "instruction": "Toast {{ing:bread-slice-medium}} on one side under the high grill for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Golden on top. Watch it: bread goes from golden to black in seconds."
     },
     {
-     "instruction": "Toast {{ing:bread-slice-medium}} on one side under the grill."
+     "step_group": "Grill",
+     "instruction": "Turn the bread. Spread the paste on the untoasted side, right to the edges. About 1 minute.",
+     "about_min": 1,
+     "how": "Cover the edges too, or the bare crust burns before the cheese is ready."
     },
     {
-     "instruction": "Spread the paste on the untoasted side."
+     "step_group": "Grill",
+     "instruction": "Grill on high for 3 minutes, until bubbling and browned in patches.",
+     "duration_min": 3,
+     "how": "Keep the pan about 10 cm below the grill.",
+     "look_for": "Bubbling all over with golden-brown patches. Black spots mean pull it out now."
     },
     {
-     "instruction": "Grill 3 minutes, until bubbling and browned in patches.",
-     "duration_min": 3
+     "step_group": "To serve",
+     "instruction": "Leave for 1 minute so the cheese settles, then cut in half.",
+     "duration_min": 1,
+     "look_for": "The topping firms slightly and stays put when you cut."
     }
    ],
    "swaps": [
@@ -1303,6 +1501,17 @@
    "default_slot": "lunch",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 25,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a large saucepan",
+    "a wooden spoon",
+    "a stick blender or jug blender",
+    "a ladle"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -1313,12 +1522,14 @@
     {
      "ref": "ham-slice",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped small"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "stock-chicken",
@@ -1333,36 +1544,71 @@
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}} small."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Melt {{ing:butter-block}} in a large pan on a low heat."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:ham-slice}} into small pieces. Chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add the onion. Cook 8 minutes, until soft but not coloured.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:stock-chicken}} and {{ing:peas-frozen}}. Get the blender out. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:stock-chicken}} and bring to a simmer."
+     "step_group": "Soup",
+     "instruction": "Melt {{ing:butter-block}} in the large pan on a low heat, about 1 minute.",
+     "duration_min": 1,
+     "look_for": "Melted and gently foaming, not browning."
     },
     {
-     "instruction": "Add {{ing:peas-frozen}}. Cook 6 minutes.",
-     "duration_min": 6
+     "step_group": "Soup",
+     "instruction": "Cook the onion on low for 8 minutes, until soft but not coloured.",
+     "duration_min": 8,
+     "how": "Stir every couple of minutes.",
+     "look_for": "Soft, see-through and pale. Brown edges mean turn the heat down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Blend until smooth.",
+     "step_group": "Soup",
+     "instruction": "Add the stock. Bring to a simmer on medium-high, about 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Small bubbles across the surface.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Soup",
+     "instruction": "Add the peas. Simmer on medium for 6 minutes.",
+     "duration_min": 6,
+     "look_for": "Bright green and soft when squashed against the side. Dull olive green means they have gone too long."
+    },
+    {
+     "step_group": "Soup",
+     "instruction": "Take the pan off the heat. Blend for about 2 minutes, until smooth.",
+     "about_min": 2,
+     "how": "Keep the stick blender head under the surface to stop splashes. In a jug blender, fill it halfway and hold the lid down with a tea towel.",
      "note": "Take the pan off the heat first if using a stick blender."
     },
     {
-     "instruction": "Chop {{ing:ham-slice}} and stir it in."
+     "step_group": "Soup",
+     "instruction": "Stir in the ham. Warm on low for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Steaming, with the ham hot through. It does not need to boil."
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}} over the top."
+     "step_group": "To serve",
+     "instruction": "Ladle into bowls. Scatter over the parsley. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -1531,12 +1777,23 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 7,
+   "equipment": [
+    "a bowl and a fork",
+    "a small non-stick saucepan or frying pan",
+    "a silicone spatula or wooden spoon",
+    "a toaster",
+    "2 plates"
+   ],
    "method_note": "Low heat and patience. High heat makes rubber.",
    "ingredients": [
     {
      "ref": "egg-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "butter-block",
@@ -1561,28 +1818,48 @@
    ],
    "steps": [
     {
-     "instruction": "Crack {{ing:egg-medium}} into a bowl."
+     "step_group": "Get ready",
+     "instruction": "Crack {{ing:egg-medium}} into a bowl. Add {{ing:milk-whole}} and {{ing:salt}}. Beat with a fork. About 1 minute.",
+     "about_min": 1,
+     "look_for": "One even yellow, with no streaks of white."
     },
     {
-     "instruction": "Add {{ing:milk-whole}} and {{ing:salt}}. Beat with a fork."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:bread-slice-medium}} by the toaster. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Melt {{ing:butter-block}} in a pan on a LOW heat."
+     "step_group": "Cook",
+     "instruction": "Melt {{ing:butter-block}} in the pan on a LOW heat, about 1 minute.",
+     "duration_min": 1,
+     "look_for": "Melted and quiet, not sizzling hard."
     },
     {
-     "instruction": "Pour the eggs in. Leave them 30 seconds.",
-     "duration_min": 1
+     "step_group": "Cook",
+     "instruction": "Pour in the eggs. Leave on low for 30 seconds without stirring.",
+     "duration_min": 1,
+     "look_for": "A thin set layer starts to form at the edges."
     },
     {
-     "instruction": "Stir slowly, pushing the set egg into the middle."
+     "step_group": "Cook",
+     "instruction": "Put the bread in the toaster. Toast for about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Golden and crisp.",
+     "while_waiting": true
     },
     {
-     "instruction": "Keep going 3 minutes, until softly set.",
+     "step_group": "Cook",
+     "instruction": "Stir slowly on low for 3 minutes, pushing set egg into the middle, until softly set.",
+     "duration_min": 3,
+     "how": "Draw the spatula slowly across the bottom, then let it sit a few seconds before the next stir.",
+     "look_for": "Soft, glossy curds that still look a little wet. Dry, tight lumps mean too long or too hot.",
      "note": "Take them off looking slightly underdone.",
-     "duration_min": 3
+     "technique": "scramble-eggs"
     },
     {
-     "instruction": "Toast {{ing:bread-slice-medium}} and spoon the eggs over."
+     "step_group": "To serve",
+     "instruction": "Spoon the eggs onto the toast. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -1608,6 +1885,18 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 55,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a tin opener",
+    "a sieve",
+    "a large deep pan or casserole with a lid",
+    "tongs",
+    "a plate",
+    "a wooden spoon"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -1623,17 +1912,20 @@
     {
      "ref": "butter-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "onion-large",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and sliced into rounds"
     },
     {
      "ref": "stock-chicken",
@@ -1653,36 +1945,68 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat with {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-large}}. Peel and slice {{ing:carrot-medium}} into rounds. About 6 minutes.",
+     "about_min": 6,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Brown {{ing:sausage-pork}} all over, about 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Drain {{ing:butter-beans-tinned}}. Measure {{ing:stock-chicken}} and {{ing:paprika}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Lift them out and set aside."
+     "step_group": "Brown",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers."
     },
     {
-     "instruction": "Chop {{ing:onion-large}} and {{ing:carrot-medium}}. Add to the pan."
+     "step_group": "Brown",
+     "instruction": "Brown {{ing:sausage-pork}} on medium for 8 minutes, turning, until golden all over.",
+     "duration_min": 8,
+     "how": "Turn them with tongs every couple of minutes.",
+     "look_for": "Golden brown on every side. They will not be cooked through yet. Spitting hard? Turn the heat down a little.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Cook 8 minutes, until softening.",
-     "duration_min": 8
+     "step_group": "Brown",
+     "instruction": "Lift the sausages onto a plate. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:paprika}}. Stir 1 minute.",
-     "duration_min": 1
+     "step_group": "The sauce",
+     "instruction": "Cook the onion and carrot on medium for 8 minutes, until softening.",
+     "duration_min": 8,
+     "how": "Scrape up the sticky sausage bits from the bottom as you stir.",
+     "look_for": "Onion soft and see-through, carrot starting to give.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:stock-chicken}}."
+     "step_group": "The sauce",
+     "instruction": "Stir in the paprika on medium for 1 minute.",
+     "duration_min": 1,
+     "look_for": "It smells warm and toasty. A burnt smell means it has gone too long.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Put the sausages back. Simmer 25 minutes.",
-     "duration_min": 25
+     "step_group": "The sauce",
+     "instruction": "Add the tomatoes and stock. Return the sausages. Bring to a simmer, about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Bubbles breaking across the surface."
     },
     {
-     "instruction": "Drain {{ing:butter-beans-tinned}} and add them. Cook 5 minutes.",
-     "duration_min": 5
+     "step_group": "The sauce",
+     "instruction": "Put the lid on. Simmer on low for 25 minutes, until the sausages are cooked through.",
+     "duration_min": 25,
+     "look_for": "Sauce slightly thickened. Cut a sausage open: no pink in the middle, or 70C inside.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Stir in the butter beans. Simmer on low for 5 minutes, until hot through.",
+     "duration_min": 5,
+     "look_for": "Beans hot and the sauce thick enough to coat the spoon. Watery? Leave the lid off for a few minutes."
     }
    ],
    "swaps": [
@@ -1903,6 +2227,23 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 45,
+   "wait_minutes": 30,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a zester or fine grater",
+    "2 saucepans",
+    "a colander",
+    "a potato masher",
+    "a slotted spoon",
+    "a large bowl",
+    "a shallow bowl and a plate",
+    "a large non-stick frying pan",
+    "a fish slice"
+   ],
    "method_note": "Chilling them for half an hour before frying helps them hold together.",
    "ingredients": [
     {
@@ -1913,27 +2254,32 @@
     {
      "ref": "potato-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into 4 cm chunks"
     },
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely sliced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then cut into wedges"
     },
     {
      "ref": "egg-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "breadcrumbs-dried",
@@ -1953,38 +2299,107 @@
    ],
    "steps": [
     {
-     "instruction": "Peel {{ing:potato-medium}}. Boil 18 minutes, until soft. Drain and mash dry.",
-     "duration_min": 18
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Cut into even chunks, about 4 cm. About 6 minutes.",
+     "about_min": 6,
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Poach {{ing:salmon-fillet}} in simmering water 8 minutes, until it flakes.",
+     "step_group": "Get ready",
+     "instruction": "Finely slice {{ing:spring-onion}}. Finely chop {{ing:fresh-parsley}}. About 4 minutes.",
+     "about_min": 4
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Zest {{ing:lemon}}, then cut it into wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Grate only the yellow skin; the white underneath is bitter."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in a shallow bowl. Put {{ing:breadcrumbs-dried}} on a plate. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Mash",
+     "instruction": "Cover the potatoes with cold water. Boil on medium-high for 18 minutes, until soft.",
+     "duration_min": 18,
+     "look_for": "A knife slides in with no push.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "Salmon",
+     "instruction": "Lower {{ing:salmon-fillet}} into a pan of simmering water. Poach on low for 8 minutes.",
      "duration_min": 8,
+     "how": "The water should barely cover the fish, with small bubbles only. A hard boil breaks it up.",
+     "look_for": "Pale pink and opaque right through, flaking when pressed. Dark and glassy in the middle? 2 more minutes.",
+     "technique": "check-fish",
      "while_waiting": true
     },
     {
-     "instruction": "Flake the salmon into the mash. Throw away the skin."
+     "step_group": "Salmon",
+     "instruction": "Lift out the salmon with a slotted spoon. Leave to cool for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Cool enough to handle."
     },
     {
-     "instruction": "Add sliced {{ing:spring-onion}}, chopped {{ing:fresh-parsley}} and the zest of {{ing:lemon}}."
+     "step_group": "Mash",
+     "instruction": "Drain the potatoes. Steam dry for 2 minutes, then mash in the pan.",
+     "duration_min": 2,
+     "look_for": "Smooth, dry and stiff. Wet mash makes soft fishcakes that fall apart.",
+     "technique": "mash-potatoes"
     },
     {
-     "instruction": "Shape into 8 cakes. Chill 30 minutes if you have time.",
-     "duration_min": 30
+     "step_group": "Shape",
+     "instruction": "Flake the salmon into the mash, throwing away the skin. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep the flakes chunky. Feel for any small bones with your fingers."
     },
     {
-     "instruction": "Beat {{ing:egg-medium}}. Dip each cake in egg, then {{ing:breadcrumbs-dried}}."
+     "step_group": "Shape",
+     "instruction": "Mix in the spring onion, parsley and lemon zest. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fry in {{ing:vegetable-oil}} on a medium heat, 4 minutes each side, until golden.",
-     "duration_min": 8
+     "step_group": "Shape",
+     "instruction": "Shape into 8 cakes about 2 cm thick. About 5 minutes.",
+     "about_min": 5,
+     "how": "Wet your hands so the mix does not stick.",
+     "look_for": "Smooth edges with no cracks."
     },
     {
-     "instruction": "Boil {{ing:peas-frozen}} 3 minutes.",
+     "step_group": "Shape",
+     "instruction": "Chill the cakes for 30 minutes if you have time.",
+     "duration_min": 30,
+     "look_for": "Firm to the touch.",
+     "note": "Chilled cakes hold together better in the pan."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Dip each cake in the egg, then the breadcrumbs. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "An even coat of crumbs all over."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Fry in {{ing:vegetable-oil}} on medium, 4 minutes each side, until golden.",
+     "duration_min": 8,
+     "how": "Fry in two batches if they are crowded. Turn once, gently, with the fish slice.",
+     "look_for": "A deep golden crust, hot in the middle. Browning fast means turn the heat down.",
+     "note": "Hot oil can spit. Lay the cakes in away from you."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Boil {{ing:peas-frozen}} on high for 3 minutes.",
      "duration_min": 3,
+     "look_for": "Bright green and tender.",
+     "technique": "boil-veg",
      "while_waiting": true
     },
     {
-     "instruction": "Serve with the peas and lemon wedges."
+     "step_group": "To serve",
+     "instruction": "Drain the peas. Serve with the fishcakes and lemon wedges. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -2004,12 +2419,23 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 4,
+   "equipment": [
+    "a mixing bowl and a fork",
+    "a sharp knife and chopping board",
+    "a citrus squeezer",
+    "a toaster"
+   ],
    "method_note": "Five minutes, no cooking. Keeps three days in the fridge.",
+   "course": "starter",
    "ingredients": [
     {
      "ref": "smoked-mackerel",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skinned and flaked"
     },
     {
      "ref": "cream-cheese",
@@ -2019,7 +2445,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "black-pepper-ground",
@@ -2029,7 +2456,8 @@
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "wholemeal-bread-slice",
@@ -2039,24 +2467,44 @@
     {
      "ref": "cucumber",
      "quantity": 0.25,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Peel the skin from {{ing:smoked-mackerel}}. Flake into a bowl."
+     "step_group": "Get ready",
+     "instruction": "Peel the skin off {{ing:smoked-mackerel}}. Flake into a bowl. About 3 minutes.",
+     "about_min": 3,
+     "how": "Feel for any small bones as you flake and pick them out."
     },
     {
-     "instruction": "Add {{ing:cream-cheese}}, the juice of {{ing:lemon}} and {{ing:black-pepper-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Finely chop {{ing:fresh-parsley}}. Slice {{ing:cucumber}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Mash with a fork until mostly smooth."
+     "step_group": "Mix",
+     "instruction": "Add {{ing:cream-cheese}}, the lemon juice and {{ing:black-pepper-ground}}. Mash for about 2 minutes.",
+     "about_min": 2,
+     "look_for": "Mostly smooth with a few flakes left. Taste it: too rich means a little more lemon."
     },
     {
-     "instruction": "Stir in chopped {{ing:fresh-parsley}}."
+     "step_group": "Mix",
+     "instruction": "Stir in the parsley. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Serve with toasted {{ing:wholemeal-bread-slice}} and slices of {{ing:cucumber}}."
+     "step_group": "To serve",
+     "instruction": "Toast {{ing:wholemeal-bread-slice}} for about 3 minutes, until golden.",
+     "duration_min": 3,
+     "look_for": "Golden and crisp."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the pâté with the toast and cucumber. About 1 minute.",
+     "about_min": 1,
+     "note": "Keeps three days covered in the fridge."
     }
    ],
    "swaps": [
@@ -2064,8 +2512,7 @@
      "instead": "smoked mackerel",
      "text": "Hot-smoked salmon or a tin of sardines"
     }
-   ],
-   "course": "starter"
+   ]
   }
  ]
 }
