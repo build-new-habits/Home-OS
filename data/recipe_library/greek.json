@@ -15,37 +15,50 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a wide, shallow serving bowl"
+   ],
    "method_note": "No lettuce. Ripe tomatoes do the work.",
    "ingredients": [
     {
      "ref": "tomato-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "cucumber",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved lengthways, cut into thick half moons"
     },
     {
      "ref": "red-onion",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, sliced into thin rings"
     },
     {
      "ref": "olives-pitted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained"
     },
     {
      "ref": "feta",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "in one block, drained"
     },
     {
      "ref": "olive-oil",
@@ -60,22 +73,61 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:tomato-medium}} into wedges."
+     "step_group": "Get ready",
+     "instruction": "Put out the knife, the board and the wide bowl. About 1 minute.",
+     "about_min": 1,
+     "how": "There is no cooking here: the salad is only as good as the tomatoes, so use the ripest you have, at room temperature."
     },
     {
-     "instruction": "Halve {{ing:cucumber}} lengthways. Slice into thick half moons."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:tomato-medium}} into wedges. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut out the hard core at the top, then cut each tomato into 6 or 8 wedges.",
+     "look_for": "Chunky wedges that hold their shape, about the size of a bite. Small pieces turn to mush in the dressing."
     },
     {
-     "instruction": "Slice {{ing:red-onion}} thinly. Slice {{ing:pepper-bell}} into rings."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cucumber}} lengthways. Cut it into thick half moons. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lay each half cut side down so it does not roll, then slice across.",
+     "look_for": "Half moons about 1 cm thick, so they stay crunchy."
     },
     {
-     "instruction": "Put everything in a wide bowl with {{ing:olives-pitted}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:red-onion}} thinly. About 2 minutes.",
+     "about_min": 2,
+     "how": "Halve it through the root, peel, lay flat and slice across into thin half rings. Separate them with your fingers.",
+     "look_for": "Slices thin enough to bend. Thick slices taste harsh.",
+     "note": "If raw onion is too strong for you, soak the slices in cold water for 5 minutes and drain well."
     },
     {
-     "instruction": "Lay {{ing:feta}} on top in one piece."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:pepper-bell}} into thin rings. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut off the top, pull out the seeds and white ribs, then slice across into rings.",
+     "look_for": "Rings about 5 mm thick with no seeds left inside."
     },
     {
-     "instruction": "Pour over {{ing:olive-oil}}. Sprinkle with {{ing:dried-oregano}}."
+     "step_group": "Put together",
+     "instruction": "Put the tomato, cucumber, onion and pepper in the bowl with {{ing:olives-pitted}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Turn it over once or twice with your hands so it is mixed but not bruised.",
+     "look_for": "Colours spread through the bowl, with the tomato juice starting to collect at the bottom."
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Lay {{ing:feta}} on top in one piece. About 1 minute.",
+     "about_min": 1,
+     "how": "Pat it dry on kitchen paper first. Everyone breaks off their own with a fork at the table.",
+     "look_for": "A whole white slab sitting on top of the vegetables."
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Pour over {{ing:olive-oil}}. Sprinkle with {{ing:dried-oregano}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Drizzle the oil over the feta and the vegetables. Rub the oregano between your fingers as it falls to wake it up.",
+     "look_for": "Oil pooling with the tomato juices, oregano speckled over the cheese. Mop up the juices with bread.",
+     "note": "No salt needed at first: the feta and olives are salty. Taste and add a pinch if you want it."
     }
    ]
   },

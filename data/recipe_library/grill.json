@@ -14,18 +14,33 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "wait_minutes": 30,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "a separate board and sharp knife for raw chicken",
+    "a mixing bowl",
+    "a juicer or fork",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a meat thermometer if you have one"
+   ],
    "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "dried-oregano",
@@ -35,7 +50,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "olive-oil",
@@ -45,12 +61,14 @@
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm squares"
     },
     {
      "ref": "tzatziki",
@@ -60,24 +78,77 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 8 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:lemon}}, {{ing:dried-oregano}}, {{ing:garlic-clove}} and {{ing:olive-oil}}. Coat the chicken. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw chicken. Trim off any large pieces of fat. Wash your hands, the knife and board afterwards.",
+     "look_for": "Even chunks about the size of a walnut, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:red-onion}} and {{ing:pepper-bell}} into chunks. Thread onto skewers with the chicken."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}} and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Roll the lemon on the board first so it gives more juice. Catch any pips with your fingers.",
+     "look_for": "Garlic crushed to a paste, with no big lumps to burn."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix the lemon, garlic, {{ing:dried-oregano}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a good pinch of salt and some pepper.",
+     "look_for": "Cloudy and well mixed, smelling of lemon and herbs."
     },
     {
-     "instruction": "Grill 12 minutes, turning often, until cooked through.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Turn the chicken in the marinade. Leave it in the fridge for 20 minutes.",
+     "duration_min": 20,
+     "how": "Use your hands or a spoon until every piece is coated. Cover the bowl.",
+     "look_for": "Every piece coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
     },
     {
-     "instruction": "Serve with {{ing:tzatziki}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} and {{ing:pepper-bell}} into 3 cm chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut the onion into wedges through the root, then separate them into layers of two or three.",
+     "look_for": "Pieces about the size of the chicken so they cook at the same rate."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the chicken onto the skewers, between pieces of onion and pepper. About 6 minutes.",
+     "about_min": 6,
+     "how": "Leave a small gap between pieces so the heat gets round them, and a bare handle at one end.",
+     "look_for": "Pieces snug but not squashed together. Packed tight, the middle stays raw."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the skewers for 12 minutes, turning every 3 minutes, until cooked through.",
+     "duration_min": 12,
+     "how": "Cook in two batches if they do not fit in one layer. Use tongs to turn them.",
+     "look_for": "Charred at the edges and firm. Cut the thickest piece: white all through, juices clear, 75C. Any pink, 2 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the skewers hot with {{ing:tzatziki}} on the side. About 1 minute.",
+     "about_min": 1,
+     "how": "Slide everything off the skewers with a fork if you are serving children.",
+     "look_for": "Chicken juicy and charred, the cool tzatziki alongside."
     }
    ]
   },
@@ -91,13 +162,27 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "wait_minutes": 30,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "a separate board and sharp knife for raw chicken",
+    "a fine grater",
+    "a mixing bowl",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a meat thermometer if you have one"
+   ],
    "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "natural-yoghurt",
@@ -117,49 +202,113 @@
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm squares"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 8 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:natural-yoghurt}}, {{ing:garam-masala}}, {{ing:chilli-powder}} and {{ing:ginger-fresh}}. Coat the chicken. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw chicken. Trim off any large pieces of fat. Wash your hands, the knife and board afterwards.",
+     "look_for": "Even chunks about the size of a walnut, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:red-onion}} and {{ing:pepper-bell}} into chunks. Thread onto skewers with the chicken."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon, then grate on the fine side of the grater.",
+     "look_for": "A wet paste with no stringy fibres."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:natural-yoghurt}}, {{ing:garam-masala}}, {{ing:chilli-powder}} and the ginger. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a good pinch of salt.",
+     "look_for": "An even orange-brown paste with no streaks of white yoghurt."
     },
     {
-     "instruction": "Grill 12 minutes, turning often, until cooked through.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Turn the chicken in the marinade. Leave it in the fridge for 20 minutes.",
+     "duration_min": 20,
+     "how": "Use your hands or a spoon until every piece is coated. Cover the bowl.",
+     "look_for": "Every piece coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Scatter {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} and {{ing:pepper-bell}} into 3 cm chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut the onion into wedges through the root, then separate them into layers of two or three.",
+     "look_for": "Pieces about the size of the chicken so they cook at the same rate."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the chicken onto the skewers, between pieces of onion and pepper. About 6 minutes.",
+     "about_min": 6,
+     "how": "Leave a small gap between pieces so the heat gets round them, and a bare handle at one end.",
+     "look_for": "Pieces snug but not squashed together. Packed tight, the middle stays raw."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the skewers for 12 minutes, turning every 3 minutes, until cooked through.",
+     "duration_min": 12,
+     "how": "Cook in two batches if they do not fit in one layer. Use tongs to turn them. The yoghurt chars in spots: that is the flavour.",
+     "look_for": "Charred at the edges and firm. Cut the thickest piece: white all through, juices clear, 75C. Any pink, 2 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze {{ing:lime}} over the skewers. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze over a wedge or two and put the rest on the plate.",
+     "look_for": "Glistening with juice, smelling sharp and spicy."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter {{ing:fresh-coriander}} over the top. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Green flecks over the charred chicken."
     }
    ]
   },
@@ -173,13 +322,27 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "wait_minutes": 30,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "a separate board and sharp knife for raw chicken",
+    "a fine grater",
+    "a mixing bowl",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a meat thermometer if you have one"
+   ],
    "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "soy-sauce",
@@ -199,12 +362,14 @@
     {
      "ref": "ginger-fresh",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "spring-onion",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, cut into 3 cm lengths"
     },
     {
      "ref": "sesame-seeds",
@@ -214,24 +379,77 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 8 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:soy-sauce}}, {{ing:honey}}, {{ing:mirin}} and {{ing:ginger-fresh}}. Coat the chicken. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw chicken. Trim off any large pieces of fat. Wash your hands, the knife and board afterwards.",
+     "look_for": "Even chunks about the size of a walnut, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:spring-onion}} into chunks. Thread onto skewers with the chicken."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Scrape the skin off with the edge of a teaspoon, then grate on the fine side of the grater.",
+     "look_for": "A wet paste with no stringy fibres."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:soy-sauce}}, {{ing:honey}}, {{ing:mirin}} and the ginger. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir until the honey has dissolved into the soy sauce.",
+     "look_for": "Dark, glossy and runny, with no honey left on the bottom."
     },
     {
-     "instruction": "Grill 12 minutes, turning often, until cooked through.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Turn the chicken in the marinade. Leave it in the fridge for 20 minutes.",
+     "duration_min": 20,
+     "how": "Use your hands or a spoon until every piece is coated. Cover the bowl.",
+     "look_for": "Every piece coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
     },
     {
-     "instruction": "Scatter with {{ing:sesame-seeds}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:spring-onion}} and cut into 3 cm lengths. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut off the root and any tired green tops first.",
+     "look_for": "Short pieces about the length of the chicken chunks."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the chicken onto the skewers, between pieces of spring onion. About 6 minutes.",
+     "about_min": 6,
+     "how": "Leave a small gap between pieces so the heat gets round them, and a bare handle at one end.",
+     "look_for": "Pieces snug but not squashed together. Packed tight, the middle stays raw."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the skewers for 12 minutes, turning every 3 minutes, until cooked through.",
+     "duration_min": 12,
+     "how": "Cook in two batches if they do not fit in one layer. Use tongs to turn them. Honey burns fast, so keep turning and turn the heat down a little if they blacken.",
+     "look_for": "Charred at the edges and firm. Cut the thickest piece: white all through, juices clear, 75C. Any pink, 2 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter {{ing:sesame-seeds}} over the hot skewers. About 1 minute.",
+     "about_min": 1,
+     "how": "Scatter them while the glaze is sticky so they cling on.",
+     "look_for": "Glossy, dark-edged chicken flecked with seeds."
     }
    ]
   },
@@ -245,13 +463,28 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "wait_minutes": 30,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "a separate board and sharp knife for raw chicken",
+    "a mixing bowl",
+    "a juicer or fork",
+    "a small serving bowl",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a meat thermometer if you have one"
+   ],
    "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "harissa-paste",
@@ -266,17 +499,20 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "courgette",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm thick rounds"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into chunks"
     },
     {
      "ref": "greek-yoghurt",
@@ -286,29 +522,89 @@
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked and torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 8 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:harissa-paste}}, {{ing:olive-oil}} and {{ing:lemon}}. Coat the chicken. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw chicken. Trim off any large pieces of fat. Wash your hands, the knife and board afterwards.",
+     "look_for": "Even chunks about the size of a walnut, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:courgette}} and {{ing:red-onion}} into chunks. Thread onto skewers with the chicken."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it on the board first so it gives more juice. Catch any pips."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:harissa-paste}}, {{ing:olive-oil}} and the lemon juice. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a pinch of salt. Harissa varies in heat, so taste a dot first.",
+     "look_for": "A loose red paste, evenly mixed."
     },
     {
-     "instruction": "Grill 12 minutes, turning often, until cooked through.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Turn the chicken in the marinade. Leave it in the fridge for 20 minutes.",
+     "duration_min": 20,
+     "how": "Use your hands or a spoon until every piece is coated. Cover the bowl.",
+     "look_for": "Every piece coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
     },
     {
-     "instruction": "Serve with {{ing:greek-yoghurt}} and {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:courgette}} into thick rounds and {{ing:red-onion}} into chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Rounds about 2 cm thick. Cut the onion into wedges through the root, then separate into layers of two or three.",
+     "look_for": "Pieces about the size of the chicken so they cook at the same rate."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the chicken onto the skewers, between courgette and onion. About 6 minutes.",
+     "about_min": 6,
+     "how": "Leave a small gap between pieces so the heat gets round them, and a bare handle at one end.",
+     "look_for": "Pieces snug but not squashed together. Packed tight, the middle stays raw."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Spoon {{ing:greek-yoghurt}} into the small bowl and tear over {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep it in the fridge until the skewers are ready.",
+     "look_for": "Thick white yoghurt with green mint scattered over."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the skewers for 12 minutes, turning every 3 minutes, until cooked through.",
+     "duration_min": 12,
+     "how": "Cook in two batches if they do not fit in one layer. Use tongs to turn them. Harissa catches fast, so turn the heat down a little if it blackens.",
+     "look_for": "Charred at the edges and firm. Cut the thickest piece: white all through, juices clear, 75C. Any pink, 2 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the skewers hot with the minty yoghurt. About 1 minute.",
+     "about_min": 1,
+     "how": "Spoon some yoghurt over, or put it on the side for dipping.",
+     "look_for": "Red, charred chicken against cool white yoghurt."
     }
    ]
   },
@@ -323,13 +619,27 @@
     "gluten_free",
     "dairy_free"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "wait_minutes": 30,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "a separate board and sharp knife for raw chicken",
+    "a mixing bowl",
+    "a small bowl",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a meat thermometer if you have one"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. Half the dressing is kept away from the raw chicken: that half is the sauce.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "olive-oil",
@@ -339,7 +649,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "white-wine-vinegar",
@@ -354,12 +665,14 @@
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm squares"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped, stalks and all"
     },
     {
      "ref": "dried-oregano",
@@ -369,24 +682,98 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 8 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:olive-oil}}, {{ing:garlic-clove}}, {{ing:white-wine-vinegar}} and {{ing:chilli-flakes}}. Coat the chicken in half. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw chicken. Trim off any large pieces of fat. Wash your hands, the knife and board afterwards.",
+     "look_for": "Even chunks about the size of a walnut, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:pepper-bell}} into chunks. Thread onto skewers with the chicken."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Crush each clove under the flat of the knife, peel, then chop until fine.",
+     "look_for": "Tiny pieces, about the size of a grain of rice."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, mix {{ing:olive-oil}}, {{ing:white-wine-vinegar}}, {{ing:chilli-flakes}} and the garlic. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a good pinch of salt and stir well.",
+     "look_for": "Oil and vinegar mixed, with garlic and chilli flakes floating through."
     },
     {
-     "instruction": "Grill 12 minutes, turning often, until cooked through.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Pour half into the mixing bowl. Keep the other half for the sauce. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour before the raw chicken goes anywhere near it. Cover the sauce half and set it aside.",
+     "look_for": "Two even halves, one clean bowl that never touches raw chicken.",
+     "note": "Never use marinade that has touched raw chicken as a sauce."
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}} with {{ing:dried-oregano}}. Stir into the rest of the marinade. Spoon over."
+     "step_group": "Get ready",
+     "instruction": "Turn the chicken in the mixing bowl of marinade. Leave it in the fridge for 20 minutes.",
+     "duration_min": 20,
+     "how": "Use your hands or a spoon until every piece is coated. Cover the bowl.",
+     "look_for": "Every piece coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:pepper-bell}} into 3 cm chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut off the top, pull out the seeds and white ribs, then cut into squares.",
+     "look_for": "Pieces about the size of the chicken so they cook at the same rate."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the chicken onto the skewers, between pieces of pepper. About 6 minutes.",
+     "about_min": 6,
+     "how": "Leave a small gap between pieces so the heat gets round them, and a bare handle at one end.",
+     "look_for": "Pieces snug but not squashed together. Packed tight, the middle stays raw."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Chop the tender stalks too; they carry flavour. Rock the knife over the pile until fine.",
+     "look_for": "Fine green flecks, not long leaves. Bruised, black parsley means the knife is blunt."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the skewers for 12 minutes, turning every 3 minutes, until cooked through.",
+     "duration_min": 12,
+     "how": "Cook in two batches if they do not fit in one layer. Use tongs to turn them.",
+     "look_for": "Charred at the edges and firm. Cut the thickest piece: white all through, juices clear, 75C. Any pink, 2 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir the parsley and {{ing:dried-oregano}} into the kept sauce. About 1 minute.",
+     "about_min": 1,
+     "how": "Taste it and add a pinch more salt if it needs it.",
+     "look_for": "A loose, bright green sauce, sharp from the vinegar."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the green sauce over the hot skewers. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Charred chicken glistening with green sauce."
     }
    ]
   },
@@ -400,13 +787,28 @@
    "dietary_tags": [
     "dairy_free"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "wait_minutes": 30,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "a separate board and sharp knife for raw chicken",
+    "a mixing bowl",
+    "a juicer or fork",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a small pan and a whisk",
+    "a meat thermometer if you have one"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. Peanuts: tell anyone eating, and keep well away from anyone with an allergy.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "soy-sauce",
@@ -426,7 +828,8 @@
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into chunks"
     },
     {
      "ref": "peanut-butter",
@@ -436,34 +839,102 @@
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken, half used"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 8 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:soy-sauce}}, {{ing:curry-powder}} and {{ing:sugar-soft-brown}}. Coat the chicken. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw chicken. Trim off any large pieces of fat. Wash your hands, the knife and board afterwards.",
+     "look_for": "Even chunks about the size of a walnut, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:red-onion}} into chunks. Thread onto skewers with the chicken."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:soy-sauce}}, {{ing:curry-powder}} and {{ing:sugar-soft-brown}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir until the sugar has mostly dissolved.",
+     "look_for": "A dark, smooth mix with no lumps of sugar."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Turn the chicken in the marinade. Leave it in the fridge for 20 minutes.",
+     "duration_min": 20,
+     "how": "Use your hands or a spoon until every piece is coated. Cover the bowl.",
+     "look_for": "Every piece coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
     },
     {
-     "instruction": "Grill 12 minutes, turning often, until cooked through.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} into 3 cm chunks. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into wedges through the root, then separate them into layers of two or three.",
+     "look_for": "Pieces about the size of the chicken so they cook at the same rate."
     },
     {
-     "instruction": "Warm {{ing:peanut-butter}} with half of {{ing:coconut-milk-tinned}} and the juice of {{ing:lime}}. Serve for dipping."
+     "step_group": "Get ready",
+     "instruction": "Thread the chicken onto the skewers, between pieces of onion. About 6 minutes.",
+     "about_min": 6,
+     "how": "Leave a small gap between pieces so the heat gets round them, and a bare handle at one end.",
+     "look_for": "Pieces snug but not squashed together. Packed tight, the middle stays raw."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Shake and open {{ing:coconut-milk-tinned}}. Juice {{ing:lime}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Half the coconut milk goes in the sauce. Keep the rest in a covered tub in the fridge for a curry."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the skewers for 12 minutes, turning every 3 minutes, until cooked through.",
+     "duration_min": 12,
+     "how": "Cook in two batches if they do not fit in one layer. Use tongs to turn them. The sugar chars in spots: keep turning.",
+     "look_for": "Charred at the edges and firm. Cut the thickest piece: white all through, juices clear, 75C. Any pink, 2 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a low heat, warm {{ing:peanut-butter}} with half the coconut milk for 3 minutes.",
+     "duration_min": 3,
+     "how": "Whisk all the time: peanut butter catches on the bottom of the pan.",
+     "look_for": "Smooth, glossy and pourable, gently steaming. Too thick? A splash more coconut milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Off the heat, stir in the lime juice. About 1 minute.",
+     "about_min": 1,
+     "how": "Taste it: add a splash of soy if it needs salt.",
+     "look_for": "Creamy and tangy, thick enough to coat a skewer."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the skewers with the warm sauce for dipping. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Golden, charred chicken and a bowl of smooth peanut sauce."
     }
    ]
   },
@@ -478,13 +949,28 @@
     "gluten_free",
     "dairy_free"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 20,
+   "wait_minutes": 30,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "a separate board and sharp knife for raw chicken",
+    "a large knife and a second board for the pineapple",
+    "a mixing bowl",
+    "a juicer or fork",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a meat thermometer if you have one"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. Any pineapple left over keeps in a tub in the fridge for 3 days.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "jerk-paste",
@@ -494,7 +980,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "olive-oil",
@@ -504,39 +991,100 @@
     {
      "ref": "pineapple",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored and cut into 3 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into chunks"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 8 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:jerk-paste}}, {{ing:lime}} and {{ing:olive-oil}}. Coat the chicken. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw chicken. Trim off any large pieces of fat. Wash your hands, the knife and board afterwards.",
+     "look_for": "Even chunks about the size of a walnut, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:pineapple}} and {{ing:red-onion}} into chunks. Thread onto skewers with the chicken."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it on the board first so it gives more juice. Catch any pips."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:jerk-paste}}, {{ing:olive-oil}} and the lime juice. About 1 minute.",
+     "about_min": 1,
+     "how": "Jerk paste can be very hot. Wash your hands after touching it.",
+     "look_for": "A loose, dark paste, evenly mixed."
     },
     {
-     "instruction": "Grill 12 minutes, turning often, until cooked through.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Turn the chicken in the marinade. Leave it in the fridge for 20 minutes.",
+     "duration_min": 20,
+     "how": "Use your hands or a spoon until every piece is coated. Cover the bowl.",
+     "look_for": "Every piece coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Peel, core and cut {{ing:pineapple}} into 3 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Cut off the top and base, stand it up and slice the skin off downwards. Quarter it lengthways and cut out the hard core.",
+     "look_for": "Juicy yellow chunks with no brown eyes or woody core left on."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} into 3 cm chunks. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into wedges through the root, then separate them into layers of two or three.",
+     "look_for": "Pieces about the size of the chicken."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the chicken onto the skewers, between pineapple and onion. About 6 minutes.",
+     "about_min": 6,
+     "how": "Leave a small gap between pieces so the heat gets round them, and a bare handle at one end.",
+     "look_for": "Pieces snug but not squashed together. Packed tight, the middle stays raw."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the skewers for 12 minutes, turning every 3 minutes, until cooked through.",
+     "duration_min": 12,
+     "how": "Cook in two batches if they do not fit in one layer. Use tongs to turn them. The pineapple browns and sweetens; that is what you want.",
+     "look_for": "Charred at the edges and firm. Cut the thickest piece: white all through, juices clear, 75C. Any pink, 2 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter {{ing:fresh-coriander}} over the hot skewers. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Dark, charred chicken and golden pineapple, flecked with green."
     }
    ]
   },
@@ -551,18 +1099,33 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "wait_minutes": 30,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "a separate board and sharp knife for raw chicken",
+    "a mixing bowl",
+    "a juicer or fork",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a meat thermometer if you have one"
+   ],
    "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "smoked-paprika",
@@ -572,7 +1135,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "olive-oil",
@@ -582,34 +1146,94 @@
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm squares"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 8 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:chilli-fresh}}, {{ing:smoked-paprika}}, {{ing:lemon}} and {{ing:olive-oil}}. Coat the chicken. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw chicken. Trim off any large pieces of fat. Wash your hands, the knife and board afterwards.",
+     "look_for": "Even chunks about the size of a walnut, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:pepper-bell}} into chunks. Thread onto skewers with the chicken."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:chilli-fresh}}. Juice {{ing:lemon}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrape out the chilli seeds if you want it milder. Wash your hands straight after: chilli stings eyes.",
+     "look_for": "Chilli in tiny pieces, so the heat spreads evenly."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix the chilli, lemon juice, {{ing:smoked-paprika}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a good pinch of salt.",
+     "look_for": "A loose, rusty-red marinade, smelling smoky."
     },
     {
-     "instruction": "Grill 12 minutes, turning often, until cooked through.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Turn the chicken in the marinade. Leave it in the fridge for 20 minutes.",
+     "duration_min": 20,
+     "how": "Use your hands or a spoon until every piece is coated. Cover the bowl.",
+     "look_for": "Every piece coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:pepper-bell}} into 3 cm chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut off the top, pull out the seeds and white ribs, then cut into squares.",
+     "look_for": "Pieces about the size of the chicken so they cook at the same rate."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the chicken onto the skewers, between pieces of pepper. About 6 minutes.",
+     "about_min": 6,
+     "how": "Leave a small gap between pieces so the heat gets round them, and a bare handle at one end.",
+     "look_for": "Pieces snug but not squashed together. Packed tight, the middle stays raw."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-parsley}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Small pieces of leaf, not a fine dust."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the skewers for 12 minutes, turning every 3 minutes, until cooked through.",
+     "duration_min": 12,
+     "how": "Cook in two batches if they do not fit in one layer. Use tongs to turn them.",
+     "look_for": "Charred at the edges and firm. Cut the thickest piece: white all through, juices clear, 75C. Any pink, 2 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the parsley over the hot skewers. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Red, charred chicken flecked with green."
     }
    ]
   },
@@ -623,6 +1247,20 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 18,
+   "wait_minutes": 30,
+   "equipment": [
+    "12 wooden or metal skewers (8 for the kofta, 4 for the vegetables)",
+    "a mixing bowl",
+    "a sharp knife and chopping board",
+    "a juicer or fork",
+    "a small bowl",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a meat thermometer if you have one"
+   ],
    "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
    "course": "main",
    "ingredients": [
@@ -634,7 +1272,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "dried-oregano",
@@ -644,7 +1283,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "olive-oil",
@@ -654,12 +1294,14 @@
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm squares"
     },
     {
      "ref": "tzatziki",
@@ -669,24 +1311,90 @@
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:lamb-mince}} with a pinch of salt. Squeeze into 8 sausages round skewers."
+     "step_group": "Get ready",
+     "instruction": "Soak 12 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:lemon}}, {{ing:dried-oregano}}, {{ing:garlic-clove}} and {{ing:olive-oil}}. Coat the lamb kofta. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:lamb-mince}} with a pinch of salt in the bowl. About 2 minutes.",
+     "about_min": 2,
+     "how": "Squeeze it through your fingers for a minute or two. Working it makes it sticky, so it grips the skewer.",
+     "look_for": "A sticky mix that holds together when you squeeze a lump."
     },
     {
-     "instruction": "Cut {{ing:red-onion}} and {{ing:pepper-bell}} into chunks. Thread onto skewers with the lamb kofta."
+     "step_group": "Get ready",
+     "instruction": "Divide the lamb into 8. Squeeze each into a sausage round a skewer. About 6 minutes.",
+     "about_min": 6,
+     "how": "Wet your hands so the meat does not stick. Press each piece round the skewer into a sausage about 12 cm long.",
+     "look_for": "Even sausages with no cracks, about 2 cm thick. Thin spots fall off on the grill."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}} and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Roll the lemon on the board first so it gives more juice. Catch any pips.",
+     "look_for": "Garlic crushed to a paste, with no big lumps to burn."
     },
     {
-     "instruction": "Grill 10 minutes, turning often, until browned and cooked through.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, mix the lemon, garlic, {{ing:dried-oregano}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy and well mixed, smelling of lemon and herbs."
     },
     {
-     "instruction": "Serve with {{ing:tzatziki}}."
+     "step_group": "Get ready",
+     "instruction": "Brush the marinade over the kofta. Chill them for 20 minutes.",
+     "duration_min": 20,
+     "how": "Lay them on a plate, brush or spoon the marinade all over and cover. Chilling firms them so they hold on the skewer.",
+     "look_for": "Glossy all over and firm to the touch when they come out."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} and {{ing:pepper-bell}} into 3 cm chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut the onion into wedges through the root, then separate into layers of two or three.",
+     "look_for": "Even pieces, so they cook at the same rate."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the onion and pepper onto the other 4 skewers. About 3 minutes.",
+     "about_min": 3,
+     "how": "Push them on snugly, alternating colours, with a bare handle at one end.",
+     "look_for": "Pieces touching but not squashed."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the vegetable skewers for 12 minutes, turning every 3 minutes, until soft and charred.",
+     "duration_min": 12,
+     "how": "Put them on first: they take longer than the kofta.",
+     "look_for": "Edges blackened in places, the pepper soft and the onion sweet. Still raw and hard? 3 minutes more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "After 2 minutes, add the kofta. Grill for 10 minutes, turning every 2 to 3 minutes.",
+     "duration_min": 10,
+     "how": "Lay them beside the vegetables. Turn gently with tongs; they are fragile until browned. Cook in batches if the pan is crowded.",
+     "look_for": "Browned all over and firm. Cut one open: no pink in the middle, juices clear, 70C. Pink? 2 minutes more.",
+     "note": "Lamb mince must be cooked right through, unlike a lamb steak.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the kofta and vegetables with {{ing:tzatziki}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Slide the vegetables off their skewers onto the plates.",
+     "look_for": "Browned, juicy kofta, charred vegetables and cool tzatziki alongside."
     }
    ]
   },

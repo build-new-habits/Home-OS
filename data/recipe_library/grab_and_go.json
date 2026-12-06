@@ -2456,6 +2456,13 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 12,
+   "equipment": [
+    "a baking tray",
+    "an oven, if you are warming it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -2466,14 +2473,34 @@
    ],
    "steps": [
     {
-     "instruction": "Eat {{ing:sausage-roll-plant}} cold, or warm it through."
+     "step_group": "Get ready",
+     "instruction": "Decide whether to eat {{ing:sausage-roll-plant}} cold or warm. About 1 minute.",
+     "about_min": 1,
+     "how": "Cold, it can be eaten straight from the fridge. For crisp pastry and a hot filling, warm it in the oven below.",
+     "look_for": "The pack is sealed, cold and in date. A puffed or split pack goes in the bin.",
+     "note": "Keep it in the fridge until you eat it or warm it."
     },
     {
-     "instruction": "To warm it, heat the oven to 180C."
+     "step_group": "Get ready",
+     "instruction": "To warm it, heat the oven to 180C. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the baking tray on the middle shelf while the oven heats. Take off any paper bag, film or foil tray.",
+     "look_for": "The oven light goes off or the oven says it is up to heat, usually after about 10 minutes."
     },
     {
-     "instruction": "Bake on a tray for 10 minutes, until hot in the middle.",
-     "duration_min": 10
+     "step_group": "Warm through",
+     "instruction": "Bake the sausage roll on the hot tray at 180C for 10 minutes, until hot in the middle.",
+     "duration_min": 10,
+     "how": "Lay a loose sheet of foil over the top if the pastry browns before the middle is hot.",
+     "look_for": "Pastry puffed, crisp and golden, the filling steaming in the middle. Dark brown flakes mean it has had too long.",
+     "note": "Not hot in the very middle? Give it 3 more minutes. Reheat it only once."
+    },
+    {
+     "step_group": "To eat",
+     "instruction": "Leave it on a plate for 2 minutes before eating.",
+     "duration_min": 2,
+     "how": "The filling holds its heat longer than the pastry, so take care with the first bite.",
+     "look_for": "Hot but not scalding when you bite."
     }
    ]
   },
@@ -2485,6 +2512,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and a plate, if you are cutting it",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -2495,10 +2529,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:scotch-egg}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:scotch-egg}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it in half with a sharp knife, or eat it whole from the pack. A little mustard or chutney goes well.",
+     "look_for": "Crumb crisp-ish, meat pink-brown and firm, egg white set. A sour smell or slimy meat means it goes in the bin.",
+     "note": "Cooked meat and egg need the fridge: do not leave it out for hours, especially on a warm day."
     }
    ]
   },
@@ -2510,6 +2553,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "a plate and a knife, if you are cutting them",
+    "a cool bag, if you are carrying them"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -2520,10 +2570,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:mini-pork-pie}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:mini-pork-pie}} in the fridge until you eat them. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat them by the date on the pack. Once opened, eat them straight away. About 2 minutes.",
+     "about_min": 2,
+     "how": "Eat them cold, whole or cut in half. They taste best after 10 minutes out of the fridge, but no longer than half an hour.",
+     "look_for": "Pastry firm and golden, the jelly set and clear. A sour smell or grey, wet meat means they go in the bin.",
+     "note": "Cooked pork needs the fridge: do not leave them out for hours, especially on a warm day."
     }
    ]
   },
@@ -2535,6 +2594,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "a fork, if the pack has none",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -2545,10 +2611,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:salad-chicken-caesar}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:salad-chicken-caesar}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pour over the pot of dressing and scatter the croutons last, so they stay crunchy. Toss with the fork.",
+     "look_for": "Leaves crisp and green, chicken cold. Brown, wet leaves or a sour smell mean it is past its best.",
+     "note": "Chicken and creamy dressing should not sit out of the fridge for hours."
     }
    ]
   },
@@ -2560,6 +2635,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "a fork, if the pack has none",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -2570,10 +2652,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:salad-chicken-bacon-pasta}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:salad-chicken-bacon-pasta}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir it with the fork before eating so the dressing coats the pasta again.",
+     "look_for": "Pasta glossy and cold, chicken and bacon pale and firm. A sour smell or slimy pasta means it goes in the bin.",
+     "note": "Cooked chicken, bacon and mayonnaise need the fridge: do not leave it out for hours."
     }
    ]
   },
@@ -2585,6 +2676,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "a fork, if the pack has none",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -2595,10 +2693,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:salad-tuna-sweetcorn-pasta}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:salad-tuna-sweetcorn-pasta}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir it with the fork before eating so the dressing coats the pasta again.",
+     "look_for": "Pasta glossy and cold, tuna flaky. A fishy, sour smell means it goes in the bin.",
+     "note": "Fish and mayonnaise need the fridge: do not leave it out for hours, especially on a warm day."
     }
    ]
   },
@@ -2612,6 +2719,13 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "a fork, if the pack has none",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -2622,10 +2736,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:salad-tomato-mozzarella-pasta}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:salad-tomato-mozzarella-pasta}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir it with the fork before eating so the dressing coats the pasta again.",
+     "look_for": "Pasta glossy, tomatoes bright, mozzarella white and soft. A sour smell or slimy cheese means it goes in the bin.",
+     "note": "Soft cheese needs the fridge: do not leave it out for hours."
     }
    ]
   },
@@ -2639,6 +2762,13 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "a fork, if the pack has none",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -2649,10 +2779,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:salad-falafel-couscous}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:salad-falafel-couscous}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pour over any dressing pot and stir the couscous with the fork to loosen it.",
+     "look_for": "Couscous fluffy, falafel firm, salad crisp. A sour smell or wet, grey falafel means it is past its best.",
+     "note": "Salad and dressing still need the fridge: do not leave it out for hours."
     }
    ]
   },
@@ -2666,6 +2805,13 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "a fork, if the pack has none",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -2676,10 +2822,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:salad-greek}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:salad-greek}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pour over any dressing pot and turn the salad over once with the fork.",
+     "look_for": "Tomato and cucumber crisp, feta white and crumbly. Slimy leaves or a sour smell mean it is past its best.",
+     "note": "Feta and salad need the fridge: do not leave it out for hours."
     }
    ]
   },
@@ -2691,6 +2846,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "a fork, if the pack has none",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -2701,10 +2863,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:salad-chicken-grain}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:salad-chicken-grain}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pour over any dressing pot and stir the grains with the fork to loosen them.",
+     "look_for": "Grains separate, chicken cold and firm. A sour smell or slimy chicken means it goes in the bin.",
+     "note": "Cooked chicken and cooked grains need the fridge: do not leave it out for hours."
     }
    ]
   },
@@ -2718,6 +2889,13 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "a fork, if the pack has none",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -2728,10 +2906,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:salad-roast-veg-grain}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:salad-roast-veg-grain}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pour over any dressing pot and stir the grains with the fork to loosen them.",
+     "look_for": "Grains separate, vegetables soft but holding their shape. A sour smell or fizzy taste means it is past its best.",
+     "note": "Cooked grains need the fridge: do not leave it out for hours."
     }
    ]
   },
@@ -2743,6 +2930,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "a fork, if the pack has none",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -2753,10 +2947,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:salad-chicken-noodle}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:salad-chicken-noodle}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pour over the dressing pot and toss with the fork until the noodles are coated.",
+     "look_for": "Noodles loose, vegetables crunchy, chicken cold. A sour smell or slimy noodles mean it goes in the bin.",
+     "note": "Cooked chicken and noodles need the fridge: do not leave it out for hours."
     }
    ]
   },
@@ -2768,6 +2971,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "a fork, if the pack has none",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -2778,10 +2988,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:salad-prawn-layered}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:salad-prawn-layered}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dig the fork down through the layers, so every mouthful has some prawn, sauce and leaves.",
+     "look_for": "Prawns pink and firm, leaves crisp. A strong fishy or sour smell means it goes in the bin.",
+     "note": "Prawns spoil fast: keep it very cold and never leave it out of the fridge for long."
     }
    ]
   },
@@ -2793,6 +3012,13 @@
    "default_slot": "lunch",
    "default_serves": 1,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 1,
+   "cook_minutes": 0,
+   "equipment": [
+    "chopsticks or a fork, if the pack has none",
+    "a cool bag, if you are carrying it"
+   ],
    "method_note": "Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
@@ -2803,10 +3029,19 @@
    ],
    "steps": [
     {
-     "instruction": "Keep {{ing:sushi-selection}} in the fridge until you eat it."
+     "step_group": "Get ready",
+     "instruction": "Keep {{ing:sushi-selection}} in the fridge until you eat it. About 1 minute.",
+     "about_min": 1,
+     "how": "If you take it to work or school, carry it in a cool bag and put it in a fridge when you get there.",
+     "look_for": "The pack is sealed, cold to the touch and within its date. A puffed or split pack goes in the bin."
     },
     {
-     "instruction": "Eat it by the date on the pack."
+     "step_group": "To eat",
+     "instruction": "Eat it by the date on the pack. Once opened, eat it straight away. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tip the soy sauce into the lid or a small dish. Add a dab of wasabi to it if you like it hot.",
+     "look_for": "Rice holding together, fish glossy and fresh-smelling. Dry, hard rice or a strong fishy smell means it is past its best.",
+     "note": "Raw fish and cooked rice need to stay very cold. Eat it the day you buy it if you can."
     }
    ]
   },
@@ -2820,25 +3055,52 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 2,
+   "cook_minutes": 30,
+   "equipment": [
+    "a baking tray",
+    "a cutting board and knife or pizza wheel",
+    "oven gloves"
+   ],
    "method_note": "Frozen. Bought ready made. The figures are typical of UK labels, so yours may differ a little.",
    "ingredients": [
     {
      "ref": "pizza-mini-deep-cheese",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "from frozen, wrapping off"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C, with the baking tray on the middle shelf. About 1 minute.",
+     "about_min": 1,
+     "how": "A hot tray crisps the base from underneath. Give the oven about 10 minutes to come up to heat.",
+     "look_for": "The oven light goes off or the oven says it is ready."
     },
     {
-     "instruction": "Bake {{ing:pizza-mini-deep-cheese}} from frozen on a tray for 17 minutes, until bubbling.",
-     "duration_min": 17
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:pizza-mini-deep-cheese}} out of the freezer and unwrap it. About 1 minute.",
+     "about_min": 1,
+     "how": "Take off all the film and any card disc underneath. Leave it frozen: it bakes from frozen.",
+     "look_for": "Frozen hard with no ice crystals inside the film. A pack that has thawed and refrozen goes in the bin.",
+     "note": "Keep it frozen until the oven is hot."
     },
     {
-     "instruction": "Leave it 2 minutes before eating. The cheese is very hot.",
-     "duration_min": 2
+     "step_group": "Bake",
+     "instruction": "Bake the pizza on the hot tray at 200C for 17 minutes, until bubbling.",
+     "duration_min": 17,
+     "how": "Slide it onto the tray with oven gloves on. Check it at 15 minutes: ovens vary.",
+     "look_for": "Cheese melted and bubbling all over, crust deep golden. Black edges mean it has had too long; a pale, soft middle needs 2 more minutes."
+    },
+    {
+     "step_group": "To eat",
+     "instruction": "Leave it on the board for 2 minutes before cutting. The cheese is very hot.",
+     "duration_min": 2,
+     "how": "Slide it off the tray onto the board with a fish slice. Cut it into quarters.",
+     "look_for": "The cheese has set a little and stops sliding off when you cut it."
     }
    ]
   }
