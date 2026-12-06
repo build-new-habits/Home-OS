@@ -16,27 +16,45 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 17,
+   "cook_minutes": 75,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a large saucepan",
+    "a colander",
+    "a potato masher",
+    "a large deep pan with a lid",
+    "a wooden spoon",
+    "an ovenproof dish (about 20 x 30 cm)"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "lentils-green-dry",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "potato-large",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into 4 cm chunks"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and finely diced"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -56,45 +74,87 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put out the pans, colander, masher and oven dish. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Peel {{ing:potato-large}} and boil 18 minutes. Drain.",
-     "duration_min": 18,
-     "step_group": "Mash"
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-large}}. Cut into chunks about 4 cm. About 8 minutes.",
+     "about_min": 8,
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:carrot-medium}}.",
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. Peel and finely dice {{ing:carrot-medium}}. About 6 minutes.",
+     "about_min": 6,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:lentils-green-dry}} in a sieve. Open {{ing:chopped-tomatoes-tinned}}. Measure {{ing:stock-vegetable}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
      "step_group": "Filling",
+     "instruction": "Warm half of {{ing:olive-oil}} in the deep pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers."
+    },
+    {
+     "step_group": "Filling",
+     "instruction": "Cook the onion and carrot on medium for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Onion see-through and soft, carrot bends when pressed. Dark brown edges mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Filling",
+     "instruction": "Add the lentils, tomatoes and stock. Bring to a simmer, about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Bubbles breaking across the surface."
+    },
+    {
+     "step_group": "Filling",
+     "instruction": "Simmer on low, lid half on, for 30 minutes, until the lentils are tender.",
+     "duration_min": 30,
+     "how": "Stir every 10 minutes so nothing catches.",
+     "look_for": "Lentils soft but holding their shape, in a thick sauce. Drying out? Add a splash of water.",
+     "technique": "cook-lentils"
+    },
+    {
+     "step_group": "Mash",
+     "instruction": "Cover the potatoes with cold water. Boil on medium-high for 18 minutes, until tender.",
+     "duration_min": 18,
+     "look_for": "A knife slides in with no push.",
+     "technique": "test-tender",
      "while_waiting": true
     },
     {
-     "instruction": "Cook them in half the {{ing:olive-oil}} 8 minutes.",
-     "duration_min": 8,
-     "step_group": "Filling"
+     "step_group": "Mash",
+     "instruction": "Drain. Mash with the rest of the olive oil for about 3 minutes, until smooth.",
+     "about_min": 3,
+     "look_for": "Smooth, with no lumps. Taste and add salt.",
+     "technique": "mash-potatoes",
+     "while_waiting": true
     },
     {
-     "instruction": "Add {{ing:lentils-green-dry}}, {{ing:chopped-tomatoes-tinned}} and {{ing:stock-vegetable}}.",
-     "step_group": "Filling"
+     "step_group": "Assemble",
+     "instruction": "Spoon the lentils into the dish. Spread the mash over from the edges in. About 3 minutes.",
+     "about_min": 3,
+     "how": "Seal the edges first so the filling does not bubble up, then fill the middle. Rough the top with a fork."
     },
     {
-     "instruction": "Simmer 30 minutes, until the lentils are tender.",
-     "duration_min": 30,
-     "step_group": "Filling"
-    },
-    {
-     "instruction": "Mash the potatoes with the rest of the oil.",
-     "step_group": "Mash"
-    },
-    {
-     "instruction": "Spread the mash over the lentils in a dish.",
-     "step_group": "Assemble"
-    },
-    {
-     "instruction": "Bake 25 minutes.",
+     "step_group": "Assemble",
+     "instruction": "Bake at 200C for 25 minutes, until golden on top.",
      "duration_min": 25,
-     "step_group": "Assemble"
+     "look_for": "Golden ridges on the mash and bubbling at the edges."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave to stand for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The bubbling settles, so it spoons out neatly."
     }
    ]
   },
@@ -238,22 +298,37 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 40,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a large saucepan with a lid",
+    "a wooden spoon",
+    "a stick blender or jug blender",
+    "a ladle"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "potato-large",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into 2 cm chunks"
     },
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "stock-vegetable",
@@ -273,28 +348,66 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-large}} and peel and chop {{ing:potato-large}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-large}}. About 5 minutes.",
+     "about_min": 5,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a large pan on a medium heat with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-large}}. Cut into 2 cm chunks. About 7 minutes.",
+     "about_min": 7,
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Cook the onion 10 minutes, until soft.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. Measure {{ing:stock-vegetable}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it. Cook 1 minute.",
-     "duration_min": 1
+     "step_group": "Soup",
+     "instruction": "Heat {{ing:olive-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers."
     },
     {
-     "instruction": "Add the potato and {{ing:stock-vegetable}}."
+     "step_group": "Soup",
+     "instruction": "Cook the onion on medium for 10 minutes, until soft.",
+     "duration_min": 10,
+     "look_for": "Soft enough to squash with the spoon, see-through, lightly golden at the edges. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Simmer 20 minutes, until the potato falls apart.",
-     "duration_min": 20
+     "step_group": "Soup",
+     "instruction": "Add the garlic. Cook on medium for 1 minute.",
+     "duration_min": 1,
+     "look_for": "It smells sweet. Browned garlic tastes bitter."
     },
     {
-     "instruction": "Blend until smooth. Add {{ing:black-pepper-ground}}."
+     "step_group": "Soup",
+     "instruction": "Add the potato and stock. Bring to the boil on high, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Bubbles across the whole surface."
+    },
+    {
+     "step_group": "Soup",
+     "instruction": "Put the lid on. Simmer on low for 20 minutes, until the potato falls apart.",
+     "duration_min": 20,
+     "look_for": "A chunk breaks up when pressed against the side of the pan.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Soup",
+     "instruction": "Take the pan off the heat. Blend for about 2 minutes, until smooth.",
+     "about_min": 2,
+     "how": "Keep the stick blender head under the surface. Blend in short bursts; potato blended too long turns gluey.",
+     "look_for": "Smooth and velvety. Too thick? Stir in a splash of hot water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir in {{ing:black-pepper-ground}}. Taste and add salt. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ]
   },
@@ -422,6 +535,16 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 35,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a tin opener",
+    "a measuring jug",
+    "a wide pan with a tight lid (about 28 cm)",
+    "a wooden spoon"
+   ],
    "method_note": "One pan. Nothing to drain.",
    "ingredients": [
     {
@@ -437,12 +560,14 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "stock-vegetable",
@@ -467,33 +592,61 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. Finely chop {{ing:garlic-clove}}. About 5 minutes.",
+     "about_min": 5,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a wide pan on a medium heat with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:rice-basmati-dry}}. Open {{ing:chopped-tomatoes-tinned}}. Measure {{ing:stock-vegetable}} and {{ing:paprika}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook the onion 8 minutes.",
-     "duration_min": 8
+     "step_group": "Cook",
+     "instruction": "Heat {{ing:olive-oil}} in the wide pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers."
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it with {{ing:paprika}}.",
-     "duration_min": 1
+     "step_group": "Cook",
+     "instruction": "Cook the onion on medium for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Soft and see-through, golden at the edges. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add {{ing:rice-basmati-dry}}. Stir to coat."
+     "step_group": "Cook",
+     "instruction": "Add the garlic and paprika. Stir on medium for 1 minute.",
+     "duration_min": 1,
+     "look_for": "It smells fragrant. Do not let the garlic brown.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:stock-vegetable}}."
+     "step_group": "Cook",
+     "instruction": "Add the rice. Stir on medium for 1 minute to coat.",
+     "duration_min": 1,
+     "look_for": "Every grain glossy with oil and tinted red."
     },
     {
-     "instruction": "Cover and cook 15 minutes on a low heat.",
+     "step_group": "Cook",
+     "instruction": "Add the tomatoes and stock. Bring to the boil on high, about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Bubbling across the whole pan."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Cover. Cook on low for 15 minutes without lifting the lid.",
+     "duration_min": 15,
+     "look_for": "Liquid gone, small holes on the surface, rice tender. Still wet? 3 more minutes, lid on. A scorched smell means the heat is too high.",
      "note": "Do not lift the lid.",
-     "duration_min": 15
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Stir in {{ing:peas-frozen}}. Cover and rest 5 minutes.",
-     "duration_min": 5
+     "step_group": "To finish",
+     "instruction": "Stir in {{ing:peas-frozen}}. Cover and rest off the heat for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Peas bright green and hot, rice fluffy."
     }
    ]
   },
@@ -770,17 +923,33 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 35,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a grater",
+    "a saucepan",
+    "a colander",
+    "a bowl and a fork",
+    "an ovenproof non-stick frying pan (about 24 cm)",
+    "a grill",
+    "oven gloves"
+   ],
    "method_note": "Good hot or cold. Half of it is tomorrow's lunch.",
    "ingredients": [
     {
      "ref": "egg-medium",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "potato-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into 1.5 cm cubes"
     },
     {
      "ref": "peas-frozen",
@@ -790,12 +959,14 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "cheddar-cheese",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     },
     {
      "ref": "olive-oil",
@@ -805,34 +976,70 @@
    ],
    "steps": [
     {
-     "instruction": "Peel {{ing:potato-medium}} and cut into small cubes."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Cut into small cubes, about 1.5 cm. About 6 minutes.",
+     "about_min": 6,
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Boil 10 minutes, until tender. Drain.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. Grate {{ing:cheddar-cheese}}. About 5 minutes.",
+     "about_min": 5,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}.",
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in a bowl. Measure {{ing:peas-frozen}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "Boil the potatoes on medium-high for 10 minutes, until tender. Drain.",
+     "duration_min": 10,
+     "how": "Put them into water that is already boiling.",
+     "look_for": "A knife slides in. Going mushy means drain them now.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "Frittata",
+     "instruction": "Heat {{ing:olive-oil}} in the ovenproof pan. Cook the onion on medium for 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Soft and lightly golden.",
+     "technique": "sweat-onions",
      "while_waiting": true
     },
     {
-     "instruction": "Heat {{ing:olive-oil}} in an ovenproof pan. Cook the onion 8 minutes.",
-     "duration_min": 8
+     "step_group": "Frittata",
+     "instruction": "Add the potatoes and peas. Warm through on medium for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Peas no longer icy, everything steaming."
     },
     {
-     "instruction": "Add the potatoes and {{ing:peas-frozen}}. Warm through.",
-     "duration_min": 3
+     "step_group": "Frittata",
+     "instruction": "Pour the eggs over. Cook on low for 8 minutes, until the edges set.",
+     "duration_min": 8,
+     "how": "Spread the filling evenly first. Do not stir; give the pan a gentle shake now and then.",
+     "look_for": "Edges set and pulling away from the pan, middle still runny. Browning hard underneath means the heat is too high."
     },
     {
-     "instruction": "Beat {{ing:egg-medium}} and pour over."
+     "step_group": "Frittata",
+     "instruction": "Heat the grill to high for 5 minutes while the eggs set.",
+     "duration_min": 5,
+     "look_for": "The grill is glowing.",
+     "while_waiting": true
     },
     {
-     "instruction": "Cook on a low heat 8 minutes, until the edges set.",
-     "duration_min": 8
+     "step_group": "Frittata",
+     "instruction": "Scatter the cheese over. Grill on high for 4 minutes, until set and golden.",
+     "duration_min": 4,
+     "how": "The handle will be hot: use oven gloves. Keep a plastic handle out from under the grill.",
+     "look_for": "Puffed and golden, with no wobble. Still liquid in the middle? 1 or 2 more minutes."
     },
     {
-     "instruction": "Grate {{ing:cheddar-cheese}} over. Grill 4 minutes to set the top.",
-     "duration_min": 4
+     "step_group": "To serve",
+     "instruction": "Leave to settle for 5 minutes. Cut into wedges.",
+     "duration_min": 5,
+     "look_for": "It firms up and slides out of the pan cleanly."
     }
    ],
    "swaps": [

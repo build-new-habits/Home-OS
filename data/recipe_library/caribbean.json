@@ -17,6 +17,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 32,
+   "equipment": [
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a medium saucepan with a tight lid",
+    "a wooden spoon",
+    "a fork"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -27,7 +38,8 @@
     {
      "ref": "kidney-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "coconut-milk-tinned",
@@ -37,12 +49,14 @@
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "dried-thyme",
@@ -57,32 +71,58 @@
    ],
    "steps": [
     {
-     "instruction": "Drain {{ing:kidney-beans-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:kidney-beans-tinned}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:spring-onion}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:spring-onion}}. Finely chop {{ing:garlic-clove}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Put {{ing:coconut-milk-tinned}} in a pan with 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:rice-basmati-dry}}. Measure 300 ml water. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add the beans, spring onion, garlic and {{ing:dried-thyme}}."
+     "step_group": "Cook",
+     "instruction": "Pour {{ing:coconut-milk-tinned}} and the water into the pan. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir the tin first; the cream settles at the top."
     },
     {
-     "instruction": "Bring to a simmer. Cook 5 minutes.",
-     "duration_min": 5
+     "step_group": "Cook",
+     "instruction": "Add the beans, spring onion, garlic and {{ing:dried-thyme}}. Bring to a simmer on medium, about 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Small bubbles at the edges.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Add {{ing:rice-basmati-dry}} and {{ing:black-pepper-ground}}."
+     "step_group": "Cook",
+     "instruction": "Simmer on medium-low for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Gently bubbling and smelling of thyme and garlic. A hard boil can split the coconut milk; turn it down."
     },
     {
-     "instruction": "Cover and cook 15 minutes on a low heat.",
+     "step_group": "Cook",
+     "instruction": "Stir in the rice and {{ing:black-pepper-ground}}. Bring back to a simmer, about 1 minute.",
+     "duration_min": 1,
+     "look_for": "Bubbles back at the edges."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Cover. Cook on low for 15 minutes without lifting the lid.",
+     "duration_min": 15,
+     "look_for": "Liquid gone, small holes on the surface, rice tender.",
      "note": "Do not lift the lid. The steam is doing the work.",
-     "duration_min": 15
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Rest 5 minutes, then fluff with a fork.",
-     "duration_min": 5
+     "step_group": "To serve",
+     "instruction": "Off the heat, rest covered for 5 minutes. Fluff with a fork.",
+     "duration_min": 5,
+     "look_for": "Grains separate and fluffy. Still wet? A few more minutes with the lid on."
     }
    ]
   },
@@ -97,6 +137,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 50,
+   "wait_minutes": 120,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a mini chopper or blender",
+    "a large bowl and cling film",
+    "a roasting tray lined with foil",
+    "tongs",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "Marinate overnight if you can. Two hours will do.",
    "ingredients": [
     {
@@ -107,22 +159,26 @@
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "roughly chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 25,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and roughly chopped"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "roughly chopped (seeds out for less heat)"
     },
     {
      "ref": "dried-thyme",
@@ -137,7 +193,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "vegetable-oil",
@@ -152,39 +209,68 @@
    ],
    "steps": [
     {
-     "instruction": "Blitz {{ing:spring-onion}}, {{ing:garlic-clove}} and {{ing:ginger-fresh}}.",
-     "step_group": "Marinade"
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:spring-onion}}. Peel {{ing:garlic-clove}}. Peel and chop {{ing:ginger-fresh}}. About 5 minutes.",
+     "about_min": 5,
+     "how": "Scrape the ginger skin off with the edge of a teaspoon."
     },
     {
-     "instruction": "Add {{ing:chilli-fresh}}, {{ing:dried-thyme}} and {{ing:sugar-soft-brown}}.",
-     "step_group": "Marinade"
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:chilli-fresh}}. Juice {{ing:lime}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape out the seeds for a milder heat. Wash your hands after touching chilli."
     },
     {
-     "instruction": "Add {{ing:soy-sauce}}, {{ing:vegetable-oil}} and the juice of {{ing:lime}}.",
-     "step_group": "Marinade"
+     "step_group": "Marinate",
+     "instruction": "Blitz the spring onion, garlic, ginger and chilli for about 1 minute.",
+     "about_min": 1,
+     "look_for": "A rough green paste."
     },
     {
-     "instruction": "Coat {{ing:chicken-thigh-boneless}} in it.",
-     "step_group": "Marinade"
+     "step_group": "Marinate",
+     "instruction": "Add {{ing:dried-thyme}}, {{ing:sugar-soft-brown}}, {{ing:soy-sauce}}, {{ing:vegetable-oil}} and the lime juice. Blitz again. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cover and chill at least 2 hours.",
+     "step_group": "Marinate",
+     "instruction": "Coat {{ing:chicken-thigh-boneless}} in the marinade in the bowl. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rub it into every surface. Wash your hands well afterwards."
+    },
+    {
+     "step_group": "Marinate",
+     "instruction": "Cover and chill for at least 2 hours, or overnight.",
      "duration_min": 120,
-     "step_group": "Marinade"
+     "look_for": "The chicken is stained dark by the marinade.",
+     "note": "Overnight gives the most flavour. Two hours will do."
     },
     {
-     "instruction": "Heat the oven to 200C.",
-     "step_group": "Cook"
+     "step_group": "Cook",
+     "instruction": "Heat the oven to 200C, about 10 minutes. Take the chicken out of the fridge.",
+     "duration_min": 10,
+     "look_for": "The oven has reached temperature."
     },
     {
-     "instruction": "Lay the chicken on a tray. Roast 30 minutes.",
+     "step_group": "Cook",
+     "instruction": "Lay the chicken on the lined tray. Roast at 200C for 30 minutes.",
      "duration_min": 30,
-     "step_group": "Cook"
+     "how": "Space the pieces out so they roast rather than steam.",
+     "look_for": "Cooked right through with clear juices, 75C at the thickest part. Any pink? 5 more minutes.",
+     "technique": "check-chicken"
     },
     {
-     "instruction": "Turn the grill on for the last 4 minutes to char the edges.",
+     "step_group": "Cook",
+     "instruction": "Switch to the grill on high. Grill for 4 minutes to char the edges.",
      "duration_min": 4,
-     "step_group": "Cook"
+     "look_for": "Dark, charred edges. Black all over means too long: the sugar burns fast.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave the chicken to rest for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The juices settle back into the meat.",
+     "technique": "rest-meat"
     }
    ],
    "swaps": [
@@ -364,32 +450,49 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 32,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a sieve",
+    "a large deep pan with a lid",
+    "a wooden spoon",
+    "a medium saucepan with a lid"
+   ],
    "method_note": "Allspice is traditional; cinnamon and thyme get close.",
    "ingredients": [
     {
      "ref": "sweet-potato",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into 2 cm cubes"
     },
     {
      "ref": "black-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "curry-powder",
@@ -429,31 +532,68 @@
    ],
    "steps": [
     {
-     "instruction": "Peel and cube {{ing:sweet-potato}}. Chop {{ing:onion-medium}}. Crush {{ing:garlic-clove}}. Slice {{ing:chilli-fresh}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:sweet-potato}}. Cut into 2 cm cubes. About 6 minutes.",
+     "about_min": 6,
+     "look_for": "Cubes about the same size, so they soften together.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a large pan. Fry the onion 6 minutes, until soft.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. Crush {{ing:garlic-clove}}. Thinly slice {{ing:chilli-fresh}}. About 5 minutes.",
+     "about_min": 5,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add garlic, chilli, {{ing:curry-powder}}, {{ing:dried-thyme}} and {{ing:cinnamon-ground}}. Stir 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}}, {{ing:dried-thyme}} and {{ing:cinnamon-ground}} into a cup. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add sweet potato and {{ing:coconut-milk-tinned}}. Simmer 20 minutes, until soft.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:black-beans-tinned}}. Open {{ing:coconut-milk-tinned}}. Weigh {{ing:rice-basmati-dry}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
+     "step_group": "Curry",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan. Fry the onion on medium for 6 minutes.",
+     "duration_min": 6,
+     "look_for": "Soft and see-through. Dark brown edges mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Curry",
+     "instruction": "Add the garlic, chilli and spices. Stir on medium for 1 minute.",
+     "duration_min": 1,
+     "look_for": "It smells warm and fragrant. Catching on the bottom? Add a splash of water.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Curry",
+     "instruction": "Add the sweet potato and coconut milk. Simmer on medium-low, lid on, for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Sweet potato soft when pressed with a spoon, sauce creamy. Too thick? A splash of water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Cook the rice following the packet, about 12 minutes.",
      "duration_min": 12,
+     "look_for": "Tender, with the water absorbed.",
+     "technique": "cook-rice",
      "while_waiting": true
     },
     {
-     "instruction": "Drain {{ing:black-beans-tinned}}. Stir in with {{ing:spinach}}. Cook 3 minutes.",
-     "duration_min": 3
+     "step_group": "Curry",
+     "instruction": "Stir in the beans and {{ing:spinach}}. Cook on medium for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Spinach wilted and dark green, beans hot through.",
+     "technique": "wilt-greens"
     },
     {
-     "instruction": "Serve with the rice."
+     "step_group": "To serve",
+     "instruction": "Serve the curry with the rice. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [

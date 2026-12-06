@@ -803,6 +803,16 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "wait_minutes": 240,
+   "equipment": [
+    "two jars with lids, or one lidded bowl",
+    "measuring spoons and a jug",
+    "a spoon",
+    "a small knife and chopping board"
+   ],
    "method_note": "Made the night before. Ready when you are.",
    "ingredients": [
     {
@@ -833,22 +843,41 @@
     {
      "ref": "banana-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced at serving time"
     }
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:oats-rolled}} and {{ing:chia-seeds}} in a bowl or two jars."
+     "step_group": "Get ready",
+     "instruction": "Put out two jars or a lidded bowl, a spoon and measuring spoons. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in {{ing:oat-milk}}, {{ing:peanut-butter}} and {{ing:maple-syrup}}."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:oats-rolled}} and {{ing:chia-seeds}} into the jars. About 1 minute.",
+     "about_min": 1,
+     "how": "Split them evenly between the two jars so each breakfast is the same size."
     },
     {
-     "instruction": "Cover. Leave in the fridge overnight, or at least 4 hours.",
+     "step_group": "Mix",
+     "instruction": "Stir in {{ing:oat-milk}}, {{ing:peanut-butter}} and {{ing:maple-syrup}} for about 1 minute.",
+     "about_min": 1,
+     "how": "Peanut butter is stiff. Loosen it in a splash of the milk first, then stir it through.",
+     "look_for": "No dry oats left at the bottom, and the peanut butter streaked through rather than in one lump."
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Cover. Chill overnight, or at least 4 hours, until the oats are soft.",
+     "duration_min": 240,
+     "look_for": "The oats have swollen and gone soft, thick like a set pudding. Too stiff to stir? Add a splash of milk.",
      "note": "The oats soak up the milk and go soft."
     },
     {
-     "instruction": "Slice {{ing:banana-medium}} over the top to serve."
+     "step_group": "To serve",
+     "instruction": "Slice {{ing:banana-medium}} over the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Slice it now rather than the night before; cut banana turns brown in the fridge."
     }
    ],
    "swaps": [
@@ -962,22 +991,36 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 4,
+   "equipment": [
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "a mixing bowl and a fork",
+    "a toaster",
+    "2 plates"
+   ],
    "method_note": "Lemon stops the avocado going brown if you make it ahead.",
    "ingredients": [
     {
      "ref": "chickpeas-tinned",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "avocado",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved, stoned and scooped out"
     },
     {
      "ref": "lemon",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "chilli-powder",
@@ -997,22 +1040,40 @@
    ],
    "steps": [
     {
-     "instruction": "Drain and rinse {{ing:chickpeas-tinned}}. Tip into a bowl."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:chickpeas-tinned}} in a sieve. Shake dry. About 1 minute.",
+     "about_min": 1,
+     "how": "Give the sieve a good shake. Water left on the chickpeas makes the mash loose."
     },
     {
-     "instruction": "Scoop in the flesh of {{ing:avocado}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:avocado}}, remove the stone and scoop the flesh into the bowl. About 2 minutes.",
+     "about_min": 2,
+     "how": "Run the knife round the stone, twist the halves apart, then scoop with a teaspoon.",
+     "look_for": "A ripe avocado gives a little when pressed. A hard one will not mash; save it for another day."
     },
     {
-     "instruction": "Squeeze in the juice from {{ing:lemon}}. Add {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}} into the bowl. Put {{ing:wholemeal-bread-slice}} by the toaster. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Mash with a fork until mostly smooth, with some chickpeas still whole."
+     "step_group": "Mash",
+     "instruction": "Add the chickpeas and {{ing:salt}}. Mash with a fork for about 2 minutes.",
+     "about_min": 2,
+     "how": "Press down and twist the fork. Leave some chickpeas whole for a bit of bite.",
+     "look_for": "Mostly smooth and pale green, with whole chickpeas here and there. Taste it: flat means a little more lemon or salt."
     },
     {
-     "instruction": "Toast {{ing:wholemeal-bread-slice}}."
+     "step_group": "Toast",
+     "instruction": "Toast the bread for about 3 minutes, until golden.",
+     "duration_min": 3,
+     "look_for": "Golden and crisp, firm enough to hold the topping. Black edges mean the setting is too high."
     },
     {
-     "instruction": "Spread on the toast. Sprinkle with {{ing:chilli-powder}}."
+     "step_group": "To serve",
+     "instruction": "Spread the mash on the toast. Sprinkle with {{ing:chilli-powder}}. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -1030,12 +1091,25 @@
    "default_slot": "breakfast",
    "default_serves": 2,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 7,
+   "equipment": [
+    "a bowl and a fork",
+    "a sharp knife and chopping board",
+    "a bread knife",
+    "a toaster",
+    "a non-stick frying pan",
+    "a silicone spatula or wooden spoon",
+    "2 plates"
+   ],
    "method_note": "Take the eggs off the heat while they still look a little wet. They keep cooking.",
    "ingredients": [
     {
      "ref": "egg-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "butter-block",
@@ -1050,12 +1124,14 @@
     {
      "ref": "bagel-plain",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "spring-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely sliced"
     },
     {
      "ref": "black-pepper-ground",
@@ -1065,23 +1141,46 @@
    ],
    "steps": [
     {
-     "instruction": "Beat {{ing:egg-medium}} in a bowl with {{ing:black-pepper-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Crack {{ing:egg-medium}} into a bowl. Beat with {{ing:black-pepper-ground}} for about 1 minute.",
+     "about_min": 1,
+     "look_for": "One even yellow, with no streaks of white left."
     },
     {
-     "instruction": "Slice {{ing:spring-onion}} finely."
+     "step_group": "Get ready",
+     "instruction": "Finely slice {{ing:spring-onion}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:bagel-plain}}. Toast them."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:bagel-plain}} with a bread knife. Lay {{ing:smoked-salmon}} out on a plate. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lay the bagel flat on the board and saw through the middle, keeping your fingers on top, above the blade."
     },
     {
-     "instruction": "Melt {{ing:butter-block}} in a non-stick pan on a low heat."
+     "step_group": "Cook",
+     "instruction": "Toast the bagel halves for about 3 minutes, until golden.",
+     "duration_min": 3,
+     "look_for": "Golden and crisp on the cut side."
     },
     {
-     "instruction": "Add the eggs. Stir slowly for 3 minutes, until softly set.",
-     "duration_min": 3
+     "step_group": "Cook",
+     "instruction": "Melt {{ing:butter-block}} in the non-stick pan on a low heat, about 1 minute.",
+     "duration_min": 1,
+     "look_for": "Melted and foaming gently. If it browns, lift the pan off the heat for a moment."
     },
     {
-     "instruction": "Pile onto the bagels. Lay {{ing:smoked-salmon}} over. Scatter the spring onion."
+     "step_group": "Cook",
+     "instruction": "Add the eggs. Stir slowly on low for 3 minutes, until softly set.",
+     "duration_min": 3,
+     "how": "Draw the spatula slowly across the bottom of the pan, pushing the set egg into the middle.",
+     "look_for": "Soft, glossy folds that still look a little wet. Take them off now; they keep cooking. Dry and rubbery means too long.",
+     "technique": "scramble-eggs"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pile the eggs on the bagels. Lay the salmon over, then the spring onion. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [

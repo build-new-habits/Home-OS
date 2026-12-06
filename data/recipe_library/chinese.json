@@ -375,22 +375,39 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 25,
+   "equipment": [
+    "kitchen paper",
+    "2 plates and something heavy, like a tin",
+    "a sharp knife and chopping board",
+    "a bowl",
+    "a small jug",
+    "a sieve",
+    "a saucepan with a lid",
+    "a wok or large frying pan",
+    "a slotted spoon"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "tofu-firm",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pressed and cut into 2 cm cubes"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm chunks"
     },
     {
      "ref": "pineapple",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 2 cm chunks"
     },
     {
      "ref": "tomato-ketchup",
@@ -420,52 +437,71 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     }
    ],
    "steps": [
     {
-     "instruction": "Press {{ing:tofu-firm}} between two plates for 15 minutes.",
-     "note": "Drier tofu crisps instead of steaming.",
+     "step_group": "Get ready",
+     "instruction": "Wrap {{ing:tofu-firm}} in kitchen paper. Press between two plates for 15 minutes.",
      "duration_min": 15,
-     "step_group": "Prep"
+     "how": "Put a tin on the top plate for weight.",
+     "look_for": "The paper is damp and the tofu feels firmer.",
+     "note": "Drier tofu crisps instead of steaming."
     },
     {
-     "instruction": "Cut it into cubes and toss in {{ing:cornflour}}.",
-     "step_group": "Prep"
-    },
-    {
-     "instruction": "Cut {{ing:pepper-bell}} and {{ing:pineapple}} into chunks.",
-     "step_group": "Prep"
-    },
-    {
-     "instruction": "Mix {{ing:tomato-ketchup}}, {{ing:white-wine-vinegar}} and {{ing:sugar-soft-brown}}.",
-     "step_group": "Sauce"
-    },
-    {
-     "instruction": "Cook {{ing:rice-basmati-dry}} in 600 ml water, covered, 12 minutes.",
-     "duration_min": 12,
-     "step_group": "Rice",
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:pepper-bell}} and {{ing:pineapple}} into chunks, about 2 cm. About 5 minutes.",
+     "about_min": 5,
      "while_waiting": true
     },
     {
-     "instruction": "Fry the tofu in {{ing:vegetable-oil}} 8 minutes, until golden.",
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:tomato-ketchup}}, {{ing:white-wine-vinegar}} and {{ing:sugar-soft-brown}} in the jug. About 1 minute.",
+     "about_min": 1,
+     "look_for": "The sugar has dissolved.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut the tofu into 2 cm cubes. Toss in {{ing:cornflour}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "A thin, dusty coat on every side."
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Rinse {{ing:rice-basmati-dry}}. Bring to the boil in 600 ml water, cover, cook on low 12 minutes.",
+     "duration_min": 12,
+     "look_for": "Water absorbed and the rice tender.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Fry the tofu in {{ing:vegetable-oil}} in the wok on medium-high for 8 minutes, until golden.",
      "duration_min": 8,
-     "step_group": "Cook"
+     "how": "Spread it in one layer. Turn every couple of minutes. If it sticks, leave it a little longer before turning.",
+     "look_for": "Golden and crisp on most sides.",
+     "note": "Hot oil can spit. Lower the tofu in away from you.",
+     "while_waiting": true
     },
     {
-     "instruction": "Lift it out. Fry the peppers 3 minutes.",
+     "step_group": "Cook",
+     "instruction": "Lift the tofu out. Fry the peppers on high for 3 minutes.",
      "duration_min": 3,
-     "step_group": "Cook"
+     "look_for": "Bright, blistered at the edges, still crunchy.",
+     "technique": "stir-fry"
     },
     {
-     "instruction": "Add the pineapple and the sauce. Simmer 3 minutes.",
+     "step_group": "Cook",
+     "instruction": "Add the pineapple and sauce. Simmer on medium for 3 minutes.",
      "duration_min": 3,
-     "step_group": "Cook"
+     "look_for": "Glossy, bubbling and a little thicker."
     },
     {
-     "instruction": "Put the tofu back and turn to coat.",
-     "step_group": "Finish"
+     "step_group": "To finish",
+     "instruction": "Return the tofu. Turn to coat, about 1 minute. Serve with the rice.",
+     "about_min": 1
     }
    ]
   },
