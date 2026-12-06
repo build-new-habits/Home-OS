@@ -5569,13 +5569,28 @@
     "vegetarian",
     "gluten_free"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "wait_minutes": 30,
+   "equipment": [
+    "12 wooden or metal skewers (8 for the paneer, 4 for the vegetables)",
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a juicer or fork",
+    "a small serving bowl",
+    "a griddle pan, the grill or a barbecue",
+    "tongs"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. The vegetables go on their own skewers because they take longer than the paneer.",
    "course": "main",
    "ingredients": [
     {
      "ref": "paneer",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm cubes"
     },
     {
      "ref": "harissa-paste",
@@ -5590,17 +5605,20 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "courgette",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm thick rounds"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "greek-yoghurt",
@@ -5610,29 +5628,103 @@
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked and torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:paneer}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 12 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:harissa-paste}}, {{ing:olive-oil}} and {{ing:lemon}}. Coat the paneer. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:paneer}} dry and cut into 3 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Paneer is firm, so it cuts cleanly. Each block gives about 12 cubes.",
+     "look_for": "Even cubes, so they all heat through in the same time."
     },
     {
-     "instruction": "Cut {{ing:courgette}} and {{ing:red-onion}} into chunks. Thread onto skewers with the paneer."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it on the board first so it gives more juice. Catch any pips."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:harissa-paste}}, {{ing:olive-oil}} and the lemon juice. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a pinch of salt. Harissa varies in heat, so taste a dot first.",
+     "look_for": "A loose red paste, evenly mixed."
     },
     {
-     "instruction": "Grill 8 minutes, turning often, until charred at the edges.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Turn the paneer in the marinade. Leave it for 20 minutes.",
+     "duration_min": 20,
+     "how": "Turn it gently with a spoon so the cubes do not break. Cover the bowl.",
+     "look_for": "Every cube coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
     },
     {
-     "instruction": "Serve with {{ing:greek-yoghurt}} and {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:courgette}} into thick rounds and {{ing:red-onion}} into chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Rounds about 2 cm thick. Cut the onion into wedges through the root, then separate into layers of two or three.",
+     "look_for": "Even pieces, so they cook at the same rate."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the courgette and onion onto 4 skewers. About 3 minutes.",
+     "about_min": 3,
+     "how": "Push the pieces on snugly with a bare handle at one end. They go on their own skewers because they need longer than the paneer.",
+     "look_for": "Pieces touching but not squashed."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the paneer onto the other 8 skewers. About 3 minutes.",
+     "about_min": 3,
+     "how": "Push the skewer through the middle of each cube, gently, so it does not split. Leave a small gap between pieces.",
+     "look_for": "About 3 cubes a skewer, sitting firm."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Spoon {{ing:greek-yoghurt}} into the small serving bowl and tear over {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep it in the fridge until the skewers are ready.",
+     "look_for": "Thick white yoghurt with green mint scattered over."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the vegetable skewers for 12 minutes, turning every 3 minutes, until soft and charred.",
+     "duration_min": 12,
+     "how": "Put them on first: they take longer than the paneer.",
+     "look_for": "Courgette golden with dark stripes and soft when pressed, the onion sweet. Still hard? 3 minutes more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "After 4 minutes, add the paneer skewers. Grill for 8 minutes, turning every 2 minutes.",
+     "duration_min": 8,
+     "how": "Lay them beside the vegetables and turn gently with tongs. Harissa catches fast, so turn the heat down a little if it blackens.",
+     "look_for": "Charred at the edges, hot and soft all through. Left too long it dries out and crumbles.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the skewers hot with the minty yoghurt. About 1 minute.",
+     "about_min": 1,
+     "how": "Spoon some yoghurt over, or put it on the side for dipping.",
+     "look_for": "Red, charred skewers against cool white yoghurt."
     }
    ]
   },
@@ -5646,13 +5738,28 @@
    "dietary_tags": [
     "vegetarian"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 20,
+   "wait_minutes": 30,
+   "equipment": [
+    "12 wooden or metal skewers (8 for the paneer, 4 for the vegetables)",
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a juicer or fork",
+    "a small pan and a whisk",
+    "a griddle pan, the grill or a barbecue",
+    "tongs"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. The vegetables go on their own skewers because they take longer than the paneer. Peanuts: tell anyone eating, and keep well away from anyone with an allergy.",
    "course": "main",
    "ingredients": [
     {
      "ref": "paneer",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm cubes"
     },
     {
      "ref": "soy-sauce",
@@ -5672,7 +5779,8 @@
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "peanut-butter",
@@ -5682,34 +5790,117 @@
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken, half used"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:paneer}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 12 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:soy-sauce}}, {{ing:curry-powder}} and {{ing:sugar-soft-brown}}. Coat the paneer. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:paneer}} dry and cut into 3 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Paneer is firm, so it cuts cleanly. Each block gives about 12 cubes.",
+     "look_for": "Even cubes, so they all heat through in the same time."
     },
     {
-     "instruction": "Cut {{ing:red-onion}} into chunks. Thread onto skewers with the paneer."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:soy-sauce}}, {{ing:curry-powder}} and {{ing:sugar-soft-brown}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir until the sugar has mostly dissolved.",
+     "look_for": "A dark, smooth mix with no lumps of sugar."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Turn the paneer in the marinade. Leave it for 20 minutes.",
+     "duration_min": 20,
+     "how": "Turn it gently with a spoon so the cubes do not break. Cover the bowl.",
+     "look_for": "Every cube coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
     },
     {
-     "instruction": "Grill 8 minutes, turning often, until charred at the edges.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} into 3 cm chunks. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into wedges through the root, then separate them into layers of two or three.",
+     "look_for": "Even pieces, so they cook at the same rate."
     },
     {
-     "instruction": "Warm {{ing:peanut-butter}} with half of {{ing:coconut-milk-tinned}} and the juice of {{ing:lime}}. Serve for dipping."
+     "step_group": "Get ready",
+     "instruction": "Thread the onion onto 4 skewers. About 3 minutes.",
+     "about_min": 3,
+     "how": "Push the pieces on snugly with a bare handle at one end. They go on their own skewers because they need longer than the paneer.",
+     "look_for": "Pieces touching but not squashed."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the paneer onto the other 8 skewers. About 3 minutes.",
+     "about_min": 3,
+     "how": "Push the skewer through the middle of each cube, gently, so it does not split. Leave a small gap between pieces.",
+     "look_for": "About 3 cubes a skewer, sitting firm."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Shake and open {{ing:coconut-milk-tinned}}. Juice {{ing:lime}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Half the coconut milk goes in the sauce. Keep the rest in a covered tub in the fridge for a curry."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the vegetable skewers for 12 minutes, turning every 3 minutes, until soft and charred.",
+     "duration_min": 12,
+     "how": "Put them on first: they take longer than the paneer.",
+     "look_for": "Onion soft, sweet and blackened at the edges. Still crunchy? 3 minutes more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "After 4 minutes, add the paneer skewers. Grill for 8 minutes, turning every 2 minutes.",
+     "duration_min": 8,
+     "how": "Lay them beside the vegetables and turn gently with tongs. The sugar chars in spots: keep turning.",
+     "look_for": "Charred at the edges, hot and soft all through. Left too long it dries out and crumbles.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a low heat, warm {{ing:peanut-butter}} with half the coconut milk for 3 minutes.",
+     "duration_min": 3,
+     "how": "Use the small pan. Whisk all the time: peanut butter catches on the bottom of the pan.",
+     "look_for": "Smooth, glossy and pourable, gently steaming. Too thick? A splash more coconut milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Off the heat, stir in the lime juice. About 1 minute.",
+     "about_min": 1,
+     "how": "Taste it: add a splash of soy if it needs salt.",
+     "look_for": "Creamy and tangy, thick enough to coat a skewer.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the skewers with the warm sauce for dipping. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Golden, charred skewers and a bowl of smooth peanut sauce."
     }
    ]
   },
@@ -5724,13 +5915,28 @@
     "vegetarian",
     "gluten_free"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 18,
+   "wait_minutes": 35,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "kitchen paper or a clean tea towel",
+    "a heavy pan or two tins, for pressing",
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a fine grater",
+    "a griddle pan, the grill or a barbecue",
+    "tongs"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. Pressing the tofu first gives it a firmer, chewier bite.",
    "course": "main",
    "ingredients": [
     {
      "ref": "tofu-firm",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pressed for 15 minutes, cut into 3 cm cubes"
     },
     {
      "ref": "natural-yoghurt",
@@ -5750,49 +5956,123 @@
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm squares"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 8 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:natural-yoghurt}}, {{ing:garam-masala}}, {{ing:chilli-powder}} and {{ing:ginger-fresh}}. Coat the tofu. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Press {{ing:tofu-firm}} under a heavy pan for 15 minutes.",
+     "duration_min": 15,
+     "how": "Drain it, wrap each block in kitchen paper or a clean tea towel, and set on a plate. Put a heavy pan or two tins on top.",
+     "look_for": "Paper soaked through and the tofu firmer to touch. Pressed tofu soaks up the marinade and browns instead of steaming.",
+     "while_waiting": true
     },
     {
-     "instruction": "Cut {{ing:red-onion}} and {{ing:pepper-bell}} into chunks. Thread onto skewers with the tofu."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Scrape the skin off with the edge of a teaspoon, then grate on the fine side of the grater.",
+     "look_for": "A wet paste with no stringy fibres.",
+     "while_waiting": true
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:natural-yoghurt}}, {{ing:garam-masala}}, {{ing:chilli-powder}} and the ginger. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a good pinch of salt.",
+     "look_for": "An even orange-brown paste with no streaks of white yoghurt.",
+     "while_waiting": true
     },
     {
-     "instruction": "Grill 10 minutes, turning often, until charred and hot.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Cut the pressed tofu into 3 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a sharp knife and cut straight down, without sawing. Each block gives about 12 cubes.",
+     "look_for": "Even cubes that hold their shape, so they all heat through in the same time."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Scatter {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Turn the tofu in the marinade. Leave it for 20 minutes.",
+     "duration_min": 20,
+     "how": "Turn it gently with a spoon so the cubes do not break. Cover the bowl.",
+     "look_for": "Every cube coated all over, with no bare patches.",
+     "note": "The skewers will be soaked by the time it is ready."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} and {{ing:pepper-bell}} into 3 cm chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut the onion into wedges through the root, then separate them into layers of two or three. Pull the seeds and white ribs out of the pepper.",
+     "look_for": "Even pieces, so they cook at the same rate."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the tofu onto the skewers, between pieces of onion and pepper. About 6 minutes.",
+     "about_min": 6,
+     "how": "Push the skewer gently through the middle of each cube so it does not split. Leave a bare handle at one end.",
+     "look_for": "Pieces touching but not squashed, about 3 cubes a skewer."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the skewers for 12 minutes, turning every 3 minutes, until golden and hot through.",
+     "duration_min": 12,
+     "how": "Cook in two batches if they do not fit in one layer. Turn gently with tongs, lifting rather than dragging. The yoghurt chars in spots: that is the flavour.",
+     "look_for": "Tofu golden with charred stripes and crisp edges, hot all through, the vegetables soft. Pale and soft? 2 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze {{ing:lime}} over the skewers. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut it into wedges. Squeeze over a wedge or two and put the rest on the plate.",
+     "look_for": "Glistening with juice, smelling sharp and spicy."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter {{ing:fresh-coriander}} over the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Roughly chop it first, stalks and all.",
+     "look_for": "Green flecks over the charred skewers."
     }
    ]
   },
@@ -5807,13 +6087,28 @@
     "vegetarian",
     "dairy_free"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 18,
+   "wait_minutes": 35,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "kitchen paper or a clean tea towel",
+    "a heavy pan or two tins, for pressing",
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a fine grater",
+    "a griddle pan, the grill or a barbecue",
+    "tongs"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. Pressing the tofu first gives it a firmer, chewier bite.",
    "course": "main",
    "ingredients": [
     {
      "ref": "tofu-firm",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pressed for 15 minutes, cut into 3 cm cubes"
     },
     {
      "ref": "soy-sauce",
@@ -5833,12 +6128,14 @@
     {
      "ref": "ginger-fresh",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "spring-onion",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, cut into 3 cm lengths"
     },
     {
      "ref": "sesame-seeds",
@@ -5848,24 +6145,86 @@
    ],
    "steps": [
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 8 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:soy-sauce}}, {{ing:honey}}, {{ing:mirin}} and {{ing:ginger-fresh}}. Coat the tofu. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Press {{ing:tofu-firm}} under a heavy pan for 15 minutes.",
+     "duration_min": 15,
+     "how": "Drain it, wrap each block in kitchen paper or a clean tea towel, and set on a plate. Put a heavy pan or two tins on top.",
+     "look_for": "Paper soaked through and the tofu firmer to touch. Pressed tofu soaks up the marinade and browns instead of steaming.",
+     "while_waiting": true
     },
     {
-     "instruction": "Cut {{ing:spring-onion}} into chunks. Thread onto skewers with the tofu."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Scrape the skin off with the edge of a teaspoon, then grate on the fine side of the grater.",
+     "look_for": "A wet paste with no stringy fibres.",
+     "while_waiting": true
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:soy-sauce}}, {{ing:honey}}, {{ing:mirin}} and the ginger. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir until the honey has dissolved into the soy sauce.",
+     "look_for": "Dark, glossy and runny, with no honey left on the bottom.",
+     "while_waiting": true
     },
     {
-     "instruction": "Grill 10 minutes, turning often, until charred and hot.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Cut the pressed tofu into 3 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a sharp knife and cut straight down, without sawing. Each block gives about 12 cubes.",
+     "look_for": "Even cubes that hold their shape, so they all heat through in the same time."
     },
     {
-     "instruction": "Scatter with {{ing:sesame-seeds}}."
+     "step_group": "Get ready",
+     "instruction": "Turn the tofu in the marinade. Leave it for 20 minutes.",
+     "duration_min": 20,
+     "how": "Turn it gently with a spoon so the cubes do not break. Cover the bowl.",
+     "look_for": "Every cube coated all over, with no bare patches.",
+     "note": "The skewers will be soaked by the time it is ready."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:spring-onion}} and cut into 3 cm lengths. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut off the root and any tired green tops first.",
+     "look_for": "Short pieces about the length of a thumb joint."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the tofu onto the skewers, between pieces of spring onion. About 6 minutes.",
+     "about_min": 6,
+     "how": "Push the skewer gently through the middle of each cube so it does not split. Leave a bare handle at one end.",
+     "look_for": "Pieces touching but not squashed, about 3 cubes a skewer."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the skewers for 12 minutes, turning every 3 minutes, until golden and hot through.",
+     "duration_min": 12,
+     "how": "Cook in two batches if they do not fit in one layer. Turn gently with tongs, lifting rather than dragging. Honey burns fast, so keep turning and turn the heat down a little if it blackens.",
+     "look_for": "Tofu golden with charred stripes and crisp edges, hot all through. Pale and soft? 2 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter {{ing:sesame-seeds}} over the hot skewers. About 1 minute.",
+     "about_min": 1,
+     "how": "Scatter them while the glaze is sticky so they cling on.",
+     "look_for": "Glossy, dark-edged skewers flecked with seeds."
     }
    ]
   },
@@ -5880,13 +6239,29 @@
     "vegetarian",
     "gluten_free"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 18,
+   "wait_minutes": 35,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "kitchen paper or a clean tea towel",
+    "a heavy pan or two tins, for pressing",
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a juicer or fork",
+    "a small serving bowl",
+    "a griddle pan, the grill or a barbecue",
+    "tongs"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. Pressing the tofu first gives it a firmer, chewier bite.",
    "course": "main",
    "ingredients": [
     {
      "ref": "tofu-firm",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pressed for 15 minutes, cut into 3 cm cubes"
     },
     {
      "ref": "harissa-paste",
@@ -5901,17 +6276,20 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "courgette",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm thick rounds"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "greek-yoghurt",
@@ -5921,29 +6299,98 @@
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked and torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 8 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:harissa-paste}}, {{ing:olive-oil}} and {{ing:lemon}}. Coat the tofu. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Press {{ing:tofu-firm}} under a heavy pan for 15 minutes.",
+     "duration_min": 15,
+     "how": "Drain it, wrap each block in kitchen paper or a clean tea towel, and set on a plate. Put a heavy pan or two tins on top.",
+     "look_for": "Paper soaked through and the tofu firmer to touch. Pressed tofu soaks up the marinade and browns instead of steaming.",
+     "while_waiting": true
     },
     {
-     "instruction": "Cut {{ing:courgette}} and {{ing:red-onion}} into chunks. Thread onto skewers with the tofu."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it on the board first so it gives more juice. Catch any pips.",
+     "while_waiting": true
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:harissa-paste}}, {{ing:olive-oil}} and the lemon juice. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a pinch of salt. Harissa varies in heat, so taste a dot first.",
+     "look_for": "A loose red paste, evenly mixed.",
+     "while_waiting": true
     },
     {
-     "instruction": "Grill 10 minutes, turning often, until charred and hot.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Cut the pressed tofu into 3 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a sharp knife and cut straight down, without sawing. Each block gives about 12 cubes.",
+     "look_for": "Even cubes that hold their shape, so they all heat through in the same time."
     },
     {
-     "instruction": "Serve with {{ing:greek-yoghurt}} and {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "Turn the tofu in the marinade. Leave it for 20 minutes.",
+     "duration_min": 20,
+     "how": "Turn it gently with a spoon so the cubes do not break. Cover the bowl.",
+     "look_for": "Every cube coated all over, with no bare patches.",
+     "note": "The skewers will be soaked by the time it is ready."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:courgette}} into thick rounds and {{ing:red-onion}} into chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Rounds about 2 cm thick. Cut the onion into wedges through the root, then separate into layers of two or three.",
+     "look_for": "Even pieces, so they cook at the same rate."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the tofu onto the skewers, between pieces of courgette and onion. About 6 minutes.",
+     "about_min": 6,
+     "how": "Push the skewer gently through the middle of each cube so it does not split. Leave a bare handle at one end.",
+     "look_for": "Pieces touching but not squashed, about 3 cubes a skewer."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Spoon {{ing:greek-yoghurt}} into the small serving bowl and tear over {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep it in the fridge until the skewers are ready.",
+     "look_for": "Thick white yoghurt with green mint scattered over."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the skewers for 12 minutes, turning every 3 minutes, until golden and hot through.",
+     "duration_min": 12,
+     "how": "Cook in two batches if they do not fit in one layer. Turn gently with tongs, lifting rather than dragging. Harissa catches fast, so turn the heat down a little if it blackens.",
+     "look_for": "Tofu golden with charred stripes and crisp edges, hot all through, the vegetables soft. Pale and soft? 2 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the skewers hot with the minty yoghurt. About 1 minute.",
+     "about_min": 1,
+     "how": "Spoon some yoghurt over, or put it on the side for dipping.",
+     "look_for": "Red, charred skewers against cool white yoghurt."
     }
    ]
   },
@@ -5959,13 +6406,29 @@
     "vegan",
     "dairy_free"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 18,
+   "wait_minutes": 35,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "kitchen paper or a clean tea towel",
+    "a heavy pan or two tins, for pressing",
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a juicer or fork",
+    "a small pan and a whisk",
+    "a griddle pan, the grill or a barbecue",
+    "tongs"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. Pressing the tofu first gives it a firmer, chewier bite. Peanuts: tell anyone eating, and keep well away from anyone with an allergy.",
    "course": "main",
    "ingredients": [
     {
      "ref": "tofu-firm",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pressed for 15 minutes, cut into 3 cm cubes"
     },
     {
      "ref": "soy-sauce",
@@ -5985,7 +6448,8 @@
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "peanut-butter",
@@ -5995,34 +6459,111 @@
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken, half used"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 8 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:soy-sauce}}, {{ing:curry-powder}} and {{ing:sugar-soft-brown}}. Coat the tofu. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Press {{ing:tofu-firm}} under a heavy pan for 15 minutes.",
+     "duration_min": 15,
+     "how": "Drain it, wrap each block in kitchen paper or a clean tea towel, and set on a plate. Put a heavy pan or two tins on top.",
+     "look_for": "Paper soaked through and the tofu firmer to touch. Pressed tofu soaks up the marinade and browns instead of steaming.",
+     "while_waiting": true
     },
     {
-     "instruction": "Cut {{ing:red-onion}} into chunks. Thread onto skewers with the tofu."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:soy-sauce}}, {{ing:curry-powder}} and {{ing:sugar-soft-brown}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir until the sugar has mostly dissolved.",
+     "look_for": "A dark, smooth mix with no lumps of sugar.",
+     "while_waiting": true
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Cut the pressed tofu into 3 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a sharp knife and cut straight down, without sawing. Each block gives about 12 cubes.",
+     "look_for": "Even cubes that hold their shape, so they all heat through in the same time."
     },
     {
-     "instruction": "Grill 10 minutes, turning often, until charred and hot.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Turn the tofu in the marinade. Leave it for 20 minutes.",
+     "duration_min": 20,
+     "how": "Turn it gently with a spoon so the cubes do not break. Cover the bowl.",
+     "look_for": "Every cube coated all over, with no bare patches.",
+     "note": "The skewers will be soaked by the time it is ready."
     },
     {
-     "instruction": "Warm {{ing:peanut-butter}} with half of {{ing:coconut-milk-tinned}} and the juice of {{ing:lime}}. Serve for dipping."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} into 3 cm chunks. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into wedges through the root, then separate them into layers of two or three.",
+     "look_for": "Even pieces, so they cook at the same rate."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the tofu onto the skewers, between pieces of onion. About 6 minutes.",
+     "about_min": 6,
+     "how": "Push the skewer gently through the middle of each cube so it does not split. Leave a bare handle at one end.",
+     "look_for": "Pieces touching but not squashed, about 3 cubes a skewer."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Shake and open {{ing:coconut-milk-tinned}}. Juice {{ing:lime}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Half the coconut milk goes in the sauce. Keep the rest in a covered tub in the fridge for a curry."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the skewers for 12 minutes, turning every 3 minutes, until golden and hot through.",
+     "duration_min": 12,
+     "how": "Cook in two batches if they do not fit in one layer. Turn gently with tongs, lifting rather than dragging. The sugar chars in spots: keep turning.",
+     "look_for": "Tofu golden with charred stripes and crisp edges, hot all through, the vegetables soft. Pale and soft? 2 minutes more."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a low heat, warm {{ing:peanut-butter}} with half the coconut milk for 3 minutes.",
+     "duration_min": 3,
+     "how": "Use the small pan. Whisk all the time: peanut butter catches on the bottom of the pan.",
+     "look_for": "Smooth, glossy and pourable, gently steaming. Too thick? A splash more coconut milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Off the heat, stir in the lime juice. About 1 minute.",
+     "about_min": 1,
+     "how": "Taste it: add a splash of soy if it needs salt.",
+     "look_for": "Creamy and tangy, thick enough to coat a skewer.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the skewers with the warm sauce for dipping. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Golden, charred skewers and a bowl of smooth peanut sauce."
     }
    ]
   },
@@ -6039,13 +6580,29 @@
     "gluten_free",
     "dairy_free"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 18,
+   "wait_minutes": 35,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "kitchen paper or a clean tea towel",
+    "a heavy pan or two tins, for pressing",
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a large knife and a second board for the pineapple",
+    "a juicer or fork",
+    "a griddle pan, the grill or a barbecue",
+    "tongs"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. Pressing the tofu first gives it a firmer, chewier bite.",
    "course": "main",
    "ingredients": [
     {
      "ref": "tofu-firm",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pressed for 15 minutes, cut into 3 cm cubes"
     },
     {
      "ref": "jerk-paste",
@@ -6055,7 +6612,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "olive-oil",
@@ -6065,39 +6623,110 @@
     {
      "ref": "pineapple",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored and cut into 3 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     }
    ],
    "steps": [
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 8 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:jerk-paste}}, {{ing:lime}} and {{ing:olive-oil}}. Coat the tofu. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Press {{ing:tofu-firm}} under a heavy pan for 15 minutes.",
+     "duration_min": 15,
+     "how": "Drain it, wrap each block in kitchen paper or a clean tea towel, and set on a plate. Put a heavy pan or two tins on top.",
+     "look_for": "Paper soaked through and the tofu firmer to touch. Pressed tofu soaks up the marinade and browns instead of steaming.",
+     "while_waiting": true
     },
     {
-     "instruction": "Cut {{ing:pineapple}} and {{ing:red-onion}} into chunks. Thread onto skewers with the tofu."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it on the board first so it gives more juice. Catch any pips.",
+     "while_waiting": true
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:jerk-paste}}, {{ing:olive-oil}} and the lime juice. About 1 minute.",
+     "about_min": 1,
+     "how": "Jerk paste can be very hot. Wash your hands after touching it.",
+     "look_for": "A loose, dark paste, evenly mixed.",
+     "while_waiting": true
     },
     {
-     "instruction": "Grill 10 minutes, turning often, until charred and hot.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Cut the pressed tofu into 3 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a sharp knife and cut straight down, without sawing. Each block gives about 12 cubes.",
+     "look_for": "Even cubes that hold their shape, so they all heat through in the same time."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Turn the tofu in the marinade. Leave it for 20 minutes.",
+     "duration_min": 20,
+     "how": "Turn it gently with a spoon so the cubes do not break. Cover the bowl.",
+     "look_for": "Every cube coated all over, with no bare patches.",
+     "note": "The skewers will be soaked by the time it is ready."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel, core and cut {{ing:pineapple}} into 3 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Cut off the top and base, stand it up and slice the skin off downwards. Quarter it lengthways and cut out the hard core.",
+     "look_for": "Juicy yellow chunks with no brown eyes or woody core left on."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} into 3 cm chunks. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into wedges through the root, then separate them into layers of two or three.",
+     "look_for": "Pieces about the size of the pineapple."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the tofu onto the skewers, between pieces of pineapple and onion. About 6 minutes.",
+     "about_min": 6,
+     "how": "Push the skewer gently through the middle of each cube so it does not split. Leave a bare handle at one end.",
+     "look_for": "Pieces touching but not squashed, about 3 cubes a skewer."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the skewers for 12 minutes, turning every 3 minutes, until golden and hot through.",
+     "duration_min": 12,
+     "how": "Cook in two batches if they do not fit in one layer. Turn gently with tongs, lifting rather than dragging. The pineapple browns and sweetens; that is what you want.",
+     "look_for": "Tofu golden with charred stripes and crisp edges, hot all through, the vegetables soft. Pale and soft? 2 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter {{ing:fresh-coriander}} over the hot skewers. About 1 minute.",
+     "about_min": 1,
+     "how": "Pick the leaves off the stalks and scatter them whole.",
+     "look_for": "Dark, charred skewers and golden pineapple, flecked with green."
     }
    ]
   },
@@ -6114,18 +6743,34 @@
     "gluten_free",
     "dairy_free"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 18,
+   "wait_minutes": 35,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "kitchen paper or a clean tea towel",
+    "a heavy pan or two tins, for pressing",
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a juicer or fork",
+    "a griddle pan, the grill or a barbecue",
+    "tongs"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. Pressing the tofu first gives it a firmer, chewier bite.",
    "course": "main",
    "ingredients": [
     {
      "ref": "tofu-firm",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pressed for 15 minutes, cut into 3 cm cubes"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "smoked-paprika",
@@ -6135,7 +6780,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "olive-oil",
@@ -6145,34 +6791,103 @@
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm squares"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 8 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:chilli-fresh}}, {{ing:smoked-paprika}}, {{ing:lemon}} and {{ing:olive-oil}}. Coat the tofu. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Press {{ing:tofu-firm}} under a heavy pan for 15 minutes.",
+     "duration_min": 15,
+     "how": "Drain it, wrap each block in kitchen paper or a clean tea towel, and set on a plate. Put a heavy pan or two tins on top.",
+     "look_for": "Paper soaked through and the tofu firmer to touch. Pressed tofu soaks up the marinade and browns instead of steaming.",
+     "while_waiting": true
     },
     {
-     "instruction": "Cut {{ing:pepper-bell}} into chunks. Thread onto skewers with the tofu."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:chilli-fresh}}. Juice {{ing:lemon}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrape out the chilli seeds if you want it milder. Wash your hands straight after: chilli stings eyes.",
+     "look_for": "Chilli in tiny pieces, so the heat spreads evenly.",
+     "while_waiting": true
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix the chilli, lemon juice, {{ing:smoked-paprika}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a good pinch of salt.",
+     "look_for": "A loose, rusty-red marinade, smelling smoky.",
+     "while_waiting": true
     },
     {
-     "instruction": "Grill 10 minutes, turning often, until charred and hot.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Cut the pressed tofu into 3 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a sharp knife and cut straight down, without sawing. Each block gives about 12 cubes.",
+     "look_for": "Even cubes that hold their shape, so they all heat through in the same time."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Turn the tofu in the marinade. Leave it for 20 minutes.",
+     "duration_min": 20,
+     "how": "Turn it gently with a spoon so the cubes do not break. Cover the bowl.",
+     "look_for": "Every cube coated all over, with no bare patches.",
+     "note": "The skewers will be soaked by the time it is ready."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:pepper-bell}} into 3 cm chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut off the top, pull out the seeds and white ribs, then cut into squares.",
+     "look_for": "Even squares, so they cook at the same rate."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the tofu onto the skewers, between pieces of pepper. About 6 minutes.",
+     "about_min": 6,
+     "how": "Push the skewer gently through the middle of each cube so it does not split. Leave a bare handle at one end.",
+     "look_for": "Pieces touching but not squashed, about 3 cubes a skewer."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-parsley}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Small pieces of leaf, not a fine dust."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the skewers for 12 minutes, turning every 3 minutes, until golden and hot through.",
+     "duration_min": 12,
+     "how": "Cook in two batches if they do not fit in one layer. Turn gently with tongs, lifting rather than dragging.",
+     "look_for": "Tofu golden with charred stripes and crisp edges, hot all through, the vegetables soft. Pale and soft? 2 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the parsley over the hot skewers. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Red, charred skewers flecked with green."
     }
    ]
   },
@@ -6186,18 +6901,34 @@
    "dietary_tags": [
     "gluten_free"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 21,
+   "wait_minutes": 30,
+   "equipment": [
+    "12 wooden or metal skewers (8 for the beef, 4 for the vegetables)",
+    "a separate board and sharp knife for raw meat",
+    "a mixing bowl",
+    "a juicer or fork",
+    "a garlic crusher",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a warm plate and foil"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. The vegetables go on their own skewers because they take longer than the beef.",
    "course": "main",
    "ingredients": [
     {
      "ref": "beef-sirloin",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, cut into 3 cm chunks"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "dried-oregano",
@@ -6207,7 +6938,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "olive-oil",
@@ -6217,12 +6949,14 @@
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm squares"
     },
     {
      "ref": "tzatziki",
@@ -6232,24 +6966,100 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:beef-sirloin}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 12 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:lemon}}, {{ing:dried-oregano}}, {{ing:garlic-clove}} and {{ing:olive-oil}}. Coat the steak. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:beef-sirloin}} and cut into 3 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw meat. Cut off the thick strip of fat, then slice across the grain into chunks. Wash your hands, knife and board afterwards.",
+     "look_for": "Even chunks about the size of a walnut, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:red-onion}} and {{ing:pepper-bell}} into chunks. Thread onto skewers with the steak."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}} and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Roll the lemon on the board first so it gives more juice. Catch any pips with your fingers.",
+     "look_for": "Garlic crushed to a paste, with no big lumps to burn."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix the lemon, garlic, {{ing:dried-oregano}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a good pinch of salt and some pepper.",
+     "look_for": "Cloudy and well mixed, smelling of lemon and herbs."
     },
     {
-     "instruction": "Grill 6 minutes, turning often, until browned but pink inside.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Turn the beef in the marinade. Leave in the fridge for 20 minutes.",
+     "duration_min": 20,
+     "how": "Use your hands or a spoon until every piece is coated. Cover the bowl.",
+     "look_for": "Every piece coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
     },
     {
-     "instruction": "Serve with {{ing:tzatziki}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} and {{ing:pepper-bell}} into 3 cm chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut the onion into wedges through the root, then separate them into layers of two or three. Pull the seeds and white ribs out of the pepper.",
+     "look_for": "Even pieces, so they cook at the same rate."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the onion and pepper onto 4 skewers. About 3 minutes.",
+     "about_min": 3,
+     "how": "Push the pieces on snugly with a bare handle at one end. They go on their own skewers because they need longer than the beef.",
+     "look_for": "Pieces touching but not squashed."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the beef onto the other 8 skewers. About 5 minutes.",
+     "about_min": 5,
+     "how": "Leave a small gap between pieces so the heat gets round them, and a bare handle at one end.",
+     "look_for": "Pieces snug but not squashed together. Packed tight, they steam instead of browning."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the vegetable skewers for 12 minutes, turning every 3 minutes, until soft and charred.",
+     "duration_min": 12,
+     "how": "Put them on first: they take longer than the beef.",
+     "look_for": "Edges blackened in places, the pepper soft and the onion sweet. Still hard? 3 minutes more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "After 6 minutes, add the beef skewers. Grill for 6 minutes, turning every 2 minutes.",
+     "duration_min": 6,
+     "how": "Lay them beside the vegetables and turn with tongs.",
+     "look_for": "Browned and charred at the edges, firm with a little give, pink in the middle. Like it more done? 2 minutes more.",
+     "note": "Steak is safe pink inside. Much past 10 minutes it turns tough and grey.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Rest the skewers on a warm plate for 3 minutes.",
+     "duration_min": 3,
+     "how": "Cover loosely with foil. The juices settle back into the meat instead of running out on the plate.",
+     "look_for": "Juices pooling a little on the plate, the meat still steaming.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the skewers hot with {{ing:tzatziki}} on the side. About 1 minute.",
+     "about_min": 1,
+     "how": "Slide everything off the skewers with a fork if you are serving children.",
+     "look_for": "Charred skewers with the cool tzatziki alongside."
     }
    ]
   },
@@ -6263,13 +7073,27 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 15,
+   "wait_minutes": 30,
+   "equipment": [
+    "8 wooden or metal skewers",
+    "a separate board and sharp knife for raw meat",
+    "a mixing bowl",
+    "a fine grater",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a warm plate and foil"
+   ],
    "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
    "course": "main",
    "ingredients": [
     {
      "ref": "beef-sirloin",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, cut into 3 cm chunks"
     },
     {
      "ref": "soy-sauce",
@@ -6289,12 +7113,14 @@
     {
      "ref": "ginger-fresh",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "spring-onion",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, cut into 3 cm lengths"
     },
     {
      "ref": "sesame-seeds",
@@ -6304,24 +7130,85 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:beef-sirloin}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 8 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:soy-sauce}}, {{ing:honey}}, {{ing:mirin}} and {{ing:ginger-fresh}}. Coat the steak. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:beef-sirloin}} and cut into 3 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw meat. Cut off the thick strip of fat, then slice across the grain into chunks. Wash your hands, knife and board afterwards.",
+     "look_for": "Even chunks about the size of a walnut, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:spring-onion}} into chunks. Thread onto skewers with the steak."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Scrape the skin off with the edge of a teaspoon, then grate on the fine side of the grater.",
+     "look_for": "A wet paste with no stringy fibres."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:soy-sauce}}, {{ing:honey}}, {{ing:mirin}} and the ginger. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir until the honey has dissolved into the soy sauce.",
+     "look_for": "Dark, glossy and runny, with no honey left on the bottom."
     },
     {
-     "instruction": "Grill 6 minutes, turning often, until browned but pink inside.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Turn the beef in the marinade. Leave in the fridge for 20 minutes.",
+     "duration_min": 20,
+     "how": "Use your hands or a spoon until every piece is coated. Cover the bowl.",
+     "look_for": "Every piece coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
     },
     {
-     "instruction": "Scatter with {{ing:sesame-seeds}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:spring-onion}} and cut into 3 cm lengths. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut off the root and any tired green tops first.",
+     "look_for": "Short pieces about the length of a thumb joint."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the beef onto the skewers, between pieces of spring onion. About 6 minutes.",
+     "about_min": 6,
+     "how": "Leave a small gap between pieces so the heat gets round them, and a bare handle at one end.",
+     "look_for": "Pieces snug but not squashed together."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the skewers for 6 minutes, turning every 2 minutes, until browned but pink inside.",
+     "duration_min": 6,
+     "how": "Cook in two batches if they do not fit in one layer. Use tongs to turn them. Honey burns fast, so keep turning and turn the heat down a little if it blackens.",
+     "look_for": "Browned and charred at the edges, firm with a little give, pink in the middle. Like it more done? 2 minutes more.",
+     "note": "Steak is safe pink inside. Much past 10 minutes it turns tough and grey."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Rest the skewers on a warm plate for 3 minutes.",
+     "duration_min": 3,
+     "how": "Cover loosely with foil. The juices settle back into the meat instead of running out on the plate.",
+     "look_for": "Juices pooling a little on the plate, the meat still steaming.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter {{ing:sesame-seeds}} over the hot skewers. About 1 minute.",
+     "about_min": 1,
+     "how": "Scatter them while the glaze is sticky so they cling on.",
+     "look_for": "Glossy, dark-edged skewers flecked with seeds."
     }
    ]
   },
@@ -6335,13 +7222,28 @@
    "dietary_tags": [
     "gluten_free"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 21,
+   "wait_minutes": 30,
+   "equipment": [
+    "12 wooden or metal skewers (8 for the beef, 4 for the vegetables)",
+    "a separate board and sharp knife for raw meat",
+    "a mixing bowl",
+    "a juicer or fork",
+    "a small serving bowl",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a warm plate and foil"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. The vegetables go on their own skewers because they take longer than the beef.",
    "course": "main",
    "ingredients": [
     {
      "ref": "beef-sirloin",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, cut into 3 cm chunks"
     },
     {
      "ref": "harissa-paste",
@@ -6356,17 +7258,20 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "courgette",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm thick rounds"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "greek-yoghurt",
@@ -6376,29 +7281,112 @@
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked and torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:beef-sirloin}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 12 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:harissa-paste}}, {{ing:olive-oil}} and {{ing:lemon}}. Coat the steak. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:beef-sirloin}} and cut into 3 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw meat. Cut off the thick strip of fat, then slice across the grain into chunks. Wash your hands, knife and board afterwards.",
+     "look_for": "Even chunks about the size of a walnut, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:courgette}} and {{ing:red-onion}} into chunks. Thread onto skewers with the steak."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it on the board first so it gives more juice. Catch any pips."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:harissa-paste}}, {{ing:olive-oil}} and the lemon juice. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a pinch of salt. Harissa varies in heat, so taste a dot first.",
+     "look_for": "A loose red paste, evenly mixed."
     },
     {
-     "instruction": "Grill 6 minutes, turning often, until browned but pink inside.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Turn the beef in the marinade. Leave in the fridge for 20 minutes.",
+     "duration_min": 20,
+     "how": "Use your hands or a spoon until every piece is coated. Cover the bowl.",
+     "look_for": "Every piece coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
     },
     {
-     "instruction": "Serve with {{ing:greek-yoghurt}} and {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:courgette}} into thick rounds and {{ing:red-onion}} into chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Rounds about 2 cm thick. Cut the onion into wedges through the root, then separate into layers of two or three.",
+     "look_for": "Even pieces, so they cook at the same rate."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the courgette and onion onto 4 skewers. About 3 minutes.",
+     "about_min": 3,
+     "how": "Push the pieces on snugly with a bare handle at one end. They go on their own skewers because they need longer than the beef.",
+     "look_for": "Pieces touching but not squashed."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the beef onto the other 8 skewers. About 5 minutes.",
+     "about_min": 5,
+     "how": "Leave a small gap between pieces so the heat gets round them, and a bare handle at one end.",
+     "look_for": "Pieces snug but not squashed together. Packed tight, they steam instead of browning."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Spoon {{ing:greek-yoghurt}} into the small serving bowl and tear over {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep it in the fridge until the skewers are ready.",
+     "look_for": "Thick white yoghurt with green mint scattered over."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the vegetable skewers for 12 minutes, turning every 3 minutes, until soft and charred.",
+     "duration_min": 12,
+     "how": "Put them on first: they take longer than the beef.",
+     "look_for": "Courgette golden with dark stripes and soft when pressed, the onion sweet. Still hard? 3 minutes more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "After 6 minutes, add the beef skewers. Grill for 6 minutes, turning every 2 minutes.",
+     "duration_min": 6,
+     "how": "Lay them beside the vegetables and turn with tongs. Harissa catches fast, so turn the heat down a little if it blackens.",
+     "look_for": "Browned and charred at the edges, firm with a little give, pink in the middle. Like it more done? 2 minutes more.",
+     "note": "Steak is safe pink inside. Much past 10 minutes it turns tough and grey.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Rest the skewers on a warm plate for 3 minutes.",
+     "duration_min": 3,
+     "how": "Cover loosely with foil. The juices settle back into the meat instead of running out on the plate.",
+     "look_for": "Juices pooling a little on the plate, the meat still steaming.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the skewers hot with the minty yoghurt. About 1 minute.",
+     "about_min": 1,
+     "how": "Spoon some yoghurt over, or put it on the side for dipping.",
+     "look_for": "Red, charred skewers against cool white yoghurt."
     }
    ]
   },
@@ -6413,13 +7401,27 @@
     "gluten_free",
     "dairy_free"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 21,
+   "wait_minutes": 30,
+   "equipment": [
+    "12 wooden or metal skewers (8 for the beef, 4 for the vegetables)",
+    "a separate board and sharp knife for raw meat",
+    "a mixing bowl",
+    "a small bowl",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a warm plate and foil"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. The vegetables go on their own skewers because they take longer than the beef. Half the dressing is kept back before anything raw goes near it: that half is the sauce.",
    "course": "main",
    "ingredients": [
     {
      "ref": "beef-sirloin",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, cut into 3 cm chunks"
     },
     {
      "ref": "olive-oil",
@@ -6429,7 +7431,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "white-wine-vinegar",
@@ -6444,12 +7447,14 @@
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm squares"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped, stalks and all"
     },
     {
      "ref": "dried-oregano",
@@ -6459,24 +7464,121 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:beef-sirloin}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 12 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:olive-oil}}, {{ing:garlic-clove}}, {{ing:white-wine-vinegar}} and {{ing:chilli-flakes}}. Coat the steak in half. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:beef-sirloin}} and cut into 3 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw meat. Cut off the thick strip of fat, then slice across the grain into chunks. Wash your hands, knife and board afterwards.",
+     "look_for": "Even chunks about the size of a walnut, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:pepper-bell}} into chunks. Thread onto skewers with the steak."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Crush each clove under the flat of the knife, peel, then chop until fine.",
+     "look_for": "Tiny pieces, about the size of a grain of rice."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, mix {{ing:olive-oil}}, {{ing:white-wine-vinegar}}, {{ing:chilli-flakes}} and the garlic. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a good pinch of salt and stir well.",
+     "look_for": "Oil and vinegar mixed, with garlic and chilli flakes floating through."
     },
     {
-     "instruction": "Grill 6 minutes, turning often, until browned but pink inside.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Pour half into the mixing bowl. Keep the other half for the sauce. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour before the raw beef goes anywhere near it. Cover the sauce half and set it aside.",
+     "look_for": "Two even halves, one clean bowl for the sauce.",
+     "note": "Never use marinade that has touched raw meat as a sauce."
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}} with {{ing:dried-oregano}}. Stir into the rest of the marinade. Spoon over."
+     "step_group": "Get ready",
+     "instruction": "Turn the beef in the mixing bowl of marinade. Leave in the fridge for 20 minutes.",
+     "duration_min": 20,
+     "how": "Use your hands or a spoon until every piece is coated. Cover the bowl.",
+     "look_for": "Every piece coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:pepper-bell}} into 3 cm chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut off the top, pull out the seeds and white ribs, then cut into squares.",
+     "look_for": "Even squares, so they cook at the same rate."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the pepper onto 4 skewers. About 3 minutes.",
+     "about_min": 3,
+     "how": "Push the pieces on snugly with a bare handle at one end. They go on their own skewers because they need longer than the beef.",
+     "look_for": "Pieces touching but not squashed."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the beef onto the other 8 skewers. About 5 minutes.",
+     "about_min": 5,
+     "how": "Leave a small gap between pieces so the heat gets round them, and a bare handle at one end.",
+     "look_for": "Pieces snug but not squashed together. Packed tight, they steam instead of browning."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Chop the tender stalks too; they carry flavour. Rock the knife over the pile until fine.",
+     "look_for": "Fine green flecks, not long leaves. Bruised, black parsley means the knife is blunt."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the vegetable skewers for 12 minutes, turning every 3 minutes, until soft and charred.",
+     "duration_min": 12,
+     "how": "Put them on first: they take longer than the beef.",
+     "look_for": "Pepper soft and blistered, blackened at the edges. Still crisp? 3 minutes more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "After 6 minutes, add the beef skewers. Grill for 6 minutes, turning every 2 minutes.",
+     "duration_min": 6,
+     "how": "Lay them beside the vegetables and turn with tongs.",
+     "look_for": "Browned and charred at the edges, firm with a little give, pink in the middle. Like it more done? 2 minutes more.",
+     "note": "Steak is safe pink inside. Much past 10 minutes it turns tough and grey.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Rest the skewers on a warm plate for 3 minutes.",
+     "duration_min": 3,
+     "how": "Cover loosely with foil. The juices settle back into the meat instead of running out on the plate.",
+     "look_for": "Juices pooling a little on the plate, the meat still steaming.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir the parsley and {{ing:dried-oregano}} into the kept sauce. About 1 minute.",
+     "about_min": 1,
+     "how": "Taste it and add a pinch more salt if it needs it.",
+     "look_for": "A loose, bright green sauce, sharp from the vinegar."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the green sauce over the hot skewers. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Charred skewers glistening with green sauce."
     }
    ]
   },
@@ -6490,13 +7592,28 @@
    "dietary_tags": [
     "dairy_free"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 21,
+   "wait_minutes": 30,
+   "equipment": [
+    "12 wooden or metal skewers (8 for the beef, 4 for the vegetables)",
+    "a separate board and sharp knife for raw meat",
+    "a mixing bowl",
+    "a juicer or fork",
+    "a small pan and a whisk",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a warm plate and foil"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. The vegetables go on their own skewers because they take longer than the beef. Peanuts: tell anyone eating, and keep well away from anyone with an allergy.",
    "course": "main",
    "ingredients": [
     {
      "ref": "beef-sirloin",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, cut into 3 cm chunks"
     },
     {
      "ref": "soy-sauce",
@@ -6516,7 +7633,8 @@
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "peanut-butter",
@@ -6526,34 +7644,126 @@
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken, half used"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:beef-sirloin}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 12 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:soy-sauce}}, {{ing:curry-powder}} and {{ing:sugar-soft-brown}}. Coat the steak. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:beef-sirloin}} and cut into 3 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw meat. Cut off the thick strip of fat, then slice across the grain into chunks. Wash your hands, knife and board afterwards.",
+     "look_for": "Even chunks about the size of a walnut, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:red-onion}} into chunks. Thread onto skewers with the steak."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:soy-sauce}}, {{ing:curry-powder}} and {{ing:sugar-soft-brown}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir until the sugar has mostly dissolved.",
+     "look_for": "A dark, smooth mix with no lumps of sugar."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Turn the beef in the marinade. Leave in the fridge for 20 minutes.",
+     "duration_min": 20,
+     "how": "Use your hands or a spoon until every piece is coated. Cover the bowl.",
+     "look_for": "Every piece coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
     },
     {
-     "instruction": "Grill 6 minutes, turning often, until browned but pink inside.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} into 3 cm chunks. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into wedges through the root, then separate them into layers of two or three.",
+     "look_for": "Even pieces, so they cook at the same rate."
     },
     {
-     "instruction": "Warm {{ing:peanut-butter}} with half of {{ing:coconut-milk-tinned}} and the juice of {{ing:lime}}. Serve for dipping."
+     "step_group": "Get ready",
+     "instruction": "Thread the onion onto 4 skewers. About 3 minutes.",
+     "about_min": 3,
+     "how": "Push the pieces on snugly with a bare handle at one end. They go on their own skewers because they need longer than the beef.",
+     "look_for": "Pieces touching but not squashed."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the beef onto the other 8 skewers. About 5 minutes.",
+     "about_min": 5,
+     "how": "Leave a small gap between pieces so the heat gets round them, and a bare handle at one end.",
+     "look_for": "Pieces snug but not squashed together. Packed tight, they steam instead of browning."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Shake and open {{ing:coconut-milk-tinned}}. Juice {{ing:lime}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Half the coconut milk goes in the sauce. Keep the rest in a covered tub in the fridge for a curry."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the vegetable skewers for 12 minutes, turning every 3 minutes, until soft and charred.",
+     "duration_min": 12,
+     "how": "Put them on first: they take longer than the beef.",
+     "look_for": "Onion soft, sweet and blackened at the edges. Still crunchy? 3 minutes more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "After 6 minutes, add the beef skewers. Grill for 6 minutes, turning every 2 minutes.",
+     "duration_min": 6,
+     "how": "Lay them beside the vegetables and turn with tongs. The sugar chars in spots: keep turning.",
+     "look_for": "Browned and charred at the edges, firm with a little give, pink in the middle. Like it more done? 2 minutes more.",
+     "note": "Steak is safe pink inside. Much past 10 minutes it turns tough and grey.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Rest the skewers on a warm plate for 3 minutes.",
+     "duration_min": 3,
+     "how": "Cover loosely with foil. The juices settle back into the meat instead of running out on the plate.",
+     "look_for": "Juices pooling a little on the plate, the meat still steaming.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a low heat, warm {{ing:peanut-butter}} with half the coconut milk for 3 minutes.",
+     "duration_min": 3,
+     "how": "Use the small pan. Whisk all the time: peanut butter catches on the bottom of the pan.",
+     "look_for": "Smooth, glossy and pourable, gently steaming. Too thick? A splash more coconut milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Off the heat, stir in the lime juice. About 1 minute.",
+     "about_min": 1,
+     "how": "Taste it: add a splash of soy if it needs salt.",
+     "look_for": "Creamy and tangy, thick enough to coat a skewer.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the skewers with the warm sauce for dipping. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Golden, charred skewers and a bowl of smooth peanut sauce."
     }
    ]
   },
@@ -6568,13 +7778,28 @@
     "gluten_free",
     "dairy_free"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 30,
+   "cook_minutes": 21,
+   "wait_minutes": 30,
+   "equipment": [
+    "12 wooden or metal skewers (8 for the beef, 4 for the vegetables)",
+    "a separate board and sharp knife for raw meat",
+    "a mixing bowl",
+    "a large knife and a second board for the pineapple",
+    "a juicer or fork",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a warm plate and foil"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. The vegetables go on their own skewers because they take longer than the beef. Any pineapple left over keeps in a tub in the fridge for 3 days.",
    "course": "main",
    "ingredients": [
     {
      "ref": "beef-sirloin",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, cut into 3 cm chunks"
     },
     {
      "ref": "jerk-paste",
@@ -6584,7 +7809,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "olive-oil",
@@ -6594,39 +7820,124 @@
     {
      "ref": "pineapple",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored and cut into 3 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:beef-sirloin}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 12 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:jerk-paste}}, {{ing:lime}} and {{ing:olive-oil}}. Coat the steak. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:beef-sirloin}} and cut into 3 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw meat. Cut off the thick strip of fat, then slice across the grain into chunks. Wash your hands, knife and board afterwards.",
+     "look_for": "Even chunks about the size of a walnut, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:pineapple}} and {{ing:red-onion}} into chunks. Thread onto skewers with the steak."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it on the board first so it gives more juice. Catch any pips."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:jerk-paste}}, {{ing:olive-oil}} and the lime juice. About 1 minute.",
+     "about_min": 1,
+     "how": "Jerk paste can be very hot. Wash your hands after touching it.",
+     "look_for": "A loose, dark paste, evenly mixed."
     },
     {
-     "instruction": "Grill 6 minutes, turning often, until browned but pink inside.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Turn the beef in the marinade. Leave in the fridge for 20 minutes.",
+     "duration_min": 20,
+     "how": "Use your hands or a spoon until every piece is coated. Cover the bowl.",
+     "look_for": "Every piece coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Peel, core and cut {{ing:pineapple}} into 3 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Cut off the top and base, stand it up and slice the skin off downwards. Quarter it lengthways and cut out the hard core.",
+     "look_for": "Juicy yellow chunks with no brown eyes or woody core left on."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:red-onion}} into 3 cm chunks. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut it into wedges through the root, then separate them into layers of two or three.",
+     "look_for": "Pieces about the size of the pineapple."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the pineapple and onion onto 4 skewers. About 3 minutes.",
+     "about_min": 3,
+     "how": "Push the pieces on snugly with a bare handle at one end. They go on their own skewers because they need longer than the beef.",
+     "look_for": "Pieces touching but not squashed."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the beef onto the other 8 skewers. About 5 minutes.",
+     "about_min": 5,
+     "how": "Leave a small gap between pieces so the heat gets round them, and a bare handle at one end.",
+     "look_for": "Pieces snug but not squashed together. Packed tight, they steam instead of browning."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the vegetable skewers for 12 minutes, turning every 3 minutes, until soft and charred.",
+     "duration_min": 12,
+     "how": "Put them on first: they take longer than the beef.",
+     "look_for": "Pineapple golden and sticky at the edges, the onion soft and sweet. Still hard? 3 minutes more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "After 6 minutes, add the beef skewers. Grill for 6 minutes, turning every 2 minutes.",
+     "duration_min": 6,
+     "how": "Lay them beside the vegetables and turn with tongs. The pineapple browns and sweetens; that is what you want.",
+     "look_for": "Browned and charred at the edges, firm with a little give, pink in the middle. Like it more done? 2 minutes more.",
+     "note": "Steak is safe pink inside. Much past 10 minutes it turns tough and grey.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Rest the skewers on a warm plate for 3 minutes.",
+     "duration_min": 3,
+     "how": "Cover loosely with foil. The juices settle back into the meat instead of running out on the plate.",
+     "look_for": "Juices pooling a little on the plate, the meat still steaming.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter {{ing:fresh-coriander}} over the hot skewers. About 1 minute.",
+     "about_min": 1,
+     "how": "Pick the leaves off the stalks and scatter them whole.",
+     "look_for": "Dark, charred skewers and golden pineapple, flecked with green."
     }
    ]
   },
@@ -6641,18 +7952,33 @@
     "gluten_free",
     "dairy_free"
    ],
-   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn.",
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 21,
+   "wait_minutes": 30,
+   "equipment": [
+    "12 wooden or metal skewers (8 for the beef, 4 for the vegetables)",
+    "a separate board and sharp knife for raw meat",
+    "a mixing bowl",
+    "a juicer or fork",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a warm plate and foil"
+   ],
+   "method_note": "Soak wooden skewers in water 30 minutes first so they do not burn. The vegetables go on their own skewers because they take longer than the beef.",
    "course": "main",
    "ingredients": [
     {
      "ref": "beef-sirloin",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, cut into 3 cm chunks"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "smoked-paprika",
@@ -6662,7 +7988,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "olive-oil",
@@ -6672,34 +7999,117 @@
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm squares"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:beef-sirloin}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Soak 12 wooden skewers in water for 30 minutes.",
+     "duration_min": 30,
+     "how": "Lay them in a roasting tin or tall glass and weigh them down with a mug so they stay under. Metal skewers need no soaking.",
+     "look_for": "Darker in colour all the way along. Dry skewers scorch and catch fire on a hot grill."
     },
     {
-     "instruction": "Mix {{ing:chilli-fresh}}, {{ing:smoked-paprika}}, {{ing:lemon}} and {{ing:olive-oil}}. Coat the steak. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:beef-sirloin}} and cut into 3 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw meat. Cut off the thick strip of fat, then slice across the grain into chunks. Wash your hands, knife and board afterwards.",
+     "look_for": "Even chunks about the size of a walnut, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:pepper-bell}} into chunks. Thread onto skewers with the steak."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:chilli-fresh}}. Juice {{ing:lemon}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrape out the chilli seeds if you want it milder. Wash your hands straight after: chilli stings eyes.",
+     "look_for": "Chilli in tiny pieces, so the heat spreads evenly."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix the chilli, lemon juice, {{ing:smoked-paprika}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a good pinch of salt.",
+     "look_for": "A loose, rusty-red marinade, smelling smoky."
     },
     {
-     "instruction": "Grill 6 minutes, turning often, until browned but pink inside.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Turn the beef in the marinade. Leave in the fridge for 20 minutes.",
+     "duration_min": 20,
+     "how": "Use your hands or a spoon until every piece is coated. Cover the bowl.",
+     "look_for": "Every piece coated all over, with no bare patches.",
+     "note": "It sits here while the skewers finish soaking."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:pepper-bell}} into 3 cm chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut off the top, pull out the seeds and white ribs, then cut into squares.",
+     "look_for": "Even squares, so they cook at the same rate."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the pepper onto 4 skewers. About 3 minutes.",
+     "about_min": 3,
+     "how": "Push the pieces on snugly with a bare handle at one end. They go on their own skewers because they need longer than the beef.",
+     "look_for": "Pieces touching but not squashed."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thread the beef onto the other 8 skewers. About 5 minutes.",
+     "about_min": 5,
+     "how": "Leave a small gap between pieces so the heat gets round them, and a bare handle at one end.",
+     "look_for": "Pieces snug but not squashed together. Packed tight, they steam instead of browning."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-parsley}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Small pieces of leaf, not a fine dust."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "A griddle pan needs no oil: the marinade has plenty. For the grill, line the pan with foil. For a barbecue, wait until the flames die down.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the vegetable skewers for 12 minutes, turning every 3 minutes, until soft and charred.",
+     "duration_min": 12,
+     "how": "Put them on first: they take longer than the beef.",
+     "look_for": "Pepper soft and blistered, blackened at the edges. Still crisp? 3 minutes more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "After 6 minutes, add the beef skewers. Grill for 6 minutes, turning every 2 minutes.",
+     "duration_min": 6,
+     "how": "Lay them beside the vegetables and turn with tongs.",
+     "look_for": "Browned and charred at the edges, firm with a little give, pink in the middle. Like it more done? 2 minutes more.",
+     "note": "Steak is safe pink inside. Much past 10 minutes it turns tough and grey.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Rest the skewers on a warm plate for 3 minutes.",
+     "duration_min": 3,
+     "how": "Cover loosely with foil. The juices settle back into the meat instead of running out on the plate.",
+     "look_for": "Juices pooling a little on the plate, the meat still steaming.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the parsley over the hot skewers. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Red, charred skewers flecked with green."
     }
    ]
   },
@@ -6714,22 +8124,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "a wide fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "mackerel-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin scored 3 times"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "olive-oil",
@@ -6739,21 +8162,60 @@
    ],
    "steps": [
     {
-     "instruction": "Brush {{ing:mackerel-fillet}} with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, a fish slice, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "A wide fish slice gets right under the fillet so it does not break when you turn it."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:mackerel-fillet}} dry. Score the skin 3 times. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use the tip of a sharp knife to make 3 shallow cuts across the skin, not into the flesh. It stops the fillets curling up in the heat.",
+     "look_for": "Dry skin with neat shallow cuts. Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Grill skin side towards the heat 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. Roughly chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Small pieces of parsley leaf, not a fine dust."
     },
     {
-     "instruction": "Turn. Grill 1 minutes more, until cooked as you like it.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Brush the mackerel all over with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Season both sides with salt and pepper.",
+     "look_for": "A thin shine of oil all over, skin included."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}. Scatter {{ing:fresh-parsley}}."
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so the skin does not stick. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a high heat, grill the mackerel skin side to the heat for 3 minutes.",
+     "duration_min": 3,
+     "how": "Lay them skin side down on the griddle or barbecue, or skin side up under the grill. Leave them alone so the skin crisps and lets go.",
+     "look_for": "The flesh turns opaque from the skin side up, about two-thirds of the way. The skin is crisp and lifts cleanly. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the mackerel. Grill for 1 minute more, until it flakes.",
+     "duration_min": 1,
+     "how": "Slide the fish slice right under each fillet and turn it in one movement.",
+     "look_for": "Opaque all the way through and flakes when pressed with a fork. Still glassy in the middle? 1 minute more. Dry and falling apart means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over the mackerel. Scatter over the parsley. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze a wedge over each fillet and put the rest on the plate.",
+     "look_for": "Crisp, golden skin glistening with lemon, flecked with green."
     }
    ]
   },
@@ -6768,12 +8230,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a small bowl",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "a wide fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "mackerel-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin scored 3 times"
     },
     {
      "ref": "harissa-paste",
@@ -6788,26 +8262,72 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:harissa-paste}} and {{ing:olive-oil}}. Brush over {{ing:mackerel-fillet}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, a fish slice, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "A wide fish slice gets right under the fillet so it does not break when you turn it."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:mackerel-fillet}} dry. Score the skin 3 times. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use the tip of a sharp knife to make 3 shallow cuts across the skin, not into the flesh. It stops the fillets curling up in the heat.",
+     "look_for": "Dry skin with neat shallow cuts. Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Grill skin side towards the heat 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, mix {{ing:harissa-paste}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Harissa varies in heat, so taste a dot first.",
+     "look_for": "A loose red paste, evenly mixed."
     },
     {
-     "instruction": "Turn. Grill 1 minutes more, until cooked as you like it.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Brush the paste over the mackerel, both sides. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a pinch of salt. Brush thinly on the skin and thicker on the flesh.",
+     "look_for": "Every fillet coated red, with no bare patches."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so the skin does not stick. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the mackerel skin side to the heat for 3 minutes.",
+     "duration_min": 3,
+     "how": "Lay them skin side down on the griddle or barbecue, or skin side up under the grill. Harissa catches fast, so turn the heat down if it blackens.",
+     "look_for": "The flesh turns opaque from the skin side up, about two-thirds of the way. The skin is crisp and lifts cleanly. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the mackerel. Grill for 1 minute more, until it flakes.",
+     "duration_min": 1,
+     "how": "Slide the fish slice right under each fillet and turn it in one movement.",
+     "look_for": "Opaque all the way through and flakes when pressed with a fork. Still glassy in the middle? 1 minute more. Dry and falling apart means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon wedges over the mackerel. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze a wedge over each fillet and put the rest on the plate.",
+     "look_for": "Charred red fillets glistening with lemon."
     }
    ]
   },
@@ -6822,22 +8342,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "a wide fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "mackerel-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin scored 3 times"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -6847,26 +8380,79 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Brush {{ing:mackerel-fillet}} with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, a fish slice, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "A wide fish slice gets right under the fillet so it does not break when you turn it."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:mackerel-fillet}} dry. Score the skin 3 times. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use the tip of a sharp knife to make 3 shallow cuts across the skin, not into the flesh. It stops the fillets curling up in the heat.",
+     "look_for": "Dry skin with neat shallow cuts. Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Grill skin side towards the heat 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:chilli-fresh}}. Roughly chop {{ing:fresh-coriander}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrape out the chilli seeds if you want it milder. Wash your hands straight after: chilli stings eyes.",
+     "look_for": "Chilli in tiny pieces and coriander in small leafy bits."
     },
     {
-     "instruction": "Turn. Grill 1 minutes more, until cooked as you like it.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll them on the board first so they give more juice."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Scatter chopped {{ing:chilli-fresh}} and {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Brush the mackerel all over with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Season both sides with salt.",
+     "look_for": "A thin shine of oil all over, skin included."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so the skin does not stick. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a high heat, grill the mackerel skin side to the heat for 3 minutes.",
+     "duration_min": 3,
+     "how": "Lay them skin side down on the griddle or barbecue, or skin side up under the grill. Leave them alone so the skin crisps and lets go.",
+     "look_for": "The flesh turns opaque from the skin side up, about two-thirds of the way. The skin is crisp and lifts cleanly. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the mackerel. Grill for 1 minute more, until it flakes.",
+     "duration_min": 1,
+     "how": "Slide the fish slice right under each fillet and turn it in one movement.",
+     "look_for": "Opaque all the way through and flakes when pressed with a fork. Still glassy in the middle? 1 minute more. Dry and falling apart means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime halves over the mackerel. About 1 minute.",
+     "about_min": 1,
+     "how": "Catch the pips with your other hand.",
+     "look_for": "Fillets glistening with juice, smelling sharp and fresh."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the chilli and coriander over the top. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Golden fillets flecked with red and green."
     }
    ]
   },
@@ -6880,12 +8466,24 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a small bowl",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "a wide fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "mackerel-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin scored 3 times"
     },
     {
      "ref": "miso-paste",
@@ -6905,26 +8503,73 @@
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:miso-paste}}, {{ing:honey}} and {{ing:olive-oil}}. Brush over {{ing:mackerel-fillet}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, a fish slice, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "A wide fish slice gets right under the fillet so it does not break when you turn it."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:mackerel-fillet}} dry. Score the skin 3 times. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use the tip of a sharp knife to make 3 shallow cuts across the skin, not into the flesh. It stops the fillets curling up in the heat.",
+     "look_for": "Dry skin with neat shallow cuts. Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Grill skin side towards the heat 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, mix {{ing:miso-paste}}, {{ing:honey}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Mash the miso against the side of the bowl until no lumps are left.",
+     "look_for": "A smooth, thick, toffee-coloured glaze."
     },
     {
-     "instruction": "Turn. Grill 1 minutes more, until cooked as you like it.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Brush the glaze over the flesh side of the mackerel. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep it off the skin: the skin needs to stay dry to crisp.",
+     "look_for": "An even coat on the flesh, no bare patches."
     },
     {
-     "instruction": "Scatter with sliced {{ing:spring-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut off the root and any tired green tops first.",
+     "look_for": "Thin green and white rings."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so the skin does not stick. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the mackerel skin side to the heat for 3 minutes.",
+     "duration_min": 3,
+     "how": "Lay them skin side down on the griddle or barbecue, or skin side up under the grill. Miso and honey burn fast, so turn the heat down if it blackens.",
+     "look_for": "The flesh turns opaque from the skin side up, about two-thirds of the way. The skin is crisp and lifts cleanly. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the mackerel. Grill for 1 minute more, until it flakes.",
+     "duration_min": 1,
+     "how": "Slide the fish slice right under each fillet and turn it in one movement.",
+     "look_for": "Opaque all the way through and flakes when pressed with a fork. Still glassy in the middle? 1 minute more. Dry and falling apart means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the spring onion over the mackerel. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Glossy, dark-edged fillets with bright green rings on top."
     }
    ]
   },
@@ -6939,22 +8584,36 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 13,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "tweezers if you have them",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "a wide fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "salmon-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, pin bones removed"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "olive-oil",
@@ -6964,21 +8623,60 @@
    ],
    "steps": [
     {
-     "instruction": "Brush {{ing:salmon-fillet}} with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, a fish slice, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "A wide fish slice gets right under the fillet so it does not break when you turn it."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:salmon-fillet}} dry. Pull out any small bones. About 3 minutes.",
+     "about_min": 3,
+     "how": "Run a finger along the flesh: any pin bones feel like little bristles. Pull them out with tweezers or your fingers, towards the head end.",
+     "look_for": "Dry skin and smooth flesh with no bones. Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Grill skin side towards the heat 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. Roughly chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Small pieces of parsley leaf, not a fine dust."
     },
     {
-     "instruction": "Turn. Grill 3 minutes more, until cooked as you like it.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Brush the salmon all over with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Season both sides with salt and pepper.",
+     "look_for": "A thin shine of oil all over, skin included."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}. Scatter {{ing:fresh-parsley}}."
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so the skin does not stick. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a high heat, grill the salmon skin side to the heat for 4 minutes.",
+     "duration_min": 4,
+     "how": "Lay them skin side down on the griddle or barbecue, or skin side up under the grill. Leave them alone so the skin crisps and lets go.",
+     "look_for": "The flesh turns opaque from the skin side up, about two-thirds of the way. The skin is crisp and lifts cleanly. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the salmon. Grill for 3 minutes more, until it flakes.",
+     "duration_min": 3,
+     "how": "Slide the fish slice right under each fillet and turn it in one movement.",
+     "look_for": "Opaque all the way through and flakes when pressed with a fork. Still glassy in the middle? 1 minute more. Dry and falling apart means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over the salmon. Scatter over the parsley. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze a wedge over each fillet and put the rest on the plate.",
+     "look_for": "Crisp, golden skin glistening with lemon, flecked with green."
     }
    ]
   },
@@ -6993,12 +8691,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 13,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "tweezers if you have them",
+    "a small bowl",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "a wide fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "salmon-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, pin bones removed"
     },
     {
      "ref": "harissa-paste",
@@ -7013,26 +8724,72 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:harissa-paste}} and {{ing:olive-oil}}. Brush over {{ing:salmon-fillet}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, a fish slice, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "A wide fish slice gets right under the fillet so it does not break when you turn it."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:salmon-fillet}} dry. Pull out any small bones. About 3 minutes.",
+     "about_min": 3,
+     "how": "Run a finger along the flesh: any pin bones feel like little bristles. Pull them out with tweezers or your fingers, towards the head end.",
+     "look_for": "Dry skin and smooth flesh with no bones. Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Grill skin side towards the heat 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, mix {{ing:harissa-paste}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Harissa varies in heat, so taste a dot first.",
+     "look_for": "A loose red paste, evenly mixed."
     },
     {
-     "instruction": "Turn. Grill 3 minutes more, until cooked as you like it.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Brush the paste over the salmon, both sides. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a pinch of salt. Brush thinly on the skin and thicker on the flesh.",
+     "look_for": "Every fillet coated red, with no bare patches."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so the skin does not stick. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the salmon skin side to the heat for 4 minutes.",
+     "duration_min": 4,
+     "how": "Lay them skin side down on the griddle or barbecue, or skin side up under the grill. Harissa catches fast, so turn the heat down if it blackens.",
+     "look_for": "The flesh turns opaque from the skin side up, about two-thirds of the way. The skin is crisp and lifts cleanly. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the salmon. Grill for 3 minutes more, until it flakes.",
+     "duration_min": 3,
+     "how": "Slide the fish slice right under each fillet and turn it in one movement.",
+     "look_for": "Opaque all the way through and flakes when pressed with a fork. Still glassy in the middle? 1 minute more. Dry and falling apart means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon wedges over the salmon. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze a wedge over each fillet and put the rest on the plate.",
+     "look_for": "Charred red fillets glistening with lemon."
     }
    ]
   },
@@ -7047,22 +8804,36 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 13,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "tweezers if you have them",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "a wide fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "salmon-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, pin bones removed"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -7072,26 +8843,79 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Brush {{ing:salmon-fillet}} with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, a fish slice, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "A wide fish slice gets right under the fillet so it does not break when you turn it."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:salmon-fillet}} dry. Pull out any small bones. About 3 minutes.",
+     "about_min": 3,
+     "how": "Run a finger along the flesh: any pin bones feel like little bristles. Pull them out with tweezers or your fingers, towards the head end.",
+     "look_for": "Dry skin and smooth flesh with no bones. Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Grill skin side towards the heat 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:chilli-fresh}}. Roughly chop {{ing:fresh-coriander}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrape out the chilli seeds if you want it milder. Wash your hands straight after: chilli stings eyes.",
+     "look_for": "Chilli in tiny pieces and coriander in small leafy bits."
     },
     {
-     "instruction": "Turn. Grill 3 minutes more, until cooked as you like it.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll them on the board first so they give more juice."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Scatter chopped {{ing:chilli-fresh}} and {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Brush the salmon all over with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Season both sides with salt.",
+     "look_for": "A thin shine of oil all over, skin included."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so the skin does not stick. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a high heat, grill the salmon skin side to the heat for 4 minutes.",
+     "duration_min": 4,
+     "how": "Lay them skin side down on the griddle or barbecue, or skin side up under the grill. Leave them alone so the skin crisps and lets go.",
+     "look_for": "The flesh turns opaque from the skin side up, about two-thirds of the way. The skin is crisp and lifts cleanly. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the salmon. Grill for 3 minutes more, until it flakes.",
+     "duration_min": 3,
+     "how": "Slide the fish slice right under each fillet and turn it in one movement.",
+     "look_for": "Opaque all the way through and flakes when pressed with a fork. Still glassy in the middle? 1 minute more. Dry and falling apart means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime halves over the salmon. About 1 minute.",
+     "about_min": 1,
+     "how": "Catch the pips with your other hand.",
+     "look_for": "Fillets glistening with juice, smelling sharp and fresh."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the chilli and coriander over the top. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Golden fillets flecked with red and green."
     }
    ]
   },
@@ -7105,12 +8929,25 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 13,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "tweezers if you have them",
+    "a small bowl",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "a wide fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "salmon-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, pin bones removed"
     },
     {
      "ref": "miso-paste",
@@ -7130,26 +8967,73 @@
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:miso-paste}}, {{ing:honey}} and {{ing:olive-oil}}. Brush over {{ing:salmon-fillet}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, a fish slice, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "A wide fish slice gets right under the fillet so it does not break when you turn it."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:salmon-fillet}} dry. Pull out any small bones. About 3 minutes.",
+     "about_min": 3,
+     "how": "Run a finger along the flesh: any pin bones feel like little bristles. Pull them out with tweezers or your fingers, towards the head end.",
+     "look_for": "Dry skin and smooth flesh with no bones. Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Grill skin side towards the heat 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, mix {{ing:miso-paste}}, {{ing:honey}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Mash the miso against the side of the bowl until no lumps are left.",
+     "look_for": "A smooth, thick, toffee-coloured glaze."
     },
     {
-     "instruction": "Turn. Grill 3 minutes more, until cooked as you like it.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Brush the glaze over the flesh side of the salmon. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep it off the skin: the skin needs to stay dry to crisp.",
+     "look_for": "An even coat on the flesh, no bare patches."
     },
     {
-     "instruction": "Scatter with sliced {{ing:spring-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut off the root and any tired green tops first.",
+     "look_for": "Thin green and white rings."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so the skin does not stick. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the salmon skin side to the heat for 4 minutes.",
+     "duration_min": 4,
+     "how": "Lay them skin side down on the griddle or barbecue, or skin side up under the grill. Miso and honey burn fast, so turn the heat down if it blackens.",
+     "look_for": "The flesh turns opaque from the skin side up, about two-thirds of the way. The skin is crisp and lifts cleanly. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the salmon. Grill for 3 minutes more, until it flakes.",
+     "duration_min": 3,
+     "how": "Slide the fish slice right under each fillet and turn it in one movement.",
+     "look_for": "Opaque all the way through and flakes when pressed with a fork. Still glassy in the middle? 1 minute more. Dry and falling apart means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the spring onion over the salmon. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Glossy, dark-edged fillets with bright green rings on top."
     }
    ]
   },
@@ -7164,22 +9048,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 11,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "a wide fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bass-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin scored 3 times"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "olive-oil",
@@ -7189,21 +9086,60 @@
    ],
    "steps": [
     {
-     "instruction": "Brush {{ing:sea-bass-fillet}} with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, a fish slice, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "A wide fish slice gets right under the fillet so it does not break when you turn it."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bass-fillet}} dry. Score the skin 3 times. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use the tip of a sharp knife to make 3 shallow cuts across the skin, not into the flesh. It stops the fillets curling up in the heat.",
+     "look_for": "Dry skin with neat shallow cuts. Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Grill skin side towards the heat 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. Roughly chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Small pieces of parsley leaf, not a fine dust."
     },
     {
-     "instruction": "Turn. Grill 2 minutes more, until cooked as you like it.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Brush the sea bass all over with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Season both sides with salt and pepper.",
+     "look_for": "A thin shine of oil all over, skin included."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}. Scatter {{ing:fresh-parsley}}."
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so the skin does not stick. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a high heat, grill the sea bass skin side to the heat for 3 minutes.",
+     "duration_min": 3,
+     "how": "Lay them skin side down on the griddle or barbecue, or skin side up under the grill. Leave them alone so the skin crisps and lets go.",
+     "look_for": "The flesh turns opaque from the skin side up, about two-thirds of the way. The skin is crisp and lifts cleanly. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the sea bass. Grill for 2 minutes more, until it flakes.",
+     "duration_min": 2,
+     "how": "Slide the fish slice right under each fillet and turn it in one movement.",
+     "look_for": "Opaque all the way through and flakes when pressed with a fork. Still glassy in the middle? 1 minute more. Dry and falling apart means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over the sea bass. Scatter over the parsley. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze a wedge over each fillet and put the rest on the plate.",
+     "look_for": "Crisp, golden skin glistening with lemon, flecked with green."
     }
    ]
   },
@@ -7218,12 +9154,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 11,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a small bowl",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "a wide fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bass-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin scored 3 times"
     },
     {
      "ref": "harissa-paste",
@@ -7238,26 +9186,72 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:harissa-paste}} and {{ing:olive-oil}}. Brush over {{ing:sea-bass-fillet}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, a fish slice, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "A wide fish slice gets right under the fillet so it does not break when you turn it."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bass-fillet}} dry. Score the skin 3 times. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use the tip of a sharp knife to make 3 shallow cuts across the skin, not into the flesh. It stops the fillets curling up in the heat.",
+     "look_for": "Dry skin with neat shallow cuts. Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Grill skin side towards the heat 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, mix {{ing:harissa-paste}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Harissa varies in heat, so taste a dot first.",
+     "look_for": "A loose red paste, evenly mixed."
     },
     {
-     "instruction": "Turn. Grill 2 minutes more, until cooked as you like it.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Brush the paste over the sea bass, both sides. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a pinch of salt. Brush thinly on the skin and thicker on the flesh.",
+     "look_for": "Every fillet coated red, with no bare patches."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so the skin does not stick. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the sea bass skin side to the heat for 3 minutes.",
+     "duration_min": 3,
+     "how": "Lay them skin side down on the griddle or barbecue, or skin side up under the grill. Harissa catches fast, so turn the heat down if it blackens.",
+     "look_for": "The flesh turns opaque from the skin side up, about two-thirds of the way. The skin is crisp and lifts cleanly. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the sea bass. Grill for 2 minutes more, until it flakes.",
+     "duration_min": 2,
+     "how": "Slide the fish slice right under each fillet and turn it in one movement.",
+     "look_for": "Opaque all the way through and flakes when pressed with a fork. Still glassy in the middle? 1 minute more. Dry and falling apart means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon wedges over the sea bass. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze a wedge over each fillet and put the rest on the plate.",
+     "look_for": "Charred red fillets glistening with lemon."
     }
    ]
   },
