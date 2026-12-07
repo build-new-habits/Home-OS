@@ -6856,6 +6856,301 @@
    ]
   },
   {
+   "slug": "part-hob-noodle-beef-pho-broth",
+   "name": "Broth (from Beef pho)",
+   "part": "Broth",
+   "part_of": {
+    "slug": "hob-noodle-beef-pho",
+    "name": "Beef pho"
+   },
+   "cuisine": "Vietnamese",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "dairy_free"
+   ],
+   "prep_minutes": 2,
+   "cook_minutes": 18,
+   "method_note": "Part of Beef pho, on its own.",
+   "ingredients": [
+    {
+     "ref": "stock-cube",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "crumbled"
+    },
+    {
+     "ref": "star-anise",
+     "quantity": 2,
+     "unit": "item"
+    },
+    {
+     "ref": "cinnamon-stick",
+     "quantity": 1,
+     "unit": "item"
+    },
+    {
+     "ref": "ginger-fresh",
+     "quantity": 15,
+     "unit": "ml",
+     "prep": "peeled and thinly sliced"
+    },
+    {
+     "ref": "fish-sauce",
+     "quantity": 30,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Put the hot water, {{ing:stock-cube}}, ginger, {{ing:star-anise}}, {{ing:cinnamon-stick}} and {{ing:fish-sauce}} in the pan. Boil on high, about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Bubbling all over, no lumps of stock cube left.",
+     "how": "Crumble the cubes in and stir until they dissolve."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Turn to low. Simmer for 15 minutes, until fragrant.",
+     "duration_min": 15,
+     "look_for": "Smells of aniseed and warm spice, the broth a shade darker.",
+     "technique": "simmer"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a kettle",
+    "a measuring jug",
+    "a sharp knife and two chopping boards (one for raw meat)",
+    "a large pan",
+    "a slotted spoon",
+    "a heatproof bowl",
+    "a colander",
+    "a ladle",
+    "4 deep heatproof bowls"
+   ]
+  },
+  {
+   "slug": "part-hob-noodle-chicken-ramen-broth",
+   "name": "Broth (from Chicken ramen)",
+   "part": "Broth",
+   "part_of": {
+    "slug": "hob-noodle-chicken-ramen",
+    "name": "Chicken ramen"
+   },
+   "cuisine": "Japanese",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "dairy_free"
+   ],
+   "prep_minutes": 8,
+   "cook_minutes": 25,
+   "method_note": "Part of Chicken ramen, on its own.",
+   "ingredients": [
+    {
+     "ref": "stock-chicken",
+     "quantity": 1500,
+     "unit": "ml"
+    },
+    {
+     "ref": "soy-sauce",
+     "quantity": 45,
+     "unit": "ml"
+    },
+    {
+     "ref": "ginger-fresh",
+     "quantity": 15,
+     "unit": "ml",
+     "prep": "peeled and finely grated"
+    },
+    {
+     "ref": "garlic-clove",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "thinly sliced"
+    },
+    {
+     "ref": "chicken-breast-skinless",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "thinly sliced (5 mm)"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. Thinly slice {{ing:garlic-clove}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Scrape the skin off the ginger with the edge of a teaspoon."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "On the raw-meat board, slice {{ing:chicken-breast-skinless}} across the grain, 5 mm thick. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Thin, even strips, so they cook through in the broth in 5 minutes.",
+     "note": "Use the raw-meat board. Wash the board, knife and your hands afterwards."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Put the ginger, garlic, {{ing:stock-chicken}} and {{ing:soy-sauce}} in the large pan. Bring to the boil on high, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Bubbling all over the surface."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Turn to low. Simmer the broth for 15 minutes, until fragrant.",
+     "duration_min": 15,
+     "look_for": "Small bubbles and a strong ginger and garlic smell. A hard boil makes it cloudy and too salty as it reduces.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Add the chicken to the broth. Simmer on a medium heat for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Cut the thickest strip: white all through, no pink, 75C. Give it another minute if not.",
+     "how": "Stir to separate the strips as they go in.",
+     "technique": "check-chicken"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and two chopping boards (one for raw chicken)",
+    "a fine grater",
+    "a large pan (at least 3 litres)",
+    "a small pan",
+    "a slotted spoon",
+    "a bowl of cold water",
+    "a kettle",
+    "a medium pan",
+    "a colander",
+    "a ladle",
+    "4 deep bowls"
+   ]
+  },
+  {
+   "slug": "part-hob-noodle-coconut-noodle-broth",
+   "name": "Broth (from Coconut chicken noodle soup)",
+   "part": "Broth",
+   "part_of": {
+    "slug": "hob-noodle-coconut-noodle",
+    "name": "Coconut chicken noodle soup"
+   },
+   "cuisine": "Thai",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 9,
+   "cook_minutes": 22,
+   "method_note": "Part of Coconut chicken noodle soup, on its own.",
+   "ingredients": [
+    {
+     "ref": "thai-green-curry-paste",
+     "quantity": 30,
+     "unit": "ml"
+    },
+    {
+     "ref": "coconut-milk-tinned",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "not shaken"
+    },
+    {
+     "ref": "stock-chicken",
+     "quantity": 800,
+     "unit": "ml",
+     "prep": "made up"
+    },
+    {
+     "ref": "chicken-breast-skinless",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "thinly sliced (5 mm)"
+    },
+    {
+     "ref": "green-beans",
+     "quantity": 100,
+     "unit": "g",
+     "prep": "trimmed and halved"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:coconut-milk-tinned}} without shaking it. Make up {{ing:stock-chicken}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "The thick cream sits on top of an unshaken tin. You need 3 tbsp of it to fry the paste."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "On the raw-meat board, slice {{ing:chicken-breast-skinless}} across the grain, 5 mm thick. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Thin, even strips, so they cook through in 6 minutes.",
+     "note": "Use the raw-meat board. Wash the board, knife and your hands afterwards."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:green-beans}}. Cut them in half. About 3 minutes.",
+     "about_min": 3,
+     "technique": "trim-beans"
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "On a medium heat, fry {{ing:thai-green-curry-paste}} in 3 tbsp of the thick coconut cream for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Fragrant, the cream splitting a little and turning oily green. That is what you want.",
+     "how": "Stir all the time so it does not catch.",
+     "note": "There is no oil in this recipe; the coconut cream does the frying."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Stir in the rest of the coconut milk and the stock. Bring to the boil on high, about 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Bubbling all over, smooth and pale green."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Turn to low. Simmer for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Gentle bubbles. A hard boil can make the coconut split and look grainy.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Add the chicken and beans. Simmer on a medium heat for 6 minutes.",
+     "duration_min": 6,
+     "look_for": "Beans bright green and tender with a little bite. Cut the thickest chicken strip: white all through, 75C.",
+     "how": "Stir to separate the strips as they go in.",
+     "technique": "check-chicken",
+     "note": "The beans get 6 minutes, not 2: any less and they are still raw."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and two chopping boards (one for raw chicken)",
+    "a tin opener",
+    "a measuring jug",
+    "a large pan",
+    "a wooden spoon",
+    "a kettle",
+    "a heatproof bowl",
+    "a colander",
+    "a ladle",
+    "4 deep bowls"
+   ]
+  },
+  {
    "slug": "part-chicken-noodle-pho-style-broth",
    "name": "Broth (from Ginger chicken noodle soup, pho style)",
    "part": "Broth",
@@ -6978,6 +7273,89 @@
     "a sharp knife and chopping board",
     "4 deep bowls",
     "a meat thermometer (optional)"
+   ]
+  },
+  {
+   "slug": "part-hob-noodle-prawn-laksa-broth",
+   "name": "Broth (from King prawn laksa)",
+   "part": "Broth",
+   "part_of": {
+    "slug": "hob-noodle-prawn-laksa",
+    "name": "King prawn laksa"
+   },
+   "cuisine": "Malaysian",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 2,
+   "cook_minutes": 16,
+   "method_note": "Part of King prawn laksa, on its own.",
+   "ingredients": [
+    {
+     "ref": "vegetable-oil",
+     "quantity": 15,
+     "unit": "ml"
+    },
+    {
+     "ref": "thai-red-curry-paste",
+     "quantity": 45,
+     "unit": "ml"
+    },
+    {
+     "ref": "coconut-milk-tinned",
+     "quantity": 1,
+     "unit": "item"
+    },
+    {
+     "ref": "stock-vegetable",
+     "quantity": 700,
+     "unit": "ml",
+     "prep": "made up"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:coconut-milk-tinned}}. Make up {{ing:stock-vegetable}} in the jug. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "On a medium heat, fry {{ing:thai-red-curry-paste}} in {{ing:vegetable-oil}} for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Darker, very fragrant, the oil turning red. If it sticks or smells scorched, add the coconut milk straight away.",
+     "how": "Stir all the time so it does not catch."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Stir in the coconut milk and stock. Bring to the boil on a high heat, about 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Bubbling, smooth and orange."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Turn to low. Simmer for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Gentle bubbles, slightly thickened, smelling of lemongrass and chilli. A hard boil can make the coconut split and look grainy.",
+     "technique": "simmer"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a tin opener",
+    "a measuring jug",
+    "a large pan",
+    "a wooden spoon",
+    "a kettle",
+    "a heatproof bowl",
+    "a colander",
+    "a ladle",
+    "4 deep bowls"
    ]
   },
   {
@@ -7104,6 +7482,97 @@
     "a large saucepan",
     "a measuring jug",
     "a ladle and a fork"
+   ]
+  },
+  {
+   "slug": "part-hob-noodle-miso-ramen-broth",
+   "name": "Broth (from Mushroom miso ramen)",
+   "part": "Broth",
+   "part_of": {
+    "slug": "hob-noodle-miso-ramen",
+    "name": "Mushroom miso ramen"
+   },
+   "cuisine": "Japanese",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 7,
+   "cook_minutes": 25,
+   "method_note": "Part of Mushroom miso ramen, on its own.",
+   "ingredients": [
+    {
+     "ref": "stock-vegetable",
+     "quantity": 1500,
+     "unit": "ml",
+     "prep": "made up"
+    },
+    {
+     "ref": "shiitake-dried",
+     "quantity": 15,
+     "unit": "g"
+    },
+    {
+     "ref": "mushroom-chestnut",
+     "quantity": 8,
+     "unit": "item",
+     "prep": "thinly sliced"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} in the jug. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:mushroom-chestnut}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Put the stock and {{ing:shiitake-dried}} in the large pan. Bring to the boil on high, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Bubbling all over."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Turn to low. Simmer for 15 minutes, until the shiitake are soft.",
+     "duration_min": 15,
+     "look_for": "Mushrooms plump and soft, the broth deep brown and smelling savoury.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Lift out the shiitake with tongs. Slice thinly. Return them to the pan. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut off any tough stalks; they stay woody however long they cook."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Add the chestnut mushrooms. Simmer on a low heat for 5 minutes, until soft.",
+     "duration_min": 5,
+     "look_for": "Soft, darker and a little shrunk."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a large pan",
+    "tongs",
+    "a small bowl",
+    "a fork or small whisk",
+    "a kettle",
+    "a medium pan",
+    "a colander",
+    "a ladle",
+    "4 deep bowls"
    ]
   },
   {
@@ -7276,6 +7745,109 @@
     "a measuring jug",
     "a citrus squeezer",
     "a ladle"
+   ]
+  },
+  {
+   "slug": "part-hob-noodle-tofu-pho-broth",
+   "name": "Broth (from Tofu and herb noodle soup)",
+   "part": "Broth",
+   "part_of": {
+    "slug": "hob-noodle-tofu-pho",
+    "name": "Tofu and herb noodle soup"
+   },
+   "cuisine": "Vietnamese",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 6,
+   "cook_minutes": 25,
+   "method_note": "Part of Tofu and herb noodle soup, on its own.",
+   "ingredients": [
+    {
+     "ref": "stock-vegetable",
+     "quantity": 1500,
+     "unit": "ml",
+     "prep": "made up"
+    },
+    {
+     "ref": "star-anise",
+     "quantity": 2,
+     "unit": "item"
+    },
+    {
+     "ref": "cinnamon-stick",
+     "quantity": 1,
+     "unit": "item"
+    },
+    {
+     "ref": "ginger-fresh",
+     "quantity": 15,
+     "unit": "ml",
+     "prep": "peeled and thinly sliced"
+    },
+    {
+     "ref": "soy-sauce",
+     "quantity": 30,
+     "unit": "ml"
+    },
+    {
+     "ref": "tofu-firm",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "drained, patted dry and cut into 2 cm pieces"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} in the jug. Peel and thinly slice {{ing:ginger-fresh}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tofu-firm}}. Pat dry. Cut into 2 cm pieces. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press it gently between sheets of kitchen paper to soak up the water.",
+     "look_for": "Neat pieces about 2 cm, firm enough to hold together in the broth."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Put the stock, ginger, {{ing:star-anise}}, {{ing:cinnamon-stick}} and {{ing:soy-sauce}} in the large pan. Boil on high, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Bubbling all over."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Turn to low. Simmer for 15 minutes, until fragrant.",
+     "duration_min": 15,
+     "look_for": "Smells of aniseed and warm spice, the broth a shade darker.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Add the tofu. Simmer on a low heat for 5 minutes, until hot through.",
+     "duration_min": 5,
+     "look_for": "Cut a piece: hot right to the middle. Stir gently or it breaks up.",
+     "how": "Slide it in with the slotted spoon so the pieces stay whole."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a measuring jug",
+    "a large pan",
+    "a slotted spoon",
+    "a kettle",
+    "a heatproof bowl",
+    "a colander",
+    "a ladle",
+    "4 deep bowls"
    ]
   },
   {
@@ -7824,6 +8396,93 @@
     "a dinner plate to cut round",
     "oven gloves",
     "a serving plate bigger than the pan"
+   ]
+  },
+  {
+   "slug": "part-hob-pud-caramel-pears-caramel",
+   "name": "Caramel (from Caramelised pears)",
+   "part": "Caramel",
+   "part_of": {
+    "slug": "hob-pud-caramel-pears",
+    "name": "Caramelised pears"
+   },
+   "cuisine": "British",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 7,
+   "cook_minutes": 11,
+   "method_note": "Part of Caramelised pears, on its own.",
+   "ingredients": [
+    {
+     "ref": "butter-unsalted",
+     "quantity": 30,
+     "unit": "g",
+     "prep": "cubed"
+    },
+    {
+     "ref": "sugar-soft-brown",
+     "quantity": 45,
+     "unit": "ml"
+    },
+    {
+     "ref": "pear",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "peeled, quartered and cored"
+    },
+    {
+     "ref": "double-cream",
+     "quantity": 100,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and quarter {{ing:pear}}. Cut out the cores. About 5 minutes.",
+     "about_min": 5,
+     "how": "Scoop the core out with the teaspoon or cut it away with the knife tip."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh and cube {{ing:butter-unsalted}}. Measure {{ing:sugar-soft-brown}} and {{ing:double-cream}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The caramel",
+     "instruction": "On a medium heat, melt the butter and sugar together for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Butter melted and the sugar dissolving into a bubbling, toffee-coloured mix."
+    },
+    {
+     "step_group": "The caramel",
+     "instruction": "Add the pears. Cook on a medium heat for 8 minutes, turning, until golden and sticky.",
+     "duration_min": 8,
+     "look_for": "Golden and glossy, a knife slides in with no resistance. Deep amber caramel is right; dark brown and smoking means turn it down.",
+     "how": "Lay them cut side down. Turn every 2 minutes with the spatula so each side colours."
+    },
+    {
+     "step_group": "The caramel",
+     "instruction": "Pour in the cream. Bubble for 1 minute, stirring.",
+     "duration_min": 1,
+     "look_for": "A smooth, pale toffee sauce coating the pears.",
+     "how": "Stand back as you pour: it spits when the cream hits the hot caramel."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "a measuring jug",
+    "a large frying pan",
+    "a heatproof spatula",
+    "4 bowls"
    ]
   },
   {
@@ -11444,6 +12103,107 @@
     "a large bowl and a whisk",
     "a sieve and a jug",
     "a thin knife"
+   ]
+  },
+  {
+   "slug": "part-hob-pud-custard-custard",
+   "name": "Custard (from Proper vanilla custard)",
+   "part": "Custard",
+   "part_of": {
+    "slug": "hob-pud-custard",
+    "name": "Proper vanilla custard"
+   },
+   "cuisine": "British",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 7,
+   "cook_minutes": 9,
+   "method_note": "Part of Proper vanilla custard, on its own.",
+   "ingredients": [
+    {
+     "ref": "milk-whole",
+     "quantity": 500,
+     "unit": "ml"
+    },
+    {
+     "ref": "egg-yolk",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "separated, whites kept for another day"
+    },
+    {
+     "ref": "sugar-caster",
+     "quantity": 50,
+     "unit": "g"
+    },
+    {
+     "ref": "cornflour",
+     "quantity": 15,
+     "unit": "ml"
+    },
+    {
+     "ref": "vanilla-extract",
+     "quantity": 5,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Separate {{ing:egg-yolk}}. Put the yolks in the mixing bowl. About 3 minutes.",
+     "about_min": 3,
+     "how": "Crack each egg over a small bowl and pass the yolk between the shell halves so the white drops away.",
+     "look_for": "Whole yolks, no white in the bowl.",
+     "note": "Cover the whites and keep them in the fridge for an omelette or meringue."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:milk-whole}} into the jug. Weigh {{ing:sugar-caster}}. Measure {{ing:cornflour}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The custard",
+     "instruction": "On a medium-low heat, warm the milk with {{ing:vanilla-extract}} for 4 minutes, until steaming.",
+     "duration_min": 4,
+     "look_for": "Steam rising and tiny bubbles at the edge. Do not let it boil up the pan."
+    },
+    {
+     "step_group": "The custard",
+     "instruction": "While it warms, whisk the sugar and cornflour into the yolks. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Pale, smooth and thick, no lumps of cornflour.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The custard",
+     "instruction": "Pour the hot milk onto the yolks in a thin stream, whisking all the time. About 1 minute.",
+     "about_min": 1,
+     "how": "Pouring slowly warms the yolks gently so they do not scramble.",
+     "look_for": "Smooth and thin, like single cream."
+    },
+    {
+     "step_group": "The custard",
+     "instruction": "Pour it all back into the pan. Stir on a low heat for 5 minutes, until it coats the spoon.",
+     "duration_min": 5,
+     "look_for": "Coats the back of the spoon; a finger drawn through leaves a clear line. Lumps or a grainy look mean it is too hot.",
+     "how": "Stir all the time, getting into the corners where it catches first.",
+     "note": "Never let it boil, or it splits. If it starts to go lumpy, take it off the heat and whisk hard."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "2 small bowls for separating the eggs",
+    "a measuring jug",
+    "a medium heavy-based saucepan",
+    "a mixing bowl",
+    "a balloon whisk",
+    "a wooden spoon or heatproof spatula",
+    "a warm jug to serve"
    ]
   },
   {
@@ -18581,6 +19341,82 @@
    ]
   },
   {
+   "slug": "part-hob-noodle-miso-ramen-noodles",
+   "name": "Noodles (from Mushroom miso ramen)",
+   "part": "Noodles",
+   "part_of": {
+    "slug": "hob-noodle-miso-ramen",
+    "name": "Mushroom miso ramen"
+   },
+   "cuisine": "Japanese",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 7,
+   "method_note": "Part of Mushroom miso ramen, on its own.",
+   "ingredients": [
+    {
+     "ref": "mushroom-chestnut",
+     "quantity": 8,
+     "unit": "item",
+     "prep": "thinly sliced"
+    },
+    {
+     "ref": "egg-noodles-dry",
+     "quantity": 250,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:mushroom-chestnut}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Noodles",
+     "instruction": "While the mushrooms cook, boil the kettle. Pour into the medium pan on high, about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Boiling hard again in the pan.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Noodles",
+     "instruction": "Cook {{ing:egg-noodles-dry}} for the time on the packet, about 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Soft and separate with a little bite. Mushy and broken means too long.",
+     "how": "Loosen them with a fork as they soften.",
+     "technique": "cook-noodles"
+    },
+    {
+     "step_group": "Noodles",
+     "instruction": "Drain the noodles in the colander. Divide between the 4 bowls. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a large pan",
+    "tongs",
+    "a small bowl",
+    "a fork or small whisk",
+    "a kettle",
+    "a medium pan",
+    "a colander",
+    "a ladle",
+    "4 deep bowls"
+   ]
+  },
+  {
    "slug": "part-beef-wellington-style-pastry",
    "name": "Pastry (from Beef in pastry)",
    "part": "Pastry",
@@ -24239,6 +25075,79 @@
     "a roasting dish big enough for both fish (about 25 × 35 cm)",
     "kitchen paper",
     "a fish slice"
+   ]
+  },
+  {
+   "slug": "part-hob-pud-chocolate-sauce-bananas-sauce",
+   "name": "Sauce (from Bananas in hot chocolate sauce)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "hob-pud-chocolate-sauce-bananas",
+    "name": "Bananas in hot chocolate sauce"
+   },
+   "cuisine": "British",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 4,
+   "method_note": "Part of Bananas in hot chocolate sauce, on its own.",
+   "ingredients": [
+    {
+     "ref": "dark-chocolate",
+     "quantity": 100,
+     "unit": "g",
+     "prep": "chopped small"
+    },
+    {
+     "ref": "double-cream",
+     "quantity": 150,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:dark-chocolate}} into small pieces. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a pea, so they melt evenly."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:double-cream}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium-low heat, warm the cream for 3 minutes, until steaming.",
+     "duration_min": 3,
+     "look_for": "Steaming with tiny bubbles at the edge. Boiling cream can make the sauce grainy."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Take off the heat. Add the chocolate. Leave for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The chocolate softening into the cream.",
+     "how": "Push the pieces under so they sit in the hot cream."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Stir for about 1 minute, until smooth and glossy.",
+     "about_min": 1,
+     "look_for": "Smooth, glossy and pourable. Lumps left: back on the lowest heat for 30 seconds, stirring."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a small saucepan",
+    "a heatproof spatula or wooden spoon",
+    "4 bowls"
    ]
   },
   {
