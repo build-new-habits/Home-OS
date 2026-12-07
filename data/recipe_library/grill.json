@@ -12112,12 +12112,23 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 20,
+   "equipment": [
+    "two chopping boards (one kept for raw chicken) and a sharp knife",
+    "a mixing bowl",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a meat thermometer, if you have one"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-breast-skinless",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "jerk-paste",
@@ -12127,37 +12138,92 @@
     {
      "ref": "pineapple",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "a quarter peeled, cored and diced (1 cm)"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Rub {{ing:chicken-breast-skinless}} with {{ing:jerk-paste}}."
+     "step_group": "Get ready",
+     "instruction": "Put out both boards, the knife, bowl, griddle and tongs. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Rub {{ing:chicken-breast-skinless}} all over with {{ing:jerk-paste}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pat the chicken dry first so the paste sticks. Use the raw-meat board, then wash your hands and that board before you touch the salsa.",
+     "look_for": "A thin, even coat with no bare patches."
     },
     {
-     "instruction": "Grill 6 minutes a side, until cooked through.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Peel and core a quarter of {{ing:pineapple}}. Dice it into 1 cm pieces. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut off the top and base, stand it up and slice the skin away downwards. Cut it into quarters lengthways and slice the hard core off one. Wrap the rest for another day.",
+     "look_for": "Juicy pieces about 1 cm across, with no brown eyes left in them."
     },
     {
-     "instruction": "Dice a quarter of {{ing:pineapple}} with {{ing:red-onion}}, {{ing:lime}} juice and {{ing:fresh-coriander}}. Spoon over."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:red-onion}} and {{ing:fresh-coriander}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Onion pieces smaller than a pea, so they do not crunch through the salsa.",
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Mix the pineapple, onion and coriander with the juice of {{ing:lime}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Roll the lime hard on the board before you cut it; it gives more juice. Add a pinch of salt and leave the salsa to sit while the chicken cooks.",
+     "look_for": "Glossy and juicy, flecked green and pink."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a high heat, grill the chicken for 6 minutes without moving it.",
+     "duration_min": 6,
+     "how": "Lay the breasts down away from you. Leave them alone so a crust forms and they let go of the bars.",
+     "look_for": "Dark bars underneath and the paste charred in spots. Black all over means the heat is too high: turn it to medium."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the chicken. Grill for 6 minutes more, until cooked through.",
+     "duration_min": 6,
+     "how": "Use the tongs. Cut into the thickest breast to check, or use the thermometer.",
+     "look_for": "White all the way through with clear juices, 75C in the middle. Any pink: 2 minutes more, then check again.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest the chicken on a board for 2 minutes. Spoon the salsa over.",
+     "duration_min": 2,
+     "how": "Use a clean board, not the raw-meat one. Serve whole or sliced thickly.",
+     "look_for": "Juices settle into the meat instead of running onto the board. Bright, wet salsa on top.",
+     "technique": "rest-meat"
     }
    ]
   }
