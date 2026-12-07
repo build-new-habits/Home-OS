@@ -24562,7 +24562,8 @@
    "dietary_tags": [
     "vegetarian"
    ],
-   "cook_minutes": 22,
+   "prep_minutes": 5,
+   "cook_minutes": 23,
    "method_note": "Part of Aubergine and tomato pasta (alla Norma), on its own.",
    "ingredients": [
     {
@@ -24573,12 +24574,14 @@
     {
      "ref": "aubergine",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (2 cm)"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -24588,13 +24591,47 @@
    ],
    "steps": [
     {
-     "instruction": "Dice {{ing:aubergine}}. Fry in {{ing:olive-oil}} 10 minutes, until golden.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Dice {{ing:aubergine}} into 2 cm cubes. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:chopped-tomatoes-tinned}}. Simmer 12 minutes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. Open {{ing:chopped-tomatoes-tinned}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium-high heat, fry the aubergine in {{ing:olive-oil}} for 10 minutes, until golden.",
+     "duration_min": 10,
+     "how": "Spread it in one layer and turn every couple of minutes. It drinks up the oil at first, then lets it back out.",
+     "look_for": "Golden on several sides and soft when squeezed. Spongy and pale needs longer."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn to medium-low. Add the garlic. Fry for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells sweet and the garlic is barely golden.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the tomatoes. Simmer on a medium-low heat for 12 minutes, until thick.",
+     "duration_min": 12,
+     "how": "Stir now and then. Season with salt and pepper.",
+     "look_for": "Thick and jammy rather than watery, aubergine soft and silky.",
+     "technique": "reduce"
     }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large pan for the pasta",
+    "a colander",
+    "a mug",
+    "a large, deep frying pan",
+    "a wooden spoon",
+    "tongs"
    ]
   },
   {
@@ -27290,48 +27327,6 @@
    ]
   },
   {
-   "slug": "part-hob-pasta-salmon-pea-cream-sauce",
-   "name": "Sauce (from Hot-smoked salmon, pea and dill pasta)",
-   "part": "Sauce",
-   "part_of": {
-    "slug": "hob-pasta-salmon-pea-cream",
-    "name": "Hot-smoked salmon, pea and dill pasta"
-   },
-   "cuisine": "British",
-   "budget_tier": "budget",
-   "default_slot": "dinner",
-   "default_serves": 4,
-   "dietary_tags": [],
-   "cook_minutes": 3,
-   "method_note": "Part of Hot-smoked salmon, pea and dill pasta, on its own.",
-   "ingredients": [
-    {
-     "ref": "peas-frozen",
-     "quantity": 150,
-     "unit": "g"
-    },
-    {
-     "ref": "creme-fraiche",
-     "quantity": 200,
-     "unit": "ml"
-    },
-    {
-     "ref": "lemon",
-     "quantity": 1,
-     "unit": "item"
-    }
-   ],
-   "steps": [
-    {
-     "instruction": "Add {{ing:peas-frozen}} to the pasta for the last 3 minutes.",
-     "duration_min": 3
-    },
-    {
-     "instruction": "Warm {{ing:creme-fraiche}} with the zest of {{ing:lemon}}."
-    }
-   ]
-  },
-  {
    "slug": "part-hob-pasta-kale-walnut-sauce",
    "name": "Sauce (from Kale and walnut pesto pasta)",
    "part": "Sauce",
@@ -28728,50 +28723,6 @@
     "a tin opener",
     "kitchen paper",
     "a wooden spoon"
-   ]
-  },
-  {
-   "slug": "part-hob-pasta-pumpkin-sage-sauce",
-   "name": "Sauce (from Pumpkin and sage pasta)",
-   "part": "Sauce",
-   "part_of": {
-    "slug": "hob-pasta-pumpkin-sage",
-    "name": "Pumpkin and sage pasta"
-   },
-   "cuisine": "Italian",
-   "budget_tier": "budget",
-   "default_slot": "dinner",
-   "default_serves": 4,
-   "dietary_tags": [
-    "vegetarian"
-   ],
-   "cook_minutes": 10,
-   "method_note": "Part of Pumpkin and sage pasta, on its own.",
-   "ingredients": [
-    {
-     "ref": "butter-unsalted",
-     "quantity": 40,
-     "unit": "g"
-    },
-    {
-     "ref": "fresh-sage",
-     "quantity": 8,
-     "unit": "item"
-    },
-    {
-     "ref": "pumpkin",
-     "quantity": 400,
-     "unit": "g"
-    }
-   ],
-   "steps": [
-    {
-     "instruction": "Dice {{ing:pumpkin}}. Add to the pasta water for the last 10 minutes.",
-     "duration_min": 10
-    },
-    {
-     "instruction": "Fry {{ing:fresh-sage}} in {{ing:butter-unsalted}} until crisp."
-    }
    ]
   },
   {
