@@ -3171,12 +3171,27 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 20,
+   "wait_minutes": 30,
+   "equipment": [
+    "a kettle and a large heatproof bowl",
+    "a clean tea towel",
+    "8 wooden lolly sticks or clean twigs",
+    "a baking tray lined with baking paper",
+    "a heavy-based saucepan",
+    "a wooden spoon",
+    "a small bowl of cold water",
+    "a sugar thermometer, if you have one"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "apple-medium",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "washed in hot water, dried, stalks pulled out"
     },
     {
      "ref": "sugar-caster",
@@ -3201,21 +3216,55 @@
    ],
    "steps": [
     {
-     "instruction": "Push a wooden stick into each of {{ing:apple-medium}}. Line a tray with baking paper."
+     "step_group": "Get ready",
+     "instruction": "Put out the saucepan, lined tray, sticks and a small bowl of cold water. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Heat {{ing:sugar-caster}}, {{ing:water}}, {{ing:white-wine-vinegar}} and {{ing:golden-syrup}} until the sugar dissolves."
+     "step_group": "Get ready",
+     "instruction": "Pour boiling water over {{ing:apple-medium}} in the bowl. Dry them well. About 3 minutes.",
+     "about_min": 3,
+     "how": "The hot water loosens the waxy coating on shop apples so the toffee grips. Rub each one dry with the tea towel; toffee slides off a wet apple."
     },
     {
-     "instruction": "Boil without stirring 10 minutes, until a drop snaps in cold water.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Pull out the stalks. Push a stick firmly into the top of each apple. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "The stick goes about halfway in and the apple hangs from it without wobbling."
     },
     {
-     "instruction": "Dip each apple, twisting to coat.",
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:sugar-caster}}, {{ing:water}}, {{ing:white-wine-vinegar}} and {{ing:golden-syrup}} in the pan. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The toffee",
+     "instruction": "On a low heat, warm the pan for 5 minutes, stirring gently, until the sugar dissolves.",
+     "duration_min": 5,
+     "how": "Do not let it bubble until every grain has gone, or the toffee can turn grainy.",
+     "look_for": "Clear liquid, with no gritty crunch when you drag the spoon across the bottom."
+    },
+    {
+     "step_group": "The toffee",
+     "instruction": "Turn up to medium-high. Boil without stirring for 10 minutes, until a drop snaps in cold water.",
+     "duration_min": 10,
+     "how": "Swirl the pan if one side colours faster; do not stir. With a thermometer, you want 150C.",
+     "look_for": "Deep amber. A drop in the cold water sets hard and snaps cleanly. Bendy means boil a little longer; dark brown and smoking means it has burnt.",
+     "note": "Boiling sugar burns badly. Keep children well back."
+    },
+    {
+     "step_group": "Dip",
+     "instruction": "Take off the heat. Dip each apple, twisting to coat. About 3 minutes in all.",
+     "about_min": 3,
+     "how": "Tilt the pan so the toffee pools deep. Twist the apple once, lift it out and let the extra drip back for a few seconds.",
+     "look_for": "A thin, glassy, even coat. If the toffee thickens in the pan, warm it on a low heat for a minute.",
      "note": "The toffee is very hot. Keep children well back."
     },
     {
-     "instruction": "Stand on the tray to set."
+     "step_group": "Dip",
+     "instruction": "Stand the apples, sticks up, on the tray. Leave to set for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Hard, shiny and glass-like when tapped. Still sticky means the toffee was not boiled long enough."
     }
    ]
   },
@@ -3229,17 +3278,34 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 80,
+   "wait_minutes": 60,
+   "equipment": [
+    "a 23 cm loose-bottomed tart tin",
+    "a rolling pin and two sheets of baking paper",
+    "baking beans or dry rice",
+    "a baking tray",
+    "a sharp knife and chopping board",
+    "a steamer, or a saucepan with a lid and a metal sieve",
+    "a stick blender or food processor",
+    "a large bowl and a whisk",
+    "a wire rack"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "shortcrust-pastry",
      "quantity": 320,
-     "unit": "g"
+     "unit": "g",
+     "prep": "out of the fridge for 10 minutes"
     },
     {
      "ref": "pumpkin",
      "quantity": 600,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled, deseeded, cut into 3 cm chunks"
     },
     {
      "ref": "sugar-soft-brown",
@@ -3249,7 +3315,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "double-cream",
@@ -3274,25 +3341,89 @@
    ],
    "steps": [
     {
-     "instruction": "Steam diced {{ing:pumpkin}} 15 minutes, until soft. Blend until smooth. Cool.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C with a baking tray inside. Get out the tin and steamer. About 2 minutes.",
+     "about_min": 2,
+     "note": "The hot tray helps the pastry base crisp."
     },
     {
-     "instruction": "Heat the oven to 190C. Line a 23 cm tin with {{ing:shortcrust-pastry}}. Bake 15 minutes with baking beans.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Peel, deseed and cut {{ing:pumpkin}} into 3 cm chunks. About 10 minutes.",
+     "about_min": 10,
+     "how": "Cut it into wedges first. Lay each wedge flat and slice the skin off. Scoop out the seeds and strings with a spoon.",
+     "look_for": "Even chunks, so they all soften at the same time.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Whisk the pumpkin with {{ing:sugar-soft-brown}}, {{ing:egg-medium}} and {{ing:double-cream}}."
+     "step_group": "Get ready",
+     "instruction": "Roll {{ing:shortcrust-pastry}} between two sheets of baking paper into a 30 cm circle. About 5 minutes.",
+     "about_min": 5,
+     "how": "The paper stops it sticking, so you need no flour. Turn the pastry a quarter after every few rolls to keep it round.",
+     "look_for": "About 3 mm thick, the thickness of a coin, and big enough to cover the base and sides."
     },
     {
-     "instruction": "Add {{ing:cinnamon-ground}}, {{ing:ginger-ground}} and {{ing:nutmeg}}."
+     "step_group": "Get ready",
+     "instruction": "Line the tin with the pastry, pressing it into the edges. Leave the overhang. About 3 minutes.",
+     "about_min": 3,
+     "how": "Peel off the top paper, flip the pastry into the tin, then peel off the other sheet. Ease it into the corners with a small ball of spare pastry."
     },
     {
-     "instruction": "Pour into the case. Lower the oven to 170C."
+     "step_group": "The pumpkin",
+     "instruction": "Steam the pumpkin on a medium heat for 15 minutes, until soft.",
+     "duration_min": 15,
+     "how": "Put 3 cm of water in the pan, sit the pumpkin in the steamer or sieve above it, and cover.",
+     "look_for": "A knife slides in with no push. Soft and falling apart is fine for a pie.",
+     "technique": "steam-veg"
     },
     {
-     "instruction": "Bake 45 minutes, until set with a slight wobble. Cool.",
-     "duration_min": 45
+     "step_group": "The pastry case",
+     "instruction": "Line the pastry with baking paper and beans. Bake on the hot tray at 190C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "The edges are set and pale gold. The base looks dry, not shiny.",
+     "technique": "blind-bake",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The pastry case",
+     "instruction": "Lift out the paper and beans. Bake at 190C for 5 minutes more, until the base is dry.",
+     "duration_min": 5,
+     "look_for": "A dry, sandy-looking base with no grey patches. If it puffs up, press it down gently with the back of a spoon."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Tip off any water. Blend the pumpkin until smooth, then cool for 10 minutes.",
+     "duration_min": 10,
+     "how": "Blend in the large bowl with a stick blender, or in a food processor.",
+     "look_for": "A thick, smooth purée with no lumps or strings, warm rather than hot. Hot purée starts to cook the eggs."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Whisk in {{ing:sugar-soft-brown}}, {{ing:egg-medium}} and {{ing:double-cream}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Smooth and even in colour, like thick custard."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Whisk in {{ing:cinnamon-ground}}, {{ing:ginger-ground}} and {{ing:nutmeg}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Turn the oven down to 170C. Pour the filling into the pastry case. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pour with the tin already on the oven shelf, pulled out a little, so the full case does not spill on the way."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 170C for 45 minutes, until set with a slight wobble.",
+     "duration_min": 45,
+     "look_for": "The edges are set and the middle wobbles a little, like jelly, when you nudge the tin. Cracks mean it has gone a little far; it still tastes good."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Trim off the overhang. Cool in the tin for 1 hour before slicing.",
+     "duration_min": 60,
+     "look_for": "The filling has firmed and cuts cleanly. Cut while hot, it runs."
     }
    ]
   },
@@ -3306,17 +3437,31 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 20,
+   "wait_minutes": 60,
+   "equipment": [
+    "a heatproof bowl and a small saucepan",
+    "a large mixing bowl",
+    "an electric or hand whisk",
+    "a big metal spoon",
+    "a freezer bag and a rolling pin",
+    "6 small glasses or pots"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "dark-chocolate",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into pieces"
     },
     {
      "ref": "double-cream",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "cold from the fridge"
     },
     {
      "ref": "sugar-caster",
@@ -3326,7 +3471,8 @@
     {
      "ref": "chocolate-digestive",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed to crumbs"
     },
     {
      "ref": "shortbread",
@@ -3336,20 +3482,63 @@
    ],
    "steps": [
     {
-     "instruction": "Melt {{ing:dark-chocolate}}. Cool a little."
+     "step_group": "Get ready",
+     "instruction": "Put out the bowls, whisk, freezer bag and 6 small glasses. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Whip {{ing:double-cream}} with {{ing:sugar-caster}} to soft peaks. Fold in the chocolate."
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:dark-chocolate}} into the heatproof bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Spoon into 6 small glasses."
+     "step_group": "Get ready",
+     "instruction": "Seal {{ing:chocolate-digestive}} in the freezer bag. Bash with the rolling pin into crumbs. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Mostly fine crumbs with a few small lumps, like dark soil."
     },
     {
-     "instruction": "Crush {{ing:chocolate-digestive}} to crumbs. Scatter on top like earth."
+     "step_group": "Get ready",
+     "instruction": "Pour {{ing:double-cream}} and {{ing:sugar-caster}} into the large bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stand a piece of {{ing:shortbread}} in each, like a gravestone. Chill 1 hour.",
-     "duration_min": 60
+     "step_group": "The mousse",
+     "instruction": "On a low heat, melt the chocolate over a pan of barely simmering water for 5 minutes.",
+     "duration_min": 5,
+     "how": "The bowl must not touch the water. Stir now and then.",
+     "look_for": "Smooth and glossy with no lumps. Thick and grainy means it overheated: take it off and stir in a teaspoon of the cream."
+    },
+    {
+     "step_group": "The mousse",
+     "instruction": "Lift off the bowl. Leave the chocolate to cool for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Barely warm when you touch the bowl, still runny. Hot chocolate melts the cream; cold chocolate sets in streaks."
+    },
+    {
+     "step_group": "The mousse",
+     "instruction": "Whip the cream and sugar to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Thick enough to hold a soft peak that flops over at the tip. Stiff and grainy means it is over-whipped.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The mousse",
+     "instruction": "Fold the chocolate into the cream with the big metal spoon. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Even, pale chocolate brown with no white streaks. Stop once it is mixed so it stays airy.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "Build the graves",
+     "instruction": "Spoon into the 6 glasses. Scatter the crumbs on top like earth. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Build the graves",
+     "instruction": "Stand a piece of {{ing:shortbread}} in each, like a gravestone. Chill for 1 hour.",
+     "duration_min": 60,
+     "look_for": "The mousse is set firm enough to hold the shortbread upright."
     }
    ]
   },
@@ -3364,13 +3553,27 @@
     "vegetarian",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 70,
+   "wait_minutes": 540,
+   "equipment": [
+    "a kettle and a measuring jug",
+    "a large mixing bowl and a plate to cover it",
+    "a 900 g loaf tin and baking paper",
+    "a fork and a cup",
+    "a wooden spoon",
+    "a skewer",
+    "a wire rack"
+   ],
    "method_note": "The Irish Halloween bread. A ring hidden inside meant a wedding within the year.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "tea-bags",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "brewed in 300 ml boiling water"
     },
     {
      "ref": "sultanas",
@@ -3395,7 +3598,8 @@
     {
      "ref": "egg-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -3410,23 +3614,65 @@
    ],
    "steps": [
     {
-     "instruction": "Pour 300 ml strong hot tea from {{ing:tea-bags}} over {{ing:sultanas}}, {{ing:raisins}}, {{ing:mixed-peel}} and {{ing:sugar-soft-brown}}. Soak overnight."
+     "step_group": "Get ready (the day before)",
+     "instruction": "Brew {{ing:tea-bags}} in 300 ml boiling water for 5 minutes. Lift out the bags.",
+     "duration_min": 5,
+     "look_for": "Dark, strong tea, the colour of mahogany. Squeeze the bags against the jug before you lift them out."
     },
     {
-     "instruction": "Heat the oven to 170C. Line a 900 g loaf tin."
+     "step_group": "Get ready (the day before)",
+     "instruction": "Tip {{ing:sultanas}}, {{ing:raisins}}, {{ing:mixed-peel}} and {{ing:sugar-soft-brown}} into the large bowl. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Beat {{ing:egg-medium}} into the fruit."
+     "step_group": "Get ready (the day before)",
+     "instruction": "Pour over the hot tea. Stir, cover and leave to soak overnight.",
+     "duration_min": 480,
+     "look_for": "Plump, swollen fruit, and most of the tea soaked up. The sugar has melted into the liquid."
     },
     {
-     "instruction": "Stir in {{ing:flour-self-raising}} and {{ing:mixed-spice}}."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 170C. Line the loaf tin with baking paper. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Bake 1 hour, until a skewer comes out clean.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in a cup with a fork. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cool. Slice and spread with butter."
+     "step_group": "Mix",
+     "instruction": "Stir the egg into the soaked fruit. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Stir in {{ing:flour-self-raising}} and {{ing:mixed-spice}} until no dry flour shows. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A thick, wet, fruity batter that drops heavily off the spoon."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Scrape into the tin and level the top. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 170C for 1 hour, until a skewer comes out clean.",
+     "duration_min": 60,
+     "look_for": "Risen, deep brown and firm on top. A skewer in the middle comes out clean or with a crumb of fruit. Wet batter on it: 10 minutes more. Browning too fast: cover with foil."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Cool in the tin for 10 minutes. Lift out onto the rack.",
+     "duration_min": 10,
+     "look_for": "The loaf has shrunk a little from the sides and lifts out whole."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cool on the rack for 1 hour. Slice thickly, and butter it if you like.",
+     "duration_min": 60,
+     "look_for": "Cool all the way through, so it slices cleanly without crumbling."
     }
    ]
   },
@@ -3442,6 +3688,17 @@
     "vegan",
     "gluten_free",
     "dairy_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 25,
+   "wait_minutes": 15,
+   "equipment": [
+    "a large roasting tin lined with baking paper",
+    "a medium saucepan",
+    "a heatproof spatula or wooden spoon",
+    "two large spoons for tossing",
+    "a small cup"
    ],
    "course": "pudding",
    "ingredients": [
@@ -3473,21 +3730,57 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C. Spread {{ing:popcorn-salted}} in a large tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. Line the large roasting tin with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Melt {{ing:dairy-free-spread}}, {{ing:sugar-soft-brown}} and {{ing:golden-syrup}}. Boil 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Spread {{ing:popcorn-salted}} in the tin. Pick out any hard, unpopped kernels. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Take off the heat. Stir in {{ing:bicarbonate-of-soda}}. It will foam."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:bicarbonate-of-soda}} into a small cup by the hob. About 1 minute.",
+     "about_min": 1,
+     "note": "The caramel needs it the moment it comes off the heat."
     },
     {
-     "instruction": "Pour over the popcorn. Toss to coat."
+     "step_group": "The caramel",
+     "instruction": "On a medium heat, melt {{ing:dairy-free-spread}}, {{ing:sugar-soft-brown}} and {{ing:golden-syrup}} for 3 minutes, stirring.",
+     "duration_min": 3,
+     "look_for": "Melted together into a smooth, glossy brown liquid."
     },
     {
-     "instruction": "Bake 15 minutes, stirring once, until crisp. Cool.",
-     "duration_min": 15
+     "step_group": "The caramel",
+     "instruction": "Bring to the boil. Boil for 3 minutes without stirring.",
+     "duration_min": 3,
+     "look_for": "Big, glossy bubbles all over and a toffee smell. A burnt smell means it has gone too far.",
+     "note": "Hot sugar burns badly. Keep children back."
+    },
+    {
+     "step_group": "The caramel",
+     "instruction": "Take off the heat. Stir in the bicarbonate of soda; it will foam up. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Pale, fluffy and about twice the size. Pour it straight away: it sets as it cools."
+    },
+    {
+     "step_group": "The caramel",
+     "instruction": "Pour over the popcorn. Toss with two spoons to coat. About 2 minutes.",
+     "about_min": 2,
+     "note": "Hot caramel burns. Use the spoons, not your hands."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 150C for 15 minutes, stirring once halfway, until crisp.",
+     "duration_min": 15,
+     "look_for": "Every piece glazed and golden. A piece left to cool for a minute crunches. Dark brown edges mean it has gone too far."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Leave in the tin to cool for 15 minutes. Break into clusters.",
+     "duration_min": 15,
+     "look_for": "Hard, crisp and no longer sticky to touch."
     }
    ]
   },
@@ -3503,12 +3796,26 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 60,
+   "wait_minutes": 70,
+   "equipment": [
+    "a 900 g loaf tin and baking paper",
+    "a sharp knife and chopping board",
+    "a box grater",
+    "a large mixing bowl and a whisk",
+    "a big metal spoon",
+    "a skewer",
+    "a wire rack"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "pumpkin",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled, deseeded, finely grated"
     },
     {
      "ref": "vegetable-oil",
@@ -3543,28 +3850,70 @@
     {
      "ref": "pecans",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 900 g loaf tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the loaf tin with baking paper. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Grate {{ing:pumpkin}} finely."
+     "step_group": "Get ready",
+     "instruction": "Peel and deseed {{ing:pumpkin}}. Grate it finely. About 8 minutes.",
+     "about_min": 8,
+     "how": "Cut it into wedges first and slice the skin off. Grate on the fine side of the grater.",
+     "look_for": "Fine, wet shreds. Big pieces stay hard in the loaf.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Whisk {{ing:vegetable-oil}}, {{ing:sugar-soft-brown}} and {{ing:maple-syrup}}. Stir in the pumpkin."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:pecans}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a pea."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}, {{ing:mixed-spice}} and {{ing:bicarbonate-of-soda}}."
+     "step_group": "Mix",
+     "instruction": "Whisk {{ing:vegetable-oil}}, {{ing:sugar-soft-brown}} and {{ing:maple-syrup}} in the large bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Glossy and blended, with no oily streaks."
     },
     {
-     "instruction": "Stir in chopped {{ing:pecans}}."
+     "step_group": "Mix",
+     "instruction": "Stir in the grated pumpkin. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 55 minutes, until a skewer comes out clean.",
-     "duration_min": 55
+     "step_group": "Mix",
+     "instruction": "Fold in {{ing:flour-self-raising}}, {{ing:mixed-spice}} and {{ing:bicarbonate-of-soda}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "No pockets of dry flour left. Stop as soon as it is mixed; over-stirring makes the loaf tough.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Stir in the pecans. Scrape into the tin and level the top. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 55 minutes, until a skewer comes out clean.",
+     "duration_min": 55,
+     "look_for": "Risen, dark gold and springy on top. A skewer in the middle comes out clean. Browning too fast: lay foil over the top for the last 15 minutes."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Cool in the tin for 10 minutes. Lift out onto the rack.",
+     "duration_min": 10,
+     "look_for": "It has shrunk a little from the sides and lifts out in one piece."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cool on the rack for 1 hour before slicing.",
+     "duration_min": 60,
+     "look_for": "Cool all the way through, so it slices without crumbling."
     }
    ]
   },
@@ -3581,6 +3930,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 10,
+   "wait_minutes": 260,
+   "equipment": [
+    "a small saucepan",
+    "a stick blender or jug blender",
+    "a sieve over a large jug",
+    "a citrus squeezer",
+    "a shallow freezer box with a lid",
+    "a fork"
+   ],
    "course": "pudding",
    "ingredients": [
     {
@@ -3596,7 +3957,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "raspberries",
@@ -3606,18 +3968,56 @@
    ],
    "steps": [
     {
-     "instruction": "Warm half of {{ing:orange-juice}} with {{ing:sugar-caster}} until the sugar dissolves."
+     "step_group": "Get ready",
+     "instruction": "Put out the pan, blender, sieve and freezer box. Clear a flat space in the freezer. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Blend with {{ing:raspberries}} for a deep blood red. Sieve."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:orange-juice}}. Pour half into the pan. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in the rest of the juice and the juice of {{ing:lemon}}. Freeze in a shallow box 1 hour.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Squeeze the juice from {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fork through. Freeze 3 hours more, forking every hour.",
-     "duration_min": 180
+     "step_group": "The syrup",
+     "instruction": "On a low heat, warm the juice in the pan with {{ing:sugar-caster}} for 4 minutes, stirring.",
+     "duration_min": 4,
+     "look_for": "Clear and warm, with no grains of sugar on the spoon. It does not need to boil."
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Off the heat, blend in {{ing:raspberries}} for a deep blood-red colour. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Push through the sieve to take out the seeds. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press with the back of a spoon, then scrape the underside of the sieve into the jug.",
+     "look_for": "Smooth, deep red and free of seeds."
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Stir in the rest of the orange juice and the lemon juice. Cool for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Cool to the touch. Warm syrup freezes unevenly and softens what else is in the freezer."
+    },
+    {
+     "step_group": "Freeze",
+     "instruction": "Pour into the freezer box. Freeze for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Frozen round the edges and slushy in the middle."
+    },
+    {
+     "step_group": "Freeze",
+     "instruction": "Fork it through. Freeze for 3 hours more, forking every hour.",
+     "duration_min": 180,
+     "how": "Scrape the frozen edges into the middle and mash any lumps. Each forking keeps the ice crystals small.",
+     "look_for": "Firm, fine, scoopable ice, not a solid block. If it sets hard, leave it out for 10 minutes before serving."
     }
    ]
   },
@@ -3634,6 +4034,15 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 0,
+   "equipment": [
+    "a large jug",
+    "a citrus squeezer",
+    "a long spoon",
+    "6 glasses"
+   ],
    "ingredients": [
     {
      "ref": "cranberry-juice",
@@ -3648,23 +4057,38 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sparkling-water",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:cranberry-juice}} and {{ing:orange-juice}} in a jug."
+     "step_group": "Get ready",
+     "instruction": "Put out the jug, a long spoon and 6 glasses. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add the juice of {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Squeeze the juice from {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Top up with {{ing:sparkling-water}} and ice."
+     "step_group": "Mix",
+     "instruction": "Stir {{ing:cranberry-juice}}, {{ing:orange-juice}} and the lime juice together in the jug. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Top up with {{ing:sparkling-water}}. Add ice if you like and pour. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Deep red and fizzing.",
+     "note": "Add the fizzy water at the last minute so it stays lively."
     }
    ]
   },
@@ -3679,6 +4103,17 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 20,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a steamer, or a saucepan with a lid and a metal sieve",
+    "a stick blender or jug blender",
+    "a medium saucepan",
+    "a whisk",
+    "4 mugs"
+   ],
    "ingredients": [
     {
      "ref": "milk-whole",
@@ -3688,7 +4123,8 @@
     {
      "ref": "pumpkin",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled, deseeded, cut into 2 cm chunks"
     },
     {
      "ref": "maple-syrup",
@@ -3713,17 +4149,48 @@
    ],
    "steps": [
     {
-     "instruction": "Steam {{ing:pumpkin}} 10 minutes until soft. Blend with a little of {{ing:milk-whole}}.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Peel, deseed and cut {{ing:pumpkin}} into 2 cm chunks. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Small, even chunks, so they soften together.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Warm with the rest of the milk."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:maple-syrup}}, {{ing:cinnamon-ground}}, {{ing:ginger-ground}} and {{ing:nutmeg}} into a cup. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Whisk in {{ing:maple-syrup}}, {{ing:cinnamon-ground}}, {{ing:ginger-ground}} and {{ing:nutmeg}}."
+     "step_group": "The milk",
+     "instruction": "Steam the pumpkin on a medium heat for 10 minutes, until soft.",
+     "duration_min": 10,
+     "how": "Put 3 cm of water in the pan, sit the pumpkin in the steamer or sieve above it, and cover.",
+     "look_for": "Soft enough to squash against the side with a spoon.",
+     "technique": "steam-veg"
     },
     {
-     "instruction": "Pour into mugs."
+     "step_group": "The milk",
+     "instruction": "Blend the pumpkin with 100 ml of {{ing:milk-whole}} until smooth. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A smooth orange purée with no lumps or strings."
+    },
+    {
+     "step_group": "The milk",
+     "instruction": "Pour into the medium pan with the rest of the milk. On a medium-low heat, warm for 5 minutes.",
+     "duration_min": 5,
+     "how": "Stir now and then so the pumpkin does not settle and catch.",
+     "look_for": "Steaming, with small bubbles at the edge. A froth rising up the pan means it is about to boil: turn it down."
+    },
+    {
+     "step_group": "The milk",
+     "instruction": "Whisk in the syrup and spices. On a medium-low heat, warm for 1 minute more.",
+     "duration_min": 1,
+     "look_for": "Evenly orange-brown, with no clumps of spice floating on top."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour into 4 mugs. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3740,6 +4207,14 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 0,
+   "wait_minutes": 180,
+   "equipment": [
+    "6 champagne flutes or wine glasses",
+    "a clean tea towel"
+   ],
    "ingredients": [
     {
      "ref": "cranberry-juice",
@@ -3754,18 +4229,33 @@
     {
      "ref": "sparkling-wine",
      "quantity": 750,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled for 3 hours"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a few {{ing:raspberries}} in each glass."
+     "step_group": "Get ready",
+     "instruction": "Chill {{ing:sparkling-wine}} in the fridge for 3 hours.",
+     "duration_min": 180,
+     "look_for": "The bottle feels cold all over. Warm fizz foams up and spills."
     },
     {
-     "instruction": "Add a splash of {{ing:cranberry-juice}}."
+     "step_group": "Get ready",
+     "instruction": "Put out 6 glasses. Drop a few of {{ing:raspberries}} into each. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Top up with chilled {{ing:sparkling-wine}}."
+     "step_group": "Pour",
+     "instruction": "Add a splash of {{ing:cranberry-juice}} to each glass. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Pour",
+     "instruction": "Ease the cork out under the tea towel. Top up each glass slowly. About 2 minutes.",
+     "about_min": 2,
+     "how": "Hold the cork and twist the bottle, so the gas escapes with a sigh, not a pop. Pour down the side of a tilted glass.",
+     "look_for": "Pink and fizzing, with the raspberries bobbing. Pour in two goes if it foams up."
     }
    ],
    "swaps": [
@@ -3788,6 +4278,14 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 0,
+   "equipment": [
+    "4 tall glasses",
+    "a sharp knife and chopping board",
+    "a teaspoon"
+   ],
    "method_note": "The spirit is dark rum.",
    "ingredients": [
     {
@@ -3798,26 +4296,43 @@
     {
      "ref": "ginger-beer",
      "quantity": 800,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Fill 4 glasses with ice."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lime}} into wedges. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pour in {{ing:ginger-beer}}."
+     "step_group": "Get ready",
+     "instruction": "Fill 4 tall glasses with ice. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Float {{ing:spirit-40}} on top."
+     "step_group": "Pour",
+     "instruction": "Pour in {{ing:ginger-beer}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add a wedge of {{ing:lime}}."
+     "step_group": "Pour",
+     "instruction": "Pour {{ing:spirit-40}} slowly over the back of a spoon, so it floats on top. About 1 minute.",
+     "about_min": 1,
+     "how": "Hold the teaspoon upside down against the inside of the glass, above the ginger beer, and pour the rum onto it a little at a time.",
+     "look_for": "A dark cloud of rum sitting on the pale ginger beer, like a storm coming in."
+    },
+    {
+     "step_group": "Pour",
+     "instruction": "Squeeze a lime wedge into each glass and drop it in. About 1 minute.",
+     "about_min": 1
     }
    ]
   }
