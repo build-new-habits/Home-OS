@@ -19947,6 +19947,138 @@
    ]
   },
   {
+   "slug": "part-hob-pasta-beef-ragu-rag",
+   "name": "Ragù (from Slow beef ragù on the hob)",
+   "part": "Ragù",
+   "part_of": {
+    "slug": "hob-pasta-beef-ragu",
+    "name": "Slow beef ragù on the hob"
+   },
+   "cuisine": "Italian",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [],
+   "prep_minutes": 10,
+   "cook_minutes": 81,
+   "method_note": "Part of Slow beef ragù on the hob, on its own.",
+   "ingredients": [
+    {
+     "ref": "beef-mince-20-fat",
+     "quantity": 500,
+     "unit": "g"
+    },
+    {
+     "ref": "onion-medium",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "finely chopped"
+    },
+    {
+     "ref": "carrot-medium",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "peeled, finely diced"
+    },
+    {
+     "ref": "celery-stick",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "finely diced"
+    },
+    {
+     "ref": "wine-red",
+     "quantity": 150,
+     "unit": "ml"
+    },
+    {
+     "ref": "chopped-tomatoes-tinned",
+     "quantity": 2,
+     "unit": "item"
+    },
+    {
+     "ref": "milk-whole",
+     "quantity": 100,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small even pieces, about the size of a pea.",
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Finely dice. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about the size of a pea, so they melt into the sauce."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely dice {{ing:celery-stick}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:wine-red}} and {{ing:milk-whole}}. Open {{ing:chopped-tomatoes-tinned}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The ragù",
+     "instruction": "On a medium-high heat, brown {{ing:beef-mince-20-fat}} for 8 minutes.",
+     "duration_min": 8,
+     "how": "No oil: the mince has plenty of fat. Spread it out, leave it a minute, then break it up and turn.",
+     "look_for": "Brown and crumbly with crisp bits, no grey or pink left. Pale and steaming means the pan is crowded: give it longer.",
+     "note": "Wash your hands after raw mince.",
+     "technique": "brown-mince"
+    },
+    {
+     "step_group": "The ragù",
+     "instruction": "Add the onion, carrot and celery. On a medium heat, cook for 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Vegetables soft and the onion see-through. Stir so nothing catches.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The ragù",
+     "instruction": "Pour in the wine. Bubble on a high heat for 2 minutes.",
+     "duration_min": 2,
+     "how": "Scrape the brown bits off the bottom as it bubbles.",
+     "look_for": "Reduced by about half, with no sharp smell of alcohol.",
+     "technique": "reduce"
+    },
+    {
+     "step_group": "The ragù",
+     "instruction": "Add the tomatoes and milk. On a medium-high heat, bring to the boil, about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Bubbling across the surface."
+    },
+    {
+     "step_group": "The ragù",
+     "instruction": "Turn to low. Simmer with the lid ajar for 1 hour, until thick and rich.",
+     "duration_min": 60,
+     "how": "Barely bubbling. Stir every 15 minutes, scraping the bottom. Add a splash of water if it gets too thick before the hour is up.",
+     "look_for": "Deep red-brown and thick, the meat very tender. Catching on the bottom: lower the heat.",
+     "technique": "simmer"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a vegetable peeler",
+    "a large, heavy saucepan or casserole with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a large pan for the pasta",
+    "a colander",
+    "a mug",
+    "tongs"
+   ]
+  },
+  {
    "slug": "part-chef-venison-ragu-rag",
    "name": "Ragù (from Venison ragù with pappardelle-style ribbons)",
    "part": "Ragù",
@@ -25206,7 +25338,8 @@
    "dietary_tags": [
     "vegetarian"
    ],
-   "cook_minutes": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 3,
    "method_note": "Part of Fettuccine-style alfredo, on its own.",
    "ingredients": [
     {
@@ -25222,7 +25355,8 @@
     {
      "ref": "parmesan",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     },
     {
      "ref": "nutmeg",
@@ -25232,12 +25366,39 @@
    ],
    "steps": [
     {
-     "instruction": "Melt {{ing:butter-unsalted}} with {{ing:double-cream}}. Bubble 2 minutes.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Fine and fluffy. Coarse pieces melt into strings."
     },
     {
-     "instruction": "Stir in grated {{ing:parmesan}} and {{ing:nutmeg}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:double-cream}} and {{ing:butter-unsalted}}. Grate in {{ing:nutmeg}} or measure it. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "When 4 minutes remain, melt the butter in the cream on a medium-low heat. Bubble for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Gentle bubbles and a little thicker, like custard. A hard boil can split it.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Off the heat, stir in the parmesan and nutmeg for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Cheese melted into a smooth sauce. Stringy cheese means it was too hot: add a splash of pasta water."
     }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a fine grater",
+    "a large pan for the pasta",
+    "a colander",
+    "a mug",
+    "a large frying pan or wide saucepan",
+    "a wooden spoon",
+    "tongs"
    ]
   },
   {
@@ -26429,6 +26590,7 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "prep_minutes": 7,
    "cook_minutes": 7,
    "method_note": "Part of Pasta primavera, on its own.",
    "ingredients": [
@@ -26440,12 +26602,14 @@
     {
      "ref": "courgette",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved lengthways, sliced (5 mm)"
     },
     {
      "ref": "asparagus",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "woody ends snapped off, cut into 3 cm pieces"
     },
     {
      "ref": "peas-frozen",
@@ -26455,18 +26619,57 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:courgette}} and {{ing:asparagus}}. Fry in {{ing:olive-oil}} 5 minutes.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:courgette}} lengthways. Slice into 5 mm half-moons. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:peas-frozen}}. Cook 2 minutes. Add the zest and juice of {{ing:lemon}}.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Snap the woody ends off {{ing:asparagus}}. Cut into 3 cm pieces. About 2 minutes.",
+     "about_min": 2,
+     "how": "Bend each spear near the bottom; it snaps where the tough part ends."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Zest {{ing:lemon}}, then juice it. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "While it cooks, fry the courgette and asparagus in {{ing:olive-oil}} on a medium-high heat for 5 minutes.",
+     "duration_min": 5,
+     "how": "Spread them out in one layer and stir every minute.",
+     "look_for": "Golden in patches and tender with a little bite. Floppy and grey means too long.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the peas. Cook for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Peas bright green and hot through."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Off the heat, stir in the lemon zest and juice. About 1 minute.",
+     "about_min": 1
     }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a lemon squeezer",
+    "a large pan for the pasta",
+    "a colander",
+    "a mug",
+    "a large frying pan",
+    "tongs"
    ]
   },
   {
@@ -26510,46 +26713,6 @@
     },
     {
      "instruction": "Melt {{ing:butter-unsalted}} with {{ing:black-pepper-ground}} in the empty pan."
-    }
-   ]
-  },
-  {
-   "slug": "part-hob-pasta-pesto-beans-sauce",
-   "name": "Sauce (from Pesto pasta with green beans and potato)",
-   "part": "Sauce",
-   "part_of": {
-    "slug": "hob-pasta-pesto-beans",
-    "name": "Pesto pasta with green beans and potato"
-   },
-   "cuisine": "Italian",
-   "budget_tier": "budget",
-   "default_slot": "dinner",
-   "default_serves": 4,
-   "dietary_tags": [
-    "vegetarian"
-   ],
-   "cook_minutes": 15,
-   "method_note": "Part of Pesto pasta with green beans and potato, on its own.",
-   "ingredients": [
-    {
-     "ref": "potato-medium",
-     "quantity": 1,
-     "unit": "item"
-    },
-    {
-     "ref": "green-beans",
-     "quantity": 150,
-     "unit": "g"
-    }
-   ],
-   "steps": [
-    {
-     "instruction": "Dice {{ing:potato-medium}}. Add to the pasta water for the last 10 minutes.",
-     "duration_min": 10
-    },
-    {
-     "instruction": "Add {{ing:green-beans}} for the last 5 minutes.",
-     "duration_min": 5
     }
    ]
   },
