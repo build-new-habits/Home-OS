@@ -12381,6 +12381,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 45,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a sieve",
+    "a stick blender or jug blender",
+    "a ladle"
+   ],
    "method_note": "Keeps three days in the fridge and freezes well.",
    "course": "starter",
    "ingredients": [
@@ -12392,17 +12404,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "lentils-red-dry",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -12412,37 +12427,92 @@
     {
      "ref": "stock-vegetable",
      "quantity": 1000,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, large pan, spoon, jug, sieve and blender. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small even pieces, about the size of a pea.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:garlic-clove}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. About 1 minute.",
+     "about_min": 1,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:lentils-red-dry}} and {{ing:chopped-tomatoes-tinned}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:lentils-red-dry}} in the sieve under the cold tap. About 1 minute.",
+     "about_min": 1,
+     "look_for": "The water runs almost clear instead of cloudy."
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} in the jug. Open {{ing:chopped-tomatoes-tinned}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Blend until smooth."
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the onion in {{ing:olive-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt; it draws the water out. Stir every minute or two.",
+     "look_for": "Soft, see-through and only lightly golden. Dark brown bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Tear over {{ing:fresh-basil}}."
+     "step_group": "The soup",
+     "instruction": "Add the garlic. Stir on a medium-low heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells sweet and nutty. Browned garlic tastes bitter, so keep it moving."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the lentils, tomatoes and stock. On a high heat, bring to the boil, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn to low. Simmer with the lid ajar for 20 minutes, until the lentils have collapsed.",
+     "duration_min": 20,
+     "how": "Small, lazy bubbles. Stir every 5 minutes: red lentils sink and catch on the bottom.",
+     "look_for": "Lentils soft, pale and falling apart into the soup. If it looks thick and sticky, add a splash of water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Off the heat, blend until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "With a stick blender, keep the head under the surface. With a jug blender, fill it no more than half full and hold the lid down with a tea towel; hot soup pushes up.",
+     "look_for": "Smooth and velvety, coating the back of a spoon. Too thick: add a splash of water."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "On a low heat, warm for 2 minutes. Taste and add salt and pepper.",
+     "duration_min": 2,
+     "look_for": "Steaming but not boiling. Taste a spoonful: it should taste rounded, not flat.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into bowls. Scatter over {{ing:fresh-basil}}. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -12457,7 +12527,20 @@
     "vegetarian",
     "gluten_free"
    ],
-   "method_note": "Keeps three days in the fridge and freezes well.",
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 45,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a vegetable peeler",
+    "a colander",
+    "a stick blender or jug blender",
+    "a ladle"
+   ],
+   "method_note": "Keeps three days in the fridge and freezes well. Stilton is salty, so taste before adding salt.",
    "course": "starter",
    "ingredients": [
     {
@@ -12468,47 +12551,94 @@
     {
      "ref": "leek",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, sliced and washed"
     },
     {
      "ref": "potato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 2 cm chunks"
     },
     {
      "ref": "stock-vegetable",
      "quantity": 1000,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "stilton",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, peeler, colander, large pan, spoon, jug and blender. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:butter-unsalted}}."
+     "step_group": "Get ready",
+     "instruction": "Trim and slice {{ing:leek}} into 1 cm rings. Wash in the colander. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut off the root and the dark green tops. Rinse the rings under the tap, separating them with your fingers.",
+     "look_for": "No grit left between the layers.",
+     "technique": "wash-leeks"
     },
     {
-     "instruction": "Chop {{ing:leek}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Cut into 2 cm chunks. About 5 minutes.",
+     "about_min": 5,
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Add {{ing:potato-medium}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} in the jug. Crumble {{ing:stilton}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the leeks in {{ing:butter-unsalted}} for 10 minutes, until soft.",
+     "duration_min": 10,
+     "how": "Add a pinch of salt and stir every couple of minutes. A lid on for the first 5 minutes helps them soften.",
+     "look_for": "Silky, floppy and bright, not browned. Brown edges mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Blend until smooth."
+     "step_group": "The soup",
+     "instruction": "Add the potato and stock. On a high heat, bring to the boil, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Big bubbles breaking across the whole surface."
     },
     {
-     "instruction": "Stir in crumbled {{ing:stilton}}."
+     "step_group": "The soup",
+     "instruction": "Turn to low. Simmer with the lid ajar for 20 minutes, until the potato is soft.",
+     "duration_min": 20,
+     "how": "Small, lazy bubbles, not a rolling boil. Stir now and then so nothing catches on the bottom.",
+     "look_for": "A knife slides into a chunk of potato with no push.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Off the heat, blend until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "With a stick blender, keep the head under the surface. With a jug blender, fill it no more than half full and hold the lid down with a tea towel; hot soup pushes up.",
+     "look_for": "Smooth and velvety, coating the back of a spoon. Too thick: add a splash of water."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "On a low heat, stir in the Stilton for 2 minutes, until melted.",
+     "duration_min": 2,
+     "how": "Keep it below a simmer and stir all the time.",
+     "look_for": "Smooth and pale green with no lumps of cheese. If it boils, the cheese can turn grainy."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste. Add pepper, and salt only if needed. Ladle into bowls. About 2 minutes.",
+     "about_min": 2,
+     "technique": "season-taste"
     }
    ]
   },
@@ -12523,6 +12653,20 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 45,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a vegetable peeler",
+    "a fine grater",
+    "a lemon squeezer",
+    "a stick blender or jug blender",
+    "a ladle"
+   ],
    "method_note": "Keeps three days in the fridge and freezes well.",
    "course": "starter",
    "ingredients": [
@@ -12534,27 +12678,32 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "carrot-large",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, sliced 1 cm thick"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "stock-vegetable",
      "quantity": 1000,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "creme-fraiche",
@@ -12564,27 +12713,86 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, peeler, grater, squeezer, large pan, jug and blender. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small even pieces, about the size of a pea.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:ginger-fresh}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon, then grate on the fine side."
     },
     {
-     "instruction": "Add {{ing:carrot-large}} and {{ing:orange}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-large}}. Slice into 1 cm rounds. About 6 minutes.",
+     "about_min": 6,
+     "look_for": "Even slices, so they all soften at the same time.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Zest {{ing:orange}}, then squeeze the juice into a cup. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Blend until smooth."
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} in the jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Swirl in {{ing:creme-fraiche}}."
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the onion in {{ing:olive-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt; it draws the water out. Stir every minute or two.",
+     "look_for": "Soft, see-through and only lightly golden. Dark brown bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the ginger. Stir on a medium-low heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells warm and peppery. Do not let it brown."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the carrots, orange zest and stock. On a high heat, bring to the boil, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn to low. Simmer with the lid ajar for 20 minutes, until the carrots are soft.",
+     "duration_min": 20,
+     "how": "Small, lazy bubbles, not a rolling boil. Stir now and then so nothing catches on the bottom.",
+     "look_for": "A knife slides into a carrot slice with no push. Firm carrot will not blend smooth.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Off the heat, blend until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "With a stick blender, keep the head under the surface. With a jug blender, fill it no more than half full and hold the lid down with a tea towel; hot soup pushes up.",
+     "look_for": "Smooth and velvety, coating the back of a spoon. Too thick: add a splash of water."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "On a low heat, warm for 2 minutes. Stir in the orange juice. Taste and add salt and pepper.",
+     "duration_min": 2,
+     "look_for": "Steaming but not boiling. It should taste sweet, warm and a little sharp.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into bowls. Swirl in {{ing:creme-fraiche}}. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -12599,23 +12807,37 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 40,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a colander or sieve",
+    "a ladle"
+   ],
    "method_note": "Keeps three days in the fridge and freezes well.",
    "course": "starter",
    "ingredients": [
     {
      "ref": "chorizo",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skinned, diced (1 cm)"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "cannellini-beans-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -12630,43 +12852,104 @@
     {
      "ref": "stock-chicken",
      "quantity": 800,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "kale",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "tough stalks removed, shredded"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, colander, large pan, spoon and jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:chorizo}}."
+     "step_group": "Get ready",
+     "instruction": "Peel the skin off {{ing:chorizo}}. Dice into 1 cm pieces. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small even pieces, about the size of a pea.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:cannellini-beans-tinned}}, {{ing:chopped-tomatoes-tinned}} and {{ing:smoked-paprika}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:cannellini-beans-tinned}} in the colander. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:stock-chicken}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Strip {{ing:kale}} off its stalks. Shred the leaves. About 3 minutes.",
+     "about_min": 3,
+     "how": "Hold the stalk end and pull the leaf away. Roll the leaves up and slice across about 1 cm wide."
     },
     {
-     "instruction": "Add {{ing:kale}}. Simmer 8 minutes more.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-chicken}}. Open {{ing:chopped-tomatoes-tinned}}. Chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Scatter with {{ing:fresh-parsley}}."
+     "step_group": "The soup",
+     "instruction": "Put the chorizo in the dry pan. On a medium heat, fry for 4 minutes.",
+     "duration_min": 4,
+     "how": "No oil needed; the chorizo lets out its own. Stir now and then.",
+     "look_for": "Edges crisp and the pan full of orange oil. Dark, smoking oil means too hot: turn it down."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the onion in the chorizo oil for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt; it draws the water out. Stir every minute or two.",
+     "look_for": "Soft, see-through and only lightly golden. Dark brown bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Stir in {{ing:smoked-paprika}} for 30 seconds.",
+     "about_min": 1,
+     "look_for": "Smells smoky and toasty. It burns fast, so add the next step straight after.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the beans, tomatoes and stock. On a high heat, bring to the boil, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn to low. Simmer with the lid ajar for 15 minutes, until slightly thickened.",
+     "duration_min": 15,
+     "how": "Small, lazy bubbles, not a rolling boil. Stir now and then so nothing catches on the bottom.",
+     "look_for": "Thicker than when it went in, with the flavours run together. Taste a bean: soft right through.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Stir in the kale. Simmer on a low heat for 6 minutes, until tender.",
+     "duration_min": 6,
+     "look_for": "Dark green and tender with a little chew. Pale, grey-green kale has gone too long.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and add salt and pepper. Ladle into bowls with the parsley. About 2 minutes.",
+     "about_min": 2,
+     "technique": "season-taste"
     }
    ]
   },
@@ -12681,6 +12964,19 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 40,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a vegetable peeler",
+    "a colander or sieve",
+    "a ladle",
+    "scissors"
+   ],
    "method_note": "Keeps three days in the fridge and freezes well.",
    "course": "starter",
    "ingredients": [
@@ -12692,22 +12988,26 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "potato-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, diced (1.5 cm)"
     },
     {
      "ref": "sweetcorn-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "stock-vegetable",
      "quantity": 600,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "milk-whole",
@@ -12717,29 +13017,79 @@
     {
      "ref": "chives",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "snipped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, peeler, colander, large pan, spoon, jug and scissors. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:butter-unsalted}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small even pieces, about the size of a pea.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Dice into 1.5 cm cubes. About 6 minutes.",
+     "about_min": 6,
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Add {{ing:potato-medium}} and {{ing:sweetcorn-tinned}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:sweetcorn-tinned}}. Make up {{ing:stock-vegetable}} in the jug. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}} and {{ing:milk-whole}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:milk-whole}}. Snip {{ing:chives}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Snip over {{ing:chives}}."
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the onion in {{ing:butter-unsalted}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt; it draws the water out. Stir every minute or two.",
+     "look_for": "Soft, see-through and only lightly golden. Dark brown bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the potato and stock. On a high heat, bring to the boil, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn to low. Simmer with the lid on for 12 minutes, until the potato is soft.",
+     "duration_min": 12,
+     "how": "Small, lazy bubbles. The stock barely covers the potato; that is right for a chowder.",
+     "look_for": "A knife slides into a cube of potato with no push.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Squash a few potato cubes against the side of the pan. About 1 minute.",
+     "about_min": 1,
+     "look_for": "The broth turns cloudy and a little thicker, with most cubes still whole."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the sweetcorn and milk. On a low heat, warm for 5 minutes without boiling.",
+     "duration_min": 5,
+     "how": "Stir now and then. Milk can catch on the bottom or boil over.",
+     "look_for": "Steaming with a few bubbles at the edge. A rolling boil can make the milk split."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and add salt and pepper. Ladle into bowls with the chives. About 2 minutes.",
+     "about_min": 2,
+     "technique": "season-taste"
     }
    ]
   },
@@ -12753,7 +13103,20 @@
    "dietary_tags": [
     "gluten_free"
    ],
-   "method_note": "Keeps three days in the fridge and freezes well.",
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 40,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a vegetable peeler",
+    "a colander",
+    "a sieve",
+    "a ladle"
+   ],
+   "method_note": "Keeps two days in the fridge. Reheat gently and do not boil. Smoked fish is salty, so taste before adding salt.",
    "course": "starter",
    "ingredients": [
     {
@@ -12764,17 +13127,20 @@
     {
      "ref": "leek",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, sliced and washed"
     },
     {
      "ref": "potato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, diced (1.5 cm)"
     },
     {
      "ref": "haddock-smoked",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skinned, cut into 3 cm chunks"
     },
     {
      "ref": "milk-whole",
@@ -12784,38 +13150,83 @@
     {
      "ref": "sweetcorn-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, peeler, colander, sieve, large pan, spoon and jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:butter-unsalted}}."
+     "step_group": "Get ready",
+     "instruction": "Trim and slice {{ing:leek}} into 1 cm rings. Wash in the colander. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "No grit left between the layers.",
+     "technique": "wash-leeks"
     },
     {
-     "instruction": "Chop {{ing:leek}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Dice into 1.5 cm cubes. About 4 minutes.",
+     "about_min": 4,
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Add {{ing:potato-medium}} and {{ing:haddock-smoked}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Skin {{ing:haddock-smoked}}. Cut into 3 cm chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Lay it skin down. Slide the knife between skin and flesh, holding the skin tight. Run a finger over it for bones.",
+     "note": "Wash your hands and the board after raw fish."
     },
     {
-     "instruction": "Add {{ing:milk-whole}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:sweetcorn-tinned}}. Measure out {{ing:milk-whole}}. Chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:sweetcorn-tinned}}. Simmer 8 minutes more.",
-     "duration_min": 8
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the leek in {{ing:butter-unsalted}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt; it draws the water out. Stir every minute or two.",
+     "look_for": "Soft, see-through and only lightly golden. Dark brown bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Scatter with {{ing:fresh-parsley}}."
+     "step_group": "The soup",
+     "instruction": "Add the potato and milk. On a medium heat, bring to a gentle simmer, about 6 minutes.",
+     "duration_min": 6,
+     "how": "Stir now and then. Milk catches and boils over if it is rushed.",
+     "look_for": "Small bubbles at the edge and steam rising. Do not let it rise up the pan."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn to low. Simmer with the lid ajar for 12 minutes, until the potato is soft.",
+     "duration_min": 12,
+     "how": "Stir every few minutes, scraping the bottom.",
+     "look_for": "A knife slides into a cube of potato with no push.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the haddock and sweetcorn. Poach on a low heat for 5 minutes.",
+     "duration_min": 5,
+     "how": "Push the fish under the milk. Stir gently once so the chunks stay whole.",
+     "look_for": "Fish opaque all the way through and flaking when pressed. Glassy in the middle needs another minute.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and add pepper, and salt if needed. Ladle into bowls with the parsley. About 2 minutes.",
+     "about_min": 2,
+     "technique": "season-taste"
     }
    ]
   },
@@ -12832,6 +13243,19 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 18,
+   "cook_minutes": 45,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a vegetable peeler",
+    "a sieve",
+    "a stick blender or jug blender",
+    "a ladle"
+   ],
    "method_note": "Keeps three days in the fridge and freezes well.",
    "course": "starter",
    "ingredients": [
@@ -12843,22 +13267,26 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, deseeded, cut into 2 cm chunks"
     },
     {
      "ref": "lentils-red-dry",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "garam-masala",
@@ -12868,7 +13296,8 @@
     {
      "ref": "stock-vegetable",
      "quantity": 1200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "coconut-yoghurt",
@@ -12878,27 +13307,83 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, peeler, sieve, large pan, spoon, jug and blender. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small even pieces, about the size of a pea.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:garlic-clove}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. About 1 minute.",
+     "about_min": 1,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:butternut-squash}}, {{ing:lentils-red-dry}} and {{ing:garam-masala}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Peel and deseed {{ing:butternut-squash}}. Cut into 2 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Cut off both ends, then split the neck from the round base. Peel each piece standing flat. Scoop the seeds out with a spoon.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:lentils-red-dry}} in the sieve. Make up {{ing:stock-vegetable}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Rinsing water almost clear."
     },
     {
-     "instruction": "Blend until smooth."
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the onion in {{ing:vegetable-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt; it draws the water out. Stir every minute or two.",
+     "look_for": "Soft, see-through and only lightly golden. Dark brown bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Swirl in {{ing:coconut-yoghurt}}."
+     "step_group": "The soup",
+     "instruction": "Add the garlic and {{ing:garam-masala}}. Stir on a medium-low heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty. Spices that smell sharp or smoke have burnt.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the squash, lentils and stock. On a high heat, bring to the boil, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn to low. Simmer with the lid ajar for 25 minutes, until the squash is soft.",
+     "duration_min": 25,
+     "how": "Small, lazy bubbles. Stir every 5 minutes: the lentils sink and catch.",
+     "look_for": "A knife slides into the squash with no push, and the lentils have collapsed.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Off the heat, blend until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "With a stick blender, keep the head under the surface. With a jug blender, fill it no more than half full and hold the lid down with a tea towel; hot soup pushes up.",
+     "look_for": "Smooth and velvety, coating the back of a spoon. Too thick: add a splash of water."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "On a low heat, warm for 2 minutes. Taste and add salt and pepper.",
+     "duration_min": 2,
+     "look_for": "Steaming but not boiling. Taste a spoonful: it should taste rounded, not flat.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into bowls. Swirl in {{ing:coconut-yoghurt}}. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -12913,6 +13398,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 55,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a vegetable peeler",
+    "a sieve",
+    "a lemon squeezer",
+    "a plate and two forks",
+    "a meat thermometer (if you have one)",
+    "a ladle"
+   ],
    "method_note": "Keeps three days in the fridge and freezes well.",
    "course": "starter",
    "ingredients": [
@@ -12924,12 +13424,14 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, diced (1 cm)"
     },
     {
      "ref": "chicken-breast-skinless",
@@ -12939,44 +13441,108 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "stock-chicken",
      "quantity": 1500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "lemon",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-dill",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, peeler, sieve, squeezer, large pan, jug, plate and forks. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small even pieces, about the size of a pea.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:carrot-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Dice into 1 cm cubes. About 4 minutes.",
+     "about_min": 4,
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Add {{ing:chicken-breast-skinless}} and {{ing:rice-basmati-dry}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in the sieve. Make up {{ing:stock-chicken}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Rinsing water runs clearer, so the soup stays clear too."
     },
     {
-     "instruction": "Add {{ing:stock-chicken}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Squeeze {{ing:lemon}}. Chop {{ing:fresh-dill}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Squeeze in {{ing:lemon}}. Scatter {{ing:fresh-dill}}."
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the onion and carrot in {{ing:olive-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt; it draws the water out. Stir every minute or two.",
+     "look_for": "Soft, see-through and only lightly golden. Dark brown bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the stock. On a high heat, bring to the boil, about 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add {{ing:chicken-breast-skinless}} whole. Turn to low. Poach with the lid on for 15 minutes.",
+     "duration_min": 15,
+     "how": "Lay the breasts flat so the stock covers them. Gentle bubbles only; a hard boil makes chicken tough.",
+     "look_for": "Firm and white right through when cut at the thickest point, juices clear, 75C on a thermometer.",
+     "note": "Wash your hands after handling raw chicken.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Lift the chicken onto the plate. Add the rice. Simmer on a low heat for 12 minutes.",
+     "duration_min": 12,
+     "look_for": "Rice grains soft right through with no chalky middle.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Shred the chicken with two forks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Hold the breast with one fork and pull the other through it, along the grain.",
+     "look_for": "Bite-sized strands. Any pink in the middle: return it to the pan for 5 minutes more.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Return the chicken. Warm on a low heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Steaming all through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Off the heat, stir in the lemon juice. Taste and season. Add the dill. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Bright and lemony, not sour. Rice keeps soaking up stock, so add water when reheating.",
+     "technique": "season-taste"
     }
    ]
   },
@@ -12992,7 +13558,18 @@
     "vegan",
     "dairy_free"
    ],
-   "method_note": "Keeps three days in the fridge and freezes well.",
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 25,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "kitchen paper",
+    "a ladle"
+   ],
+   "method_note": "Keeps three days in the fridge. Many kimchis contain fish sauce or shrimp: check the label for a vegan one.",
    "course": "starter",
    "ingredients": [
     {
@@ -13003,12 +13580,14 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "kimchi",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped, juice kept"
     },
     {
      "ref": "gochujang",
@@ -13018,7 +13597,8 @@
     {
      "ref": "tofu-firm",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, cut into 2 cm cubes"
     },
     {
      "ref": "stock-vegetable",
@@ -13028,29 +13608,80 @@
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, kitchen paper, large pan, spoon and jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:sesame-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:kimchi}} on the board. Keep its juice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the juice off the board into the bowl with the kimchi; it carries much of the flavour."
     },
     {
-     "instruction": "Add {{ing:kimchi}}, {{ing:gochujang}} and {{ing:tofu-firm}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tofu-firm}}. Pat dry. Cut into 2 cm cubes. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:spring-onion}}. Measure out {{ing:stock-vegetable}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Scatter with sliced {{ing:spring-onion}}."
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, fry the garlic in {{ing:sesame-oil}} for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells sweet, garlic barely golden. Brown garlic tastes bitter."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the kimchi. Turn to medium. Fry for 3 minutes, stirring.",
+     "duration_min": 3,
+     "look_for": "Softened and sizzling, smelling sour and savoury. Dark, sticky bits mean too hot."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Stir in {{ing:gochujang}} for 30 seconds.",
+     "about_min": 1,
+     "look_for": "Paste coats the kimchi and smells sweet and spicy."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the stock and kimchi juice. On a high heat, bring to the boil, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn to low. Simmer for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Deep red and cloudy, tasting sour, savoury and hot.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Slide in the tofu. Simmer on a low heat for 5 minutes, stirring gently.",
+     "duration_min": 5,
+     "how": "Stir with the back of the spoon so the cubes do not break.",
+     "look_for": "Tofu hot right through and stained pink at the edges."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste; add salt if needed. Ladle into bowls with the spring onion. About 2 minutes.",
+     "about_min": 2,
+     "technique": "season-taste"
     }
    ]
   },
@@ -13066,23 +13697,38 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 30,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a fine grater",
+    "kitchen paper",
+    "a ladle"
+   ],
    "method_note": "Keeps three days in the fridge and freezes well.",
    "course": "starter",
    "ingredients": [
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "mushroom-chestnut",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "soy-sauce",
@@ -13102,38 +13748,81 @@
     {
      "ref": "tofu-firm",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, cut into thin strips"
     },
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, grater, kitchen paper, large pan, spoon and jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add a splash of water."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon, then grate on the fine side."
     },
     {
-     "instruction": "Chop {{ing:ginger-fresh}} and {{ing:chilli-fresh}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:chilli-fresh}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Keep the seeds for more heat, or scrape them out for less. Wash your hands after."
     },
     {
-     "instruction": "Add {{ing:mushroom-chestnut}}, {{ing:soy-sauce}} and {{ing:rice-vinegar}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Wipe and thinly slice {{ing:mushroom-chestnut}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tofu-firm}}. Pat dry. Cut into thin strips. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:tofu-firm}}. Simmer 8 minutes more.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:spring-onion}}. Measure out {{ing:stock-vegetable}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Scatter with sliced {{ing:spring-onion}}."
+     "step_group": "The soup",
+     "instruction": "Put the stock, ginger and chilli in the pan. On a high heat, bring to the boil, about 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Big bubbles across the whole surface and a sharp ginger smell.",
+     "note": "No oil here: the aromatics flavour the broth directly."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the mushrooms and {{ing:soy-sauce}}. Turn to low. Simmer for 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Mushrooms soft, dark and floppy, and the broth brown and savoury.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Slide in the tofu. Simmer on a low heat for 4 minutes.",
+     "duration_min": 4,
+     "how": "Stir gently with the back of the spoon so the strips stay whole.",
+     "look_for": "Tofu hot right through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Off the heat, stir in {{ing:rice-vinegar}}. Taste. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Sharp and peppery-hot together. The vinegar goes in last so its sourness stays bright.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into bowls. Scatter with the spring onion. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -13150,7 +13839,21 @@
     "gluten_free",
     "dairy_free"
    ],
-   "method_note": "Keeps three days in the fridge and freezes well.",
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 45,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a vegetable peeler",
+    "a large spoon for the seeds",
+    "a lemon squeezer",
+    "a stick blender or jug blender",
+    "a ladle"
+   ],
+   "method_note": "Keeps three days in the fridge and freezes well. Some red curry pastes contain shrimp: check the label for a vegan one.",
    "course": "starter",
    "ingredients": [
     {
@@ -13161,7 +13864,8 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "thai-red-curry-paste",
@@ -13171,47 +13875,101 @@
     {
      "ref": "pumpkin",
      "quantity": 800,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled, deseeded, cut into 2 cm chunks"
     },
     {
      "ref": "stock-vegetable",
      "quantity": 700,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, peeler, spoon, squeezer, large pan, jug and blender. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small even pieces, about the size of a pea.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:thai-red-curry-paste}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and deseed {{ing:pumpkin}}. Cut into 2 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Cut it into wedges first; they sit flat and are safer to peel. Scrape the seeds and strings out with a spoon.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Add {{ing:pumpkin}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}}. Shake and open {{ing:coconut-milk-tinned}}. Squeeze {{ing:lime}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}} and {{ing:coconut-milk-tinned}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the onion in {{ing:vegetable-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt; it draws the water out. Stir every minute or two.",
+     "look_for": "Soft, see-through and only lightly golden. Dark brown bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Blend until smooth."
+     "step_group": "The soup",
+     "instruction": "Add {{ing:thai-red-curry-paste}}. Stir on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The paste darkens a shade and smells fragrant. Catching and smoking means too hot.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}."
+     "step_group": "The soup",
+     "instruction": "Add the pumpkin, stock and coconut milk. On a medium heat, bring to the boil, about 8 minutes.",
+     "duration_min": 8,
+     "how": "Medium, not high: coconut milk catches on the bottom.",
+     "look_for": "Bubbles breaking across the surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn to low. Simmer with the lid ajar for 20 minutes, until the pumpkin is soft.",
+     "duration_min": 20,
+     "how": "Small, lazy bubbles, not a rolling boil. Stir now and then so nothing catches on the bottom.",
+     "look_for": "A knife slides into a chunk of pumpkin with no push.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Off the heat, blend until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "With a stick blender, keep the head under the surface. With a jug blender, fill it no more than half full and hold the lid down with a tea towel; hot soup pushes up.",
+     "look_for": "Smooth and velvety, coating the back of a spoon. Too thick: add a splash of water."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "On a low heat, warm for 2 minutes. Stir in the lime juice. Taste and add salt and pepper.",
+     "duration_min": 2,
+     "look_for": "Steaming but not boiling. It should taste sweet, warm and lightly sharp.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into bowls. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -13225,7 +13983,18 @@
    "dietary_tags": [
     "vegetarian"
    ],
-   "method_note": "Keeps three days in the fridge and freezes well.",
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 40,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a colander",
+    "a ladle"
+   ],
+   "method_note": "Best eaten the day it is made: the pasta keeps soaking up the broth. Pesto usually contains Parmesan, which is not vegetarian; use a vegetarian pesto.",
    "course": "starter",
    "ingredients": [
     {
@@ -13236,27 +14005,32 @@
     {
      "ref": "leek",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, sliced and washed"
     },
     {
      "ref": "celery-stick",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (1 cm)"
     },
     {
      "ref": "courgette",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (1 cm)"
     },
     {
      "ref": "cannellini-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "stock-vegetable",
      "quantity": 1200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "penne-dry",
@@ -13281,28 +14055,77 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, colander, large pan, spoon and jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Trim and slice {{ing:leek}} into 1 cm rings. Wash in the colander. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "No grit left between the layers.",
+     "technique": "wash-leeks"
     },
     {
-     "instruction": "Chop {{ing:leek}} and {{ing:celery-stick}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Dice {{ing:celery-stick}} and {{ing:courgette}} into 1 cm pieces. About 5 minutes.",
+     "about_min": 5
     },
     {
-     "instruction": "Add {{ing:courgette}} and {{ing:cannellini-beans-tinned}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:cannellini-beans-tinned}}. Make up {{ing:stock-vegetable}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Weigh out {{ing:penne-dry}}, {{ing:peas-frozen}} and {{ing:spinach}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:penne-dry}}, {{ing:peas-frozen}} and {{ing:spinach}}. Simmer 8 minutes more.",
-     "duration_min": 8
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the leek and celery in {{ing:olive-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt; it draws the water out. Stir every minute or two.",
+     "look_for": "Soft, see-through and only lightly golden. Dark brown bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Swirl in {{ing:pesto}}."
+     "step_group": "The soup",
+     "instruction": "Add the courgette. Cook on a medium-low heat for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Courgette glossy and starting to soften at the edges."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the stock and beans. On a high heat, bring to the boil, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the penne. Simmer on a medium heat for 8 minutes, stirring now and then.",
+     "duration_min": 8,
+     "look_for": "Penne nearly tender with a firm centre; it finishes in the next steps.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the peas. Simmer for 3 minutes more.",
+     "duration_min": 3,
+     "look_for": "Peas bright green and hot; penne tender with a slight bite."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Stir in the spinach. Simmer for 1 minute, until wilted.",
+     "duration_min": 1,
+     "look_for": "Leaves collapsed and still bright green.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and season. Ladle into bowls. Swirl in {{ing:pesto}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "season-taste"
     }
    ]
   },
@@ -13317,6 +14140,19 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 55,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a vegetable peeler",
+    "rubber gloves (beetroot stains)",
+    "a stick blender or jug blender",
+    "a ladle"
+   ],
    "method_note": "Keeps three days in the fridge and freezes well.",
    "course": "starter",
    "ingredients": [
@@ -13328,22 +14164,26 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "beetroot-raw",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 2 cm chunks"
     },
     {
      "ref": "potato-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 2 cm chunks"
     },
     {
      "ref": "stock-vegetable",
      "quantity": 1200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "soured-cream",
@@ -13353,32 +14193,80 @@
     {
      "ref": "fresh-dill",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, peeler, gloves, large pan, spoon, jug and blender. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small even pieces, about the size of a pea.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Wearing gloves, peel {{ing:beetroot-raw}}. Cut into 2 cm chunks. About 7 minutes.",
+     "about_min": 7,
+     "note": "Beetroot stains boards and hands. A plastic board or a sheet of baking paper on top helps.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Add {{ing:beetroot-raw}} and {{ing:potato-medium}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Cut into 2 cm chunks. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}}. Chop {{ing:fresh-dill}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Blend until smooth."
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the onion in {{ing:olive-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt; it draws the water out. Stir every minute or two.",
+     "look_for": "Soft, see-through and only lightly golden. Dark brown bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Swirl in {{ing:soured-cream}}. Scatter {{ing:fresh-dill}}."
+     "step_group": "The soup",
+     "instruction": "Add the beetroot, potato and stock. On a high heat, bring to the boil, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn to low. Simmer with the lid ajar for 30 minutes, until the beetroot is soft.",
+     "duration_min": 30,
+     "how": "Small, lazy bubbles, not a rolling boil. Stir now and then so nothing catches on the bottom.",
+     "look_for": "A knife slides into the beetroot with no push. Beetroot takes longer than the potato; test it, not the potato.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Off the heat, blend until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "With a stick blender, keep the head under the surface. With a jug blender, fill it no more than half full and hold the lid down with a tea towel; hot soup pushes up.",
+     "look_for": "Smooth and velvety, coating the back of a spoon. Too thick: add a splash of water."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "On a low heat, warm for 2 minutes. Taste and add salt and pepper.",
+     "duration_min": 2,
+     "look_for": "Steaming but not boiling. Taste a spoonful: it should taste rounded, not flat.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into bowls. Swirl in {{ing:soured-cream}}. Scatter with the dill. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -13395,6 +14283,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 40,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a stick blender or jug blender",
+    "a ladle"
+   ],
    "method_note": "Keeps three days in the fridge and freezes well.",
    "course": "starter",
    "ingredients": [
@@ -13406,12 +14305,14 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "cauliflower-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets, stalk chopped"
     },
     {
      "ref": "cumin-ground",
@@ -13426,42 +14327,102 @@
     {
      "ref": "stock-vegetable",
      "quantity": 1000,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, large pan, spoon, jug and blender. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small even pieces, about the size of a pea.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cauliflower-head}} into small florets. Chop the stalk. About 4 minutes.",
+     "about_min": 4,
+     "how": "Pull off the leaves, cut out the core, and break the head into florets about 3 cm across. Chop the tender stalk small.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Add {{ing:cauliflower-head}}, {{ing:cumin-ground}} and {{ing:turmeric-ground}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}}. Shake and open {{ing:coconut-milk-tinned}}. Chop {{ing:fresh-coriander}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}} and {{ing:coconut-milk-tinned}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the onion in {{ing:vegetable-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt; it draws the water out. Stir every minute or two.",
+     "look_for": "Soft, see-through and only lightly golden. Dark brown bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Blend until smooth."
+     "step_group": "The soup",
+     "instruction": "Add {{ing:cumin-ground}} and {{ing:turmeric-ground}}. Stir on a medium-low heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells warm and earthy and the onion turns yellow. Smoking spices have burnt.",
+     "note": "Turmeric stains: wipe up spills straight away.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}."
+     "step_group": "The soup",
+     "instruction": "Add the cauliflower. Stir for 1 minute to coat in the spices.",
+     "duration_min": 1,
+     "look_for": "Every floret stained golden."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the stock and coconut milk. On a medium heat, bring to the boil, about 7 minutes.",
+     "duration_min": 7,
+     "how": "Medium, not high: coconut milk catches on the bottom.",
+     "look_for": "Bubbles breaking across the surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn to low. Simmer with the lid ajar for 15 minutes, until the cauliflower is soft.",
+     "duration_min": 15,
+     "how": "Small, lazy bubbles, not a rolling boil. Stir now and then so nothing catches on the bottom.",
+     "look_for": "A knife slides into the thickest stalk with no push.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Off the heat, blend until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "With a stick blender, keep the head under the surface. With a jug blender, fill it no more than half full and hold the lid down with a tea towel; hot soup pushes up.",
+     "look_for": "Smooth and velvety, coating the back of a spoon. Too thick: add a splash of water."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "On a low heat, warm for 2 minutes. Taste and add salt and pepper.",
+     "duration_min": 2,
+     "look_for": "Steaming but not boiling. Taste a spoonful: it should taste rounded, not flat.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into bowls. Scatter with the coriander. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -13477,7 +14438,19 @@
     "vegan",
     "dairy_free"
    ],
-   "method_note": "Keeps three days in the fridge and freezes well.",
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 65,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a vegetable peeler",
+    "a sieve",
+    "a ladle"
+   ],
+   "method_note": "Keeps three days in the fridge and freezes well. The barley thickens it as it stands: add water when reheating.",
    "course": "starter",
    "ingredients": [
     {
@@ -13488,54 +14461,103 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, diced (1 cm)"
     },
     {
      "ref": "mushroom-chestnut",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     },
     {
      "ref": "pearl-barley",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "stock-vegetable",
      "quantity": 1500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, peeler, sieve, large pan, spoon and jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small even pieces, about the size of a pea.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:carrot-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Dice into 1 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Add {{ing:mushroom-chestnut}} and {{ing:pearl-barley}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Wipe and slice {{ing:mushroom-chestnut}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:pearl-barley}} in the sieve. Make up {{ing:stock-vegetable}}. Chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Scatter with {{ing:fresh-parsley}}."
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the onion and carrot in {{ing:olive-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt; it draws the water out. Stir every minute or two.",
+     "look_for": "Soft, see-through and only lightly golden. Dark brown bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn to medium-high. Add the mushrooms. Fry for 6 minutes, stirring now and then.",
+     "duration_min": 6,
+     "how": "They give off water first; keep going until it has cooked away.",
+     "look_for": "Pan dry again and the mushrooms browned at the edges. Pale, wet mushrooms make a thin-tasting broth."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the barley and stock. On a high heat, bring to the boil, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn to low. Simmer with the lid ajar for 40 minutes, until the barley is tender.",
+     "duration_min": 40,
+     "how": "Small, lazy bubbles. Stir every 10 minutes; barley settles and catches.",
+     "look_for": "Barley plump and soft with a little chew. Still hard in the middle: give it 10 minutes more.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and add salt and pepper. Ladle into bowls with the parsley. About 2 minutes.",
+     "about_min": 2,
+     "technique": "season-taste"
     }
    ]
   },
@@ -13547,23 +14569,39 @@
    "default_slot": "dinner",
    "default_serves": 6,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 60,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a sieve",
+    "a fine grater",
+    "a ladle",
+    "a meat thermometer (if you have one)"
+   ],
    "method_note": "Keeps three days in the fridge and freezes well.",
    "course": "starter",
    "ingredients": [
     {
      "ref": "sausage-pork",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "skins removed"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "lentils-green-dry",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -13573,7 +14611,8 @@
     {
      "ref": "stock-chicken",
      "quantity": 1200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "spinach",
@@ -13583,33 +14622,81 @@
     {
      "ref": "parmesan",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, sieve, grater, large pan, spoon and jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:sausage-pork}}."
+     "step_group": "Get ready",
+     "instruction": "Slit and peel the skins off {{ing:sausage-pork}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Wash your hands after raw pork."
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small even pieces, about the size of a pea.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:lentils-green-dry}} and {{ing:chopped-tomatoes-tinned}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:lentils-green-dry}}. Make up {{ing:stock-chicken}}. Open {{ing:chopped-tomatoes-tinned}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:stock-chicken}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:parmesan}}. Weigh out {{ing:spinach}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:spinach}}. Simmer 8 minutes more.",
-     "duration_min": 8
+     "step_group": "The soup",
+     "instruction": "Pinch the sausage meat into small balls into the dry pan. Fry on a medium heat for 6 minutes.",
+     "duration_min": 6,
+     "how": "No oil needed; the sausage lets out its own fat. Turn the pieces now and then.",
+     "look_for": "Browned on several sides. They finish cooking in the soup.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Top with grated {{ing:parmesan}}."
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the onion in the sausage fat for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt; it draws the water out. Stir every minute or two.",
+     "look_for": "Soft, see-through and only lightly golden. Dark brown bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the lentils, tomatoes and stock. On a high heat, bring to the boil, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn to low. Simmer with the lid ajar for 35 minutes, until the lentils are tender.",
+     "duration_min": 35,
+     "how": "Small, lazy bubbles. Stir every 10 minutes; lentils catch on the bottom.",
+     "look_for": "Lentils soft right through but holding their shape. Sausage 70C in the middle.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Stir in the spinach. Simmer for 2 minutes, until wilted.",
+     "duration_min": 2,
+     "look_for": "Leaves collapsed and bright green.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and season. Ladle into bowls. Top with the Parmesan. About 2 minutes.",
+     "about_min": 2,
+     "technique": "season-taste"
     }
    ]
   },
@@ -13623,7 +14710,18 @@
    "dietary_tags": [
     "gluten_free"
    ],
-   "method_note": "Keeps three days in the fridge and freezes well.",
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 30,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a stick blender or jug blender",
+    "a ladle"
+   ],
+   "method_note": "Keeps three days in the fridge and freezes well. The peas cook only 4 minutes, so the soup stays bright green.",
    "course": "starter",
    "ingredients": [
     {
@@ -13634,7 +14732,8 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "peas-frozen",
@@ -13644,17 +14743,20 @@
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "stock-chicken",
      "quantity": 900,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "ham-slice",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn into strips"
     },
     {
      "ref": "creme-fraiche",
@@ -13664,31 +14766,66 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, large pan, spoon, jug and blender. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:butter-unsalted}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small even pieces, about the size of a pea.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves off {{ing:fresh-mint}}. Tear {{ing:ham-slice}} into strips. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:peas-frozen}} and {{ing:fresh-mint}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-chicken}}. Weigh out {{ing:peas-frozen}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:stock-chicken}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the onion in {{ing:butter-unsalted}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt; it draws the water out. Stir every minute or two.",
+     "look_for": "Soft, see-through and only lightly golden. Dark brown bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add {{ing:ham-slice}}. Simmer 8 minutes more.",
-     "duration_min": 8
+     "step_group": "The soup",
+     "instruction": "Add the stock. On a high heat, bring to the boil, about 7 minutes.",
+     "duration_min": 7,
+     "look_for": "Big bubbles breaking across the whole surface."
     },
     {
-     "instruction": "Blend until smooth."
+     "step_group": "The soup",
+     "instruction": "Add the peas. Simmer on a medium heat for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Peas bright green and tender. Grey-green peas have gone too long.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Swirl in {{ing:creme-fraiche}}."
+     "step_group": "The soup",
+     "instruction": "Off the heat, add the mint. Blend until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "With a stick blender, keep the head under the surface. With a jug blender, fill it half full and hold the lid down with a tea towel.",
+     "look_for": "Smooth and vivid green. Too thick: add a splash of water."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Stir in the ham. On a low heat, warm for 2 minutes. Taste and season.",
+     "duration_min": 2,
+     "look_for": "Steaming but not boiling. Ham is salty, so taste before adding salt.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into bowls. Swirl in {{ing:creme-fraiche}}. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -13705,6 +14842,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 35,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a colander or sieve",
+    "a lemon squeezer",
+    "a ladle"
+   ],
    "method_note": "Keeps three days in the fridge and freezes well.",
    "course": "starter",
    "ingredients": [
@@ -13716,17 +14865,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "smoked-paprika",
@@ -13741,7 +14893,8 @@
     {
      "ref": "stock-vegetable",
      "quantity": 800,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "spinach",
@@ -13751,33 +14904,86 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, colander, squeezer, large pan, spoon and jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small even pieces, about the size of a pea.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:garlic-clove}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. About 1 minute.",
+     "about_min": 1,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}, {{ing:smoked-paprika}} and {{ing:chopped-tomatoes-tinned}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:chickpeas-tinned}}. Open {{ing:chopped-tomatoes-tinned}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}}. Squeeze {{ing:lemon}}. Weigh out {{ing:spinach}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:spinach}}. Simmer 8 minutes more.",
-     "duration_min": 8
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the onion in {{ing:olive-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt; it draws the water out. Stir every minute or two.",
+     "look_for": "Soft, see-through and only lightly golden. Dark brown bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Squeeze in {{ing:lemon}}."
+     "step_group": "The soup",
+     "instruction": "Add the garlic and {{ing:smoked-paprika}}. Stir on a medium-low heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells smoky and sweet. Paprika burns fast; add the next step straight after.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the chickpeas, tomatoes and stock. On a high heat, bring to the boil, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn to low. Simmer with the lid ajar for 15 minutes, until slightly thickened.",
+     "duration_min": 15,
+     "how": "Small, lazy bubbles, not a rolling boil. Stir now and then so nothing catches on the bottom.",
+     "look_for": "Thicker than when it went in and a deep brick red.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Squash a few chickpeas against the side of the pan. About 1 minute.",
+     "about_min": 1,
+     "look_for": "The broth turns thicker and creamier, with most chickpeas still whole."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Stir in the spinach. Simmer for 2 minutes, until wilted.",
+     "duration_min": 2,
+     "look_for": "Leaves collapsed and bright green.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Off the heat, stir in the lemon juice. Taste and season. Ladle into bowls. About 2 minutes.",
+     "about_min": 2,
+     "technique": "season-taste"
     }
    ]
   },
@@ -13794,7 +15000,20 @@
     "gluten_free",
     "dairy_free"
    ],
-   "method_note": "Keeps three days in the fridge and freezes well.",
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 40,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan (about 4 litres) with a lid",
+    "a wooden spoon",
+    "a measuring jug",
+    "a vegetable peeler",
+    "a fine grater",
+    "a stick blender or jug blender",
+    "a ladle"
+   ],
+   "method_note": "Keeps three days in the fridge and freezes well. Contains peanuts.",
    "course": "starter",
    "ingredients": [
     {
@@ -13805,17 +15024,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "sweet-potato",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 2 cm chunks"
     },
     {
      "ref": "peanut-butter",
@@ -13830,37 +15052,98 @@
     {
      "ref": "stock-vegetable",
      "quantity": 1000,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, peeler, grater, large pan, spoon, jug and blender. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small even pieces, about the size of a pea.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:ginger-fresh}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon, then grate on the fine side."
     },
     {
-     "instruction": "Add {{ing:sweet-potato}}, {{ing:peanut-butter}} and {{ing:chopped-tomatoes-tinned}}, chopped as needed."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:sweet-potato}}. Cut into 2 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}}. Simmer 20 minutes, until tender.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}}. Open {{ing:chopped-tomatoes-tinned}}. Chop {{ing:fresh-coriander}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Blend until smooth."
+     "step_group": "The soup",
+     "instruction": "On a medium-low heat, cook the onion in {{ing:vegetable-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt; it draws the water out. Stir every minute or two.",
+     "look_for": "Soft, see-through and only lightly golden. Dark brown bits mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}."
+     "step_group": "The soup",
+     "instruction": "Add the ginger. Stir on a medium-low heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells warm and peppery. Do not let it brown."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Add the sweet potato, tomatoes and stock. On a high heat, bring to the boil, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Turn to low. Simmer with the lid ajar for 20 minutes, until the sweet potato is soft.",
+     "duration_min": 20,
+     "how": "Small, lazy bubbles, not a rolling boil. Stir now and then so nothing catches on the bottom.",
+     "look_for": "A knife slides into a chunk with no push.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Off the heat, stir in {{ing:peanut-butter}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Melted into the soup with no lumps left."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Off the heat, blend until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "With a stick blender, keep the head under the surface. With a jug blender, fill it no more than half full and hold the lid down with a tea towel; hot soup pushes up.",
+     "look_for": "Smooth and velvety, coating the back of a spoon. Too thick: add a splash of water."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "On a low heat, warm for 2 minutes. Taste and add salt and pepper.",
+     "duration_min": 2,
+     "look_for": "Steaming but not boiling. Peanut soup thickens as it heats; add a splash of water if needed.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into bowls. Scatter with the coriander. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -13873,6 +15156,19 @@
    "default_serves": 4,
    "dietary_tags": [
     "dairy_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 25,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large pan for the pasta",
+    "a colander",
+    "a mug",
+    "a fine grater",
+    "a lemon squeezer",
+    "a large frying pan",
+    "tongs"
    ],
    "course": "main",
    "ingredients": [
@@ -13889,48 +15185,112 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, finely chopped"
     },
     {
      "ref": "crab-white-meat",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "picked over for shell"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan of salted water on to boil."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, grater, squeezer, pasta pan, colander, frying pan and tongs. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook {{ing:spaghetti-dry}} for the time on the packet. Keep a mug of the water."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Fry sliced {{ing:garlic-clove}} and {{ing:chilli-fresh}} in {{ing:olive-oil}} 1 minute.",
+     "step_group": "Get ready",
+     "instruction": "Deseed and finely chop {{ing:chilli-fresh}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Wash your hands after chilli, before touching your eyes."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pick through {{ing:crab-white-meat}} for bits of shell. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread it on a plate and run your fingers through it. Shell feels hard and sharp."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Zest and juice {{ing:lemon}}. Chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh out {{ing:spaghetti-dry}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "On a high heat, bring a large pan of salted water to the boil, about 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Big rolling bubbles that keep going when you stir.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Cook the spaghetti for the time on the packet, about 10 minutes.",
+     "duration_min": 10,
+     "how": "Stir in the first minute so it does not clump.",
+     "look_for": "Tender with a slight bite in the middle. Soft and swollen means too long.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "When 3 minutes remain, fry the garlic and chilli in {{ing:olive-oil}} on a medium-low heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Smells sweet and the garlic is barely golden. Brown garlic is bitter.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn to low. Stir in the crab and lemon zest for 1 minute, until warm.",
      "duration_min": 1,
-     "step_group": "Sauce"
+     "look_for": "Crab warmed through, not frying. It is already cooked; more heat makes it dry and stringy."
     },
     {
-     "instruction": "Stir in {{ing:crab-white-meat}} and the zest and juice of {{ing:lemon}}.",
-     "step_group": "Sauce"
+     "step_group": "Pasta",
+     "instruction": "Scoop out a mugful of the pasta water. Drain the spaghetti. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
     },
     {
-     "instruction": "Toss the pasta through with {{ing:fresh-parsley}}.",
-     "step_group": "Together"
+     "step_group": "Together",
+     "instruction": "Toss the spaghetti in the frying pan with the lemon juice, parsley and pasta water. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Glossy and coated, crab spread through. Dry: add more water a splash at a time."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste, add salt, and divide between plates. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ]
   },
@@ -13944,6 +15304,19 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 25,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large pan for the pasta",
+    "a colander",
+    "a mug",
+    "a large bowl of cold water",
+    "a large, deep frying pan or wide pan with a lid",
+    "tongs"
+   ],
+   "method_note": "Live clams only: throw away any that stay open when tapped before cooking, or stay shut after.",
    "course": "main",
    "ingredients": [
     {
@@ -13959,12 +15332,14 @@
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "clams",
      "quantity": 40,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed, any open or cracked ones thrown away"
     },
     {
      "ref": "wine-white",
@@ -13974,29 +15349,80 @@
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan of salted water on to boil."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, bowl of cold water, pasta pan, colander, lidded frying pan and tongs. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook {{ing:spaghetti-dry}} for the time on the packet. Keep a mug of the water."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:clams}} in the cold water. Tap any open ones; throw away those that stay open. About 6 minutes.",
+     "about_min": 6,
+     "how": "Swirl them in the water and lift them out, leaving the sand behind. Do it twice if the water is gritty.",
+     "look_for": "Shells closed, or closing within a few seconds of a sharp tap. Cracked shells go in the bin."
     },
     {
-     "instruction": "Fry sliced {{ing:garlic-clove}} in {{ing:olive-oil}} 1 minute.",
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. Chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:wine-white}}. Weigh out {{ing:spaghetti-dry}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "On a high heat, bring a large pan of salted water to the boil, about 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Big rolling bubbles that keep going when you stir.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Cook the spaghetti for 1 minute less than the packet says, about 9 minutes.",
+     "duration_min": 9,
+     "how": "Stir in the first minute so it does not clump. It finishes cooking with the clams.",
+     "look_for": "Bendy with a firm, chalky line in the middle.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The clams",
+     "instruction": "When 5 minutes remain, fry the garlic in {{ing:olive-oil}} on a medium-low heat for 1 minute.",
      "duration_min": 1,
-     "step_group": "Sauce"
+     "look_for": "Smells sweet and the garlic is barely golden.",
+     "while_waiting": true
     },
     {
-     "instruction": "Add {{ing:clams}} and {{ing:wine-white}}. Cover 4 minutes, until they open.",
+     "step_group": "The clams",
+     "instruction": "Turn to high. Add the clams and wine. Cover and cook for 4 minutes, shaking the pan.",
      "duration_min": 4,
-     "step_group": "Sauce"
+     "how": "Keep the lid on and shake the pan every minute so the clams tumble.",
+     "look_for": "Shells wide open and the wine bubbling. Throw away any that stay shut."
     },
     {
-     "instruction": "Toss the pasta through with {{ing:fresh-parsley}}.",
-     "step_group": "Together"
+     "step_group": "Pasta",
+     "instruction": "Scoop out a mugful of the pasta water. Drain the spaghetti. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "Together",
+     "instruction": "Toss the spaghetti in the clam pan on a medium heat for 1 minute, with the parsley.",
+     "duration_min": 1,
+     "how": "Add a splash of the pasta water if it looks dry. Use tongs to lift and turn.",
+     "look_for": "Spaghetti tender and glossy, soaking up the juices at the bottom."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste; the clams are salty, so add salt only if needed. Divide between bowls. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ]
   },
@@ -14010,6 +15436,20 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 25,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large pan for the pasta",
+    "a colander",
+    "a mug",
+    "a vegetable peeler",
+    "a fine grater",
+    "a large frying pan",
+    "tongs"
+   ],
+   "method_note": "Parmesan is made with animal rennet. For a vegetarian dish, use a vegetarian hard cheese.",
    "course": "main",
    "ingredients": [
     {
@@ -14025,38 +15465,86 @@
     {
      "ref": "fresh-sage",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves picked"
     },
     {
      "ref": "pumpkin",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled, deseeded, diced (1.5 cm)"
     },
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan of salted water on to boil."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, peeler, grater, pasta pan, colander, frying pan and tongs. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook {{ing:spaghetti-dry}} for the time on the packet. Keep a mug of the water."
+     "step_group": "Get ready",
+     "instruction": "Peel and deseed {{ing:pumpkin}}. Dice into 1.5 cm cubes. About 7 minutes.",
+     "about_min": 7,
+     "how": "Cut it into wedges first so they sit flat. Scrape the seeds out with a spoon.",
+     "look_for": "Even cubes, so they all soften at the same time.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Dice {{ing:pumpkin}}. Add to the pasta water for the last 10 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:parmesan}}. Pick the leaves off {{ing:fresh-sage}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh out {{ing:spaghetti-dry}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "On a high heat, bring a large pan of salted water to the boil, about 10 minutes.",
      "duration_min": 10,
-     "step_group": "Sauce"
+     "look_for": "Big rolling bubbles that keep going when you stir.",
+     "technique": "boil-water"
     },
     {
-     "instruction": "Fry {{ing:fresh-sage}} in {{ing:butter-unsalted}} until crisp.",
-     "step_group": "Sauce"
+     "step_group": "Pasta",
+     "instruction": "Add the spaghetti and pumpkin together. Cook for about 10 minutes.",
+     "duration_min": 10,
+     "how": "Stir in the first minute so the pasta does not clump.",
+     "look_for": "Pasta tender with a slight bite; pumpkin soft when poked but holding its shape.",
+     "technique": "cook-pasta"
     },
     {
-     "instruction": "Toss the pasta and pumpkin in the sage butter. Top with {{ing:parmesan}}.",
-     "step_group": "Together"
+     "step_group": "The sage butter",
+     "instruction": "When 3 minutes remain, fry the sage in {{ing:butter-unsalted}} on a medium heat for 2 minutes.",
+     "duration_min": 2,
+     "how": "Let the butter foam, then lay the leaves in flat.",
+     "look_for": "Leaves crisp and darker green, butter golden and smelling nutty. Black flecks mean it has burnt.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Scoop out a mugful of the pasta water. Drain the spaghetti. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "Together",
+     "instruction": "Toss pasta and pumpkin in the sage butter with half the Parmesan and some pasta water. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Glossy and coated, some pumpkin breaking into the sauce. Dry: add more water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and season. Divide between plates. Top with the rest of the Parmesan. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ],
    "swaps": [
@@ -14074,6 +15562,18 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 25,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large pan for the pasta",
+    "a colander",
+    "a mug",
+    "a fine grater",
+    "a small saucepan",
+    "tongs"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -14084,7 +15584,8 @@
     {
      "ref": "smoked-salmon",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "torn into bite-sized pieces"
     },
     {
      "ref": "peas-frozen",
@@ -14099,33 +15600,83 @@
     {
      "ref": "fresh-dill",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan of salted water on to boil."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, grater, pasta pan, colander, small pan and tongs. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook {{ing:spaghetti-dry}} for the time on the packet. Keep a mug of the water."
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:smoked-salmon}} into bite-sized pieces. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:peas-frozen}} to the pasta for the last 3 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-dill}}. Zest {{ing:lemon}}, then halve it. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh out {{ing:spaghetti-dry}} and {{ing:peas-frozen}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "On a high heat, bring a large pan of salted water to the boil, about 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Big rolling bubbles that keep going when you stir.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Cook the spaghetti for 7 minutes. The peas join it for the last 3.",
+     "duration_min": 7,
+     "how": "Stir in the first minute so it does not clump. Spaghetti usually takes about 10 minutes in all; check your packet.",
+     "look_for": "Still firm; it has 3 minutes to go.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Add the peas to the pasta for the last 3 minutes.",
      "duration_min": 3,
-     "step_group": "Sauce"
+     "look_for": "Peas bright green; spaghetti tender with a slight bite."
     },
     {
-     "instruction": "Warm {{ing:creme-fraiche}} with the zest of {{ing:lemon}}.",
-     "step_group": "Sauce"
+     "step_group": "The sauce",
+     "instruction": "On a low heat, warm {{ing:creme-fraiche}} with the lemon zest for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Loose and steaming with a few bubbles at the edge. Do not let it boil hard.",
+     "while_waiting": true
     },
     {
-     "instruction": "Toss the pasta with the sauce, torn {{ing:smoked-salmon}} and {{ing:fresh-dill}}.",
-     "step_group": "Together"
+     "step_group": "Pasta",
+     "instruction": "Scoop out a mugful of the pasta water. Drain the spaghetti. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "Together",
+     "instruction": "Off the heat, toss the pasta with the sauce, salmon, dill and a squeeze of lemon. About 1 minute.",
+     "about_min": 1,
+     "how": "Toss in the pasta pan. The salmon only needs warming; cooking it makes it dry.",
+     "look_for": "Silky and coated. Thick and clumpy: add pasta water a splash at a time."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and add pepper. Divide between plates. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ]
   },
@@ -14138,6 +15689,18 @@
    "default_serves": 4,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 35,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large pan for the pasta",
+    "a colander",
+    "a mug",
+    "a large, deep frying pan",
+    "a wooden spoon",
+    "tongs"
    ],
    "course": "main",
    "ingredients": [
@@ -14154,12 +15717,14 @@
     {
      "ref": "aubergine",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (2 cm)"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -14169,7 +15734,8 @@
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     },
     {
      "ref": "ricotta",
@@ -14179,24 +15745,79 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan of salted water on to boil."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, pasta pan, colander, deep frying pan, spoon and tongs. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook {{ing:spaghetti-dry}} for the time on the packet. Keep a mug of the water."
+     "step_group": "Get ready",
+     "instruction": "Dice {{ing:aubergine}} into 2 cm cubes. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Dice {{ing:aubergine}}. Fry in {{ing:olive-oil}} 10 minutes, until golden.",
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. Open {{ing:chopped-tomatoes-tinned}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:fresh-basil}}. Weigh out {{ing:spaghetti-dry}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium-high heat, fry the aubergine in {{ing:olive-oil}} for 10 minutes, until golden.",
      "duration_min": 10,
-     "step_group": "Sauce"
+     "how": "Spread it in one layer and turn every couple of minutes. It drinks up the oil at first, then lets it back out.",
+     "look_for": "Golden on several sides and soft when squeezed. Spongy and pale needs longer."
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:chopped-tomatoes-tinned}}. Simmer 12 minutes.",
+     "step_group": "Pasta",
+     "instruction": "On a high heat, bring a large pan of salted water to the boil, about 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Big rolling bubbles that keep going when you stir.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn to medium-low. Add the garlic. Fry for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells sweet and the garlic is barely golden.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the tomatoes. Simmer on a medium-low heat for 12 minutes, until thick.",
      "duration_min": 12,
-     "step_group": "Sauce"
+     "how": "Stir now and then. Season with salt and pepper.",
+     "look_for": "Thick and jammy rather than watery, aubergine soft and silky.",
+     "technique": "reduce"
     },
     {
-     "instruction": "Toss the pasta through. Top with {{ing:ricotta}} and {{ing:fresh-basil}}.",
-     "step_group": "Together"
+     "step_group": "Pasta",
+     "instruction": "Cook the spaghetti for the time on the packet, about 10 minutes.",
+     "duration_min": 10,
+     "how": "Stir in the first minute so it does not clump.",
+     "look_for": "Tender with a slight bite in the middle.",
+     "technique": "cook-pasta",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Scoop out a mugful of the pasta water. Drain the spaghetti. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "Together",
+     "instruction": "Toss the spaghetti in the sauce with a splash of pasta water. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Glossy and coated. Dry: add more water a splash at a time."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Divide between plates. Top with {{ing:ricotta}} and the basil. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -14208,6 +15829,20 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 30,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large pan for the pasta",
+    "a colander",
+    "a mug",
+    "a separate board for raw chicken",
+    "a large frying pan",
+    "a plate",
+    "a meat thermometer (if you have one)",
+    "tongs"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -14223,17 +15858,20 @@
     {
      "ref": "chicken-breast-skinless",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced into 1 cm strips"
     },
     {
      "ref": "mushroom-chestnut",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "creme-fraiche",
@@ -14243,29 +15881,97 @@
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan of salted water on to boil."
+     "step_group": "Get ready",
+     "instruction": "Put out both boards, knife, pasta pan, colander, frying pan, plate and tongs. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook {{ing:spaghetti-dry}} for the time on the packet. Keep a mug of the water."
+     "step_group": "Get ready",
+     "instruction": "On the raw-meat board, slice {{ing:chicken-breast-skinless}} into 1 cm strips. About 4 minutes.",
+     "about_min": 4,
+     "note": "Wash your hands, knife and board after raw chicken."
     },
     {
-     "instruction": "Slice {{ing:chicken-breast-skinless}}. Fry in {{ing:olive-oil}} 6 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Wipe and slice {{ing:mushroom-chestnut}}. About 4 minutes.",
+     "about_min": 4
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh out {{ing:spaghetti-dry}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "On a high heat, bring a large pan of salted water to the boil, about 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Big rolling bubbles that keep going when you stir.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Cook the spaghetti for the time on the packet, about 10 minutes.",
+     "duration_min": 10,
+     "how": "Stir in the first minute so it does not clump.",
+     "look_for": "Tender with a slight bite in the middle.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium-high heat, fry the chicken in {{ing:olive-oil}} for 6 minutes. Lift onto the plate.",
      "duration_min": 6,
-     "step_group": "Sauce"
+     "how": "Spread it out in one layer; turn after 3 minutes.",
+     "look_for": "Golden outside, white right through when cut, 75C on a thermometer.",
+     "technique": "check-chicken",
+     "while_waiting": true
     },
     {
-     "instruction": "Add {{ing:mushroom-chestnut}} and {{ing:garlic-clove}}. Fry 5 minutes. Stir in {{ing:creme-fraiche}}.",
+     "step_group": "The sauce",
+     "instruction": "Turn to medium. Fry the mushrooms in the same pan for 5 minutes.",
      "duration_min": 5,
-     "step_group": "Sauce"
+     "look_for": "Their water has cooked away and they are browning at the edges."
     },
     {
-     "instruction": "Toss the pasta through. Scatter {{ing:fresh-parsley}}.",
-     "step_group": "Together"
+     "step_group": "The sauce",
+     "instruction": "Add the garlic. Fry for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells sweet. Do not let it brown."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn to low. Stir in {{ing:creme-fraiche}} and the chicken. Warm for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Creamy, steaming and bubbling gently at the edge; chicken hot through."
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Scoop out a mugful of the pasta water. Drain the spaghetti. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "Together",
+     "instruction": "Toss the spaghetti in the sauce with a splash of pasta water and the parsley. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Silky and coated. Thick and clumpy: add more water a splash at a time."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste, season, and divide between plates. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ]
   },
