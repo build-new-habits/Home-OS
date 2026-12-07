@@ -6981,6 +6981,132 @@
    ]
   },
   {
+   "slug": "part-hob-soup-miso-noodle-broth",
+   "name": "Broth (from Miso noodle soup with greens)",
+   "part": "Broth",
+   "part_of": {
+    "slug": "hob-soup-miso-noodle",
+    "name": "Miso noodle soup with greens"
+   },
+   "cuisine": "Japanese",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 13,
+   "cook_minutes": 19,
+   "method_note": "Part of Miso noodle soup with greens, on its own.",
+   "ingredients": [
+    {
+     "ref": "ginger-fresh",
+     "quantity": 15,
+     "unit": "ml",
+     "prep": "peeled, cut into thin matchsticks"
+    },
+    {
+     "ref": "spring-onion",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "sliced, whites and greens kept apart"
+    },
+    {
+     "ref": "tofu-firm",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "drained, patted dry, cut into 2 cm cubes"
+    },
+    {
+     "ref": "stock-vegetable",
+     "quantity": 1200,
+     "unit": "ml",
+     "prep": "hot"
+    },
+    {
+     "ref": "miso-paste",
+     "quantity": 45,
+     "unit": "ml"
+    },
+    {
+     "ref": "rice-noodles-dry",
+     "quantity": 150,
+     "unit": "g"
+    },
+    {
+     "ref": "pak-choi",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "quartered lengthways, rinsed"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}}. Cut into thin matchsticks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrape the skin off with the edge of a teaspoon. Slice thinly, then stack the slices and cut into strips."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:spring-onion}}. Keep the white and green parts apart. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tofu-firm}}, pat dry and cut into 2 cm cubes. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Quarter {{ing:pak-choi}} lengthways. Rinse out any grit. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} in the jug. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Put the stock, ginger, spring onion whites and mushrooms in the pan. On a medium heat, simmer for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Small bubbles and a warm ginger smell."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Add the tofu. On a medium heat, simmer for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The tofu is hot through and wobbles when you nudge it."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "On a medium heat, simmer {{ing:rice-noodles-dry}} and the pak choi for 4 minutes, or the packet time.",
+     "duration_min": 4,
+     "look_for": "Noodles soft and see-through; pak choi stalks tender, leaves bright green and wilted.",
+     "technique": "cook-noodles"
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Turn off the heat. Mix {{ing:miso-paste}} into a ladle of broth, then stir it in. About 1 minute.",
+     "about_min": 1,
+     "how": "Mash the miso into the broth in the ladle with a fork until smooth. Miso loses its flavour if it boils, so it goes in last.",
+     "look_for": "Cloudy, golden broth with no lumps of paste."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a kettle and a small heatproof bowl",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a large saucepan",
+    "a measuring jug",
+    "a ladle and a fork"
+   ]
+  },
+  {
    "slug": "part-lux-seafood-bouillabaisse-broth",
    "name": "Broth (from Saffron bouillabaisse with rouille)",
    "part": "Broth",
@@ -7027,6 +7153,129 @@
      "look_for": "Rich orange-red, a little reduced, smelling of fennel and orange.",
      "technique": "simmer"
     }
+   ]
+  },
+  {
+   "slug": "part-hob-soup-tom-kha-broth",
+   "name": "Broth (from Thai coconut chicken soup)",
+   "part": "Broth",
+   "part_of": {
+    "slug": "hob-soup-tom-kha",
+    "name": "Thai coconut chicken soup"
+   },
+   "cuisine": "Thai",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 11,
+   "cook_minutes": 18,
+   "method_note": "Part of Thai coconut chicken soup, on its own.",
+   "ingredients": [
+    {
+     "ref": "lemongrass",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "bashed, cut into 4 cm pieces"
+    },
+    {
+     "ref": "galangal",
+     "quantity": 15,
+     "unit": "ml",
+     "prep": "thinly sliced"
+    },
+    {
+     "ref": "lime-leaves",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "torn, stalk removed"
+    },
+    {
+     "ref": "chicken-breast-skinless",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "thinly sliced"
+    },
+    {
+     "ref": "mushroom-chestnut",
+     "quantity": 8,
+     "unit": "item",
+     "prep": "wiped, sliced"
+    },
+    {
+     "ref": "stock-chicken",
+     "quantity": 600,
+     "unit": "ml",
+     "prep": "hot"
+    },
+    {
+     "ref": "coconut-milk-tinned",
+     "quantity": 1,
+     "unit": "item"
+    },
+    {
+     "ref": "lime",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "juiced"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Bash {{ing:lemongrass}} with a rolling pin. Cut into 4 cm pieces. About 2 minutes.",
+     "about_min": 2,
+     "how": "Bashing splits the stalks so the flavour gets out. These pieces flavour the broth; they are too tough to eat."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:galangal}}. Tear {{ing:lime-leaves}}, pulling out the stalk. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Wipe and slice {{ing:mushroom-chestnut}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "On the raw-meat board, thinly slice {{ing:chicken-breast-skinless}} across the grain. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Strips about 5 mm thick, so they cook through in the broth.",
+     "note": "Wash your hands and the knife after raw chicken."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Put {{ing:stock-chicken}}, the lemongrass, galangal and lime leaves in the pan. On a medium heat, simmer for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Small bubbles and a strong citrus, peppery smell."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Stir in {{ing:coconut-milk-tinned}}. On a medium heat, bring back to a gentle simmer, about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Small bubbles at the edges. A hard boil can split coconut milk."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Add the chicken and mushrooms. On a medium-low heat, simmer for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Chicken white all through when you cut the thickest strip; 75C on a thermometer. Mushrooms soft.",
+     "technique": "check-chicken"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and two chopping boards (one for raw chicken)",
+    "a rolling pin",
+    "a large saucepan",
+    "a wooden spoon",
+    "a measuring jug",
+    "a citrus squeezer",
+    "a ladle"
    ]
   },
   {
@@ -7397,6 +7646,101 @@
     "a large plate",
     "a mixing bowl and whisk",
     "4 glasses"
+   ]
+  },
+  {
+   "slug": "part-hal-caramel-popcorn-caramel",
+   "name": "Caramel (from Caramel popcorn)",
+   "part": "Caramel",
+   "part_of": {
+    "slug": "hal-caramel-popcorn",
+    "name": "Caramel popcorn"
+   },
+   "cuisine": "Halloween",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 8,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 6,
+   "cook_minutes": 6,
+   "method_note": "Part of Caramel popcorn, on its own.",
+   "ingredients": [
+    {
+     "ref": "popcorn-salted",
+     "quantity": 100,
+     "unit": "g"
+    },
+    {
+     "ref": "dairy-free-spread",
+     "quantity": 50,
+     "unit": "g"
+    },
+    {
+     "ref": "sugar-soft-brown",
+     "quantity": 100,
+     "unit": "g"
+    },
+    {
+     "ref": "golden-syrup",
+     "quantity": 45,
+     "unit": "ml"
+    },
+    {
+     "ref": "bicarbonate-of-soda",
+     "quantity": 2.5,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Spread {{ing:popcorn-salted}} in the tin. Pick out any hard, unpopped kernels. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:bicarbonate-of-soda}} into a small cup by the hob. About 1 minute.",
+     "about_min": 1,
+     "note": "The caramel needs it the moment it comes off the heat."
+    },
+    {
+     "step_group": "The caramel",
+     "instruction": "On a medium heat, melt {{ing:dairy-free-spread}}, {{ing:sugar-soft-brown}} and {{ing:golden-syrup}} for 3 minutes, stirring.",
+     "duration_min": 3,
+     "look_for": "Melted together into a smooth, glossy brown liquid."
+    },
+    {
+     "step_group": "The caramel",
+     "instruction": "Bring to the boil. Boil for 3 minutes without stirring.",
+     "duration_min": 3,
+     "look_for": "Big, glossy bubbles all over and a toffee smell. A burnt smell means it has gone too far.",
+     "note": "Hot sugar burns badly. Keep children back."
+    },
+    {
+     "step_group": "The caramel",
+     "instruction": "Take off the heat. Stir in the bicarbonate of soda; it will foam up. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Pale, fluffy and about twice the size. Pour it straight away: it sets as it cools."
+    },
+    {
+     "step_group": "The caramel",
+     "instruction": "Pour over the popcorn. Toss with two spoons to coat. About 2 minutes.",
+     "about_min": 2,
+     "note": "Hot caramel burns. Use the spoons, not your hands."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large roasting tin lined with baking paper",
+    "a medium saucepan",
+    "a heatproof spatula or wooden spoon",
+    "two large spoons for tossing",
+    "a small cup"
    ]
   },
   {
@@ -29291,6 +29635,96 @@
     "an ovenproof dish (about 20 x 30 cm)",
     "a stick blender and its jug (or a small food processor)",
     "a citrus squeezer"
+   ]
+  },
+  {
+   "slug": "part-hal-blood-orange-sorbet-syrup",
+   "name": "Syrup (from Blood orange sorbet)",
+   "part": "Syrup",
+   "part_of": {
+    "slug": "hal-blood-orange-sorbet",
+    "name": "Blood orange sorbet"
+   },
+   "cuisine": "Halloween",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 6,
+   "cook_minutes": 24,
+   "method_note": "Part of Blood orange sorbet, on its own.",
+   "ingredients": [
+    {
+     "ref": "orange-juice",
+     "quantity": 600,
+     "unit": "ml"
+    },
+    {
+     "ref": "sugar-caster",
+     "quantity": 150,
+     "unit": "g"
+    },
+    {
+     "ref": "lemon",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "juiced"
+    },
+    {
+     "ref": "raspberries",
+     "quantity": 100,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:orange-juice}}. Pour half into the pan. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Squeeze the juice from {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "On a low heat, warm the juice in the pan with {{ing:sugar-caster}} for 4 minutes, stirring.",
+     "duration_min": 4,
+     "look_for": "Clear and warm, with no grains of sugar on the spoon. It does not need to boil."
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Off the heat, blend in {{ing:raspberries}} for a deep blood-red colour. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Push through the sieve to take out the seeds. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press with the back of a spoon, then scrape the underside of the sieve into the jug.",
+     "look_for": "Smooth, deep red and free of seeds."
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Stir in the rest of the orange juice and the lemon juice. Cool for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Cool to the touch. Warm syrup freezes unevenly and softens what else is in the freezer."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a small saucepan",
+    "a stick blender or jug blender",
+    "a sieve over a large jug",
+    "a citrus squeezer",
+    "a shallow freezer box with a lid",
+    "a fork"
    ]
   },
   {
