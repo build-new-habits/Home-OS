@@ -9266,22 +9266,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 12,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "a wide fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bass-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin scored 3 times"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -9291,26 +9304,79 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Brush {{ing:sea-bass-fillet}} with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, a fish slice, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "A wide fish slice gets right under the fillet so it does not break when you turn it."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bass-fillet}} dry. Score the skin 3 times. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use the tip of a sharp knife to make 3 shallow cuts across the skin, not into the flesh. It stops the fillets curling up in the heat.",
+     "look_for": "Dry skin with neat shallow cuts. Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Grill skin side towards the heat 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:chilli-fresh}}. Roughly chop {{ing:fresh-coriander}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrape out the chilli seeds if you want it milder. Wash your hands straight after: chilli stings eyes.",
+     "look_for": "Chilli in tiny pieces and coriander in small leafy bits."
     },
     {
-     "instruction": "Turn. Grill 2 minutes more, until cooked as you like it.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll them on the board first so they give more juice."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Scatter chopped {{ing:chilli-fresh}} and {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Brush the sea bass all over with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Season both sides with salt.",
+     "look_for": "A thin shine of oil all over, skin included."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a high heat, grill the sea bass skin side to the heat for 3 minutes.",
+     "duration_min": 3,
+     "how": "Lay them skin side down on the griddle or barbecue, or skin side up under the grill. Leave them alone so the skin crisps and lets go.",
+     "look_for": "The flesh turns opaque from the skin side up, about two-thirds of the way. The skin is crisp and lifts cleanly. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the sea bass. Grill for 2 minutes more, until it flakes.",
+     "duration_min": 2,
+     "how": "Slide the fish slice right under each fillet and turn it in one movement.",
+     "look_for": "Opaque all the way through and flakes when pressed with a fork. Still glassy in the middle? 1 minute more. Dry and falling apart means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime halves over the sea bass. About 1 minute.",
+     "about_min": 1,
+     "how": "Catch the pips with your other hand.",
+     "look_for": "Fillets glistening with juice, smelling sharp and fresh."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the chilli and coriander over the top. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Golden fillets flecked with red and green."
     }
    ]
   },
@@ -9324,12 +9390,24 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 11,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a small bowl",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "a wide fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bass-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin scored 3 times"
     },
     {
      "ref": "miso-paste",
@@ -9349,26 +9427,73 @@
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:miso-paste}}, {{ing:honey}} and {{ing:olive-oil}}. Brush over {{ing:sea-bass-fillet}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, a fish slice, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "A wide fish slice gets right under the fillet so it does not break when you turn it."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bass-fillet}} dry. Score the skin 3 times. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use the tip of a sharp knife to make 3 shallow cuts across the skin, not into the flesh. It stops the fillets curling up in the heat.",
+     "look_for": "Dry skin with neat shallow cuts. Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Grill skin side towards the heat 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, mix {{ing:miso-paste}}, {{ing:honey}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Mash the miso against the side of the bowl until no lumps are left.",
+     "look_for": "A smooth, thick, toffee-coloured glaze."
     },
     {
-     "instruction": "Turn. Grill 2 minutes more, until cooked as you like it.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Brush the glaze over the flesh side of the sea bass. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep it off the skin: the skin needs to stay dry to crisp.",
+     "look_for": "An even coat on the flesh, no bare patches."
     },
     {
-     "instruction": "Scatter with sliced {{ing:spring-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut off the root and any tired green tops first.",
+     "look_for": "Thin green and white rings."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the sea bass skin side to the heat for 3 minutes.",
+     "duration_min": 3,
+     "how": "Lay them skin side down on the griddle or barbecue, or skin side up under the grill. Miso and honey burn fast, so turn the heat down if it blackens.",
+     "look_for": "The flesh turns opaque from the skin side up, about two-thirds of the way. The skin is crisp and lifts cleanly. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the sea bass. Grill for 2 minutes more, until it flakes.",
+     "duration_min": 2,
+     "how": "Slide the fish slice right under each fillet and turn it in one movement.",
+     "look_for": "Opaque all the way through and flakes when pressed with a fork. Still glassy in the middle? 1 minute more. Dry and falling apart means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the spring onion over the sea bass. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Glossy, dark-edged fillets with bright green rings on top."
     }
    ]
   },
@@ -9383,22 +9508,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "tongs or a fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "tuna-steak",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "olive-oil",
@@ -9408,21 +9546,61 @@
    ],
    "steps": [
     {
-     "instruction": "Brush {{ing:tuna-steak}} with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, tongs, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "Take the tuna out of the fridge now. A steak that is not fridge-cold cooks more evenly."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:tuna-steak}} dry with kitchen paper. About 1 minute.",
+     "about_min": 1,
+     "how": "Press firmly on both sides. A dry surface browns; a wet one steams and turns grey.",
+     "look_for": "Deep red steaks with no shine of water."
     },
     {
-     "instruction": "Grill skin side towards the heat 2 minutes.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. Roughly chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Small pieces of parsley leaf, not a fine dust."
     },
     {
-     "instruction": "Turn. Grill 2 minutes more, until cooked as you like it.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Brush the tuna all over with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Season both sides with salt and pepper.",
+     "look_for": "A thin shine of oil on every side."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}. Scatter {{ing:fresh-parsley}}."
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a high heat, grill the tuna for 2 minutes without moving it.",
+     "duration_min": 2,
+     "how": "Lay the steaks down and leave them alone, so a crust forms and they let go of the bars.",
+     "look_for": "Dark bars underneath and a pale cooked band creeping about a third of the way up the side. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the tuna. Grill for 2 minutes more, for pink in the middle.",
+     "duration_min": 2,
+     "how": "Turn each steak with tongs or the fish slice in one movement.",
+     "look_for": "Browned on both sides, still rosy pink in the middle when you cut one. For cooked through, 1 to 2 minutes more a side. Pale and crumbly means it has gone dry.",
+     "note": "Tuna served pink needs to be very fresh. For anyone pregnant, very young, older or unwell, cook it through.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over the tuna. Scatter over the parsley. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze a wedge over each steak and put the rest on the plate.",
+     "look_for": "Striped, browned steaks glistening with lemon, flecked with green."
     }
    ]
   },
@@ -9437,12 +9615,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a small bowl",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "tongs or a fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "tuna-steak",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "harissa-paste",
@@ -9457,26 +9647,73 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:harissa-paste}} and {{ing:olive-oil}}. Brush over {{ing:tuna-steak}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, tongs, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "Take the tuna out of the fridge now. A steak that is not fridge-cold cooks more evenly."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:tuna-steak}} dry with kitchen paper. About 1 minute.",
+     "about_min": 1,
+     "how": "Press firmly on both sides. A dry surface browns; a wet one steams and turns grey.",
+     "look_for": "Deep red steaks with no shine of water."
     },
     {
-     "instruction": "Grill skin side towards the heat 2 minutes.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, mix {{ing:harissa-paste}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Harissa varies in heat, so taste a dot first.",
+     "look_for": "A loose red paste, evenly mixed."
     },
     {
-     "instruction": "Turn. Grill 2 minutes more, until cooked as you like it.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Brush the paste all over the tuna. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a pinch of salt to each steak.",
+     "look_for": "Every steak coated red, with no bare patches."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the tuna for 2 minutes without moving it.",
+     "duration_min": 2,
+     "how": "Lay the steaks down and leave them alone. Harissa catches fast, so turn the heat down if it blackens.",
+     "look_for": "Dark bars underneath and a pale cooked band creeping about a third of the way up the side. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the tuna. Grill for 2 minutes more, for pink in the middle.",
+     "duration_min": 2,
+     "how": "Turn each steak with tongs or the fish slice in one movement.",
+     "look_for": "Browned on both sides, still rosy pink in the middle when you cut one. For cooked through, 1 to 2 minutes more a side. Pale and crumbly means it has gone dry.",
+     "note": "Tuna served pink needs to be very fresh. For anyone pregnant, very young, older or unwell, cook it through.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon wedges over the tuna. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze a wedge over each steak and put the rest on the plate.",
+     "look_for": "Charred red steaks glistening with lemon."
     }
    ]
   },
@@ -9491,22 +9728,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 11,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "tongs or a fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "tuna-steak",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -9516,26 +9766,80 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Brush {{ing:tuna-steak}} with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, tongs, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "Take the tuna out of the fridge now. A steak that is not fridge-cold cooks more evenly."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:tuna-steak}} dry with kitchen paper. About 1 minute.",
+     "about_min": 1,
+     "how": "Press firmly on both sides. A dry surface browns; a wet one steams and turns grey.",
+     "look_for": "Deep red steaks with no shine of water."
     },
     {
-     "instruction": "Grill skin side towards the heat 2 minutes.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:chilli-fresh}}. Roughly chop {{ing:fresh-coriander}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrape out the chilli seeds if you want it milder. Wash your hands straight after: chilli stings eyes.",
+     "look_for": "Chilli in tiny pieces and coriander in small leafy bits."
     },
     {
-     "instruction": "Turn. Grill 2 minutes more, until cooked as you like it.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll them on the board first so they give more juice."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Scatter chopped {{ing:chilli-fresh}} and {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Brush the tuna all over with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Season both sides with salt.",
+     "look_for": "A thin shine of oil on every side."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a high heat, grill the tuna for 2 minutes without moving it.",
+     "duration_min": 2,
+     "how": "Lay the steaks down and leave them alone, so a crust forms and they let go of the bars.",
+     "look_for": "Dark bars underneath and a pale cooked band creeping about a third of the way up the side. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the tuna. Grill for 2 minutes more, for pink in the middle.",
+     "duration_min": 2,
+     "how": "Turn each steak with tongs or the fish slice in one movement.",
+     "look_for": "Browned on both sides, still rosy pink in the middle when you cut one. For cooked through, 1 to 2 minutes more a side. Pale and crumbly means it has gone dry.",
+     "note": "Tuna served pink needs to be very fresh. For anyone pregnant, very young, older or unwell, cook it through.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime halves over the tuna. About 1 minute.",
+     "about_min": 1,
+     "how": "Catch the pips with your other hand.",
+     "look_for": "Steaks glistening with juice, smelling sharp and fresh."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the chilli and coriander over the top. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Browned steaks flecked with red and green."
     }
    ]
   },
@@ -9549,12 +9853,24 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a small bowl",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "tongs or a fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "tuna-steak",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "miso-paste",
@@ -9574,26 +9890,74 @@
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:miso-paste}}, {{ing:honey}} and {{ing:olive-oil}}. Brush over {{ing:tuna-steak}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, tongs, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "Take the tuna out of the fridge now. A steak that is not fridge-cold cooks more evenly."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:tuna-steak}} dry with kitchen paper. About 1 minute.",
+     "about_min": 1,
+     "how": "Press firmly on both sides. A dry surface browns; a wet one steams and turns grey.",
+     "look_for": "Deep red steaks with no shine of water."
     },
     {
-     "instruction": "Grill skin side towards the heat 2 minutes.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, mix {{ing:miso-paste}}, {{ing:honey}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Mash the miso against the side of the bowl until no lumps are left.",
+     "look_for": "A smooth, thick, toffee-coloured glaze."
     },
     {
-     "instruction": "Turn. Grill 2 minutes more, until cooked as you like it.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Brush the glaze all over the tuna. About 1 minute.",
+     "about_min": 1,
+     "how": "A thin coat is enough. Thick glaze burns before the fish is ready.",
+     "look_for": "An even, thin coat on every side."
     },
     {
-     "instruction": "Scatter with sliced {{ing:spring-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut off the root and any tired green tops first.",
+     "look_for": "Thin green and white rings."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the tuna for 2 minutes without moving it.",
+     "duration_min": 2,
+     "how": "Lay the steaks down and leave them alone. Miso and honey burn fast, so turn the heat down if it blackens.",
+     "look_for": "Dark bars underneath and a pale cooked band creeping about a third of the way up the side. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the tuna. Grill for 2 minutes more, for pink in the middle.",
+     "duration_min": 2,
+     "how": "Turn each steak with tongs or the fish slice in one movement.",
+     "look_for": "Browned on both sides, still rosy pink in the middle when you cut one. For cooked through, 1 to 2 minutes more a side. Pale and crumbly means it has gone dry.",
+     "note": "Tuna served pink needs to be very fresh. For anyone pregnant, very young, older or unwell, cook it through.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the spring onion over the tuna. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Glossy, dark-edged steaks with bright green rings on top."
     }
    ]
   },
@@ -9608,22 +9972,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 11,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "a wide fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bream",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin scored 3 times"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "olive-oil",
@@ -9633,21 +10010,60 @@
    ],
    "steps": [
     {
-     "instruction": "Brush {{ing:sea-bream}} with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, a fish slice, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "A wide fish slice gets right under the fillet so it does not break when you turn it."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bream}} dry. Score the skin 3 times. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use the tip of a sharp knife to make 3 shallow cuts across the skin, not into the flesh. It stops the fillets curling up in the heat.",
+     "look_for": "Dry skin with neat shallow cuts. Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Grill skin side towards the heat 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. Roughly chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Small pieces of parsley leaf, not a fine dust."
     },
     {
-     "instruction": "Turn. Grill 2 minutes more, until cooked as you like it.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Brush the sea bream all over with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Season both sides with salt and pepper.",
+     "look_for": "A thin shine of oil all over, skin included."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}. Scatter {{ing:fresh-parsley}}."
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a high heat, grill the sea bream skin side to the heat for 3 minutes.",
+     "duration_min": 3,
+     "how": "Lay them skin side down on the griddle or barbecue, or skin side up under the grill. Leave them alone so the skin crisps and lets go.",
+     "look_for": "The flesh turns opaque from the skin side up, about two-thirds of the way. The skin is crisp and lifts cleanly. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the sea bream. Grill for 2 minutes more, until it flakes.",
+     "duration_min": 2,
+     "how": "Slide the fish slice right under each fillet and turn it in one movement.",
+     "look_for": "Opaque all the way through and flakes when pressed with a fork. Still glassy in the middle? 1 minute more. Dry and falling apart means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over the sea bream. Scatter over the parsley. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze a wedge over each fillet and put the rest on the plate.",
+     "look_for": "Crisp, golden skin glistening with lemon, flecked with green."
     }
    ]
   },
@@ -9662,12 +10078,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 11,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a small bowl",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "a wide fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bream",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin scored 3 times"
     },
     {
      "ref": "harissa-paste",
@@ -9682,26 +10110,72 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:harissa-paste}} and {{ing:olive-oil}}. Brush over {{ing:sea-bream}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, a fish slice, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "A wide fish slice gets right under the fillet so it does not break when you turn it."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bream}} dry. Score the skin 3 times. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use the tip of a sharp knife to make 3 shallow cuts across the skin, not into the flesh. It stops the fillets curling up in the heat.",
+     "look_for": "Dry skin with neat shallow cuts. Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Grill skin side towards the heat 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, mix {{ing:harissa-paste}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Harissa varies in heat, so taste a dot first.",
+     "look_for": "A loose red paste, evenly mixed."
     },
     {
-     "instruction": "Turn. Grill 2 minutes more, until cooked as you like it.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Brush the paste over the sea bream, both sides. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a pinch of salt. Brush thinly on the skin and thicker on the flesh.",
+     "look_for": "Every fillet coated red, with no bare patches."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the sea bream skin side to the heat for 3 minutes.",
+     "duration_min": 3,
+     "how": "Lay them skin side down on the griddle or barbecue, or skin side up under the grill. Harissa catches fast, so turn the heat down if it blackens.",
+     "look_for": "The flesh turns opaque from the skin side up, about two-thirds of the way. The skin is crisp and lifts cleanly. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the sea bream. Grill for 2 minutes more, until it flakes.",
+     "duration_min": 2,
+     "how": "Slide the fish slice right under each fillet and turn it in one movement.",
+     "look_for": "Opaque all the way through and flakes when pressed with a fork. Still glassy in the middle? 1 minute more. Dry and falling apart means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon wedges over the sea bream. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze a wedge over each fillet and put the rest on the plate.",
+     "look_for": "Charred red fillets glistening with lemon."
     }
    ]
   },
@@ -9716,22 +10190,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 12,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "a wide fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bream",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin scored 3 times"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -9741,26 +10228,79 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Brush {{ing:sea-bream}} with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, a fish slice, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "A wide fish slice gets right under the fillet so it does not break when you turn it."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bream}} dry. Score the skin 3 times. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use the tip of a sharp knife to make 3 shallow cuts across the skin, not into the flesh. It stops the fillets curling up in the heat.",
+     "look_for": "Dry skin with neat shallow cuts. Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Grill skin side towards the heat 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:chilli-fresh}}. Roughly chop {{ing:fresh-coriander}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrape out the chilli seeds if you want it milder. Wash your hands straight after: chilli stings eyes.",
+     "look_for": "Chilli in tiny pieces and coriander in small leafy bits."
     },
     {
-     "instruction": "Turn. Grill 2 minutes more, until cooked as you like it.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll them on the board first so they give more juice."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Scatter chopped {{ing:chilli-fresh}} and {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Brush the sea bream all over with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Season both sides with salt.",
+     "look_for": "A thin shine of oil all over, skin included."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a high heat, grill the sea bream skin side to the heat for 3 minutes.",
+     "duration_min": 3,
+     "how": "Lay them skin side down on the griddle or barbecue, or skin side up under the grill. Leave them alone so the skin crisps and lets go.",
+     "look_for": "The flesh turns opaque from the skin side up, about two-thirds of the way. The skin is crisp and lifts cleanly. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the sea bream. Grill for 2 minutes more, until it flakes.",
+     "duration_min": 2,
+     "how": "Slide the fish slice right under each fillet and turn it in one movement.",
+     "look_for": "Opaque all the way through and flakes when pressed with a fork. Still glassy in the middle? 1 minute more. Dry and falling apart means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime halves over the sea bream. About 1 minute.",
+     "about_min": 1,
+     "how": "Catch the pips with your other hand.",
+     "look_for": "Fillets glistening with juice, smelling sharp and fresh."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the chilli and coriander over the top. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Golden fillets flecked with red and green."
     }
    ]
   },
@@ -9774,12 +10314,24 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 11,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a small bowl",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "a wide fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bream",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin scored 3 times"
     },
     {
      "ref": "miso-paste",
@@ -9799,26 +10351,73 @@
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:miso-paste}}, {{ing:honey}} and {{ing:olive-oil}}. Brush over {{ing:sea-bream}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the griddle, a fish slice, kitchen paper and a pastry brush. About 1 minute.",
+     "about_min": 1,
+     "how": "A wide fish slice gets right under the fillet so it does not break when you turn it."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bream}} dry. Score the skin 3 times. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use the tip of a sharp knife to make 3 shallow cuts across the skin, not into the flesh. It stops the fillets curling up in the heat.",
+     "look_for": "Dry skin with neat shallow cuts. Dry skin crisps; wet skin sticks."
     },
     {
-     "instruction": "Grill skin side towards the heat 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, mix {{ing:miso-paste}}, {{ing:honey}} and {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Mash the miso against the side of the bowl until no lumps are left.",
+     "look_for": "A smooth, thick, toffee-coloured glaze."
     },
     {
-     "instruction": "Turn. Grill 2 minutes more, until cooked as you like it.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Brush the glaze over the flesh side of the sea bream. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep it off the skin: the skin needs to stay dry to crisp.",
+     "look_for": "An even coat on the flesh, no bare patches."
     },
     {
-     "instruction": "Scatter with sliced {{ing:spring-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut off the root and any tired green tops first.",
+     "look_for": "Thin green and white rings."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the sea bream skin side to the heat for 3 minutes.",
+     "duration_min": 3,
+     "how": "Lay them skin side down on the griddle or barbecue, or skin side up under the grill. Miso and honey burn fast, so turn the heat down if it blackens.",
+     "look_for": "The flesh turns opaque from the skin side up, about two-thirds of the way. The skin is crisp and lifts cleanly. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the sea bream. Grill for 2 minutes more, until it flakes.",
+     "duration_min": 2,
+     "how": "Slide the fish slice right under each fillet and turn it in one movement.",
+     "look_for": "Opaque all the way through and flakes when pressed with a fork. Still glassy in the middle? 1 minute more. Dry and falling apart means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the spring onion over the sea bream. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Glossy, dark-edged fillets with bright green rings on top."
     }
    ]
   },
@@ -9830,6 +10429,18 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 16,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a plate",
+    "a griddle pan, the grill or a barbecue",
+    "a wide spatula",
+    "a bread knife",
+    "a meat thermometer if you have one"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -9845,40 +10456,94 @@
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves finely chopped"
     },
     {
      "ref": "burger-bun",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "feta",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:lamb-mince}} with {{ing:cumin-ground}} and chopped {{ing:fresh-mint}}. Shape into 4 burgers."
+     "step_group": "Get ready",
+     "instruction": "Put out the bowl, board, plate, griddle and spatula. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. Finely chop them. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Small green flecks, not a bruised black paste."
     },
     {
-     "instruction": "Grill 4 minutes a side, until cooked through.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:lamb-mince}}, {{ing:cumin-ground}} and the mint. About 2 minutes.",
+     "about_min": 2,
+     "how": "Add a good pinch of salt and pepper. Mix with your hands until the mint is spread through, then stop: overworked mince makes tough burgers.",
+     "look_for": "Evenly speckled mince that holds together when squeezed."
     },
     {
-     "instruction": "Toast {{ing:burger-bun}} on the grill."
+     "step_group": "Get ready",
+     "instruction": "Shape the mince into 4 burgers about 2 cm thick. About 3 minutes.",
+     "about_min": 3,
+     "how": "Wet your hands so it does not stick. Press a shallow dent in the middle of each with your thumb so they stay flat. Wash your hands, the board and the knife in hot soapy water after touching raw meat.",
+     "look_for": "4 even rounds a little wider than the buns: they shrink as they cook."
     },
     {
-     "instruction": "Fill with the burgers, crumbled {{ing:feta}} and sliced {{ing:cucumber}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:burger-bun}}. Crumble {{ing:feta}}. Thinly slice {{ing:cucumber}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Feta in small chunks and cucumber in thin rounds."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, set the burgers on a rack in a foil-lined pan.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the burgers for 4 minutes without moving them.",
+     "duration_min": 4,
+     "how": "Lay them down and leave them alone, so a crust forms and they let go of the bars.",
+     "look_for": "Dark bars underneath and the edges turning brown. If one sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the burgers. Grill for 4 minutes more, until no pink is left.",
+     "duration_min": 4,
+     "how": "Slide the spatula right under and turn in one movement. Do not press them down: the juice runs out.",
+     "look_for": "Cut one in the middle: no pink, clear juices, 70C on a thermometer. Still pink? Turn the heat to medium and give them 2 minutes more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Toast the buns cut side down on the griddle for 1 minute.",
+     "duration_min": 1,
+     "how": "Lift the burgers onto a warm plate first so they rest while the buns toast.",
+     "look_for": "Golden bars on the cut side and warm all through. Black edges mean the heat is too high."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fill the buns with the burgers, feta and cucumber. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Browned burgers topped with white crumbs of feta and cool green cucumber."
     }
    ]
   },
@@ -9890,12 +10555,25 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 16,
+   "equipment": [
+    "a sharp knife and a chopping board for raw meat",
+    "a second board for the salad",
+    "a plate",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a bread knife",
+    "a meat thermometer if you have one"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-breast-skinless",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved through the middle into 4 thin pieces"
     },
     {
      "ref": "smoked-paprika",
@@ -9910,17 +10588,20 @@
     {
      "ref": "burger-bun",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "avocado",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved, stoned and sliced"
     },
     {
      "ref": "lettuce-iceberg",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "shredded"
     },
     {
      "ref": "mayonnaise",
@@ -9930,20 +10611,73 @@
    ],
    "steps": [
     {
-     "instruction": "Halve {{ing:chicken-breast-skinless}} through the middle to make 4 thin pieces."
+     "step_group": "Get ready",
+     "instruction": "Put out both boards, the plate, griddle and tongs. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep one board for raw chicken only, so nothing raw touches the salad."
     },
     {
-     "instruction": "Rub with {{ing:smoked-paprika}} and {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Cut each {{ing:chicken-breast-skinless}} in half through the middle, making 4 thin pieces. About 3 minutes.",
+     "about_min": 3,
+     "how": "Lay the breast flat, rest one hand on top and slice across, parallel to the board. Wash your hands, the board and the knife in hot soapy water after touching raw meat.",
+     "look_for": "4 even pieces about 1 cm thick. A thicker end can be flattened under cling film with a rolling pin."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Rub the chicken with {{ing:smoked-paprika}}, {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Every piece coated a rusty red, with no bare patches."
     },
     {
-     "instruction": "Grill 4 minutes a side, until cooked through.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "On the clean board, shred {{ing:lettuce-iceberg}}. Halve {{ing:burger-bun}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Thin, crisp ribbons of lettuce."
     },
     {
-     "instruction": "Fill {{ing:burger-bun}} with chicken, sliced {{ing:avocado}}, {{ing:lettuce-iceberg}} and {{ing:mayonnaise}}."
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a high heat, grill the chicken for 4 minutes without moving it.",
+     "duration_min": 4,
+     "how": "Lay the pieces down and leave them alone, so they brown and let go of the bars.",
+     "look_for": "Dark bars underneath and the edges turning white. If a piece sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "While the chicken grills, halve, stone and slice {{ing:avocado}}. About 2 minutes.",
+     "about_min": 2,
+     "while_waiting": true,
+     "how": "Cut round the stone, twist the halves apart, lift the stone out with a spoon, then scoop out the flesh and slice it.",
+     "look_for": "Soft green slices that hold their shape."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the chicken. Grill for 4 minutes more, until white all through.",
+     "duration_min": 4,
+     "how": "Turn with the tongs. Rinse them before using them for anything cooked.",
+     "look_for": "Cut the thickest piece: white all through, clear juices, 75C on a thermometer. Any pink? 1 to 2 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Toast the buns cut side down on the griddle for 1 minute.",
+     "duration_min": 1,
+     "how": "Lift the burgers onto a warm plate first so they rest while the buns toast.",
+     "look_for": "Golden bars on the cut side and warm all through. Black edges mean the heat is too high."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spread the buns with {{ing:mayonnaise}}. Fill with the chicken, avocado and lettuce. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Striped red chicken with green avocado and crisp lettuce spilling out."
     }
    ]
   },
@@ -9955,6 +10689,19 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 18,
+   "equipment": [
+    "a box grater",
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a plate",
+    "a griddle pan, the grill or a barbecue",
+    "a wide spatula",
+    "a bread knife",
+    "a meat thermometer if you have one"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -9965,17 +10712,20 @@
     {
      "ref": "apple-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "coarsely grated, juice squeezed out"
     },
     {
      "ref": "fresh-sage",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves finely chopped"
     },
     {
      "ref": "burger-bun",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "wholegrain-mustard",
@@ -9990,20 +10740,76 @@
    ],
    "steps": [
     {
-     "instruction": "Grate {{ing:apple-medium}}. Chop {{ing:fresh-sage}}. Mix into {{ing:pork-mince}}. Shape into 4 burgers."
+     "step_group": "Get ready",
+     "instruction": "Put out the grater, bowl, board, plate, griddle and spatula. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Coarsely grate {{ing:apple-medium}}, skin on. Squeeze out the juice. About 3 minutes.",
+     "about_min": 3,
+     "how": "Grate down to the core. Squeeze the apple in your fist over the sink.",
+     "look_for": "Damp shreds, not dripping. Wet apple makes burgers that fall apart."
     },
     {
-     "instruction": "Grill 5 minutes a side, until cooked through.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-sage}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Tiny grey-green flecks."
     },
     {
-     "instruction": "Toast {{ing:burger-bun}}."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:pork-mince}}, the apple and sage. About 2 minutes.",
+     "about_min": 2,
+     "how": "Add a good pinch of salt and pepper. Mix with your hands until the apple is spread through, then stop: overworked mince makes tough burgers.",
+     "look_for": "Evenly mixed mince that holds together when squeezed."
     },
     {
-     "instruction": "Fill with burgers, {{ing:wholegrain-mustard}} and {{ing:rocket}}."
+     "step_group": "Get ready",
+     "instruction": "Shape the mince into 4 burgers about 2 cm thick. About 3 minutes.",
+     "about_min": 3,
+     "how": "Wet your hands so it does not stick. Press a shallow dent in the middle of each with your thumb so they stay flat. Wash your hands, the board and the knife in hot soapy water after touching raw meat.",
+     "look_for": "4 even rounds a little wider than the buns: they shrink as they cook."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:burger-bun}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, set the burgers on a rack in a foil-lined pan.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the burgers for 5 minutes without moving them.",
+     "duration_min": 5,
+     "how": "Lay them down and leave them alone, so a crust forms and they let go of the bars. Apple has sugar in it, so turn the heat down if they blacken.",
+     "look_for": "Dark golden bars underneath and the edges turning pale. If one sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the burgers. Grill for 5 minutes more, until no pink is left.",
+     "duration_min": 5,
+     "how": "Slide the spatula right under and turn in one movement. Do not press them down: the juice runs out.",
+     "look_for": "Cut one in the middle: no pink, clear juices, 70C on a thermometer. Still pink? Turn the heat to medium and give them 2 minutes more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Toast the buns cut side down on the griddle for 1 minute.",
+     "duration_min": 1,
+     "how": "Lift the burgers onto a warm plate first so they rest while the buns toast.",
+     "look_for": "Golden bars on the cut side and warm all through. Black edges mean the heat is too high."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spread the buns with {{ing:wholegrain-mustard}}. Fill with the burgers and {{ing:rocket}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Golden burgers on a bed of peppery green leaves, with mustard seeds showing."
     }
    ]
   },
@@ -10020,12 +10826,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 24,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a lemon squeezer",
+    "a small bowl and a whisk or fork",
+    "a serving plate"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "aubergine",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced into 1 cm rounds"
     },
     {
      "ref": "olive-oil",
@@ -10040,7 +10859,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "pomegranate-seeds",
@@ -10050,25 +10870,75 @@
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:aubergine}} into rounds. Brush with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, brush, griddle, tongs and a serving plate. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:aubergine}} into rounds about 1 cm thick. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut off the stalk end first.",
+     "look_for": "Even rounds about the thickness of a pound coin stack. Thin slices burn; thick ones stay raw in the middle."
     },
     {
-     "instruction": "Grill 4 minutes a side, until soft and striped.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Brush the aubergine on both sides with {{ing:olive-oil}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Season both sides with salt. Aubergine drinks oil, so brush thinly and use all of it across the slices.",
+     "look_for": "A thin shine on every slice."
     },
     {
-     "instruction": "Whisk {{ing:tahini}} with {{ing:lemon}} juice and water to a drizzle."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Pick the leaves from {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Pour over. Scatter {{ing:pomegranate-seeds}} and {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "In the small bowl, whisk {{ing:tahini}}, the lemon juice and 3 tbsp cold water. About 2 minutes.",
+     "about_min": 2,
+     "how": "It thickens and goes stiff when the lemon goes in. Keep whisking and add water a spoonful at a time.",
+     "look_for": "A smooth, pale sauce that runs off the spoon like single cream."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill half the aubergine for 4 minutes.",
+     "duration_min": 4,
+     "how": "Lay the slices in one layer and leave them alone so they mark.",
+     "look_for": "Dark brown stripes underneath. Black and smoking means the heat is too high."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the aubergine. Grill for 4 minutes more, until soft all through.",
+     "duration_min": 4,
+     "how": "Turn each slice with tongs. Lift them onto the serving plate when done.",
+     "look_for": "Soft and creamy right to the middle when pressed. Spongy and pale inside means 1 to 2 minutes more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Grill the rest of the aubergine the same way, 4 minutes a side.",
+     "duration_min": 8,
+     "look_for": "Striped, collapsed and soft all through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour the tahini sauce over the aubergine. Scatter {{ing:pomegranate-seeds}} and the mint. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Striped aubergine under a pale drizzle, jewelled with red seeds and green leaves."
     }
    ]
   },
@@ -10083,12 +10953,24 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 15,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a serving plate"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "pepper-bell",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into wide strips"
     },
     {
      "ref": "olive-oil",
@@ -10098,12 +10980,14 @@
     {
      "ref": "feta",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     },
     {
      "ref": "balsamic-vinegar",
@@ -10113,20 +10997,60 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:pepper-bell}} into wide strips."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, bowl, brush, griddle, tongs and a serving plate. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Brush with 1 tbsp of {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:pepper-bell}} into wide strips, seeds and white pith removed. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut down the sides around the core to get 4 flat pieces from each pepper.",
+     "look_for": "Flat strips about 4 cm wide that lie flat on the griddle."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pour {{ing:olive-oil}} into the small bowl. Brush a third of it over the peppers. About 2 minutes.",
+     "about_min": 2,
+     "how": "Season with salt. The rest of the oil dresses the peppers at the end.",
+     "look_for": "A thin shine on both sides of every strip."
     },
     {
-     "instruction": "Grill 4 minutes a side, until charred.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:feta}}. Tear the leaves from {{ing:fresh-basil}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Crumble over {{ing:feta}}. Add {{ing:fresh-basil}}, the rest of the oil and {{ing:balsamic-vinegar}}."
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a high heat, grill the peppers skin side down for 4 minutes.",
+     "duration_min": 4,
+     "how": "Lay them in one layer, in two batches if they do not fit, and leave them alone so they char.",
+     "look_for": "Black-blistered patches on the skin. Some black is the point; ash grey means too far."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the peppers. Grill for 4 minutes more, until soft and charred.",
+     "duration_min": 4,
+     "look_for": "Soft and floppy when lifted with tongs, sweet-smelling, charred in patches."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lay the peppers on the plate. Scatter over the feta and basil. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Drizzle with the rest of the oil and {{ing:balsamic-vinegar}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Glossy, charred peppers with white feta, green leaves and dark drops of vinegar."
     }
    ]
   },
@@ -10143,12 +11067,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 15,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a garlic crusher or fine grater",
+    "a small bowl",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "portobello-mushroom",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "wiped clean, stalks trimmed"
     },
     {
      "ref": "olive-oil",
@@ -10158,27 +11094,65 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "fresh-thyme",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves stripped"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:olive-oil}}, crushed {{ing:garlic-clove}} and {{ing:fresh-thyme}} leaves."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, bowl, brush, griddle and tongs. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Brush over {{ing:portobello-mushroom}}."
+     "step_group": "Get ready",
+     "instruction": "Wipe {{ing:portobello-mushroom}} with damp kitchen paper. Trim the stalks level. About 2 minutes.",
+     "about_min": 2,
+     "how": "Do not wash them: they soak up water and steam instead of browning.",
+     "look_for": "Clean caps with the stalk cut flush with the gills."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, mix {{ing:olive-oil}}, crushed {{ing:garlic-clove}} and leaves from {{ing:fresh-thyme}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Run your fingers down each thyme sprig against the grain to strip the leaves. Add a pinch of salt and pepper.",
+     "technique": "crush-garlic",
+     "look_for": "Oil speckled with garlic and tiny green leaves."
     },
     {
-     "instruction": "Grill 5 minutes a side, until juicy.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Brush the garlic oil over both sides of the mushrooms. About 1 minute.",
+     "about_min": 1,
+     "how": "Brush most of it into the gills, where it soaks in.",
+     "look_for": "Glossy caps with garlic caught in the gills."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the mushrooms gill side up for 5 minutes.",
+     "duration_min": 5,
+     "how": "Cap side to the heat first, so the juice collects in the gills.",
+     "look_for": "Dark stripes on the caps and juice pooling in the gills."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the mushrooms. Grill for 5 minutes more, until juicy and soft.",
+     "duration_min": 5,
+     "how": "Turn the heat to medium if the garlic starts to blacken.",
+     "look_for": "Soft and bendy when pressed, dark and juicy all through. Shrivelled and dry means too long."
     }
    ]
   },
@@ -10193,12 +11167,25 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 14,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "a pastry brush",
+    "a fine grater",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "a serving plate"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "courgette",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced lengthways about 5 mm thick"
     },
     {
      "ref": "olive-oil",
@@ -10213,12 +11200,14 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     },
     {
      "ref": "chilli-flakes",
@@ -10228,20 +11217,60 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:courgette}} lengthways. Brush with 1 tbsp of {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, bowl, brush, grater, griddle, tongs and a serving plate. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:courgette}} lengthways into strips about 5 mm thick. About 3 minutes.",
+     "about_min": 3,
+     "how": "Trim both ends. Lay each courgette on its side and cut long, even slices.",
+     "look_for": "Long, flat ribbons of even thickness, so they cook at the same rate."
     },
     {
-     "instruction": "Grill 2 minutes a side, until striped.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Pour {{ing:olive-oil}} into the bowl. Brush a third of it over the courgette. About 2 minutes.",
+     "about_min": 2,
+     "how": "Season with salt. The rest of the oil dresses the salad.",
+     "look_for": "A thin shine on both sides."
     },
     {
-     "instruction": "Lay on a plate. Dot with {{ing:ricotta}}."
+     "step_group": "Get ready",
+     "instruction": "Zest {{ing:lemon}}, then juice it. Tear the leaves from {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Grate only the yellow skin; the white pith is bitter."
     },
     {
-     "instruction": "Dress with the rest of the oil, {{ing:lemon}}, {{ing:fresh-mint}} and {{ing:chilli-flakes}}."
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a high heat, grill the courgette in batches, 2 minutes a side.",
+     "duration_min": 8,
+     "how": "Lay the strips in one layer and leave them alone so they mark. Move each batch to the serving plate.",
+     "look_for": "Clear dark stripes and bendy but not limp. Floppy and watery means too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Dot {{ing:ricotta}} over the courgette in spoonfuls. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Drizzle over the rest of the oil and the lemon juice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter over the lemon zest, mint and {{ing:chilli-flakes}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Striped green ribbons with white ricotta, flecks of yellow zest and red chilli."
     }
    ]
   },
@@ -10258,12 +11287,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 17,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "corn-on-the-cob",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "husks and silks removed"
     },
     {
      "ref": "olive-oil",
@@ -10273,7 +11312,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "chilli-powder",
@@ -10283,17 +11323,44 @@
    ],
    "steps": [
     {
-     "instruction": "Brush {{ing:corn-on-the-cob}} with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, brush, griddle and tongs. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Pull the husks and silky threads off {{ing:corn-on-the-cob}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Clean yellow cobs with no threads caught between the kernels."
     },
     {
-     "instruction": "Grill 10 minutes, turning, until charred all over.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Brush the corn with {{ing:olive-oil}}. Cut {{ing:lime}} into wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Season the corn with salt.",
+     "look_for": "A thin shine all over each cob."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Sprinkle {{ing:chilli-powder}}."
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the corn for 10 minutes, turning every 2 or 3 minutes.",
+     "duration_min": 10,
+     "how": "Use tongs to give each cob a quarter turn at a time.",
+     "look_for": "Kernels bright yellow and juicy, charred brown and black in patches all the way round. Shrivelled kernels mean too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime over the corn. Sprinkle with {{ing:chilli-powder}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Chilli powder varies in heat: start with a little and add more to taste.",
+     "look_for": "Charred cobs glistening with lime and dusted red."
     }
    ]
   },
@@ -10308,22 +11375,36 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 10,
+   "equipment": [
+    "a large sharp knife and chopping board",
+    "kitchen paper",
+    "a serving bowl",
+    "a lemon squeezer",
+    "a griddle pan, the grill or a barbecue",
+    "a wide spatula"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "halloumi",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 slices, patted dry"
     },
     {
      "ref": "watermelon",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rind removed, cut into 2 cm cubes"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     },
     {
      "ref": "olive-oil",
@@ -10333,25 +11414,69 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:halloumi}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, kitchen paper, serving bowl, griddle and spatula. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Cut the rind off {{ing:watermelon}}. Cut the flesh into 2 cm cubes. About 5 minutes.",
+     "about_min": 5,
+     "how": "Flick out any black seeds you can see.",
+     "look_for": "Even, bite-sized red cubes with no green or white rind left."
     },
     {
-     "instruction": "Grill 2 minutes a side, until golden.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. Tear the leaves from {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cube {{ing:watermelon}}. Toss with {{ing:fresh-mint}}, {{ing:olive-oil}} and {{ing:lime}} juice."
+     "step_group": "Get ready",
+     "instruction": "In the bowl, toss the watermelon, mint, {{ing:olive-oil}} and lime juice. About 1 minute.",
+     "about_min": 1,
+     "how": "Toss gently so the cubes keep their shape.",
+     "look_for": "Glossy red cubes flecked with green."
     },
     {
-     "instruction": "Top with the hot halloumi."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:halloumi}} into 8 slices. Pat them dry. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Slices about 1 cm thick, dry on the surface so they brown."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a high heat, grill the halloumi for 2 minutes without moving it.",
+     "duration_min": 2,
+     "how": "Halloumi needs no oil. Leave it alone so a crust forms and it lets go of the bars.",
+     "look_for": "Golden-brown bars underneath. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the halloumi. Grill for 2 minutes more, until golden.",
+     "duration_min": 2,
+     "how": "Slide the spatula right under each slice and turn it in one movement.",
+     "look_for": "Golden on both sides and soft when pressed. Dark brown means it is ready to come off now."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lay the hot halloumi on the watermelon. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Halloumi turns rubbery as it cools, so bring it to the table hot.",
+     "look_for": "Golden, striped cheese on cool red melon."
     }
    ]
   },
@@ -10368,12 +11493,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 28,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large saucepan",
+    "a colander",
+    "a large bowl",
+    "a griddle pan, the grill or a barbecue",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "sweet-potato",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, sliced into 1 cm rounds"
     },
     {
      "ref": "olive-oil",
@@ -10388,31 +11526,78 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:sweet-potato}} into rounds. Boil 5 minutes. Drain.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Put a large pan of salted water on a high heat to boil. About 1 minute.",
+     "about_min": 1,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Toss with {{ing:olive-oil}} and {{ing:chilli-flakes}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:sweet-potato}}. Slice into rounds about 1 cm thick. About 5 minutes.",
+     "about_min": 5,
+     "technique": "peel-and-chop-roots",
+     "look_for": "Even rounds, so they all cook at the same rate."
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. Roughly chop {{ing:fresh-coriander}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Grill 3 minutes a side, until charred.",
-     "duration_min": 3
+     "step_group": "Parboil",
+     "instruction": "On a high heat, boil the sweet potato for 5 minutes, until the edges soften.",
+     "duration_min": 5,
+     "how": "Lower the rounds in gently with a spoon. Start the timer when the water comes back to the boil.",
+     "look_for": "A knife goes in with some push but the slices hold their shape. Crumbling edges mean too long.",
+     "technique": "parboil"
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Scatter {{ing:fresh-coriander}}."
+     "step_group": "Parboil",
+     "instruction": "Drain the sweet potato. Leave it to steam dry for 2 minutes.",
+     "duration_min": 2,
+     "how": "Tip it into the colander in the sink, away from your face.",
+     "look_for": "Dull, dry-looking surfaces with no water pooling.",
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "Parboil",
+     "instruction": "In the large bowl, toss the sweet potato with {{ing:olive-oil}} and {{ing:chilli-flakes}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a pinch of salt and toss gently: the slices are soft.",
+     "look_for": "Every round shiny and flecked red."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the sweet potato in batches, 3 minutes a side.",
+     "duration_min": 12,
+     "how": "Lay the rounds in one layer and leave them alone so they char. Turn each with tongs.",
+     "look_for": "Dark stripes on both sides and soft right through when pierced. Black and bitter-smelling means the heat is too high."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime over the sweet potato. Scatter the coriander. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Charred orange rounds glistening with lime and flecked with green."
     }
    ]
   },
@@ -10427,12 +11612,22 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "4 bowls"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "figs-fresh",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "honey",
@@ -10447,22 +11642,53 @@
     {
      "ref": "pistachios",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Halve {{ing:figs-fresh}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, griddle, tongs and 4 bowls. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:figs-fresh}} from stalk to base. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Clean halves showing the pink, seedy middle."
     },
     {
-     "instruction": "Grill cut side down 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:pistachios}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Small green and purple pieces, some no bigger than a lentil."
     },
     {
-     "instruction": "Drizzle with {{ing:honey}}. Serve with {{ing:greek-yoghurt}} and chopped {{ing:pistachios}}."
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so the figs do not stick. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the figs cut side down for 3 minutes.",
+     "duration_min": 3,
+     "how": "Lay them down and leave them alone. Under the grill, put them cut side up.",
+     "look_for": "Dark caramel stripes on the cut side and the figs warm and slightly slumped. Mushy and leaking means too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon {{ing:greek-yoghurt}} into the bowls. Add the figs. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Drizzle with {{ing:honey}}. Scatter the pistachios. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Warm, striped figs on cool yoghurt, glossy with honey and flecked green."
     }
    ]
   },
@@ -10479,12 +11705,23 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a pastry brush",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "4 bowls"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "plums",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and stoned"
     },
     {
      "ref": "maple-syrup",
@@ -10499,17 +11736,45 @@
    ],
    "steps": [
     {
-     "instruction": "Halve and stone {{ing:plums}}. Brush with {{ing:maple-syrup}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, brush, griddle, tongs and 4 bowls. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:plums}} around the stone. Twist apart. Lift out the stones. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut along the natural line from stalk to base. If a stone clings, cut round it with the tip of the knife.",
+     "look_for": "Clean halves with a neat hollow where the stone was."
     },
     {
-     "instruction": "Grill cut side down 4 minutes, until soft.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Brush the cut sides of the plums with {{ing:maple-syrup}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep what is left of the syrup for the end.",
+     "look_for": "A thin, shiny coat on every cut side."
     },
     {
-     "instruction": "Serve with {{ing:coconut-yoghurt}}."
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so the plums do not stick. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium heat, grill the plums cut side down for 4 minutes, until soft.",
+     "duration_min": 4,
+     "how": "Maple syrup burns fast, so keep the heat at medium. Under the grill, put them cut side up.",
+     "look_for": "Dark caramel stripes, juice bubbling and the flesh soft when pressed. Black and bitter-smelling means the heat is too high."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon {{ing:coconut-yoghurt}} into the bowls. Add the plums. About 1 minute.",
+     "about_min": 1,
+     "how": "Drizzle over any syrup left in the bowl.",
+     "look_for": "Glossy, striped plums leaking red juice into white yoghurt."
     }
    ]
   },
@@ -10524,17 +11789,31 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 16,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a small saucepan",
+    "a wooden spoon",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "an ice cream scoop",
+    "4 bowls"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "banana-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved lengthways, skins on"
     },
     {
      "ref": "butter-unsalted",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cubed"
     },
     {
      "ref": "sugar-soft-brown",
@@ -10554,21 +11833,65 @@
    ],
    "steps": [
     {
-     "instruction": "Halve {{ing:banana-medium}} lengthways in their skins."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, small pan, spoon, griddle, tongs and 4 bowls. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:banana-medium}} lengthways, skins on. About 2 minutes.",
+     "about_min": 2,
+     "how": "The skin holds each half together on the griddle.",
+     "look_for": "Long, even halves showing the cream-coloured flesh."
     },
     {
-     "instruction": "Grill cut side down 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Weigh out {{ing:butter-unsalted}}, {{ing:sugar-soft-brown}} and {{ing:double-cream}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut the butter into cubes so it melts evenly."
     },
     {
-     "instruction": "Melt {{ing:butter-unsalted}} and {{ing:sugar-soft-brown}}. Bubble 2 minutes. Stir in {{ing:double-cream}}.",
-     "duration_min": 2
+     "step_group": "The toffee sauce",
+     "instruction": "On a medium-low heat, melt the butter and sugar together for about 3 minutes.",
+     "duration_min": 3,
+     "how": "Stir now and then with the wooden spoon.",
+     "look_for": "Butter melted and the sugar dissolved into a smooth brown liquid."
     },
     {
-     "instruction": "Serve the bananas with the sauce and {{ing:ice-cream-vanilla}}."
+     "step_group": "The toffee sauce",
+     "instruction": "Turn the heat to medium. Let it bubble for 2 minutes without stirring.",
+     "duration_min": 2,
+     "how": "Swirl the pan if one side colours faster.",
+     "look_for": "Thick bubbles and a smell of toffee. A burnt smell means it has gone too far: start again."
+    },
+    {
+     "step_group": "The toffee sauce",
+     "instruction": "Off the heat, stir in the cream. About 1 minute.",
+     "about_min": 1,
+     "how": "Stand back as you pour: hot sugar spits. Stir until smooth.",
+     "look_for": "A glossy, smooth, pale-brown sauce."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so the bananas do not stick.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium-high heat, grill the bananas cut side down for 4 minutes.",
+     "duration_min": 4,
+     "how": "Lay them down and leave them alone. Under the grill, put them cut side up.",
+     "look_for": "Dark caramel stripes on the cut side and the flesh soft and warm. Skins blackening is fine."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lay the bananas in the bowls. Add a scoop of {{ing:ice-cream-vanilla}}. Pour over the sauce. About 2 minutes.",
+     "about_min": 2,
+     "how": "Warm the sauce on a low heat for a minute if it has thickened.",
+     "look_for": "Striped, warm bananas with ice cream melting into the toffee sauce."
     }
    ]
   },
@@ -10583,12 +11906,22 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a griddle pan, the grill or a barbecue",
+    "tongs",
+    "4 bowls"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "peach",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and stoned"
     },
     {
      "ref": "sugar-caster",
@@ -10598,7 +11931,8 @@
     {
      "ref": "almonds",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "creme-fraiche",
@@ -10608,17 +11942,49 @@
    ],
    "steps": [
     {
-     "instruction": "Halve and stone {{ing:peach}}. Sprinkle the cut sides with {{ing:sugar-caster}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, griddle, tongs and 4 bowls. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:peach}} around the stone. Twist apart. Lift out the stones. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut along the natural line from stalk to base. If a stone clings, cut round it with the tip of the knife.",
+     "look_for": "Clean halves with a neat hollow where the stone was."
     },
     {
-     "instruction": "Grill cut side down 4 minutes, until caramelised.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Sprinkle the cut sides with {{ing:sugar-caster}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "A thin, even layer of sugar on every cut side."
     },
     {
-     "instruction": "Serve with {{ing:creme-fraiche}} and chopped {{ing:almonds}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:almonds}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Small pieces, some no bigger than a lentil."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so the peaches do not stick. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a medium heat, grill the peaches cut side down for 4 minutes, until caramelised.",
+     "duration_min": 4,
+     "how": "Sugar burns fast, so keep the heat at medium. Under the grill, put them cut side up.",
+     "look_for": "Deep golden caramel stripes and the flesh warm and softening. Black and bitter-smelling means the heat is too high."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the peaches with {{ing:creme-fraiche}}. Scatter the almonds. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Glossy, striped peaches with cool white cream and crunchy almonds."
     }
    ]
   },
@@ -10632,22 +11998,35 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 12,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a griddle pan, the grill or a barbecue",
+    "a wide spatula",
+    "a bread knife"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "halloumi",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "each block cut into 2 thick slabs, patted dry"
     },
     {
      "ref": "burger-bun",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     },
     {
      "ref": "rocket",
@@ -10662,17 +12041,63 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:halloumi}} into 4 thick slabs."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, kitchen paper, griddle and spatula. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat a griddle pan, the grill or the barbecue until very hot."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:halloumi}} into 4 thick slabs. Pat them dry. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stand each block on its side and cut it in half through the middle, so you get 2 wide slabs per block.",
+     "look_for": "4 even slabs about 1 cm thick, dry on the surface so they brown."
     },
     {
-     "instruction": "Grill 2 minutes a side, until golden.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:tomato-medium}}. Halve {{ing:burger-bun}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Rounds about 5 mm thick."
     },
     {
-     "instruction": "Toast {{ing:burger-bun}}. Fill with halloumi, sliced {{ing:tomato-medium}}, {{ing:rocket}} and {{ing:tzatziki}}."
+     "step_group": "Get ready",
+     "instruction": "Spoon out {{ing:tzatziki}}. Rinse and dry {{ing:rocket}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Heat a griddle pan on a high heat for 5 minutes, or heat the grill or barbecue.",
+     "duration_min": 5,
+     "how": "Rub the griddle or barbecue bars with a little oil on kitchen paper so nothing sticks. For the grill, line the pan with foil.",
+     "look_for": "A drop of water skitters and vanishes on the griddle at once. Barbecue coals glow grey with no flames.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "On a high heat, grill the halloumi for 2 minutes without moving it.",
+     "duration_min": 2,
+     "how": "Halloumi needs no oil. Leave it alone so a crust forms and it lets go of the bars.",
+     "look_for": "Golden-brown bars underneath and the edges softening. If it sticks, give it 30 seconds more."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Turn the halloumi. Grill for 2 minutes more, until golden.",
+     "duration_min": 2,
+     "how": "Slide the spatula right under each slab and turn it in one movement.",
+     "look_for": "Golden on both sides and soft when pressed. It squeaks less as it heats. Dark brown means it is ready to come off now."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Toast the buns cut side down on the griddle for 1 minute.",
+     "duration_min": 1,
+     "how": "Lift the halloumi onto a plate first.",
+     "look_for": "Golden bars on the cut side and warm all through. Black edges mean the heat is too high."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spread the buns with the tzatziki. Fill with the halloumi, tomato and rocket. About 2 minutes.",
+     "about_min": 2,
+     "how": "Fill them straight away: halloumi turns rubbery as it cools.",
+     "look_for": "Golden, striped halloumi with red tomato and green leaves."
     }
    ]
   },
