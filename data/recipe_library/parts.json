@@ -17095,6 +17095,84 @@
    ]
   },
   {
+   "slug": "part-hal-colcannon-mash",
+   "name": "Mash (from Colcannon)",
+   "part": "Mash",
+   "part_of": {
+    "slug": "hal-colcannon",
+    "name": "Colcannon"
+   },
+   "cuisine": "Halloween",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 7,
+   "cook_minutes": 2,
+   "method_note": "Part of Colcannon, on its own.",
+   "ingredients": [
+    {
+     "ref": "cabbage-white",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "a quarter finely shredded"
+    },
+    {
+     "ref": "butter-unsalted",
+     "quantity": 60,
+     "unit": "g"
+    },
+    {
+     "ref": "milk-whole",
+     "quantity": 150,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely shred a quarter of {{ing:cabbage-white}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut out the hard core first. Wrap the rest of the cabbage for another day.",
+     "look_for": "Thin ribbons about 3 mm wide.",
+     "technique": "shred-cabbage"
+    },
+    {
+     "step_group": "Mash",
+     "instruction": "Drain the potatoes. Leave them in the colander for 2 minutes to steam dry.",
+     "duration_min": 2,
+     "look_for": "The steam thins out and the edges look dry and floury.",
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "Mash",
+     "instruction": "Mash with the milk and half of {{ing:butter-unsalted}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Smooth and soft, with no lumps.",
+     "technique": "mash-potatoes"
+    },
+    {
+     "step_group": "Mash",
+     "instruction": "Stir in the cabbage. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Green flecked all through the mash."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife, peeler and chopping board",
+    "a large saucepan",
+    "a medium saucepan",
+    "a small saucepan",
+    "a colander",
+    "a potato masher",
+    "a wooden spoon"
+   ]
+  },
+  {
    "slug": "part-bk-pie-cottage-pie-mash",
    "name": "Mash (from Cottage pie)",
    "part": "Mash",
@@ -18970,6 +19048,98 @@
      "instruction": "Off the heat, beat in {{ing:butter-block}} and the Parmesan, about 1 minute.",
      "about_min": 1
     }
+   ]
+  },
+  {
+   "slug": "part-hal-colcannon-potatoes",
+   "name": "Potatoes (from Colcannon)",
+   "part": "Potatoes",
+   "part_of": {
+    "slug": "hal-colcannon",
+    "name": "Colcannon"
+   },
+   "cuisine": "Halloween",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 5,
+   "cook_minutes": 36,
+   "method_note": "Part of Colcannon, on its own.",
+   "ingredients": [
+    {
+     "ref": "cabbage-white",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "a quarter finely shredded"
+    },
+    {
+     "ref": "spring-onion",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "thinly sliced"
+    },
+    {
+     "ref": "milk-whole",
+     "quantity": 150,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely shred a quarter of {{ing:cabbage-white}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut out the hard core first. Wrap the rest of the cabbage for another day.",
+     "look_for": "Thin ribbons about 3 mm wide.",
+     "technique": "shred-cabbage"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "Cover the potatoes with cold salted water. On a high heat, bring to the boil, about 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "Turn to medium. Boil for 20 minutes, until soft.",
+     "duration_min": 20,
+     "look_for": "A knife slides in with no push and the edges look fluffy.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "In the medium pan, boil the cabbage for 5 minutes. Drain it.",
+     "duration_min": 5,
+     "while_waiting": true,
+     "look_for": "Bright green and tender with a little bite. Khaki means it has gone too long.",
+     "technique": "boil-veg"
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "On a low heat, warm {{ing:milk-whole}} with the spring onion for 3 minutes.",
+     "duration_min": 3,
+     "while_waiting": true,
+     "look_for": "Steaming, not boiling, and the onion soft."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife, peeler and chopping board",
+    "a large saucepan",
+    "a medium saucepan",
+    "a small saucepan",
+    "a colander",
+    "a potato masher",
+    "a wooden spoon"
    ]
   },
   {
@@ -21298,6 +21468,115 @@
      "instruction": "Add stock a ladle at a time, stirring, for 18 minutes.",
      "duration_min": 18
     }
+   ]
+  },
+  {
+   "slug": "part-hal-vegan-pumpkin-risotto-risotto",
+   "name": "Risotto (from Roast pumpkin and sage risotto)",
+   "part": "Risotto",
+   "part_of": {
+    "slug": "hal-vegan-pumpkin-risotto",
+    "name": "Roast pumpkin and sage risotto"
+   },
+   "cuisine": "Halloween",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 33,
+   "method_note": "Part of Roast pumpkin and sage risotto, on its own.",
+   "ingredients": [
+    {
+     "ref": "olive-oil",
+     "quantity": 60,
+     "unit": "ml"
+    },
+    {
+     "ref": "stock-vegetable",
+     "quantity": 1200,
+     "unit": "ml"
+    },
+    {
+     "ref": "onion-medium",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "finely chopped"
+    },
+    {
+     "ref": "rice-arborio-dry",
+     "quantity": 300,
+     "unit": "g"
+    },
+    {
+     "ref": "wine-white",
+     "quantity": 125,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Toss the pumpkin with 2 tbsp of {{ing:olive-oil}} on the tray. About 1 minute.",
+     "about_min": 1,
+     "how": "Add a pinch of salt and spread it in one layer."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Warm {{ing:stock-vegetable}} in a saucepan on a low heat, about 5 minutes.",
+     "duration_min": 5,
+     "how": "Keep it on the lowest heat the whole time. Cold stock stops the rice cooking each time you add it.",
+     "look_for": "Steaming, not boiling."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "On a medium-low heat, cook the onion in 1 tbsp of the oil for 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Soft and see-through. Brown edges mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Add the rice. Stir for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Every grain glossy with oil and see-through at the edges."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Pour in the wine. Stir for 1 minute, until absorbed.",
+     "duration_min": 1,
+     "look_for": "The sharp wine smell fades and the pan is almost dry."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "On a medium heat, add the stock a ladle at a time, stirring, for 18 minutes.",
+     "duration_min": 18,
+     "how": "Add the next ladle when the last one is almost gone. Stir often, scraping the bottom.",
+     "look_for": "Rice tender with a slight bite, loose enough to flow like porridge. Chalky in the middle: a few more minutes."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a roasting tray",
+    "a sharp knife, peeler and chopping board",
+    "a saucepan for the stock",
+    "a ladle",
+    "a large wide heavy pan",
+    "a wooden spoon",
+    "a fork",
+    "a small frying pan",
+    "kitchen paper"
    ]
   },
   {
