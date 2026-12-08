@@ -15,6 +15,15 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 34,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a small cup",
+    "a large, deep frying pan with a lid (about 28 cm)",
+    "a wooden spoon"
+   ],
    "method_note": "The whites should be set and the yolks soft.",
    "ingredients": [
     {
@@ -30,17 +39,20 @@
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, thinly sliced"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "cumin-ground",
@@ -60,41 +72,83 @@
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:pepper-bell}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:onion-medium}}. Deseed and slice {{ing:pepper-bell}} into thin strips. About 6 minutes.",
+     "about_min": 6,
+     "how": "Halve the onion through the root, then slice into half-moons. Pull the pepper's stalk and seeds out before slicing.",
+     "look_for": "Strips about 5 mm wide, so they soften at the same rate.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a wide pan on a medium heat with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cook the onion and pepper 10 minutes, until soft.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-parsley}}. Measure {{ing:cumin-ground}} and {{ing:paprika}} into the cup. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it. Cook 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Put {{ing:egg-medium}} by the hob. About 1 minute.",
+     "about_min": 1,
+     "note": "Room-temperature eggs set more evenly than eggs straight from the fridge."
     },
     {
-     "instruction": "Add {{ing:cumin-ground}} and {{ing:paprika}}. Stir 30 seconds.",
-     "duration_min": 1
+     "step_group": "The sauce",
+     "instruction": "On a medium heat, cook the onion and pepper in {{ing:olive-oil}} for 10 minutes, until soft.",
+     "duration_min": 10,
+     "how": "Heat the oil in the frying pan first. Add a pinch of salt and stir every couple of minutes.",
+     "look_for": "Onion see-through and floppy, pepper soft and bending. Dark brown edges mean the heat is too high.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}. Simmer 12 minutes, until thick.",
-     "duration_min": 12
+     "step_group": "The sauce",
+     "instruction": "Add the garlic. Cook on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells sweet and fragrant. Browning means turn the heat down."
     },
     {
-     "instruction": "Make four dips. Crack {{ing:egg-medium}} into them."
+     "step_group": "The sauce",
+     "instruction": "Stir in the spices. Cook for 30 seconds.",
+     "duration_min": 1,
+     "look_for": "The spices coat the vegetables and smell warm and toasty. Burnt smell: add the tomatoes straight away.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Cover and cook 7 minutes, until the whites set.",
-     "duration_min": 7
+     "step_group": "The sauce",
+     "instruction": "Add the tomatoes. Simmer on a medium-low heat for 12 minutes, until thick.",
+     "duration_min": 12,
+     "how": "Small bubbles, not a rolling boil. Stir now and then. Season with salt and pepper.",
+     "look_for": "Thick enough that a spoon drawn through leaves a gap that fills slowly. Watery: 3 minutes more.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}} over."
+     "step_group": "The eggs",
+     "instruction": "Make four dips in the sauce. Crack an egg into each. About 2 minutes.",
+     "about_min": 2,
+     "how": "Crack each egg into the cup first, then slide it into a dip. Any stray bit of shell is far less fiddly to fish out of a cup.",
+     "note": "Turn the heat to low while you do this."
+    },
+    {
+     "step_group": "The eggs",
+     "instruction": "Cover. Cook on a low heat for 7 minutes, until the whites set.",
+     "duration_min": 7,
+     "look_for": "Whites firm and opaque, yolks still wobbly under a thin film. Firm yolks mean too long; runny whites need 1 minute more.",
+     "note": "For runny yolks, use British Lion eggs."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the parsley over. Serve from the pan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
