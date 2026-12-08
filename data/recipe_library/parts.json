@@ -8549,6 +8549,81 @@
    ]
   },
   {
+   "slug": "part-hob-pud-caramel-bananas-caramel",
+   "name": "Caramel (from Caramel bananas)",
+   "part": "Caramel",
+   "part_of": {
+    "slug": "hob-pud-caramel-bananas",
+    "name": "Caramel bananas"
+   },
+   "cuisine": "British",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 3,
+   "cook_minutes": 6,
+   "method_note": "Part of Caramel bananas, on its own.",
+   "ingredients": [
+    {
+     "ref": "butter-unsalted",
+     "quantity": 30,
+     "unit": "g",
+     "prep": "cubed"
+    },
+    {
+     "ref": "sugar-soft-brown",
+     "quantity": 40,
+     "unit": "g"
+    },
+    {
+     "ref": "banana-medium",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "peeled and sliced on the diagonal (2 cm)"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:banana-medium}}. Slice on the diagonal into 2 cm pieces. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Thick, even slices, so they warm through without turning to mush."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} and {{ing:sugar-soft-brown}} into the cold pan. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Caramel",
+     "instruction": "On a medium heat, melt the butter and sugar for 3 minutes, until bubbling.",
+     "duration_min": 3,
+     "how": "Stir now and then with the spatula so the sugar melts evenly into the butter.",
+     "look_for": "A smooth, glossy brown syrup bubbling all over. A sharp burnt smell means it has gone too far; start again.",
+     "note": "Hot sugar burns badly. Keep children and fingers well back."
+    },
+    {
+     "step_group": "Caramel",
+     "instruction": "Add the banana. Cook on medium for 3 minutes, turning once halfway.",
+     "duration_min": 3,
+     "how": "Lay the slices flat in one layer. Turn each one with the spatula after a minute and a half.",
+     "look_for": "Golden and sticky on both sides, soft but still holding their shape. Collapsing means take them off now."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large non-stick frying pan",
+    "a heatproof spatula or wooden spoon",
+    "4 bowls",
+    "an ice-cream scoop"
+   ]
+  },
+  {
    "slug": "part-hal-caramel-popcorn-caramel",
    "name": "Caramel (from Caramel popcorn)",
    "part": "Caramel",
@@ -12721,6 +12796,150 @@
     "a sieve",
     "a sharp knife and chopping board",
     "a fine grater",
+    "a wooden spoon"
+   ]
+  },
+  {
+   "slug": "part-red-lentil-dhal-dhal",
+   "name": "Dhal (from Red lentil dhal)",
+   "part": "Dhal",
+   "part_of": {
+    "slug": "red-lentil-dhal",
+    "name": "Red lentil dhal"
+   },
+   "cuisine": "Indian",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 9,
+   "cook_minutes": 40,
+   "method_note": "Part of Red lentil dhal, on its own.",
+   "ingredients": [
+    {
+     "ref": "lentils-red-dry",
+     "quantity": 250,
+     "unit": "g",
+     "prep": "rinsed"
+    },
+    {
+     "ref": "onion-medium",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "finely chopped"
+    },
+    {
+     "ref": "garlic-clove",
+     "quantity": 3,
+     "unit": "item",
+     "prep": "finely chopped"
+    },
+    {
+     "ref": "ginger-fresh",
+     "quantity": 20,
+     "unit": "g",
+     "prep": "peeled and finely grated"
+    },
+    {
+     "ref": "cumin-ground",
+     "quantity": 10,
+     "unit": "ml"
+    },
+    {
+     "ref": "turmeric-ground",
+     "quantity": 5,
+     "unit": "ml"
+    },
+    {
+     "ref": "chopped-tomatoes-tinned",
+     "quantity": 1,
+     "unit": "item"
+    },
+    {
+     "ref": "vegetable-oil",
+     "quantity": 30,
+     "unit": "ml"
+    },
+    {
+     "ref": "stock-vegetable",
+     "quantity": 700,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. Peel and grate {{ing:ginger-fresh}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:lentils-red-dry}} until the water runs clear. About 1 minute.",
+     "about_min": 1,
+     "technique": "cook-lentils"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Measure {{ing:stock-vegetable}}, {{ing:cumin-ground}} and {{ing:turmeric-ground}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Dhal",
+     "instruction": "On a medium heat, cook the onion in {{ing:vegetable-oil}} for 8 minutes, until golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two.",
+     "look_for": "Soft and golden brown at the edges. Dark brown bits mean turn it down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Dhal",
+     "instruction": "Add the garlic and ginger. Stir on medium for 1 minute.",
+     "duration_min": 1,
+     "look_for": "A sweet, warm smell. Do not let the garlic brown."
+    },
+    {
+     "step_group": "Dhal",
+     "instruction": "Add the cumin and turmeric. Stir for 30 seconds.",
+     "duration_min": 1,
+     "how": "Keep stirring so the spice fries in the oil without catching.",
+     "look_for": "Smells toasty, the onion turns yellow. Burnt-smelling spice means start the spice again.",
+     "note": "Spices in hot oil bloom. Do not let them burn."
+    },
+    {
+     "step_group": "Dhal",
+     "instruction": "Add the lentils, tomatoes and stock. Bring to the boil on high, about 5 minutes.",
+     "duration_min": 5,
+     "how": "Stir and scrape the bottom.",
+     "look_for": "Bubbling all over. Turn it down at once; lentils froth up."
+    },
+    {
+     "step_group": "Dhal",
+     "instruction": "On a low heat, lid ajar, simmer for 25 minutes, stirring often.",
+     "duration_min": 25,
+     "how": "Stir every 5 minutes; red lentils catch on the bottom.",
+     "look_for": "Lentils collapsed into a thick sauce that holds a trail from the spoon. Too thick means add a splash of water.",
+     "technique": "cook-lentils"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a tin opener",
+    "a measuring jug",
+    "a large saucepan with a lid",
     "a wooden spoon"
    ]
   },
@@ -18951,6 +19170,152 @@
    ]
   },
   {
+   "slug": "part-hob-side-mash-horseradish-mash",
+   "name": "Mash (from Horseradish mash)",
+   "part": "Mash",
+   "part_of": {
+    "slug": "hob-side-mash-horseradish",
+    "name": "Horseradish mash"
+   },
+   "cuisine": "British",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 3,
+   "cook_minutes": 4,
+   "method_note": "Part of Horseradish mash, on its own.",
+   "ingredients": [
+    {
+     "ref": "butter-unsalted",
+     "quantity": 30,
+     "unit": "g"
+    },
+    {
+     "ref": "milk-whole",
+     "quantity": 100,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "instruction": "Drain the potatoes. Leave in the colander for 2 minutes to steam dry.",
+     "duration_min": 2,
+     "how": "Tip away from you into the sink.",
+     "look_for": "Steam rising, surfaces turning dry and floury. Wet mash turns gluey.",
+     "technique": "drain-safely"
+    },
+    {
+     "instruction": "On a low heat, warm the milk and butter in the empty pan for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Butter melted, milk steaming. Do not let it boil over."
+    },
+    {
+     "instruction": "Off the heat, add the potatoes. Mash until smooth. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press straight down, turning the pan as you go.",
+     "look_for": "Smooth and soft, no lumps. Beating hard turns it gluey.",
+     "technique": "mash-potatoes"
+    }
+   ]
+  },
+  {
+   "slug": "part-hob-side-mash-colcannon-kale-mash",
+   "name": "Mash (from Kale and spring onion mash)",
+   "part": "Mash",
+   "part_of": {
+    "slug": "hob-side-mash-colcannon-kale",
+    "name": "Kale and spring onion mash"
+   },
+   "cuisine": "British",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 9,
+   "cook_minutes": 6,
+   "method_note": "Part of Kale and spring onion mash, on its own.",
+   "ingredients": [
+    {
+     "ref": "kale",
+     "quantity": 100,
+     "unit": "g",
+     "prep": "tough stalks removed, finely shredded"
+    },
+    {
+     "ref": "spring-onion",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "thinly sliced"
+    },
+    {
+     "ref": "butter-unsalted",
+     "quantity": 40,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Strip {{ing:kale}} from its stalks. Shred finely. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pull the leaves off the thick stalk and throw the stalk away. Bunch the leaves and slice thinly.",
+     "technique": "shred-cabbage"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. Set out {{ing:butter-unsalted}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Mash",
+     "instruction": "Scoop out a mugful of the cooking water. Drain the potatoes. About 1 minute.",
+     "about_min": 1,
+     "how": "Tip away from you into the sink.",
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "Mash",
+     "instruction": "Leave the potatoes in the colander for 2 minutes to steam dry.",
+     "duration_min": 2,
+     "look_for": "Steam rising, surfaces turning dry and floury. Wet mash turns gluey."
+    },
+    {
+     "step_group": "Mash",
+     "instruction": "On a medium heat, cook the kale and spring onion in the butter for 4 minutes.",
+     "duration_min": 4,
+     "how": "Use the frying pan. Stir often.",
+     "look_for": "Kale dark green and soft, spring onion softened. Crisp brown edges mean turn it down.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "Mash",
+     "instruction": "In the empty saucepan, mash the potatoes until smooth. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press straight down, turning the pan. Add a splash of the saved water if it is stiff.",
+     "look_for": "Smooth and soft, no lumps.",
+     "technique": "mash-potatoes"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large saucepan with a lid",
+    "a mug",
+    "a colander",
+    "a frying pan",
+    "a wooden spoon",
+    "a potato masher"
+   ]
+  },
+  {
    "slug": "part-xmas-vegan-shepherds-pie-mash",
    "name": "Mash (from Lentil and mushroom shepherd's pie with celeriac mash)",
    "part": "Mash",
@@ -21294,6 +21659,95 @@
      "about_min": 2,
      "look_for": "Like coarse sand. Blitzed too long it turns to paste."
     }
+   ]
+  },
+  {
+   "slug": "part-hob-side-mash-celeriac-garlic-pur-e",
+   "name": "Purée (from Celeriac and garlic purée)",
+   "part": "Purée",
+   "part_of": {
+    "slug": "hob-side-mash-celeriac-garlic",
+    "name": "Celeriac and garlic purée"
+   },
+   "cuisine": "British",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 12,
+   "cook_minutes": 4,
+   "method_note": "Part of Celeriac and garlic purée, on its own.",
+   "ingredients": [
+    {
+     "ref": "celeriac",
+     "quantity": 700,
+     "unit": "g",
+     "prep": "peeled and cut into 3 cm chunks"
+    },
+    {
+     "ref": "garlic-clove",
+     "quantity": 3,
+     "unit": "item",
+     "prep": "peeled, left whole"
+    },
+    {
+     "ref": "butter-unsalted",
+     "quantity": 30,
+     "unit": "g"
+    },
+    {
+     "ref": "milk-whole",
+     "quantity": 100,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:celeriac}} with the knife. Cut into 3 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Slice off the top and root so it sits flat, then cut the knobbly skin away in strips, top to bottom.",
+     "look_for": "Creamy white flesh with no brown skin left; chunks roughly even.",
+     "technique": "peel-and-chop-roots"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}, leaving them whole. Measure {{ing:milk-whole}}. Set out {{ing:butter-unsalted}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Purée",
+     "instruction": "On a low heat, warm the milk and butter in the small pan for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Butter melted, milk steaming but not boiling.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Purée",
+     "instruction": "Drain the celeriac and garlic. Leave in the colander for 2 minutes to steam dry.",
+     "duration_min": 2,
+     "how": "Tip away from you into the sink.",
+     "look_for": "Steam rising and the surface drying.",
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "Purée",
+     "instruction": "Back in the big pan, blend with the warm milk and butter until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep the blender head under the surface to stop splashes. A masher gives a rougher, still good, result.",
+     "look_for": "Silky and thick, like soft mash."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large sharp knife and chopping board",
+    "a large saucepan with a lid",
+    "a colander",
+    "a small saucepan",
+    "a stick blender or potato masher"
    ]
   },
   {
