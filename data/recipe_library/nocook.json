@@ -5872,40 +5872,71 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a jug blender",
+    "glasses"
+   ],
    "ingredients": [
     {
      "ref": "raspberries",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "picked over"
     },
     {
      "ref": "banana-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and chunked"
     },
     {
      "ref": "coconut-yoghurt",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "stirred"
     },
     {
      "ref": "oat-milk",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Prepare {{ing:raspberries}} and {{ing:banana-medium}}: peel, hull or chop as needed."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:raspberries}} into the blender, leaving out any soft or mouldy ones. About 1 minute.",
+     "about_min": 1,
+     "note": "Frozen raspberries work well and make it thicker and colder. Leave out the ice if you use them."
     },
     {
-     "instruction": "Put in a blender with {{ing:coconut-yoghurt}} and {{ing:oat-milk}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:banana-medium}}. Break it into chunks into the blender. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add a handful of ice. Blend until smooth."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:coconut-yoghurt}}, then spoon it in. Measure in {{ing:oat-milk}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Coconut yoghurt often splits into a firm top and a thin layer below. Stirring it first gets the creamy part in evenly."
     },
     {
-     "instruction": "Pour into glasses."
+     "step_group": "Blend",
+     "instruction": "Add a handful of ice. Blend for 1 minute, until smooth.",
+     "duration_min": 1,
+     "look_for": "Thick, smooth and pink, with tiny seeds through it. Lumps of banana at the bottom mean 20 seconds more.",
+     "how": "Start slow, then turn the blender up. If it stalls, stop, stir with a long spoon and go again."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour into glasses and drink straight away. About 1 minute.",
+     "about_min": 1,
+     "note": "It separates if it stands. Stir or blend again for a few seconds."
     }
    ]
   },
@@ -5922,40 +5953,80 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "wait_minutes": 5,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a jug blender",
+    "glasses"
+   ],
+   "method_note": "Contains almonds.",
    "ingredients": [
     {
      "ref": "dates-pitted",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "almond-milk",
      "quantity": 400,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "banana-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and chunked"
     },
     {
      "ref": "cinnamon-ground",
      "quantity": 1.2,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     }
    ],
    "steps": [
     {
-     "instruction": "Prepare {{ing:dates-pitted}} and {{ing:almond-milk}}: peel, hull or chop as needed."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:dates-pitted}} roughly. Check each one for a stone. About 2 minutes.",
+     "about_min": 2,
+     "how": "Squeeze each date as you cut it: you can feel a stone. Stones are sometimes left in, even in pitted dates, and can break a blender blade.",
+     "look_for": "Pieces about the size of a fingernail."
     },
     {
-     "instruction": "Put in a blender with {{ing:banana-medium}} and {{ing:cinnamon-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Put the dates in the blender with {{ing:almond-milk}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add a handful of ice. Blend until smooth."
+     "step_group": "Soak",
+     "instruction": "Leave the dates to soak in the milk for 5 minutes.",
+     "duration_min": 5,
+     "how": "Soaking softens the dates so they blend smooth rather than leaving chewy bits.",
+     "look_for": "The dates look plump and a little darker, and the milk has started to turn beige."
     },
     {
-     "instruction": "Pour into glasses."
+     "step_group": "Soak",
+     "instruction": "Peel {{ing:banana-medium}}. Break it into the blender with {{ing:cinnamon-ground}}. About 1 minute.",
+     "about_min": 1,
+     "while_waiting": true
+    },
+    {
+     "step_group": "Blend",
+     "instruction": "Add a handful of ice. Blend for 1 minute, until smooth.",
+     "duration_min": 1,
+     "look_for": "Pale caramel colour, thick and smooth. Rub a drop between your fingers: grainy bits of date mean 30 seconds more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour into glasses and drink straight away. About 1 minute.",
+     "about_min": 1,
+     "note": "It separates if it stands. Stir or blend again for a few seconds."
     }
    ]
   },
@@ -5970,40 +6041,67 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a jug blender",
+    "glasses"
+   ],
    "ingredients": [
     {
      "ref": "cherries",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "stoned"
     },
     {
      "ref": "greek-yoghurt",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chilled"
     },
     {
      "ref": "milk-semi-skimmed",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "vanilla-extract",
      "quantity": 2.5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     }
    ],
    "steps": [
     {
-     "instruction": "Prepare {{ing:cherries}} and {{ing:greek-yoghurt}}: peel, hull or chop as needed."
+     "step_group": "Get ready",
+     "instruction": "Stone {{ing:cherries}} and drop them into the blender. About 6 minutes.",
+     "about_min": 6,
+     "how": "Pull off the stalk, cut round each cherry to the stone, twist the halves apart and pick the stone out. Wear an apron: the juice stains.",
+     "look_for": "No stones left. Count them out if you are unsure: one stone can wreck a blender.",
+     "note": "Frozen stoned cherries save all of this. Leave out the ice if you use them."
     },
     {
-     "instruction": "Put in a blender with {{ing:milk-semi-skimmed}} and {{ing:vanilla-extract}}."
+     "step_group": "Get ready",
+     "instruction": "Add {{ing:greek-yoghurt}}, {{ing:milk-semi-skimmed}} and {{ing:vanilla-extract}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add a handful of ice. Blend until smooth."
+     "step_group": "Blend",
+     "instruction": "Add a handful of ice. Blend for 1 minute, until smooth.",
+     "duration_min": 1,
+     "look_for": "Smooth and deep pink, with no bits of cherry skin. Dark specks that will not go mean a stone got in: stop and check.",
+     "how": "Start slow, then turn the blender up."
     },
     {
-     "instruction": "Pour into glasses."
+     "step_group": "To serve",
+     "instruction": "Pour into glasses and drink straight away. About 1 minute.",
+     "about_min": 1,
+     "note": "It separates if it stands. Stir or blend again for a few seconds."
     }
    ]
   },
@@ -6020,40 +6118,82 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a measuring jug",
+    "a jug blender",
+    "a sieve (optional)",
+    "glasses"
+   ],
    "ingredients": [
     {
      "ref": "orange",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and segmented"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and thinly sliced"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "apple-juice",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Prepare {{ing:orange}} and {{ing:carrot-medium}}: peel, hull or chop as needed."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:orange}} with a knife, taking off the white pith. Cut into chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut a slice off the top and bottom so it stands flat, then cut the peel away in strips from top to bottom, following the curve.",
+     "look_for": "Bright orange flesh with almost no white left. The pith makes the juice bitter."
     },
     {
-     "instruction": "Put in a blender with {{ing:ginger-fresh}} and {{ing:apple-juice}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Slice thinly, about 3 mm. About 3 minutes.",
+     "about_min": 3,
+     "how": "Thin slices break down in the blender. Thick chunks leave hard bits."
     },
     {
-     "instruction": "Add a handful of ice. Blend until smooth."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:ginger-fresh}} finely into the blender. About 1 minute.",
+     "about_min": 1,
+     "how": "Scrape the skin off with the edge of a teaspoon first. Grate across the fibres."
     },
     {
-     "instruction": "Pour into glasses."
+     "step_group": "Get ready",
+     "instruction": "Add the orange, carrot and {{ing:apple-juice}} to the blender. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Blend",
+     "instruction": "Add a handful of ice. Blend for 2 minutes, until as smooth as it will go.",
+     "duration_min": 2,
+     "look_for": "Bright orange and thick, like a juice with body. Carrot always leaves some fine pulp; hard flecks mean another 30 seconds.",
+     "how": "Start slow, then turn the blender up to full."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour into glasses, through a sieve if you prefer it clear. About 2 minutes.",
+     "about_min": 2,
+     "how": "To sieve, pour into the sieve over a jug and press the pulp with the back of a spoon.",
+     "note": "It separates if it stands. Stir before drinking."
     }
    ]
   },
@@ -6068,40 +6208,66 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "equipment": [
+    "a colander",
+    "a measuring jug",
+    "a jug blender",
+    "glasses"
+   ],
+   "method_note": "Honey is not suitable for babies under one.",
    "ingredients": [
     {
      "ref": "blueberries",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "natural-yoghurt",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chilled"
     },
     {
      "ref": "honey",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "milk-semi-skimmed",
      "quantity": 150,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Prepare {{ing:blueberries}} and {{ing:natural-yoghurt}}: peel, hull or chop as needed."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:blueberries}} in the colander and tip into the blender. About 1 minute.",
+     "about_min": 1,
+     "note": "Frozen blueberries need no rinsing and make it thicker. Leave out the ice if you use them."
     },
     {
-     "instruction": "Put in a blender with {{ing:honey}} and {{ing:milk-semi-skimmed}}."
+     "step_group": "Get ready",
+     "instruction": "Add {{ing:natural-yoghurt}}, {{ing:honey}} and {{ing:milk-semi-skimmed}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour the honey onto the yoghurt, not the side of the jug, so it all goes in."
     },
     {
-     "instruction": "Add a handful of ice. Blend until smooth."
+     "step_group": "Blend",
+     "instruction": "Add a handful of ice. Blend for 1 minute, until smooth.",
+     "duration_min": 1,
+     "look_for": "Thick and deep purple, with no whole berries left. Taste: if it is sharp, add a little more honey and blend for 5 seconds."
     },
     {
-     "instruction": "Pour into glasses."
+     "step_group": "To serve",
+     "instruction": "Pour into glasses and drink straight away. About 1 minute.",
+     "about_min": 1,
+     "note": "It separates if it stands. Stir or blend again for a few seconds."
     }
    ]
   },
@@ -6115,40 +6281,78 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a jug blender",
+    "glasses"
+   ],
+   "method_note": "Oats are often handled alongside wheat. Use oats labelled gluten-free if you need to.",
    "ingredients": [
     {
      "ref": "banana-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and chunked"
     },
     {
      "ref": "coffee-instant",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "dissolved in a little hot water"
     },
     {
      "ref": "milk-semi-skimmed",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "oats-rolled",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "weighed"
     }
    ],
    "steps": [
     {
-     "instruction": "Prepare {{ing:banana-medium}} and {{ing:coffee-instant}}: peel, hull or chop as needed."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:coffee-instant}} into 1 tbsp hot water from the kettle until dissolved. About 1 minute.",
+     "about_min": 1,
+     "how": "Use a mug. Instant coffee dissolves poorly in cold milk and can leave gritty bits.",
+     "look_for": "A dark, smooth syrup with no granules."
     },
     {
-     "instruction": "Put in a blender with {{ing:milk-semi-skimmed}} and {{ing:oats-rolled}}."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:oats-rolled}} and {{ing:milk-semi-skimmed}} in the blender. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add a handful of ice. Blend until smooth."
+     "step_group": "Blend",
+     "instruction": "Blend the oats and milk for 30 seconds.",
+     "duration_min": 1,
+     "look_for": "The oats have gone into tiny specks and the milk looks slightly thicker.",
+     "how": "Blending the oats on their own first stops them leaving a chewy layer at the bottom."
     },
     {
-     "instruction": "Pour into glasses."
+     "step_group": "Blend",
+     "instruction": "Peel {{ing:banana-medium}}. Break it into the blender. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Blend",
+     "instruction": "Add the coffee and a handful of ice. Blend for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smooth, thick and pale coffee-coloured. If it is too thick to pour, add a splash of cold water and blend for 5 seconds."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour into glasses and drink straight away. About 1 minute.",
+     "about_min": 1,
+     "note": "It separates if it stands. Stir or blend again for a few seconds."
     }
    ]
   },
@@ -6163,40 +6367,72 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a teaspoon",
+    "a measuring jug",
+    "a jug blender",
+    "glasses"
+   ],
    "ingredients": [
     {
      "ref": "pear",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and chopped"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "natural-yoghurt",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chilled"
     },
     {
      "ref": "apple-juice",
      "quantity": 150,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Prepare {{ing:pear}} and {{ing:ginger-fresh}}: peel, hull or chop as needed."
+     "step_group": "Get ready",
+     "instruction": "Quarter {{ing:pear}}. Cut out the cores. Chop into chunks, skin on. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut each pear into four from top to bottom, then slice the core away at an angle.",
+     "look_for": "Ripe pears give a little near the stalk. Hard pears blend grainy."
     },
     {
-     "instruction": "Put in a blender with {{ing:natural-yoghurt}} and {{ing:apple-juice}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}} with the teaspoon edge. Grate it finely into the blender. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add a handful of ice. Blend until smooth."
+     "step_group": "Get ready",
+     "instruction": "Add the pear, {{ing:natural-yoghurt}} and {{ing:apple-juice}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pour into glasses."
+     "step_group": "Blend",
+     "instruction": "Add a handful of ice. Blend for 1 minute, until smooth.",
+     "duration_min": 1,
+     "look_for": "Pale, creamy and smooth, with a warm smell of ginger. Flecks of pear skin are fine; lumps mean 30 seconds more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour into glasses and drink straight away. About 1 minute.",
+     "about_min": 1,
+     "note": "It separates if it stands. Stir or blend again for a few seconds."
     }
    ]
   },
@@ -6213,35 +6449,66 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a large knife and chopping board",
+    "a colander",
+    "a citrus squeezer",
+    "a jug blender",
+    "glasses"
+   ],
    "ingredients": [
     {
      "ref": "watermelon",
      "quantity": 500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rind off and chunked"
     },
     {
      "ref": "strawberries",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Prepare {{ing:watermelon}} and {{ing:strawberries}}: peel, hull or chop as needed."
+     "step_group": "Get ready",
+     "instruction": "Cut the rind off {{ing:watermelon}}. Chop the flesh into chunks, picking out black seeds. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lay the slice flat and cut the green and white rind away, then cut the red flesh into chunks about 3 cm.",
+     "look_for": "Only red flesh. Black seeds blend into gritty bits; the small white ones are fine."
     },
     {
-     "instruction": "Put in a blender with {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:strawberries}}. Cut off the green tops. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add a handful of ice. Blend until smooth."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pour into glasses."
+     "step_group": "Blend",
+     "instruction": "Put everything in the blender with a handful of ice. Blend for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Thin, frothy and bright pink, like a juice. Watermelon is mostly water, so it will not be thick.",
+     "how": "Put the watermelon in first: its juice helps everything else blend."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour over more ice and drink straight away. About 1 minute.",
+     "about_min": 1,
+     "note": "It separates fast. Stir before drinking."
     }
    ]
   },
@@ -6255,52 +6522,109 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "wait_minutes": 480,
+   "equipment": [
+    "two jars or tubs with lids (about 350 ml each)",
+    "a measuring jug",
+    "a spoon",
+    "a colander"
+   ],
+   "method_note": "Oats are often handled alongside wheat. Use oats labelled gluten-free if you need to. Frozen berries work too: put them on the night before and they thaw by the morning.",
    "ingredients": [
     {
      "ref": "oats-rolled",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "weighed"
     },
     {
      "ref": "chia-seeds",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "milk-semi-skimmed",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "natural-yoghurt",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "measured"
     },
     {
      "ref": "raspberries",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "blueberries",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "honey",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:oats-rolled}}, {{ing:chia-seeds}}, {{ing:milk-semi-skimmed}} and {{ing:natural-yoghurt}} in two jars."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Put out two jars with lids and a spoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cover. Chill overnight."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:oats-rolled}} and {{ing:chia-seeds}} between the jars. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "In the morning, top with {{ing:raspberries}}, {{ing:blueberries}} and {{ing:honey}}, chopped or grated as needed."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:milk-semi-skimmed}} and {{ing:natural-yoghurt}} between the jars. Stir well. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir right to the bottom of each jar so no dry oats are hiding there.",
+     "look_for": "A loose, wet mix like thin porridge. It thickens a lot overnight, so it should look too runny now."
+    },
+    {
+     "step_group": "Soak overnight",
+     "instruction": "Leave for 5 minutes, then stir again to break up the chia seeds.",
+     "duration_min": 5,
+     "how": "Chia seeds clump together as they start to swell. A second stir now keeps them spread through.",
+     "look_for": "The seeds are spread evenly, with no jelly-like clumps."
+    },
+    {
+     "step_group": "Soak overnight",
+     "instruction": "Put the lids on. Chill in the fridge overnight, at least 8 hours.",
+     "duration_min": 480,
+     "look_for": "Soft, swollen oats and a thick, spoonable mix. Still runny means it needs another hour.",
+     "note": "They keep in the fridge for up to 2 days, so you can make several at once."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Rinse {{ing:raspberries}} and {{ing:blueberries}} gently in the colander. About 1 minute.",
+     "about_min": 1,
+     "how": "Rinse raspberries under a gentle trickle: a hard stream crushes them."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Scatter the berries over the oats. Drizzle with {{ing:honey}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Eat cold from the jar, or loosen with a spoonful of water first. About 1 minute.",
+     "about_min": 1,
+     "note": "To eat warm, tip into a bowl and microwave for 1 minute, stirring halfway."
     }
    ]
   },
@@ -6314,52 +6638,116 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "wait_minutes": 480,
+   "equipment": [
+    "two jars or tubs with lids (about 350 ml each)",
+    "a measuring jug",
+    "a spoon",
+    "a coarse grater"
+   ],
+   "method_note": "Oats are often handled alongside wheat. Use oats labelled gluten-free if you need to.",
    "ingredients": [
     {
      "ref": "oats-rolled",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "weighed"
     },
     {
      "ref": "chia-seeds",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "milk-semi-skimmed",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "natural-yoghurt",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "measured"
     },
     {
      "ref": "apple-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "coarsely grated"
     },
     {
      "ref": "cinnamon-ground",
      "quantity": 2.5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "maple-syrup",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:oats-rolled}}, {{ing:chia-seeds}}, {{ing:milk-semi-skimmed}} and {{ing:natural-yoghurt}} in two jars."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Put out two jars with lids and a spoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cover. Chill overnight."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:oats-rolled}} and {{ing:chia-seeds}} between the jars. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "In the morning, top with {{ing:apple-medium}}, {{ing:cinnamon-ground}} and {{ing:maple-syrup}}, chopped or grated as needed."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Add {{ing:cinnamon-ground}} to the jars, half in each. About 1 minute.",
+     "about_min": 1,
+     "how": "Spice stirred in the night before flavours all the oats, not only the top."
+    },
+    {
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:milk-semi-skimmed}} and {{ing:natural-yoghurt}} between the jars. Stir well. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir right to the bottom of each jar so no dry oats are hiding there.",
+     "look_for": "A loose, wet mix like thin porridge. It thickens a lot overnight, so it should look too runny now."
+    },
+    {
+     "step_group": "Soak overnight",
+     "instruction": "Leave for 5 minutes, then stir again to break up the chia seeds.",
+     "duration_min": 5,
+     "how": "Chia seeds clump together as they start to swell. A second stir now keeps them spread through.",
+     "look_for": "The seeds are spread evenly, with no jelly-like clumps."
+    },
+    {
+     "step_group": "Soak overnight",
+     "instruction": "Put the lids on. Chill in the fridge overnight, at least 8 hours.",
+     "duration_min": 480,
+     "look_for": "Soft, swollen oats and a thick, spoonable mix. Still runny means it needs another hour.",
+     "note": "They keep in the fridge for up to 2 days, so you can make several at once."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Coarsely grate {{ing:apple-medium}}, skin on, down to the core. About 2 minutes.",
+     "about_min": 2,
+     "how": "Grate it straight onto the oats so the juice goes in too.",
+     "look_for": "Short, juicy shreds. Grate it last thing: it turns brown if it stands."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Drizzle {{ing:maple-syrup}} over the apple. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Eat cold from the jar, or loosen with a spoonful of water first. About 1 minute.",
+     "about_min": 1,
+     "note": "To eat warm, tip into a bowl and microwave for 1 minute, stirring halfway."
     }
    ]
   },
@@ -6373,52 +6761,114 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "wait_minutes": 480,
+   "equipment": [
+    "two jars or tubs with lids (about 350 ml each)",
+    "a measuring jug",
+    "a spoon"
+   ],
+   "method_note": "Oats are often handled alongside wheat. Use oats labelled gluten-free if you need to. The cocoa goes into the oats the night before rather than on top, so it is not dusty.",
    "ingredients": [
     {
      "ref": "oats-rolled",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "weighed"
     },
     {
      "ref": "chia-seeds",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "milk-semi-skimmed",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "natural-yoghurt",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "measured"
     },
     {
      "ref": "banana-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     },
     {
      "ref": "cocoa-powder",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "mixed to a paste"
     },
     {
      "ref": "maple-syrup",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:oats-rolled}}, {{ing:chia-seeds}}, {{ing:milk-semi-skimmed}} and {{ing:natural-yoghurt}} in two jars."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Put out two jars with lids and a spoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cover. Chill overnight."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:oats-rolled}} and {{ing:chia-seeds}} between the jars. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "In the morning, top with {{ing:banana-medium}}, {{ing:cocoa-powder}} and {{ing:maple-syrup}}, chopped or grated as needed."
+     "step_group": "Get ready (the night before)",
+     "instruction": "In the jug, stir {{ing:cocoa-powder}} into a splash of the milk to make a paste. About 1 minute.",
+     "about_min": 1,
+     "how": "Cocoa floats and clumps in cold milk. A thick paste first, then the rest of the milk, keeps it smooth.",
+     "look_for": "A smooth, dark paste with no dry powder."
+    },
+    {
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:milk-semi-skimmed}} and {{ing:natural-yoghurt}} between the jars. Stir well. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir the rest of the milk into the cocoa paste in the jug, then pour it over the oats. Add the yoghurt and stir to the bottom.",
+     "look_for": "A loose, wet mix like thin porridge. It thickens a lot overnight, so it should look too runny now."
+    },
+    {
+     "step_group": "Soak overnight",
+     "instruction": "Leave for 5 minutes, then stir again to break up the chia seeds.",
+     "duration_min": 5,
+     "how": "Chia seeds clump together as they start to swell. A second stir now keeps them spread through.",
+     "look_for": "The seeds are spread evenly, with no jelly-like clumps."
+    },
+    {
+     "step_group": "Soak overnight",
+     "instruction": "Put the lids on. Chill in the fridge overnight, at least 8 hours.",
+     "duration_min": 480,
+     "look_for": "Soft, swollen oats and a thick, spoonable mix. Still runny means it needs another hour.",
+     "note": "They keep in the fridge for up to 2 days, so you can make several at once."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Peel {{ing:banana-medium}}. Slice it into rounds over the oats. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Drizzle {{ing:maple-syrup}} over the banana. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Eat cold from the jar, or loosen with a spoonful of water first. About 1 minute.",
+     "about_min": 1,
+     "note": "To eat warm, tip into a bowl and microwave for 1 minute, stirring halfway."
     }
    ]
   },
@@ -6432,52 +6882,123 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "wait_minutes": 480,
+   "equipment": [
+    "two jars or tubs with lids (about 350 ml each)",
+    "a measuring jug",
+    "a spoon",
+    "a sharp knife and chopping board",
+    "a fine grater"
+   ],
+   "method_note": "Oats are often handled alongside wheat. Use oats labelled gluten-free if you need to.",
    "ingredients": [
     {
      "ref": "oats-rolled",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "weighed"
     },
     {
      "ref": "chia-seeds",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "milk-semi-skimmed",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "natural-yoghurt",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "measured"
     },
     {
      "ref": "mango",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and diced"
     },
     {
      "ref": "desiccated-coconut",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested and juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:oats-rolled}}, {{ing:chia-seeds}}, {{ing:milk-semi-skimmed}} and {{ing:natural-yoghurt}} in two jars."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Put out two jars with lids and a spoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cover. Chill overnight."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:oats-rolled}} and {{ing:chia-seeds}} between the jars. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "In the morning, top with {{ing:mango}}, {{ing:desiccated-coconut}} and {{ing:lime}}, chopped or grated as needed."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Add {{ing:desiccated-coconut}} to the jars, half in each. About 1 minute.",
+     "about_min": 1,
+     "how": "Coconut soaked overnight goes soft and sweet. Keep back a pinch for the top if you like some crunch."
+    },
+    {
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:milk-semi-skimmed}} and {{ing:natural-yoghurt}} between the jars. Stir well. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir right to the bottom of each jar so no dry oats are hiding there.",
+     "look_for": "A loose, wet mix like thin porridge. It thickens a lot overnight, so it should look too runny now."
+    },
+    {
+     "step_group": "Soak overnight",
+     "instruction": "Leave for 5 minutes, then stir again to break up the chia seeds.",
+     "duration_min": 5,
+     "how": "Chia seeds clump together as they start to swell. A second stir now keeps them spread through.",
+     "look_for": "The seeds are spread evenly, with no jelly-like clumps."
+    },
+    {
+     "step_group": "Soak overnight",
+     "instruction": "Put the lids on. Chill in the fridge overnight, at least 8 hours.",
+     "duration_min": 480,
+     "look_for": "Soft, swollen oats and a thick, spoonable mix. Still runny means it needs another hour.",
+     "note": "They keep in the fridge for up to 2 days, so you can make several at once."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Peel and stone {{ing:mango}}. Dice it, about 1 cm. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut down either side of the flat stone. Score each cheek into squares without going through the skin, push it inside out and slice the cubes off.",
+     "look_for": "Ripe mango smells sweet at the stalk and gives a little when pressed."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Zest half of {{ing:lime}} over the mango. Squeeze over its juice. About 1 minute.",
+     "about_min": 1,
+     "how": "Grate only the green skin; the white underneath is bitter."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Spoon the mango onto the oats. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Eat cold from the jar, or loosen with a spoonful of water first. About 1 minute.",
+     "about_min": 1,
+     "note": "To eat warm, tip into a bowl and microwave for 1 minute, stirring halfway."
     }
    ]
   },
@@ -6491,47 +7012,103 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "wait_minutes": 480,
+   "equipment": [
+    "two jars or tubs with lids (about 350 ml each)",
+    "a measuring jug",
+    "a spoon"
+   ],
+   "method_note": "Oats are often handled alongside wheat. Use oats labelled gluten-free if you need to. Contains peanuts.",
    "ingredients": [
     {
      "ref": "oats-rolled",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "weighed"
     },
     {
      "ref": "chia-seeds",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "milk-semi-skimmed",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "natural-yoghurt",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "measured"
     },
     {
      "ref": "peanut-butter",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "stirred"
     },
     {
      "ref": "jam-strawberry",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:oats-rolled}}, {{ing:chia-seeds}}, {{ing:milk-semi-skimmed}} and {{ing:natural-yoghurt}} in two jars."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Put out two jars with lids and a spoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cover. Chill overnight."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:oats-rolled}} and {{ing:chia-seeds}} between the jars. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "In the morning, top with {{ing:peanut-butter}} and {{ing:jam-strawberry}}, chopped or grated as needed."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:milk-semi-skimmed}} and {{ing:natural-yoghurt}} between the jars. Stir well. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir right to the bottom of each jar so no dry oats are hiding there.",
+     "look_for": "A loose, wet mix like thin porridge. It thickens a lot overnight, so it should look too runny now."
+    },
+    {
+     "step_group": "Soak overnight",
+     "instruction": "Leave for 5 minutes, then stir again to break up the chia seeds.",
+     "duration_min": 5,
+     "how": "Chia seeds clump together as they start to swell. A second stir now keeps them spread through.",
+     "look_for": "The seeds are spread evenly, with no jelly-like clumps."
+    },
+    {
+     "step_group": "Soak overnight",
+     "instruction": "Put the lids on. Chill in the fridge overnight, at least 8 hours.",
+     "duration_min": 480,
+     "look_for": "Soft, swollen oats and a thick, spoonable mix. Still runny means it needs another hour.",
+     "note": "They keep in the fridge for up to 2 days, so you can make several at once."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Stir {{ing:peanut-butter}} until smooth. Spoon it onto the oats. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir the oil back into the jar first. A teaspoon of hot water from the kettle loosens stiff peanut butter so it drizzles."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Add {{ing:jam-strawberry}} in blobs and swirl with the spoon. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Ribbons of red and brown on top, not one muddy colour. Two or three turns of the spoon is enough."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Eat cold from the jar, or loosen with a spoonful of water first. About 1 minute.",
+     "about_min": 1,
+     "note": "To eat warm, tip into a bowl and microwave for 1 minute, stirring halfway."
     }
    ]
   },
@@ -6545,52 +7122,115 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "wait_minutes": 480,
+   "equipment": [
+    "two jars or tubs with lids (about 350 ml each)",
+    "a measuring jug",
+    "a spoon",
+    "a sharp knife and chopping board"
+   ],
+   "method_note": "Oats are often handled alongside wheat. Use oats labelled gluten-free if you need to.",
    "ingredients": [
     {
      "ref": "oats-rolled",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "weighed"
     },
     {
      "ref": "chia-seeds",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "milk-semi-skimmed",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "natural-yoghurt",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "measured"
     },
     {
      "ref": "pear",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and diced"
     },
     {
      "ref": "ginger-ground",
      "quantity": 2.5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "honey",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:oats-rolled}}, {{ing:chia-seeds}}, {{ing:milk-semi-skimmed}} and {{ing:natural-yoghurt}} in two jars."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Put out two jars with lids and a spoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cover. Chill overnight."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:oats-rolled}} and {{ing:chia-seeds}} between the jars. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "In the morning, top with {{ing:pear}}, {{ing:ginger-ground}} and {{ing:honey}}, chopped or grated as needed."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Add {{ing:ginger-ground}} to the jars, half in each. About 1 minute.",
+     "about_min": 1,
+     "how": "Spice stirred in the night before flavours all the oats, not only the top."
+    },
+    {
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:milk-semi-skimmed}} and {{ing:natural-yoghurt}} between the jars. Stir well. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir right to the bottom of each jar so no dry oats are hiding there.",
+     "look_for": "A loose, wet mix like thin porridge. It thickens a lot overnight, so it should look too runny now."
+    },
+    {
+     "step_group": "Soak overnight",
+     "instruction": "Leave for 5 minutes, then stir again to break up the chia seeds.",
+     "duration_min": 5,
+     "how": "Chia seeds clump together as they start to swell. A second stir now keeps them spread through.",
+     "look_for": "The seeds are spread evenly, with no jelly-like clumps."
+    },
+    {
+     "step_group": "Soak overnight",
+     "instruction": "Put the lids on. Chill in the fridge overnight, at least 8 hours.",
+     "duration_min": 480,
+     "look_for": "Soft, swollen oats and a thick, spoonable mix. Still runny means it needs another hour.",
+     "note": "They keep in the fridge for up to 2 days, so you can make several at once."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Quarter and core {{ing:pear}}. Dice it, skin on, about 1 cm. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Ripe pears give a little near the stalk. Dice it last thing: it browns as it stands."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Spoon the pear onto the oats. Drizzle with {{ing:honey}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Eat cold from the jar, or loosen with a spoonful of water first. About 1 minute.",
+     "about_min": 1,
+     "note": "To eat warm, tip into a bowl and microwave for 1 minute, stirring halfway."
     }
    ]
   },
@@ -6604,57 +7244,119 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "wait_minutes": 480,
+   "equipment": [
+    "two jars or tubs with lids (about 350 ml each)",
+    "a measuring jug",
+    "a spoon",
+    "a vegetable peeler",
+    "a fine grater",
+    "a sharp knife and chopping board"
+   ],
+   "method_note": "Oats are often handled alongside wheat. Use oats labelled gluten-free if you need to. Contains walnuts. The carrot, sultanas and spice go in the night before rather than on top, so they soften.",
    "ingredients": [
     {
      "ref": "oats-rolled",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "weighed"
     },
     {
      "ref": "chia-seeds",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "milk-semi-skimmed",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "natural-yoghurt",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "measured"
     },
     {
      "ref": "carrot-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "sultanas",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "weighed"
     },
     {
      "ref": "mixed-spice",
      "quantity": 2.5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "walnuts",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:oats-rolled}}, {{ing:chia-seeds}}, {{ing:milk-semi-skimmed}} and {{ing:natural-yoghurt}} in two jars."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Put out two jars with lids and a spoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cover. Chill overnight."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:oats-rolled}} and {{ing:chia-seeds}} between the jars. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "In the morning, top with {{ing:carrot-medium}}, {{ing:sultanas}}, {{ing:mixed-spice}} and {{ing:walnuts}}, chopped or grated as needed."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Finely grate {{ing:carrot-medium}}. Add it to the jars with {{ing:sultanas}} and {{ing:mixed-spice}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Peel the carrot first. Soaked overnight, the carrot softens and the sultanas plump up, like a cake mix.",
+     "look_for": "Fine, short shreds of carrot. Coarse ones stay crunchy."
+    },
+    {
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:milk-semi-skimmed}} and {{ing:natural-yoghurt}} between the jars. Stir well. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir right to the bottom of each jar so no dry oats are hiding there.",
+     "look_for": "A loose, wet mix like thin porridge. It thickens a lot overnight, so it should look too runny now."
+    },
+    {
+     "step_group": "Soak overnight",
+     "instruction": "Leave for 5 minutes, then stir again to break up the chia seeds.",
+     "duration_min": 5,
+     "how": "Chia seeds clump together as they start to swell. A second stir now keeps them spread through.",
+     "look_for": "The seeds are spread evenly, with no jelly-like clumps."
+    },
+    {
+     "step_group": "Soak overnight",
+     "instruction": "Put the lids on. Chill in the fridge overnight, at least 8 hours.",
+     "duration_min": 480,
+     "look_for": "Soft, swollen oats and a thick, spoonable mix. Still runny means it needs another hour.",
+     "note": "They keep in the fridge for up to 2 days, so you can make several at once."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Roughly chop {{ing:walnuts}}. Scatter them over the oats. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep the nuts for the morning so they stay crunchy."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Eat cold from the jar, or loosen with a spoonful of water first. About 1 minute.",
+     "about_min": 1,
+     "note": "To eat warm, tip into a bowl and microwave for 1 minute, stirring halfway."
     }
    ]
   },
@@ -6668,52 +7370,116 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "wait_minutes": 480,
+   "equipment": [
+    "two jars or tubs with lids (about 350 ml each)",
+    "a measuring jug",
+    "a spoon",
+    "a sharp knife and chopping board"
+   ],
+   "method_note": "Oats are often handled alongside wheat. Use oats labelled gluten-free if you need to. Contains almonds.",
    "ingredients": [
     {
      "ref": "oats-rolled",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "weighed"
     },
     {
      "ref": "chia-seeds",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "milk-semi-skimmed",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "natural-yoghurt",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "measured"
     },
     {
      "ref": "cherries",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "stoned and halved"
     },
     {
      "ref": "almonds",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "almond-milk",
      "quantity": 50,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:oats-rolled}}, {{ing:chia-seeds}}, {{ing:milk-semi-skimmed}} and {{ing:natural-yoghurt}} in two jars."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Put out two jars with lids and a spoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cover. Chill overnight."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:oats-rolled}} and {{ing:chia-seeds}} between the jars. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "In the morning, top with {{ing:cherries}}, {{ing:almonds}} and {{ing:almond-milk}}, chopped or grated as needed."
+     "step_group": "Get ready (the night before)",
+     "instruction": "Divide {{ing:milk-semi-skimmed}} and {{ing:natural-yoghurt}} between the jars. Stir well. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir right to the bottom of each jar so no dry oats are hiding there.",
+     "look_for": "A loose, wet mix like thin porridge. It thickens a lot overnight, so it should look too runny now."
+    },
+    {
+     "step_group": "Soak overnight",
+     "instruction": "Leave for 5 minutes, then stir again to break up the chia seeds.",
+     "duration_min": 5,
+     "how": "Chia seeds clump together as they start to swell. A second stir now keeps them spread through.",
+     "look_for": "The seeds are spread evenly, with no jelly-like clumps."
+    },
+    {
+     "step_group": "Soak overnight",
+     "instruction": "Put the lids on. Chill in the fridge overnight, at least 8 hours.",
+     "duration_min": 480,
+     "look_for": "Soft, swollen oats and a thick, spoonable mix. Still runny means it needs another hour.",
+     "note": "They keep in the fridge for up to 2 days, so you can make several at once."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Stir {{ing:almond-milk}} into the oats to loosen them. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Stone and halve {{ing:cherries}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut round each cherry to the stone, twist the halves apart and pick the stone out.",
+     "look_for": "No stones left.",
+     "note": "Frozen stoned cherries save time: put them on the night before and they thaw."
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Roughly chop {{ing:almonds}}. Scatter over with the cherries. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "In the morning",
+     "instruction": "Eat cold from the jar, or loosen with a spoonful of water first. About 1 minute.",
+     "about_min": 1,
+     "note": "To eat warm, tip into a bowl and microwave for 1 minute, stirring halfway."
     }
    ]
   },
@@ -6728,33 +7494,71 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a medium bowl and a fork",
+    "a large bowl",
+    "a balloon whisk or electric hand whisk",
+    "a large metal spoon",
+    "4 glasses"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "raspberries",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crushed"
     },
     {
      "ref": "icing-sugar",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "sifted"
     },
     {
      "ref": "double-cream",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Crush {{ing:raspberries}} with {{ing:icing-sugar}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the bowls, whisk and 4 glasses. Keep {{ing:double-cream}} in the fridge until needed. About 1 minute.",
+     "about_min": 1,
+     "how": "Cold cream whips faster and holds its shape better."
     },
     {
-     "instruction": "Whip {{ing:double-cream}} to soft peaks."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:raspberries}} with {{ing:icing-sugar}} in the medium bowl using a fork. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A rough purée with some whole pieces left, and plenty of red juice. Keep back a few whole berries for the top if you like."
     },
     {
-     "instruction": "Ripple the fruit through. Spoon into glasses."
+     "step_group": "Whip",
+     "instruction": "Whip the cream in the large bowl to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a large, cold bowl. Whisk steadily; stop and check often near the end, as it goes from soft to stiff in seconds.",
+     "look_for": "Soft peaks: lift the whisk and the cream holds a shape whose tip flops over. Grainy or buttery means it has gone too far.",
+     "technique": "whip-cream"
+    },
+    {
+     "step_group": "Whip",
+     "instruction": "Tip in the raspberries. Fold through two or three times. About 1 minute.",
+     "about_min": 1,
+     "technique": "fold",
+     "how": "Cut down through the middle with the metal spoon and turn it over. Stop early: you want ribbons, not pink cream.",
+     "look_for": "Streaks of red through white cream."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into the glasses. Eat now or chill up to 2 hours. About 2 minutes.",
+     "about_min": 2,
+     "note": "After a few hours the fruit juice starts to seep out and the cream softens."
     }
    ]
   },
@@ -6769,39 +7573,93 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "wait_minutes": 30,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a citrus squeezer",
+    "a stick blender or jug blender",
+    "a large bowl",
+    "a balloon whisk or electric hand whisk",
+    "a large metal spoon",
+    "4 glasses"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "mango",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and chopped"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "double-cream",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "greek-yoghurt",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "stirred"
     }
    ],
    "steps": [
     {
-     "instruction": "Blend {{ing:mango}} with the juice of {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and stone {{ing:mango}}. Chop the flesh into chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut down either side of the flat stone. Score each cheek, push it inside out and slice the flesh off. Cut away what is left round the stone.",
+     "look_for": "Ripe mango smells sweet at the stalk and gives a little when pressed. Hard mango blends stringy."
     },
     {
-     "instruction": "Whip {{ing:double-cream}}. Fold in {{ing:greek-yoghurt}}."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Ripple the mango through. Chill 30 minutes.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Blend the mango with the lime juice for 1 minute, until smooth. About 1 minute.",
+     "about_min": 1,
+     "look_for": "A thick, smooth, bright orange purée with no strings."
+    },
+    {
+     "step_group": "Whip",
+     "instruction": "Whip {{ing:double-cream}} in the large bowl to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a large, cold bowl. Whisk steadily; stop and check often near the end, as it goes from soft to stiff in seconds.",
+     "look_for": "Soft peaks: lift the whisk and the cream holds a shape whose tip flops over. Grainy or buttery means it has gone too far.",
+     "technique": "whip-cream"
+    },
+    {
+     "step_group": "Whip",
+     "instruction": "Fold {{ing:greek-yoghurt}} into the cream until smooth. About 1 minute.",
+     "about_min": 1,
+     "technique": "fold",
+     "look_for": "One even white, still thick and light."
+    },
+    {
+     "step_group": "Whip",
+     "instruction": "Pour in the mango. Fold through two or three times, then spoon into glasses. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stop early: you want ribbons of orange, not an even yellow.",
+     "look_for": "Bold orange swirls through the white."
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Chill for 30 minutes before serving.",
+     "duration_min": 30,
+     "look_for": "Cold and set enough that a spoon leaves a clean dip.",
+     "note": "It keeps in the fridge for up to a day."
     }
    ]
   },
@@ -6815,44 +7673,96 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "wait_minutes": 60,
+   "equipment": [
+    "a glass serving bowl (about 1.5 litres)",
+    "a colander",
+    "a large bowl",
+    "a balloon whisk or electric hand whisk",
+    "a spatula or the back of a spoon"
+   ],
+   "method_note": "Sponge fingers usually contain egg and wheat.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "sponge-fingers",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "broken in half"
     },
     {
      "ref": "orange-juice",
      "quantity": 100,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "raspberries",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "custard-ready",
      "quantity": 500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "stirred"
     },
     {
      "ref": "double-cream",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Break {{ing:sponge-fingers}} into a bowl. Pour over {{ing:orange-juice}}."
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:sponge-fingers}} in half into the serving bowl, in an even layer. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:raspberries}}. Pour over {{ing:custard-ready}}."
+     "step_group": "Get ready",
+     "instruction": "Pour {{ing:orange-juice}} evenly over the sponge. Leave it to soak in. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Damp all over but not sitting in a pool. Dry corners stay crunchy."
     },
     {
-     "instruction": "Whip {{ing:double-cream}}. Spread on top. Chill 1 hour.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:raspberries}} gently. Scatter them over the sponge. About 2 minutes.",
+     "about_min": 2,
+     "note": "Keep a few back for the top if you like."
+    },
+    {
+     "step_group": "Layer",
+     "instruction": "Stir {{ing:custard-ready}}. Pour it over the fruit and spread level. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pour slowly over the back of a spoon so the berries stay put.",
+     "look_for": "An even yellow layer right to the edges of the bowl."
+    },
+    {
+     "step_group": "Layer",
+     "instruction": "Whip {{ing:double-cream}} to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a large, cold bowl. Whisk steadily; stop and check often near the end, as it goes from soft to stiff in seconds.",
+     "look_for": "Soft peaks: lift the whisk and the cream holds a shape whose tip flops over. Grainy or buttery means it has gone too far.",
+     "technique": "whip-cream"
+    },
+    {
+     "step_group": "Layer",
+     "instruction": "Spoon the cream over the custard. Spread it gently to the edges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Drop spoonfuls all over first, then join them up. Pressing hard pushes the custard through."
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Chill for 1 hour, so the sponge softens and the layers firm up.",
+     "duration_min": 60,
+     "look_for": "Clean layers when you look through the glass, and the sponge soft right through when you dig in.",
+     "note": "It keeps in the fridge for up to a day."
     }
    ]
   },
@@ -6866,55 +7776,125 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 0,
+   "wait_minutes": 240,
+   "equipment": [
+    "a kettle",
+    "a wide, shallow bowl",
+    "a large bowl",
+    "a balloon whisk or electric hand whisk",
+    "a dish about 20 cm square or 1.5 litres",
+    "a spatula",
+    "a small sieve"
+   ],
+   "method_note": "No raw egg in this version. Sponge fingers usually contain egg and wheat.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "coffee-instant",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made into 250 ml coffee, cooled"
     },
     {
      "ref": "sponge-fingers",
      "quantity": 18,
-     "unit": "item"
+     "unit": "item",
+     "prep": "counted out"
     },
     {
      "ref": "mascarpone",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "at fridge temperature"
     },
     {
      "ref": "double-cream",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "icing-sugar",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "sifted"
     },
     {
      "ref": "cocoa-powder",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "for dusting"
     }
    ],
    "steps": [
     {
-     "instruction": "Stir {{ing:coffee-instant}} into 250 ml cold water until dissolved."
+     "step_group": "Get ready",
+     "instruction": "In the shallow bowl, stir {{ing:coffee-instant}} into a splash of kettle-hot water until dissolved. About 1 minute.",
+     "about_min": 1,
+     "how": "A little hot water dissolves the granules fully. Cold water alone leaves gritty bits."
     },
     {
-     "instruction": "Dip {{ing:sponge-fingers}} in the coffee. Lay half in a dish."
+     "step_group": "Get ready",
+     "instruction": "Top up with cold water to 250 ml. Stir. Leave to cool. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Lukewarm or cooler. Hot coffee makes the sponge fall apart.",
+     "note": "Add a couple of spoonfuls of coffee liqueur or marsala here if you like."
     },
     {
-     "instruction": "Whip {{ing:mascarpone}}, {{ing:double-cream}} and {{ing:icing-sugar}} until thick."
+     "step_group": "Get ready",
+     "instruction": "Count out {{ing:sponge-fingers}}, two piles of nine. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Layer the cream and the rest of the fingers."
+     "step_group": "The cream",
+     "instruction": "In the large bowl, beat {{ing:mascarpone}} with {{ing:icing-sugar}} for 1 minute, until smooth.",
+     "duration_min": 1,
+     "how": "Beat the mascarpone with the sugar first so it loosens and has no lumps before the cream goes in.",
+     "look_for": "Soft, smooth and shiny, with no lumps."
     },
     {
-     "instruction": "Dust with {{ing:cocoa-powder}}. Chill 4 hours.",
-     "duration_min": 240
+     "step_group": "The cream",
+     "instruction": "Add {{ing:double-cream}}. Whisk for 2–3 minutes, until thick enough to hold a soft shape.",
+     "duration_min": 2,
+     "technique": "whip-cream",
+     "how": "Whisk steadily and stop as soon as it thickens. Mascarpone stiffens fast.",
+     "look_for": "Thick and smooth, holding a soft peak. Grainy or curdled means it is overwhipped: fold in a spoonful of cream to bring it back."
+    },
+    {
+     "step_group": "Layer",
+     "instruction": "Dip nine fingers in the coffee, a second each side. Lay them in the dish. About 3 minutes.",
+     "about_min": 3,
+     "how": "Dip and turn each one; do not leave them to soak. Lay them side by side, sugared side up.",
+     "look_for": "Damp all through the outside but still firm in the middle. Floppy ones were in too long."
+    },
+    {
+     "step_group": "Layer",
+     "instruction": "Spread half the cream over the fingers. About 2 minutes.",
+     "about_min": 2,
+     "how": "Drop spoonfuls all over, then join them up gently with the spatula."
+    },
+    {
+     "step_group": "Layer",
+     "instruction": "Dip the other nine fingers. Lay them on top. Spread over the rest of the cream. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "A smooth, level top with no sponge showing."
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Cover and chill for at least 4 hours, until set.",
+     "duration_min": 240,
+     "look_for": "Firm enough to cut into squares that hold their shape. Still sloppy means another hour.",
+     "note": "It is best made the day before. It keeps covered in the fridge for up to 2 days."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Sift {{ing:cocoa-powder}} over the top right before serving. About 1 minute.",
+     "about_min": 1,
+     "how": "Hold the small sieve high and tap the side so it falls evenly.",
+     "note": "Dust at the end: cocoa put on before chilling goes damp and dark."
     }
    ]
   },
@@ -6931,39 +7911,81 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "wait_minutes": 240,
+   "equipment": [
+    "a large bowl or jug",
+    "a whisk or fork",
+    "4 small glasses or pots",
+    "a sharp knife and chopping board"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "chia-seeds",
      "quantity": 60,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken and stirred"
     },
     {
      "ref": "maple-syrup",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "mango",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and diced"
     }
    ],
    "steps": [
     {
-     "instruction": "Stir {{ing:chia-seeds}} and {{ing:maple-syrup}} into {{ing:coconut-milk-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Pour it into the bowl and whisk smooth. About 1 minute.",
+     "about_min": 1,
+     "how": "The cream often sets on top in the tin. Scrape it all out and whisk until there are no lumps.",
+     "look_for": "Smooth and evenly white."
     },
     {
-     "instruction": "Chill 4 hours, until thick.",
-     "duration_min": 240
+     "step_group": "Get ready",
+     "instruction": "Whisk in {{ing:chia-seeds}} and {{ing:maple-syrup}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Top with diced {{ing:mango}}."
+     "step_group": "Set",
+     "instruction": "Leave for 10 minutes, then whisk again to break up any clumps.",
+     "duration_min": 10,
+     "how": "Chia seeds clump together as they start to swell. A second whisk now keeps them evenly spread.",
+     "look_for": "Slightly thickened, with the seeds spread evenly and no jelly-like lumps."
+    },
+    {
+     "step_group": "Set",
+     "instruction": "Pour into the glasses. Cover and chill for 4 hours, until thick.",
+     "duration_min": 240,
+     "look_for": "Thick and spoonable, like a set custard. Still runny means another hour.",
+     "note": "It keeps in the fridge for up to 3 days."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Peel and stone {{ing:mango}}. Dice it, about 1 cm. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut down either side of the flat stone. Score each cheek into squares, push it inside out and slice the cubes off.",
+     "look_for": "Ripe mango smells sweet at the stalk and gives a little when pressed."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the mango over the puddings. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -6978,38 +8000,72 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a colander",
+    "4 glasses or small bowls",
+    "a spoon"
+   ],
+   "method_note": "Contains pistachios. Honey is not suitable for babies under one.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "greek-yoghurt",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "stirred"
     },
     {
      "ref": "honey",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "pistachios",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "raspberries",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     }
    ],
    "steps": [
     {
-     "instruction": "Spoon {{ing:greek-yoghurt}} into 4 glasses."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:pistachios}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Mostly pieces about the size of a lentil, with some green dust. Too fine and the crunch is lost."
     },
     {
-     "instruction": "Drizzle with {{ing:honey}}."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:raspberries}} gently. Leave to drain. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Top with chopped {{ing:pistachios}} and {{ing:raspberries}}."
+     "step_group": "Assemble",
+     "instruction": "Stir {{ing:greek-yoghurt}}. Spoon it into the 4 glasses. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Drizzle {{ing:honey}} over each. About 1 minute.",
+     "about_min": 1,
+     "how": "Warm the spoon under the hot tap first and the honey slides off it.",
+     "note": "If the honey is set, stand the jar in a bowl of hot water for a few minutes."
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Top with the raspberries and pistachios. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "note": "Nuts put on early go soft."
     }
    ]
   },
@@ -7024,43 +8080,98 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a kettle",
+    "a heatproof bowl",
+    "a sharp knife and chopping board",
+    "a colander",
+    "4 long dishes or plates",
+    "an ice-cream scoop or large spoon",
+    "a teaspoon"
+   ],
+   "method_note": "Most chocolate spreads contain hazelnuts and milk. Check the ice cream, spread and sprinkles labels if you are cooking gluten-free.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "banana-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and halved lengthways"
     },
     {
      "ref": "ice-cream-vanilla",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "slightly softened"
     },
     {
      "ref": "strawberries",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled and sliced"
     },
     {
      "ref": "chocolate-spread",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "warmed to loosen"
     },
     {
      "ref": "sprinkles",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     }
    ],
    "steps": [
     {
-     "instruction": "Split {{ing:banana-medium}} lengthways."
+     "step_group": "Get ready",
+     "instruction": "Stand the {{ing:chocolate-spread}} jar in a bowl of kettle-hot water for 5 minutes. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour hot water into the bowl to halfway up the jar. Warm spread pours over the ice cream instead of sitting in a lump.",
+     "note": "If your jar is plastic, spoon the spread into a mug and stand that in the water instead."
     },
     {
-     "instruction": "Add scoops of {{ing:ice-cream-vanilla}} and sliced {{ing:strawberries}}."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:ice-cream-vanilla}} out of the freezer to soften a little. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Spoon over {{ing:chocolate-spread}}. Shower with {{ing:sprinkles}}."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:strawberries}}. Cut off the tops. Slice thinly. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:banana-medium}}. Halve each lengthways. Lay two halves in each dish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lay them cut side up with a gap between for the ice cream.",
+     "look_for": "Ripe, yellow bananas with a few freckles. Green ones are hard and starchy."
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Put two scoops of ice cream between the banana halves in each dish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dip the scoop in hot water between scoops so each one comes out cleanly."
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Scatter over the strawberries. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Stir the warm chocolate spread. Spoon it over. About 1 minute.",
+     "about_min": 1,
+     "look_for": "It runs down the ice cream in ribbons. Still stiff means a minute more in the water."
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Shake over {{ing:sprinkles}}. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -7077,48 +8188,106 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 0,
+   "wait_minutes": 10,
+   "equipment": [
+    "a large knife and chopping board",
+    "a small knife",
+    "a teaspoon",
+    "a citrus squeezer",
+    "a colander",
+    "a large serving bowl"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "pineapple",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "half peeled, cored and chunked"
     },
     {
      "ref": "mango",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and diced"
     },
     {
      "ref": "kiwi",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and sliced"
     },
     {
      "ref": "strawberries",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled and halved"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Peel and chop half of {{ing:pineapple}}, {{ing:mango}} and {{ing:kiwi}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:pineapple}} in half across. Wrap one half and keep it in the fridge. About 1 minute.",
+     "about_min": 1,
+     "note": "The other half keeps in the fridge for 3 days. Add it if you are feeding more."
     },
     {
-     "instruction": "Halve {{ing:strawberries}}."
+     "step_group": "Get ready",
+     "instruction": "Peel the half pineapple. Quarter it, cut out the core and chop into chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Stand it on its flat end and cut the skin off in strips, top to bottom. Dig out any brown 'eyes' with the tip of the small knife.",
+     "look_for": "Pieces about 2 cm, no tough core, no brown eyes."
     },
     {
-     "instruction": "Toss with the juice of {{ing:lime}} and torn {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and stone {{ing:mango}}. Dice it, about 2 cm. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut down either side of the flat stone. Score each cheek into squares, push it inside out and slice the cubes off."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:kiwi}} with the teaspoon. Slice into rounds. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut off both ends, then slide the teaspoon between skin and flesh and turn it all the way round."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:strawberries}}. Cut off the tops. Halve them. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. Pick and tear {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tear the mint rather than chopping it: a knife bruises it black."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Put all the fruit, lime juice and mint in the bowl. Turn gently by hand. About 1 minute.",
+     "about_min": 1,
+     "how": "Lift from underneath rather than stirring, so the soft fruit stays whole."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Leave for 10 minutes so the juices run.",
+     "duration_min": 10,
+     "look_for": "A little pool of sweet, pale juice in the bottom of the bowl. Spoon it over as you serve.",
+     "note": "It keeps in the fridge for a few hours. Kiwi softens if it stands overnight."
     }
    ]
   },
@@ -7133,38 +8302,84 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "a small bowl",
+    "a colander",
+    "a large bowl",
+    "a balloon whisk or electric hand whisk",
+    "a large metal spoon",
+    "4 glasses or bowls"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "meringue-nests",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "broken into chunks"
     },
     {
      "ref": "double-cream",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "raspberries",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "passion-fruit",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and scooped"
     }
    ],
    "steps": [
     {
-     "instruction": "Whip {{ing:double-cream}} to soft peaks."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:passion-fruit}}. Scoop the seeds and pulp into the small bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Ripe passion fruit are wrinkled and feel heavy. Smooth ones are sour."
     },
     {
-     "instruction": "Break in {{ing:meringue-nests}}."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:raspberries}} gently. Leave to drain. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fold in {{ing:raspberries}}. Spoon over {{ing:passion-fruit}} seeds."
+     "step_group": "Mix",
+     "instruction": "Whip {{ing:double-cream}} in the large bowl to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a large, cold bowl. Whisk steadily; stop and check often near the end, as it goes from soft to stiff in seconds.",
+     "look_for": "Soft peaks: lift the whisk and the cream holds a shape whose tip flops over. Grainy or buttery means it has gone too far.",
+     "technique": "whip-cream"
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Break {{ing:meringue-nests}} into the cream in chunks. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Chunks about the size of a walnut, with some crumbs. Too fine and it turns to sweet paste."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Fold in the raspberries, two or three turns. About 1 minute.",
+     "about_min": 1,
+     "technique": "fold",
+     "how": "Stop early: some berries will break and streak the cream pink, which is what you want."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into the glasses. Spoon over the passion fruit. Serve within 30 minutes. About 2 minutes.",
+     "about_min": 2,
+     "note": "The meringue softens as it stands, so it is best made right before eating."
     }
    ]
   },
