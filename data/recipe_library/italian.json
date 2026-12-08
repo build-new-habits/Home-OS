@@ -12,6 +12,18 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 26,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large pan for the pasta",
+    "a wide frying pan",
+    "a wooden spoon",
+    "a colander",
+    "a mug",
+    "tongs"
+   ],
    "method_note": "The sauce should look thick, not watery. Give it the full time.",
    "ingredients": [
     {
@@ -22,27 +34,32 @@
     {
      "ref": "chopped-tomatoes-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "opened"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "anchovy-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "olives-pitted",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained"
     },
     {
      "ref": "capers",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained"
     },
     {
      "ref": "olive-oil",
@@ -52,57 +69,94 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan of water on a high heat.",
-     "note": "It takes a while to boil, so it goes on first.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, pasta pan, frying pan, spoon, colander, mug and tongs. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a wide frying pan on a low heat. Add {{ing:olive-oil}}.",
-     "step_group": "Sauce"
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:olive-oil}}. Open {{ing:chopped-tomatoes-tinned}}. Weigh out {{ing:spaghetti-dry}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} finely.",
-     "step_group": "Sauce"
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a grain of rice, so they melt into the oil.",
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add the garlic to the oil. Cook 2 minutes, until it smells sweet.",
-     "note": "Low heat. Browned garlic turns bitter.",
-     "duration_min": 2,
-     "step_group": "Sauce"
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:anchovy-fillet}}, {{ing:olives-pitted}} and {{ing:capers}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tip the olives and capers into a sieve. Lift the anchovies out of their oil with a fork."
     },
     {
-     "instruction": "Add {{ing:anchovy-fillet}}. Stir 2 minutes, until they fall apart.",
-     "note": "They dissolve into the oil. This is meant to happen.",
-     "duration_min": 2,
-     "step_group": "Sauce"
-    },
-    {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}.",
-     "step_group": "Sauce"
-    },
-    {
-     "instruction": "Add {{ing:olives-pitted}} and {{ing:capers}}.",
-     "step_group": "Sauce"
-    },
-    {
-     "instruction": "Turn the heat to medium. Cook 12 minutes, until it looks thick rather than watery.",
-     "duration_min": 12,
-     "step_group": "Sauce"
-    },
-    {
-     "instruction": "Add {{ing:spaghetti-dry}} to the boiling water. Cook for the time on the packet.",
-     "duration_min": 10,
      "step_group": "Pasta",
+     "instruction": "On a high heat, bring a large pan of salted water to the boil, about 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Big rolling bubbles that keep going when you stir.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a low heat, warm the olive oil in the frying pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil runs thin across the pan. It should not smoke.",
      "while_waiting": true
     },
     {
-     "instruction": "Drain the spaghetti. Keep a mugful of the water.",
-     "step_group": "Pasta"
+     "step_group": "The sauce",
+     "instruction": "Add the garlic. Cook on low for 2 minutes, until it smells sweet.",
+     "duration_min": 2,
+     "how": "Keep it moving with the spoon.",
+     "look_for": "Pale and fragrant, barely coloured. Brown garlic tastes bitter: start again.",
+     "note": "Low heat. Browned garlic turns bitter."
     },
     {
-     "instruction": "Tip the spaghetti into the sauce. Stir.",
-     "note": "If it looks dry, add the pasta water a splash at a time.",
-     "step_group": "To serve"
+     "step_group": "The sauce",
+     "instruction": "Add the anchovies. Stir on low for 2 minutes, until they fall apart.",
+     "duration_min": 2,
+     "how": "Press them against the pan with the spoon.",
+     "look_for": "No whole fillets left, only flecks in the oil.",
+     "note": "They dissolve into the oil and give saltiness, not a fishy taste."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the tomatoes, olives and capers. Simmer on medium for 12 minutes.",
+     "duration_min": 12,
+     "how": "Small steady bubbles. Stir every few minutes so it does not catch on the bottom.",
+     "look_for": "Thick enough that a spoon dragged through leaves a clear line. Watery means it needs longer.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Cook the spaghetti in the boiling water for the time on the packet, about 10 minutes.",
+     "duration_min": 10,
+     "how": "Stir in the first minute so it does not clump. Start it once the sauce is simmering.",
+     "look_for": "Tender with a slight bite in the middle. Soft and swollen means it has gone too far.",
+     "technique": "cook-pasta",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Scoop out a mugful of the pasta water. Drain the pasta. About 1 minute.",
+     "about_min": 1,
+     "how": "Dip the mug in before you tip the pan. The starchy water loosens the sauce later.",
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Toss the spaghetti in the sauce with tongs for 1 minute.",
+     "about_min": 1,
+     "look_for": "Every strand coated and glossy. Dry: add the pasta water a splash at a time."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste, then share between warm bowls. About 1 minute.",
+     "about_min": 1,
+     "how": "Taste before adding salt: the anchovies, olives and capers are all salty.",
+     "technique": "season-taste"
     }
    ],
    "swaps": [
@@ -128,6 +182,17 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 26,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large pan for the pasta",
+    "a frying pan",
+    "a wooden spoon",
+    "a colander",
+    "a mug"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -138,12 +203,14 @@
     {
      "ref": "chopped-tomatoes-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "opened"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "olive-oil",
@@ -153,7 +220,8 @@
     {
      "ref": "fresh-basil",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "salt",
@@ -168,50 +236,73 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan of water on a high heat.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, pasta pan, frying pan, spoon, colander and mug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a low heat. Add {{ing:olive-oil}}.",
-     "step_group": "Sauce"
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} finely. Add to the oil.",
-     "step_group": "Sauce"
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Weigh out {{ing:penne-dry}}. Pick the leaves from {{ing:fresh-basil}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook 2 minutes, until it smells sweet.",
-     "note": "Do not let it brown.",
-     "duration_min": 2,
-     "step_group": "Sauce"
-    },
-    {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, {{ing:salt}} and {{ing:sugar-caster}}.",
-     "note": "The sugar takes the sharp edge off tinned tomatoes.",
-     "step_group": "Sauce"
-    },
-    {
-     "instruction": "Cook 15 minutes on a medium heat, until thick.",
-     "duration_min": 15,
-     "step_group": "Sauce"
-    },
-    {
-     "instruction": "Add {{ing:penne-dry}} to the boiling water. Cook for the time on the packet.",
-     "duration_min": 11,
      "step_group": "Pasta",
+     "instruction": "On a high heat, bring a large pan of salted water to the boil, about 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Big rolling bubbles that keep going when you stir.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a low heat, cook the garlic in {{ing:olive-oil}} for 2 minutes.",
+     "duration_min": 2,
+     "how": "Start the sauce while the water heats. Keep the garlic moving.",
+     "look_for": "Smells sweet and is barely coloured. Do not let it brown.",
+     "note": "Browned garlic turns bitter.",
      "while_waiting": true
     },
     {
-     "instruction": "Drain the pasta.",
-     "step_group": "Pasta"
+     "step_group": "The sauce",
+     "instruction": "Add the tomatoes, {{ing:salt}} and {{ing:sugar-caster}}. Simmer on medium for 15 minutes.",
+     "duration_min": 15,
+     "how": "Small bubbles, not a rolling boil. Stir every few minutes.",
+     "look_for": "Thick and deep red, no watery edge round the pan. Catching on the bottom: turn it down.",
+     "note": "The sugar takes the sharp edge off tinned tomatoes.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Tear {{ing:fresh-basil}} into the sauce. Stir once.",
-     "step_group": "To serve"
+     "step_group": "Pasta",
+     "instruction": "Cook the penne for the time on the packet, about 11 minutes.",
+     "duration_min": 11,
+     "how": "Put it in once the sauce has been going a few minutes. Stir in the first minute.",
+     "look_for": "Tender with a slight bite. Soft and swollen means it has gone too far.",
+     "technique": "cook-pasta",
+     "while_waiting": true
     },
     {
-     "instruction": "Tip the pasta into the sauce. Stir to coat.",
-     "step_group": "To serve"
+     "step_group": "Pasta",
+     "instruction": "Scoop out a mugful of the pasta water. Drain the pasta. About 1 minute.",
+     "about_min": 1,
+     "how": "Dip the mug in before you tip the pan. The starchy water loosens the sauce later.",
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tear the basil into the sauce. Stir once. About 1 minute.",
+     "about_min": 1,
+     "how": "Tear rather than chop; the leaves bruise less and stay green."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tip the penne into the sauce. Stir to coat for 1 minute.",
+     "about_min": 1,
+     "look_for": "Every piece coated. Dry: add the pasta water a splash at a time."
     }
    ],
    "swaps": [
@@ -686,6 +777,19 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 22,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a mixing bowl and fork",
+    "a large pan for the pasta",
+    "a large frying pan",
+    "a colander",
+    "a mug",
+    "tongs"
+   ],
    "method_note": "No cream. The egg and cheese make the sauce, off the heat.",
    "ingredients": [
     {
@@ -696,17 +800,20 @@
     {
      "ref": "bacon-rasher-back",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 1 cm strips"
     },
     {
      "ref": "egg-yolk",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "separated (keep the whites for another day)"
     },
     {
      "ref": "parmesan",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     },
     {
      "ref": "black-pepper-ground",
@@ -716,53 +823,86 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan of water on a high heat.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, grater, bowl, fork, both pans, colander, mug and tongs. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:bacon-rasher-back}} into strips.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:bacon-rasher-back}} into 1 cm strips. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Beat {{ing:egg-yolk}} in a bowl. Grate in {{ing:parmesan}}.",
-     "step_group": "Sauce"
+     "step_group": "Get ready",
+     "instruction": "Separate {{ing:egg-yolk}} into the bowl. Keep the whites. About 3 minutes.",
+     "about_min": 3,
+     "how": "Crack each egg over a cup and pass the yolk between the shell halves. Cover the whites and keep them in the fridge."
     },
     {
-     "instruction": "Add {{ing:black-pepper-ground}} and mix to a paste.",
-     "step_group": "Sauce"
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}} into the yolks. Add {{ing:black-pepper-ground}}. Mix to a paste. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "A thick, even, pale yellow paste with no dry cheese left."
     },
     {
-     "instruction": "Fry the bacon on a medium heat 6 minutes, until crisp.",
-     "duration_min": 6,
-     "step_group": "Cook"
+     "step_group": "Get ready",
+     "instruction": "Weigh out {{ing:spaghetti-dry}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:spaghetti-dry}} to the boiling water. Cook per the packet.",
+     "step_group": "Pasta",
+     "instruction": "On a high heat, bring a large pan of salted water to the boil, about 10 minutes.",
      "duration_min": 10,
+     "look_for": "Big rolling bubbles that keep going when you stir.",
+     "technique": "boil-water"
+    },
+    {
      "step_group": "Cook",
+     "instruction": "On a medium heat, fry the bacon for 6 minutes, until crisp.",
+     "duration_min": 6,
+     "how": "No oil needed: the fat melts out. Stir now and then.",
+     "look_for": "Golden and crisp at the edges, fat run out into the pan. Dark brown and hard means too far.",
      "while_waiting": true
     },
     {
-     "instruction": "Drain the pasta. Keep a mugful of the water.",
-     "step_group": "Cook"
+     "step_group": "Cook",
+     "instruction": "Cook the spaghetti for the time on the packet, about 10 minutes.",
+     "duration_min": 10,
+     "how": "Stir in the first minute so it does not clump.",
+     "look_for": "Tender with a slight bite in the middle.",
+     "technique": "cook-pasta"
     },
     {
-     "instruction": "Take the bacon pan OFF the heat.",
-     "note": "This is the step that decides whether it works.",
-     "step_group": "Finish"
+     "step_group": "Cook",
+     "instruction": "Scoop out a mugful of the pasta water. Drain the pasta. About 1 minute.",
+     "about_min": 1,
+     "how": "Dip the mug in before you tip the pan. The starchy water loosens the sauce later.",
+     "technique": "drain-safely"
     },
     {
-     "instruction": "Tip the pasta in. Stir for 20 seconds to cool it.",
+     "step_group": "Finish",
+     "instruction": "Take the bacon pan off the heat. Leave it for 1 minute.",
      "duration_min": 1,
-     "step_group": "Finish"
+     "look_for": "The fat stops spitting.",
+     "note": "This is the step that decides whether it works. Hot pan, scrambled egg."
     },
     {
-     "instruction": "Pour in the egg mixture. Stir hard until glossy.",
-     "step_group": "Finish"
+     "step_group": "Finish",
+     "instruction": "Tip the spaghetti into the bacon pan. Toss for 20 seconds to cool slightly.",
+     "about_min": 1
     },
     {
-     "instruction": "Loosen with pasta water a splash at a time.",
-     "step_group": "Finish"
+     "step_group": "Finish",
+     "instruction": "Pour in the egg paste with a splash of pasta water. Stir hard for 1 minute.",
+     "about_min": 1,
+     "how": "Use the tongs and keep everything moving so the egg coats rather than sets.",
+     "look_for": "Glossy, creamy sauce clinging to the strands. Little bits of scrambled egg mean the pan was too hot."
+    },
+    {
+     "step_group": "Finish",
+     "instruction": "Loosen with more pasta water, a splash at a time. Serve at once. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Silky and loose, like thin custard. It thickens as it sits."
     }
    ],
    "swaps": [
@@ -1005,7 +1145,19 @@
    "dietary_tags": [
     "vegetarian"
    ],
-   "method_note": null,
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 24,
+   "equipment": [
+    "a large pan for the pasta",
+    "a sharp knife and chopping board",
+    "a small dry frying pan",
+    "a fine grater",
+    "a colander",
+    "a mug",
+    "a wooden spoon"
+   ],
+   "method_note": "Most parmesan and pesto is made with animal rennet. Use a vegetarian hard cheese and pesto to keep it vegetarian.",
    "ingredients": [
     {
      "ref": "penne-dry",
@@ -1020,12 +1172,14 @@
     {
      "ref": "cherry-tomato",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved"
     },
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     },
     {
      "ref": "pumpkin-seeds",
@@ -1035,32 +1189,61 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan of water on a high heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the pasta pan, board, knife, small frying pan, grater, colander, mug and spoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:penne-dry}}. Cook for the time on the packet.",
-     "duration_min": 11
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Halve {{ing:cherry-tomato}}.",
+     "step_group": "Get ready",
+     "instruction": "Weigh out {{ing:penne-dry}}, {{ing:pesto}} and {{ing:pumpkin-seeds}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "On a high heat, bring a large pan of salted water to the boil, about 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Big rolling bubbles that keep going when you stir.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Cook the penne for the time on the packet, about 11 minutes.",
+     "duration_min": 11,
+     "how": "Stir in the first minute so it does not clump.",
+     "look_for": "Tender with a slight bite. Soft and swollen means it has gone too far.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "On a medium heat, toast the pumpkin seeds in the dry pan for 3 minutes.",
+     "duration_min": 3,
+     "how": "No oil. Shake the pan every 30 seconds so they do not catch.",
+     "look_for": "Puffed, some popping, lightly golden. Dark brown and smoky means too far.",
+     "technique": "toast-spices",
      "while_waiting": true
     },
     {
-     "instruction": "Toast {{ing:pumpkin-seeds}} in a dry pan 3 minutes.",
-     "note": "Shake the pan so they do not catch.",
-     "duration_min": 3
+     "step_group": "Pasta",
+     "instruction": "Scoop out a mugful of the pasta water. Drain the pasta. About 1 minute.",
+     "about_min": 1,
+     "how": "Dip the mug in before you tip the pan. The starchy water loosens the sauce later.",
+     "technique": "drain-safely"
     },
     {
-     "instruction": "Drain the pasta. Keep a mugful of the water."
+     "step_group": "To serve",
+     "instruction": "Off the heat, stir the pesto through the penne for 1 minute.",
+     "about_min": 1,
+     "look_for": "Every piece green and glossy. Dry or sticky: add the pasta water a splash at a time."
     },
     {
-     "instruction": "Stir {{ing:pesto}} through the pasta off the heat."
-    },
-    {
-     "instruction": "Loosen with pasta water if it looks dry."
-    },
-    {
-     "instruction": "Add the tomatoes and seeds. Grate {{ing:parmesan}} over."
+     "step_group": "To serve",
+     "instruction": "Add the tomatoes and seeds. Grate over {{ing:parmesan}}. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -2014,6 +2197,19 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 50,
+   "equipment": [
+    "a large pan for the pasta",
+    "a colander",
+    "a grater",
+    "a tin opener and sieve",
+    "a medium saucepan",
+    "a whisk",
+    "a measuring jug",
+    "an ovenproof dish (about 20 x 30 cm)"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -2024,12 +2220,14 @@
     {
      "ref": "tuna-tinned-in-spring-water",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "sweetcorn-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "butter-block",
@@ -2044,56 +2242,110 @@
     {
      "ref": "milk-whole",
      "quantity": 600,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured into a jug"
     },
     {
      "ref": "cheddar-cheese",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated, split into two halves"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Put out the pans, colander, grater, sieve, whisk, jug and dish. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Boil {{ing:penne-dry}} for two minutes less than the packet says.",
-     "note": "It finishes cooking in the oven.",
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. Split it into two piles. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tuna-tinned-in-spring-water}} and {{ing:sweetcorn-tinned}} in the sieve. About 2 minutes.",
+     "about_min": 2,
+     "how": "Press the tuna with a spoon to get the water out. Wet tuna thins the sauce."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:milk-whole}}. Weigh {{ing:butter-block}}, {{ing:flour-plain}} and {{ing:penne-dry}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "On a high heat, bring a large pan of salted water to the boil, about 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Big rolling bubbles that keep going when you stir.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Cook the penne for 2 minutes less than the packet says, about 9 minutes.",
      "duration_min": 9,
-     "step_group": "Prep"
+     "look_for": "Still firm in the middle, with a white dot when you bite one.",
+     "note": "It finishes cooking in the oven.",
+     "technique": "cook-pasta"
     },
     {
-     "instruction": "Melt {{ing:butter-block}} in a pan on a medium heat.",
-     "step_group": "Sauce",
+     "step_group": "Pasta",
+     "instruction": "Drain the penne. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium heat, melt the butter in the saucepan, about 1 minute.",
+     "about_min": 1,
+     "how": "Start the sauce once the pasta is in.",
+     "look_for": "Melted and foaming, not brown.",
      "while_waiting": true
     },
     {
-     "instruction": "Stir in {{ing:flour-plain}}. Cook 2 minutes.",
+     "step_group": "The sauce",
+     "instruction": "Stir in the flour. Cook for 2 minutes, stirring.",
      "duration_min": 2,
-     "step_group": "Sauce"
+     "look_for": "A smooth paste that smells like biscuits. Brown means too hot.",
+     "technique": "roux"
     },
     {
-     "instruction": "Add {{ing:milk-whole}} a splash at a time, whisking.",
-     "step_group": "Sauce"
+     "step_group": "The sauce",
+     "instruction": "Whisk in the milk a splash at a time, about 3 minutes.",
+     "about_min": 3,
+     "how": "Whisk each splash in until smooth before adding the next. Lumps now are easier to fix than later.",
+     "look_for": "Smooth, with no lumps."
     },
     {
-     "instruction": "Cook 5 minutes, until thick. Grate in half the {{ing:cheddar-cheese}}.",
+     "step_group": "The sauce",
+     "instruction": "Simmer on medium for 5 minutes, stirring, until thick.",
      "duration_min": 5,
-     "step_group": "Sauce"
+     "look_for": "Coats the back of a spoon. Run a finger through it and the line stays.",
+     "note": "Lumpy? Whisk hard off the heat for a minute."
     },
     {
-     "instruction": "Drain {{ing:tuna-tinned-in-spring-water}} and {{ing:sweetcorn-tinned}}.",
-     "step_group": "Assemble"
+     "step_group": "The sauce",
+     "instruction": "Off the heat, stir in half the cheese until melted, about 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Mix everything in an oven dish.",
-     "step_group": "Assemble"
+     "step_group": "Assemble",
+     "instruction": "Mix the penne, tuna, sweetcorn and sauce in the dish. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Every piece of pasta coated, the tuna in flakes, not big lumps."
     },
     {
-     "instruction": "Grate the rest of the cheese over. Bake 25 minutes.",
+     "step_group": "Assemble",
+     "instruction": "Scatter the rest of the cheese. Bake at 200C for 25 minutes.",
      "duration_min": 25,
-     "step_group": "Assemble"
+     "look_for": "Bubbling at the edges and golden on top. Pale: give it 5 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave to stand for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The sauce settles and stops running when you spoon it out."
     }
    ],
    "swaps": [
@@ -2123,7 +2375,18 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 4,
+   "wait_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a toaster or grill pan",
+    "a spoon"
+   ],
    "method_note": null,
+   "course": "starter",
    "ingredients": [
     {
      "ref": "bread-slice-medium",
@@ -2133,12 +2396,14 @@
     {
      "ref": "tomato-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and halved"
     },
     {
      "ref": "olive-oil",
@@ -2148,7 +2413,8 @@
     {
      "ref": "fresh-basil",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "torn"
     },
     {
      "ref": "salt",
@@ -2158,27 +2424,52 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:tomato-medium}} small and put in a bowl."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, bowl and spoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:salt}} and {{ing:olive-oil}}. Leave 10 minutes.",
-     "note": "The salt draws the juice out.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:tomato-medium}} small. Put in the bowl. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Pieces about 1 cm, so they sit on the toast without rolling off."
     },
     {
-     "instruction": "Toast {{ing:bread-slice-medium}} until crisp."
+     "step_group": "Get ready",
+     "instruction": "Stir in {{ing:salt}} and {{ing:olive-oil}}. Leave for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "A little pool of pink juice in the bottom of the bowl.",
+     "note": "The salt draws the juice out and deepens the flavour."
     },
     {
-     "instruction": "Cut {{ing:garlic-clove}} in half. Rub it over the hot toast."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}} and cut it in half. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Spoon the tomatoes on."
+     "step_group": "Toast",
+     "instruction": "Toast {{ing:bread-slice-medium}} for about 3 minutes, until crisp.",
+     "duration_min": 3,
+     "how": "A toaster, or a grill pan on a high heat, turning once.",
+     "look_for": "Golden and firm all the way through, so it does not go soggy. Black edges: scrape them off."
     },
     {
-     "instruction": "Tear {{ing:fresh-basil}} over."
+     "step_group": "Toast",
+     "instruction": "Rub the cut garlic over the hot toast, about 1 minute.",
+     "about_min": 1,
+     "how": "Rub the cut side firmly over one face of each slice. The rough toast grates it."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the tomatoes on, leaving most of the juice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tear {{ing:fresh-basil}} over. Eat straight away. About 1 minute.",
+     "about_min": 1
     }
    ],
-   "course": "starter",
    "swaps": [
     {
      "instead": "bread",
@@ -2352,6 +2643,20 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 24,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a lemon squeezer",
+    "a large pan for the pasta",
+    "a large frying pan",
+    "a wooden spoon",
+    "a colander",
+    "a mug",
+    "tongs"
+   ],
    "method_note": "Save a mug of pasta water. A splash makes the oil and lemon cling to the pasta.",
    "ingredients": [
     {
@@ -2362,22 +2667,26 @@
     {
      "ref": "prawns-cooked",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thawed if frozen, patted dry"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -2387,12 +2696,14 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "spinach",
@@ -2402,36 +2713,84 @@
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:spaghetti-dry}} in salted boiling water following the packet.",
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, grater, squeezer, both pans, spoon, colander, mug and tongs. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}} and {{ing:chilli-fresh}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Take the seeds out of the chilli for less heat. Wash your hands after."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Zest and juice {{ing:lemon}}. Chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:prawns-cooked}} dry. Set out {{ing:spinach}} and {{ing:spaghetti-dry}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "On a high heat, bring a large pan of salted water to the boil, about 10 minutes.",
      "duration_min": 10,
+     "look_for": "Big rolling bubbles that keep going when you stir.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Cook the spaghetti for the time on the packet, about 10 minutes.",
+     "duration_min": 10,
+     "how": "Stir in the first minute so it does not clump.",
+     "look_for": "Tender with a slight bite in the middle.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium heat, fry the garlic and chilli in {{ing:olive-oil}} for 1 minute.",
+     "duration_min": 1,
+     "how": "Start once the spaghetti is in. Keep them moving.",
+     "look_for": "The garlic is pale gold and smells sweet. Brown garlic tastes bitter.",
      "while_waiting": true
     },
     {
-     "instruction": "Slice {{ing:garlic-clove}} and {{ing:chilli-fresh}}. Halve {{ing:cherry-tomato}}."
+     "step_group": "The sauce",
+     "instruction": "Add the tomatoes. Cook on medium for 3 minutes, until they start to burst.",
+     "duration_min": 3,
+     "look_for": "Skins splitting and juice running into the oil."
     },
     {
-     "instruction": "Heat {{ing:olive-oil}} in a large frying pan on a medium heat."
+     "step_group": "The sauce",
+     "instruction": "Add the prawns and spinach. Stir on medium for 2 minutes, until hot.",
+     "duration_min": 2,
+     "look_for": "Spinach wilted and dark, prawns hot right through. Longer makes cooked prawns rubbery.",
+     "note": "The prawns are already cooked; they only need heating."
     },
     {
-     "instruction": "Fry garlic and chilli 1 minute, until the garlic is pale gold.",
-     "duration_min": 1
+     "step_group": "Pasta",
+     "instruction": "Scoop out a mugful of the pasta water. Drain the pasta. About 1 minute.",
+     "about_min": 1,
+     "how": "Dip the mug in before you tip the pan. The starchy water loosens the sauce later.",
+     "technique": "drain-safely"
     },
     {
-     "instruction": "Add the tomatoes. Cook 3 minutes, until they start to burst.",
-     "duration_min": 3
+     "step_group": "To serve",
+     "instruction": "Tip the spaghetti into the pan with the lemon and a splash of pasta water. Toss for 1 minute.",
+     "about_min": 1,
+     "look_for": "Glossy strands with the sauce clinging. Dry: another splash of water."
     },
     {
-     "instruction": "Add {{ing:prawns-cooked}} and {{ing:spinach}}. Stir 2 minutes, until hot.",
-     "duration_min": 2
-    },
-    {
-     "instruction": "Drain the pasta, keeping a mugful of water. Tip into the pan."
-    },
-    {
-     "instruction": "Add the zest and juice of {{ing:lemon}} and a splash of pasta water. Toss."
-    },
-    {
-     "instruction": "Scatter chopped {{ing:fresh-parsley}} to serve."
+     "step_group": "To serve",
+     "instruction": "Scatter the parsley. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [

@@ -512,12 +512,26 @@
    "dietary_tags": [
     "dairy_free"
    ],
-   "method_note": "The sauce thickens fast once the honey is in. Keep stirring and take it off as soon as it is glossy.",
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 22,
+   "equipment": [
+    "a sieve",
+    "a saucepan with a lid",
+    "a fine grater",
+    "a measuring jug and spoon",
+    "a sharp knife and chopping board",
+    "a large non-stick frying pan",
+    "a fish slice",
+    "a second saucepan for the broccoli"
+   ],
+   "method_note": "The sauce thickens fast once it is in the pan. Keep spooning and take it off as soon as it is glossy.",
    "ingredients": [
     {
      "ref": "salmon-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "soy-sauce",
@@ -537,12 +551,14 @@
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely grated"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "cornflour",
@@ -552,12 +568,14 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "broccoli-head",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "sesame-seeds",
@@ -567,7 +585,8 @@
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "vegetable-oil",
@@ -577,45 +596,88 @@
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
+     "step_group": "Get ready",
+     "instruction": "Put out the sieve, pans, grater, jug, board, knife and fish slice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in the sieve until the water runs clear. About 2 minutes.",
+     "about_min": 2,
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:garlic-clove}} and {{ing:ginger-fresh}} into the jug. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the ginger skin off with a teaspoon first."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Add {{ing:soy-sauce}}, {{ing:honey}}, {{ing:rice-vinegar}}, {{ing:cornflour}} and 3 tbsp water. Stir. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Smooth, with no white lumps of cornflour at the bottom."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into florets. Slice {{ing:spring-onion}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "cut-florets"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:salmon-fillet}} dry with kitchen paper. About 1 minute.",
+     "about_min": 1,
+     "note": "Dry skin crisps; wet skin sticks and steams."
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Cook the rice for the time on the packet, about 12 minutes, covered, on a low heat.",
      "duration_min": 12,
-     "while_waiting": true
+     "how": "Bring it to the boil in the water the packet gives, then turn to low and cover.",
+     "look_for": "Water gone, small holes on the surface, grains tender. Rest it covered off the heat.",
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Grate {{ing:garlic-clove}} and {{ing:ginger-fresh}} into a jug.",
-     "step_group": "Sauce"
-    },
-    {
-     "instruction": "Add {{ing:soy-sauce}}, {{ing:honey}}, {{ing:rice-vinegar}} and 3 tablespoons of water.",
-     "step_group": "Sauce"
-    },
-    {
-     "instruction": "Stir in {{ing:cornflour}} until smooth.",
-     "step_group": "Sauce"
-    },
-    {
-     "instruction": "Heat {{ing:vegetable-oil}} in a frying pan on a medium-high heat.",
-     "step_group": "Salmon"
-    },
-    {
-     "instruction": "Fry {{ing:salmon-fillet}} skin side down 4 minutes, until crisp.",
-     "duration_min": 4,
-     "step_group": "Salmon"
-    },
-    {
-     "instruction": "Turn. Pour in the sauce. Bubble 2 minutes, spooning it over, until glossy.",
-     "duration_min": 2,
-     "step_group": "Salmon"
-    },
-    {
-     "instruction": "Cut {{ing:broccoli-head}} into florets. Steam or boil 4 minutes.",
-     "duration_min": 4,
      "step_group": "Greens",
+     "instruction": "On a high heat, bring a pan of water to the boil, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Big rolling bubbles.",
+     "technique": "boil-water",
      "while_waiting": true
     },
     {
-     "instruction": "Serve salmon on the rice with the broccoli. Scatter {{ing:sesame-seeds}} and sliced {{ing:spring-onion}}.",
-     "step_group": "To serve"
+     "step_group": "Salmon",
+     "instruction": "On a medium-high heat, fry the salmon skin side down in {{ing:vegetable-oil}} for 4 minutes.",
+     "duration_min": 4,
+     "how": "Lay it away from you. Press each fillet flat for 10 seconds, then leave it alone.",
+     "look_for": "Skin crisp and lets go of the pan; the pink cooks pale two-thirds of the way up the side.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "Greens",
+     "instruction": "Boil the broccoli for 4 minutes, until tender.",
+     "duration_min": 4,
+     "look_for": "Bright green, a knife slides into the stalk. Dull olive green means too long.",
+     "technique": "boil-veg",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Salmon",
+     "instruction": "Turn the salmon. Pour in the sauce. Bubble for 2 minutes, spooning it over.",
+     "duration_min": 2,
+     "look_for": "Sauce thick and glossy; fish opaque and flaking in the middle. Sauce going dark and sticky: off the heat now.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the salmon on the rice with the broccoli, about 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter {{ing:sesame-seeds}} and the spring onion over. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [

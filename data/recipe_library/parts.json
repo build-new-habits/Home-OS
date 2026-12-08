@@ -24809,6 +24809,104 @@
    ]
   },
   {
+   "slug": "part-mw-mushroom-risotto-risotto",
+   "name": "Risotto (from Microwave mushroom risotto)",
+   "part": "Risotto",
+   "part_of": {
+    "slug": "mw-mushroom-risotto",
+    "name": "Microwave mushroom risotto"
+   },
+   "cuisine": "Microwave",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 2,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 6,
+   "cook_minutes": 14,
+   "method_note": "Part of Microwave mushroom risotto, on its own.",
+   "ingredients": [
+    {
+     "ref": "butter-unsalted",
+     "quantity": 20,
+     "unit": "g"
+    },
+    {
+     "ref": "onion-medium",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "finely chopped"
+    },
+    {
+     "ref": "mushroom-chestnut",
+     "quantity": 8,
+     "unit": "item",
+     "prep": "sliced"
+    },
+    {
+     "ref": "rice-arborio-dry",
+     "quantity": 150,
+     "unit": "g"
+    },
+    {
+     "ref": "stock-vegetable",
+     "quantity": 500,
+     "unit": "ml",
+     "prep": "hot, from the kettle"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:mushroom-chestnut}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Put the onion and {{ing:butter-unsalted}} in the bowl. Microwave on high for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Butter melted, onion starting to soften and smell sweet."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Stir in the mushrooms and {{ing:rice-arborio-dry}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Every grain shiny with butter."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Add half the hot stock. Cover loosely. Microwave on high for 6 minutes.",
+     "duration_min": 6,
+     "how": "Leave a gap at the edge of the plate for steam.",
+     "look_for": "Most of the stock soaked up, rice swelling."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Stir. Add the rest of the stock. Microwave uncovered on high for 6 minutes more.",
+     "duration_min": 6,
+     "look_for": "Rice tender with a slight bite, in a loose creamy sauce. Chalky middle: 1–2 minutes more."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a microwave (times are for 800 W)",
+    "a sharp knife and chopping board",
+    "a large microwave-safe bowl (about 2 litres)",
+    "a plate to cover",
+    "a measuring jug",
+    "a fine grater",
+    "a spoon"
+   ]
+  },
+  {
    "slug": "part-aut-wild-mushroom-risotto-risotto",
    "name": "Risotto (from Mushroom and thyme risotto)",
    "part": "Risotto",
@@ -29574,6 +29672,70 @@
    ]
   },
   {
+   "slug": "part-mw-mac-cheese-sauce",
+   "name": "Sauce (from Microwave macaroni cheese)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "mw-mac-cheese",
+    "name": "Microwave macaroni cheese"
+   },
+   "cuisine": "Microwave",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 2,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 3,
+   "cook_minutes": 1,
+   "method_note": "Part of Microwave macaroni cheese, on its own.",
+   "ingredients": [
+    {
+     "ref": "milk-whole",
+     "quantity": 100,
+     "unit": "ml"
+    },
+    {
+     "ref": "cheddar-cheese",
+     "quantity": 100,
+     "unit": "g",
+     "prep": "grated"
+    },
+    {
+     "ref": "mustard-dijon",
+     "quantity": 2.5,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. Measure {{ing:milk-whole}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "Stir in the milk, cheese and {{ing:mustard-dijon}}. Microwave on high for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Cheese starting to melt into the milk."
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "Stir for 1 minute until smooth and saucy.",
+     "about_min": 1,
+     "look_for": "A smooth sauce coating the pasta. Stringy lumps: 20 seconds more and stir again."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a microwave (times are for 800 W)",
+    "a large microwave-safe bowl (about 2 litres)",
+    "a grater",
+    "a spoon",
+    "a colander"
+   ]
+  },
+  {
    "slug": "part-hob-pasta-mushroom-stroganoff-pasta-sauce",
    "name": "Sauce (from Mushroom and paprika cream pasta)",
    "part": "Sauce",
@@ -31053,43 +31215,101 @@
    ]
   },
   {
-   "slug": "part-carbonara-sauce",
-   "name": "Sauce (from Spaghetti carbonara)",
+   "slug": "part-spaghetti-puttanesca-sauce",
+   "name": "Sauce (from Spaghetti puttanesca)",
    "part": "Sauce",
    "part_of": {
-    "slug": "carbonara",
-    "name": "Spaghetti carbonara"
+    "slug": "spaghetti-puttanesca",
+    "name": "Spaghetti puttanesca"
    },
    "cuisine": "Italian",
    "budget_tier": "budget",
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
-   "method_note": "Part of Spaghetti carbonara, on its own.",
+   "prep_minutes": 2,
+   "cook_minutes": 17,
+   "method_note": "Part of Spaghetti puttanesca, on its own.",
    "ingredients": [
     {
-     "ref": "egg-yolk",
-     "quantity": 4,
-     "unit": "item"
+     "ref": "chopped-tomatoes-tinned",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "opened"
     },
     {
-     "ref": "parmesan",
-     "quantity": 80,
-     "unit": "g"
+     "ref": "garlic-clove",
+     "quantity": 3,
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
-     "ref": "black-pepper-ground",
-     "quantity": 5,
+     "ref": "olives-pitted",
+     "quantity": 100,
+     "unit": "g",
+     "prep": "drained"
+    },
+    {
+     "ref": "capers",
+     "quantity": 30,
+     "unit": "g",
+     "prep": "drained"
+    },
+    {
+     "ref": "olive-oil",
+     "quantity": 30,
      "unit": "ml"
     }
    ],
    "steps": [
     {
-     "instruction": "Beat {{ing:egg-yolk}} in a bowl. Grate in {{ing:parmesan}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a grain of rice, so they melt into the oil.",
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:black-pepper-ground}} and mix to a paste."
+     "step_group": "The sauce",
+     "instruction": "On a low heat, warm the olive oil in the frying pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil runs thin across the pan. It should not smoke.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the garlic. Cook on low for 2 minutes, until it smells sweet.",
+     "duration_min": 2,
+     "how": "Keep it moving with the spoon.",
+     "look_for": "Pale and fragrant, barely coloured. Brown garlic tastes bitter: start again.",
+     "note": "Low heat. Browned garlic turns bitter."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the anchovies. Stir on low for 2 minutes, until they fall apart.",
+     "duration_min": 2,
+     "how": "Press them against the pan with the spoon.",
+     "look_for": "No whole fillets left, only flecks in the oil.",
+     "note": "They dissolve into the oil and give saltiness, not a fishy taste."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the tomatoes, olives and capers. Simmer on medium for 12 minutes.",
+     "duration_min": 12,
+     "how": "Small steady bubbles. Stir every few minutes so it does not catch on the bottom.",
+     "look_for": "Thick enough that a spoon dragged through leaves a clear line. Watery means it needs longer.",
+     "technique": "simmer"
     }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large pan for the pasta",
+    "a wide frying pan",
+    "a wooden spoon",
+    "a colander",
+    "a mug",
+    "tongs"
    ]
   },
   {
@@ -31352,71 +31572,6 @@
    ]
   },
   {
-   "slug": "part-teriyaki-salmon-rice-sauce",
-   "name": "Sauce (from Teriyaki salmon with rice and greens)",
-   "part": "Sauce",
-   "part_of": {
-    "slug": "teriyaki-salmon-rice",
-    "name": "Teriyaki salmon with rice and greens"
-   },
-   "cuisine": "Japanese",
-   "budget_tier": "everyday",
-   "default_slot": "dinner",
-   "default_serves": 4,
-   "dietary_tags": [
-    "dairy_free"
-   ],
-   "method_note": "Part of Teriyaki salmon with rice and greens, on its own.",
-   "ingredients": [
-    {
-     "ref": "soy-sauce",
-     "quantity": 60,
-     "unit": "ml"
-    },
-    {
-     "ref": "honey",
-     "quantity": 30,
-     "unit": "ml"
-    },
-    {
-     "ref": "rice-vinegar",
-     "quantity": 15,
-     "unit": "ml"
-    },
-    {
-     "ref": "garlic-clove",
-     "quantity": 1,
-     "unit": "item"
-    },
-    {
-     "ref": "ginger-fresh",
-     "quantity": 10,
-     "unit": "g"
-    },
-    {
-     "ref": "cornflour",
-     "quantity": 3,
-     "unit": "g"
-    },
-    {
-     "ref": "rice-basmati-dry",
-     "quantity": 300,
-     "unit": "g"
-    }
-   ],
-   "steps": [
-    {
-     "instruction": "Grate {{ing:garlic-clove}} and {{ing:ginger-fresh}} into a jug."
-    },
-    {
-     "instruction": "Add {{ing:soy-sauce}}, {{ing:honey}}, {{ing:rice-vinegar}} and 3 tablespoons of water."
-    },
-    {
-     "instruction": "Stir in {{ing:cornflour}} until smooth."
-    }
-   ]
-  },
-  {
    "slug": "part-tomato-basil-pasta-sauce",
    "name": "Sauce (from Tomato and basil pasta)",
    "part": "Sauce",
@@ -31433,18 +31588,21 @@
     "vegan",
     "dairy_free"
    ],
+   "prep_minutes": 2,
    "cook_minutes": 17,
    "method_note": "Part of Tomato and basil pasta, on its own.",
    "ingredients": [
     {
      "ref": "chopped-tomatoes-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "opened"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "olive-oil",
@@ -31464,24 +31622,38 @@
    ],
    "steps": [
     {
-     "instruction": "Put a frying pan on a low heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} finely. Add to the oil."
+     "step_group": "The sauce",
+     "instruction": "On a low heat, cook the garlic in {{ing:olive-oil}} for 2 minutes.",
+     "duration_min": 2,
+     "how": "Start the sauce while the water heats. Keep the garlic moving.",
+     "look_for": "Smells sweet and is barely coloured. Do not let it brown.",
+     "note": "Browned garlic turns bitter.",
+     "while_waiting": true
     },
     {
-     "instruction": "Cook 2 minutes, until it smells sweet.",
-     "note": "Do not let it brown.",
-     "duration_min": 2
-    },
-    {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, {{ing:salt}} and {{ing:sugar-caster}}.",
-     "note": "The sugar takes the sharp edge off tinned tomatoes."
-    },
-    {
-     "instruction": "Cook 15 minutes on a medium heat, until thick.",
-     "duration_min": 15
+     "step_group": "The sauce",
+     "instruction": "Add the tomatoes, {{ing:salt}} and {{ing:sugar-caster}}. Simmer on medium for 15 minutes.",
+     "duration_min": 15,
+     "how": "Small bubbles, not a rolling boil. Stir every few minutes.",
+     "look_for": "Thick and deep red, no watery edge round the pan. Catching on the bottom: turn it down.",
+     "note": "The sugar takes the sharp edge off tinned tomatoes.",
+     "technique": "simmer"
     }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large pan for the pasta",
+    "a frying pan",
+    "a wooden spoon",
+    "a colander",
+    "a mug"
    ]
   },
   {
@@ -31752,6 +31924,7 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "prep_minutes": 8,
    "cook_minutes": 7,
    "method_note": "Part of Tuna pasta bake, on its own.",
    "ingredients": [
@@ -31768,30 +31941,67 @@
     {
      "ref": "milk-whole",
      "quantity": 600,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured into a jug"
     },
     {
      "ref": "cheddar-cheese",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated, split into two halves"
     }
    ],
    "steps": [
     {
-     "instruction": "Melt {{ing:butter-block}} in a pan on a medium heat.",
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. Split it into two piles. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium heat, melt the butter in the saucepan, about 1 minute.",
+     "about_min": 1,
+     "how": "Start the sauce once the pasta is in.",
+     "look_for": "Melted and foaming, not brown.",
      "while_waiting": true
     },
     {
-     "instruction": "Stir in {{ing:flour-plain}}. Cook 2 minutes.",
-     "duration_min": 2
+     "step_group": "The sauce",
+     "instruction": "Stir in the flour. Cook for 2 minutes, stirring.",
+     "duration_min": 2,
+     "look_for": "A smooth paste that smells like biscuits. Brown means too hot.",
+     "technique": "roux"
     },
     {
-     "instruction": "Add {{ing:milk-whole}} a splash at a time, whisking."
+     "step_group": "The sauce",
+     "instruction": "Whisk in the milk a splash at a time, about 3 minutes.",
+     "about_min": 3,
+     "how": "Whisk each splash in until smooth before adding the next. Lumps now are easier to fix than later.",
+     "look_for": "Smooth, with no lumps."
     },
     {
-     "instruction": "Cook 5 minutes, until thick. Grate in half the {{ing:cheddar-cheese}}.",
-     "duration_min": 5
+     "step_group": "The sauce",
+     "instruction": "Simmer on medium for 5 minutes, stirring, until thick.",
+     "duration_min": 5,
+     "look_for": "Coats the back of a spoon. Run a finger through it and the line stays.",
+     "note": "Lumpy? Whisk hard off the heat for a minute."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Off the heat, stir in half the cheese until melted, about 1 minute.",
+     "about_min": 1
     }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large pan for the pasta",
+    "a colander",
+    "a grater",
+    "a tin opener and sieve",
+    "a medium saucepan",
+    "a whisk",
+    "a measuring jug",
+    "an ovenproof dish (about 20 x 30 cm)"
    ]
   },
   {
