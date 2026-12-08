@@ -17,27 +17,43 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 42,
+   "equipment": [
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a tin opener",
+    "a measuring jug",
+    "a large saucepan with a lid",
+    "a wooden spoon"
+   ],
    "method_note": "Thick, not soupy. Add water at the end if you want it looser.",
    "ingredients": [
     {
      "ref": "lentils-red-dry",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "cumin-ground",
@@ -67,45 +83,75 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}} finely.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Put out the sieve, board, knife, grater, tin opener, jug, pan and spoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Grate {{ing:ginger-fresh}} and chop {{ing:garlic-clove}}.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a pan on a medium heat with {{ing:vegetable-oil}}.",
-     "step_group": "Dhal"
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. Peel and grate {{ing:ginger-fresh}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Cook the onion 8 minutes, until golden.",
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:lentils-red-dry}} until the water runs clear. About 1 minute.",
+     "about_min": 1,
+     "technique": "cook-lentils"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Measure {{ing:stock-vegetable}}, {{ing:cumin-ground}} and {{ing:turmeric-ground}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Dhal",
+     "instruction": "On a medium heat, cook the onion in {{ing:vegetable-oil}} for 8 minutes, until golden.",
      "duration_min": 8,
-     "step_group": "Dhal"
+     "how": "Stir every minute or two.",
+     "look_for": "Soft and golden brown at the edges. Dark brown bits mean turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add the garlic and ginger. Cook 1 minute.",
+     "step_group": "Dhal",
+     "instruction": "Add the garlic and ginger. Stir on medium for 1 minute.",
      "duration_min": 1,
-     "step_group": "Dhal"
+     "look_for": "A sweet, warm smell. Do not let the garlic brown."
     },
     {
-     "instruction": "Add {{ing:cumin-ground}} and {{ing:turmeric-ground}}. Stir 30 seconds.",
-     "note": "Spices in hot oil bloom. Do not let them burn.",
+     "step_group": "Dhal",
+     "instruction": "Add the cumin and turmeric. Stir for 30 seconds.",
      "duration_min": 1,
-     "step_group": "Dhal"
+     "how": "Keep stirring so the spice fries in the oil without catching.",
+     "look_for": "Smells toasty, the onion turns yellow. Burnt-smelling spice means start the spice again.",
+     "note": "Spices in hot oil bloom. Do not let them burn."
     },
     {
-     "instruction": "Add {{ing:lentils-red-dry}}, {{ing:chopped-tomatoes-tinned}} and {{ing:stock-vegetable}}.",
-     "step_group": "Dhal"
+     "step_group": "Dhal",
+     "instruction": "Add the lentils, tomatoes and stock. Bring to the boil on high, about 5 minutes.",
+     "duration_min": 5,
+     "how": "Stir and scrape the bottom.",
+     "look_for": "Bubbling all over. Turn it down at once; lentils froth up."
     },
     {
-     "instruction": "Simmer 25 minutes, stirring now and then.",
+     "step_group": "Dhal",
+     "instruction": "On a low heat, lid ajar, simmer for 25 minutes, stirring often.",
      "duration_min": 25,
-     "step_group": "Dhal"
+     "how": "Stir every 5 minutes; red lentils catch on the bottom.",
+     "look_for": "Lentils collapsed into a thick sauce that holds a trail from the spoon. Too thick means add a splash of water.",
+     "technique": "cook-lentils"
     },
     {
-     "instruction": "The lentils should collapse into a thick sauce.",
-     "step_group": "Dhal"
+     "step_group": "To serve",
+     "instruction": "Taste and season with salt. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Earthy and warm. Flat-tasting dhal nearly always needs more salt.",
+     "technique": "season-taste"
     }
    ]
   },
@@ -462,27 +508,44 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 28,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a fine grater",
+    "a colander",
+    "a large, deep frying pan",
+    "a slotted spoon",
+    "a plate",
+    "a wooden spoon"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "halloumi",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm cubes and patted dry"
     },
     {
      "ref": "spinach",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garam-masala",
@@ -502,51 +565,86 @@
     {
      "ref": "ginger-fresh",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:halloumi}} into cubes.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, kitchen paper, grater, colander, pan, slotted spoon, plate and spoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fry the halloumi in {{ing:vegetable-oil}} 5 minutes, until golden.",
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:halloumi}} into 2 cm cubes. Pat dry. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Dry surfaces brown well; wet ones spit."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}} and {{ing:garlic-clove}}. Peel and grate {{ing:ginger-fresh}}. About 5 minutes.",
+     "about_min": 5,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Wash {{ing:spinach}} in the colander. Measure {{ing:garam-masala}} and {{ing:double-cream}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Halloumi",
+     "instruction": "On a medium-high heat, fry the halloumi in {{ing:vegetable-oil}} for 5 minutes, turning.",
      "duration_min": 5,
-     "step_group": "Prep"
+     "how": "One layer, space between the cubes. Turn with the slotted spoon every minute or so.",
+     "look_for": "Golden on most sides and squeaky-soft. Spitting hard means turn it down a little."
     },
     {
-     "instruction": "Lift it out and set aside.",
-     "step_group": "Prep"
+     "step_group": "Halloumi",
+     "instruction": "Lift the halloumi onto the plate. Leave the oil in the pan. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Cook in the same pan 8 minutes.",
+     "step_group": "Curry",
+     "instruction": "Turn to medium. Cook the onion in the same pan for 8 minutes.",
      "duration_min": 8,
-     "step_group": "Curry"
+     "how": "Stir every minute or two.",
+     "look_for": "Soft and golden.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and grate {{ing:ginger-fresh}}. Add them.",
+     "step_group": "Curry",
+     "instruction": "Add the garlic and ginger. Stir on medium for 1 minute.",
      "duration_min": 1,
-     "step_group": "Curry"
+     "look_for": "A warm, sweet smell. Brown garlic tastes bitter."
     },
     {
-     "instruction": "Add {{ing:garam-masala}}. Stir 30 seconds.",
+     "step_group": "Curry",
+     "instruction": "Add the garam masala. Stir for 30 seconds.",
      "duration_min": 1,
-     "step_group": "Curry"
+     "look_for": "Toasty, rich smell. Do not let it catch."
     },
     {
-     "instruction": "Add {{ing:spinach}} a handful at a time until it wilts.",
+     "step_group": "Curry",
+     "instruction": "Add the spinach a handful at a time. Cook on medium for 4 minutes, until wilted.",
      "duration_min": 4,
-     "step_group": "Curry"
+     "how": "Let each handful collapse before adding the next.",
+     "look_for": "All dark green and soft.",
+     "technique": "wilt-greens"
     },
     {
-     "instruction": "Stir in {{ing:double-cream}}. Simmer 3 minutes.",
+     "step_group": "Curry",
+     "instruction": "Stir in the cream. Simmer on low for 3 minutes.",
      "duration_min": 3,
-     "step_group": "Curry"
+     "look_for": "A thick, pale green sauce that coats the spoon. Season with salt.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Put the halloumi back in.",
-     "step_group": "Finish"
+     "step_group": "To finish",
+     "instruction": "Return the halloumi. Warm through on low for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Halloumi hot right through. Taste; halloumi is salty, so add salt last.",
+     "technique": "season-taste"
     }
    ],
    "swaps": [
@@ -1098,37 +1196,54 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 18,
+   "cook_minutes": 32,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a garlic crusher (optional)",
+    "a large frying pan or sauté pan with a lid",
+    "a wooden spoon"
+   ],
    "method_note": "A dry curry. Good on its own with flatbread, or beside a dhal.",
    "ingredients": [
     {
      "ref": "potato-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and diced (2 cm)"
     },
     {
      "ref": "cauliflower-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "cumin-ground",
@@ -1158,36 +1273,82 @@
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:potato-medium}} into small cubes. Cut {{ing:cauliflower-head}} into small florets."
+     "step_group": "Get ready",
+     "instruction": "Put out the peeler, board, knife, grater, crusher, pan and spoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:tomato-medium}}. Crush {{ing:garlic-clove}}. Grate {{ing:ginger-fresh}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Cut into 2 cm cubes. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Small, even cubes, so they cook in the time.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a large lidded pan. Fry the onion 6 minutes.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cauliflower-head}} into small florets. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Florets about the size of the potato cubes.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Add garlic, ginger, {{ing:cumin-ground}}, {{ing:turmeric-ground}} and {{ing:chilli-powder}}. Stir 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}} and {{ing:tomato-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add potato and cauliflower. Stir to coat."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Grate {{ing:ginger-fresh}}. Chop {{ing:fresh-coriander}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add the tomatoes and 4 tablespoons of water. Cover."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:cumin-ground}}, {{ing:turmeric-ground}}, {{ing:chilli-powder}} and {{ing:garam-masala}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook on a low heat 20 minutes, stirring now and then, until tender.",
-     "duration_min": 20
+     "step_group": "Cook",
+     "instruction": "On a medium heat, cook the onion in {{ing:vegetable-oil}} for 6 minutes.",
+     "duration_min": 6,
+     "how": "Stir every minute or two.",
+     "look_for": "Soft and starting to turn golden.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Stir in {{ing:garam-masala}}. Scatter {{ing:fresh-coriander}} to serve."
+     "step_group": "Cook",
+     "instruction": "Add the garlic, ginger, cumin, turmeric and chilli powder. Stir for 1 minute.",
+     "duration_min": 1,
+     "how": "Keep it moving so the spices fry without sticking.",
+     "look_for": "A rich, toasty smell; everything turns yellow. Catching black means turn it down."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add the potato and cauliflower. Stir on medium for 2 minutes to coat.",
+     "duration_min": 2,
+     "look_for": "Every piece stained yellow with spice."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add the tomatoes and 4 tablespoons of water. Cover. Cook on low for 20 minutes.",
+     "duration_min": 20,
+     "how": "Stir every 5 minutes, scraping the bottom. Add another spoonful of water if it sticks.",
+     "look_for": "A knife slides into the potato with no resistance; cauliflower tender but holding its shape.",
+     "note": "A dry curry: there should be very little sauce.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir in the garam masala. Scatter the coriander over. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Taste and add salt; it needs a good pinch.",
+     "technique": "season-taste"
     }
    ],
    "swaps": [
