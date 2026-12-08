@@ -723,27 +723,42 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "a large salad bowl",
+    "a jam jar with a lid (for the dressing)",
+    "a lemon squeezer",
+    "salad servers"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "crab-white-meat",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "picked over for shell"
     },
     {
      "ref": "fennel-bulb",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed and very thinly sliced"
     },
     {
      "ref": "apple-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored, cut into matchsticks"
     },
     {
      "ref": "watercress",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thick stalks removed"
     },
     {
      "ref": "olive-oil",
@@ -753,21 +768,61 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:crab-white-meat}}, {{ing:fennel-bulb}} and {{ing:apple-medium}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Pour half into a large bowl. About 1 minute.",
+     "about_min": 1,
+     "note": "Half goes on the fennel and apple to stop them browning; half goes in the dressing."
     },
     {
-     "instruction": "Add {{ing:watercress}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:fennel-bulb}}. Slice it as thinly as you can. Toss in the lemon juice. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off the stalks and any brown outer layer. Halve it top to bottom, cut out the hard core, then slice across, flat side down.",
+     "look_for": "Slices thin enough to bend, almost see-through. Thick slices are crunchy and hard to eat."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with the juice of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Core {{ing:apple-medium}}. Cut into thin matchsticks. Toss with the fennel. About 3 minutes.",
+     "about_min": 3,
+     "how": "Leave the skin on for colour. Cut thin slices, stack a few, then cut them into thin sticks.",
+     "look_for": "Sticks about the size of a matchstick, coated in lemon so they stay pale."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:crab-white-meat}} into a small bowl. Feel through it for bits of shell. About 3 minutes.",
+     "about_min": 3,
+     "how": "Spread it out with your fingertips and pick out anything hard or sharp. Keep the crab cold until you serve.",
+     "look_for": "Soft, flaky white meat with no crunchy bits."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pick off the thick stalks from {{ing:watercress}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Shake {{ing:olive-oil}}, the rest of the lemon juice and a pinch of salt in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy and blended; it separates again if left, so shake right before pouring.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Add the watercress to the fennel and apple. Toss with most of the dressing. About 1 minute.",
+     "about_min": 1,
+     "how": "Toss gently with your hands or servers so the watercress does not bruise."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the crab on top. Drizzle with the last of the dressing. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "note": "Crab goes on last so it stays in soft flakes. Eat within an hour of putting it together."
     }
    ]
   },
@@ -782,22 +837,36 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "a large salad bowl",
+    "a jam jar with a lid (for the dressing)",
+    "a lemon squeezer",
+    "salad servers"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "smoked-salmon",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "torn into strips"
     },
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "seeded and thinly sliced"
     },
     {
      "ref": "fresh-dill",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "fronds chopped"
     },
     {
      "ref": "watercress",
@@ -807,7 +876,8 @@
     {
      "ref": "capers",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained"
     },
     {
      "ref": "olive-oil",
@@ -817,21 +887,58 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:smoked-salmon}}, {{ing:cucumber}} and {{ing:fresh-dill}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cucumber}} lengthways. Scrape out the seeds. Slice thinly. About 3 minutes.",
+     "about_min": 3,
+     "how": "Run a teaspoon down the middle of each half to lift out the watery seeds, then slice across into half-moons.",
+     "look_for": "Thin half-moons, about 3 mm. Taking the seeds out stops the salad going watery."
     },
     {
-     "instruction": "Add {{ing:watercress}} and {{ing:capers}}."
+     "step_group": "Get ready",
+     "instruction": "Pick the soft fronds from {{ing:fresh-dill}}. Chop them roughly. About 2 minutes.",
+     "about_min": 2,
+     "note": "Leave the thick stalks out; they are tough."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with the juice of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:smoked-salmon}} into strips. Keep it in the fridge. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Strips about 2 cm wide, a good forkful."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:capers}}. Juice {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Shake {{ing:olive-oil}}, the lemon juice, half the dill and a pinch of pepper in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy and blended; it separates again if left, so shake right before pouring.",
+     "note": "Smoked salmon and capers are salty already, so no salt here.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Put {{ing:watercress}} and the cucumber in the bowl. Toss with half the dressing. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lay the salmon over the top. Scatter with the capers and the rest of the dill. About 2 minutes.",
+     "about_min": 2,
+     "how": "Drape the strips loosely so they sit in folds rather than flat."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Drizzle over the last of the dressing. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -846,27 +953,43 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a plate for the beetroot",
+    "a large salad bowl",
+    "a jam jar with a lid (for the dressing)",
+    "salad servers",
+    "kitchen paper"
+   ],
+   "method_note": "Uses ready-cooked beetroot from a vacuum pack (not the kind in vinegar). Raw beetroot works too: peel it and grate it coarsely instead of cutting wedges.",
    "course": "main",
    "ingredients": [
     {
      "ref": "smoked-mackerel",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skinned and flaked"
     },
     {
      "ref": "beetroot",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "ready-cooked, cut into wedges"
     },
     {
      "ref": "apple-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and thinly sliced"
     },
     {
      "ref": "watercress",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thick stalks removed"
     },
     {
      "ref": "horseradish-sauce",
@@ -891,16 +1014,50 @@
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:smoked-mackerel}}, {{ing:beetroot}} and {{ing:apple-medium}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:beetroot}} into wedges on a plate. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut each beetroot in half, then each half into 3 or 4 wedges. A plate keeps the juice off your board.",
+     "look_for": "Wedges about 2 cm thick.",
+     "note": "Beetroot stains. Wipe the board and your hands with kitchen paper straight away."
     },
     {
-     "instruction": "Add {{ing:watercress}} and {{ing:horseradish-sauce}}."
+     "step_group": "Get ready",
+     "instruction": "Pull the skin off {{ing:smoked-mackerel}}. Flake the flesh into large pieces. About 3 minutes.",
+     "about_min": 3,
+     "how": "Peel the skin back from one end. Break the fish along its natural lines and feel for any small bones.",
+     "look_for": "Chunky flakes about 3 cm, not shreds."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}}, {{ing:white-wine-vinegar}} and {{ing:mustard-dijon}}."
+     "step_group": "Get ready",
+     "instruction": "Core {{ing:apple-medium}}. Slice thinly. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Thin slices with the skin on, about 3 mm.",
+     "note": "Slice it last so it has no time to go brown."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Pick the thick stalks off {{ing:watercress}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Shake {{ing:olive-oil}}, {{ing:white-wine-vinegar}}, {{ing:mustard-dijon}} and a pinch of salt in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy and blended; it separates again if left, so shake right before pouring.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Toss the watercress and apple with most of the dressing in the bowl. About 1 minute.",
+     "about_min": 1,
+     "note": "The apple goes straight into the dressing so the vinegar keeps it pale."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tuck in the beetroot and mackerel. Add small blobs of {{ing:horseradish-sauce}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Add the beetroot last and do not toss again, or everything turns pink. Drizzle over the rest of the dressing."
     }
    ]
   },
@@ -914,22 +1071,37 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a vegetable peeler",
+    "a small bowl and a fork",
+    "a large salad bowl",
+    "a lemon squeezer",
+    "salad servers"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-breast-roast",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sliced"
     },
     {
      "ref": "cos-lettuce",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed and torn"
     },
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "half grated, half shaved"
     },
     {
      "ref": "mayonnaise",
@@ -939,23 +1111,58 @@
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely grated"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:chicken-breast-roast}}, {{ing:cos-lettuce}} and {{ing:parmesan}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Wash {{ing:cos-lettuce}}, dry it well and tear into large pieces. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pat the leaves dry with a clean tea towel or spin them. Wet leaves water down the dressing.",
+     "look_for": "Bite-sized pieces, crisp and dry."
     },
     {
-     "instruction": "Add {{ing:mayonnaise}}, {{ing:garlic-clove}} and {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:chicken-breast-roast}} across into strips. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Strips about 1 cm thick.",
+     "note": "Use cooked chicken straight from the fridge and inside its use-by date. Keep the finished salad cold and eat it the same day."
     },
     {
-     "instruction": "Stir everything together gently."
+     "step_group": "Get ready",
+     "instruction": "Finely grate half of {{ing:parmesan}}. Shave the rest into thin curls with the peeler. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:garlic-clove}}. Juice {{ing:lemon}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Mix {{ing:mayonnaise}}, the garlic, the grated parmesan and half the lemon juice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use a fork in the small bowl. Add the rest of the lemon a little at a time, tasting as you go. Add a splash of water if it is very thick.",
+     "look_for": "Thick enough to coat a leaf but pourable, like double cream. Sharp, garlicky and savoury."
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Toss the lettuce with the dressing in the bowl. About 1 minute.",
+     "about_min": 1,
+     "how": "Use your hands or servers and lift from the bottom so every leaf gets a coating."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lay the chicken on top. Scatter over the parmesan curls and some black pepper. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -969,12 +1176,22 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a serving plate or bowl",
+    "a spoon"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-breast-roast",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into bite-sized pieces"
     },
     {
      "ref": "mayonnaise",
@@ -999,23 +1216,53 @@
     {
      "ref": "mango",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and diced (1 cm)"
     },
     {
      "ref": "cos-lettuce",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed and torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:chicken-breast-roast}}, {{ing:mayonnaise}} and {{ing:natural-yoghurt}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-breast-roast}} into bite-sized pieces. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about 2 cm, a comfortable forkful.",
+     "note": "Use cooked chicken straight from the fridge and inside its use-by date. Keep the finished salad cold and eat it the same day."
     },
     {
-     "instruction": "Add {{ing:curry-powder}}, {{ing:sultanas}}, {{ing:mango}} and {{ing:cos-lettuce}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:mango}}. Cut the flesh off the stone and dice. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut down either side of the flat stone, then trim round it. Peel each piece with the knife.",
+     "look_for": "Cubes about 1 cm."
     },
     {
-     "instruction": "Stir everything together gently."
+     "step_group": "Get ready",
+     "instruction": "Wash {{ing:cos-lettuce}}, dry it and tear into pieces. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Stir {{ing:mayonnaise}}, {{ing:natural-yoghurt}} and {{ing:curry-powder}} together in the mixing bowl. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Smooth and evenly golden with no dry streaks of powder. Taste: add a pinch of salt if it needs it."
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Stir in the chicken, {{ing:sultanas}} and half the mango. About 1 minute.",
+     "about_min": 1,
+     "how": "Fold gently so the chicken is coated but not broken up.",
+     "note": "If you have time, leave it in the fridge for 10 minutes. The curry flavour softens and the sultanas plump up."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spread the lettuce on the plate. Spoon the chicken on top. Scatter with the last mango. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -1030,27 +1277,43 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "a kettle",
+    "a heatproof bowl",
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a large salad bowl",
+    "a jam jar with a lid (for the dressing)",
+    "salad servers"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "ham-slice",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn into strips"
     },
     {
      "ref": "peas-frozen",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soaked in hot water, then cooled"
     },
     {
      "ref": "watercress",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thick stalks removed"
     },
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "olive-oil",
@@ -1070,19 +1333,53 @@
    ],
    "steps": [
     {
-     "instruction": "Defrost {{ing:peas-frozen}} in a sieve under cold running water."
+     "step_group": "Get ready",
+     "instruction": "Pour kettle-hot water over {{ing:peas-frozen}} in a bowl. Leave for 2 minutes.",
+     "duration_min": 2,
+     "how": "Fill and switch on the kettle first. Use enough water to cover the peas by a couple of centimetres.",
+     "look_for": "Bright green and tender when you squash one. Wrinkly, dull peas have been left too long.",
+     "note": "Most frozen peas say on the bag to cook them before eating. The hot soak does that without a hob."
     },
     {
-     "instruction": "Slice, chop or tear {{ing:ham-slice}}, {{ing:peas-frozen}} and {{ing:watercress}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Drain the peas in the sieve. Run the cold tap over them until cold. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Cold right through, so they do not wilt the leaves."
     },
     {
-     "instruction": "Add {{ing:spring-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Trim the root and any tired green tops. Slice across, white and green together."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}}, {{ing:white-wine-vinegar}} and {{ing:mustard-dijon}}."
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:ham-slice}} into strips. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Ribbons about 2 cm wide."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Pick the thick stalks off {{ing:watercress}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Shake {{ing:olive-oil}}, {{ing:white-wine-vinegar}}, {{ing:mustard-dijon}} and a pinch of salt in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy and blended; it separates again if left, so shake right before pouring.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Toss the watercress, peas and spring onion with the dressing in the bowl. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Drape the ham over the top. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Lay the ribbons in loose folds rather than flat, so each serving gets some."
     }
    ]
   },
@@ -1097,22 +1394,36 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a plate for the beetroot",
+    "a serving platter",
+    "a jam jar with a lid (for the dressing)",
+    "kitchen paper"
+   ],
+   "method_note": "Uses ready-cooked beetroot from a vacuum pack (not the kind in vinegar).",
    "course": "starter",
    "ingredients": [
     {
      "ref": "beetroot",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "ready-cooked, cut into wedges"
     },
     {
      "ref": "goats-cheese",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "walnuts",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly broken"
     },
     {
      "ref": "rocket",
@@ -1132,16 +1443,47 @@
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:beetroot}}, {{ing:goats-cheese}} and {{ing:walnuts}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:beetroot}} into wedges on a plate. About 3 minutes.",
+     "about_min": 3,
+     "how": "Halve each beetroot, then cut each half into 3 wedges. A plate keeps the juice off your board.",
+     "look_for": "Wedges about 2 cm thick.",
+     "note": "Beetroot stains. Wipe up with kitchen paper as you go."
     },
     {
-     "instruction": "Add {{ing:rocket}}."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:goats-cheese}} into large pieces. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Rough chunks about the size of a grape. Fridge-cold cheese crumbles more neatly."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with {{ing:balsamic-vinegar}}."
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:walnuts}} roughly with your fingers. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Pieces about half the size of a walnut half."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Put together",
+     "instruction": "Shake {{ing:olive-oil}}, {{ing:balsamic-vinegar}} and a pinch of salt in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy and blended; it separates again if left, so shake right before pouring.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Spread {{ing:rocket}} over the platter. Toss with half the dressing. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tuck in the beetroot. Scatter over the goats cheese and walnuts. About 2 minutes.",
+     "about_min": 2,
+     "how": "Place the beetroot rather than tossing it, or the cheese and leaves turn pink."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Drizzle over the rest of the dressing. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1156,12 +1498,22 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a vegetable peeler",
+    "a serving platter",
+    "a jam jar with a lid (for the dressing)"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "pear",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and thinly sliced"
     },
     {
      "ref": "rocket",
@@ -1171,12 +1523,14 @@
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "shaved"
     },
     {
      "ref": "walnuts",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly broken"
     },
     {
      "ref": "olive-oil",
@@ -1191,16 +1545,41 @@
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:pear}}, {{ing:rocket}} and {{ing:parmesan}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Shave {{ing:parmesan}} into thin curls with the peeler. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Thin, wide curls, almost see-through at the edges."
     },
     {
-     "instruction": "Add {{ing:walnuts}}."
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:walnuts}} roughly with your fingers. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with {{ing:balsamic-vinegar}}."
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:olive-oil}}, {{ing:balsamic-vinegar}} and a pinch of salt in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy and blended; it separates again if left, so shake right before pouring.",
+     "technique": "make-dressing"
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Quarter and core {{ing:pear}}. Slice thinly. About 3 minutes.",
+     "about_min": 3,
+     "how": "Leave the skin on. Cut out the core with a small V-shaped cut, then slice each quarter lengthways.",
+     "look_for": "Slices about 5 mm thick. A ripe pear gives a little at the stalk end.",
+     "note": "Slice the pear last so it stays pale."
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Toss {{ing:rocket}} and the pear with half the dressing on the platter. About 1 minute.",
+     "about_min": 1,
+     "how": "Toss with your hands so the pear slices do not break."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the parmesan and walnuts on top. Drizzle with the rest of the dressing. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -1221,27 +1600,41 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 0,
+   "equipment": [
+    "a large sharp knife and chopping board",
+    "a large salad bowl",
+    "a jam jar with a lid (for the dressing)",
+    "a lemon squeezer",
+    "salad servers"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "watermelon",
      "quantity": 600,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rind removed, cut into chunks (3 cm)"
     },
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved, cut into chunks"
     },
     {
      "ref": "feta",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into chunks"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked and torn"
     },
     {
      "ref": "olive-oil",
@@ -1251,21 +1644,53 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:watermelon}}, {{ing:cucumber}} and {{ing:feta}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Cut the rind off {{ing:watermelon}}. Cut the flesh into chunks. About 5 minutes.",
+     "about_min": 5,
+     "how": "Slice off the green skin and the pale layer under it. Cut into thick slices, then into cubes. Flick out any black seeds you can see.",
+     "look_for": "Chunks about 3 cm."
     },
     {
-     "instruction": "Add {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cucumber}} lengthways. Cut into chunks. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces a little smaller than the melon, about 2 cm."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with the juice of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. Tear the large ones. About 2 minutes.",
+     "about_min": 2,
+     "note": "Tear rather than chop; chopped mint turns black at the edges."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Shake {{ing:olive-oil}}, the lemon juice and some black pepper in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy and blended; it separates again if left, so shake right before pouring.",
+     "note": "No salt: the feta brings plenty.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Put the melon and cucumber in the bowl. Pour over the dressing. Toss gently. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Break {{ing:feta}} into chunks on top. Scatter over the mint. Serve cold. About 2 minutes.",
+     "about_min": 2,
+     "note": "Put it together right before eating. Watermelon lets out juice if it sits."
     }
    ]
   },
@@ -1282,27 +1707,40 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "a serving platter",
+    "a jam jar with a lid (for the dressing)"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "orange",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and sliced into rounds"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "very thinly sliced"
     },
     {
      "ref": "olives-pitted",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "olive-oil",
@@ -1317,16 +1755,41 @@
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:orange}}, {{ing:red-onion}} and {{ing:olives-pitted}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:red-onion}} very thinly. Soak in a bowl of cold water. About 3 minutes.",
+     "about_min": 3,
+     "how": "Halve it through the root, peel, then slice into thin half-moons. Leave it in the water while you do the oranges.",
+     "note": "The soak takes the harsh bite out of raw onion."
     },
     {
-     "instruction": "Add {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Cut the peel and pith off {{ing:orange}}. Slice into rounds. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut a slice off top and bottom so it stands up. Cut down the sides following the curve, taking all the white pith. Then slice across.",
+     "look_for": "Rounds about 5 mm thick with no white left on the edge. Keep any juice from the board."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with {{ing:balsamic-vinegar}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:olives-pitted}}. Pick the leaves from {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Put together",
+     "instruction": "Shake {{ing:olive-oil}}, {{ing:balsamic-vinegar}}, any orange juice and a pinch of salt in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy and blended; it separates again if left, so shake right before pouring.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Lay the orange slices on the platter, overlapping. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Drain the onion. Scatter it over with the olives and parsley. Drizzle with the dressing. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake the onion dry in your hand or pat it on kitchen paper first, so it does not water down the dressing."
     }
    ]
   },
@@ -1343,17 +1806,31 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 0,
+   "equipment": [
+    "a vegetable peeler",
+    "a box grater",
+    "a sharp knife and chopping board",
+    "a large salad bowl",
+    "a jam jar with a lid (for the dressing)",
+    "a lemon squeezer",
+    "salad servers"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "carrot-large",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and coarsely grated"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into segments"
     },
     {
      "ref": "cumin-ground",
@@ -1363,7 +1840,8 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "raisins",
@@ -1378,21 +1856,48 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:carrot-large}}, {{ing:orange}} and {{ing:cumin-ground}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-large}}. Grate coarsely into the bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Use the big holes of the box grater. Hold the carrot at an angle for longer strands.",
+     "look_for": "Long, fluffy strands. Stop when the end gets short, to keep your fingers clear."
     },
     {
-     "instruction": "Add {{ing:fresh-coriander}} and {{ing:raisins}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:orange}} with a knife. Cut out the segments. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off top and bottom, then cut the peel and pith away down the sides. Slice in beside each thin skin to free each segment. Squeeze the leftover core over the carrot.",
+     "look_for": "Clean segments with no white pith or skin."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with the juice of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}, stalks and all. Juice {{ing:lemon}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Coriander stalks are tender and full of flavour; only throw away the very ends."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Put together",
+     "instruction": "Shake {{ing:olive-oil}}, the lemon juice, {{ing:cumin-ground}} and a pinch of salt in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy and evenly speckled with cumin. Shake again right before pouring.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Pour the dressing over the carrot. Add {{ing:raisins}} and most of the coriander. Toss. About 1 minute.",
+     "about_min": 1,
+     "note": "This keeps well in the fridge for a day. The carrot softens a little and the raisins plump up."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top with the orange segments and the last of the coriander. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1408,17 +1913,31 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "wait_minutes": 10,
+   "equipment": [
+    "a rolling pin",
+    "a sharp knife and chopping board",
+    "a sieve over a bowl",
+    "a fine grater",
+    "a jam jar with a lid (for the dressing)",
+    "a serving bowl"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "cucumber",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "smashed and cut into chunks"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely grated"
     },
     {
      "ref": "chilli-flakes",
@@ -1448,16 +1967,43 @@
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:cucumber}}, {{ing:garlic-clove}} and {{ing:chilli-flakes}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Lay {{ing:cucumber}} on the board. Bash along its length with the rolling pin. About 2 minutes.",
+     "about_min": 2,
+     "how": "Firm taps rather than one big whack, until it splits and flattens. Then cut into chunks along the cracks.",
+     "look_for": "Rough, cracked chunks about 3 cm, with craggy edges that hold the dressing."
     },
     {
-     "instruction": "Add {{ing:sesame-seeds}}."
+     "step_group": "Get ready",
+     "instruction": "Toss the cucumber with a pinch of salt in the sieve. Leave for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "A little pool of water in the bowl underneath. The pieces feel slightly softer and still crunch.",
+     "note": "Salting draws out water so the dressing is not diluted."
     },
     {
-     "instruction": "Whisk {{ing:soy-sauce}}, {{ing:sesame-oil}} and {{ing:rice-vinegar}}."
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:garlic-clove}}. About 1 minute.",
+     "about_min": 1,
+     "while_waiting": true
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Put together",
+     "instruction": "Shake the garlic, {{ing:soy-sauce}}, {{ing:sesame-oil}}, {{ing:rice-vinegar}} and {{ing:chilli-flakes}} in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Dark, glossy and well mixed. Taste: it should be salty, sharp and nutty.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Shake the cucumber dry. Toss with the dressing in the serving bowl. About 1 minute.",
+     "about_min": 1,
+     "how": "Give the sieve a few firm shakes and pour away the water underneath first."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter over {{ing:sesame-seeds}}. Serve cold, straight away. About 1 minute.",
+     "about_min": 1,
+     "note": "Eat within an hour. After that the cucumber goes limp."
     }
    ]
   },
@@ -1473,37 +2019,54 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "wait_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a bread knife",
+    "a large salad bowl",
+    "a jam jar with a lid (for the dressing)",
+    "salad servers"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "tomato-medium",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into chunks"
     },
     {
      "ref": "sourdough",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn into chunks"
     },
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved, cut into chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "fresh-basil",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     },
     {
      "ref": "capers",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained"
     },
     {
      "ref": "olive-oil",
@@ -1518,16 +2081,53 @@
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:tomato-medium}}, {{ing:sourdough}} and {{ing:cucumber}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:tomato-medium}} into chunks. Put them in the bowl with a good pinch of salt. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut out the hard core first. Tip in every bit of juice from the board too; it soaks into the bread.",
+     "look_for": "Chunks about 3 cm."
     },
     {
-     "instruction": "Add {{ing:red-onion}}, {{ing:fresh-basil}} and {{ing:capers}}."
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:sourdough}} into chunks. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Rough pieces about 3 cm, a bit bigger than the tomato.",
+     "note": "Day-old bread is best. Fresh, soft bread turns soggy; leave it out on the side for an hour first if you can."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with {{ing:balsamic-vinegar}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cucumber}} lengthways. Cut into chunks. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:red-onion}}. Drain {{ing:capers}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Halve the onion through the root, peel, then slice into thin half-moons."
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Shake {{ing:olive-oil}} and {{ing:balsamic-vinegar}} in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy and blended; it separates again if left, so shake right before pouring.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Add the bread, cucumber, onion and capers to the tomatoes. Pour over the dressing. Toss well. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze the bread gently as you toss so it takes up the tomato juice."
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Leave for 10 minutes for the bread to soak up the juices.",
+     "duration_min": 10,
+     "look_for": "Bread soft at the edges and stained pink, still with some chew in the middle. Mushy all the way through means it sat too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tear {{ing:fresh-basil}} over the top. Toss once more. Serve. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1544,43 +2144,86 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a tablespoon",
+    "a large salad bowl",
+    "a lemon squeezer"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "avocado",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "stoned, peeled and cut into chunks"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:avocado}}, {{ing:cherry-tomato}} and {{ing:red-onion}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:red-onion}}. Put it in the bowl. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small pieces about the size of a pea, so no one gets a big raw mouthful.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:fresh-coriander}} and {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}} over the onion. Add a pinch of salt. About 1 minute.",
+     "about_min": 1,
+     "note": "Sitting in lime softens the onion's bite while you do the rest."
     },
     {
-     "instruction": "Stir everything together gently."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Halve {{ing:avocado}}, remove the stone, scoop out and cut into chunks. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut round the stone and twist the halves apart. Lift the stone out with a spoon, then scoop the flesh out in one piece.",
+     "look_for": "Ripe avocado gives slightly when pressed. Chunks about 2 cm.",
+     "note": "Avocado is cut last so it stays green."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Add the avocado, tomatoes and coriander to the onion. Fold together gently. About 1 minute.",
+     "about_min": 1,
+     "how": "Turn it over with a big spoon two or three times so the avocado gets coated in lime but does not turn to mush.",
+     "look_for": "Every piece glossy with lime. Taste and add salt if it needs it."
     }
    ]
   },
@@ -1596,42 +2239,61 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "a tin opener",
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a large salad bowl",
+    "a small bowl",
+    "a lemon squeezer",
+    "salad servers"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "black-beans-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "sweetcorn-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and diced (1 cm)"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "avocado",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "stoned, peeled and diced"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sweet-chilli-sauce",
@@ -1646,16 +2308,47 @@
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:black-beans-tinned}}, {{ing:sweetcorn-tinned}} and {{ing:pepper-bell}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:black-beans-tinned}} into the sieve. Rinse under the cold tap. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Water running clear, with none of the thick tin liquid left."
     },
     {
-     "instruction": "Add {{ing:red-onion}}, {{ing:fresh-coriander}} and {{ing:avocado}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:sweetcorn-tinned}}. Add the beans and corn to the bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Mix the juice of {{ing:lime}} with {{ing:sweet-chilli-sauce}} and {{ing:soy-sauce}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Dice it. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about 1 cm, close to the size of a bean."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:red-onion}}. Roughly chop {{ing:fresh-coriander}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Juice {{ing:lime}}. Stir in {{ing:sweet-chilli-sauce}} and {{ing:soy-sauce}} in the small bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Sweet, sharp and salty. Too sweet: a little more lime.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Add the pepper, onion and most of the coriander to the beans. Stir in the dressing. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Halve, stone, peel and dice {{ing:avocado}}. Fold through gently. Top with the last coriander. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut round the stone and twist the halves apart. Lift the stone out with a spoon, then scoop and dice.",
+     "look_for": "Avocado in chunks, coated in dressing so it stays green.",
+     "note": "Without the avocado, this keeps in the fridge for a day."
     }
    ]
   },
@@ -1672,27 +2365,41 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large salad bowl",
+    "a jam jar with a lid (for the dressing)",
+    "a lemon squeezer",
+    "salad servers"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "fennel-bulb",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed and very thinly sliced"
     },
     {
      "ref": "orange",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into segments"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked and torn"
     },
     {
      "ref": "olives-pitted",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -1702,21 +2409,46 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:fennel-bulb}}, {{ing:orange}} and {{ing:fresh-mint}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}} into the bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olives-pitted}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:fennel-bulb}}. Slice it as thinly as you can. Toss in the lemon juice. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut off the stalks and keep any feathery fronds. Halve top to bottom, cut out the hard core, then slice across, flat side down.",
+     "look_for": "Slices thin enough to bend. The lemon keeps them white."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with the juice of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:orange}} with a knife. Cut out the segments. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut off top and bottom, then cut the peel and pith away down the sides. Slice in beside each thin skin to free each segment. Squeeze the core over the bowl.",
+     "look_for": "Clean segments with no white pith."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:olives-pitted}}. Pick and tear the leaves from {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Pour {{ing:olive-oil}} over the fennel with a pinch of salt. Toss well. About 1 minute.",
+     "about_min": 1,
+     "note": "The fennel can sit in its dressing for up to 30 minutes. It softens a little, which is nice."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Add the orange, olives, mint and any fennel fronds. Toss gently once. About 1 minute.",
+     "about_min": 1,
+     "how": "One gentle turn so the segments stay whole."
     }
    ]
   },
@@ -1731,32 +2463,49 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "a tin opener",
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a large salad bowl",
+    "a jam jar with a lid (for the dressing)",
+    "salad servers"
+   ],
+   "method_note": "The peppers here are fresh and crunchy. For the soft, sweet taste of roast pepper with no cooking, use a jar of roasted peppers instead (about 200g drained), cut into strips.",
    "course": "main",
    "ingredients": [
     {
      "ref": "lentils-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and diced (1 cm)"
     },
     {
      "ref": "feta",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "olive-oil",
@@ -1776,16 +2525,48 @@
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:lentils-tinned}}, {{ing:pepper-bell}} and {{ing:feta}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:lentils-tinned}} into the sieve. Rinse under the cold tap. Shake dry. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Water running clear. Shake well; wet lentils dilute the dressing."
     },
     {
-     "instruction": "Add {{ing:red-onion}} and {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Dice it. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Pieces about 1 cm."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}}, {{ing:white-wine-vinegar}} and {{ing:mustard-dijon}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:red-onion}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small pieces about the size of a lentil or a little bigger.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-parsley}}, leaves and thin stalks. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Shake {{ing:olive-oil}}, {{ing:white-wine-vinegar}}, {{ing:mustard-dijon}} and black pepper in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy and blended; it separates again if left, so shake right before pouring.",
+     "note": "Leave out the salt until the end: feta is salty.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Mix the lentils, pepper, onion and most of the parsley with the dressing in the bowl. About 1 minute.",
+     "about_min": 1,
+     "note": "Lentils soak up dressing. This keeps well in the fridge for a day, so it is good for lunchboxes."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Crumble {{ing:feta}} over the top. Scatter with the rest of the parsley. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Taste a spoonful with some feta before adding any salt."
     }
    ]
   },
@@ -1800,27 +2581,43 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 0,
+   "equipment": [
+    "a tin opener",
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a large salad bowl",
+    "a jam jar with a lid (for the dressing)",
+    "a lemon squeezer",
+    "salad servers"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "cannellini-beans-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "tuna-tinned-in-spring-water",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "olive-oil",
@@ -1830,21 +2627,51 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:cannellini-beans-tinned}}, {{ing:tuna-tinned-in-spring-water}} and {{ing:red-onion}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}} into the bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:red-onion}}. Stir it into the lemon juice with a pinch of salt. About 3 minutes.",
+     "about_min": 3,
+     "how": "Halve it through the root, peel, then slice into thin half-moons.",
+     "note": "The lemon softens the onion's bite while you do the rest."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with the juice of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:cannellini-beans-tinned}} into the sieve. Rinse under the cold tap. Shake dry. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Water running clear, no thick tin liquid left."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tuna-tinned-in-spring-water}} well. About 1 minute.",
+     "about_min": 1,
+     "how": "Press the lid down into the tin over the sink to squeeze out the water."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Add the beans, {{ing:olive-oil}} and most of the parsley to the onion. Toss. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Beans glossy with oil and lemon. Taste: add salt and pepper if it needs it."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Break the tuna into large flakes over the top. Scatter with the rest of the parsley. About 1 minute.",
+     "about_min": 1,
+     "note": "Tuna goes on last in chunks so it does not turn to paste."
     }
    ]
   },
@@ -1861,17 +2688,29 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "wait_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large salad bowl",
+    "a jam jar with a lid (for the dressing)",
+    "salad servers"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "kale",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "stalks removed, leaves shredded"
     },
     {
      "ref": "apple-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and thinly sliced"
     },
     {
      "ref": "sunflower-seeds",
@@ -1901,16 +2740,44 @@
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:kale}}, {{ing:apple-medium}} and {{ing:sunflower-seeds}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Strip {{ing:kale}} off its stalks. Shred the leaves finely. About 5 minutes.",
+     "about_min": 5,
+     "how": "Hold the stalk and pull the leaf off along it. Roll a handful of leaves up tight and slice across.",
+     "look_for": "Ribbons about 5 mm wide. No tough stalk left; it stays woody."
     },
     {
-     "instruction": "Add {{ing:dried-cranberries}}."
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:olive-oil}}, {{ing:white-wine-vinegar}}, {{ing:mustard-dijon}} and a pinch of salt in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy and blended; it separates again if left, so shake right before pouring.",
+     "technique": "make-dressing"
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}}, {{ing:white-wine-vinegar}} and {{ing:mustard-dijon}}."
+     "step_group": "Put together",
+     "instruction": "Pour half the dressing over the kale. Squeeze and rub it with your hands for 2 minutes.",
+     "about_min": 2,
+     "how": "Scrunch handfuls firmly, as if kneading, all through the bowl.",
+     "look_for": "The kale shrinks by about a third, turns darker and glossy, and feels soft rather than squeaky."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Put together",
+     "instruction": "Leave the kale to soften for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Tender enough to eat raw but still with some bite."
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Quarter and core {{ing:apple-medium}}. Slice thinly. Toss in the rest of the dressing. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Thin slices with the skin on, all coated so they stay pale.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Toss the apple and {{ing:dried-cranberries}} through the kale. Scatter with {{ing:sunflower-seeds}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Kale salad keeps well in the fridge for a day. Add the seeds right before eating so they stay crunchy."
     }
    ]
   },
@@ -1926,32 +2793,47 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large salad bowl",
+    "a small bowl",
+    "a lemon squeezer",
+    "salad servers"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "mango",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and sliced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and finely chopped"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked and torn"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "very thinly sliced"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sweet-chilli-sauce",
@@ -1966,16 +2848,42 @@
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:mango}}, {{ing:chilli-fresh}} and {{ing:fresh-mint}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:mango}}. Cut the flesh off the stone and slice. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut down either side of the flat stone, then trim round it. Peel each piece with the knife, then slice.",
+     "look_for": "Slices about 5 mm thick. A ripe mango smells sweet at the stalk end."
     },
     {
-     "instruction": "Add {{ing:red-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Very thinly slice {{ing:red-onion}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Halve it through the root, peel, then slice into fine half-moons."
     },
     {
-     "instruction": "Mix the juice of {{ing:lime}} with {{ing:sweet-chilli-sauce}} and {{ing:soy-sauce}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed and finely chop {{ing:chilli-fresh}}. Wash your hands after. About 2 minutes.",
+     "about_min": 2,
+     "how": "Halve it lengthways and scrape out the seeds and white ribs with the knife tip. Keep the seeds in if you like heat.",
+     "look_for": "Tiny pieces, so the heat spreads evenly."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. Tear the large ones. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Juice {{ing:lime}}. Mix with {{ing:sweet-chilli-sauce}}, {{ing:soy-sauce}} and the chilli in the small bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Sweet, sharp, salty and hot. Too sweet: a little more lime.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Toss the mango and onion with the dressing. Scatter over the mint. About 1 minute.",
+     "about_min": 1,
+     "how": "Toss gently with your hands so the mango slices do not break."
     }
    ]
   },
@@ -1990,42 +2898,61 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a box grater",
+    "a vegetable peeler",
+    "a large salad bowl",
+    "a small bowl",
+    "a lemon squeezer",
+    "salad servers"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-breast-roast",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "shredded"
     },
     {
      "ref": "cabbage-white",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely shredded"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and coarsely grated"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "peanuts",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sweet-chilli-sauce",
@@ -2040,16 +2967,55 @@
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:chicken-breast-roast}}, {{ing:cabbage-white}} and {{ing:carrot-medium}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Quarter {{ing:cabbage-white}}. Cut out the core. Shred very finely. About 6 minutes.",
+     "about_min": 6,
+     "how": "Lay each quarter flat and slice across as thinly as you can.",
+     "look_for": "Fine ribbons about 2 mm. Thick shreds are tough to chew raw.",
+     "technique": "shred-cabbage"
     },
     {
-     "instruction": "Add {{ing:fresh-mint}}, {{ing:fresh-coriander}} and {{ing:peanuts}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Grate coarsely. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Long, fluffy strands."
     },
     {
-     "instruction": "Mix the juice of {{ing:lime}} with {{ing:sweet-chilli-sauce}} and {{ing:fish-sauce}}."
+     "step_group": "Get ready",
+     "instruction": "Pull {{ing:chicken-breast-roast}} into shreds with two forks or your fingers. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Thin strands about the length of a finger.",
+     "note": "Use cooked chicken straight from the fridge and inside its use-by date. Keep the finished salad cold and eat it the same day."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Pick {{ing:fresh-mint}} leaves. Roughly chop {{ing:fresh-coriander}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:peanuts}}. About 1 minute.",
+     "about_min": 1,
+     "note": "This salad contains peanuts. Leave them out, or serve them on the side, if anyone eating has a nut allergy."
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Juice {{ing:lime}}. Mix with {{ing:sweet-chilli-sauce}} and {{ing:fish-sauce}} in the small bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Sweet, sharp and salty. Too salty: a little more lime.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Toss the cabbage, carrot, chicken and most of the herbs with the dressing. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use your hands and toss well. Cabbage is sturdy and takes a good mix.",
+     "look_for": "Every strand lightly glossy, with no dry patches at the bottom."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the peanuts and the rest of the herbs. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -2065,27 +3031,43 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "a kettle",
+    "a heatproof bowl",
+    "a sieve",
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a jam jar with a lid (for the dressing)",
+    "a serving bowl"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "tofu-silken",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained and cut into cubes"
     },
     {
      "ref": "edamame-frozen",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soaked in hot water, then cooled"
     },
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and sliced"
     },
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "sesame-seeds",
@@ -2110,19 +3092,53 @@
    ],
    "steps": [
     {
-     "instruction": "Defrost {{ing:edamame-frozen}} in a sieve under cold running water."
+     "step_group": "Get ready",
+     "instruction": "Pour kettle-hot water over {{ing:edamame-frozen}} in a bowl. Leave for 3 minutes.",
+     "duration_min": 3,
+     "how": "Fill and switch on the kettle first. Use enough water to cover the beans well.",
+     "look_for": "Bright green and tender with a little bite.",
+     "note": "Most frozen edamame say on the bag to cook them before eating. The hot soak does that without a hob."
     },
     {
-     "instruction": "Slice, chop or tear {{ing:tofu-silken}}, {{ing:edamame-frozen}} and {{ing:cucumber}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Drain the edamame in the sieve. Run the cold tap over them until cold. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:spring-onion}} and {{ing:sesame-seeds}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tofu-silken}}. Lay it on kitchen paper. Cut into cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Silken tofu is very soft. Slide it out of the pack onto the paper, then cut it where it sits.",
+     "look_for": "Cubes about 2 cm. Handle them as little as you can; they break at a touch."
     },
     {
-     "instruction": "Whisk {{ing:soy-sauce}}, {{ing:sesame-oil}} and {{ing:rice-vinegar}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cucumber}} lengthways. Slice into half-moons. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Shake {{ing:soy-sauce}}, {{ing:sesame-oil}} and {{ing:rice-vinegar}} in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Dark and glossy. Taste: salty, sharp and nutty.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Toss the edamame, cucumber and most of the spring onion with half the dressing. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Slide the tofu on top. Spoon over the rest of the dressing. Scatter with {{ing:sesame-seeds}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lift the tofu on a fish slice or flat spoon. Do not toss it in; spoon the dressing over instead.",
+     "look_for": "Tofu still in neat cubes, glossy with dressing."
     }
    ]
   },
@@ -2137,22 +3153,34 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a serving platter",
+    "a jam jar with a lid (for the dressing)",
+    "kitchen paper"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "burrata",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 20,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     },
     {
      "ref": "olive-oil",
@@ -2167,13 +3195,41 @@
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:burrata}}, {{ing:cherry-tomato}} and {{ing:fresh-basil}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:burrata}} out of the fridge. Drain on kitchen paper. About 1 minute.",
+     "about_min": 1,
+     "note": "Take it out 20 minutes before eating if you can. The middle tastes creamier when it is not fridge-cold."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with {{ing:balsamic-vinegar}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. Toss with a pinch of salt. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut through the middle, not top to bottom, so the seeds show.",
+     "look_for": "The salt draws out a little juice; that becomes part of the dressing."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Shake {{ing:olive-oil}} and {{ing:balsamic-vinegar}} in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy and blended; it separates again if left, so shake right before pouring.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Spread the tomatoes and their juice over the platter. Drizzle with half the dressing. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Sit the burrata in the middle. Tear them open. Drizzle with the rest. Tear over the basil. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "The creamy centre spilling out over the tomatoes.",
+     "note": "Serve with bread to mop up the juices."
     }
    ]
   },
@@ -2187,17 +3243,28 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a serving platter",
+    "a jam jar with a lid (for the dressing)",
+    "kitchen paper"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "prosciutto",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn into strips"
     },
     {
      "ref": "figs-fresh",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "quartered"
     },
     {
      "ref": "rocket",
@@ -2207,7 +3274,8 @@
     {
      "ref": "mozzarella",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and torn"
     },
     {
      "ref": "olive-oil",
@@ -2222,16 +3290,41 @@
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:prosciutto}}, {{ing:figs-fresh}} and {{ing:rocket}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Trim the stalks from {{ing:figs-fresh}}. Cut each into quarters. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Soft, deep red insides. A ripe fig gives when pressed; hard ones have little flavour."
     },
     {
-     "instruction": "Add {{ing:mozzarella}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:mozzarella}}. Pat dry. Tear into bite-sized pieces. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Rough pieces about 2 cm."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with {{ing:balsamic-vinegar}}."
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:prosciutto}} into long strips. About 2 minutes.",
+     "about_min": 2,
+     "how": "Peel each slice off its paper carefully; it tears where you do not want it if rushed."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Put together",
+     "instruction": "Shake {{ing:olive-oil}}, {{ing:balsamic-vinegar}} and black pepper in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy and blended; it separates again if left, so shake right before pouring.",
+     "note": "No salt: the prosciutto is salty.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Toss {{ing:rocket}} with half the dressing. Spread it over the platter. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Arrange the figs, mozzarella and prosciutto over the rocket. Drizzle with the rest. About 2 minutes.",
+     "about_min": 2,
+     "how": "Drape the prosciutto in loose folds between the figs rather than laying it flat."
     }
    ]
   },
@@ -2246,27 +3339,43 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "a kettle",
+    "a heatproof bowl",
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "a large salad bowl",
+    "a lemon squeezer"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "radish",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed and thinly sliced"
     },
     {
      "ref": "peas-frozen",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soaked in hot water, then cooled"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves finely chopped"
     },
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "natural-yoghurt",
@@ -2276,21 +3385,51 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Defrost {{ing:peas-frozen}} in a sieve under cold running water."
+     "step_group": "Get ready",
+     "instruction": "Pour kettle-hot water over {{ing:peas-frozen}} in a bowl. Leave for 2 minutes.",
+     "duration_min": 2,
+     "how": "Fill and switch on the kettle first. Use enough water to cover the peas by a couple of centimetres.",
+     "look_for": "Bright green and tender when you squash one. Wrinkly, dull peas have been left too long.",
+     "note": "Most frozen peas say on the bag to cook them before eating. The hot soak does that without a hob."
     },
     {
-     "instruction": "Slice, chop or tear {{ing:radish}}, {{ing:peas-frozen}} and {{ing:spring-onion}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Drain the peas in the sieve. Run the cold tap over them until cold. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Stir chopped {{ing:fresh-mint}} and {{ing:lemon}} juice into {{ing:natural-yoghurt}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:radish}}. Slice thinly into rounds. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Thin rounds about 2 mm, pink at the edge and white in the middle."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. Finely chop the leaves of {{ing:fresh-mint}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Juice {{ing:lemon}}. Stir half the juice, most of the mint and a pinch of salt into {{ing:natural-yoghurt}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Smooth and pale green-flecked. Taste and add more lemon if you like it sharper."
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Toss the peas, radish and spring onion with the rest of the lemon juice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spread the yoghurt on a plate. Pile the salad on top. Scatter with the last mint. About 1 minute.",
+     "about_min": 1,
+     "note": "Put it together right before eating. Radishes lose their crunch in dressing."
     }
    ]
   },
