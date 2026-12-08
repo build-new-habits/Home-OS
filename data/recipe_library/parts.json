@@ -6937,6 +6937,90 @@
    ]
   },
   {
+   "slug": "part-hob-noodle-chicken-laksa-broth",
+   "name": "Broth (from Chicken laksa)",
+   "part": "Broth",
+   "part_of": {
+    "slug": "hob-noodle-chicken-laksa",
+    "name": "Chicken laksa"
+   },
+   "cuisine": "Malaysian",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 2,
+   "cook_minutes": 16,
+   "method_note": "Part of Chicken laksa, on its own.",
+   "ingredients": [
+    {
+     "ref": "vegetable-oil",
+     "quantity": 15,
+     "unit": "ml"
+    },
+    {
+     "ref": "thai-red-curry-paste",
+     "quantity": 45,
+     "unit": "ml"
+    },
+    {
+     "ref": "coconut-milk-tinned",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "stirred smooth"
+    },
+    {
+     "ref": "stock-chicken",
+     "quantity": 700,
+     "unit": "ml",
+     "prep": "made up"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:coconut-milk-tinned}}. Make up {{ing:stock-chicken}} in the jug. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "On a medium heat, fry {{ing:thai-red-curry-paste}} in {{ing:vegetable-oil}} for 2 minutes.",
+     "duration_min": 2,
+     "how": "Stir all the time so it does not catch.",
+     "look_for": "Darker and very fragrant, the oil turning red. If it smells scorched, add the coconut milk now."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Stir in the coconut milk and stock. Bring to the boil on a high heat, about 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Bubbling, smooth and orange."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Turn to low. Simmer for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Gentle bubbles, a little thicker. A hard boil can make the coconut split and look grainy.",
+     "technique": "simmer"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and two chopping boards (one for raw chicken)",
+    "a tin opener",
+    "a measuring jug",
+    "a large pan",
+    "a wooden spoon",
+    "a kettle",
+    "a heatproof bowl",
+    "a colander",
+    "a ladle",
+    "4 deep bowls"
+   ]
+  },
+  {
    "slug": "part-hob-noodle-chicken-ramen-broth",
    "name": "Broth (from Chicken ramen)",
    "part": "Broth",
@@ -7576,6 +7660,176 @@
    ]
   },
   {
+   "slug": "part-hob-noodle-pork-ramen-broth",
+   "name": "Broth (from Pork and greens ramen)",
+   "part": "Broth",
+   "part_of": {
+    "slug": "hob-noodle-pork-ramen",
+    "name": "Pork and greens ramen"
+   },
+   "cuisine": "Japanese",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "dairy_free"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 20,
+   "method_note": "Part of Pork and greens ramen, on its own.",
+   "ingredients": [
+    {
+     "ref": "stock-chicken",
+     "quantity": 1500,
+     "unit": "ml"
+    },
+    {
+     "ref": "soy-sauce",
+     "quantity": 45,
+     "unit": "ml"
+    },
+    {
+     "ref": "ginger-fresh",
+     "quantity": 15,
+     "unit": "ml",
+     "prep": "peeled and finely grated"
+    },
+    {
+     "ref": "garlic-clove",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "thinly sliced"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. Thinly slice {{ing:garlic-clove}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Scrape the skin off the ginger with the edge of a teaspoon."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Put {{ing:stock-chicken}}, {{ing:soy-sauce}}, ginger and garlic in the large pan. Boil on high, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Bubbling all over the surface."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Turn to low. Simmer for 15 minutes, until fragrant.",
+     "duration_min": 15,
+     "look_for": "Small bubbles and a strong ginger smell. A hard boil makes it cloudy and too salty.",
+     "technique": "simmer"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and two chopping boards (one for raw meat)",
+    "a fine grater",
+    "a large pan (at least 3 litres)",
+    "a medium pan",
+    "a kettle",
+    "a colander",
+    "a ladle",
+    "4 deep bowls"
+   ]
+  },
+  {
+   "slug": "part-hob-noodle-prawn-tom-yum-broth",
+   "name": "Broth (from Prawn tom yum noodle soup)",
+   "part": "Broth",
+   "part_of": {
+    "slug": "hob-noodle-prawn-tom-yum",
+    "name": "Prawn tom yum noodle soup"
+   },
+   "cuisine": "Thai",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 20,
+   "method_note": "Part of Prawn tom yum noodle soup, on its own.",
+   "ingredients": [
+    {
+     "ref": "stock-vegetable",
+     "quantity": 1200,
+     "unit": "ml",
+     "prep": "made up"
+    },
+    {
+     "ref": "lemongrass",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "bashed and cut into 5 cm lengths"
+    },
+    {
+     "ref": "lime-leaves",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "torn"
+    },
+    {
+     "ref": "thai-red-curry-paste",
+     "quantity": 15,
+     "unit": "ml"
+    },
+    {
+     "ref": "fish-sauce",
+     "quantity": 30,
+     "unit": "ml"
+    },
+    {
+     "ref": "lime",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "juiced"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Bash {{ing:lemongrass}} with the rolling pin. Cut into 5 cm lengths. Tear {{ing:lime-leaves}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Bashing splits the stalks so the flavour gets out. They are for flavour only; you lift them out at the end."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "In the pan, mix the stock, lemongrass, lime leaves, {{ing:thai-red-curry-paste}} and {{ing:fish-sauce}}. Boil on high, about 5 minutes.",
+     "duration_min": 5,
+     "how": "Whisk the paste in with a fork so it does not sit in a lump.",
+     "look_for": "Bubbling all over and turning orange."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Turn to low. Simmer for 15 minutes, until fragrant.",
+     "duration_min": 15,
+     "look_for": "Gentle bubbles and a strong lemongrass and lime-leaf smell.",
+     "technique": "simmer"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a rolling pin",
+    "a measuring jug",
+    "a large pan",
+    "a kettle",
+    "a heatproof bowl",
+    "a colander",
+    "a ladle",
+    "4 deep bowls"
+   ]
+  },
+  {
    "slug": "part-lux-seafood-bouillabaisse-broth",
    "name": "Broth (from Saffron bouillabaisse with rouille)",
    "part": "Broth",
@@ -7845,6 +8099,80 @@
     "a slotted spoon",
     "a kettle",
     "a heatproof bowl",
+    "a colander",
+    "a ladle",
+    "4 deep bowls"
+   ]
+  },
+  {
+   "slug": "part-hob-noodle-veg-udon-style-broth",
+   "name": "Broth (from Vegetable noodle soup with miso)",
+   "part": "Broth",
+   "part_of": {
+    "slug": "hob-noodle-veg-udon-style",
+    "name": "Vegetable noodle soup with miso"
+   },
+   "cuisine": "Japanese",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 2,
+   "cook_minutes": 15,
+   "method_note": "Part of Vegetable noodle soup with miso, on its own.",
+   "ingredients": [
+    {
+     "ref": "stock-vegetable",
+     "quantity": 1500,
+     "unit": "ml"
+    },
+    {
+     "ref": "ginger-fresh",
+     "quantity": 15,
+     "unit": "ml",
+     "prep": "peeled and finely grated"
+    },
+    {
+     "ref": "mushroom-chestnut",
+     "quantity": 8,
+     "unit": "item",
+     "prep": "thinly sliced"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Put {{ing:stock-vegetable}} and the ginger in the large pan. Bring to the boil on high, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Bubbling all over."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Turn to low. Add the mushrooms. Simmer for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Mushrooms soft and the broth smelling of ginger.",
+     "technique": "simmer"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a large pan (at least 3 litres)",
+    "a medium pan",
+    "a kettle",
+    "a small bowl",
+    "a fork",
     "a colander",
     "a ladle",
     "4 deep bowls"
@@ -26901,6 +27229,75 @@
    ]
   },
   {
+   "slug": "part-hob-stew-chicken-chasseur-sauce",
+   "name": "Sauce (from Chicken chasseur)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "hob-stew-chicken-chasseur",
+    "name": "Chicken chasseur"
+   },
+   "cuisine": "French",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 8,
+   "method_note": "Part of Chicken chasseur, on its own.",
+   "ingredients": [
+    {
+     "ref": "shallot",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "peeled and finely sliced"
+    },
+    {
+     "ref": "mushroom-chestnut",
+     "quantity": 10,
+     "unit": "item",
+     "prep": "sliced"
+    },
+    {
+     "ref": "wine-white",
+     "quantity": 150,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and finely slice {{ing:shallot}}. About 4 minutes.",
+     "about_min": 4
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn to medium. Fry the shallots and mushrooms for 6 minutes.",
+     "duration_min": 6,
+     "how": "Stir now and then, scraping up the brown bits.",
+     "look_for": "Mushrooms golden and shrunk, shallots soft."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Pour in {{ing:wine-white}}. Bubble on medium-high for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Reduced by about half, the sharp alcohol smell gone."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and two chopping boards (one for raw chicken)",
+    "a tin opener",
+    "a large, deep frying pan or casserole with a lid",
+    "tongs",
+    "a plate",
+    "a wooden spoon",
+    "a digital probe thermometer (if you have one)"
+   ]
+  },
+  {
    "slug": "part-chicken-satay-bites-sauce",
    "name": "Sauce (from Chicken satay bites)",
    "part": "Sauce",
@@ -29375,6 +29772,91 @@
    ]
   },
   {
+   "slug": "part-hob-stew-pork-paprika-sauce",
+   "name": "Sauce (from Pork and paprika stew)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "hob-stew-pork-paprika",
+    "name": "Pork and paprika stew"
+   },
+   "cuisine": "Hungarian",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "gluten_free"
+   ],
+   "prep_minutes": 7,
+   "cook_minutes": 19,
+   "method_note": "Part of Pork and paprika stew, on its own.",
+   "ingredients": [
+    {
+     "ref": "onion-medium",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "thinly sliced"
+    },
+    {
+     "ref": "pepper-bell",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "deseeded and sliced into strips"
+    },
+    {
+     "ref": "paprika",
+     "quantity": 30,
+     "unit": "ml"
+    },
+    {
+     "ref": "chopped-tomatoes-tinned",
+     "quantity": 1,
+     "unit": "item"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Slice into strips. Open {{ing:chopped-tomatoes-tinned}}. About 4 minutes.",
+     "about_min": 4
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn to medium. Fry the onion and pepper for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir now and then, scraping up the brown bits from the pork.",
+     "look_for": "Soft and floppy, the onion golden at the edges.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Stir in {{ing:paprika}}. Fry for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smelling sweet and the oil turning red. It burns fast, so add the tomatoes straight after."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the tomatoes. Simmer on low for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Thick enough to coat a spoon. Season to taste.",
+     "technique": "simmer"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and two chopping boards (one for raw meat)",
+    "a tin opener",
+    "a large, deep frying pan or casserole",
+    "a wooden spoon",
+    "a plate",
+    "a digital probe thermometer (if you have one)"
+   ]
+  },
+  {
    "slug": "part-chef-pork-saltimbocca-tenderloin-sauce",
    "name": "Sauce (from Pork saltimbocca with prosciutto, sage and Marsala)",
    "part": "Sauce",
@@ -30310,6 +30792,109 @@
     "a large metal spoon",
     "a medium saucepan for the sauce",
     "a skewer"
+   ]
+  },
+  {
+   "slug": "part-hob-stew-sweet-sour-tofu-sauce",
+   "name": "Sauce (from Sweet and sour tofu with pineapple)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "hob-stew-sweet-sour-tofu",
+    "name": "Sweet and sour tofu with pineapple"
+   },
+   "cuisine": "Chinese",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 10,
+   "cook_minutes": 8,
+   "method_note": "Part of Sweet and sour tofu with pineapple, on its own.",
+   "ingredients": [
+    {
+     "ref": "pepper-bell",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "deseeded and cut into 2–3 cm chunks"
+    },
+    {
+     "ref": "onion-medium",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "cut into 2–3 cm chunks"
+    },
+    {
+     "ref": "pineapple",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "a quarter, peeled, cored and cut into chunks"
+    },
+    {
+     "ref": "soy-sauce",
+     "quantity": 30,
+     "unit": "ml"
+    },
+    {
+     "ref": "cornflour",
+     "quantity": 15,
+     "unit": "ml",
+     "prep": "mixed with 2 tbsp cold water"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "While it presses, cut {{ing:pepper-bell}} and {{ing:onion-medium}} into 2–3 cm chunks. About 5 minutes.",
+     "about_min": 5,
+     "while_waiting": true
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and core a quarter of {{ing:pineapple}}. Cut it into chunks. About 4 minutes.",
+     "about_min": 4,
+     "note": "Only a quarter is needed. Wrap the rest and keep it in the fridge for up to 3 days.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:cornflour}} with 2 tbsp cold water in the cup. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Smooth, like milk, no lumps."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Fry the pepper and onion on medium-high for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Edges starting to soften and catching brown, the middles still crunchy.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the pineapple and the jug of sauce. Bring to a bubble on medium-high, about 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Bubbling all over."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Stir the cornflour mix again. Stir it in. Simmer on medium for 2 minutes, until glossy.",
+     "duration_min": 2,
+     "look_for": "Thick, clear and glossy, coating the vegetables. Too thick: a splash of water loosens it."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "clean tea towels or kitchen paper and something heavy",
+    "a sharp knife and chopping board",
+    "a jug",
+    "a small cup",
+    "a large frying pan or wok",
+    "a slotted spoon",
+    "a plate",
+    "a wooden spoon"
    ]
   },
   {
