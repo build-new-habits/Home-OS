@@ -8393,44 +8393,98 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "wait_minutes": 60,
+   "equipment": [
+    "a freezer bag and a rolling pin",
+    "a fine grater and a lemon squeezer",
+    "a large bowl",
+    "an electric hand whisk or a wooden spoon",
+    "4 glasses or small pots"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "digestive-biscuit",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed to crumbs"
     },
     {
      "ref": "cream-cheese",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "full-fat, from the fridge"
     },
     {
      "ref": "double-cream",
      "quantity": 150,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "icing-sugar",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sifted"
     },
     {
      "ref": "lemon",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Crush {{ing:digestive-biscuit}}. Divide between 6 glasses."
+     "step_group": "Get ready",
+     "instruction": "Put out the bag, rolling pin, grater, squeezer, bowl, whisk and 4 glasses. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Beat {{ing:cream-cheese}}, {{ing:double-cream}}, {{ing:icing-sugar}} and the zest and juice of {{ing:lemon}} until thick."
+     "step_group": "Get ready",
+     "instruction": "Seal {{ing:digestive-biscuit}} in the freezer bag. Bash with the rolling pin into crumbs. About 2 minutes.",
+     "about_min": 2,
+     "how": "Press out the air first so the bag does not burst. Bash, then roll the pin over it to finish.",
+     "look_for": "Mostly fine, sandy crumbs with a few pea-sized bits for crunch."
     },
     {
-     "instruction": "Spoon over. Chill 1 hour.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:lemon}}, then squeeze out the juice. About 3 minutes.",
+     "about_min": 3,
+     "how": "Grate only the yellow skin; the white pith under it is bitter. Roll the lemons hard on the board first and they give more juice. Catch the pips.",
+     "look_for": "A small heap of fine, damp zest and about 6 tbsp of juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Divide the crumbs between the 4 glasses. Press down lightly. About 1 minute.",
+     "about_min": 1,
+     "how": "Press with the back of a teaspoon. Keep a spoonful back to scatter on top if you like.",
+     "note": "The recipe once said 6 glasses: the same amounts make 6 smaller pots if you prefer."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "In the large bowl, beat {{ing:cream-cheese}} with {{ing:icing-sugar}} until smooth. About 1 minute.",
+     "about_min": 1,
+     "how": "Beat the cream cheese with the sugar first so it loosens before anything wet goes in.",
+     "look_for": "Soft and smooth with no lumps of cheese."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Add {{ing:double-cream}}, the zest and the juice. Beat for about 2 minutes, until thick.",
+     "about_min": 2,
+     "how": "Start slowly so it does not splash, then turn up to medium. Lemon juice thickens cream, so it firms up fast.",
+     "look_for": "Thick enough to hold a soft swirl on the spoon. Grainy means it has gone too far: stop beating."
+    },
+    {
+     "step_group": "Set",
+     "instruction": "Spoon over the bases. Chill for 1 hour, until firm.",
+     "duration_min": 60,
+     "how": "Level the tops with the back of the spoon. Cover with cling film or a plate.",
+     "look_for": "The top holds its shape when you tilt the glass, and a spoon leaves a clean mark. Still loose after an hour? Give it 30 minutes more.",
+     "note": "Keeps covered in the fridge for up to 2 days. Add any saved crumbs right before serving so they stay crisp."
     }
    ]
   },
@@ -8444,22 +8498,35 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "a freezer bag and a rolling pin",
+    "a sharp knife and chopping board",
+    "a medium bowl",
+    "an electric hand whisk or a wooden spoon",
+    "4 glasses or small pots"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "digestive-biscuit",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed to crumbs"
     },
     {
      "ref": "cream-cheese",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "full-fat, from the fridge"
     },
     {
      "ref": "icing-sugar",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sifted"
     },
     {
      "ref": "vanilla-extract",
@@ -8469,18 +8536,56 @@
     {
      "ref": "strawberries",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled and sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Crush {{ing:digestive-biscuit}} into 6 glasses."
+     "step_group": "Get ready",
+     "instruction": "Put out the bag, rolling pin, knife, board, bowl, whisk and 4 glasses. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Beat {{ing:cream-cheese}}, {{ing:icing-sugar}} and {{ing:vanilla-extract}}."
+     "step_group": "Get ready",
+     "instruction": "Seal {{ing:digestive-biscuit}} in the freezer bag. Bash with the rolling pin into crumbs. About 2 minutes.",
+     "about_min": 2,
+     "how": "Press out the air first so the bag does not burst. Bash, then roll the pin over it to finish.",
+     "look_for": "Mostly fine, sandy crumbs with a few pea-sized bits for crunch."
     },
     {
-     "instruction": "Spoon over. Top with sliced {{ing:strawberries}}."
+     "step_group": "Get ready",
+     "instruction": "Rinse and hull {{ing:strawberries}}. Slice them about 4 mm thick. About 5 minutes.",
+     "about_min": 5,
+     "how": "Rinse before hulling so they do not fill with water. Cut out the green top with the knife tip, then slice from tip to stalk end.",
+     "look_for": "Even slices that lie flat. Pat them dry on kitchen paper if wet."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Divide the crumbs between the 4 glasses. Press down lightly. About 1 minute.",
+     "about_min": 1,
+     "how": "Press with the back of a teaspoon to make a firm layer.",
+     "note": "The recipe once said 6 glasses: the same amounts make 6 smaller pots if you prefer."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Beat {{ing:cream-cheese}}, {{ing:icing-sugar}} and {{ing:vanilla-extract}} in the bowl until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Beat on low first so the sugar does not puff out, then on medium.",
+     "look_for": "Smooth, soft and spoonable, with no lumps. It thickens again as it chills."
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Spoon the filling over the bases. Level the tops. About 2 minutes.",
+     "about_min": 2,
+     "how": "Drop spoonfuls on, then spread gently to the edge of the glass so the crumbs are covered."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lay the strawberries on top. Eat now or chill up to 4 hours. About 2 minutes.",
+     "about_min": 2,
+     "how": "Overlap the slices in a ring, points outwards.",
+     "note": "Chilled longer, the strawberries weep and the base softens. Top them close to serving if you make the pots ahead."
     }
    ]
   },
@@ -8497,17 +8602,30 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "wait_minutes": 60,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a dessert spoon",
+    "a food processor or blender (a stick blender and tall jug also work)",
+    "a spatula",
+    "4 small glasses or ramekins"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "avocado",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "ripe, halved, stoned and scooped out"
     },
     {
      "ref": "cocoa-powder",
      "quantity": 60,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "sifted"
     },
     {
      "ref": "maple-syrup",
@@ -8522,19 +8640,49 @@
     {
      "ref": "raspberries",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "picked over"
     }
    ],
    "steps": [
     {
-     "instruction": "Blend {{ing:avocado}}, {{ing:cocoa-powder}}, {{ing:maple-syrup}} and {{ing:oat-milk}} until silky."
+     "step_group": "Get ready",
+     "instruction": "Put out the knife, board, spoon, processor, spatula and 4 glasses. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Spoon into 4 glasses. Chill 1 hour.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:avocado}}, lift out the stones and scoop the flesh into the processor. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut round the stone, twist the halves apart, then lift the stone out with the spoon. Scoop close to the skin.",
+     "look_for": "Ripe flesh is bright green and soft all through. Cut away brown or stringy bits; they taste bitter."
     },
     {
-     "instruction": "Top with {{ing:raspberries}}."
+     "step_group": "Get ready",
+     "instruction": "Add {{ing:cocoa-powder}}, {{ing:maple-syrup}} and {{ing:oat-milk}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Sift the cocoa straight in so there are no lumps."
+    },
+    {
+     "step_group": "Blend",
+     "instruction": "Blend 1 minute, scrape down, then blend about 1 minute more, until silky.",
+     "about_min": 2,
+     "how": "Stop and scrape the sides with the spatula so no avocado hides there. Taste: add a little more maple syrup if you like it sweeter.",
+     "look_for": "Glossy, thick and completely smooth, with no green flecks. Too stiff to turn? Add a splash more oat milk."
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Spoon into the glasses. Cover and chill for 1 hour.",
+     "duration_min": 60,
+     "how": "Press cling film onto the surface of each so it does not darken.",
+     "look_for": "Firm enough to hold a spoon mark and cold all through.",
+     "note": "Best eaten the same day."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top with {{ing:raspberries}} right before serving. About 1 minute.",
+     "about_min": 1,
+     "note": "For coeliacs, check the oat milk is labelled gluten-free."
     }
    ]
   },
@@ -8549,12 +8697,24 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a colander",
+    "a sharp knife and chopping board",
+    "a serving bowl",
+    "a large bowl",
+    "a balloon whisk or electric hand whisk",
+    "4 bowls"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "strawberries",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled and halved"
     },
     {
      "ref": "raspberries",
@@ -8564,12 +8724,14 @@
     {
      "ref": "blueberries",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "double-cream",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "vanilla-extract",
@@ -8579,18 +8741,49 @@
     {
      "ref": "icing-sugar",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "sifted"
     }
    ],
    "steps": [
     {
-     "instruction": "Halve {{ing:strawberries}}. Mix with {{ing:raspberries}} and {{ing:blueberries}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the colander, knife, board and bowls. Keep the cream in the fridge. About 1 minute.",
+     "about_min": 1,
+     "how": "Cold cream whips faster and holds its shape better."
     },
     {
-     "instruction": "Whip {{ing:double-cream}} with {{ing:vanilla-extract}} and {{ing:icing-sugar}}."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:strawberries}} and {{ing:blueberries}} in the colander. Pat dry. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rinse gently under cold water, then tip onto kitchen paper. Raspberries are too soft to wash; pick them over instead."
     },
     {
-     "instruction": "Serve the berries with the cream."
+     "step_group": "Get ready",
+     "instruction": "Hull the strawberries and cut them in half. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut out the green top with the tip of the knife. Quarter any big ones.",
+     "look_for": "Pieces about the size of the raspberries, so every spoonful has a mix."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Turn the strawberries and blueberries with {{ing:raspberries}} in the serving bowl. About 1 minute.",
+     "about_min": 1,
+     "how": "Use your hands or a big spoon and turn them once or twice. Raspberries crush if stirred hard."
+    },
+    {
+     "step_group": "The cream",
+     "instruction": "Whip {{ing:double-cream}}, {{ing:vanilla-extract}} and {{ing:icing-sugar}} to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Whisk steadily in the large bowl, and check often near the end: cream goes from soft to stiff in seconds.",
+     "look_for": "Soft peaks: lift the whisk and the tip flops over. Grainy or buttery means it has gone too far.",
+     "technique": "whip-cream"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the berries into the 4 bowls. Add a big spoonful of cream. About 1 minute.",
+     "about_min": 1,
+     "note": "The berries keep in the fridge for a day; whip the cream right before eating."
     }
    ]
   },
@@ -8605,33 +8798,76 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "equipment": [
+    "a jug and a teaspoon",
+    "an ice-cream scoop or large spoon",
+    "a fine grater and a plate",
+    "4 glasses"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "coffee-instant",
      "quantity": 10,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "dissolved in 100 ml cold water"
     },
     {
      "ref": "ice-cream-vanilla",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "slightly softened"
     },
     {
      "ref": "dark-chocolate",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Stir {{ing:coffee-instant}} into 100 ml cold water."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:ice-cream-vanilla}} out of the freezer for 5 minutes to soften a little.",
+     "duration_min": 5,
+     "look_for": "The scoop slides in without bending. Soft and runny at the edges means it has been out too long: put it back for 10 minutes."
     },
     {
-     "instruction": "Put scoops of {{ing:ice-cream-vanilla}} in 4 glasses."
+     "step_group": "Get ready",
+     "instruction": "Put out the jug, scoop, grater and 4 glasses. About 1 minute.",
+     "about_min": 1,
+     "while_waiting": true
     },
     {
-     "instruction": "Pour over the coffee. Grate over {{ing:dark-chocolate}}."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:coffee-instant}} into 100 ml cold water in the jug until dissolved. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir hard against the side of the jug. Freeze-dried granules dissolve in cold water; powder may need longer.",
+     "look_for": "Dark and clear with no grains on the spoon.",
+     "note": "Still gritty? Dissolve it first in 1 tbsp hot water from the kettle, then add the cold water. Use decaf for an evening pudding.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:dark-chocolate}} onto the plate. About 2 minutes.",
+     "about_min": 2,
+     "how": "Chocolate straight from the fridge grates cleanly and does not melt on your fingers.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Put 2 scoops of ice cream in each glass. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dip the scoop in a mug of warm water between scoops so it rolls cleanly."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour the coffee over. Scatter the chocolate on top. Serve at once. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Coffee pools round the ice cream and starts to melt the edges. Eat within a few minutes, before it turns to soup."
     }
    ]
   },
@@ -8648,38 +8884,83 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a fine grater and a lemon squeezer",
+    "a blender, or a stick blender and tall jug",
+    "a large bowl",
+    "a large metal spoon",
+    "4 glasses"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "mango",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, stoned and chopped"
     },
     {
      "ref": "coconut-yoghurt",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chilled"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "desiccated-coconut",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "for the top"
     }
    ],
    "steps": [
     {
-     "instruction": "Blend {{ing:mango}} with the juice of {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the knife, board, grater, squeezer, blender, bowl and 4 glasses. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fold through {{ing:coconut-yoghurt}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:mango}} off the stones, peel, and chop into 2 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Stand each mango on its end. Slice down each side of the flat stone, then peel the cheeks and trim the flesh left round the stone.",
+     "look_for": "Soft, deep-orange chunks. Hard, pale flesh is underripe and will blend gritty."
     },
     {
-     "instruction": "Spoon into glasses. Top with {{ing:desiccated-coconut}}."
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:lime}}, then squeeze out the juice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Grate only the green skin. Keep the zest for the top."
+    },
+    {
+     "step_group": "Blend",
+     "instruction": "Blend the mango with the lime juice for about 1 minute, until smooth.",
+     "about_min": 1,
+     "look_for": "A thick, smooth, bright purée with no strings. Stringy mango can be pushed through a sieve."
+    },
+    {
+     "step_group": "Fold",
+     "instruction": "Spoon {{ing:coconut-yoghurt}} into the bowl. Fold in the mango purée two or three turns. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut down through the middle with the metal spoon and turn it over. Fold more if you want an even colour.",
+     "look_for": "Orange ripples through white, soft and spoonable.",
+     "note": "It is a soft mousse, not a set one.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into the 4 glasses. Top with {{ing:desiccated-coconut}} and the lime zest. About 2 minutes.",
+     "about_min": 2,
+     "note": "Keeps covered in the fridge for up to a day. Add the coconut right before serving so it stays dry."
     }
    ]
   },
@@ -8696,12 +8977,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a flat serving plate",
+    "a teaspoon"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "orange",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled with a knife and sliced into rounds"
     },
     {
      "ref": "pomegranate-seeds",
@@ -8711,23 +9001,58 @@
     {
      "ref": "orange-blossom-water",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured into a teaspoon"
     },
     {
      "ref": "pistachios",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "shelled and roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut the peel and pith off {{ing:orange}}. Slice into rounds."
+     "step_group": "Get ready",
+     "instruction": "Put out the knife, board, serving plate and a teaspoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Scatter {{ing:pomegranate-seeds}} and chopped {{ing:pistachios}}."
+     "step_group": "Get ready",
+     "instruction": "Slice the tops and bottoms off {{ing:orange}}. Cut away the peel and white pith. About 6 minutes.",
+     "about_min": 6,
+     "how": "Stand each orange on a flat end. Follow the curve with the knife from top to bottom, strip by strip.",
+     "look_for": "Bright orange all over with no white left. Losing a little flesh is fine."
     },
     {
-     "instruction": "Sprinkle with {{ing:orange-blossom-water}}."
+     "step_group": "Get ready",
+     "instruction": "Slice each orange into rounds about 5 mm thick. Flick out any pips. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Whole rounds that hold together. A sharp knife stops them tearing."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:pistachios}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a lentil, with a few bigger bits.",
+     "note": "Contains nuts. Leave the pistachios out for anyone with a nut allergy."
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Overlap the orange rounds on the plate. Pour over any juice from the board. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Scatter {{ing:pomegranate-seeds}} and the pistachios over the oranges. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Sprinkle {{ing:orange-blossom-water}} over. Serve now or chill up to 2 hours. About 1 minute.",
+     "about_min": 1,
+     "how": "Shake it on from the teaspoon so it spreads evenly.",
+     "note": "Orange blossom water is strong; a teaspoon is plenty for four."
     }
    ]
   },
@@ -8742,11 +9067,22 @@
     "vegetarian",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a bread knife",
+    "a medium bowl and a fork",
+    "a butter knife"
+   ],
+   "method_note": "Keep the eggs and the sandwiches cold, and eat them the same day.",
    "ingredients": [
     {
      "ref": "eggs-boiled",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "hard-boiled, cold and peeled"
     },
     {
      "ref": "mayonnaise",
@@ -8756,7 +9092,8 @@
     {
      "ref": "watercress",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thick stalks removed, roughly chopped"
     },
     {
      "ref": "bread-slice-medium",
@@ -8766,13 +9103,48 @@
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:eggs-boiled}}, {{ing:mayonnaise}} and {{ing:watercress}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the knives, board, bowl and fork. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fill {{ing:bread-slice-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:eggs-boiled}} if needed. Rinse off any bits of shell. About 3 minutes.",
+     "about_min": 3,
+     "how": "Tap all over on the board, then peel from the fat end, where the air pocket is, under cold running water.",
+     "note": "No boiled eggs? Boil them for 10 minutes, then cool in cold water for 10 minutes before peeling.",
+     "technique": "boil-egg"
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Get ready",
+     "instruction": "Pick the thick stalks off {{ing:watercress}}. Roughly chop the rest. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Small, bite-sized sprigs with no tough stalks."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Mash the eggs with the fork in the bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Small, even pieces of white with crumbly yolk. Stop before it turns to paste."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Stir in {{ing:mayonnaise}} and half the watercress. Season with salt and pepper. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Creamy and holding together on the spoon, with green flecks through it."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Spread the egg over 4 slices of {{ing:bread-slice-medium}}. Add the rest of the cress. Top. About 3 minutes.",
+     "about_min": 3,
+     "how": "Spread right to the edges so every bite has filling. Press the lids on gently."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut each sandwich in half. Eat now, or wrap tightly to take out. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down gently with one hand and cut with a sawing bread knife so the filling stays put.",
+     "note": "To take out, wrap in baking paper or foil and keep cold. Eat the same day."
     }
    ]
   },
@@ -8784,6 +9156,16 @@
    "default_slot": "lunch",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "wait_minutes": 20,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a bread knife",
+    "a small bowl and a teaspoon",
+    "a butter knife"
+   ],
    "ingredients": [
     {
      "ref": "ham-slice",
@@ -8798,7 +9180,8 @@
     {
      "ref": "cos-lettuce",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed, dried and shredded"
     },
     {
      "ref": "bread-slice-medium",
@@ -8808,21 +9191,59 @@
     {
      "ref": "butter-unsalted",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:ham-slice}}, {{ing:mustard-dijon}} and {{ing:cos-lettuce}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:butter-unsalted}} out of the fridge 20 minutes before you start.",
+     "duration_min": 20,
+     "look_for": "Soft enough to dent with a finger and spread without tearing the bread."
     },
     {
-     "instruction": "Add {{ing:bread-slice-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knives, bowl and bread. About 1 minute.",
+     "about_min": 1,
+     "while_waiting": true
     },
     {
-     "instruction": "Fill {{ing:butter-unsalted}}."
+     "step_group": "Get ready",
+     "instruction": "Wash and dry {{ing:cos-lettuce}}. Shred it about 1 cm wide. About 3 minutes.",
+     "about_min": 3,
+     "how": "Dry the leaves well in a tea towel or salad spinner; wet lettuce makes the bread soggy.",
+     "while_waiting": true
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Fill",
+     "instruction": "Beat {{ing:mustard-dijon}} into the soft butter in the small bowl. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Evenly pale yellow and spreadable."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Spread the mustard butter thinly over all {{ing:bread-slice-medium}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Go right to the crusts: the butter stops the filling soaking in."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Lay {{ing:ham-slice}} on 4 of the slices, two each, folded to fit. About 1 minute.",
+     "about_min": 1,
+     "how": "Fold the ham in loose waves rather than flat; it makes a fuller sandwich."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Add the lettuce. Top with the other slices, butter side down. Press gently. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut each sandwich in half. Eat now, or wrap tightly to take out. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down gently with one hand and cut with a sawing bread knife so the filling stays put.",
+     "note": "To take out, wrap in baking paper or foil and keep cold. Eat the same day."
     }
    ]
   },
@@ -8836,11 +9257,21 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a coarse grater or a sharp knife",
+    "a chopping board",
+    "a bread knife",
+    "a butter knife"
+   ],
    "ingredients": [
     {
      "ref": "cheddar-cheese",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thinly sliced or coarsely grated"
     },
     {
      "ref": "brown-sauce",
@@ -8850,7 +9281,8 @@
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "bread-slice-medium",
@@ -8860,13 +9292,41 @@
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:cheddar-cheese}}, {{ing:brown-sauce}} and {{ing:tomato-medium}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knives, bowl and bread. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fill {{ing:bread-slice-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice or coarsely grate {{ing:cheddar-cheese}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Grated cheese stays put better; slices give a firmer bite. Either works.",
+     "look_for": "Slices about 3 mm thick, or a loose heap of grated cheese."
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:tomato-medium}} into thin rounds. Lay them on kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use a sharp or serrated knife so they do not squash. Pat the tops dry.",
+     "look_for": "Rounds about 5 mm thick. Drained tomato keeps the bread from going soggy."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Spread {{ing:brown-sauce}} over 4 slices of {{ing:bread-slice-medium}}. About 1 minute.",
+     "about_min": 1,
+     "note": "A chunky sweet brown pickle works here too, in the same amount."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Add the cheese, then the tomato. Top with the other slices and press gently. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut each sandwich in half. Eat now, or wrap tightly to take out. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down gently with one hand and cut with a sawing bread knife so the filling stays put.",
+     "note": "To take out, wrap in baking paper or foil and keep cold. Eat the same day."
     }
    ]
   },
@@ -8880,16 +9340,28 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a tin opener",
+    "a sieve",
+    "a medium bowl and a fork",
+    "a bread knife and board",
+    "a butter knife"
+   ],
    "ingredients": [
     {
      "ref": "tuna-tinned-in-spring-water",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and flaked"
     },
     {
      "ref": "sweetcorn-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "mayonnaise",
@@ -8904,13 +9376,42 @@
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:tuna-tinned-in-spring-water}}, {{ing:sweetcorn-tinned}} and {{ing:mayonnaise}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the tin opener, sieve, bowl, fork, knives and board. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fill {{ing:bread-slice-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Open and drain {{ing:tuna-tinned-in-spring-water}} well, pressing with the lid. About 2 minutes.",
+     "about_min": 2,
+     "how": "Hold the lid on and tip the tin over the sink, pressing hard.",
+     "look_for": "Firm, dry-looking tuna with no water pooling. Wet tuna makes soggy sandwiches."
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:sweetcorn-tinned}} into the sieve. Drain and shake dry. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Flake the tuna into the bowl. Stir in the sweetcorn and {{ing:mayonnaise}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Break the tuna up with the fork first, then fold everything together. Add pepper if you like.",
+     "look_for": "Chunky and coated, holding together on the fork, not sloppy."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Spread the filling over 4 slices of {{ing:bread-slice-medium}}. Top with the rest. About 3 minutes.",
+     "about_min": 3,
+     "how": "Spread to the edges and press the lids on gently.",
+     "note": "A whole tin of sweetcorn makes a generous filling; any left over keeps in the fridge for a day."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut each sandwich in half. Eat now, or wrap tightly to take out. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down gently with one hand and cut with a sawing bread knife so the filling stays put.",
+     "note": "To take out, wrap in baking paper or foil and keep cold. Eat the same day."
     }
    ]
   },
@@ -8924,26 +9425,40 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "two forks",
+    "a lemon squeezer",
+    "a small bowl",
+    "foil or baking paper, to take out"
+   ],
    "ingredients": [
     {
      "ref": "chicken-breast-roast",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, shredded"
     },
     {
      "ref": "avocado",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "ripe, mashed"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "cos-lettuce",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed, dried and shredded"
     },
     {
      "ref": "tortilla-wrap",
@@ -8953,16 +9468,48 @@
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:chicken-breast-roast}}, {{ing:avocado}} and {{ing:lime}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the knife, board, forks, squeezer and bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:cos-lettuce}}."
+     "step_group": "Get ready",
+     "instruction": "Shred {{ing:chicken-breast-roast}} into strips with the two forks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Hold the chicken with one fork and pull along the grain with the other. Pick out any skin or gristle.",
+     "look_for": "Bite-sized strips about the width of a finger.",
+     "note": "Use cooked chicken within its use-by date and keep it in the fridge until needed."
     },
     {
-     "instruction": "Fill {{ing:tortilla-wrap}}."
+     "step_group": "Get ready",
+     "instruction": "Wash and dry {{ing:cos-lettuce}}. Shred it about 1 cm wide. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Get ready",
+     "instruction": "Squeeze the juice from {{ing:lime}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Halve and stone {{ing:avocado}}. Mash it in the bowl with the lime juice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scoop the flesh out with a spoon and mash with a fork. Add a pinch of salt.",
+     "look_for": "Mostly smooth with a few small lumps, and bright green. The lime stops it turning brown."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Spread the avocado down the middle of each {{ing:tortilla-wrap}}. Add the lettuce and chicken. About 3 minutes.",
+     "about_min": 3,
+     "how": "Keep the filling in a line across the middle, leaving about 3 cm clear at each end so it rolls."
+    },
+    {
+     "step_group": "Roll",
+     "instruction": "Fold in the sides, roll up tightly and cut in half on a slant. About 2 minutes.",
+     "about_min": 2,
+     "how": "Fold the bottom edge up over the filling, tuck in both sides, then roll away from you, keeping it tight.",
+     "look_for": "A firm roll that holds together, seam side down.",
+     "note": "If the wraps crack, warm each one for 10 seconds in the microwave to make it bendy. Wrap in foil to take out; keep cold."
     }
    ]
   },
@@ -8978,6 +9525,17 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "a vegetable peeler",
+    "a coarse grater",
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "a butter knife",
+    "foil or baking paper, to take out"
+   ],
    "ingredients": [
     {
      "ref": "hummus",
@@ -8987,17 +9545,20 @@
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and coarsely grated"
     },
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "seeds scooped out, cut into thin sticks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and thinly sliced"
     },
     {
      "ref": "tortilla-wrap",
@@ -9007,16 +9568,49 @@
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:hummus}}, {{ing:carrot-medium}} and {{ing:cucumber}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the peeler, grater, knife, board and teaspoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:pepper-bell}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and coarsely grate {{ing:carrot-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Grate long strokes along the carrot for longer strands. Mind your knuckles on the last bit."
     },
     {
-     "instruction": "Fill {{ing:tortilla-wrap}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cucumber}} lengthways, scoop out the seeds and cut into thin sticks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Run the teaspoon down the middle to lift out the seeds; they make wraps watery.",
+     "look_for": "Sticks about 5 mm thick and as long as the wrap is wide."
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}} and cut it into thin strips. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut round the stalk, pull it out with the seeds, then slice the flesh into strips.",
+     "look_for": "Strips about 5 mm wide."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Spread {{ing:hummus}} over each {{ing:tortilla-wrap}}, leaving a 2 cm border. About 2 minutes.",
+     "about_min": 2,
+     "note": "Hummus contains sesame."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Lay the carrot, cucumber and pepper in a line across the middle. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep the vegetables in a tight line, not spread all over, so the wrap closes."
+    },
+    {
+     "step_group": "Roll",
+     "instruction": "Fold in the sides, roll up tightly and cut in half on a slant. About 2 minutes.",
+     "about_min": 2,
+     "how": "Fold the bottom edge up over the filling, tuck in both sides, then roll away from you, keeping it tight.",
+     "look_for": "A firm roll that holds together, seam side down.",
+     "note": "If the wraps crack, warm each one for 10 seconds in the microwave to make it bendy. Wrap in foil to take out; keep cold."
     }
    ]
   },
@@ -9028,16 +9622,27 @@
    "default_slot": "lunch",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a bread knife and chopping board",
+    "a sharp knife",
+    "a butter knife",
+    "a toaster (optional)"
+   ],
    "ingredients": [
     {
      "ref": "bagel-plain",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "split"
     },
     {
      "ref": "cream-cheese",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "from the fridge"
     },
     {
      "ref": "smoked-salmon",
@@ -9047,26 +9652,56 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "fresh-dill",
      "quantity": 5,
-     "unit": "g"
+     "unit": "g",
+     "prep": "fronds picked and chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:bagel-plain}}, {{ing:cream-cheese}} and {{ing:smoked-salmon}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the knives and board. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Split {{ing:bagel-plain}} in half across the middle. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lay each bagel flat with your hand on top and saw through sideways with the bread knife, keeping your fingers above the blade.",
+     "note": "Toast them if you like, and let them cool for a minute so the cheese does not melt."
     },
     {
-     "instruction": "Fill {{ing:fresh-dill}}."
+     "step_group": "Get ready",
+     "instruction": "Pick the fronds from {{ing:fresh-dill}} and chop them roughly. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into 8 wedges. Flick out the pips. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Spread {{ing:cream-cheese}} thickly over the cut sides. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Drape {{ing:smoked-salmon}} over the bottom halves in loose folds. About 2 minutes.",
+     "about_min": 2,
+     "how": "Fold it in loose ribbons rather than laying it flat; it looks generous and is easier to bite.",
+     "note": "Keep the salmon in the fridge until now and use it by its date."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze a lemon wedge over each. Scatter the dill and some black pepper. Lids on. About 1 minute.",
+     "about_min": 1,
+     "note": "Serve the rest of the lemon wedges on the side."
     }
    ]
   },
@@ -9080,6 +9715,15 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp or serrated knife and chopping board",
+    "a bread knife",
+    "a butter knife",
+    "kitchen paper"
+   ],
    "ingredients": [
     {
      "ref": "ham-slice",
@@ -9089,12 +9733,14 @@
     {
      "ref": "cos-lettuce",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed, dried and torn"
     },
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "mayonnaise",
@@ -9109,16 +9755,38 @@
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:ham-slice}}, {{ing:cos-lettuce}} and {{ing:tomato-medium}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knives, bowl and bread. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:mayonnaise}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:tomato-medium}} into thin rounds. Lay them on kitchen paper with a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Rounds about 5 mm thick. The salt draws out juice the paper soaks up, so the bread stays dry."
     },
     {
-     "instruction": "Fill {{ing:bread-slice-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Wash and dry {{ing:cos-lettuce}}. Tear into pieces the size of the bread. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Fill",
+     "instruction": "Spread {{ing:mayonnaise}} thinly over all {{ing:bread-slice-medium}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "On 4 slices, layer lettuce, then {{ing:ham-slice}}, then tomato. Top and press. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lettuce goes next to the bread to keep the tomato juice off it. Fold the ham in loose waves, one and a half slices each."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut each sandwich in half. Eat now, or wrap tightly to take out. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down gently with one hand and cut with a sawing bread knife so the filling stays put.",
+     "note": "To take out, wrap in baking paper or foil and keep cold. Eat the same day."
     }
    ]
   },
@@ -9132,11 +9800,22 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a fine grater and a lemon squeezer",
+    "a sharp knife and chopping board",
+    "a medium bowl and a spoon",
+    "a bread knife",
+    "kitchen paper"
+   ],
    "ingredients": [
     {
      "ref": "prawns-cooked",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled, defrosted if frozen, patted dry"
     },
     {
      "ref": "mayonnaise",
@@ -9146,12 +9825,14 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "cos-lettuce",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed, dried and shredded"
     },
     {
      "ref": "bread-slice-medium",
@@ -9161,16 +9842,46 @@
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:prawns-cooked}}, {{ing:mayonnaise}} and {{ing:lemon}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the grater, squeezer, knives, board and bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:cos-lettuce}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:prawns-cooked}} dry on kitchen paper. Halve any big ones. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Dry, pink and firm with no water dripping off.",
+     "note": "Defrost frozen prawns covered in the fridge overnight. Keep them cold and use them the same day."
     },
     {
-     "instruction": "Fill {{ing:bread-slice-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:lemon}}, then squeeze out the juice. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Get ready",
+     "instruction": "Wash and dry {{ing:cos-lettuce}}. Shred it about 1 cm wide. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Stir the prawns, {{ing:mayonnaise}}, the zest and 1 tbsp lemon juice together. About 1 minute.",
+     "about_min": 1,
+     "how": "Taste and add more juice if you like it sharper. A little black pepper is good too.",
+     "look_for": "Prawns lightly coated, not swimming in mayonnaise."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Lay lettuce on 4 slices of {{ing:bread-slice-medium}}. Add the prawns. Top with the rest. About 3 minutes.",
+     "about_min": 3,
+     "how": "The lettuce under the prawns keeps the bread from going soggy."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut each sandwich in half. Eat now, or wrap tightly to take out. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down gently with one hand and cut with a sawing bread knife so the filling stays put.",
+     "note": "To take out, wrap in baking paper or foil and keep cold. Eat the same day."
     }
    ]
   },
@@ -9184,11 +9895,21 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a medium bowl and a spoon",
+    "a bread knife",
+    "a butter knife"
+   ],
    "ingredients": [
     {
      "ref": "chicken-breast-roast",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cut into 1 cm pieces"
     },
     {
      "ref": "mayonnaise",
@@ -9203,7 +9924,8 @@
     {
      "ref": "sultanas",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "bread-slice-medium",
@@ -9213,16 +9935,47 @@
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:chicken-breast-roast}}, {{ing:mayonnaise}} and {{ing:curry-powder}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the knives, board, bowl and spoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:sultanas}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-breast-roast}} into 1 cm pieces. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small, even pieces with no skin or gristle.",
+     "note": "Use cooked chicken within its use-by date and keep it in the fridge until needed."
     },
     {
-     "instruction": "Fill {{ing:bread-slice-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:sultanas}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "The filling",
+     "instruction": "Stir {{ing:curry-powder}} into {{ing:mayonnaise}} in the bowl. About 1 minute.",
+     "about_min": 1,
+     "how": "Mix until there are no dry streaks. Leave it a few minutes if you can; the raw taste of the powder softens.",
+     "look_for": "Evenly pale gold.",
+     "note": "Some curry powders contain wheat; check the label if you cook gluten-free."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Fold in the chicken and sultanas. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Every piece of chicken coated in yellow."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Spread the filling over 4 slices of {{ing:bread-slice-medium}}. Top with the rest. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut each sandwich in half. Eat now, or wrap tightly to take out. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down gently with one hand and cut with a sawing bread knife so the filling stays put.",
+     "note": "To take out, wrap in baking paper or foil and keep cold. Eat the same day."
     }
    ]
   },
@@ -9238,31 +9991,45 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a lemon squeezer",
+    "a small bowl and a teaspoon",
+    "foil or baking paper, to take out"
+   ],
    "ingredients": [
     {
      "ref": "falafel",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "ready-made, halved"
     },
     {
      "ref": "tahini",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "stirred well"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (1 cm)"
     },
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (1 cm)"
     },
     {
      "ref": "tortilla-wrap",
@@ -9272,16 +10039,54 @@
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:falafel}}, {{ing:tahini}} and {{ing:lemon}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the knife, board, squeezer, bowl and teaspoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:cucumber}} and {{ing:tomato-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:tahini}} in its jar, then measure it into the bowl. About 1 minute.",
+     "about_min": 1,
+     "how": "The oil separates on top in the jar; stir it back in first or the tahini will be stiff."
     },
     {
-     "instruction": "Fill {{ing:tortilla-wrap}}."
+     "step_group": "Get ready",
+     "instruction": "Squeeze the juice from {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Get ready",
+     "instruction": "Dice {{ing:cucumber}} and {{ing:tomato-medium}} into 1 cm pieces. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small, even cubes. Tip off any juice that collects on the board."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:falafel}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Shop falafel are cooked and fine cold. Warm them as the pack says if you prefer."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Stir the lemon juice into the tahini, then cold water a spoonful at a time. About 2 minutes.",
+     "about_min": 2,
+     "how": "Add a pinch of salt. Keep stirring between spoonfuls.",
+     "look_for": "It goes thick and pale first; that is normal. Stop when it pours like double cream.",
+     "note": "Tahini contains sesame."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "On each {{ing:tortilla-wrap}}, lay a line of salad and falafel. Drizzle with the sauce. About 3 minutes.",
+     "about_min": 3,
+     "how": "Keep the filling across the middle with about 3 cm clear at each end."
+    },
+    {
+     "step_group": "Roll",
+     "instruction": "Fold in the sides, roll up tightly and cut in half on a slant. About 2 minutes.",
+     "about_min": 2,
+     "how": "Fold the bottom edge up over the filling, tuck in both sides, then roll away from you, keeping it tight.",
+     "look_for": "A firm roll that holds together, seam side down.",
+     "note": "If the wraps crack, warm each one for 10 seconds in the microwave to make it bendy. Wrap in foil to take out; keep cold."
     }
    ]
   },
@@ -9295,21 +10100,34 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a bread knife and chopping board",
+    "a sharp knife",
+    "a sieve or colander",
+    "a teaspoon",
+    "kitchen paper"
+   ],
    "ingredients": [
     {
      "ref": "bread-roll-white",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "split"
     },
     {
      "ref": "mozzarella",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, patted dry and sliced"
     },
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     },
     {
      "ref": "pesto",
@@ -9319,21 +10137,54 @@
     {
      "ref": "rocket",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed and dried"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:bread-roll-white}}, {{ing:mozzarella}} and {{ing:tomato-medium}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the knives, board, sieve and teaspoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:pesto}}."
+     "step_group": "Get ready",
+     "instruction": "Split {{ing:bread-roll-white}} in half. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fill {{ing:rocket}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:mozzarella}}, pat dry and slice about 5 mm thick. About 2 minutes.",
+     "about_min": 2,
+     "how": "Squeeze each ball gently in kitchen paper first; wet mozzarella soaks the bread.",
+     "look_for": "Round slices that hold together."
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:tomato-medium}} into 5 mm rounds. Season with a pinch of salt. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rocket}} and dry it well. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Spread {{ing:pesto}} over the cut sides of the rolls. About 1 minute.",
+     "about_min": 1,
+     "note": "Check the pesto label: most contain parmesan, which is not vegetarian, and nuts."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "On the bottoms, overlap mozzarella and tomato. Add the rocket. Lids on and press. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut each roll in half. Eat now, or wrap to take out. About 1 minute.",
+     "about_min": 1,
+     "note": "To take out, wrap in baking paper and keep cold. Eat the same day."
     }
    ]
   },
@@ -9348,11 +10199,22 @@
     "vegetarian",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a tin opener and a sieve",
+    "a fine grater and a lemon squeezer",
+    "a sharp knife and chopping board",
+    "a medium bowl and a fork or potato masher",
+    "a bread knife"
+   ],
    "ingredients": [
     {
      "ref": "chickpeas-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "mayonnaise",
@@ -9362,12 +10224,14 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed and thinly sliced"
     },
     {
      "ref": "bread-slice-medium",
@@ -9377,16 +10241,50 @@
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:chickpeas-tinned}}, {{ing:mayonnaise}} and {{ing:lemon}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the tin opener, sieve, grater, squeezer, knives, board and bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:spring-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:chickpeas-tinned}}. Shake dry. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Fill {{ing:bread-slice-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:lemon}}, then squeeze out the juice. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Get ready",
+     "instruction": "Trim and thinly slice {{ing:spring-onion}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Thin green and white rings."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Crush the chickpeas in the bowl with the fork or masher. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "About half smashed and half in rough pieces, like chunky houmous. Not a smooth paste."
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Stir in {{ing:mayonnaise}}, the zest, half the juice and the spring onion. Season. About 1 minute.",
+     "about_min": 1,
+     "how": "Taste, then add more lemon juice, salt and pepper until it is bright.",
+     "note": "Mayonnaise contains egg. A vegan mayonnaise works the same."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Spread thickly over 4 slices of {{ing:bread-slice-medium}}. Top with the rest. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut each sandwich in half. Eat now, or wrap tightly to take out. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down gently with one hand and cut with a sawing bread knife so the filling stays put.",
+     "note": "To take out, wrap in baking paper or foil and keep cold. Eat the same day."
     }
    ]
   },
@@ -9400,11 +10298,20 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a bread knife",
+    "a butter knife"
+   ],
    "ingredients": [
     {
      "ref": "brie",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sliced (5 mm), rind on"
     },
     {
      "ref": "cranberry-sauce",
@@ -9414,7 +10321,8 @@
     {
      "ref": "rocket",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed and dried"
     },
     {
      "ref": "bread-slice-medium",
@@ -9424,13 +10332,38 @@
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:brie}}, {{ing:cranberry-sauce}} and {{ing:rocket}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knives, bowl and bread. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fill {{ing:bread-slice-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:brie}} about 5 mm thick, rind and all. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cold brie from the fridge cuts cleanly. Wipe the knife if it sticks.",
+     "note": "Mould-ripened cheese such as brie is not advised in pregnancy unless cooked."
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rocket}} and dry it well. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Spread {{ing:cranberry-sauce}} over 4 slices of {{ing:bread-slice-medium}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Lay the brie on top, then the rocket. Top with the other slices and press. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut each sandwich in half. Eat now, or wrap tightly to take out. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down gently with one hand and cut with a sawing bread knife so the filling stays put.",
+     "note": "To take out, wrap in baking paper or foil and keep cold. Eat the same day."
     }
    ]
   },
@@ -9445,6 +10378,14 @@
     "vegetarian",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife",
+    "a butter knife",
+    "a bread knife and chopping board"
+   ],
    "ingredients": [
     {
      "ref": "peanut-butter",
@@ -9454,7 +10395,8 @@
     {
      "ref": "banana-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced (5 mm)"
     },
     {
      "ref": "honey",
@@ -9469,13 +10411,35 @@
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:peanut-butter}}, {{ing:banana-medium}} and {{ing:honey}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the knives, board and bread. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains peanuts. Not suitable for anyone with a peanut allergy."
     },
     {
-     "instruction": "Fill {{ing:wholemeal-bread-slice}}."
+     "step_group": "Fill",
+     "instruction": "Spread {{ing:peanut-butter}} over 4 slices of {{ing:wholemeal-bread-slice}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir the jar first if the oil has risen. Spread right to the crusts."
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Fill",
+     "instruction": "Peel {{ing:banana-medium}} and slice 5 mm rounds straight onto the peanut butter. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "One overlapping layer covering each slice. Slicing it last keeps it from browning."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Drizzle {{ing:honey}} thinly over the banana. Top with the other slices and press. About 1 minute.",
+     "about_min": 1,
+     "note": "Honey is not suitable for babies under one."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut each sandwich in half. Eat now, or wrap tightly to take out. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down gently with one hand and cut with a sawing bread knife so the filling stays put.",
+     "note": "To take out, wrap in baking paper or foil and keep cold. Eat the same day."
     }
    ]
   },
@@ -9489,16 +10453,27 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 0,
+   "equipment": [
+    "a coarse grater",
+    "a sharp knife and chopping board",
+    "a butter knife",
+    "foil or baking paper, to take out"
+   ],
    "ingredients": [
     {
      "ref": "cheddar-cheese",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "coarsely grated"
     },
     {
      "ref": "apple-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and cut into thin matchsticks"
     },
     {
      "ref": "brown-sauce",
@@ -9508,7 +10483,8 @@
     {
      "ref": "cos-lettuce",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed, dried and shredded"
     },
     {
      "ref": "tortilla-wrap",
@@ -9518,16 +10494,46 @@
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:cheddar-cheese}}, {{ing:apple-medium}} and {{ing:brown-sauce}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the grater, knives and board. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:cos-lettuce}}."
+     "step_group": "Get ready",
+     "instruction": "Coarsely grate {{ing:cheddar-cheese}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Fill {{ing:tortilla-wrap}}."
+     "step_group": "Get ready",
+     "instruction": "Wash and dry {{ing:cos-lettuce}}. Shred it about 1 cm wide. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Get ready",
+     "instruction": "Quarter and core {{ing:apple-medium}}. Cut into thin matchsticks, skin on. About 3 minutes.",
+     "about_min": 3,
+     "how": "Slice each quarter thinly, then stack the slices and cut them into sticks.",
+     "look_for": "Sticks about 3 mm thick. Cut it last so it stays pale."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Spread {{ing:brown-sauce}} thinly down the middle of each {{ing:tortilla-wrap}}. About 1 minute.",
+     "about_min": 1,
+     "note": "A chunky sweet brown pickle works here too, in the same amount."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Add the cheese, apple and lettuce in a line across the middle. About 2 minutes.",
+     "about_min": 2,
+     "how": "Leave about 3 cm clear at each end so the wrap closes."
+    },
+    {
+     "step_group": "Roll",
+     "instruction": "Fold in the sides, roll up tightly and cut in half on a slant. About 2 minutes.",
+     "about_min": 2,
+     "how": "Fold the bottom edge up over the filling, tuck in both sides, then roll away from you, keeping it tight.",
+     "look_for": "A firm roll that holds together, seam side down.",
+     "note": "If the wraps crack, warm each one for 10 seconds in the microwave to make it bendy. Wrap in foil to take out; keep cold."
     }
    ]
   },
@@ -9543,11 +10549,22 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a vegetable peeler and a coarse grater",
+    "a medium bowl and a balloon whisk (or a stick blender)",
+    "kitchen paper",
+    "foil or baking paper, to take out"
+   ],
    "ingredients": [
     {
      "ref": "tofu-silken",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained"
     },
     {
      "ref": "peanut-butter",
@@ -9562,12 +10579,14 @@
     {
      "ref": "red-cabbage",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely shredded"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and coarsely grated"
     },
     {
      "ref": "tortilla-wrap",
@@ -9577,16 +10596,49 @@
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:tofu-silken}}, {{ing:peanut-butter}} and {{ing:soy-sauce}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the knife, board, peeler, grater, bowl and whisk. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains peanuts. Soy sauce usually contains wheat."
     },
     {
-     "instruction": "Add {{ing:red-cabbage}} and {{ing:carrot-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Tip the water off {{ing:tofu-silken}} and pat it dry gently. About 1 minute.",
+     "about_min": 1,
+     "how": "Silken tofu is soft and breaks at a touch; that does not matter here, as it is whisked smooth."
     },
     {
-     "instruction": "Fill {{ing:tortilla-wrap}}."
+     "step_group": "Get ready",
+     "instruction": "Finely shred {{ing:red-cabbage}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Thin ribbons, about 2 mm, with no thick core pieces.",
+     "technique": "shred-cabbage"
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Get ready",
+     "instruction": "Peel and coarsely grate {{ing:carrot-medium}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Whisk the tofu, {{ing:peanut-butter}} and {{ing:soy-sauce}} in the bowl until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Beat hard with the whisk, or use the stick blender for the smoothest sauce.",
+     "look_for": "Thick, smooth and pale, like thick yoghurt. Lumps of tofu mean a bit more whisking."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Spread the sauce over each {{ing:tortilla-wrap}}. Add the cabbage and carrot in a line. About 3 minutes.",
+     "about_min": 3,
+     "how": "Leave a 2 cm border of sauce-free wrap and keep the vegetables across the middle."
+    },
+    {
+     "step_group": "Roll",
+     "instruction": "Fold in the sides, roll up tightly and cut in half on a slant. About 2 minutes.",
+     "about_min": 2,
+     "how": "Fold the bottom edge up over the filling, tuck in both sides, then roll away from you, keeping it tight.",
+     "look_for": "A firm roll that holds together, seam side down.",
+     "note": "If the wraps crack, warm each one for 10 seconds in the microwave to make it bendy. Wrap in foil to take out; keep cold."
     }
    ]
   },
@@ -9598,16 +10650,27 @@
    "default_slot": "lunch",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a plate for the beetroot",
+    "a medium bowl and a fork",
+    "a toaster (optional)"
+   ],
    "ingredients": [
     {
      "ref": "smoked-mackerel",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skinned and flaked, bones removed"
     },
     {
      "ref": "beetroot",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "ready-cooked, sliced"
     },
     {
      "ref": "creme-fraiche",
@@ -9617,7 +10680,8 @@
     {
      "ref": "watercress",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thick stalks removed"
     },
     {
      "ref": "pitta-bread",
@@ -9627,16 +10691,47 @@
    ],
    "steps": [
     {
-     "instruction": "Mix, slice or mash {{ing:smoked-mackerel}}, {{ing:beetroot}} and {{ing:creme-fraiche}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the knife, board, plate, bowl and fork. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:watercress}}."
+     "step_group": "Get ready",
+     "instruction": "Peel the skin off {{ing:smoked-mackerel}}. Flake it into the bowl, checking for bones. About 3 minutes.",
+     "about_min": 3,
+     "how": "The skin lifts off in one piece. Run your fingers through the flakes to feel for fine bones.",
+     "look_for": "Chunky flakes, no skin, no bones."
     },
     {
-     "instruction": "Fill {{ing:pitta-bread}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:beetroot}} and slice into thin rounds on the plate. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use ready-cooked beetroot from a vacuum pack, not pickled. Slice on the plate so the board does not stain.",
+     "look_for": "Rounds about 3 mm thick."
     },
     {
-     "instruction": "Cut in half to serve, or wrap tightly to take out."
+     "step_group": "Get ready",
+     "instruction": "Pick the thick stalks off {{ing:watercress}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Fold {{ing:creme-fraiche}} into the mackerel with the fork. Add black pepper. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Chunky and creamy, with the flakes still showing. Over-mixing turns it to paste."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Slit each {{ing:pitta-bread}} along one long edge to open a pocket. About 1 minute.",
+     "about_min": 1,
+     "note": "Warm them in the toaster for a minute first if you like: they puff up and open without tearing. Let them cool a little."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Fill each pitta with watercress, then the mackerel, then the beetroot. About 3 minutes.",
+     "about_min": 3,
+     "how": "Beetroot goes in last so it does not stain everything pink.",
+     "note": "Contains fish. Keep the mackerel cold and eat the same day."
     }
    ]
   },
