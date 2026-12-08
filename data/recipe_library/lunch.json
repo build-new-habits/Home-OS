@@ -185,6 +185,14 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "equipment": [
+    "a tin opener and sieve",
+    "a mixing bowl and fork",
+    "a sharp knife and chopping board"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -195,7 +203,8 @@
     {
      "ref": "tuna-tinned-in-spring-water",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "mayonnaise",
@@ -205,32 +214,56 @@
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "lettuce-iceberg",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "shredded"
     }
    ],
    "steps": [
     {
-     "instruction": "Drain {{ing:tuna-tinned-in-spring-water}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the sieve, bowl, fork, board and knife. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Mix it with {{ing:mayonnaise}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tuna-tinned-in-spring-water}} well. Tip into the bowl. About 1 minute.",
+     "about_min": 1,
+     "how": "Press it in the sieve with the fork. Wet tuna makes a soggy wrap."
     },
     {
-     "instruction": "Chop {{ing:spring-onion}} and stir it in."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Shred {{ing:lettuce-iceberg}}."
+     "step_group": "Get ready",
+     "instruction": "Shred {{ing:lettuce-iceberg}} into thin ribbons. About 2 minutes.",
+     "about_min": 2,
+     "technique": "shred-cabbage"
     },
     {
-     "instruction": "Spread the tuna down the middle of {{ing:tortilla-wrap}}. Add lettuce."
+     "step_group": "Make",
+     "instruction": "Mash the tuna with {{ing:mayonnaise}} and the spring onion. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Flaky and creamy, no dry patches."
     },
     {
-     "instruction": "Fold the ends in, then roll it up."
+     "step_group": "Make",
+     "instruction": "Spread the tuna down the middle of {{ing:tortilla-wrap}}. Top with lettuce. About 1 minute.",
+     "about_min": 1,
+     "how": "Leave a 3 cm gap at each end and down both sides, so it folds."
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Fold the ends in, then roll up tightly. About 1 minute.",
+     "about_min": 1,
+     "look_for": "A firm roll with the seam underneath. Cut in half on the slant if you like."
     }
    ],
    "swaps": [
@@ -375,27 +408,41 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 35,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large saucepan",
+    "a wooden spoon",
+    "a measuring jug",
+    "a stick blender or jug blender"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "chopped-tomatoes-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "opened"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "stock-vegetable",
      "quantity": 500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "olive-oil",
@@ -410,36 +457,67 @@
     {
      "ref": "fresh-basil",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, saucepan, spoon, jug and blender. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a pan on a medium heat with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Cook the onion 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. About 1 minute.",
+     "about_min": 1,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it. Cook 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Make up {{ing:stock-vegetable}} in the jug. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, {{ing:stock-vegetable}} and {{ing:sugar-caster}}."
+     "step_group": "The base",
+     "instruction": "On a medium heat, cook the onion in {{ing:olive-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Add a pinch of salt. Stir every minute or two.",
+     "look_for": "Soft, see-through and sweet-smelling. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Simmer 20 minutes.",
-     "duration_min": 20
+     "step_group": "The base",
+     "instruction": "Add the garlic. Cook on medium for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells sweet. Do not let it brown."
     },
     {
-     "instruction": "Blend until smooth."
+     "step_group": "The soup",
+     "instruction": "Add the tomatoes, stock and {{ing:sugar-caster}}. Simmer on low for 20 minutes.",
+     "duration_min": 20,
+     "how": "Bring to a bubble, then turn down so it ticks over gently. Stir now and then.",
+     "look_for": "Thicker, darker red, and the onion is very soft.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Tear {{ing:fresh-basil}} in."
+     "step_group": "The soup",
+     "instruction": "Off the heat, blend until smooth, about 2 minutes.",
+     "about_min": 2,
+     "how": "A stick blender in the pan, kept under the surface. In a jug blender, fill only halfway and hold the lid with a cloth.",
+     "look_for": "Smooth and even, no lumps of onion."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tear in {{ing:fresh-basil}}. Taste and season. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ]
   },

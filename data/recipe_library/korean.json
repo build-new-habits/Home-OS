@@ -350,12 +350,28 @@
     "vegan",
     "dairy_free"
    ],
-   "method_note": "Pressing the tofu helps it crisp. Wrap it in kitchen roll under a heavy pan for 10 minutes.",
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 22,
+   "wait_minutes": 10,
+   "equipment": [
+    "kitchen paper and a heavy pan for pressing",
+    "a sieve",
+    "a saucepan with a lid",
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a small jug",
+    "a large non-stick frying pan",
+    "a second saucepan for the broccoli",
+    "a garlic crusher"
+   ],
+   "method_note": "Pressing the tofu helps it crisp. Most gochujang is vegan, but check the label.",
    "ingredients": [
     {
      "ref": "tofu-firm",
      "quantity": 396,
-     "unit": "g"
+     "unit": "g",
+     "prep": "pressed, cut into 2 cm cubes"
     },
     {
      "ref": "cornflour",
@@ -385,17 +401,20 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "rice-basmati-dry",
      "quantity": 225,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "broccoli-head",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "sesame-seeds",
@@ -405,37 +424,72 @@
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
+     "step_group": "Get ready",
+     "instruction": "Wrap {{ing:tofu-firm}} in kitchen paper under a heavy pan. Press for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The paper soaked through and the block feels firmer.",
+     "note": "Less water means it crisps rather than steams."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in the sieve until the water runs clear. About 2 minutes.",
+     "about_min": 2,
+     "technique": "cook-rice",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:gochujang}}, {{ing:soy-sauce}}, {{ing:maple-syrup}} and 2 tbsp water in the jug. About 1 minute.",
+     "about_min": 1,
+     "while_waiting": true
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into florets. Crush {{ing:garlic-clove}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "cut-florets",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut the tofu into 2 cm cubes. Toss in {{ing:cornflour}} in the bowl. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Every side dusted with a thin white coat."
+    },
+    {
+     "step_group": "Rice",
+     "instruction": "Cook the rice for the time on the packet, about 12 minutes, covered, on a low heat.",
      "duration_min": 12,
+     "how": "Bring it to the boil in the water the packet gives, then turn to low and cover.",
+     "look_for": "Water gone, grains tender. Rest it covered off the heat.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Tofu",
+     "instruction": "On a medium-high heat, fry the tofu in {{ing:vegetable-oil}} for 10 minutes, turning.",
+     "duration_min": 10,
+     "how": "One layer, with space between. Turn each cube with tongs every 2 minutes.",
+     "look_for": "Golden and crisp on all sides. Pale and soft needs longer; smoking oil: turn it down.",
      "while_waiting": true
     },
     {
-     "instruction": "Cut {{ing:tofu-firm}} into bite-sized cubes. Toss in {{ing:cornflour}}."
-    },
-    {
-     "instruction": "Put a frying pan on a medium-high heat with {{ing:vegetable-oil}}."
-    },
-    {
-     "instruction": "Fry the tofu for 10 minutes, turning, until golden on all sides.",
-     "duration_min": 10
-    },
-    {
-     "instruction": "Mix {{ing:gochujang}}, {{ing:soy-sauce}} and {{ing:maple-syrup}} with 2 tablespoons of water."
-    },
-    {
-     "instruction": "Crush {{ing:garlic-clove}} into the pan. Add the sauce."
-    },
-    {
-     "instruction": "Stir for 2 minutes, until the tofu is sticky and coated.",
-     "duration_min": 2
-    },
-    {
-     "instruction": "Cut {{ing:broccoli-head}} into florets. Boil for 4 minutes, until tender.",
+     "step_group": "Greens",
+     "instruction": "On a high heat, boil the broccoli in a pan of water for 4 minutes.",
      "duration_min": 4,
+     "look_for": "Bright green, a knife slides into the stalk.",
+     "technique": "boil-veg",
      "while_waiting": true
     },
     {
-     "instruction": "Serve on the rice with the broccoli. Scatter {{ing:sesame-seeds}} over."
+     "step_group": "Tofu",
+     "instruction": "Turn to medium. Add the garlic and sauce. Stir for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Tofu sticky and evenly coated, sauce bubbling and thick. Catching dark at the edges: off the heat."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve on the rice with the broccoli. Scatter {{ing:sesame-seeds}} over. About 2 minutes.",
+     "about_min": 2
     }
    ],
    "swaps": [

@@ -199,7 +199,18 @@
    "dietary_tags": [
     "dairy_free"
    ],
-   "method_note": "Use crunchy peanut butter for more texture.",
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 15,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a measuring jug and whisk",
+    "a saucepan for the noodles",
+    "a colander",
+    "a wok or large frying pan",
+    "a wooden spoon or tongs"
+   ],
+   "method_note": "Contains peanuts. Use crunchy peanut butter for more texture.",
    "ingredients": [
     {
      "ref": "egg-noodles-dry",
@@ -209,17 +220,20 @@
     {
      "ref": "chicken-breast-skinless",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced (5 mm)"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into thin sticks"
     },
     {
      "ref": "peanut-butter",
@@ -244,7 +258,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "vegetable-oil",
@@ -254,37 +269,78 @@
     {
      "ref": "peanuts",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:egg-noodles-dry}} following the packet. Drain.",
-     "while_waiting": true
+     "step_group": "Get ready",
+     "instruction": "Put out the board, knife, jug, whisk, saucepan, colander, wok and spoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Slice {{ing:chicken-breast-skinless}} and {{ing:pepper-bell}} thinly. Cut {{ing:carrot-medium}} into thin sticks."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:chicken-breast-skinless}}, about 5 mm thick. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut across the grain. Wash the board and your hands before the vegetables.",
+     "look_for": "Even strips, so they all cook in the same time."
     },
     {
-     "instruction": "Whisk {{ing:peanut-butter}}, {{ing:soy-sauce}}, {{ing:coconut-milk-tinned}} and {{ing:curry-powder}} in a jug."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:pepper-bell}} into thin strips. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wok or large pan on a high heat."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Cut into thin sticks. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Matchstick-thin, so they soften in 3 minutes."
     },
     {
-     "instruction": "Stir-fry the chicken 5 minutes, until cooked through.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Whisk {{ing:peanut-butter}}, {{ing:soy-sauce}}, {{ing:coconut-milk-tinned}} and {{ing:curry-powder}} in the jug. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Smooth, with no lumps of peanut butter."
     },
     {
-     "instruction": "Add pepper and carrot. Stir-fry 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lime}} into wedges. Chop {{ing:peanuts}}. Line everything up by the hob. About 2 minutes.",
+     "about_min": 2,
+     "note": "Once the wok is hot, everything happens in about 10 minutes. There is no time to chop then."
     },
     {
-     "instruction": "Add the noodles and sauce. Toss 2 minutes, until hot and coated.",
-     "duration_min": 2
+     "step_group": "Noodles",
+     "instruction": "On a high heat, cook {{ing:egg-noodles-dry}} in boiling water for the time on the packet, about 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Soft and separated. Drain and toss with a few drops of oil so they do not stick.",
+     "technique": "cook-noodles"
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Scatter chopped {{ing:peanuts}}."
+     "step_group": "Fry",
+     "instruction": "On a high heat, stir-fry the chicken in {{ing:vegetable-oil}} for 5 minutes.",
+     "duration_min": 5,
+     "how": "Spread it out first, then keep it moving.",
+     "look_for": "White all through with no pink in the thickest strip, 75C. Golden at the edges.",
+     "note": "Chicken must reach 75C.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Add the pepper and carrot. Stir-fry on high for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Bright colours, softened but still with some crunch."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Add the noodles and sauce. Toss on medium for 2 minutes, until hot and coated.",
+     "duration_min": 2,
+     "look_for": "Sauce clinging to every strand, bubbling at the edges. Too thick: a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze over the lime. Scatter the peanuts. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [

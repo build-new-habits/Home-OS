@@ -14,6 +14,15 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 3,
+   "equipment": [
+    "a microwave (times are for 800 W)",
+    "a large microwave-safe mug (about 350 ml)",
+    "measuring spoons",
+    "a fork"
+   ],
    "method_note": "Times are for an 800 W microwave. Add a little longer at lower power, a little less at higher.",
    "course": "pudding",
    "ingredients": [
@@ -35,7 +44,8 @@
     {
      "ref": "egg-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature"
     },
     {
      "ref": "milk-whole",
@@ -50,18 +60,36 @@
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:flour-self-raising}}, {{ing:sugar-caster}} and {{ing:cocoa-powder}} in a large mug."
+     "step_group": "Get ready",
+     "instruction": "Put out a large mug, measuring spoons and a fork. About 1 minute.",
+     "about_min": 1,
+     "note": "A big mug matters: the sponge doubles as it rises."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}}, {{ing:milk-whole}} and {{ing:vegetable-oil}} with a fork until smooth."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:flour-self-raising}}, {{ing:sugar-caster}} and {{ing:cocoa-powder}} in the mug. About 1 minute.",
+     "about_min": 1,
+     "how": "Press out any lumps of cocoa with the back of the fork."
     },
     {
-     "instruction": "Microwave on high 90 seconds, until risen and set on top."
+     "step_group": "Get ready",
+     "instruction": "Beat in {{ing:egg-medium}}, {{ing:milk-whole}} and {{ing:vegetable-oil}} with the fork. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape round the bottom edge of the mug, where dry flour hides.",
+     "look_for": "Smooth, glossy batter with no dry pockets."
     },
     {
-     "instruction": "Leave 1 minute before eating.",
-     "note": "The mug is very hot.",
-     "duration_min": 1
+     "step_group": "Cook",
+     "instruction": "Microwave on high for 90 seconds, until risen and set on top.",
+     "duration_min": 2,
+     "look_for": "Risen above the rim, springy and dry on top. Wet in the middle: 10 seconds more. Rubbery means too long."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Leave for 1 minute before eating.",
+     "duration_min": 1,
+     "look_for": "Settled back a little and steaming less.",
+     "note": "The mug is very hot. Hold it with a cloth."
     }
    ]
   },
@@ -76,13 +104,25 @@
     "vegetarian",
     "gluten_free"
    ],
-   "method_note": "Times are for an 800 W microwave. Add a little longer at lower power, a little less at higher. For crisp skins, finish in a hot oven 10 minutes.",
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 14,
+   "equipment": [
+    "a microwave (times are for 800 W)",
+    "a fork",
+    "a microwave-safe plate",
+    "a microwave-safe bowl and plate to cover",
+    "a grater",
+    "a sharp knife"
+   ],
+   "method_note": "Times are for an 800 W microwave. Add a little longer at lower power, a little less at higher. For crisp skins, finish in a 200C oven for 10 minutes.",
    "course": "main",
    "ingredients": [
     {
      "ref": "potato-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed, pricked all over"
     },
     {
      "ref": "baked-beans",
@@ -92,7 +132,8 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     },
     {
      "ref": "butter-unsalted",
@@ -102,18 +143,47 @@
    ],
    "steps": [
     {
-     "instruction": "Prick {{ing:potato-large}} all over with a fork."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:potato-large}}. Prick all over with a fork. About 2 minutes.",
+     "about_min": 2,
+     "how": "Eight or so pricks each, all the way round. Steam escapes through them instead of bursting the skin."
     },
     {
-     "instruction": "Microwave on high 10 minutes, turning halfway, until soft all through.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. Tip {{ing:baked-beans}} into the bowl. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Heat {{ing:baked-beans}} in a covered bowl 2 minutes, stirring once.",
-     "duration_min": 2
+     "step_group": "Potatoes",
+     "instruction": "On a plate, microwave the potatoes on high for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Skin starting to wrinkle and steam rising.",
+     "technique": "bake-potato"
     },
     {
-     "instruction": "Split the potatoes. Add {{ing:butter-unsalted}}, the beans and grated {{ing:cheddar-cheese}}."
+     "step_group": "Potatoes",
+     "instruction": "Turn them over. Microwave on high for 5 minutes more, until soft.",
+     "duration_min": 5,
+     "how": "Use a cloth: they are hot.",
+     "look_for": "A knife slides into the middle with no hard core. Still firm: another 1–2 minutes."
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "Leave the potatoes on the side for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Still steaming. Resting lets the middle finish evenly.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Beans",
+     "instruction": "Cover the beans. Microwave on high for 2 minutes, stirring once.",
+     "duration_min": 2,
+     "look_for": "Bubbling at the edges and hot in the middle. Spitting means take them out."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Split the potatoes. Add {{ing:butter-unsalted}}, the beans and the cheese. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -126,6 +196,16 @@
    "default_serves": 1,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 2,
+   "cook_minutes": 5,
+   "equipment": [
+    "a microwave (times are for 800 W)",
+    "a large microwave-safe bowl",
+    "a measuring jug",
+    "a spoon",
+    "a knife"
    ],
    "method_note": "Times are for an 800 W microwave. Add a little longer at lower power, a little less at higher.",
    "ingredients": [
@@ -142,7 +222,8 @@
     {
      "ref": "banana-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     },
     {
      "ref": "honey",
@@ -152,19 +233,33 @@
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:oats-rolled}} and {{ing:milk-semi-skimmed}} in a large bowl.",
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:oats-rolled}} and {{ing:milk-semi-skimmed}} in a large bowl. Stir. About 1 minute.",
+     "about_min": 1,
      "note": "A big bowl stops it boiling over."
     },
     {
-     "instruction": "Microwave on high 2 minutes. Stir.",
-     "duration_min": 2
+     "step_group": "Cook",
+     "instruction": "Microwave on high for 2 minutes. Stir.",
+     "duration_min": 2,
+     "look_for": "Starting to thicken at the edges. Rising near the rim: stop and stir."
     },
     {
-     "instruction": "Microwave 1 minute more, until thick and creamy.",
-     "duration_min": 1
+     "step_group": "Cook",
+     "instruction": "Microwave on high for 1 minute more, until thick and creamy.",
+     "duration_min": 1,
+     "look_for": "Thick and creamy, oats soft. Too thick: a splash more milk."
     },
     {
-     "instruction": "Slice {{ing:banana-medium}} on top. Drizzle with {{ing:honey}}."
+     "step_group": "Cook",
+     "instruction": "Leave for 1 minute. Slice {{ing:banana-medium}} while it stands.",
+     "duration_min": 1,
+     "look_for": "It thickens a little more as it settles."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lay the banana on top. Drizzle with {{ing:honey}}. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -177,6 +272,16 @@
    "default_serves": 1,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 2,
+   "cook_minutes": 5,
+   "equipment": [
+    "a microwave (times are for 800 W)",
+    "a microwave-safe bowl",
+    "a fork",
+    "a toaster",
+    "scissors"
    ],
    "method_note": "Times are for an 800 W microwave. Add a little longer at lower power, a little less at higher. Take them out slightly wet; they finish cooking in the bowl.",
    "ingredients": [
@@ -203,21 +308,46 @@
     {
      "ref": "chives",
      "quantity": 5,
-     "unit": "g"
+     "unit": "g",
+     "prep": "snipped"
     }
    ],
    "steps": [
     {
-     "instruction": "Beat {{ing:egg-medium}} and {{ing:milk-whole}} in a bowl. Add {{ing:butter-unsalted}}."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} and {{ing:milk-whole}} in the bowl. Add {{ing:butter-unsalted}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "One even yellow colour, no streaks of white."
     },
     {
-     "instruction": "Microwave on high 40 seconds. Stir with a fork."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:bread-slice-medium}} in the toaster, ready to go. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Microwave 30 seconds more. Stir. Repeat until barely set."
+     "step_group": "Eggs",
+     "instruction": "Microwave on high for 40 seconds. Stir with the fork.",
+     "duration_min": 1,
+     "how": "Push the set edges into the middle.",
+     "look_for": "Set round the edges, still runny in the middle.",
+     "technique": "scramble-eggs"
     },
     {
-     "instruction": "Toast {{ing:bread-slice-medium}}. Spoon the eggs on top. Snip over {{ing:chives}}."
+     "step_group": "Eggs",
+     "instruction": "Start the toast. Microwave the eggs for 30 seconds more. Stir.",
+     "duration_min": 1,
+     "look_for": "Soft curds forming, still wet."
+    },
+    {
+     "step_group": "Eggs",
+     "instruction": "Microwave in 15 second bursts, stirring, until barely set. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Soft, glossy curds that still look a little wet. Dry and rubbery means too far."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the eggs onto the toast. Snip {{ing:chives}} over. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -232,7 +362,19 @@
     "vegetarian",
     "gluten_free"
    ],
-   "method_note": "Times are for an 800 W microwave. Add a little longer at lower power, a little less at higher.",
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 18,
+   "equipment": [
+    "a microwave (times are for 800 W)",
+    "a sharp knife and chopping board",
+    "a large microwave-safe bowl (about 2 litres)",
+    "a plate to cover",
+    "a measuring jug",
+    "a fine grater",
+    "a spoon"
+   ],
+   "method_note": "Times are for an 800 W microwave. Add a little longer at lower power, a little less at higher. Most parmesan is made with animal rennet; use a vegetarian hard cheese to keep it vegetarian.",
    "course": "main",
    "ingredients": [
     {
@@ -243,12 +385,14 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "mushroom-chestnut",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     },
     {
      "ref": "rice-arborio-dry",
@@ -258,33 +402,63 @@
     {
      "ref": "stock-vegetable",
      "quantity": 500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot, from the kettle"
     },
     {
      "ref": "parmesan",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}}. Put in a large bowl with {{ing:butter-unsalted}}. Microwave 2 minutes.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Slice {{ing:mushroom-chestnut}}. Add with {{ing:rice-arborio-dry}}. Stir to coat."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:mushroom-chestnut}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add half of {{ing:stock-vegetable}}, hot. Cover loosely. Microwave 6 minutes.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} hot in the jug. Grate {{ing:parmesan}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Stir. Add the rest of the stock. Microwave 6 minutes more, until the rice is tender.",
-     "duration_min": 6
+     "step_group": "Risotto",
+     "instruction": "Put the onion and {{ing:butter-unsalted}} in the bowl. Microwave on high for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Butter melted, onion starting to soften and smell sweet."
     },
     {
-     "instruction": "Stir in grated {{ing:parmesan}}. Leave 2 minutes to thicken.",
-     "duration_min": 2
+     "step_group": "Risotto",
+     "instruction": "Stir in the mushrooms and {{ing:rice-arborio-dry}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Every grain shiny with butter."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Add half the hot stock. Cover loosely. Microwave on high for 6 minutes.",
+     "duration_min": 6,
+     "how": "Leave a gap at the edge of the plate for steam.",
+     "look_for": "Most of the stock soaked up, rice swelling."
+    },
+    {
+     "step_group": "Risotto",
+     "instruction": "Stir. Add the rest of the stock. Microwave uncovered on high for 6 minutes more.",
+     "duration_min": 6,
+     "look_for": "Rice tender with a slight bite, in a loose creamy sauce. Chalky middle: 1–2 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir in the cheese. Leave for 2 minutes to thicken.",
+     "duration_min": 2,
+     "look_for": "Creamy and slowly spreads when spooned onto a plate. Stiff: a splash of hot water."
     }
    ],
    "swaps": [
@@ -304,13 +478,24 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 8,
+   "equipment": [
+    "a microwave (times are for 800 W)",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a shallow microwave-safe dish",
+    "a plate to cover"
+   ],
    "method_note": "Times are for an 800 W microwave. Add a little longer at lower power, a little less at higher.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pak-choi",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved lengthways and rinsed"
     },
     {
      "ref": "salmon-fillet",
@@ -320,7 +505,8 @@
     {
      "ref": "ginger-fresh",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "soy-sauce",
@@ -330,7 +516,8 @@
     {
      "ref": "spring-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "rice-white-cooked",
@@ -340,20 +527,44 @@
    ],
    "steps": [
     {
-     "instruction": "Halve {{ing:pak-choi}}. Lay in a shallow dish."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:pak-choi}} lengthways. Rinse out any grit. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Put {{ing:salmon-fillet}} on top. Spoon over {{ing:soy-sauce}} and grated {{ing:ginger-fresh}}."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:ginger-fresh}}. Slice {{ing:spring-onion}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the ginger skin off with a teaspoon first."
     },
     {
-     "instruction": "Cover with a plate. Microwave on high 4 minutes, until the fish flakes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Lay the pak choi in the dish. Put {{ing:salmon-fillet}} on top. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat {{ing:rice-white-cooked}} for the time on the pouch."
+     "step_group": "Get ready",
+     "instruction": "Spoon {{ing:soy-sauce}} and the ginger over the fish. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Scatter sliced {{ing:spring-onion}} over the fish. Serve with the rice."
+     "step_group": "Cook",
+     "instruction": "Cover with a plate. Microwave on high for 4 minutes, until the fish flakes.",
+     "duration_min": 4,
+     "how": "Lift the plate away from you; the steam is hot.",
+     "look_for": "Opaque all through and flakes when pressed with a fork. Still glassy in the middle: 30 seconds more.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Heat {{ing:rice-white-cooked}} for the time on the pouch, about 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Steaming hot all through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the spring onion over the fish. Serve with the rice. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -367,7 +578,17 @@
    "dietary_tags": [
     "vegetarian"
    ],
-   "method_note": "Times are for an 800 W microwave. Add a little longer at lower power, a little less at higher.",
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 13,
+   "equipment": [
+    "a microwave (times are for 800 W)",
+    "a large microwave-safe bowl (about 2 litres)",
+    "a grater",
+    "a spoon",
+    "a colander"
+   ],
+   "method_note": "Times are for an 800 W microwave. Add a little longer at lower power, a little less at higher. A big bowl stops the water boiling over.",
    "course": "main",
    "ingredients": [
     {
@@ -388,7 +609,8 @@
     {
      "ref": "cheddar-cheese",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     },
     {
      "ref": "mustard-dijon",
@@ -398,18 +620,46 @@
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:penne-dry}} and {{ing:water}} in a large bowl."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. Measure {{ing:milk-whole}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Microwave on high 10 minutes, stirring halfway, until the pasta is tender. Drain any water left.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:penne-dry}} and {{ing:water}} in the large bowl. About 1 minute.",
+     "about_min": 1,
+     "look_for": "The pasta covered by the water."
     },
     {
-     "instruction": "Stir in {{ing:milk-whole}}, grated {{ing:cheddar-cheese}} and {{ing:mustard-dijon}}."
+     "step_group": "Pasta",
+     "instruction": "Microwave on high for 5 minutes. Stir.",
+     "duration_min": 5,
+     "look_for": "Water bubbling and the pasta starting to soften. Close to the rim: stir and carry on."
     },
     {
-     "instruction": "Microwave 1 minute. Stir until smooth and saucy.",
-     "duration_min": 1
+     "step_group": "Pasta",
+     "instruction": "Microwave on high for 5 minutes more, until the pasta is tender.",
+     "duration_min": 5,
+     "look_for": "Tender with a slight bite. Still hard: 1 minute more with a splash of water."
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Drain any water left. About 1 minute.",
+     "about_min": 1,
+     "how": "Hold the bowl with a cloth; it is very hot.",
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "Stir in the milk, cheese and {{ing:mustard-dijon}}. Microwave on high for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Cheese starting to melt into the milk."
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "Stir for 1 minute until smooth and saucy.",
+     "about_min": 1,
+     "look_for": "A smooth sauce coating the pasta. Stringy lumps: 20 seconds more and stir again."
     }
    ]
   },
@@ -423,6 +673,18 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 7,
+   "equipment": [
+    "a microwave (times are for 800 W)",
+    "a 1 litre microwave-safe bowl",
+    "a mixing bowl",
+    "a wooden spoon or electric whisk",
+    "a metal spoon",
+    "a plate to cover",
+    "a serving plate"
+   ],
    "method_note": "Times are for an 800 W microwave. Add a little longer at lower power, a little less at higher.",
    "course": "pudding",
    "ingredients": [
@@ -434,7 +696,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened, plus a little for the bowl"
     },
     {
      "ref": "sugar-caster",
@@ -444,7 +707,8 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -459,21 +723,45 @@
    ],
    "steps": [
     {
-     "instruction": "Grease a 1 litre microwave-safe bowl. Spoon {{ing:golden-syrup}} into the bottom."
+     "step_group": "Get ready",
+     "instruction": "Grease the 1 litre bowl with a little of {{ing:butter-unsalted}}. Spoon in {{ing:golden-syrup}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rub butter all over the inside with kitchen paper so the sponge turns out cleanly."
     },
     {
-     "instruction": "Beat soft {{ing:butter-unsalted}} with {{ing:sugar-caster}}. Beat in {{ing:egg-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Beat the rest of the soft butter with {{ing:sugar-caster}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pale, fluffy and lighter in colour.",
+     "technique": "cream-butter-sugar"
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}} and {{ing:milk-whole}}. Spoon over the syrup."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in a little at a time. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Smooth. If it starts to curdle, add a spoonful of the flour."
     },
     {
-     "instruction": "Cover loosely. Microwave on high 4 minutes, until risen and springy.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Fold in {{ing:flour-self-raising}} and {{ing:milk-whole}}. Spoon over the syrup. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use a metal spoon and cut through the middle, turning the bowl as you go. Smooth the top.",
+     "look_for": "A soft batter that drops off the spoon, no streaks of flour.",
+     "technique": "fold"
     },
     {
-     "instruction": "Leave 2 minutes. Turn out onto a plate.",
-     "duration_min": 2
+     "step_group": "Cook",
+     "instruction": "Cover loosely. Microwave on high for 4 minutes, until risen and springy.",
+     "duration_min": 4,
+     "look_for": "Risen and springs back when pressed; a skewer comes out clean. Wet on top: 30 seconds more."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Leave for 2 minutes. Turn out onto the plate.",
+     "duration_min": 2,
+     "how": "Run a knife round the edge, put the plate on top, then turn both over together.",
+     "look_for": "The syrup runs down the sides.",
+     "note": "The syrup is very hot. Hold the bowl with a cloth."
     }
    ]
   },
@@ -490,18 +778,31 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 6,
+   "equipment": [
+    "a microwave (times are for 800 W)",
+    "a sharp knife and chopping board",
+    "a microwave-safe bowl",
+    "a plate to cover",
+    "a lemon squeezer",
+    "a colander"
+   ],
    "method_note": "Times are for an 800 W microwave. Add a little longer at lower power, a little less at higher.",
    "side": true,
    "ingredients": [
     {
      "ref": "broccoli-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "green-beans",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed"
     },
     {
      "ref": "olive-oil",
@@ -511,22 +812,48 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:broccoli-head}} into florets. Put in a bowl with {{ing:green-beans}} and 2 tbsp water."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into florets. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Florets about the same size, so they cook evenly.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Cover with a plate. Microwave on high 4 minutes, until bright green and tender.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:green-beans}}. Juice {{ing:lemon}}. About 3 minutes.",
+     "about_min": 3,
+     "technique": "trim-beans"
     },
     {
-     "instruction": "Drain."
+     "step_group": "Cook",
+     "instruction": "Put the greens in the bowl with 2 tbsp water. Cover with a plate. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Toss with {{ing:olive-oil}} and the juice of {{ing:lemon}}."
+     "step_group": "Cook",
+     "instruction": "Microwave on high for 4 minutes, until bright green and tender.",
+     "duration_min": 4,
+     "how": "Lift the plate away from you; the steam is hot.",
+     "look_for": "Bright green, a knife slides into a stalk with a little give. Dull green means too long.",
+     "technique": "microwave-veg"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Drain. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Toss with {{ing:olive-oil}} and the lemon juice. Season. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ]
   },
@@ -543,18 +870,31 @@
     "gluten_free",
     "dairy_free"
    ],
-   "method_note": "Times are for an 800 W microwave. Add a little longer at lower power, a little less at higher.",
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 12,
+   "equipment": [
+    "a microwave (times are for 800 W)",
+    "a fork",
+    "a microwave-safe plate",
+    "a sieve",
+    "a microwave-safe bowl and plate to cover",
+    "a sharp knife"
+   ],
+   "method_note": "Times are for an 800 W microwave and medium sweet potatoes. Add a little longer at lower power or for large ones.",
    "course": "main",
    "ingredients": [
     {
      "ref": "sweet-potato",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed, pricked all over"
     },
     {
      "ref": "black-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "cumin-ground",
@@ -569,23 +909,50 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Prick {{ing:sweet-potato}} all over."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:sweet-potato}}. Prick all over with a fork. About 2 minutes.",
+     "about_min": 2,
+     "how": "Eight or so pricks each. Steam escapes through them instead of bursting the skin."
     },
     {
-     "instruction": "Microwave on high 8 minutes, turning halfway, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:black-beans-tinned}}. Put in the bowl with {{ing:cumin-ground}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat drained {{ing:black-beans-tinned}} with {{ing:cumin-ground}} in a covered bowl 2 minutes.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Split the potatoes. Fill with the beans and {{ing:salsa-dip}}. Squeeze over {{ing:lime}}."
+     "step_group": "Potatoes",
+     "instruction": "On a plate, microwave the sweet potatoes on high for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Skin starting to wrinkle, a little juice oozing."
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "Turn them. Microwave on high for 4 minutes more, until soft.",
+     "duration_min": 4,
+     "how": "Use a cloth: they are hot.",
+     "look_for": "A knife slides through with no hard middle. Still firm: 1–2 minutes more."
+    },
+    {
+     "step_group": "Beans",
+     "instruction": "Cover the beans. Microwave on high for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Hot all through, smelling of cumin."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Split the potatoes. Fill with the beans and {{ing:salsa-dip}}. Squeeze over the lime. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -600,13 +967,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 17,
+   "equipment": [
+    "a microwave (times are for 800 W)",
+    "a sharp knife and chopping board",
+    "a large microwave-safe bowl (about 2 litres)",
+    "a plate to cover",
+    "a fork",
+    "a sieve",
+    "a spoon"
+   ],
    "method_note": "Times are for an 800 W microwave. Add a little longer at lower power, a little less at higher.",
    "course": "main",
    "ingredients": [
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "beef-mince-5-fat",
@@ -621,12 +1001,14 @@
     {
      "ref": "chopped-tomatoes-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "opened"
     },
     {
      "ref": "kidney-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "rice-white-cooked",
@@ -636,21 +1018,52 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}}. Put in a large bowl with {{ing:beef-mince-5-fat}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Microwave on high 5 minutes, breaking up the mince with a fork halfway.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:kidney-beans-tinned}}. Open {{ing:chopped-tomatoes-tinned}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Stir in {{ing:chilli-powder}}, {{ing:chopped-tomatoes-tinned}} and drained {{ing:kidney-beans-tinned}}."
+     "step_group": "Mince",
+     "instruction": "Put the onion and {{ing:beef-mince-5-fat}} in the bowl. Microwave on high for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "The mince is turning grey round the edges."
     },
     {
-     "instruction": "Cover loosely. Microwave 8 minutes, stirring halfway, until thick and the meat is cooked through.",
-     "duration_min": 8
+     "step_group": "Mince",
+     "instruction": "Break up the mince with a fork. Microwave on high for 2 minutes more.",
+     "duration_min": 2,
+     "how": "Press it apart into small crumbs.",
+     "look_for": "No pink left, in small crumbs. Pour off any fat that has pooled.",
+     "technique": "brown-mince"
     },
     {
-     "instruction": "Heat {{ing:rice-white-cooked}} for the time on the pouch."
+     "step_group": "Chilli",
+     "instruction": "Stir in {{ing:chilli-powder}}, the tomatoes and beans. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Chilli",
+     "instruction": "Cover loosely. Microwave on high for 4 minutes. Stir.",
+     "duration_min": 4,
+     "look_for": "Bubbling and starting to thicken."
+    },
+    {
+     "step_group": "Chilli",
+     "instruction": "Microwave on high, covered, for 4 minutes more, until thick.",
+     "duration_min": 4,
+     "look_for": "Thick enough to hold its shape on a spoon, steaming hot all through. Watery: 2 minutes uncovered."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Heat {{ing:rice-white-cooked}} for the time on the pouch, about 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Steaming hot all through."
     }
    ]
   },
@@ -667,13 +1080,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 6,
+   "equipment": [
+    "a microwave (times are for 800 W)",
+    "an apple corer or small sharp knife",
+    "a small bowl",
+    "a microwave-safe dish",
+    "a plate to cover"
+   ],
    "method_note": "Times are for an 800 W microwave. Add a little longer at lower power, a little less at higher.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "apple-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored, skin scored round the middle"
     },
     {
      "ref": "sultanas",
@@ -693,17 +1117,35 @@
    ],
    "steps": [
     {
-     "instruction": "Core {{ing:apple-medium}}. Score a line round the middle of each."
+     "step_group": "Get ready",
+     "instruction": "Core {{ing:apple-medium}}. Score a line round the middle of each. About 3 minutes.",
+     "about_min": 3,
+     "how": "Push the corer straight down from the stalk. Score through the skin only.",
+     "note": "The line stops the skin bursting as the apple swells."
     },
     {
-     "instruction": "Mix {{ing:sultanas}} with {{ing:cinnamon-ground}}. Stuff into the apples."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:sultanas}} with {{ing:cinnamon-ground}} in the bowl. Stuff into the apples. About 2 minutes.",
+     "about_min": 2,
+     "how": "Press the fruit down with a teaspoon handle."
     },
     {
-     "instruction": "Stand in a dish. Pour over {{ing:maple-syrup}}."
+     "step_group": "Get ready",
+     "instruction": "Stand the apples in the dish. Pour over {{ing:maple-syrup}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cover. Microwave on high 4 minutes, until soft.",
-     "duration_min": 4
+     "step_group": "Cook",
+     "instruction": "Cover. Microwave on high for 4 minutes, until soft.",
+     "duration_min": 4,
+     "look_for": "Soft when pierced with a knife, skin split along the line. Still firm: 1 minute more. Collapsing means too far."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Leave for 2 minutes. Spoon the syrup over to serve.",
+     "duration_min": 2,
+     "look_for": "The syrup thickens slightly as it cools; the apple holds its shape.",
+     "note": "The middle stays very hot for a while."
     }
    ]
   },
