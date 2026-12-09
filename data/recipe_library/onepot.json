@@ -201,6 +201,20 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 45,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and two chopping boards (one for raw chicken)",
+    "a garlic crusher",
+    "a fine grater and a teaspoon",
+    "a small cup",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -212,17 +226,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "garam-masala",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "smoked-paprika",
@@ -232,12 +249,14 @@
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "double-cream",
@@ -252,7 +271,8 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "naan-bread",
@@ -262,35 +282,125 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, both boards, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:garam-masala}}, {{ing:smoked-paprika}} and {{ing:ginger-fresh}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Peel fresh ginger and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon; it follows the bumps better than a peeler. Grate across the fibres.",
+     "look_for": "A wet, fine paste with no stringy bits."
     },
     {
-     "instruction": "Add {{ing:chicken-thigh-boneless}}. Stir 3 minutes to seal.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:garam-masala}} and {{ing:smoked-paprika}} into the small cup. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "On the raw-meat board, cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 5 minutes.",
+     "about_min": 5,
+     "how": "Trim off any large pieces of fat. Wash your hands, the knife and the board in hot soapy water afterwards.",
+     "look_for": "Even chunks, so they all cook at the same rate."
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the chicken is cooked through.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in {{ing:double-cream}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, ginger and spices. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chicken. Turn to medium-high and stir for 3 minutes to seal.",
+     "duration_min": 3,
+     "how": "Turn the pieces so every side touches the pan.",
+     "look_for": "White on the outside all over and coated in spice. It is still raw inside; that is fine for now."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface and a deep red sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 20 minutes, stirring now and then, until thick.",
+     "duration_min": 20,
+     "how": "Small, lazy bubbles, not a boil. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Thick enough that a spoon drawn through leaves a gap for a moment. Catching on the bottom: add a splash of water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in {{ing:double-cream}}. Heat on low for 2 minutes, without boiling.",
+     "duration_min": 2,
+     "look_for": "An even orange sauce, steaming, with no streaks of white. Boiling hard can make cream split."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Check the biggest chunk of chicken is cooked through. About 1 minute.",
+     "about_min": 1,
+     "look_for": "75C in the middle, or white all the way through with clear juices. Any pink: simmer 5 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -305,6 +415,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and two chopping boards (one for raw chicken)",
+    "a garlic crusher",
+    "a small cup",
+    "a tin opener",
+    "a wooden spoon",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -316,72 +438,181 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "thai-green-curry-paste",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "green-beans",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and halved"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, both boards, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:thai-green-curry-paste}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:thai-green-curry-paste}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Many Thai curry pastes contain shrimp paste or fish sauce. Check the label for allergies."
     },
     {
-     "instruction": "Add {{ing:chicken-thigh-boneless}}. Stir 3 minutes to seal.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "On the raw-meat board, cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 5 minutes.",
+     "about_min": 5,
+     "how": "Trim off any large pieces of fat. Wash your hands, the knife and the board in hot soapy water afterwards.",
+     "look_for": "Even chunks, so they all cook at the same rate."
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:green-beans}}."
+     "step_group": "Get ready",
+     "instruction": "Trim the stalk ends off {{ing:green-beans}} and cut them in half. About 3 minutes.",
+     "about_min": 3,
+     "technique": "trim-beans"
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the chicken is cooked through.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}. Tear over {{ing:fresh-basil}}."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. Leave them whole for now. About 1 minute.",
+     "about_min": 1,
+     "note": "Basil goes black when cut early, so it is torn at the end."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and curry paste. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paste fries in the oil rather than sticking.",
+     "look_for": "The paste darkens a shade and the oil turns coloured. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chicken. Turn to medium-high and stir for 3 minutes to seal.",
+     "duration_min": 3,
+     "how": "Turn the pieces so every side touches the pan.",
+     "look_for": "White on the outside all over and coated in spice. It is still raw inside; that is fine for now."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 12 minutes, stirring now and then, until starting to thicken.",
+     "duration_min": 12,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes.",
+     "look_for": "Slightly thicker than when it went in, with orange-tinted oil on top. That oil is normal for Thai curry.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the beans. Simmer on low for 8 minutes more, until tender.",
+     "duration_min": 8,
+     "look_for": "The beans are tender but still bright. The chicken pieces are firm when pressed."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Check the biggest chunk of chicken is cooked through. About 1 minute.",
+     "about_min": 1,
+     "look_for": "75C in the middle, or white all the way through with clear juices. Any pink: simmer 5 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lime and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tear over the basil leaves. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -396,6 +627,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and two chopping boards (one for raw chicken)",
+    "a garlic crusher",
+    "a small cup",
+    "a tin opener",
+    "a wooden spoon",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -407,72 +650,180 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "thai-red-curry-paste",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 1 cm strips"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, both boards, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:thai-red-curry-paste}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:thai-red-curry-paste}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Many Thai curry pastes contain shrimp paste or fish sauce. Check the label for allergies."
     },
     {
-     "instruction": "Add {{ing:chicken-thigh-boneless}}. Stir 3 minutes to seal.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "On the raw-meat board, cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 5 minutes.",
+     "about_min": 5,
+     "how": "Trim off any large pieces of fat. Wash your hands, the knife and the board in hot soapy water afterwards.",
+     "look_for": "Even chunks, so they all cook at the same rate."
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:pepper-bell}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}} and cut into 1 cm strips. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut round the stalk, pull it out with the seeds, then tap out any loose seeds. Slice the flesh into strips."
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the chicken is cooked through.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and curry paste. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paste fries in the oil rather than sticking.",
+     "look_for": "The paste darkens a shade and the oil turns coloured. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chicken. Turn to medium-high and stir for 3 minutes to seal.",
+     "duration_min": 3,
+     "how": "Turn the pieces so every side touches the pan.",
+     "look_for": "White on the outside all over and coated in spice. It is still raw inside; that is fine for now."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 12 minutes, stirring now and then, until starting to thicken.",
+     "duration_min": 12,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes.",
+     "look_for": "Slightly thicker than when it went in, with orange-tinted oil on top. That oil is normal for Thai curry.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the peppers. Simmer on low for 8 minutes more, until tender.",
+     "duration_min": 8,
+     "look_for": "The peppers are tender but still bright. The chicken pieces are firm when pressed."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Check the biggest chunk of chicken is cooked through. About 1 minute.",
+     "about_min": 1,
+     "look_for": "75C in the middle, or white all the way through with clear juices. Any pink: simmer 5 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lime and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -487,6 +838,20 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and two chopping boards (one for raw chicken)",
+    "a garlic crusher",
+    "a small cup",
+    "a vegetable peeler",
+    "a small bowl",
+    "a tin opener",
+    "a wooden spoon",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -498,67 +863,159 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "massaman-curry-paste",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "potato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 2 cm cubes"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "peanuts",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, both boards, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:massaman-curry-paste}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:massaman-curry-paste}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Massaman paste often contains peanuts and shrimp paste. Check the label for allergies."
     },
     {
-     "instruction": "Add {{ing:chicken-thigh-boneless}}. Stir 3 minutes to seal.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "On the raw-meat board, cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 5 minutes.",
+     "about_min": 5,
+     "how": "Trim off any large pieces of fat. Wash your hands, the knife and the board in hot soapy water afterwards.",
+     "look_for": "Even chunks, so they all cook at the same rate."
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:potato-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}} and cut into 2 cm cubes. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Cubes about the size of a dice, all the same, so they soften together.",
+     "note": "Keep them in a bowl of cold water if they will wait more than 10 minutes, then drain.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the chicken is cooked through.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Scatter with chopped {{ing:peanuts}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:peanuts}}. Put them in the small bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about half the size of a peanut, with a little dust.",
+     "note": "Peanuts are a common allergy. Roasted unsalted peanuts are best."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and curry paste. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paste fries in the oil rather than sticking.",
+     "look_for": "The paste darkens a shade and the oil turns coloured. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chicken. Turn to medium-high and stir for 3 minutes to seal.",
+     "duration_min": 3,
+     "how": "Turn the pieces so every side touches the pan.",
+     "look_for": "White on the outside all over and coated in spice. It is still raw inside; that is fine for now."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk and potatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 20 minutes, stirring now and then, until the potatoes are tender.",
+     "duration_min": 20,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes.",
+     "look_for": "A knife slides into a potato cube with no push. Still firm: simmer 5 minutes more.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Check the biggest chunk of chicken is cooked through. About 1 minute.",
+     "about_min": 1,
+     "look_for": "75C in the middle, or white all the way through with clear juices. Any pink: simmer 5 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the peanuts. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -570,6 +1027,19 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and two chopping boards (one for raw chicken)",
+    "a garlic crusher",
+    "a small cup",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -581,32 +1051,38 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and thinly sliced"
     },
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm pieces"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -616,7 +1092,8 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "naan-bread",
@@ -626,35 +1103,132 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, both boards, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}} and {{ing:chilli-fresh}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:chilli-fresh}} lengthways, scrape out the seeds and thinly slice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the seeds out with a teaspoon. Wash your hands straight after, before you touch your eyes.",
+     "note": "Leave some seeds in if you like it hotter."
     },
     {
-     "instruction": "Add {{ing:chicken-thigh-boneless}}. Stir 3 minutes to seal.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:pepper-bell}}."
+     "step_group": "Get ready",
+     "instruction": "On the raw-meat board, cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 5 minutes.",
+     "about_min": 5,
+     "how": "Trim off any large pieces of fat. Wash your hands, the knife and the board in hot soapy water afterwards.",
+     "look_for": "Even chunks, so they all cook at the same rate."
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the chicken is cooked through.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}} and cut into 3 cm pieces. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Chunky squares. Jalfrezi peppers keep a little bite, so do not cut them small."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, chilli and curry powder. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chicken. Turn to medium-high and stir for 3 minutes to seal.",
+     "duration_min": 3,
+     "how": "Turn the pieces so every side touches the pan.",
+     "look_for": "White on the outside all over and coated in spice. It is still raw inside; that is fine for now."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface and a deep red sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 10 minutes, stirring now and then, until it starts to thicken.",
+     "duration_min": 10,
+     "how": "Small, lazy bubbles, not a boil. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Thicker than when it went in, with no watery pool at the edges.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the peppers. Simmer on low for 8 minutes more, until soft but not floppy.",
+     "duration_min": 8,
+     "look_for": "The peppers bend but still have a little bite, and the sauce clings to everything. Catching: add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Check the biggest chunk of chicken is cooked through. About 1 minute.",
+     "about_min": 1,
+     "look_for": "75C in the middle, or white all the way through with clear juices. Any pink: simmer 5 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -666,6 +1240,20 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and two chopping boards (one for raw chicken)",
+    "a garlic crusher",
+    "a fine grater and a teaspoon",
+    "a small cup",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -677,17 +1265,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "garam-masala",
      "quantity": 10,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "cumin-ground",
@@ -697,17 +1288,20 @@
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "spinach",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "large leaves roughly chopped"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -727,35 +1321,135 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, both boards, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:garam-masala}}, {{ing:cumin-ground}} and {{ing:ginger-fresh}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Peel fresh ginger and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon; it follows the bumps better than a peeler. Grate across the fibres.",
+     "look_for": "A wet, fine paste with no stringy bits."
     },
     {
-     "instruction": "Add {{ing:chicken-thigh-boneless}}. Stir 3 minutes to seal.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:garam-masala}} and {{ing:cumin-ground}} into the small cup. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:spinach}}."
+     "step_group": "Get ready",
+     "instruction": "On the raw-meat board, cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 5 minutes.",
+     "about_min": 5,
+     "how": "Trim off any large pieces of fat. Wash your hands, the knife and the board in hot soapy water afterwards.",
+     "look_for": "Even chunks, so they all cook at the same rate."
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the chicken is cooked through.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Roughly chop any large leaves of {{ing:spinach}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Bagged spinach is usually ready-washed. Loose spinach needs a rinse in cold water and a shake."
     },
     {
-     "instruction": "Swirl in {{ing:natural-yoghurt}}."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, ginger and spices. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chicken. Turn to medium-high and stir for 3 minutes to seal.",
+     "duration_min": 3,
+     "how": "Turn the pieces so every side touches the pan.",
+     "look_for": "White on the outside all over and coated in spice. It is still raw inside; that is fine for now."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface and a deep red sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 15 minutes, stirring now and then, until thickened.",
+     "duration_min": 15,
+     "how": "Small, lazy bubbles, not a boil. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Thicker than when it went in, with no watery pool at the edges.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "On medium, stir in the spinach a handful at a time. About 4 minutes, until all wilted.",
+     "about_min": 4,
+     "how": "Let each handful collapse before adding the next. It looks far too much at first; it shrinks to almost nothing.",
+     "look_for": "Dark green and soft all through the sauce, no stiff leaves left.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Check the biggest chunk of chicken is cooked through. About 1 minute.",
+     "about_min": 1,
+     "look_for": "75C in the middle, or white all the way through with clear juices. Any pink: simmer 5 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take the pan off the heat. Swirl in {{ing:natural-yoghurt}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Let the bubbling stop first, then drag spoonfuls through in a few loose swirls.",
+     "note": "Off the heat, so the yoghurt stays creamy rather than splitting into grains."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into warm bowls. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -767,6 +1461,22 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 45,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and two chopping boards (one for raw chicken)",
+    "a garlic crusher",
+    "a small cup",
+    "a sieve",
+    "a measuring jug",
+    "a vegetable peeler",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -778,17 +1488,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "cumin-ground",
@@ -798,17 +1511,20 @@
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "lentils-red-dry",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, deseeded, cut into 2 cm cubes"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -818,12 +1534,14 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "naan-bread",
@@ -833,35 +1551,141 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, both boards, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}} and {{ing:cumin-ground}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} and {{ing:cumin-ground}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Add {{ing:chicken-thigh-boneless}}. Stir 3 minutes to seal.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "On the raw-meat board, cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 5 minutes.",
+     "about_min": 5,
+     "how": "Trim off any large pieces of fat. Wash your hands, the knife and the board in hot soapy water afterwards.",
+     "look_for": "Even chunks, so they all cook at the same rate."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, {{ing:lentils-red-dry}} and {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and deseed {{ing:butternut-squash}}. Cut into 2 cm cubes. About 8 minutes.",
+     "about_min": 8,
+     "how": "Cut the neck from the round end, stand each piece flat and peel downwards. Scoop the seeds out with a spoon.",
+     "look_for": "Bright orange cubes, no green streaks of skin left on.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the chicken is cooked through.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:lentils-red-dry}} in the sieve under the cold tap. Measure 300 ml water. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rub them with your fingers under the tap. The water is for the lentils to drink as they cook.",
+     "look_for": "The water running through is much clearer than when you started."
     },
     {
-     "instruction": "Squeeze in {{ing:lemon}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and spices. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chicken. Turn to medium-high and stir for 3 minutes to seal.",
+     "duration_min": 3,
+     "how": "Turn the pieces so every side touches the pan.",
+     "look_for": "White on the outside all over and coated in spice. It is still raw inside; that is fine for now."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes, lentils, squash and 300 ml water. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 25 minutes, stirring now and then, until the lentils and squash are soft.",
+     "duration_min": 25,
+     "how": "Lentils sink and catch, so stir every 3 or 4 minutes, scraping the bottom. Add a splash of water if it gets too thick to stir.",
+     "look_for": "Lentils broken down into a thick sauce; a knife slides into the squash with no push.",
+     "technique": "cook-lentils"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Check the biggest chunk of chicken is cooked through. About 1 minute.",
+     "about_min": 1,
+     "look_for": "75C in the middle, or white all the way through with clear juices. Any pink: simmer 5 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lemon and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -876,6 +1700,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and two chopping boards (one for raw chicken)",
+    "a garlic crusher",
+    "a small cup",
+    "a tin opener",
+    "a wooden spoon",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -887,17 +1723,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "curry-leaves",
@@ -912,52 +1751,149 @@
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped (1 cm)"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, both boards, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}}, {{ing:curry-leaves}} and {{ing:cinnamon-stick}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Add {{ing:chicken-thigh-boneless}}. Stir 3 minutes to seal.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Set {{ing:curry-leaves}} and {{ing:cinnamon-stick}} beside the cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Fresh or dried curry leaves both work. Fresh ones spit in hot oil, so stand back a little."
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:tomato-medium}}."
+     "step_group": "Get ready",
+     "instruction": "On the raw-meat board, cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 5 minutes.",
+     "about_min": 5,
+     "how": "Trim off any large pieces of fat. Wash your hands, the knife and the board in hot soapy water afterwards.",
+     "look_for": "Even chunks, so they all cook at the same rate."
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the chicken is cooked through.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:tomato-medium}} into 1 cm pieces. Keep the juice. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, curry powder, curry leaves and cinnamon. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chicken. Turn to medium-high and stir for 3 minutes to seal.",
+     "duration_min": 3,
+     "how": "Turn the pieces so every side touches the pan.",
+     "look_for": "White on the outside all over and coated in spice. It is still raw inside; that is fine for now."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk and tomatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 20 minutes, stirring now and then, until slightly thickened.",
+     "duration_min": 20,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes.",
+     "look_for": "The tomato has melted into a creamy, golden sauce. Split and oily: stir in a splash of water off the heat.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Check the biggest chunk of chicken is cooked through. About 1 minute.",
+     "about_min": 1,
+     "look_for": "75C in the middle, or white all the way through with clear juices. Any pink: simmer 5 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift out the cinnamon stick. Taste and add a pinch of salt if needed. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lime and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -969,6 +1905,20 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a fine grater and a teaspoon",
+    "a small cup",
+    "a tin opener",
+    "a wooden spoon",
+    "kitchen paper",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -980,17 +1930,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "garam-masala",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "smoked-paprika",
@@ -1000,12 +1953,14 @@
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "king-prawns-raw",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled, defrosted if frozen, patted dry"
     },
     {
      "ref": "double-cream",
@@ -1020,7 +1975,8 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "naan-bread",
@@ -1030,32 +1986,119 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:garam-masala}}, {{ing:smoked-paprika}} and {{ing:ginger-fresh}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Peel fresh ginger and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon; it follows the bumps better than a peeler. Grate across the fibres.",
+     "look_for": "A wet, fine paste with no stringy bits."
     },
     {
-     "instruction": "Simmer 12 minutes, until thickened.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:garam-masala}} and {{ing:smoked-paprika}} into the small cup. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:king-prawns-raw}}. Simmer 4 minutes, until the prawns are pink.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:king-prawns-raw}} dry on kitchen paper. Keep them cold until needed. About 2 minutes.",
+     "about_min": 2,
+     "how": "If they are frozen, defrost them in the fridge overnight, or sealed in a bag in a bowl of cold water for about 30 minutes.",
+     "look_for": "Grey and see-through, with no ice. A dark line along the back can be pulled out with the knife tip.",
+     "note": "Prawns are shellfish."
     },
     {
-     "instruction": "Stir in {{ing:double-cream}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, ginger and spices. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface and a deep red sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 12 minutes, stirring now and then, until thick.",
+     "duration_min": 12,
+     "how": "Small, lazy bubbles, not a boil. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Thick enough that a spoon drawn through leaves a gap for a moment. Catching on the bottom: add a splash of water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the prawns. Simmer on medium-low for 4 minutes, until pink all through.",
+     "duration_min": 4,
+     "how": "Push them under the sauce and stir once or twice. Keep it at a gentle bubble so they stay tender.",
+     "look_for": "Pink all over and curled into a loose C. Cut the biggest one: no grey left inside. A tight O means overcooked."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in {{ing:double-cream}}. Heat on low for 2 minutes, without boiling.",
+     "duration_min": 2,
+     "look_for": "An even orange sauce, steaming, with no streaks of white. Boiling hard can make cream split."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1070,6 +2113,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 30,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a tin opener",
+    "a wooden spoon",
+    "kitchen paper"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -1081,69 +2136,169 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "thai-green-curry-paste",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "king-prawns-raw",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled, defrosted if frozen, patted dry"
     },
     {
      "ref": "green-beans",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and halved"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:thai-green-curry-paste}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:green-beans}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:thai-green-curry-paste}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Many Thai curry pastes contain shrimp paste or fish sauce. Check the label for allergies."
     },
     {
-     "instruction": "Simmer 12 minutes, until thickened.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:king-prawns-raw}} dry on kitchen paper. Keep them cold until needed. About 2 minutes.",
+     "about_min": 2,
+     "how": "If they are frozen, defrost them in the fridge overnight, or sealed in a bag in a bowl of cold water for about 30 minutes.",
+     "look_for": "Grey and see-through, with no ice. A dark line along the back can be pulled out with the knife tip.",
+     "note": "Prawns are shellfish."
     },
     {
-     "instruction": "Add {{ing:king-prawns-raw}}. Simmer 4 minutes, until the prawns are pink.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Trim the stalk ends off {{ing:green-beans}} and cut them in half. About 3 minutes.",
+     "about_min": 3,
+     "technique": "trim-beans"
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}. Tear over {{ing:fresh-basil}}."
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. Leave them whole for now. About 1 minute.",
+     "about_min": 1,
+     "note": "Basil goes black when cut early, so it is torn at the end."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and curry paste. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paste fries in the oil rather than sticking.",
+     "look_for": "The paste darkens a shade and the oil turns coloured. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the beans. Simmer on low for 8 minutes, until tender.",
+     "duration_min": 8,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes.",
+     "look_for": "The beans are tender but still bright and the sauce has thickened a little.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the prawns. Simmer on medium-low for 4 minutes, until pink all through.",
+     "duration_min": 4,
+     "how": "Push them under the sauce and stir once or twice. Keep it at a gentle bubble so they stay tender.",
+     "look_for": "Pink all over and curled into a loose C. Cut the biggest one: no grey left inside. A tight O means overcooked."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lime and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tear over the basil leaves. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1158,6 +2313,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 30,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a tin opener",
+    "a wooden spoon",
+    "kitchen paper"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -1169,69 +2336,168 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "thai-red-curry-paste",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "king-prawns-raw",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled, defrosted if frozen, patted dry"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 1 cm strips"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:thai-red-curry-paste}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:pepper-bell}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:thai-red-curry-paste}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Many Thai curry pastes contain shrimp paste or fish sauce. Check the label for allergies."
     },
     {
-     "instruction": "Simmer 12 minutes, until thickened.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:king-prawns-raw}} dry on kitchen paper. Keep them cold until needed. About 2 minutes.",
+     "about_min": 2,
+     "how": "If they are frozen, defrost them in the fridge overnight, or sealed in a bag in a bowl of cold water for about 30 minutes.",
+     "look_for": "Grey and see-through, with no ice. A dark line along the back can be pulled out with the knife tip.",
+     "note": "Prawns are shellfish."
     },
     {
-     "instruction": "Add {{ing:king-prawns-raw}}. Simmer 4 minutes, until the prawns are pink.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}} and cut into 1 cm strips. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut round the stalk, pull it out with the seeds, then tap out any loose seeds. Slice the flesh into strips."
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and curry paste. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paste fries in the oil rather than sticking.",
+     "look_for": "The paste darkens a shade and the oil turns coloured. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the peppers. Simmer on low for 8 minutes, until tender.",
+     "duration_min": 8,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes.",
+     "look_for": "The peppers are tender but still bright and the sauce has thickened a little.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the prawns. Simmer on medium-low for 4 minutes, until pink all through.",
+     "duration_min": 4,
+     "how": "Push them under the sauce and stir once or twice. Keep it at a gentle bubble so they stay tender.",
+     "look_for": "Pink all over and curled into a loose C. Cut the biggest one: no grey left inside. A tight O means overcooked."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lime and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1246,6 +2512,20 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a vegetable peeler",
+    "a small bowl",
+    "a tin opener",
+    "a wooden spoon",
+    "kitchen paper"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -1257,64 +2537,153 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "massaman-curry-paste",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "king-prawns-raw",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled, defrosted if frozen, patted dry"
     },
     {
      "ref": "potato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 2 cm cubes"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "peanuts",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:massaman-curry-paste}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:potato-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:massaman-curry-paste}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Massaman paste often contains peanuts and shrimp paste. Check the label for allergies."
     },
     {
-     "instruction": "Simmer 12 minutes, until thickened.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:king-prawns-raw}} dry on kitchen paper. Keep them cold until needed. About 2 minutes.",
+     "about_min": 2,
+     "how": "If they are frozen, defrost them in the fridge overnight, or sealed in a bag in a bowl of cold water for about 30 minutes.",
+     "look_for": "Grey and see-through, with no ice. A dark line along the back can be pulled out with the knife tip.",
+     "note": "Prawns are shellfish."
     },
     {
-     "instruction": "Add {{ing:king-prawns-raw}}. Simmer 4 minutes, until the prawns are pink.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}} and cut into 2 cm cubes. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Cubes about the size of a dice, all the same, so they soften together.",
+     "note": "Keep them in a bowl of cold water if they will wait more than 10 minutes, then drain.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Scatter with chopped {{ing:peanuts}}."
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:peanuts}}. Put them in the small bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about half the size of a peanut, with a little dust.",
+     "note": "Peanuts are a common allergy. Roasted unsalted peanuts are best."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and curry paste. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paste fries in the oil rather than sticking.",
+     "look_for": "The paste darkens a shade and the oil turns coloured. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk and potatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 18 minutes, stirring now and then, until the potatoes are tender.",
+     "duration_min": 18,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes.",
+     "look_for": "A knife slides into a potato cube with no push. Still firm: simmer 5 minutes more.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the prawns. Simmer on medium-low for 4 minutes, until pink all through.",
+     "duration_min": 4,
+     "how": "Push them under the sauce and stir once or twice. Keep it at a gentle bubble so they stay tender.",
+     "look_for": "Pink all over and curled into a loose C. Cut the biggest one: no grey left inside. A tight O means overcooked."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the peanuts. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1326,6 +2695,19 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a tin opener",
+    "a wooden spoon",
+    "kitchen paper",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -1337,32 +2719,38 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and thinly sliced"
     },
     {
      "ref": "king-prawns-raw",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled, defrosted if frozen, patted dry"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm pieces"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -1372,7 +2760,8 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "naan-bread",
@@ -1382,32 +2771,126 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}} and {{ing:chilli-fresh}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:pepper-bell}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:chilli-fresh}} lengthways, scrape out the seeds and thinly slice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the seeds out with a teaspoon. Wash your hands straight after, before you touch your eyes.",
+     "note": "Leave some seeds in if you like it hotter."
     },
     {
-     "instruction": "Simmer 12 minutes, until thickened.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Add {{ing:king-prawns-raw}}. Simmer 4 minutes, until the prawns are pink.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:king-prawns-raw}} dry on kitchen paper. Keep them cold until needed. About 2 minutes.",
+     "about_min": 2,
+     "how": "If they are frozen, defrost them in the fridge overnight, or sealed in a bag in a bowl of cold water for about 30 minutes.",
+     "look_for": "Grey and see-through, with no ice. A dark line along the back can be pulled out with the knife tip.",
+     "note": "Prawns are shellfish."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}} and cut into 3 cm pieces. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Chunky squares. Jalfrezi peppers keep a little bite, so do not cut them small."
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, chilli and curry powder. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface and a deep red sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 4 minutes, stirring now and then, until it starts to thicken.",
+     "duration_min": 4,
+     "how": "Small, lazy bubbles, not a boil. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Thicker than when it went in, with no watery pool at the edges.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the peppers. Simmer on low for 8 minutes more, until soft but not floppy.",
+     "duration_min": 8,
+     "look_for": "The peppers bend but still have a little bite, and the sauce clings to everything. Catching: add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the prawns. Simmer on medium-low for 4 minutes, until pink all through.",
+     "duration_min": 4,
+     "how": "Push them under the sauce and stir once or twice. Keep it at a gentle bubble so they stay tender.",
+     "look_for": "Pink all over and curled into a loose C. Cut the biggest one: no grey left inside. A tight O means overcooked."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1419,6 +2902,20 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a fine grater and a teaspoon",
+    "a small cup",
+    "a tin opener",
+    "a wooden spoon",
+    "kitchen paper",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -1430,17 +2927,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "garam-masala",
      "quantity": 10,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "cumin-ground",
@@ -1450,17 +2950,20 @@
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "king-prawns-raw",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled, defrosted if frozen, patted dry"
     },
     {
      "ref": "spinach",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "large leaves roughly chopped"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -1480,32 +2983,129 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:garam-masala}}, {{ing:cumin-ground}} and {{ing:ginger-fresh}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:spinach}}."
+     "step_group": "Get ready",
+     "instruction": "Peel fresh ginger and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon; it follows the bumps better than a peeler. Grate across the fibres.",
+     "look_for": "A wet, fine paste with no stringy bits."
     },
     {
-     "instruction": "Simmer 12 minutes, until thickened.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:garam-masala}} and {{ing:cumin-ground}} into the small cup. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:king-prawns-raw}}. Simmer 4 minutes, until the prawns are pink.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:king-prawns-raw}} dry on kitchen paper. Keep them cold until needed. About 2 minutes.",
+     "about_min": 2,
+     "how": "If they are frozen, defrost them in the fridge overnight, or sealed in a bag in a bowl of cold water for about 30 minutes.",
+     "look_for": "Grey and see-through, with no ice. A dark line along the back can be pulled out with the knife tip.",
+     "note": "Prawns are shellfish."
     },
     {
-     "instruction": "Swirl in {{ing:natural-yoghurt}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop any large leaves of {{ing:spinach}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Bagged spinach is usually ready-washed. Loose spinach needs a rinse in cold water and a shake."
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, ginger and spices. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface and a deep red sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 8 minutes, stirring now and then, until thickened.",
+     "duration_min": 8,
+     "how": "Small, lazy bubbles, not a boil. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Thicker than when it went in, with no watery pool at the edges.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "On medium, stir in the spinach a handful at a time. About 4 minutes, until all wilted.",
+     "about_min": 4,
+     "how": "Let each handful collapse before adding the next. It looks far too much at first; it shrinks to almost nothing.",
+     "look_for": "Dark green and soft all through the sauce, no stiff leaves left.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the prawns. Simmer on medium-low for 4 minutes, until pink all through.",
+     "duration_min": 4,
+     "how": "Push them under the sauce and stir once or twice. Keep it at a gentle bubble so they stay tender.",
+     "look_for": "Pink all over and curled into a loose C. Cut the biggest one: no grey left inside. A tight O means overcooked."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take the pan off the heat. Swirl in {{ing:natural-yoghurt}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Let the bubbling stop first, then drag spoonfuls through in a few loose swirls.",
+     "note": "Off the heat, so the yoghurt stays creamy rather than splitting into grains."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into warm bowls. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1520,6 +3120,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a tin opener",
+    "a wooden spoon",
+    "kitchen paper"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -1531,17 +3143,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "curry-leaves",
@@ -1556,49 +3171,143 @@
     {
      "ref": "king-prawns-raw",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled, defrosted if frozen, patted dry"
     },
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped (1 cm)"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}}, {{ing:curry-leaves}} and {{ing:cinnamon-stick}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:tomato-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Simmer 12 minutes, until thickened.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Set {{ing:curry-leaves}} and {{ing:cinnamon-stick}} beside the cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Fresh or dried curry leaves both work. Fresh ones spit in hot oil, so stand back a little."
     },
     {
-     "instruction": "Add {{ing:king-prawns-raw}}. Simmer 4 minutes, until the prawns are pink.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:king-prawns-raw}} dry on kitchen paper. Keep them cold until needed. About 2 minutes.",
+     "about_min": 2,
+     "how": "If they are frozen, defrost them in the fridge overnight, or sealed in a bag in a bowl of cold water for about 30 minutes.",
+     "look_for": "Grey and see-through, with no ice. A dark line along the back can be pulled out with the knife tip.",
+     "note": "Prawns are shellfish."
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:tomato-medium}} into 1 cm pieces. Keep the juice. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, curry powder, curry leaves and cinnamon. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk and tomatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 12 minutes, stirring now and then, until slightly thickened.",
+     "duration_min": 12,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes.",
+     "look_for": "The tomato has melted into a creamy, golden sauce. Split and oily: stir in a splash of water off the heat.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the prawns. Simmer on medium-low for 4 minutes, until pink all through.",
+     "duration_min": 4,
+     "how": "Push them under the sauce and stir once or twice. Keep it at a gentle bubble so they stay tender.",
+     "look_for": "Pink all over and curled into a loose C. Cut the biggest one: no grey left inside. A tight O means overcooked."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift out the cinnamon stick. Taste and add a pinch of salt if needed. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lime and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1612,6 +3321,19 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a sieve",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -1623,17 +3345,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "garam-masala",
@@ -1643,7 +3368,8 @@
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "ground-almonds",
@@ -1653,12 +3379,14 @@
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "naan-bread",
@@ -1668,34 +3396,111 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}} and {{ing:garam-masala}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} and {{ing:garam-masala}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse under the cold tap and drain. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake the sieve well so the chickpeas are not sitting in water."
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:ground-almonds}}."
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Simmer 15 minutes, stirring now and then, until the sauce is thick.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:ground-almonds}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Ground almonds are nuts."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and spices. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chickpeas. Stir on medium for 2 minutes to coat them in spice.",
+     "duration_min": 2,
+     "look_for": "Every chickpea coated and glossy. If the spice catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk and almonds. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth, pale-gold sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 15 minutes, stirring now and then, until thick.",
+     "duration_min": 15,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes, scraping the bottom where the almonds catch.",
+     "look_for": "Sauce thick enough to coat the back of the spoon. Oily and split: stir in a splash of water off the heat.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1709,6 +3514,20 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a fine grater and a teaspoon",
+    "a small cup",
+    "a sieve",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -1720,17 +3539,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "garam-masala",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "smoked-paprika",
@@ -1740,12 +3562,14 @@
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "double-cream",
@@ -1760,7 +3584,8 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "naan-bread",
@@ -1770,34 +3595,116 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:garam-masala}}, {{ing:smoked-paprika}} and {{ing:ginger-fresh}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Peel fresh ginger and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon; it follows the bumps better than a peeler. Grate across the fibres.",
+     "look_for": "A wet, fine paste with no stringy bits."
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:garam-masala}} and {{ing:smoked-paprika}} into the small cup. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse under the cold tap and drain. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake the sieve well so the chickpeas are not sitting in water."
     },
     {
-     "instruction": "Simmer 15 minutes, stirring now and then, until the sauce is thick.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in {{ing:double-cream}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, ginger and spices. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chickpeas. Stir on medium for 2 minutes to coat them in spice.",
+     "duration_min": 2,
+     "look_for": "Every chickpea coated and glossy. If the spice catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface and a deep red sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 15 minutes, stirring now and then, until thick.",
+     "duration_min": 15,
+     "how": "Small, lazy bubbles, not a boil. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Thick enough that a spoon drawn through leaves a gap for a moment. Catching on the bottom: add a splash of water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in {{ing:double-cream}}. Heat on low for 2 minutes, without boiling.",
+     "duration_min": 2,
+     "look_for": "An even orange sauce, steaming, with no streaks of white. Boiling hard can make cream split."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1814,6 +3721,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a sieve",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -1825,71 +3744,172 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "thai-green-curry-paste",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "green-beans",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and halved"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:thai-green-curry-paste}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:thai-green-curry-paste}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Many Thai curry pastes contain shrimp paste or fish sauce. For a vegan curry, check the label."
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse under the cold tap and drain. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake the sieve well so the chickpeas are not sitting in water."
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:green-beans}}."
+     "step_group": "Get ready",
+     "instruction": "Trim the stalk ends off {{ing:green-beans}} and cut them in half. About 3 minutes.",
+     "about_min": 3,
+     "technique": "trim-beans"
     },
     {
-     "instruction": "Simmer 15 minutes, stirring now and then, until the sauce is thick.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}. Tear over {{ing:fresh-basil}}."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. Leave them whole for now. About 1 minute.",
+     "about_min": 1,
+     "note": "Basil goes black when cut early, so it is torn at the end."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and curry paste. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paste fries in the oil rather than sticking.",
+     "look_for": "The paste darkens a shade and the oil turns coloured. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chickpeas. Stir on medium for 2 minutes to coat them in spice.",
+     "duration_min": 2,
+     "look_for": "Every chickpea coated and glossy. If the spice catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 7 minutes, stirring now and then, until starting to thicken.",
+     "duration_min": 7,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes.",
+     "look_for": "Slightly thicker than when it went in, with coloured oil on top. That oil is normal for Thai curry.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the beans. Simmer on low for 8 minutes more, until tender.",
+     "duration_min": 8,
+     "look_for": "The beans are tender but still bright, and the sauce coats the chickpeas."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lime and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tear over the basil leaves. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1906,6 +3926,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a sieve",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -1917,71 +3949,171 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "thai-red-curry-paste",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 1 cm strips"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:thai-red-curry-paste}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:thai-red-curry-paste}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Many Thai curry pastes contain shrimp paste or fish sauce. For a vegan curry, check the label."
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse under the cold tap and drain. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake the sieve well so the chickpeas are not sitting in water."
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:pepper-bell}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}} and cut into 1 cm strips. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut round the stalk, pull it out with the seeds, then tap out any loose seeds. Slice the flesh into strips."
     },
     {
-     "instruction": "Simmer 15 minutes, stirring now and then, until the sauce is thick.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and curry paste. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paste fries in the oil rather than sticking.",
+     "look_for": "The paste darkens a shade and the oil turns coloured. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chickpeas. Stir on medium for 2 minutes to coat them in spice.",
+     "duration_min": 2,
+     "look_for": "Every chickpea coated and glossy. If the spice catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 7 minutes, stirring now and then, until starting to thicken.",
+     "duration_min": 7,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes.",
+     "look_for": "Slightly thicker than when it went in, with coloured oil on top. That oil is normal for Thai curry.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the peppers. Simmer on low for 8 minutes more, until tender.",
+     "duration_min": 8,
+     "look_for": "The peppers are tender but still bright, and the sauce coats the chickpeas."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lime and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1998,6 +4130,20 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a sieve",
+    "a vegetable peeler",
+    "a small bowl",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -2009,66 +4155,150 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "massaman-curry-paste",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "potato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 2 cm cubes"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "peanuts",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:massaman-curry-paste}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:massaman-curry-paste}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Massaman paste often contains peanuts and shrimp paste. Check the label for allergies, and for a vegan curry."
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse under the cold tap and drain. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake the sieve well so the chickpeas are not sitting in water."
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:potato-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}} and cut into 2 cm cubes. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Cubes about the size of a dice, all the same, so they soften together.",
+     "note": "Keep them in a bowl of cold water if they will wait more than 10 minutes, then drain.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Simmer 15 minutes, stirring now and then, until the sauce is thick.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Scatter with chopped {{ing:peanuts}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:peanuts}}. Put them in the small bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about half the size of a peanut, with a little dust.",
+     "note": "Peanuts are a common allergy. Roasted unsalted peanuts are best."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and curry paste. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paste fries in the oil rather than sticking.",
+     "look_for": "The paste darkens a shade and the oil turns coloured. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chickpeas. Stir on medium for 2 minutes to coat them in spice.",
+     "duration_min": 2,
+     "look_for": "Every chickpea coated and glossy. If the spice catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk and potatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 20 minutes, stirring now and then, until the potatoes are tender.",
+     "duration_min": 20,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes.",
+     "look_for": "A knife slides into a potato cube with no push. Still firm: simmer 5 minutes more.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the peanuts. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -2082,6 +4312,19 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a sieve",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -2093,32 +4336,38 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and thinly sliced"
     },
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm pieces"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -2128,7 +4377,8 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "naan-bread",
@@ -2138,34 +4388,123 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}} and {{ing:chilli-fresh}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:chilli-fresh}} lengthways, scrape out the seeds and thinly slice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the seeds out with a teaspoon. Wash your hands straight after, before you touch your eyes.",
+     "note": "Leave some seeds in if you like it hotter."
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:pepper-bell}}."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse under the cold tap and drain. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake the sieve well so the chickpeas are not sitting in water."
     },
     {
-     "instruction": "Simmer 15 minutes, stirring now and then, until the sauce is thick.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}} and cut into 3 cm pieces. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Chunky squares. Jalfrezi peppers keep a little bite, so do not cut them small."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, chilli and curry powder. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chickpeas. Stir on medium for 2 minutes to coat them in spice.",
+     "duration_min": 2,
+     "look_for": "Every chickpea coated and glossy. If the spice catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface and a deep red sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 7 minutes, stirring now and then, until it starts to thicken.",
+     "duration_min": 7,
+     "how": "Small, lazy bubbles, not a boil. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Thicker than when it went in, with no watery pool at the edges.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the peppers. Simmer on low for 8 minutes more, until soft but not floppy.",
+     "duration_min": 8,
+     "look_for": "The peppers bend but still have a little bite, and the sauce clings to everything. Catching: add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -2179,6 +4518,20 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a fine grater and a teaspoon",
+    "a small cup",
+    "a sieve",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -2190,17 +4543,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "garam-masala",
      "quantity": 10,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "cumin-ground",
@@ -2210,17 +4566,20 @@
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "spinach",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "large leaves roughly chopped"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -2240,34 +4599,126 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:garam-masala}}, {{ing:cumin-ground}} and {{ing:ginger-fresh}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Peel fresh ginger and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon; it follows the bumps better than a peeler. Grate across the fibres.",
+     "look_for": "A wet, fine paste with no stringy bits."
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:garam-masala}} and {{ing:cumin-ground}} into the small cup. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:spinach}}."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse under the cold tap and drain. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake the sieve well so the chickpeas are not sitting in water."
     },
     {
-     "instruction": "Simmer 15 minutes, stirring now and then, until the sauce is thick.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Roughly chop any large leaves of {{ing:spinach}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Bagged spinach is usually ready-washed. Loose spinach needs a rinse in cold water and a shake."
     },
     {
-     "instruction": "Swirl in {{ing:natural-yoghurt}}."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, ginger and spices. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chickpeas. Stir on medium for 2 minutes to coat them in spice.",
+     "duration_min": 2,
+     "look_for": "Every chickpea coated and glossy. If the spice catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface and a deep red sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 12 minutes, stirring now and then, until thickened.",
+     "duration_min": 12,
+     "how": "Small, lazy bubbles, not a boil. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Thicker than when it went in, with no watery pool at the edges.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "On medium, stir in the spinach a handful at a time. About 4 minutes, until all wilted.",
+     "about_min": 4,
+     "how": "Let each handful collapse before adding the next. It looks far too much at first; it shrinks to almost nothing.",
+     "look_for": "Dark green and soft all through the sauce, no stiff leaves left.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take the pan off the heat. Swirl in {{ing:natural-yoghurt}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Let the bubbling stop first, then drag spoonfuls through in a few loose swirls.",
+     "note": "Off the heat, so the yoghurt stays creamy rather than splitting into grains."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into warm bowls. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -2281,6 +4732,21 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 45,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a sieve",
+    "a measuring jug",
+    "a vegetable peeler",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -2292,17 +4758,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "cumin-ground",
@@ -2312,17 +4781,20 @@
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "lentils-red-dry",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, deseeded, cut into 2 cm cubes"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -2332,12 +4804,14 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "naan-bread",
@@ -2347,34 +4821,132 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}} and {{ing:cumin-ground}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} and {{ing:cumin-ground}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse under the cold tap and drain. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake the sieve well so the chickpeas are not sitting in water."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, {{ing:lentils-red-dry}} and {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and deseed {{ing:butternut-squash}}. Cut into 2 cm cubes. About 8 minutes.",
+     "about_min": 8,
+     "how": "Cut the neck from the round end, stand each piece flat and peel downwards. Scoop the seeds out with a spoon.",
+     "look_for": "Bright orange cubes, no green streaks of skin left on.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Simmer 15 minutes, stirring now and then, until the sauce is thick.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:lentils-red-dry}} in the sieve under the cold tap. Measure 300 ml water. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rub them with your fingers under the tap. The water is for the lentils to drink as they cook.",
+     "look_for": "The water running through is much clearer than when you started."
     },
     {
-     "instruction": "Squeeze in {{ing:lemon}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and spices. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chickpeas. Stir on medium for 2 minutes to coat them in spice.",
+     "duration_min": 2,
+     "look_for": "Every chickpea coated and glossy. If the spice catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes, lentils, squash and 300 ml water. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 25 minutes, stirring now and then, until the lentils and squash are soft.",
+     "duration_min": 25,
+     "how": "Lentils sink and catch, so stir every 3 or 4 minutes, scraping the bottom. Add a splash of water if it gets too thick to stir.",
+     "look_for": "Lentils broken down into a thick sauce; a knife slides into the squash with no push.",
+     "technique": "cook-lentils"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lemon and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -2391,6 +4963,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a sieve",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -2402,17 +4986,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "curry-leaves",
@@ -2427,51 +5014,140 @@
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped (1 cm)"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}}, {{ing:curry-leaves}} and {{ing:cinnamon-stick}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Set {{ing:curry-leaves}} and {{ing:cinnamon-stick}} beside the cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Fresh or dried curry leaves both work. Fresh ones spit in hot oil, so stand back a little."
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:tomato-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse under the cold tap and drain. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake the sieve well so the chickpeas are not sitting in water."
     },
     {
-     "instruction": "Simmer 15 minutes, stirring now and then, until the sauce is thick.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:tomato-medium}} into 1 cm pieces. Keep the juice. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, curry powder, curry leaves and cinnamon. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chickpeas. Stir on medium for 2 minutes to coat them in spice.",
+     "duration_min": 2,
+     "look_for": "Every chickpea coated and glossy. If the spice catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk and tomatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 15 minutes, stirring now and then, until slightly thickened.",
+     "duration_min": 15,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes.",
+     "look_for": "The tomato has melted into a creamy, golden sauce. Split and oily: stir in a splash of water off the heat.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift out the cinnamon stick. Taste and add a pinch of salt if needed. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lime and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -2485,6 +5161,18 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -2496,17 +5184,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "garam-masala",
@@ -2516,7 +5207,8 @@
     {
      "ref": "paneer",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm cubes"
     },
     {
      "ref": "ground-almonds",
@@ -2526,12 +5218,14 @@
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "naan-bread",
@@ -2541,35 +5235,119 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}} and {{ing:garam-masala}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cube {{ing:paneer}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} and {{ing:garam-masala}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:ground-almonds}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:paneer}} dry and cut it into 2 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pat it with a clean tea towel first; dry paneer browns rather than spits.",
+     "look_for": "Even cubes, so they colour at the same rate."
     },
     {
-     "instruction": "Simmer 12 minutes, until thickened.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Add {{ing:paneer}}. Simmer 5 minutes, until the paneer is soft and hot.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:ground-almonds}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Ground almonds are nuts."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium-high heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On medium-high, fry the paneer for 5 minutes, turning, until golden. Lift onto a plate.",
+     "duration_min": 5,
+     "how": "Turn the cubes with the wooden spoon every minute. Leave the oil in the pan for the onion.",
+     "look_for": "Golden on two or three sides. If it sticks, leave it a moment longer; it lets go once browned."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Turn to medium. Add the onion and fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two, scraping up any paneer bits from the bottom.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and spices. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk and almonds. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth, pale-gold sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 12 minutes, stirring now and then, until thick.",
+     "duration_min": 12,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes, scraping the bottom where the almonds catch.",
+     "look_for": "Sauce thick enough to coat the back of the spoon. Oily and split: stir in a splash of water off the heat.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Return the paneer to the pan. Simmer on low for 5 minutes, until hot through.",
+     "duration_min": 5,
+     "look_for": "The paneer is soft and steaming in the middle when you cut a cube. It should hold its shape."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
