@@ -12,6 +12,19 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and two chopping boards (one for raw chicken)",
+    "a garlic crusher",
+    "a small cup",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -23,17 +36,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "garam-masala",
@@ -43,7 +59,8 @@
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "ground-almonds",
@@ -53,12 +70,14 @@
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "naan-bread",
@@ -68,35 +87,109 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, both boards, the knife, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}} and {{ing:garam-masala}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} and {{ing:garam-masala}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Add {{ing:chicken-thigh-boneless}}. Stir 3 minutes to seal.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "On the raw-meat board, cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 5 minutes.",
+     "about_min": 5,
+     "how": "Trim off any large pieces of fat. Wash your hands, the knife and the board in hot soapy water afterwards.",
+     "look_for": "Even chunks, so they all cook at the same rate."
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:ground-almonds}}."
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the chicken is cooked through.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}."
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and spices. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the chicken. Turn to medium-high and stir for 3 minutes to seal.",
+     "duration_min": 3,
+     "how": "Turn the pieces so every side touches the pan.",
+     "look_for": "White on the outside all over and coated in spice. It is still raw inside; that is fine for now."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk and {{ing:ground-almonds}}. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth, pale-gold sauce.",
+     "note": "Ground almonds are nuts."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 20 minutes, stirring now and then, until thick.",
+     "duration_min": 20,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes, scraping the bottom where the almonds catch.",
+     "look_for": "Sauce thick enough to coat the back of the spoon. Oily and split: stir in a splash of water off the heat.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Check the biggest chunk of chicken is cooked through. About 1 minute.",
+     "about_min": 1,
+     "look_for": "75C in the middle, or white all the way through with clear juices. Any pink: simmer 5 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },

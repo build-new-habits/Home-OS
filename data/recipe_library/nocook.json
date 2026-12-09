@@ -17884,21 +17884,60 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "equipment": [
+    "kitchen paper",
+    "a small bowl and a fork",
+    "a small sieve (optional)",
+    "a teaspoon",
+    "4 flutes or wine glasses"
+   ],
    "ingredients": [
     {
      "ref": "raspberries",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed and crushed"
     },
     {
      "ref": "sparkling-wine",
      "quantity": 750,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Crush {{ing:raspberries}}. Spoon into glasses. Top up slowly with {{ing:sparkling-wine}}."
+     "step_group": "Get ready",
+     "instruction": "Check {{ing:sparkling-wine}} is cold: at least 3 hours in the fridge. About 1 minute.",
+     "about_min": 1,
+     "note": "Warm sparkling wine foams over and tastes flat."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:raspberries}} gently. Pat dry on kitchen paper. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Crush the raspberries in the bowl with the fork. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A rough purée with a few small lumps. Push it through the sieve if you would rather have no seeds."
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Spoon the raspberry purée into the glasses, about 1 tbsp each. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Open the wine, cork pointed away from people. Pour slowly down each glass. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pour a splash, let the foam settle, then top up. The fruit makes it foam more than plain wine.",
+     "look_for": "A pink drink with the fruit rising through it. If it foams near the rim, pause for 10 seconds.",
+     "note": "A 750 ml bottle of 12% wine is about 9 UK units, a little over 2 per glass. Not all wine is vegan: check the label. Drink responsibly."
     }
    ],
    "swaps": [
@@ -17918,17 +17957,29 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "equipment": [
+    "a fine grater",
+    "a lemon squeezer",
+    "a freezer bag and a rolling pin",
+    "a mixing bowl and a spoon",
+    "4 glasses or small bowls"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "greek-yoghurt",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chilled"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "honey",
@@ -17938,18 +17989,42 @@
     {
      "ref": "ginger-nut-biscuits",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     }
    ],
    "steps": [
     {
-     "instruction": "Stir the zest and juice of {{ing:lemon}} and {{ing:honey}} into {{ing:greek-yoghurt}}."
+     "step_group": "Get ready",
+     "instruction": "Finely grate the zest from {{ing:lemon}}, then squeeze its juice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Grate only the yellow skin; the white pith underneath is bitter. Zest first: it is much harder once the lemon is squeezed.",
+     "look_for": "Fine, fragrant yellow zest with no white. Catch the pips in the squeezer."
     },
     {
-     "instruction": "Spoon into glasses."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:ginger-nut-biscuits}} in the bag. Crush with the rolling pin. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Mostly crumbs, with some pieces the size of a pea for crunch.",
+     "note": "Ginger nuts contain wheat."
     },
     {
-     "instruction": "Crumble over {{ing:ginger-nut-biscuits}}."
+     "step_group": "Mix",
+     "instruction": "Stir the zest, juice and {{ing:honey}} into {{ing:greek-yoghurt}} in the bowl. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Smooth and pale with flecks of zest. Taste: it should be sharp and sweet. It thickens a little as it stands.",
+     "note": "Honey is not suitable for babies under one."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the lemon yoghurt into the glasses. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the biscuit crumbs on top right before serving. About 1 minute.",
+     "about_min": 1,
+     "note": "The crumbs soften within about 20 minutes. The name says lemon curd but these use fresh lemon; a spoon of shop-bought curd swirled through works too."
     }
    ]
   },
@@ -17964,36 +18039,79 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "wait_minutes": 30,
+   "equipment": [
+    "a fine grater",
+    "a small sieve",
+    "a large bowl",
+    "an electric hand whisk or balloon whisk",
+    "a spatula",
+    "4 small glasses"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "double-cream",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "cocoa-powder",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "sifted"
     },
     {
      "ref": "icing-sugar",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "sifted"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested"
     }
    ],
    "steps": [
     {
-     "instruction": "Whip {{ing:double-cream}} with {{ing:cocoa-powder}}, {{ing:icing-sugar}} and the zest of {{ing:orange}}."
+     "step_group": "Get ready",
+     "instruction": "Finely grate the zest of {{ing:orange}} into the large bowl. About 2 minutes.",
+     "about_min": 2,
+     "how": "Grate only the orange skin, turning the fruit as you go. The white pith is bitter.",
+     "note": "Only the zest goes in. Keep the orange for eating."
     },
     {
-     "instruction": "Spoon into glasses. Chill 30 minutes.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Sift {{ing:cocoa-powder}} and {{ing:icing-sugar}} into the bowl. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Fine powder with no lumps. Lumps of cocoa stay as bitter specks in the cream."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Pour in {{ing:double-cream}}. Stir gently until the cocoa is wet. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir before you whisk, or the powder flies out of the bowl."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Whisk to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Electric whisk on low, then medium. Check every 20 seconds near the end: cocoa makes cream thicken faster.",
+     "look_for": "Smooth, brown and holding a soft shape whose tip flops over. Grainy means it has gone too far.",
+     "technique": "whip-cream"
+    },
+    {
+     "step_group": "Set",
+     "instruction": "Spoon into the glasses. Chill in the fridge for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Set like a mousse: a spoon leaves a clean dip. Still soft and runny: give it 15 minutes more.",
+     "note": "They keep up to a day, covered, in the fridge."
     }
    ]
   },
@@ -18007,22 +18125,36 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a colander",
+    "kitchen paper",
+    "a small sharp knife and chopping board",
+    "a large bowl",
+    "an electric hand whisk or balloon whisk",
+    "4 glasses"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "strawberries",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled and halved"
     },
     {
      "ref": "double-cream",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "shortbread",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled"
     },
     {
      "ref": "icing-sugar",
@@ -18032,13 +18164,39 @@
    ],
    "steps": [
     {
-     "instruction": "Hull and halve {{ing:strawberries}}."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:strawberries}} in the colander. Pat dry on kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "note": "Wash them before hulling so they do not soak up water."
     },
     {
-     "instruction": "Whip {{ing:double-cream}} with {{ing:icing-sugar}}."
+     "step_group": "Get ready",
+     "instruction": "Hull the strawberries and cut in half. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut a small cone round the green stalk with the tip of the knife. Quarter any very large ones.",
+     "look_for": "Pieces about the size of a grape, so they sit neatly in the glass."
     },
     {
-     "instruction": "Layer with crumbled {{ing:shortbread}} in glasses."
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:shortbread}} into rough crumbs with your fingers. About 1 minute.",
+     "about_min": 1,
+     "look_for": "A mix of crumbs and pieces the size of a fingernail.",
+     "note": "Shortbread contains wheat and butter."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Whip {{ing:double-cream}} with {{ing:icing-sugar}} to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a large, cold bowl. Whisk steadily; stop and check often near the end, as it goes from soft to stiff in seconds.",
+     "look_for": "Soft peaks: lift the whisk and the cream holds a shape whose tip flops over. Grainy or buttery means it has gone too far.",
+     "technique": "whip-cream"
+    },
+    {
+     "step_group": "Layer",
+     "instruction": "In each glass, layer shortbread, cream, then strawberries. Repeat, ending with strawberries. About 3 minutes.",
+     "about_min": 3,
+     "how": "Start with crumbs so they soak up a little cream. Keep the best-looking strawberry halves for the top.",
+     "note": "Serve within 30 minutes, before the shortbread goes soft."
     }
    ]
   },
@@ -18052,27 +18210,43 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a freezer bag and a rolling pin",
+    "4 glasses",
+    "2 teaspoons and a mug of hot water",
+    "a sharp knife and chopping board",
+    "a large bowl",
+    "an electric hand whisk or balloon whisk",
+    "a small sieve"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "digestive-biscuit",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "dulce-de-leche",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "stirred smooth"
     },
     {
      "ref": "banana-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced (5 mm)"
     },
     {
      "ref": "double-cream",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "cocoa-powder",
@@ -18082,13 +18256,50 @@
    ],
    "steps": [
     {
-     "instruction": "Crush {{ing:digestive-biscuit}} into 4 glasses."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:digestive-biscuit}} in the bag with the rolling pin. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Even crumbs like coarse sand, with a few small lumps.",
+     "note": "Digestives contain wheat."
     },
     {
-     "instruction": "Spoon over {{ing:dulce-de-leche}}. Add sliced {{ing:banana-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:dulce-de-leche}} in its jar or tin until smooth. About 1 minute.",
+     "about_min": 1,
+     "how": "If it is too stiff to spoon, stand the jar in a bowl of hot tap water for 5 minutes.",
+     "look_for": "Glossy and thick, dropping slowly from the spoon."
     },
     {
-     "instruction": "Top with whipped {{ing:double-cream}}. Dust with {{ing:cocoa-powder}}."
+     "step_group": "Build",
+     "instruction": "Share the crumbs between the 4 glasses. Press down lightly. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Spoon the dulce de leche over the crumbs. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dip the teaspoons in the hot water so the caramel slides off. Push it off one spoon with the other."
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Peel and slice {{ing:banana-medium}} into 5 mm rounds. Lay over the caramel. About 2 minutes.",
+     "about_min": 2,
+     "note": "Slice the banana now, not earlier, so it does not brown."
+    },
+    {
+     "step_group": "Top",
+     "instruction": "Whip {{ing:double-cream}} to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a large, cold bowl. Whisk steadily; stop and check often near the end, as it goes from soft to stiff in seconds.",
+     "look_for": "Soft peaks: lift the whisk and the cream holds a shape whose tip flops over. Grainy or buttery means it has gone too far.",
+     "technique": "whip-cream"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the cream on top. Sift over {{ing:cocoa-powder}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "A light brown dusting over white cream.",
+     "note": "Serve within an hour, before the banana darkens."
     }
    ]
   },
@@ -18105,12 +18316,23 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 0,
+   "equipment": [
+    "a large sharp knife and a chopping board that does not slip",
+    "a fine grater",
+    "a lemon squeezer",
+    "a serving plate",
+    "4 bowls"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "pineapple",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored and thinly sliced"
     },
     {
      "ref": "coconut-yoghurt",
@@ -18120,7 +18342,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "desiccated-coconut",
@@ -18130,13 +18353,40 @@
    ],
    "steps": [
     {
-     "instruction": "Peel and slice {{ing:pineapple}}."
+     "step_group": "Get ready",
+     "instruction": "Cut the top and base off {{ing:pineapple}}. Stand it upright. About 1 minute.",
+     "about_min": 1,
+     "how": "A damp cloth under the board stops it slipping. Keep your fingers well above the blade."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Slice the skin off from top to bottom, following the curve. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Yellow flesh all round. Dig out any brown eyes left behind with the tip of the knife."
     },
     {
-     "instruction": "Serve with {{ing:coconut-yoghurt}}. Scatter {{ing:desiccated-coconut}}."
+     "step_group": "Get ready",
+     "instruction": "Quarter it lengthways. Cut out the hard core. Slice each quarter thinly. About 3 minutes.",
+     "about_min": 3,
+     "how": "The core is the paler, firmer strip along the inner edge of each quarter.",
+     "look_for": "Slices about 5 mm thick, juicy and bright yellow."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely grate the zest of {{ing:lime}}, then squeeze its juice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Grate only the green skin; the pith underneath is bitter."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lay the pineapple on the plate. Squeeze over the lime juice. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Every slice glistening. Taste one: sweet, with a sharp edge."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon {{ing:coconut-yoghurt}} alongside. Scatter {{ing:desiccated-coconut}} and the lime zest over. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -18153,12 +18403,23 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "wait_minutes": 30,
+   "equipment": [
+    "a colander",
+    "a mixing bowl and a fork",
+    "a spoon",
+    "4 glasses"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "raspberries",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed and crushed"
     },
     {
      "ref": "chia-seeds",
@@ -18178,11 +18439,33 @@
    ],
    "steps": [
     {
-     "instruction": "Crush {{ing:raspberries}}. Stir in {{ing:chia-seeds}} and {{ing:maple-syrup}}. Leave 30 minutes to thicken.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:raspberries}} gently. Tip into the bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Layer with {{ing:coconut-yoghurt}} in glasses."
+     "step_group": "The jam",
+     "instruction": "Crush the raspberries with the fork to a rough purée. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Juicy pulp with a few small lumps."
+    },
+    {
+     "step_group": "The jam",
+     "instruction": "Stir in {{ing:chia-seeds}} and {{ing:maple-syrup}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The jam",
+     "instruction": "Leave for 30 minutes to thicken. Stir once after 5 minutes.",
+     "duration_min": 30,
+     "look_for": "Thick and jammy, each seed swollen with a clear jelly. Still runny: leave 10 minutes more.",
+     "note": "The stir after 5 minutes stops the seeds clumping."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Layer the jam and {{ing:coconut-yoghurt}} in the glasses, two layers of each. About 3 minutes.",
+     "about_min": 3,
+     "how": "Spoon the jam against the side of the glass so the stripes show."
     }
    ]
   },
@@ -18197,12 +18480,23 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 0,
+   "equipment": [
+    "a colander",
+    "a small sharp knife and chopping board",
+    "a cherry stoner, if you have one",
+    "a mixing bowl and a spoon",
+    "4 bowls"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "cherries",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "stoned and halved"
     },
     {
      "ref": "greek-yoghurt",
@@ -18217,18 +18511,41 @@
     {
      "ref": "almonds",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Stone and halve {{ing:cherries}}."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:cherries}}. Pull off the stalks. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Swirl {{ing:honey}} through {{ing:greek-yoghurt}}."
+     "step_group": "Get ready",
+     "instruction": "Halve each cherry round the stone. Twist apart and pick out the stone. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut round from the stalk end, then twist the halves opposite ways. With a stoner, stone them whole, then halve.",
+     "look_for": "No stones left: run your fingers through the bowl at the end. The juice stains, so mind your clothes."
     },
     {
-     "instruction": "Top with the cherries and chopped {{ing:almonds}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:almonds}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a lentil, not dust.",
+     "note": "Contains nuts."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Swirl {{ing:honey}} through {{ing:greek-yoghurt}} in two or three strokes. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Golden ripples through the white, not fully mixed.",
+     "note": "Honey is not suitable for babies under one."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the yoghurt into the bowls. Top with the cherries and almonds. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -18243,12 +18560,25 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "wait_minutes": 180,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a lemon squeezer",
+    "a blender, or a stick blender and jug",
+    "a shallow freezer-proof box with a lid (about 1 litre)",
+    "a fork",
+    "an ice-cream scoop or spoon"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "mango",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and chopped"
     },
     {
      "ref": "greek-yoghurt",
@@ -18263,16 +18593,59 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Blend {{ing:mango}}, {{ing:greek-yoghurt}}, {{ing:honey}} and the juice of {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Clear a flat space in the freezer for the box. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Freeze in a shallow box 3 hours, forking every hour.",
-     "duration_min": 180
+     "step_group": "Get ready",
+     "instruction": "Cut the cheeks off {{ing:mango}}. Peel and chop the flesh. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut down either side of the flat stone, then trim the flesh from round it. Score each cheek in a grid, turn it inside out and slice off the cubes.",
+     "look_for": "Rough 2 cm chunks, with no stringy bits from near the stone."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Squeeze the juice from {{ing:lime}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Blend",
+     "instruction": "Blend the mango, {{ing:greek-yoghurt}}, {{ing:honey}} and lime juice until smooth. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Thick, smooth and pale orange, with no fibres or lumps.",
+     "note": "Honey is not suitable for babies under one."
+    },
+    {
+     "step_group": "Freeze",
+     "instruction": "Scrape into the box. Cover. Freeze for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Frozen round the edges, still soft in the middle."
+    },
+    {
+     "step_group": "Freeze",
+     "instruction": "Fork the frozen edges into the middle. Freeze for 1 hour more.",
+     "duration_min": 60,
+     "how": "Scrape the sides and base, then beat with the fork for 30 seconds to break up the ice crystals.",
+     "look_for": "Thick like soft-serve, set round the sides."
+    },
+    {
+     "step_group": "Freeze",
+     "instruction": "Fork it through again. Freeze for a final 1 hour.",
+     "duration_min": 60,
+     "look_for": "Firm enough to scoop and smooth, with no big ice crystals."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scoop into bowls. If it is rock hard, leave it out 10 minutes first. About 2 minutes.",
+     "about_min": 2,
+     "note": "Keeps a month in the freezer. From frozen solid, let it soften 15 minutes before scooping."
     }
    ]
   },
@@ -18286,18 +18659,31 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "equipment": [
+    "a colander",
+    "a measuring spoon or jigger and a cup",
+    "a large bowl",
+    "an electric hand whisk or balloon whisk",
+    "a large metal spoon",
+    "4 glasses"
+   ],
    "method_note": "The spirit is whisky. Leave it out for children.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "raspberries",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "double-cream",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "honey",
@@ -18312,18 +18698,44 @@
     {
      "ref": "spirit-40",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     }
    ],
    "steps": [
     {
-     "instruction": "Whip {{ing:double-cream}} with {{ing:honey}} and {{ing:spirit-40}}."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:raspberries}} gently. Leave to drain. Keep 8 aside for the tops. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fold in {{ing:oats-rolled}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:spirit-40}} and {{ing:honey}} into the cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Leave the whisky out for children; the honey alone sweetens it. Honey is not suitable for babies under one."
     },
     {
-     "instruction": "Layer with {{ing:raspberries}} in glasses."
+     "step_group": "The cream",
+     "instruction": "Whip {{ing:double-cream}} with the whisky and honey to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a large, cold bowl. Whisk steadily; stop and check often near the end, as it goes from soft to stiff in seconds.",
+     "look_for": "Soft, floppy peaks with the honey mixed in evenly. Whisky makes it thicken faster, so stop early. Grainy means too far.",
+     "technique": "whip-cream"
+    },
+    {
+     "step_group": "The cream",
+     "instruction": "Fold in {{ing:oats-rolled}} with the metal spoon, a few turns. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Oats spread evenly through, the cream still light.",
+     "note": "Oats are not always gluten-free; use ones marked gluten-free if needed.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Layer the cream and raspberries in the glasses. Top each with the kept raspberries. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press a few berries against the glass as you go so their juice streaks the cream.",
+     "note": "Serve within an hour. 30 ml of 40% whisky is a little over 1 UK unit across the four glasses."
     }
    ]
   },
@@ -18338,38 +18750,85 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a small bowl and a teaspoon",
+    "a large bowl",
+    "an electric hand whisk or balloon whisk",
+    "a large metal spoon",
+    "4 glasses or bowls"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "meringue-nests",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "broken into chunks"
     },
     {
      "ref": "double-cream",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "mango",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and diced (1 cm)"
     },
     {
      "ref": "passion-fruit",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and scooped"
     }
    ],
    "steps": [
     {
-     "instruction": "Whip {{ing:double-cream}} to soft peaks."
+     "step_group": "Get ready",
+     "instruction": "Cut the cheeks off {{ing:mango}}. Peel and dice into 1 cm cubes. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut down either side of the flat stone, then trim the flesh from round it. Score each cheek in a grid, turn it inside out and slice off the cubes.",
+     "look_for": "Small, even cubes. Very ripe mango goes soft; that is fine, it folds in all the same."
     },
     {
-     "instruction": "Break in {{ing:meringue-nests}}. Fold in diced {{ing:mango}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:passion-fruit}}. Scoop the seeds and pulp into the small bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Ripe passion fruit are wrinkled and feel heavy. Smooth ones are sour."
     },
     {
-     "instruction": "Spoon over {{ing:passion-fruit}} seeds."
+     "step_group": "Mix",
+     "instruction": "Whip {{ing:double-cream}} in the large bowl to soft peaks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a large, cold bowl. Whisk steadily; stop and check often near the end, as it goes from soft to stiff in seconds.",
+     "look_for": "Soft peaks: lift the whisk and the cream holds a shape whose tip flops over. Grainy or buttery means it has gone too far.",
+     "technique": "whip-cream"
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Break {{ing:meringue-nests}} into the cream in chunks. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Chunks about the size of a walnut, with some crumbs. Too fine and it turns to sweet paste.",
+     "note": "Meringue contains egg."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Fold in the mango, two or three turns. About 1 minute.",
+     "about_min": 1,
+     "how": "Stop early so the cream stays in soft white and orange ripples.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into the glasses. Spoon the passion fruit over. Serve within 30 minutes. About 2 minutes.",
+     "about_min": 2,
+     "note": "The meringue softens as it stands, so make it close to eating."
     }
    ]
   },
@@ -18386,16 +18845,29 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a citrus squeezer",
+    "a large bowl and a potato masher or fork",
+    "a sieve",
+    "a large jug",
+    "a wooden spoon"
+   ],
    "ingredients": [
     {
      "ref": "strawberries",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled and halved"
     },
     {
      "ref": "lemon",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sugar-caster",
@@ -18405,12 +18877,46 @@
     {
      "ref": "sparkling-water",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Crush {{ing:strawberries}} with {{ing:sugar-caster}} and the juice of {{ing:lemon}}. Sieve into a jug. Top up with {{ing:sparkling-water}} and ice."
+     "step_group": "Get ready",
+     "instruction": "Chill {{ing:sparkling-water}}. Put out plenty of ice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse and hull {{ing:strawberries}}. Cut them in half. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut a small cone round the green stalk with the tip of the knife."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roll {{ing:lemon}} on the board. Halve and squeeze. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press down hard as you roll; the lemons give more juice.",
+     "look_for": "About 120 ml of juice. Pick out any pips."
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Mash the strawberries with {{ing:sugar-caster}} and the lemon juice for 2 minutes.",
+     "about_min": 2,
+     "look_for": "A loose red pulp, and the sugar no longer gritty when you rub a drop between finger and thumb."
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Push through the sieve into the jug with the back of the spoon. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Bright red syrup in the jug, seeds and dry pulp left in the sieve."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Add ice to the jug. Top up slowly with the sparkling water. Stir once. About 1 minute.",
+     "about_min": 1,
+     "note": "Serve straight away while it fizzes. The syrup keeps a day in the fridge."
     }
    ]
   },
@@ -18427,21 +18933,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a citrus squeezer",
+    "a blender",
+    "a sieve",
+    "a large jug",
+    "a spoon"
+   ],
    "ingredients": [
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "roughly chopped"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "lemon",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sugar-caster",
@@ -18451,12 +18971,49 @@
     {
      "ref": "sparkling-water",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Blend {{ing:cucumber}}, {{ing:fresh-mint}}, the juice of {{ing:lemon}} and {{ing:sugar-caster}}. Sieve. Top up with {{ing:sparkling-water}}."
+     "step_group": "Get ready",
+     "instruction": "Chill {{ing:sparkling-water}}. Put out plenty of ice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Trim the ends off {{ing:cucumber}}. Chop into rough 3 cm chunks. About 2 minutes.",
+     "about_min": 2,
+     "note": "No need to peel; the skin gives the green colour."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. Keep 4 small sprigs for the glasses. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Squeeze the juice from {{ing:lemon}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Blend the cucumber, mint leaves, lemon juice and {{ing:sugar-caster}} until smooth. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Bright green and smooth, with no grit of sugar. Flecks of mint still showing: blend 30 seconds more."
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Pour through the sieve into the jug. Press the pulp with the spoon. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Clear, pale-green juice in the jug. Throw away the pulp."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Add ice. Top up with the sparkling water. Add a mint sprig to each glass. About 1 minute.",
+     "about_min": 1,
+     "note": "Serve straight away. The colour fades within a few hours."
     }
    ]
   },
@@ -18470,6 +19027,15 @@
    "dietary_tags": [
     "vegetarian",
     "gluten_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 0,
+   "equipment": [
+    "measuring spoons",
+    "a jug",
+    "a fork or small whisk",
+    "4 tall glasses"
    ],
    "ingredients": [
     {
@@ -18485,7 +19051,8 @@
     {
      "ref": "milk-semi-skimmed",
      "quantity": 400,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "well chilled"
     },
     {
      "ref": "maple-syrup",
@@ -18495,7 +19062,28 @@
    ],
    "steps": [
     {
-     "instruction": "Stir {{ing:coffee-instant}} and {{ing:cocoa-powder}} into 4 tbsp cold milk from {{ing:milk-semi-skimmed}}. Add the rest with {{ing:maple-syrup}}. Pour over ice."
+     "step_group": "Get ready",
+     "instruction": "Fill the 4 glasses with ice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "In the jug, stir {{ing:coffee-instant}} and {{ing:cocoa-powder}} into 4 tbsp of {{ing:milk-semi-skimmed}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Mash and stir with the fork against the side of the jug until it becomes a smooth paste.",
+     "look_for": "A thick, glossy brown paste with no dry powder. Still gritty: stand the jug in hot tap water for a minute and stir again."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Whisk in the rest of the milk and {{ing:maple-syrup}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "An even, pale-brown colour with no specks floating."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour over the ice. About 1 minute.",
+     "about_min": 1,
+     "note": "Each glass has about as much caffeine as a small mug of instant coffee."
     }
    ]
   },
@@ -18512,31 +19100,91 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 0,
+   "equipment": [
+    "a large sharp knife and chopping board",
+    "a teaspoon",
+    "a fine grater",
+    "a citrus squeezer",
+    "a blender",
+    "a sieve",
+    "a large jug and a spoon"
+   ],
    "ingredients": [
     {
      "ref": "pineapple",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "half used: peeled, cored and chopped"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sparkling-water",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Blend half of {{ing:pineapple}} with {{ing:ginger-fresh}} and the juice of {{ing:lime}}. Sieve. Top up with {{ing:sparkling-water}}."
+     "step_group": "Get ready",
+     "instruction": "Chill {{ing:sparkling-water}}. Put out plenty of ice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:pineapple}} in half across the middle. Wrap and chill one half. About 1 minute.",
+     "about_min": 1,
+     "note": "The other half keeps 3 days in the fridge."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Slice the skin off the other half. Quarter it, cut out the core and chop. About 4 minutes.",
+     "about_min": 4,
+     "how": "Stand it on its cut side to take the skin off. The core is the firm, pale strip on each quarter.",
+     "look_for": "Yellow chunks about 3 cm, with no brown eyes or hard core."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Scrape the skin off {{ing:ginger-fresh}} with the teaspoon. Grate it finely. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A wet, fine pulp. Leave the stringy fibres on the grater."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Squeeze the juice from {{ing:lime}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Blend the pineapple, ginger and lime juice until smooth. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Frothy, smooth and pale yellow."
+    },
+    {
+     "step_group": "Make",
+     "instruction": "Pour through the sieve into the jug. Press with the spoon. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Golden juice in the jug, dry fibres left in the sieve."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Add ice. Top up with the sparkling water. Stir once. About 1 minute.",
+     "about_min": 1,
+     "note": "Serve straight away while it fizzes."
     }
    ]
   },
@@ -18553,27 +19201,66 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a measuring jigger or 1 tbsp spoon",
+    "4 large glasses",
+    "a long spoon"
+   ],
    "method_note": "The spirit is gin.",
    "ingredients": [
     {
      "ref": "spirit-40",
      "quantity": 100,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "grapefruit",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced into thin half-moons"
     },
     {
      "ref": "tonic-water",
      "quantity": 500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Fill glasses with ice and slices of {{ing:grapefruit}}. Add {{ing:spirit-40}}. Top up with {{ing:tonic-water}}."
+     "step_group": "Get ready",
+     "instruction": "Chill {{ing:tonic-water}}. Put out the glasses and plenty of ice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:grapefruit}} from top to bottom. Slice into thin half-moons. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Slices about 5 mm thick, two or three for each glass.",
+     "note": "Grapefruit can interact with some medicines. Check the leaflet if you take any."
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Fill the glasses with ice, tucking the grapefruit slices in between. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "Pour {{ing:spirit-40}} into the glasses, 25 ml each. About 1 minute.",
+     "about_min": 1,
+     "note": "25 ml is one UK unit. Measure it rather than pouring by eye."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up with the tonic, poured down the side of the glass. Stir once. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour slowly to keep the bubbles.",
+     "note": "Drink responsibly and never drink and drive."
     }
    ]
   },
@@ -18590,32 +19277,70 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 0,
+   "wait_minutes": 60,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large jug",
+    "a long spoon",
+    "4 glasses"
+   ],
    "ingredients": [
     {
      "ref": "wine-white",
      "quantity": 750,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     },
     {
      "ref": "apple-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and thinly sliced"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced, skin on"
     },
     {
      "ref": "lemonade",
      "quantity": 330,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:apple-medium}} and {{ing:orange}} into a jug. Add {{ing:wine-white}}. Chill 1 hour. Top up with {{ing:lemonade}} and ice.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Chill {{ing:lemonade}} in the fridge. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:orange}}. Halve it and slice into thin half-moons, skin on, into the jug. About 2 minutes.",
+     "about_min": 2,
+     "note": "Pick out the pips; they taste bitter."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Quarter and core {{ing:apple-medium}}. Slice thinly into the jug. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Steep",
+     "instruction": "Pour {{ing:wine-white}} over the fruit. Stir. Chill for 1 hour.",
+     "duration_min": 60,
+     "look_for": "The wine smells of orange and the apple has softened at the edges. Up to 4 hours is fine; longer and the peel turns bitter."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Add ice. Top up with the lemonade. Stir gently and pour. About 2 minutes.",
+     "about_min": 2,
+     "note": "A 750 ml bottle of 12% wine is about 9 UK units, a little over 2 per glass. Not all wine is vegan: check the label."
     }
    ],
    "swaps": [
@@ -18636,22 +19361,35 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "wait_minutes": 20,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a jam jar with a lid (for the dressing)",
+    "kitchen paper",
+    "a large platter"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "peach",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "stoned and cut into wedges"
     },
     {
      "ref": "burrata",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, at room temperature"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked, torn"
     },
     {
      "ref": "olive-oil",
@@ -18666,13 +19404,45 @@
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:peach}}, {{ing:burrata}} and {{ing:fresh-basil}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:burrata}} out of the fridge. Leave for 20 minutes to lose its chill.",
+     "duration_min": 20,
+     "look_for": "Soft and yielding when pressed, no longer fridge-cold. Cold burrata has little flavour."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with {{ing:balsamic-vinegar}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:peach}} round the stone. Twist apart. Cut each half into 4 wedges. About 3 minutes.",
+     "about_min": 3,
+     "how": "If the stone clings, cut the wedges straight off it.",
+     "look_for": "Juicy wedges that hold their shape. Ripe peaches smell sweet at the stalk end.",
+     "while_waiting": true
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Tear them at the end, not now, or they blacken.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Shake {{ing:olive-oil}} and {{ing:balsamic-vinegar}} in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Glossy and dark. It separates as it stands: shake again before pouring.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lay the peach on the platter. Drain the burrata. Set it in the middle. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lift it from its liquid and rest it on kitchen paper for a moment so it does not water down the plate."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tear the burrata open. Tear the basil over. Spoon on the dressing. About 1 minute.",
+     "about_min": 1,
+     "look_for": "The creamy centre spilling across the peaches.",
+     "note": "Burrata is made with animal rennet unless the label says vegetarian. If pregnant, check it is made with pasteurised milk."
     }
    ]
   },
@@ -18687,27 +19457,42 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 0,
+   "equipment": [
+    "a small sharp knife and chopping board",
+    "a plate",
+    "a bowl to catch juice",
+    "a jam jar with a lid (for the dressing)",
+    "a salad spinner or clean tea towel",
+    "4 plates"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "crab-white-meat",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "picked over for shell"
     },
     {
      "ref": "avocado",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved, stoned, peeled and sliced"
     },
     {
      "ref": "grapefruit",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into segments"
     },
     {
      "ref": "rocket",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed and dried"
     },
     {
      "ref": "olive-oil",
@@ -18717,18 +19502,57 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:crab-white-meat}}, {{ing:avocado}}, {{ing:grapefruit}} and {{ing:rocket}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Spread {{ing:crab-white-meat}} on the plate. Pick out any shell. Chill. About 3 minutes.",
+     "about_min": 3,
+     "how": "Run your fingertips through it gently; shell feels hard and sharp. Keep the flakes as large as you can.",
+     "note": "Contains shellfish. Keep crab in the fridge until you serve."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with the juice of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Cut the peel and white pith off {{ing:grapefruit}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Slice off the top and base, stand it up and cut down the curve, following the fruit.",
+     "look_for": "Pink flesh showing all round, no white left: pith is bitter."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Over the bowl, cut out each segment between the skins. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Clean, skinless segments. Squeeze the leftover core over the bowl for its juice.",
+     "note": "Grapefruit can interact with some medicines. Check the leaflet if you take any."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Wash and dry {{ing:rocket}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Squeeze {{ing:lemon}} into the jar. Add {{ing:olive-oil}} and 1 tbsp grapefruit juice. Shake. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pale and cloudy, sharp but not harsh.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Halve, stone, peel and slice {{ing:avocado}}. Turn the slices in a little dressing. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut round the stone lengthways and twist the halves apart. Lift the stone out with a spoon, then peel off the skin.",
+     "look_for": "Slices that hold their shape, green right through. A ripe avocado gives a little when pressed.",
+     "note": "Avocado is cut last so it stays green."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Share the rocket, grapefruit and avocado between the plates. Top with the crab. Drizzle the dressing. About 2 minutes.",
+     "about_min": 2,
+     "note": "Serve within 15 minutes, before the rocket wilts."
     }
    ]
   },
@@ -18743,32 +19567,49 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 0,
+   "equipment": [
+    "a tin opener",
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "a citrus squeezer",
+    "a jam jar with a lid (for the dressing)",
+    "a large bowl and salad servers"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "tuna-tinned-in-spring-water",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and flaked"
     },
     {
      "ref": "mango",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and diced (2 cm)"
     },
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved, seeded and sliced"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sweet-chilli-sauce",
@@ -18783,13 +19624,49 @@
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:tuna-tinned-in-spring-water}}, {{ing:mango}}, {{ing:cucumber}} and {{ing:fresh-coriander}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tuna-tinned-in-spring-water}} well in the sieve. Flake into large pieces. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Chunky flakes with no water pooling. Wet tuna thins the dressing.",
+     "note": "Contains fish."
     },
     {
-     "instruction": "Mix the juice of {{ing:lime}} with {{ing:sweet-chilli-sauce}} and {{ing:fish-sauce}}."
+     "step_group": "Get ready",
+     "instruction": "Cut the cheeks off {{ing:mango}}. Peel and dice into 2 cm cubes. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut down either side of the flat stone, then trim the flesh from round it. Score each cheek in a grid, turn it inside out and slice off the cubes."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cucumber}} lengthways. Scrape out the seeds. Slice into half-moons. About 3 minutes.",
+     "about_min": 3,
+     "how": "Run the teaspoon down the middle to lift out the seeds. Slice about 5 mm thick.",
+     "look_for": "Crisp, dry half-moons. Seeds left in make the salad watery."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. Squeeze {{ing:lime}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Shake the lime juice, {{ing:sweet-chilli-sauce}} and {{ing:fish-sauce}} in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Sweet, sour and salty in balance. Too salty: a little more sweet chilli sauce.",
+     "note": "Fish sauce is made from fish, usually anchovy.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Toss the mango, cucumber and half the coriander with the dressing. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fold in the tuna gently. Scatter over the rest of the coriander. About 1 minute.",
+     "about_min": 1,
+     "note": "Tuna goes in last so the flakes stay whole.",
+     "technique": "fold"
     }
    ]
   },
@@ -18806,22 +19683,33 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a jam jar with a lid (for the dressing)",
+    "a large bowl and salad servers"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "apple-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "quartered, cored and thinly sliced"
     },
     {
      "ref": "fennel-bulb",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, cored and thinly sliced"
     },
     {
      "ref": "walnuts",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into pieces"
     },
     {
      "ref": "olive-oil",
@@ -18841,13 +19729,51 @@
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:apple-medium}}, {{ing:fennel-bulb}} and {{ing:walnuts}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Put out the knife, board, jar and large bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}}, {{ing:white-wine-vinegar}} and {{ing:mustard-dijon}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:fennel-bulb}}, keeping the feathery fronds. Halve it and cut out the core. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut off the stalks and a thin slice from the root. Peel away any bruised outer layer."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:walnuts}} into rough pieces with your fingers. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains nuts."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Chop the fennel fronds finely. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Shake {{ing:olive-oil}}, {{ing:white-wine-vinegar}} and {{ing:mustard-dijon}} in the jar. Pour into the bowl. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Thick and creamy with no streaks of oil. The mustard holds it together.",
+     "note": "Contains mustard.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Slice the fennel as thinly as you can, into the dressing. Toss. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Slices about 2 mm, nearly see-through. Thick slices are tough and stringy raw."
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Quarter and core {{ing:apple-medium}}. Slice thinly into the dressing. Toss. About 3 minutes.",
+     "about_min": 3,
+     "note": "The apple goes in last and straight into the dressing so it does not brown."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the walnuts and fennel fronds over the top. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -18864,22 +19790,38 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 0,
+   "wait_minutes": 10,
+   "equipment": [
+    "a small sharp knife and chopping board",
+    "a small bowl",
+    "a vegetable peeler",
+    "a box grater",
+    "a large bowl",
+    "a citrus squeezer",
+    "a jam jar with a lid (for the dressing)"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "carrot-large",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and coarsely grated"
     },
     {
      "ref": "raisins",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soaked in the orange juice"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into segments"
     },
     {
      "ref": "sunflower-seeds",
@@ -18894,18 +19836,50 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:carrot-large}}, {{ing:raisins}}, {{ing:orange}} and {{ing:sunflower-seeds}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Cut the peel and pith off {{ing:orange}}. Cut out the segments over the small bowl. About 4 minutes.",
+     "about_min": 4,
+     "how": "Slice off the top and base, then cut down the curve. Cut each segment out between its skins.",
+     "look_for": "Skinless segments and their juice in the bowl. Squeeze the leftover core in too."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with the juice of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:raisins}} into the orange juice. Leave for 10 minutes to plump.",
+     "duration_min": 10,
+     "look_for": "Raisins plump and shiny."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-large}}. Grate coarsely into the large bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Hold the carrot at a slant to the grater for longer shreds. Stop when your fingers get close to the blades.",
+     "look_for": "Long, bright, juicy shreds.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Squeeze {{ing:lemon}} into the jar. Add {{ing:olive-oil}}. Shake. About 2 minutes.",
+     "about_min": 2,
+     "technique": "make-dressing",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Add the raisins, their juice and the orange to the carrot. Pour over the dressing. Toss. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Every shred glossy, the orange spread through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter {{ing:sunflower-seeds}} on top. About 1 minute.",
+     "about_min": 1,
+     "note": "The seeds go on last so they stay crunchy."
     }
    ]
   },
@@ -18920,27 +19894,41 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a citrus squeezer",
+    "a jam jar with a lid (for the dressing)",
+    "a large serving dish"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "pepper-bell",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and sliced into thin strips"
     },
     {
      "ref": "feta",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "olives-pitted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "olive-oil",
@@ -18950,18 +19938,50 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice, chop or tear {{ing:pepper-bell}}, {{ing:feta}}, {{ing:olives-pitted}} and {{ing:fresh-parsley}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:pepper-bell}}. Pull out the stalks, seeds and white ribs. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with the juice of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Slice the peppers into thin strips, about 5 mm. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Thin, even strips. They are sweeter and easier to eat raw than chunks."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:olives-pitted}}. Pat dry on kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Check each one for a stray stone as you cut."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Squeeze {{ing:lemon}} into the jar. Add {{ing:olive-oil}}. Shake. About 2 minutes.",
+     "about_min": 2,
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Toss the peppers, olives and parsley with the dressing on the dish. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Crumble {{ing:feta}} over the top. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Rough nuggets, some larger than others. Feta goes on last so it stays white and in pieces.",
+     "note": "Feta is often made with animal rennet. Check the label if you need it vegetarian."
     }
    ]
   },
@@ -18978,22 +19998,37 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a kettle",
+    "a heatproof bowl",
+    "a sieve",
+    "a salad spinner or clean tea towel",
+    "a sharp knife and chopping board",
+    "a jam jar with a lid (for the dressing)",
+    "a salad bowl and servers"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "cos-lettuce",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed, dried and torn"
     },
     {
      "ref": "peas-frozen",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soaked in boiling water, then cooled"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked and finely sliced"
     },
     {
      "ref": "olive-oil",
@@ -19013,16 +20048,47 @@
    ],
    "steps": [
     {
-     "instruction": "Defrost {{ing:peas-frozen}} in a sieve under cold running water."
+     "step_group": "Get ready",
+     "instruction": "Boil the kettle. Tip {{ing:peas-frozen}} into the heatproof bowl. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Slice, chop or tear {{ing:cos-lettuce}}, {{ing:peas-frozen}} and {{ing:fresh-mint}} as needed."
+     "step_group": "Get ready",
+     "instruction": "Cover the peas with boiling water. Leave for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Bright green and tender when squashed between your fingers, with no icy centres.",
+     "note": "Frozen vegetables are meant to be heated before eating; this does it without a pan."
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}}, {{ing:white-wine-vinegar}} and {{ing:mustard-dijon}}."
+     "step_group": "Get ready",
+     "instruction": "Drain in the sieve. Run under the cold tap until cold. Shake dry. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Peas cold to the touch, so they do not wilt the lettuce."
     },
     {
-     "instruction": "Toss gently as you serve."
+     "step_group": "Get ready",
+     "instruction": "Wash and dry {{ing:cos-lettuce}}. Tear into bite-sized pieces. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. Roll them up and slice thinly. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Fine green ribbons. Cut mint darkens, so do this close to serving."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Shake {{ing:olive-oil}}, {{ing:white-wine-vinegar}} and {{ing:mustard-dijon}} in the jar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Thick and creamy with no streaks of oil.",
+     "note": "Contains mustard.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Toss the lettuce, peas and mint with the dressing as you serve. About 1 minute.",
+     "about_min": 1,
+     "note": "The name says little gem; cos works the same. Two little gems weigh about 200 g."
     }
    ]
   }
