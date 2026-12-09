@@ -15391,6 +15391,18 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 25,
+   "equipment": [
+    "a large, deep saucepan or casserole (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a wooden spoon",
+    "a small cup",
+    "a lemon squeezer",
+    "a kettle"
+   ],
    "method_note": "The pasta cooks in the sauce, so its starch thickens it. Stir so it does not stick.",
    "course": "main",
    "ingredients": [
@@ -15402,12 +15414,14 @@
     {
      "ref": "anchovy-fillet",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and roughly chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chilli-flakes",
@@ -15422,40 +15436,113 @@
     {
      "ref": "stock-vegetable",
      "quantity": 900,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up hot"
     },
     {
      "ref": "broccoli-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets, stalk sliced"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, knife, board, wooden spoon, measuring jug and kettle. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}} and {{ing:anchovy-fillet}}. Fry 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:anchovy-fillet}} and chop them roughly. About 1 minute.",
+     "about_min": 1,
+     "note": "Anchovies are fish."
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:chilli-flakes}}. Fry 4 minutes, until soft.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Thin, even slices, so they soften together without burning."
     },
     {
-     "instruction": "Add {{ing:penne-dry}} and {{ing:stock-vegetable}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into small florets. Peel and slice the stalk. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut the florets off where they meet the stalk, then halve any big ones. Peel the tough skin off the stalk and slice it thinly.",
+     "look_for": "Florets about the size of a walnut, so they cook through in 5 minutes.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Simmer 12 minutes, stirring often, until the pasta is tender and the sauce thick.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:penne-dry}}. Measure {{ing:chilli-flakes}} into a small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Penne contains wheat (gluten). Use half the chilli for a milder dish."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} with boiling water from the kettle. About 3 minutes.",
+     "about_min": 3,
+     "how": "Boil the kettle, then stir the cube or pot into the measured water in the jug until it dissolves.",
+     "note": "Hot stock brings the pan back to the boil faster. Some stock cubes contain wheat or celery."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium-low heat, cook the anchovies in {{ing:olive-oil}} for 3 minutes, until they melt.",
+     "duration_min": 3,
+     "look_for": "Anchovies broken down into the oil, sizzling gently. Spitting hard and darkening means the heat is too high.",
+     "how": "Put the oil and anchovies in the cold pan, then turn the heat on. Press them with the spoon as they warm."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the garlic and chilli. Cook on medium-low for 2 minutes, until soft.",
+     "duration_min": 2,
+     "look_for": "Garlic soft and the palest gold, smelling sweet. Brown garlic tastes bitter: turn the heat down at once.",
+     "how": "Keep stirring so the garlic cooks evenly in the oil."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Add the pasta and the hot stock. Turn to high and bring to the boil, about 5 minutes.",
+     "about_min": 5,
+     "how": "Stir well as it heats, pushing the pasta under the liquid and scraping the bottom so nothing sticks.",
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Turn to medium. Simmer for 7 minutes, stirring often.",
+     "duration_min": 7,
+     "look_for": "Pasta softening but still firm in the middle, the stock starting to thicken.",
+     "how": "Steady bubbles, not a fierce boil. Stir every 2 minutes, right to the bottom, or the pasta sticks and catches.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Stir in the broccoli. Simmer on medium for 5 minutes more, until both are tender.",
+     "duration_min": 5,
+     "look_for": "Broccoli bright green and tender when poked with a knife, pasta with a tiny firm centre. Dry: add a splash of boiling water.",
+     "how": "Push the florets down into the liquid so they cook in it."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Off the heat, stir in the lemon juice. Taste and add pepper. About 1 minute.",
+     "about_min": 1,
+     "note": "Anchovies are salty, so taste before adding any salt.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -15469,18 +15556,30 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 30,
+   "equipment": [
+    "a large, deep saucepan or casserole (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a wooden spoon",
+    "a small cup"
+   ],
    "method_note": "The pasta cooks in the sauce, so its starch thickens it. Stir so it does not stick.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chorizo",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skin peeled off, sliced into half-moons"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into thin strips"
     },
     {
      "ref": "penne-dry",
@@ -15500,30 +15599,91 @@
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, knife, board, wooden spoon, measuring jug and small cup. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:chorizo}}. Fry 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Peel the skin off {{ing:chorizo}}. Slice into 5 mm half-moons. About 3 minutes.",
+     "about_min": 3,
+     "how": "Halve it lengthways first, then slice across. The skin lifts away best from a cut end."
     },
     {
-     "instruction": "Add {{ing:pepper-bell}}. Fry 4 minutes, until soft.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into thin strips. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Strips about 1 cm wide, so they soften in the time."
     },
     {
-     "instruction": "Add {{ing:penne-dry}}, {{ing:passata}} and 600 ml water."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:penne-dry}}. Measure {{ing:smoked-paprika}} into the cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Penne contains wheat (gluten)."
     },
     {
-     "instruction": "Simmer 12 minutes, stirring often, until the pasta is tender and the sauce thick.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:passata}} and 600 ml water. About 1 minute.",
+     "about_min": 1,
+     "note": "The water is what the pasta drinks as it cooks, so measure it rather than guessing."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Chop the leaves of {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium heat, fry the chorizo for 4 minutes, until its red oil runs.",
+     "duration_min": 4,
+     "look_for": "Edges starting to crisp, orange oil pooling in the pan. Blackened edges mean the heat is too high.",
+     "how": "No oil needed: the chorizo gives its own. Start it in the cold pan and stir every minute."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the peppers. Fry on medium for 5 minutes, until soft.",
+     "duration_min": 5,
+     "look_for": "Peppers floppy and glossy with the red oil, a little charred at the edges.",
+     "how": "Stir every minute or so, scraping up anything sticking to the bottom."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the paprika for 30 seconds, until it smells smoky.",
+     "about_min": 1,
+     "look_for": "A deep smoky smell. Paprika burns fast, so add the liquid straight after."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Add the pasta, passata and water. Turn to high and bring to the boil, about 5 minutes.",
+     "about_min": 5,
+     "how": "Stir well as it heats, pushing the pasta under the liquid and scraping the bottom so nothing sticks.",
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Turn to medium. Simmer for 12 minutes, stirring often, until the pasta is tender.",
+     "duration_min": 12,
+     "look_for": "Pasta tender with a tiny firm centre, sauce thick and clinging. Dry before the pasta is cooked: add a splash of boiling water.",
+     "how": "Steady bubbles, not a fierce boil. Stir every 2 minutes, right to the bottom, or the pasta sticks and catches.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "note": "Chorizo is salty, so taste first.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the parsley. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -15537,6 +15697,17 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 30,
+   "equipment": [
+    "a large, deep saucepan or casserole (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a wooden spoon",
+    "a tin opener",
+    "a small bowl"
+   ],
    "method_note": "The pasta cooks in the sauce, so its starch thickens it. Stir so it does not stick.",
    "course": "main",
    "ingredients": [
@@ -15548,12 +15719,14 @@
     {
      "ref": "aubergine",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm cubes"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "penne-dry",
@@ -15573,30 +15746,85 @@
     {
      "ref": "feta",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, knife, board, wooden spoon, measuring jug and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}. Fry 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:aubergine}} into 2 cm cubes. About 4 minutes.",
+     "about_min": 4,
+     "how": "Trim the stalk end, cut into thick slices, then strips, then cubes.",
+     "look_for": "Even cubes about the size of a dice, so they brown at the same rate."
     },
     {
-     "instruction": "Add {{ing:aubergine}} and {{ing:garlic-clove}}. Fry 4 minutes, until soft.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:penne-dry}}, {{ing:chopped-tomatoes-tinned}} and 600 ml water."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:penne-dry}}. Measure {{ing:dried-oregano}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Penne contains wheat (gluten)."
     },
     {
-     "instruction": "Simmer 12 minutes, stirring often, until the pasta is tender and the sauce thick.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Measure 600 ml water. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Crumble over {{ing:feta}}."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:feta}} into a small bowl. About 1 minute.",
+     "about_min": 1,
+     "note": "Feta is made from milk."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium-high heat, fry the aubergine in {{ing:olive-oil}} for 8 minutes, until golden.",
+     "duration_min": 8,
+     "look_for": "Golden on most sides and soft when pressed with the spoon. Black patches mean the heat is too high.",
+     "how": "Spread it out in the pan and turn every 2 minutes. It soaks up the oil at first, then lets some back out: do not add more."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Turn to medium. Add the garlic and oregano. Stir for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smelling fragrant, the garlic soft but not browned."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Add the pasta, tomatoes and 600 ml water. Turn to high and bring to the boil, about 5 minutes.",
+     "about_min": 5,
+     "how": "Stir well as it heats, pushing the pasta under the liquid and scraping the bottom so nothing sticks.",
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Turn to medium. Simmer for 12 minutes, stirring often, until the pasta is tender.",
+     "duration_min": 12,
+     "look_for": "Pasta tender with a tiny firm centre, aubergine melting into the sauce. Dry before the pasta is cooked: add a splash of boiling water.",
+     "how": "Steady bubbles, not a fierce boil. Stir every 2 minutes, right to the bottom, or the pasta sticks and catches.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "note": "Feta is salty, so taste before adding salt.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter over the feta. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -15611,6 +15839,20 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 36,
+   "equipment": [
+    "a large, deep saucepan or casserole with a lid (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a measuring jug",
+    "a wooden spoon",
+    "a fork",
+    "a kettle",
+    "a separate board for the raw chicken",
+    "a tin opener"
+   ],
    "method_note": "Keep the lid on while it simmers; the steam cooks the rice.",
    "course": "main",
    "ingredients": [
@@ -15622,22 +15864,26 @@
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, diced (2 cm)"
     },
     {
      "ref": "celery-stick",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     },
     {
      "ref": "smoked-paprika",
@@ -15647,7 +15893,8 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -15657,40 +15904,128 @@
     {
      "ref": "stock-chicken",
      "quantity": 700,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up hot"
     },
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan with a lid on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the pan, lid, knife, boards, sieve, measuring jug, tin opener and kettle. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Trim off any large pieces of fat. Use a separate board, then wash your hands, knife and board in hot soapy water.",
+     "look_for": "Chunks of a similar size, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks. Brown 6 minutes.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Peel and chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small, even pieces about the size of a pea, so they soften at the same rate.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:onion-medium}}, {{ing:pepper-bell}} and {{ing:celery-stick}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Dice into 2 cm pieces. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Stir in {{ing:smoked-paprika}} and {{ing:rice-basmati-dry}} for 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:celery-stick}} about 5 mm thick. About 2 minutes.",
+     "about_min": 2,
+     "note": "Celery is an allergen."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:stock-chicken}}. Cover. Simmer 12 minutes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:rice-basmati-dry}}. Rinse it in a sieve under the cold tap. About 2 minutes.",
+     "about_min": 2,
+     "how": "Swirl the grains with your fingers under running water, then leave to drain in the sieve.",
+     "look_for": "Water running almost clear. Rinsing washes off loose starch, so the grains stay separate.",
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Rest 5 minutes off the heat. Finish with {{ing:spring-onion}}.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:smoked-paprika}}. Open {{ing:chopped-tomatoes-tinned}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-chicken}} with boiling water from the kettle. About 3 minutes.",
+     "about_min": 3,
+     "how": "Boil the kettle, then stir the cube or pot into the measured water in the jug until it dissolves.",
+     "note": "Hot stock brings the pan back to the boil faster. Some stock cubes contain wheat or celery."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium-high heat, brown the chicken in {{ing:olive-oil}} for 6 minutes.",
+     "duration_min": 6,
+     "look_for": "Golden on most sides. It will not be cooked through yet; it finishes in the rice.",
+     "how": "Spread it in one layer and leave it for 2 minutes before turning, so it browns instead of stewing.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Turn to medium. Add the onion, peppers and celery. Fry for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Soft enough to squash with the spoon, the onion see-through and golden at the edges. Dark brown bits mean the heat is too high.",
+     "how": "Stir every minute or two, scraping the bottom.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the paprika and the rice for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Every grain coated and shiny, the spice smelling warm. A burnt smell means the heat is too high.",
+     "how": "Keep stirring so nothing catches."
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Add the tomatoes and hot stock. Turn to high and bring to the boil, about 3 minutes.",
+     "about_min": 3,
+     "how": "Stir once, scraping the bottom so no rice sticks, then stop stirring.",
+     "look_for": "Bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Turn to low. Cover and cook for 12 minutes. Keep the lid on.",
+     "duration_min": 12,
+     "look_for": "Steam puffing gently from under the lid. After 12 minutes most of the liquid has gone and small holes show in the rice.",
+     "how": "The lowest heat that keeps it bubbling under the lid. Lifting the lid lets out the steam that cooks the rice.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Take off the heat. Leave the lid on and rest for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Grains tender and separate, no liquid left at the bottom. Still hard in the middle: add 2 tablespoons of boiling water, cover, rest 5 minutes more.",
+     "how": "The rice finishes in its own steam, and the bottom loosens from the pan."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Check the biggest chunk of chicken is cooked through. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cut it open: no pink, juices clear, or 75C on a probe thermometer.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fluff with a fork. Scatter with the spring onions. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -15705,6 +16040,20 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep saucepan or casserole with a lid (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a measuring jug",
+    "a wooden spoon",
+    "a fork",
+    "a kettle",
+    "kitchen paper",
+    "a small bowl"
+   ],
    "method_note": "Keep the lid on while it simmers; the steam cooks the rice.",
    "course": "main",
    "ingredients": [
@@ -15716,7 +16065,8 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "cumin-ground",
@@ -15726,55 +16076,126 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "stock-vegetable",
      "quantity": 700,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up hot"
     },
     {
      "ref": "king-prawns-raw",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thawed if frozen, patted dry"
     },
     {
      "ref": "peas-frozen",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "from frozen"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan with a lid on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the pan, lid, knife, board, sieve, measuring jug and kettle. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small, even pieces about the size of a pea, so they soften at the same rate.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:onion-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:rice-basmati-dry}}. Rinse it in a sieve under the cold tap. About 2 minutes.",
+     "about_min": 2,
+     "how": "Swirl the grains with your fingers under running water, then leave to drain in the sieve.",
+     "look_for": "Water running almost clear. Rinsing washes off loose starch, so the grains stay separate.",
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Stir in {{ing:cumin-ground}} and {{ing:rice-basmati-dry}} for 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:cumin-ground}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}}. Cover. Simmer 12 minutes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} with boiling water from the kettle. About 3 minutes.",
+     "about_min": 3,
+     "how": "Boil the kettle, then stir the cube or pot into the measured water in the jug until it dissolves.",
+     "note": "Hot stock brings the pan back to the boil faster. Some stock cubes contain wheat or celery."
     },
     {
-     "instruction": "Stir in {{ing:king-prawns-raw}} and {{ing:peas-frozen}}. Cover. Cook 5 minutes, until hot through and the rice is tender.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:king-prawns-raw}} dry on kitchen paper. Keep in the fridge. About 2 minutes.",
+     "about_min": 2,
+     "note": "Frozen prawns must be fully thawed first: overnight in the fridge. Prawns are shellfish. Wash your hands after."
     },
     {
-     "instruction": "Rest 5 minutes off the heat. Finish with {{ing:lemon}}.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:peas-frozen}} into a bowl. Cut {{ing:lemon}} into wedges. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium heat, fry the onion in {{ing:olive-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Soft enough to squash with the spoon, see-through, golden at the edges. Dark brown bits mean the heat is too high.",
+     "how": "Stir every minute or two, scraping the bottom.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the cumin and the rice for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Every grain coated and shiny, the spice smelling warm. A burnt smell means the heat is too high.",
+     "how": "Keep stirring so nothing catches."
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Add the hot stock. Turn to high and bring to the boil, about 3 minutes.",
+     "about_min": 3,
+     "how": "Stir once, scraping the bottom so no rice sticks, then stop stirring.",
+     "look_for": "Bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Turn to low. Cover and cook for 12 minutes. Keep the lid on.",
+     "duration_min": 12,
+     "look_for": "Steam puffing gently from under the lid. After 12 minutes most of the liquid has gone and small holes show in the rice.",
+     "how": "The lowest heat that keeps it bubbling under the lid. Lifting the lid lets out the steam that cooks the rice.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Scatter in the prawns and peas. Cover again. Cook on low for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Prawns pink all over and curled into a loose C, rice tender. Grey patches: 1 to 2 minutes more. A tight O means overcooked.",
+     "how": "Push them a little way into the rice so the steam reaches them, then put the lid straight back on."
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Take off the heat. Leave the lid on and rest for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Grains tender and separate, no liquid left at the bottom. Still hard in the middle: add 2 tablespoons of boiling water, cover, rest 5 minutes more.",
+     "how": "The rice finishes in its own steam, and the bottom loosens from the pan."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fluff with a fork. Serve with the lemon wedges. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -15791,6 +16212,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep saucepan or casserole with a lid (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a measuring jug",
+    "a wooden spoon",
+    "a fork",
+    "a kettle"
+   ],
    "method_note": "Keep the lid on while it simmers; the steam cooks the rice.",
    "course": "main",
    "ingredients": [
@@ -15802,12 +16235,14 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "mushroom-chestnut",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "wiped and sliced"
     },
     {
      "ref": "garam-masala",
@@ -15817,46 +16252,121 @@
     {
      "ref": "cardamom",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "lightly crushed"
     },
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "stock-vegetable",
      "quantity": 700,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up hot"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan with a lid on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the pan, lid, knife, board, sieve, measuring jug and kettle. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:onion-medium}}. Halve and thinly slice it. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Thin half-moons about 3 mm thick."
     },
     {
-     "instruction": "Add {{ing:onion-medium}} and {{ing:mushroom-chestnut}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Wipe {{ing:mushroom-chestnut}} clean. Slice them about 5 mm thick. About 4 minutes.",
+     "about_min": 4,
+     "how": "Brush off any soil with kitchen paper. Washing makes them soggy."
     },
     {
-     "instruction": "Stir in {{ing:garam-masala}} and {{ing:cardamom}} and {{ing:rice-basmati-dry}} for 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:cardamom}} with the flat of the knife. Measure {{ing:garam-masala}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down until the pods split open. They then let out their flavour."
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}}. Cover. Simmer 12 minutes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:rice-basmati-dry}}. Rinse it in a sieve under the cold tap. About 2 minutes.",
+     "about_min": 2,
+     "how": "Swirl the grains with your fingers under running water, then leave to drain in the sieve.",
+     "look_for": "Water running almost clear. Rinsing washes off loose starch, so the grains stay separate.",
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Rest 5 minutes off the heat. Finish with {{ing:fresh-coriander}}.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} with boiling water from the kettle. About 3 minutes.",
+     "about_min": 3,
+     "how": "Boil the kettle, then stir the cube or pot into the measured water in the jug until it dissolves.",
+     "note": "Hot stock brings the pan back to the boil faster. Some stock cubes contain wheat or celery."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium heat, fry the onion in {{ing:vegetable-oil}} for 5 minutes, until soft.",
+     "duration_min": 5,
+     "look_for": "Soft and see-through. Dark brown bits mean the heat is too high.",
+     "how": "Stir every minute or two.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Turn to medium-high. Add the mushrooms. Fry for 6 minutes, until golden.",
+     "duration_min": 6,
+     "look_for": "Mushrooms have let out their water and it has dried off, the edges golden. Still wet and grey: 2 minutes more.",
+     "how": "Spread them out and stir every 2 minutes. They squeak at first, then soften."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garam masala, cardamom and the rice for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Every grain coated and shiny, the spice smelling warm. A burnt smell means the heat is too high.",
+     "how": "Keep stirring so nothing catches."
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Add the hot stock. Turn to high and bring to the boil, about 3 minutes.",
+     "about_min": 3,
+     "how": "Stir once, scraping the bottom so no rice sticks, then stop stirring.",
+     "look_for": "Bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Turn to low. Cover and cook for 12 minutes. Keep the lid on.",
+     "duration_min": 12,
+     "look_for": "Steam puffing gently from under the lid. After 12 minutes most of the liquid has gone and small holes show in the rice.",
+     "how": "The lowest heat that keeps it bubbling under the lid. Lifting the lid lets out the steam that cooks the rice.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Take off the heat. Leave the lid on and rest for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Grains tender and separate, no liquid left at the bottom. Still hard in the middle: add 2 tablespoons of boiling water, cover, rest 5 minutes more.",
+     "how": "The rice finishes in its own steam, and the bottom loosens from the pan."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fluff with a fork. Scatter with the coriander. About 1 minute.",
+     "about_min": 1,
+     "note": "Pick out the cardamom pods as you serve; they are not nice to bite."
     }
    ]
   },
@@ -15873,6 +16383,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep saucepan or casserole with a lid (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a wooden spoon",
+    "a kettle",
+    "a small bowl"
+   ],
    "method_note": "Keep the lid on while it simmers; the steam cooks the rice.",
    "course": "main",
    "ingredients": [
@@ -15884,17 +16405,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, diced (2 cm)"
     },
     {
      "ref": "courgette",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved lengthways, sliced 1 cm thick"
     },
     {
      "ref": "smoked-paprika",
@@ -15904,7 +16428,8 @@
     {
      "ref": "saffron",
      "quantity": 1.2,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "crumbled into the hot stock"
     },
     {
      "ref": "rice-arborio-dry",
@@ -15914,45 +16439,111 @@
     {
      "ref": "stock-vegetable",
      "quantity": 900,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up hot"
     },
     {
      "ref": "peas-frozen",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "from frozen"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan with a lid on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the pan, lid, knife, board, measuring jug and kettle. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small, even pieces about the size of a pea, so they soften at the same rate.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:onion-medium}}, {{ing:pepper-bell}} and {{ing:courgette}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Dice into 2 cm pieces. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Stir in {{ing:smoked-paprika}} and {{ing:saffron}} and {{ing:rice-arborio-dry}} for 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:courgette}} lengthways. Slice 1 cm thick. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}}. Cover. Simmer 12 minutes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} with boiling water. Crumble in {{ing:saffron}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Rub the saffron between your fingers as it goes in. It colours the stock yellow as it sits.",
+     "note": "Some stock cubes contain wheat or celery."
     },
     {
-     "instruction": "Stir in {{ing:peas-frozen}}. Cover. Cook 5 minutes, until hot through and the rice is tender.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:smoked-paprika}}. Weigh {{ing:rice-arborio-dry}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Do not rinse this rice: its starch makes the dish a little creamy."
     },
     {
-     "instruction": "Rest 5 minutes off the heat. Finish with {{ing:lemon}}.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:peas-frozen}}. Cut {{ing:lemon}} into wedges. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium heat, fry the onion, peppers and courgette in {{ing:olive-oil}} for 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Vegetables soft and glossy, the onion see-through and golden at the edges. Dark brown bits mean the heat is too high.",
+     "how": "Stir every minute or two, scraping the bottom.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the paprika and the rice for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Every grain coated and shiny, the spice smelling warm. A burnt smell means the heat is too high.",
+     "how": "Keep stirring so nothing catches."
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Add the saffron stock. Turn to high and bring to the boil, about 3 minutes.",
+     "about_min": 3,
+     "how": "Stir once, scraping the bottom so no rice sticks, then stop stirring.",
+     "look_for": "Bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Turn to low. Cover and cook for 12 minutes. Keep the lid on.",
+     "duration_min": 12,
+     "look_for": "Steam puffing gently from under the lid. After 12 minutes most of the liquid has gone and small holes show in the rice.",
+     "how": "The lowest heat that keeps it bubbling under the lid. Lifting the lid lets out the steam that cooks the rice.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Scatter in the peas. Cover again. Cook on low for 5 minutes, until the rice is tender.",
+     "duration_min": 5,
+     "look_for": "Peas bright green and hot, rice tender with a little bite, still slightly loose. Dry and catching: add a splash of boiling water.",
+     "how": "Stir them in gently so the rice does not turn mushy."
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Take off the heat. Leave the lid on and rest for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Grains tender and separate, no liquid left at the bottom. Still hard in the middle: add 2 tablespoons of boiling water, cover, rest 5 minutes more.",
+     "how": "The rice finishes in its own steam, and the bottom loosens from the pan."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve with the lemon wedges to squeeze over. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -15967,28 +16558,46 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep saucepan or casserole with a lid (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a measuring jug",
+    "a wooden spoon",
+    "a fork",
+    "a kettle",
+    "a separate board for the raw chicken",
+    "a tin opener"
+   ],
    "method_note": "Keep the lid on while it simmers; the steam cooks the rice.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chorizo",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skin peeled off, sliced"
     },
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, diced (2 cm)"
     },
     {
      "ref": "smoked-paprika",
@@ -15998,7 +16607,8 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -16008,37 +16618,134 @@
     {
      "ref": "stock-chicken",
      "quantity": 700,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up hot"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan with a lid on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the pan, lid, knife, boards, sieve, measuring jug, tin opener and kettle. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:chorizo}} and {{ing:chicken-thigh-boneless}} into chunks. Brown 6 minutes.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Peel the skin off {{ing:chorizo}}. Slice into 5 mm rounds. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:onion-medium}} and {{ing:pepper-bell}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Trim off any large pieces of fat. Use a separate board, then wash your hands, knife and board in hot soapy water.",
+     "look_for": "Chunks of a similar size, so they all cook in the same time."
     },
     {
-     "instruction": "Stir in {{ing:smoked-paprika}} and {{ing:rice-basmati-dry}} for 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small, even pieces about the size of a pea, so they soften at the same rate.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:stock-chicken}}. Cover. Simmer 12 minutes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Dice into 2 cm pieces. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Rest 5 minutes off the heat. Finish with {{ing:fresh-parsley}}.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:rice-basmati-dry}}. Rinse it in a sieve under the cold tap. About 2 minutes.",
+     "about_min": 2,
+     "how": "Swirl the grains with your fingers under running water, then leave to drain in the sieve.",
+     "look_for": "Water running almost clear. Rinsing washes off loose starch, so the grains stay separate.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:smoked-paprika}}. Open {{ing:chopped-tomatoes-tinned}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-chicken}} with boiling water from the kettle. About 3 minutes.",
+     "about_min": 3,
+     "how": "Boil the kettle, then stir the cube or pot into the measured water in the jug until it dissolves.",
+     "note": "Hot stock brings the pan back to the boil faster. Some stock cubes contain wheat or celery."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Chop the leaves of {{ing:fresh-parsley}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium heat, fry the chorizo for 3 minutes, until its red oil runs.",
+     "duration_min": 3,
+     "look_for": "Orange oil pooling, the edges starting to crisp. Blackened edges mean the heat is too high.",
+     "how": "No oil needed: the chorizo gives its own. Start it in the cold pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium-high heat, brown the chicken in the chorizo oil for 6 minutes.",
+     "duration_min": 6,
+     "look_for": "Golden on most sides. It will not be cooked through yet; it finishes in the rice.",
+     "how": "Spread it in one layer and leave it for 2 minutes before turning, so it browns instead of stewing.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Turn to medium. Add the onion and pepper. Fry for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Soft enough to squash with the spoon, the onion see-through and golden at the edges. Dark brown bits mean the heat is too high.",
+     "how": "Stir every minute or two, scraping the bottom.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the paprika and the rice for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Every grain coated and shiny, the spice smelling warm. A burnt smell means the heat is too high.",
+     "how": "Keep stirring so nothing catches."
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Add the tomatoes and hot stock. Turn to high and bring to the boil, about 3 minutes.",
+     "about_min": 3,
+     "how": "Stir once, scraping the bottom so no rice sticks, then stop stirring.",
+     "look_for": "Bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Turn to low. Cover and cook for 12 minutes. Keep the lid on.",
+     "duration_min": 12,
+     "look_for": "Steam puffing gently from under the lid. After 12 minutes most of the liquid has gone and small holes show in the rice.",
+     "how": "The lowest heat that keeps it bubbling under the lid. Lifting the lid lets out the steam that cooks the rice.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Take off the heat. Leave the lid on and rest for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Grains tender and separate, no liquid left at the bottom. Still hard in the middle: add 2 tablespoons of boiling water, cover, rest 5 minutes more.",
+     "how": "The rice finishes in its own steam, and the bottom loosens from the pan."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Check the biggest chunk of chicken is cooked through. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cut it open: no pink, juices clear, or 75C on a probe thermometer.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fluff with a fork. Scatter with the parsley. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -16054,6 +16761,20 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 36,
+   "equipment": [
+    "a large, deep saucepan or casserole with a lid (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a measuring jug",
+    "a wooden spoon",
+    "a fork",
+    "a kettle",
+    "a tin opener",
+    "a cup for cracking the eggs"
+   ],
    "method_note": "Keep the lid on while it simmers; the steam cooks the rice.",
    "course": "main",
    "ingredients": [
@@ -16065,7 +16786,8 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "curry-powder",
@@ -16075,7 +16797,8 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -16085,7 +16808,8 @@
     {
      "ref": "stock-vegetable",
      "quantity": 600,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up hot"
     },
     {
      "ref": "egg-medium",
@@ -16095,35 +16819,108 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan with a lid on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the pan, lid, knife, board, sieve, measuring jug, tin opener and kettle. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small, even pieces about the size of a pea, so they soften at the same rate.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:onion-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:rice-basmati-dry}}. Rinse it in a sieve under the cold tap. About 2 minutes.",
+     "about_min": 2,
+     "how": "Swirl the grains with your fingers under running water, then leave to drain in the sieve.",
+     "look_for": "Water running almost clear. Rinsing washes off loose starch, so the grains stay separate.",
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Stir in {{ing:curry-powder}} and {{ing:rice-basmati-dry}} for 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}}. Open {{ing:chopped-tomatoes-tinned}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:stock-vegetable}}. Cover. Simmer 12 minutes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} with boiling water from the kettle. About 3 minutes.",
+     "about_min": 3,
+     "how": "Boil the kettle, then stir the cube or pot into the measured water in the jug until it dissolves.",
+     "note": "Hot stock brings the pan back to the boil faster. Some stock cubes contain wheat or celery."
     },
     {
-     "instruction": "Make 4 dips in the rice. Crack in {{ing:egg-medium}}. Cover. Cook 5 minutes, until the whites set.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:egg-medium}} and a cup by the hob. About 1 minute.",
+     "about_min": 1,
+     "note": "Eggs are an allergen."
     },
     {
-     "instruction": "Rest 5 minutes off the heat. Finish with {{ing:fresh-coriander}}.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium heat, fry the onion in {{ing:vegetable-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Soft enough to squash with the spoon, see-through, golden at the edges. Dark brown bits mean the heat is too high.",
+     "how": "Stir every minute or two, scraping the bottom.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the curry powder and the rice for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Every grain coated and shiny, the spice smelling warm. A burnt smell means the heat is too high.",
+     "how": "Keep stirring so nothing catches."
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Add the tomatoes and hot stock. Turn to high and bring to the boil, about 3 minutes.",
+     "about_min": 3,
+     "how": "Stir once, scraping the bottom so no rice sticks, then stop stirring.",
+     "look_for": "Bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Turn to low. Cover and cook for 12 minutes. Keep the lid on.",
+     "duration_min": 12,
+     "look_for": "Steam puffing gently from under the lid. After 12 minutes most of the liquid has gone and small holes show in the rice.",
+     "how": "The lowest heat that keeps it bubbling under the lid. Lifting the lid lets out the steam that cooks the rice.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "The eggs",
+     "instruction": "Make 4 dips in the rice. Crack an egg into each. About 1 minute.",
+     "about_min": 1,
+     "how": "Press the back of a spoon into the rice. Crack each egg into the cup first, then tip it in, so no shell gets in."
+    },
+    {
+     "step_group": "The eggs",
+     "instruction": "Cover again. Cook on low for 5 minutes, until the whites set.",
+     "duration_min": 5,
+     "look_for": "Whites white and firm all the way through, no clear jelly left, yolks still soft. Clear whites: 1 to 2 minutes more.",
+     "technique": "poach-egg"
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Take off the heat. Leave the lid on and rest for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Rice tender and separate, yolks set at the edges. For runny yolks, rest 2 minutes instead.",
+     "how": "The rice finishes in its own steam, and the eggs firm up a little more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve an egg on each plate. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -16140,6 +16937,19 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep saucepan or casserole with a lid (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a measuring jug",
+    "a wooden spoon",
+    "a fork",
+    "a kettle",
+    "a tin opener"
+   ],
    "method_note": "Keep the lid on while it simmers; the steam cooks the rice.",
    "course": "main",
    "ingredients": [
@@ -16151,7 +16961,8 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "cumin-ground",
@@ -16161,60 +16972,132 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "stock-vegetable",
      "quantity": 700,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up hot"
     },
     {
      "ref": "black-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "sweetcorn-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan with a lid on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the pan, lid, knife, board, sieve, measuring jug, tin opener and kettle. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small, even pieces about the size of a pea, so they soften at the same rate.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:onion-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:rice-basmati-dry}}. Rinse it in a sieve under the cold tap. About 2 minutes.",
+     "about_min": 2,
+     "how": "Swirl the grains with your fingers under running water, then leave to drain in the sieve.",
+     "look_for": "Water running almost clear. Rinsing washes off loose starch, so the grains stay separate.",
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Stir in {{ing:cumin-ground}} and {{ing:rice-basmati-dry}} for 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:cumin-ground}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:stock-vegetable}}. Cover. Simmer 12 minutes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} with boiling water from the kettle. About 3 minutes.",
+     "about_min": 3,
+     "how": "Boil the kettle, then stir the cube or pot into the measured water in the jug until it dissolves.",
+     "note": "Hot stock brings the pan back to the boil faster. Some stock cubes contain wheat or celery."
     },
     {
-     "instruction": "Stir in {{ing:black-beans-tinned}} and {{ing:sweetcorn-tinned}}. Cover. Cook 5 minutes, until hot through and the rice is tender.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:black-beans-tinned}}. Drain {{ing:sweetcorn-tinned}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Do the rice first, then use the same sieve for the beans and corn."
     },
     {
-     "instruction": "Rest 5 minutes off the heat. Finish with {{ing:lime}} and {{ing:fresh-coriander}}.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lime}} into wedges. Chop {{ing:fresh-coriander}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium heat, fry the onion in {{ing:olive-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Soft enough to squash with the spoon, see-through, golden at the edges. Dark brown bits mean the heat is too high.",
+     "how": "Stir every minute or two, scraping the bottom.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the cumin and the rice for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Every grain coated and shiny, the spice smelling warm. A burnt smell means the heat is too high.",
+     "how": "Keep stirring so nothing catches."
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Add the hot stock. Turn to high and bring to the boil, about 3 minutes.",
+     "about_min": 3,
+     "how": "Stir once, scraping the bottom so no rice sticks, then stop stirring.",
+     "look_for": "Bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Turn to low. Cover and cook for 12 minutes. Keep the lid on.",
+     "duration_min": 12,
+     "look_for": "Steam puffing gently from under the lid. After 12 minutes most of the liquid has gone and small holes show in the rice.",
+     "how": "The lowest heat that keeps it bubbling under the lid. Lifting the lid lets out the steam that cooks the rice.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Scatter in the beans and corn. Cover again. Cook on low for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Beans and corn hot right through, rice tender. Dry and catching: add a splash of boiling water.",
+     "how": "Fork them gently into the top of the rice, then put the lid straight back on."
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Take off the heat. Leave the lid on and rest for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Grains tender and separate, no liquid left at the bottom. Still hard in the middle: add 2 tablespoons of boiling water, cover, rest 5 minutes more.",
+     "how": "The rice finishes in its own steam, and the bottom loosens from the pan."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fluff with a fork. Scatter with coriander. Serve with the lime wedges. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -16229,6 +17112,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep saucepan or casserole with a lid (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a measuring jug",
+    "a wooden spoon",
+    "a fork",
+    "a kettle",
+    "a separate board for the raw chicken",
+    "a fine grater",
+    "a lemon squeezer"
+   ],
    "method_note": "Keep the lid on while it simmers; the steam cooks the rice.",
    "course": "main",
    "ingredients": [
@@ -16240,17 +17138,20 @@
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "dried-oregano",
@@ -16260,50 +17161,137 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "stock-chicken",
      "quantity": 700,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up hot"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan with a lid on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the pan, lid, knife, boards, sieve, measuring jug, grater and kettle. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Trim off any large pieces of fat. Use a separate board, then wash your hands, knife and board in hot soapy water.",
+     "look_for": "Chunks of a similar size, so they all cook in the same time."
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks. Brown 6 minutes.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small, even pieces about the size of a pea, so they soften at the same rate.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:onion-medium}} and {{ing:garlic-clove}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. Measure {{ing:dried-oregano}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Stir in {{ing:dried-oregano}} and {{ing:rice-basmati-dry}} for 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:rice-basmati-dry}}. Rinse it in a sieve under the cold tap. About 2 minutes.",
+     "about_min": 2,
+     "how": "Swirl the grains with your fingers under running water, then leave to drain in the sieve.",
+     "look_for": "Water running almost clear. Rinsing washes off loose starch, so the grains stay separate.",
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Add {{ing:stock-chicken}}. Cover. Simmer 12 minutes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-chicken}} with boiling water from the kettle. About 3 minutes.",
+     "about_min": 3,
+     "how": "Boil the kettle, then stir the cube or pot into the measured water in the jug until it dissolves.",
+     "note": "Hot stock brings the pan back to the boil faster. Some stock cubes contain wheat or celery."
     },
     {
-     "instruction": "Rest 5 minutes off the heat. Finish with {{ing:lemon}} and {{ing:fresh-parsley}}.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Finely grate the zest of {{ing:lemon}}, then squeeze its juice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Grate only the yellow skin; the white underneath is bitter. Keep the zest and juice in separate piles."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Chop the leaves of {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium-high heat, brown the chicken in {{ing:olive-oil}} for 6 minutes.",
+     "duration_min": 6,
+     "look_for": "Golden on most sides. It will not be cooked through yet; it finishes in the rice.",
+     "how": "Spread it in one layer and leave it for 2 minutes before turning, so it browns instead of stewing.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Turn to medium. Add the onion. Fry for 7 minutes, until soft.",
+     "duration_min": 7,
+     "look_for": "Soft enough to squash with the spoon, the onion see-through and golden at the edges. Dark brown bits mean the heat is too high.",
+     "how": "Stir every minute or two, scraping the bottom.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, oregano and the rice for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Every grain coated and shiny, the spice smelling warm. A burnt smell means the heat is too high.",
+     "how": "Keep stirring so nothing catches."
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Add the hot stock and lemon zest. Turn to high and bring to the boil, about 3 minutes.",
+     "about_min": 3,
+     "how": "Stir once, scraping the bottom so no rice sticks, then stop stirring.",
+     "look_for": "Bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the rice",
+     "instruction": "Turn to low. Cover and cook for 12 minutes. Keep the lid on.",
+     "duration_min": 12,
+     "look_for": "Steam puffing gently from under the lid. After 12 minutes most of the liquid has gone and small holes show in the rice.",
+     "how": "The lowest heat that keeps it bubbling under the lid. Lifting the lid lets out the steam that cooks the rice.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Take off the heat. Leave the lid on and rest for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Grains tender and separate, no liquid left at the bottom. Still hard in the middle: add 2 tablespoons of boiling water, cover, rest 5 minutes more.",
+     "how": "The rice finishes in its own steam, and the bottom loosens from the pan."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Check the biggest chunk of chicken is cooked through. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cut it open: no pink, juices clear, or 75C on a probe thermometer.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fork through the lemon juice and parsley. Serve. About 1 minute.",
+     "about_min": 1,
+     "note": "Taste and add salt and pepper if it needs it."
     }
    ]
   }
