@@ -10675,6 +10675,19 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a vegetable peeler",
+    "a small bowl",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -10686,67 +10699,152 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "massaman-curry-paste",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "aubergine",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "potato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 2 cm cubes"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "peanuts",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:massaman-curry-paste}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cut {{ing:aubergine}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:massaman-curry-paste}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Massaman paste often contains peanuts and shrimp paste. Check the label for allergies, and for a vegan curry."
     },
     {
-     "instruction": "Add {{ing:aubergine}}. Stir 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:aubergine}} and cut into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off the green tops. Slice lengthways into thick strips, then across into chunks.",
+     "look_for": "Chunky pieces about the size of a walnut. Small pieces turn to mush."
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:potato-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}} and cut into 2 cm cubes. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Cubes about the size of a dice, all the same, so they soften together.",
+     "note": "Keep them in a bowl of cold water if they will wait more than 10 minutes, then drain.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the aubergine is soft.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Scatter with chopped {{ing:peanuts}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:peanuts}}. Put them in the small bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about half the size of a peanut, with a little dust.",
+     "note": "Peanuts are a common allergy. Roasted unsalted peanuts are best."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and curry paste. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paste fries in the oil rather than sticking.",
+     "look_for": "The paste darkens a shade and the oil turns coloured. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the aubergine. Stir on medium for 3 minutes, until coated and starting to soften.",
+     "duration_min": 3,
+     "how": "Aubergine drinks the oil straight away. Keep it moving rather than adding more oil; a splash of water stops it sticking.",
+     "look_for": "Every chunk coated in spice, the edges turning slightly see-through. Black, scorched patches mean the heat is too high."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk and potatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 20 minutes, stirring now and then, until the potato is tender.",
+     "duration_min": 20,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "A knife slides into a potato cube with no push, and the aubergine is soft and creamy. Still firm: simmer 5 minutes more.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the peanuts. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -10760,6 +10858,19 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a measuring jug",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -10771,32 +10882,38 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and thinly sliced"
     },
     {
      "ref": "aubergine",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm pieces"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -10806,7 +10923,8 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "naan-bread",
@@ -10816,35 +10934,127 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}} and {{ing:chilli-fresh}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cut {{ing:aubergine}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Add {{ing:aubergine}}. Stir 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:chilli-fresh}} lengthways, scrape out the seeds and thinly slice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the seeds out with a teaspoon. Wash your hands straight after, before you touch your eyes.",
+     "note": "Leave some seeds in if you like it hotter."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:pepper-bell}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:aubergine}} and cut into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off the green tops. Slice lengthways into thick strips, then across into chunks.",
+     "look_for": "Chunky pieces about the size of a walnut. Small pieces turn to mush."
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the aubergine is soft.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}} and cut into 3 cm pieces. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut round the stalk, pull it out with the seeds, then tap out any loose seeds. Cut the flesh into strips, then across.",
+     "look_for": "Big, flat pieces, so they keep some bite in the sauce."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Measure 100 ml water. About 1 minute.",
+     "about_min": 1,
+     "note": "The water stops the vegetables catching while they soften; tomatoes alone are too thick."
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, chilli and curry powder. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the aubergine. Stir on medium for 3 minutes, until coated and starting to soften.",
+     "duration_min": 3,
+     "how": "Aubergine drinks the oil straight away. Keep it moving rather than adding more oil; a splash of water stops it sticking.",
+     "look_for": "Every chunk coated in spice, the edges turning slightly see-through. Black, scorched patches mean the heat is too high."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes and 100 ml water. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface and a deep red sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 12 minutes, stirring now and then.",
+     "duration_min": 12,
+     "how": "Small, lazy bubbles, not a boil. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Sauce bubbling gently and thicker; the aubergine starting to soften at the edges.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the peppers. Simmer on low for 8 minutes more, until tender.",
+     "duration_min": 8,
+     "look_for": "The peppers bend but still have a little bite, and the aubergine is soft all through when pressed."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -10858,6 +11068,20 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a fine grater and a teaspoon",
+    "a small cup",
+    "a measuring jug",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -10869,17 +11093,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "garam-masala",
      "quantity": 10,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "cumin-ground",
@@ -10889,17 +11116,20 @@
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "aubergine",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "spinach",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "large leaves roughly chopped"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -10919,35 +11149,129 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:garam-masala}}, {{ing:cumin-ground}} and {{ing:ginger-fresh}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cut {{ing:aubergine}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Peel fresh ginger and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon; it follows the bumps better than a peeler. Grate across the fibres.",
+     "look_for": "A wet, fine paste with no stringy bits."
     },
     {
-     "instruction": "Add {{ing:aubergine}}. Stir 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:garam-masala}} and {{ing:cumin-ground}} into the small cup. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:spinach}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:aubergine}} and cut into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off the green tops. Slice lengthways into thick strips, then across into chunks.",
+     "look_for": "Chunky pieces about the size of a walnut. Small pieces turn to mush."
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the aubergine is soft.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Roughly chop any large leaves of {{ing:spinach}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Bagged spinach is usually ready-washed. Loose spinach needs a rinse in cold water and a shake."
     },
     {
-     "instruction": "Swirl in {{ing:natural-yoghurt}}."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Measure 100 ml water. About 1 minute.",
+     "about_min": 1,
+     "note": "The water stops the vegetables catching while they soften; tomatoes alone are too thick."
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, ginger and spices. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the aubergine. Stir on medium for 3 minutes, until coated and starting to soften.",
+     "duration_min": 3,
+     "how": "Aubergine drinks the oil straight away. Keep it moving rather than adding more oil; a splash of water stops it sticking.",
+     "look_for": "Every chunk coated in spice, the edges turning slightly see-through. Black, scorched patches mean the heat is too high."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes and 100 ml water. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface and a deep red sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 16 minutes, stirring now and then, until thickened.",
+     "duration_min": 16,
+     "how": "Small, lazy bubbles, not a boil. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Thicker than when it went in, and the aubergine soft when pressed with the spoon.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "On medium, stir in the spinach a handful at a time. About 4 minutes, until all wilted.",
+     "about_min": 4,
+     "how": "Let each handful collapse before adding the next. It looks far too much at first; it shrinks to almost nothing.",
+     "look_for": "Dark green and soft all through the sauce, no stiff leaves left.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take the pan off the heat. Swirl in {{ing:natural-yoghurt}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Let the bubbling stop first, then drag spoonfuls through in a few loose swirls.",
+     "note": "Off the heat, so the yoghurt stays creamy rather than splitting into grains."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into warm bowls. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -10961,6 +11285,21 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 45,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a vegetable peeler",
+    "a sieve",
+    "a measuring jug",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -10972,17 +11311,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "cumin-ground",
@@ -10992,17 +11334,20 @@
     {
      "ref": "aubergine",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "lentils-red-dry",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, deseeded, cut into 2 cm cubes"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -11012,12 +11357,14 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "naan-bread",
@@ -11027,35 +11374,134 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}} and {{ing:cumin-ground}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cut {{ing:aubergine}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} and {{ing:cumin-ground}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Add {{ing:aubergine}}. Stir 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:aubergine}} and cut into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off the green tops. Slice lengthways into thick strips, then across into chunks.",
+     "look_for": "Chunky pieces about the size of a walnut. Small pieces turn to mush."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, {{ing:lentils-red-dry}} and {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and deseed {{ing:butternut-squash}}. Cut into 2 cm cubes. About 8 minutes.",
+     "about_min": 8,
+     "how": "Cut the neck from the round end, stand each piece flat and peel downwards. Scoop the seeds out with a spoon.",
+     "look_for": "Bright orange cubes, no green streaks of skin left on.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the aubergine is soft.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:lentils-red-dry}} in the sieve under the cold tap. Measure 300 ml water. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rub them with your fingers under the tap. The water is for the lentils to drink as they cook.",
+     "look_for": "The water running through is much clearer than when you started."
     },
     {
-     "instruction": "Squeeze in {{ing:lemon}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and spices. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the aubergine. Stir on medium for 3 minutes, until coated and starting to soften.",
+     "duration_min": 3,
+     "how": "Aubergine drinks the oil straight away. Keep it moving rather than adding more oil; a splash of water stops it sticking.",
+     "look_for": "Every chunk coated in spice, the edges turning slightly see-through. Black, scorched patches mean the heat is too high."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes, lentils, squash and 300 ml water. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface and a deep red sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 25 minutes, stirring often, until everything is soft.",
+     "duration_min": 25,
+     "how": "Lentils sink and catch, so stir every 3 or 4 minutes, scraping the bottom. Add a splash of water if it gets too thick to stir.",
+     "look_for": "Lentils broken down into a thick sauce; a knife slides into the squash with no push and the aubergine is creamy.",
+     "technique": "cook-lentils"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lemon and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -11072,6 +11518,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -11083,17 +11540,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "curry-leaves",
@@ -11108,52 +11568,142 @@
     {
      "ref": "aubergine",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped (1 cm)"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}}, {{ing:curry-leaves}} and {{ing:cinnamon-stick}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Cut {{ing:aubergine}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Add {{ing:aubergine}}. Stir 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Set {{ing:curry-leaves}} and {{ing:cinnamon-stick}} beside the cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Fresh or dried curry leaves both work. Fresh ones spit in hot oil, so stand back a little."
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:tomato-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:aubergine}} and cut into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off the green tops. Slice lengthways into thick strips, then across into chunks.",
+     "look_for": "Chunky pieces about the size of a walnut. Small pieces turn to mush."
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the aubergine is soft.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:tomato-medium}} into 1 cm pieces. Keep the juice. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, curry powder, curry leaves and cinnamon. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the aubergine. Stir on medium for 3 minutes, until coated and starting to soften.",
+     "duration_min": 3,
+     "how": "Aubergine drinks the oil straight away. Keep it moving rather than adding more oil; a splash of water stops it sticking.",
+     "look_for": "Every chunk coated in spice, the edges turning slightly see-through. Black, scorched patches mean the heat is too high."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk and fresh tomatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 20 minutes, stirring now and then, until the aubergine is soft.",
+     "duration_min": 20,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Sauce thick enough to coat the spoon, and the aubergine soft and creamy all through when pressed.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift out the cinnamon stick. Taste and add a pinch of salt if needed. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lime and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -11170,6 +11720,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "kitchen paper, a plate and a heavy pan, for pressing",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -11181,72 +11743,182 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "thai-green-curry-paste",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "tofu-firm",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pressed, cut into 2.5 cm cubes"
     },
     {
      "ref": "green-beans",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and halved"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Wrap {{ing:tofu-firm}} in kitchen paper. Press under a heavy pan for 15 minutes.",
+     "duration_min": 15,
+     "how": "Drain the block first. Set it on a plate, wrap it, and put a heavy pan or two tins on top. Get the rest ready while it presses.",
+     "look_for": "The paper soaked through and the tofu firmer and slightly flatter.",
+     "note": "Pressed tofu holds its shape in the sauce and soaks up more flavour."
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:thai-green-curry-paste}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into cubes."
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:green-beans}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:thai-green-curry-paste}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Many Thai curry pastes contain shrimp paste or fish sauce. For a vegan curry, check the label."
     },
     {
-     "instruction": "Simmer 12 minutes, until thickened.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Trim the stalk ends off {{ing:green-beans}} and cut them in half. About 3 minutes.",
+     "about_min": 3,
+     "technique": "trim-beans"
     },
     {
-     "instruction": "Add {{ing:tofu-firm}}. Simmer 5 minutes, until the tofu is hot through.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}. Tear over {{ing:fresh-basil}}."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. Leave them whole for now. About 1 minute.",
+     "about_min": 1,
+     "note": "Basil goes black when cut early, so it is torn at the end."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut the pressed tofu into 2.5 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a sharp knife and cut straight down, without sawing. Keep the cubes on the plate.",
+     "look_for": "Even cubes about the size of a large dice, so they all heat through together."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and curry paste. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paste fries in the oil rather than sticking.",
+     "look_for": "The paste darkens a shade and the oil turns coloured. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 4 minutes, stirring now and then.",
+     "duration_min": 4,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Sauce bubbling gently and a little thicker.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the beans. Simmer on low for 8 minutes more, until tender.",
+     "duration_min": 8,
+     "look_for": "The beans are tender but still bright green."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Gently stir in the tofu. Simmer on low for 5 minutes, until hot through.",
+     "duration_min": 5,
+     "how": "Fold it in from the bottom with the spoon so the cubes keep their shape, and push them under the sauce.",
+     "look_for": "A cube cut open is hot in the middle. Cubes breaking up mean the stirring is too hard; it still tastes good."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lime and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tear over the basil leaves. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -11263,6 +11935,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "kitchen paper, a plate and a heavy pan, for pressing",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -11274,72 +11958,181 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "thai-red-curry-paste",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "tofu-firm",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pressed, cut into 2.5 cm cubes"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 1 cm strips"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Wrap {{ing:tofu-firm}} in kitchen paper. Press under a heavy pan for 15 minutes.",
+     "duration_min": 15,
+     "how": "Drain the block first. Set it on a plate, wrap it, and put a heavy pan or two tins on top. Get the rest ready while it presses.",
+     "look_for": "The paper soaked through and the tofu firmer and slightly flatter.",
+     "note": "Pressed tofu holds its shape in the sauce and soaks up more flavour."
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:thai-red-curry-paste}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into cubes."
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:pepper-bell}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:thai-red-curry-paste}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Many Thai curry pastes contain shrimp paste or fish sauce. For a vegan curry, check the label."
     },
     {
-     "instruction": "Simmer 12 minutes, until thickened.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}} and cut into 1 cm strips. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut round the stalk, pull it out with the seeds, then tap out any loose seeds. Slice the flesh into strips."
     },
     {
-     "instruction": "Add {{ing:tofu-firm}}. Simmer 5 minutes, until the tofu is hot through.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut the pressed tofu into 2.5 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a sharp knife and cut straight down, without sawing. Keep the cubes on the plate.",
+     "look_for": "Even cubes about the size of a large dice, so they all heat through together."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and curry paste. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paste fries in the oil rather than sticking.",
+     "look_for": "The paste darkens a shade and the oil turns coloured. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 4 minutes, stirring now and then.",
+     "duration_min": 4,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Sauce bubbling gently and a little thicker.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the peppers. Simmer on low for 8 minutes more, until tender.",
+     "duration_min": 8,
+     "look_for": "The peppers are tender but still bright, with a little bite."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Gently stir in the tofu. Simmer on low for 5 minutes, until hot through.",
+     "duration_min": 5,
+     "how": "Fold it in from the bottom with the spoon so the cubes keep their shape, and push them under the sauce.",
+     "look_for": "A cube cut open is hot in the middle. Cubes breaking up mean the stirring is too hard; it still tastes good."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lime and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -11356,6 +12149,20 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a vegetable peeler",
+    "a small bowl",
+    "kitchen paper, a plate and a heavy pan, for pressing",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -11367,67 +12174,160 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "massaman-curry-paste",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "tofu-firm",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pressed, cut into 2.5 cm cubes"
     },
     {
      "ref": "potato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 2 cm cubes"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "peanuts",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Wrap {{ing:tofu-firm}} in kitchen paper. Press under a heavy pan for 15 minutes.",
+     "duration_min": 15,
+     "how": "Drain the block first. Set it on a plate, wrap it, and put a heavy pan or two tins on top. Get the rest ready while it presses.",
+     "look_for": "The paper soaked through and the tofu firmer and slightly flatter.",
+     "note": "Pressed tofu holds its shape in the sauce and soaks up more flavour."
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:massaman-curry-paste}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into cubes."
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:potato-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:massaman-curry-paste}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Massaman paste often contains peanuts and shrimp paste. Check the label for allergies, and for a vegan curry."
     },
     {
-     "instruction": "Simmer 12 minutes, until thickened.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}} and cut into 2 cm cubes. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Cubes about the size of a dice, all the same, so they soften together.",
+     "note": "Keep them in a bowl of cold water if they will wait more than 10 minutes, then drain.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Add {{ing:tofu-firm}}. Simmer 5 minutes, until the tofu is hot through.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Scatter with chopped {{ing:peanuts}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:peanuts}}. Put them in the small bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about half the size of a peanut, with a little dust.",
+     "note": "Peanuts are a common allergy. Roasted unsalted peanuts are best."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut the pressed tofu into 2.5 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a sharp knife and cut straight down, without sawing. Keep the cubes on the plate.",
+     "look_for": "Even cubes about the size of a large dice, so they all heat through together."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and curry paste. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paste fries in the oil rather than sticking.",
+     "look_for": "The paste darkens a shade and the oil turns coloured. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk and potatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 20 minutes, stirring now and then, until the potato is tender.",
+     "duration_min": 20,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "A knife slides into a potato cube with no push. Still firm: simmer 5 minutes more.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Gently stir in the tofu. Simmer on low for 5 minutes, until hot through.",
+     "duration_min": 5,
+     "how": "Fold it in from the bottom with the spoon so the cubes keep their shape, and push them under the sauce.",
+     "look_for": "A cube cut open is hot in the middle. Cubes breaking up mean the stirring is too hard; it still tastes good."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the peanuts. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -11441,6 +12341,20 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a measuring jug",
+    "kitchen paper, a plate and a heavy pan, for pressing",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -11452,32 +12366,38 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and thinly sliced"
     },
     {
      "ref": "tofu-firm",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pressed, cut into 2.5 cm cubes"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm pieces"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -11487,7 +12407,8 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "naan-bread",
@@ -11497,35 +12418,135 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Wrap {{ing:tofu-firm}} in kitchen paper. Press under a heavy pan for 15 minutes.",
+     "duration_min": 15,
+     "how": "Drain the block first. Set it on a plate, wrap it, and put a heavy pan or two tins on top. Get the rest ready while it presses.",
+     "look_for": "The paper soaked through and the tofu firmer and slightly flatter.",
+     "note": "Pressed tofu holds its shape in the sauce and soaks up more flavour."
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}} and {{ing:chilli-fresh}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into cubes."
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:pepper-bell}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Simmer 12 minutes, until thickened.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:chilli-fresh}} lengthways, scrape out the seeds and thinly slice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the seeds out with a teaspoon. Wash your hands straight after, before you touch your eyes.",
+     "note": "Leave some seeds in if you like it hotter."
     },
     {
-     "instruction": "Add {{ing:tofu-firm}}. Simmer 5 minutes, until the tofu is hot through.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}} and cut into 3 cm pieces. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut round the stalk, pull it out with the seeds, then tap out any loose seeds. Cut the flesh into strips, then across.",
+     "look_for": "Big, flat pieces, so they keep some bite in the sauce."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Measure 100 ml water. About 1 minute.",
+     "about_min": 1,
+     "note": "The water stops the vegetables catching while they soften; tomatoes alone are too thick."
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut the pressed tofu into 2.5 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a sharp knife and cut straight down, without sawing. Keep the cubes on the plate.",
+     "look_for": "Even cubes about the size of a large dice, so they all heat through together."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, chilli and curry powder. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes and 100 ml water. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface and a deep red sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 4 minutes, stirring now and then.",
+     "duration_min": 4,
+     "how": "Small, lazy bubbles, not a boil. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Sauce bubbling gently and a little thicker.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the peppers. Simmer on low for 8 minutes more, until tender.",
+     "duration_min": 8,
+     "look_for": "The peppers bend but still have a little bite."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Gently stir in the tofu. Simmer on low for 5 minutes, until hot through.",
+     "duration_min": 5,
+     "how": "Fold it in from the bottom with the spoon so the cubes keep their shape, and push them under the sauce.",
+     "look_for": "A cube cut open is hot in the middle. Cubes breaking up mean the stirring is too hard; it still tastes good."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -11539,6 +12560,21 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a fine grater and a teaspoon",
+    "a small cup",
+    "a measuring jug",
+    "kitchen paper, a plate and a heavy pan, for pressing",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -11550,17 +12586,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "garam-masala",
      "quantity": 10,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "cumin-ground",
@@ -11570,17 +12609,20 @@
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "tofu-firm",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pressed, cut into 2.5 cm cubes"
     },
     {
      "ref": "spinach",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "large leaves roughly chopped"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -11600,35 +12642,137 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Wrap {{ing:tofu-firm}} in kitchen paper. Press under a heavy pan for 15 minutes.",
+     "duration_min": 15,
+     "how": "Drain the block first. Set it on a plate, wrap it, and put a heavy pan or two tins on top. Get the rest ready while it presses.",
+     "look_for": "The paper soaked through and the tofu firmer and slightly flatter.",
+     "note": "Pressed tofu holds its shape in the sauce and soaks up more flavour."
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:garam-masala}}, {{ing:cumin-ground}} and {{ing:ginger-fresh}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into cubes."
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:spinach}}."
+     "step_group": "Get ready",
+     "instruction": "Peel fresh ginger and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon; it follows the bumps better than a peeler. Grate across the fibres.",
+     "look_for": "A wet, fine paste with no stringy bits."
     },
     {
-     "instruction": "Simmer 12 minutes, until thickened.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:garam-masala}} and {{ing:cumin-ground}} into the small cup. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:tofu-firm}}. Simmer 5 minutes, until the tofu is hot through.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Roughly chop any large leaves of {{ing:spinach}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Bagged spinach is usually ready-washed. Loose spinach needs a rinse in cold water and a shake."
     },
     {
-     "instruction": "Swirl in {{ing:natural-yoghurt}}."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Measure 100 ml water. About 1 minute.",
+     "about_min": 1,
+     "note": "The water stops the vegetables catching while they soften; tomatoes alone are too thick."
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "Get ready",
+     "instruction": "Cut the pressed tofu into 2.5 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a sharp knife and cut straight down, without sawing. Keep the cubes on the plate.",
+     "look_for": "Even cubes about the size of a large dice, so they all heat through together."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, ginger and spices. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes and 100 ml water. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface and a deep red sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 8 minutes, stirring now and then, until thickened.",
+     "duration_min": 8,
+     "how": "Small, lazy bubbles, not a boil. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Thicker than when it went in, coating the back of the spoon.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "On medium, stir in the spinach a handful at a time. About 4 minutes, until all wilted.",
+     "about_min": 4,
+     "how": "Let each handful collapse before adding the next. It looks far too much at first; it shrinks to almost nothing.",
+     "look_for": "Dark green and soft all through the sauce, no stiff leaves left.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Gently stir in the tofu. Simmer on low for 5 minutes, until hot through.",
+     "duration_min": 5,
+     "how": "Fold it in from the bottom with the spoon so the cubes keep their shape, and push them under the sauce.",
+     "look_for": "A cube cut open is hot in the middle. Cubes breaking up mean the stirring is too hard; it still tastes good."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take the pan off the heat. Swirl in {{ing:natural-yoghurt}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Let the bubbling stop first, then drag spoonfuls through in a few loose swirls.",
+     "note": "Off the heat, so the yoghurt stays creamy rather than splitting into grains."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into warm bowls. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -11645,6 +12789,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "kitchen paper, a plate and a heavy pan, for pressing",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -11656,17 +12812,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "curry-leaves",
@@ -11681,52 +12840,150 @@
     {
      "ref": "tofu-firm",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pressed, cut into 2.5 cm cubes"
     },
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped (1 cm)"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Wrap {{ing:tofu-firm}} in kitchen paper. Press under a heavy pan for 15 minutes.",
+     "duration_min": 15,
+     "how": "Drain the block first. Set it on a plate, wrap it, and put a heavy pan or two tins on top. Get the rest ready while it presses.",
+     "look_for": "The paper soaked through and the tofu firmer and slightly flatter.",
+     "note": "Pressed tofu holds its shape in the sauce and soaks up more flavour."
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}}, {{ing:curry-leaves}} and {{ing:cinnamon-stick}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into cubes."
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:tomato-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Simmer 12 minutes, until thickened.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Set {{ing:curry-leaves}} and {{ing:cinnamon-stick}} beside the cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Fresh or dried curry leaves both work. Fresh ones spit in hot oil, so stand back a little."
     },
     {
-     "instruction": "Add {{ing:tofu-firm}}. Simmer 5 minutes, until the tofu is hot through.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:tomato-medium}} into 1 cm pieces. Keep the juice. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut the pressed tofu into 2.5 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a sharp knife and cut straight down, without sawing. Keep the cubes on the plate.",
+     "look_for": "Even cubes about the size of a large dice, so they all heat through together."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, curry powder, curry leaves and cinnamon. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk and fresh tomatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 12 minutes, stirring now and then, until thickened.",
+     "duration_min": 12,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Sauce thick enough to coat the spoon, the tomatoes softened into it.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Gently stir in the tofu. Simmer on low for 5 minutes, until hot through.",
+     "duration_min": 5,
+     "how": "Fold it in from the bottom with the spoon so the cubes keep their shape, and push them under the sauce.",
+     "look_for": "A cube cut open is hot in the middle. Cubes breaking up mean the stirring is too hard; it still tastes good."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift out the cinnamon stick. Taste and add a pinch of salt if needed. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lime and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -11740,6 +12997,19 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a vegetable peeler",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -11751,17 +13021,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "garam-masala",
@@ -11771,7 +13044,8 @@
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "half used: peeled, cut into 2 cm cubes"
     },
     {
      "ref": "ground-almonds",
@@ -11781,12 +13055,14 @@
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "naan-bread",
@@ -11796,34 +13072,113 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}} and {{ing:garam-masala}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Peel and dice half of {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} and {{ing:garam-masala}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Add {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Peel half of {{ing:butternut-squash}} and cut into 2 cm cubes. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut across where the neck meets the round end. Use the neck: it has no seeds. Stand it flat and peel downwards. Wrap the rest and chill it.",
+     "look_for": "Bright orange cubes, no green streaks of skin left on.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:ground-almonds}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:ground-almonds}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Ground almonds are nuts."
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the squash is soft.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and spices. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the squash. Stir on medium for 2 minutes to coat it in the spice.",
+     "duration_min": 2,
+     "look_for": "Every cube coated and glossy. If the spice catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk and almonds. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 20 minutes, stirring now and then, until the squash is tender.",
+     "duration_min": 20,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "A knife slides into a squash cube with no push. Cubes falling apart mean it has gone a little long; it still tastes good.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -11840,6 +13195,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a vegetable peeler",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -11851,71 +13218,174 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "thai-green-curry-paste",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "half used: peeled, cut into 2 cm cubes"
     },
     {
      "ref": "green-beans",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and halved"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:thai-green-curry-paste}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Peel and dice half of {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:thai-green-curry-paste}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Many Thai curry pastes contain shrimp paste or fish sauce. For a vegan curry, check the label."
     },
     {
-     "instruction": "Add {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Peel half of {{ing:butternut-squash}} and cut into 2 cm cubes. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut across where the neck meets the round end. Use the neck: it has no seeds. Stand it flat and peel downwards. Wrap the rest and chill it.",
+     "look_for": "Bright orange cubes, no green streaks of skin left on.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:green-beans}}."
+     "step_group": "Get ready",
+     "instruction": "Trim the stalk ends off {{ing:green-beans}} and cut them in half. About 3 minutes.",
+     "about_min": 3,
+     "technique": "trim-beans"
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the squash is soft.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}. Tear over {{ing:fresh-basil}}."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. Leave them whole for now. About 1 minute.",
+     "about_min": 1,
+     "note": "Basil goes black when cut early, so it is torn at the end."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and curry paste. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paste fries in the oil rather than sticking.",
+     "look_for": "The paste darkens a shade and the oil turns coloured. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the squash. Stir on medium for 2 minutes to coat it in the spice.",
+     "duration_min": 2,
+     "look_for": "Every cube coated and glossy. If the spice catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 12 minutes, stirring now and then.",
+     "duration_min": 12,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Sauce bubbling gently and starting to thicken; the squash beginning to soften.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the beans. Simmer on low for 8 minutes more, until tender.",
+     "duration_min": 8,
+     "look_for": "The beans are tender but still bright, and a knife slides into the squash with no push."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lime and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tear over the basil leaves. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -11932,6 +13402,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a vegetable peeler",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -11943,71 +13425,173 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "thai-red-curry-paste",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "half used: peeled, cut into 2 cm cubes"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 1 cm strips"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:thai-red-curry-paste}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Peel and dice half of {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:thai-red-curry-paste}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Many Thai curry pastes contain shrimp paste or fish sauce. For a vegan curry, check the label."
     },
     {
-     "instruction": "Add {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Peel half of {{ing:butternut-squash}} and cut into 2 cm cubes. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut across where the neck meets the round end. Use the neck: it has no seeds. Stand it flat and peel downwards. Wrap the rest and chill it.",
+     "look_for": "Bright orange cubes, no green streaks of skin left on.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:pepper-bell}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}} and cut into 1 cm strips. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut round the stalk, pull it out with the seeds, then tap out any loose seeds. Slice the flesh into strips."
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the squash is soft.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and curry paste. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paste fries in the oil rather than sticking.",
+     "look_for": "The paste darkens a shade and the oil turns coloured. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the squash. Stir on medium for 2 minutes to coat it in the spice.",
+     "duration_min": 2,
+     "look_for": "Every cube coated and glossy. If the spice catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 12 minutes, stirring now and then.",
+     "duration_min": 12,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Sauce bubbling gently and starting to thicken; the squash beginning to soften.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the peppers. Simmer on low for 8 minutes more, until tender.",
+     "duration_min": 8,
+     "look_for": "The peppers are tender but still bright, and a knife slides into the squash with no push."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lime and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -12024,6 +13608,19 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a vegetable peeler",
+    "a small bowl",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -12035,66 +13632,152 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "massaman-curry-paste",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "half used: peeled, cut into 2 cm cubes"
     },
     {
      "ref": "potato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 2 cm cubes"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "peanuts",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:massaman-curry-paste}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Peel and dice half of {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:massaman-curry-paste}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Massaman paste often contains peanuts and shrimp paste. Check the label for allergies, and for a vegan curry."
     },
     {
-     "instruction": "Add {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Peel half of {{ing:butternut-squash}} and cut into 2 cm cubes. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut across where the neck meets the round end. Use the neck: it has no seeds. Stand it flat and peel downwards. Wrap the rest and chill it.",
+     "look_for": "Bright orange cubes, no green streaks of skin left on.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:potato-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}} and cut into 2 cm cubes. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Cubes about the size of a dice, all the same, so they soften together.",
+     "note": "Keep them in a bowl of cold water if they will wait more than 10 minutes, then drain.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the squash is soft.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
     },
     {
-     "instruction": "Scatter with chopped {{ing:peanuts}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:peanuts}}. Put them in the small bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about half the size of a peanut, with a little dust.",
+     "note": "Peanuts are a common allergy. Roasted unsalted peanuts are best."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic and curry paste. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paste fries in the oil rather than sticking.",
+     "look_for": "The paste darkens a shade and the oil turns coloured. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the squash. Stir on medium for 2 minutes to coat it in the spice.",
+     "duration_min": 2,
+     "look_for": "Every cube coated and glossy. If the spice catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk and potatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 20 minutes, stirring now and then, until the potato is tender.",
+     "duration_min": 20,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "A knife slides into the potato and squash cubes with no push. Still firm: simmer 5 minutes more.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the peanuts. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -12108,6 +13791,20 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 25,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a vegetable peeler",
+    "a measuring jug",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -12119,32 +13816,38 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and thinly sliced"
     },
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "half used: peeled, cut into 2 cm cubes"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm pieces"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -12154,7 +13857,8 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "naan-bread",
@@ -12164,34 +13868,127 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}} and {{ing:chilli-fresh}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Peel and dice half of {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Add {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:chilli-fresh}} lengthways, scrape out the seeds and thinly slice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the seeds out with a teaspoon. Wash your hands straight after, before you touch your eyes.",
+     "note": "Leave some seeds in if you like it hotter."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:pepper-bell}}."
+     "step_group": "Get ready",
+     "instruction": "Peel half of {{ing:butternut-squash}} and cut into 2 cm cubes. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut across where the neck meets the round end. Use the neck: it has no seeds. Stand it flat and peel downwards. Wrap the rest and chill it.",
+     "look_for": "Bright orange cubes, no green streaks of skin left on.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the squash is soft.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}} and cut into 3 cm pieces. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut round the stalk, pull it out with the seeds, then tap out any loose seeds. Cut the flesh into strips, then across.",
+     "look_for": "Big, flat pieces, so they keep some bite in the sauce."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Measure 100 ml water. About 1 minute.",
+     "about_min": 1,
+     "note": "The water stops the vegetables catching while they soften; tomatoes alone are too thick."
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop the leaves of {{ing:fresh-coriander}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, chilli and curry powder. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the squash. Stir on medium for 2 minutes to coat it in the spice.",
+     "duration_min": 2,
+     "look_for": "Every cube coated and glossy. If the spice catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes and 100 ml water. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface and a deep red sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 12 minutes, stirring now and then.",
+     "duration_min": 12,
+     "how": "Small, lazy bubbles, not a boil. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "Sauce bubbling gently and thicker; the squash beginning to soften.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Add the peppers. Simmer on low for 8 minutes more, until tender.",
+     "duration_min": 8,
+     "look_for": "The peppers bend but still have a little bite, and a knife slides into the squash with no push."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -12205,6 +14002,21 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a fine grater and a teaspoon",
+    "a small cup",
+    "a vegetable peeler",
+    "a measuring jug",
+    "a tin opener",
+    "a wooden spoon",
+    "a frying pan and a clean tea towel, for the naan"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -12216,17 +14028,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "garam-masala",
      "quantity": 10,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "cumin-ground",
@@ -12236,17 +14051,20 @@
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "half used: peeled, cut into 2 cm cubes"
     },
     {
      "ref": "spinach",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "large leaves roughly chopped"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -12266,34 +14084,129 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:garam-masala}}, {{ing:cumin-ground}} and {{ing:ginger-fresh}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Peel and dice half of {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Peel fresh ginger and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon; it follows the bumps better than a peeler. Grate across the fibres.",
+     "look_for": "A wet, fine paste with no stringy bits."
     },
     {
-     "instruction": "Add {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:garam-masala}} and {{ing:cumin-ground}} into the small cup. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:spinach}}."
+     "step_group": "Get ready",
+     "instruction": "Peel half of {{ing:butternut-squash}} and cut into 2 cm cubes. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut across where the neck meets the round end. Use the neck: it has no seeds. Stand it flat and peel downwards. Wrap the rest and chill it.",
+     "look_for": "Bright orange cubes, no green streaks of skin left on.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the squash is soft.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Roughly chop any large leaves of {{ing:spinach}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Bagged spinach is usually ready-washed. Loose spinach needs a rinse in cold water and a shake."
     },
     {
-     "instruction": "Swirl in {{ing:natural-yoghurt}}."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Measure 100 ml water. About 1 minute.",
+     "about_min": 1,
+     "note": "The water stops the vegetables catching while they soften; tomatoes alone are too thick."
     },
     {
-     "instruction": "Warm {{ing:naan-bread}} to serve."
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, ginger and spices. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the squash. Stir on medium for 2 minutes to coat it in the spice.",
+     "duration_min": 2,
+     "look_for": "Every cube coated and glossy. If the spice catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the tomatoes and 100 ml water. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface and a deep red sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 16 minutes, stirring now and then, until the squash is tender.",
+     "duration_min": 16,
+     "how": "Small, lazy bubbles, not a boil. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "A knife slides into a squash cube with no push, and the sauce is thicker. Still firm: 3 minutes more.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "On medium, stir in the spinach a handful at a time. About 4 minutes, until all wilted.",
+     "about_min": 4,
+     "how": "Let each handful collapse before adding the next. It looks far too much at first; it shrinks to almost nothing.",
+     "look_for": "Dark green and soft all through the sauce, no stiff leaves left.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "In the last 8 minutes, warm {{ing:naan-bread}} in a dry frying pan on medium, 2 minutes each.",
+     "duration_min": 8,
+     "look_for": "Soft and puffed with a few toasted brown spots. Wrap them in the tea towel to keep warm.",
+     "note": "Naan contains wheat and often milk.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce and add a pinch of salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take the pan off the heat. Swirl in {{ing:natural-yoghurt}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Let the bubbling stop first, then drag spoonfuls through in a few loose swirls.",
+     "note": "Off the heat, so the yoghurt stays creamy rather than splitting into grains."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into warm bowls. Serve with the naan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -12310,6 +14223,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "a large, deep frying pan or wide saucepan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a garlic crusher",
+    "a small cup",
+    "a vegetable peeler",
+    "a tin opener",
+    "a wooden spoon"
+   ],
    "method_note": "All in one pan. Rice or bread on the side if you like.",
    "course": "main",
    "ingredients": [
@@ -12321,17 +14246,20 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "curry-powder",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "curry-leaves",
@@ -12346,51 +14274,142 @@
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "half used: peeled, cut into 2 cm cubes"
     },
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped (1 cm)"
     },
     {
      "ref": "coconut-milk-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "shaken well"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, the knife, the board, wooden spoon and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and golden.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small pieces about the size of a pea, so they melt into the sauce.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:curry-powder}}, {{ing:curry-leaves}} and {{ing:cinnamon-stick}}. Fry 1 minute, until fragrant.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Peel and crush {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Peel and dice half of {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:curry-powder}} into the small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Some curry powders contain wheat. Check the label if that matters."
     },
     {
-     "instruction": "Add {{ing:butternut-squash}}."
+     "step_group": "Get ready",
+     "instruction": "Set {{ing:curry-leaves}} and {{ing:cinnamon-stick}} beside the cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Fresh or dried curry leaves both work. Fresh ones spit in hot oil, so stand back a little."
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}} and {{ing:tomato-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Peel half of {{ing:butternut-squash}} and cut into 2 cm cubes. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut across where the neck meets the round end. Use the neck: it has no seeds. Stand it flat and peel downwards. Wrap the rest and chill it.",
+     "look_for": "Bright orange cubes, no green streaks of skin left on.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Simmer 20 minutes, stirring now and then, until the squash is soft.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:tomato-medium}} into 1 cm pieces. Keep the juice. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Shake {{ing:coconut-milk-tinned}} well. Open it. About 1 minute.",
+     "about_min": 1,
+     "note": "The cream settles at the top; shaking mixes it back in."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Roll it firmly on the board first; it gives more juice."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Heat {{ing:vegetable-oil}} in the large pan on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the onion. On a medium heat, fry for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "how": "Stir every minute or two. Turn the heat down a little if the edges darken before the middle softens.",
+     "look_for": "Soft, sweet-smelling and pale gold. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, curry powder, curry leaves and cinnamon. Fry on medium for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells warm and toasty, onion coated in spice. Smells sharp or burnt: add a splash of water straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Add the squash. Stir on medium for 2 minutes to coat it in the spice.",
+     "duration_min": 2,
+     "look_for": "Every cube coated and glossy. If the spice catches on the bottom, add a splash of water."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Stir in the coconut milk and fresh tomatoes. Bring to a gentle bubble on medium, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and a smooth sauce."
+    },
+    {
+     "step_group": "Simmer",
+     "instruction": "Turn to low. Simmer for 20 minutes, stirring now and then, until the squash is tender.",
+     "duration_min": 20,
+     "how": "Small, lazy bubbles, not a boil: coconut milk can split if boiled hard. Stir every 5 minutes, scraping the bottom.",
+     "look_for": "A knife slides into a squash cube with no push. Cubes falling apart mean it has gone a little long; it still tastes good.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift out the cinnamon stick. Taste and add a pinch of salt if needed. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the juice of the lime and stir. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "It should taste brighter. Add it half at a time if you are unsure."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -12403,6 +14422,17 @@
    "default_serves": 4,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 25,
+   "equipment": [
+    "a large, deep saucepan or casserole (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a wooden spoon",
+    "a tin opener",
+    "a fine grater"
    ],
    "method_note": "The pasta cooks in the sauce, so its starch thickens it. Stir so it does not stick.",
    "course": "main",
@@ -12420,7 +14450,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "olive-oil",
@@ -12430,35 +14461,90 @@
     {
      "ref": "fresh-basil",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, knife, board, wooden spoon, measuring jug and grater. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}. Fry 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Thin, even slices, so they soften together without burning."
     },
     {
-     "instruction": "Add {{ing:garlic-clove}}. Fry 4 minutes, until soft.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:penne-dry}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Penne contains wheat (gluten)."
     },
     {
-     "instruction": "Add {{ing:penne-dry}}, {{ing:chopped-tomatoes-tinned}} and 600 ml water."
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Measure 600 ml water. About 1 minute.",
+     "about_min": 1,
+     "note": "The water is what the pasta drinks as it cooks, so measure it rather than guessing."
     },
     {
-     "instruction": "Simmer 12 minutes, stirring often, until the pasta is tender and the sauce thick.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. Leave them whole for now. About 1 minute.",
+     "about_min": 1,
+     "note": "Basil goes black when cut early, so it is torn in at the end."
     },
     {
-     "instruction": "Tear in {{ing:fresh-basil}}. Top with grated {{ing:parmesan}}."
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Parmesan is made with animal rennet. For a vegetarian dish use a vegetarian hard cheese."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a low heat, warm {{ing:olive-oil}} with the garlic for 2 minutes, until pale gold.",
+     "duration_min": 2,
+     "how": "Start the garlic in the oil as it warms, and stir it round. Low heat lets it soften and flavour the oil.",
+     "look_for": "Soft, sizzling gently and the palest gold. Brown garlic tastes bitter: start again if it darkens."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Add the pasta, tomatoes and 600 ml water. Turn to high and bring to the boil, about 5 minutes.",
+     "about_min": 5,
+     "how": "Stir well as it heats, pushing the pasta under the liquid and scraping the bottom so nothing sticks.",
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Turn to medium. Simmer for 12 minutes, stirring often, until the pasta is tender and the sauce thick.",
+     "duration_min": 12,
+     "how": "Steady bubbles, not a fierce boil. Stir every 2 minutes, right to the bottom, or the pasta sticks and catches.",
+     "look_for": "Pasta tender with a tiny firm centre, sauce clinging. Dry before the pasta is cooked: add a splash of boiling water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take off the heat. Tear in the basil and stir once. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Bright green leaves through the sauce, wilting in the heat."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve in warm bowls, topped with the parmesan. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -12478,6 +14564,16 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 30,
+   "equipment": [
+    "a large, deep saucepan or casserole (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a wooden spoon",
+    "a kettle"
+   ],
    "method_note": "The pasta cooks in the sauce, so its starch thickens it. Stir so it does not stick.",
    "course": "main",
    "ingredients": [
@@ -12489,12 +14585,14 @@
     {
      "ref": "mushroom-chestnut",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "wiped and sliced (5 mm)"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "olive-oil",
@@ -12504,7 +14602,8 @@
     {
      "ref": "stock-vegetable",
      "quantity": 900,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up hot"
     },
     {
      "ref": "creme-fraiche",
@@ -12514,30 +14613,93 @@
     {
      "ref": "fresh-thyme",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves picked"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, knife, board, wooden spoon and measuring jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}. Fry 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Wipe {{ing:mushroom-chestnut}} clean and slice about 5 mm thick. About 5 minutes.",
+     "about_min": 5,
+     "how": "Brush off any soil with kitchen paper rather than washing; wet mushrooms steam instead of browning.",
+     "look_for": "Even slices about as thick as a pound coin."
     },
     {
-     "instruction": "Add {{ing:mushroom-chestnut}} and {{ing:garlic-clove}}. Fry 4 minutes, until soft.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Thin, even slices, so they soften together without burning."
     },
     {
-     "instruction": "Add {{ing:penne-dry}} and {{ing:stock-vegetable}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:penne-dry}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Penne contains wheat (gluten)."
     },
     {
-     "instruction": "Simmer 12 minutes, stirring often, until the pasta is tender and the sauce thick.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} with boiling water from the kettle. About 3 minutes.",
+     "about_min": 3,
+     "how": "Boil the kettle, then stir the cube or pot into the measured water in the jug until it dissolves.",
+     "note": "Hot stock means the pan comes back to the boil faster. Some stock cubes contain wheat or celery."
     },
     {
-     "instruction": "Stir in {{ing:creme-fraiche}} and {{ing:fresh-thyme}} leaves."
+     "step_group": "Get ready",
+     "instruction": "Strip the leaves from {{ing:fresh-thyme}}. Measure out {{ing:creme-fraiche}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Hold the top of each sprig and run your finger and thumb down the stalk. Throw away the stalks."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium-high heat, fry the mushrooms in {{ing:olive-oil}} for 6 minutes, until golden.",
+     "duration_min": 6,
+     "how": "Spread them out and leave them alone for the first 2 minutes before stirring. They give off water, then start to brown.",
+     "look_for": "Golden brown edges, the pan dry again. Grey and wet: give them a couple of minutes more."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Turn to medium. Stir in the garlic and fry for 1 minute, until it smells sweet.",
+     "duration_min": 1,
+     "look_for": "Soft and fragrant. Brown garlic tastes bitter."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Add the pasta and the hot stock. Turn to high and bring to the boil, about 5 minutes.",
+     "about_min": 5,
+     "how": "Stir well as it heats, pushing the pasta under the liquid and scraping the bottom so nothing sticks.",
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Turn to medium. Simmer for 12 minutes, stirring often, until the pasta is tender.",
+     "duration_min": 12,
+     "how": "Steady bubbles, not a fierce boil. Stir every 2 minutes, right to the bottom, or the pasta sticks and catches.",
+     "look_for": "Pasta tender with a tiny firm centre, sauce clinging. Dry before the pasta is cooked: add a splash of boiling water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Turn the heat to low. Stir in the crème fraîche and thyme for 1 minute.",
+     "duration_min": 1,
+     "how": "Stir until the crème fraîche melts into the sauce. Do not let it boil.",
+     "look_for": "A smooth, creamy sauce coating the pasta. Too thick: loosen with a splash of hot water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -12549,18 +14711,31 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 30,
+   "equipment": [
+    "a large, deep saucepan or casserole (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a wooden spoon",
+    "a small cup",
+    "a fine grater"
+   ],
    "method_note": "The pasta cooks in the sauce, so its starch thickens it. Stir so it does not stick.",
    "course": "main",
    "ingredients": [
     {
      "ref": "sausage-pork",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "skins removed"
     },
     {
      "ref": "fennel-seeds",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured"
     },
     {
      "ref": "penne-dry",
@@ -12585,30 +14760,92 @@
     {
      "ref": "parmesan",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, knife, board, wooden spoon, measuring jug and grater. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:sausage-pork}} and {{ing:olive-oil}}. Fry 4 minutes, breaking the sausage out of its skins.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Slit the skins of {{ing:sausage-pork}} and squeeze out the meat. About 3 minutes.",
+     "about_min": 3,
+     "how": "Run the knife tip down each sausage, peel back the skin and throw it away. Wash your hands after handling raw pork."
     },
     {
-     "instruction": "Add {{ing:fennel-seeds}} and {{ing:chilli-flakes}}. Fry 4 minutes, until soft.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:fennel-seeds}} and {{ing:chilli-flakes}} into the small cup. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:penne-dry}}, {{ing:passata}} and 600 ml water."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:penne-dry}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Penne contains wheat (gluten)."
     },
     {
-     "instruction": "Simmer 12 minutes, stirring often, until the pasta is tender and the sauce thick.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:passata}}. Measure 600 ml water. About 1 minute.",
+     "about_min": 1,
+     "note": "The water is what the pasta drinks as it cooks, so measure it rather than guessing."
     },
     {
-     "instruction": "Top with grated {{ing:parmesan}}."
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Parmesan contains milk."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium-high heat, fry the sausage meat in {{ing:olive-oil}} for 6 minutes, breaking it up.",
+     "duration_min": 6,
+     "how": "Break it into small lumps with the wooden spoon as it cooks. Leave it a minute between stirs so it browns.",
+     "look_for": "Browned all over in bite-sized crumbs, no raw pink on the outside. It finishes cooking in the sauce.",
+     "technique": "brown-mince"
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Turn to medium. Stir in the fennel seeds and chilli for 1 minute, until fragrant.",
+     "duration_min": 1,
+     "look_for": "Smells sweet and aniseedy. Seeds turning black means the pan is too hot.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Add the pasta, passata and 600 ml water. Turn to high and bring to the boil, about 5 minutes.",
+     "about_min": 5,
+     "how": "Stir well as it heats, pushing the pasta under the liquid and scraping the bottom so nothing sticks.",
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Turn to medium. Simmer for 12 minutes, stirring often, until the pasta is tender and the sauce thick.",
+     "duration_min": 12,
+     "how": "Steady bubbles, not a fierce boil. Stir every 2 minutes, right to the bottom, or the pasta sticks and catches.",
+     "look_for": "Pasta tender with a tiny firm centre, sauce clinging. Dry before the pasta is cooked: add a splash of boiling water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Check a piece of sausage. It should take about 1 minute.",
+     "about_min": 1,
+     "how": "Cut the biggest lump open on a spoon.",
+     "look_for": "No pink inside, juices clear, 70C on a probe thermometer. Any pink: simmer 2 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve in warm bowls, topped with the parmesan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -12622,6 +14859,17 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 25,
+   "equipment": [
+    "a large, deep saucepan or casserole (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a wooden spoon",
+    "a kettle",
+    "a fine grater"
+   ],
    "method_note": "The pasta cooks in the sauce, so its starch thickens it. Stir so it does not stick.",
    "course": "main",
    "ingredients": [
@@ -12633,7 +14881,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "olive-oil",
@@ -12643,12 +14892,14 @@
     {
      "ref": "stock-vegetable",
      "quantity": 900,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up hot"
     },
     {
      "ref": "spinach",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "large leaves roughly chopped"
     },
     {
      "ref": "ricotta",
@@ -12658,30 +14909,97 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, knife, board, wooden spoon, measuring jug and grater. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}. Fry 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Thin, even slices, so they soften together without burning."
     },
     {
-     "instruction": "Add {{ing:garlic-clove}}. Fry 4 minutes, until soft.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:penne-dry}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Penne contains wheat (gluten)."
     },
     {
-     "instruction": "Add {{ing:penne-dry}} and {{ing:stock-vegetable}}."
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} with boiling water from the kettle. About 3 minutes.",
+     "about_min": 3,
+     "how": "Boil the kettle, then stir the cube or pot into the measured water in the jug until it dissolves.",
+     "note": "Hot stock means the pan comes back to the boil faster. Some stock cubes contain wheat or celery."
     },
     {
-     "instruction": "Simmer 12 minutes, stirring often, until the pasta is tender and the sauce thick.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Finely grate the zest of {{ing:lemon}}, then halve it. About 2 minutes.",
+     "about_min": 2,
+     "how": "Grate only the yellow skin; the white pith underneath is bitter. Zest before cutting, while it is whole.",
+     "look_for": "A small pile of fine, fragrant yellow zest."
     },
     {
-     "instruction": "Stir in {{ing:spinach}}, {{ing:ricotta}} and the zest and juice of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop any large leaves of {{ing:spinach}}. Spoon out {{ing:ricotta}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Bagged spinach is usually ready-washed. Loose spinach needs a rinse and a shake."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a low heat, warm {{ing:olive-oil}} with the garlic for 2 minutes, until pale gold.",
+     "duration_min": 2,
+     "how": "Start the garlic in the oil as it warms, and stir it round. Low heat lets it soften and flavour the oil.",
+     "look_for": "Soft, sizzling gently and the palest gold. Brown garlic tastes bitter: start again if it darkens."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Add the pasta and the hot stock. Turn to high and bring to the boil, about 5 minutes.",
+     "about_min": 5,
+     "how": "Stir well as it heats, pushing the pasta under the liquid and scraping the bottom so nothing sticks.",
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Turn to medium. Simmer for 12 minutes, stirring often, until the pasta is tender.",
+     "duration_min": 12,
+     "how": "Steady bubbles, not a fierce boil. Stir every 2 minutes, right to the bottom, or the pasta sticks and catches.",
+     "look_for": "Pasta tender with a tiny firm centre, sauce clinging. Dry before the pasta is cooked: add a splash of boiling water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "On low, stir in the spinach a handful at a time. About 2 minutes, until wilted.",
+     "about_min": 2,
+     "how": "Let each handful collapse before adding the next.",
+     "look_for": "Dark green and soft all through the pasta, no stiff leaves left.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take off the heat. Stir in the ricotta and lemon zest for 1 minute.",
+     "about_min": 1,
+     "how": "Dot the ricotta over and fold it through loosely so some creamy pockets stay.",
+     "look_for": "A loose, creamy coating with white flecks. Too thick: a splash of hot water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the lemon juice, half at a time. Taste and season. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "look_for": "Bright and fresh, not sharp.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -12693,6 +15011,17 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 25,
+   "equipment": [
+    "a large, deep saucepan or casserole (at least 4 litres)",
+    "a measuring jug",
+    "a tin opener",
+    "a sieve and a fork",
+    "a coarse grater",
+    "a wooden spoon"
+   ],
    "method_note": "The pasta cooks in the sauce, so its starch thickens it. Stir so it does not stick.",
    "course": "main",
    "ingredients": [
@@ -12709,32 +15038,84 @@
     {
      "ref": "tuna-tinned-in-spring-water",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and flaked"
     },
     {
      "ref": "sweetcorn-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "cheddar-cheese",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, knife, board, wooden spoon, measuring jug, tin opener, sieve and grater. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:penne-dry}}, {{ing:passata}} and 600 ml water."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:penne-dry}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Penne contains wheat (gluten)."
     },
     {
-     "instruction": "Simmer 12 minutes, stirring often, until the pasta is tender and the sauce thick.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:passata}}. Measure 600 ml water. About 1 minute.",
+     "about_min": 1,
+     "note": "The water is what the pasta drinks as it cooks, so measure it rather than guessing."
     },
     {
-     "instruction": "Stir in drained {{ing:tuna-tinned-in-spring-water}} and {{ing:sweetcorn-tinned}}. Top with grated {{ing:cheddar-cheese}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tuna-tinned-in-spring-water}} and {{ing:sweetcorn-tinned}} in the sieve. About 2 minutes.",
+     "about_min": 2,
+     "how": "Press the tuna lid down to squeeze out the water, then break the fish into flakes with a fork.",
+     "note": "Tuna is fish."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "In the large pan, bring the pasta, passata and 600 ml water to the boil on high, about 5 minutes.",
+     "about_min": 5,
+     "how": "Stir well as it heats, pushing the pasta under the liquid and scraping the bottom so nothing sticks.",
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Turn to medium. Simmer for 12 minutes, stirring often, until the pasta is tender and the sauce thick.",
+     "duration_min": 12,
+     "how": "Steady bubbles, not a fierce boil. Stir every 2 minutes, right to the bottom, or the pasta sticks and catches.",
+     "look_for": "Pasta tender with a tiny firm centre, sauce clinging. Dry before the pasta is cooked: add a splash of boiling water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "On low, stir in the tuna and sweetcorn for 2 minutes, until hot.",
+     "duration_min": 2,
+     "how": "Fold them through gently so the tuna stays in flakes.",
+     "look_for": "Steaming and hot all through. Tuna turning to paste means it was stirred too hard; it still tastes good."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve in warm bowls, topped with the cheddar. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -12746,13 +15127,24 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 25,
+   "equipment": [
+    "a large, deep saucepan or casserole (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a wooden spoon",
+    "a kettle"
+   ],
    "method_note": "The pasta cooks in the sauce, so its starch thickens it. Stir so it does not stick.",
    "course": "main",
    "ingredients": [
     {
      "ref": "bacon-rasher-back",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 1 cm strips"
     },
     {
      "ref": "olive-oil",
@@ -12767,12 +15159,14 @@
     {
      "ref": "stock-chicken",
      "quantity": 900,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up hot"
     },
     {
      "ref": "peas-frozen",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "from frozen"
     },
     {
      "ref": "creme-fraiche",
@@ -12782,22 +15176,79 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, knife, board, wooden spoon, measuring jug and kettle. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:bacon-rasher-back}} and {{ing:olive-oil}}. Fry 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:bacon-rasher-back}} into 1 cm strips. About 3 minutes.",
+     "about_min": 3,
+     "how": "Stack the rashers and cut across. Kitchen scissors work well too. Wash your hands and the board after raw pork."
     },
     {
-     "instruction": "Add {{ing:penne-dry}} and {{ing:stock-chicken}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:penne-dry}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Penne contains wheat (gluten)."
     },
     {
-     "instruction": "Simmer 12 minutes, stirring often, until the pasta is tender and the sauce thick.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-chicken}} with boiling water from the kettle. About 3 minutes.",
+     "about_min": 3,
+     "how": "Boil the kettle, then stir the cube or pot into the measured water in the jug until it dissolves.",
+     "note": "Hot stock means the pan comes back to the boil faster. Some stock cubes contain wheat or celery."
     },
     {
-     "instruction": "Stir in {{ing:peas-frozen}} for the last 3 minutes, then {{ing:creme-fraiche}}.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:peas-frozen}} into a bowl. Measure out {{ing:creme-fraiche}}. About 1 minute.",
+     "about_min": 1,
+     "note": "The peas go in straight from frozen; there is no need to thaw them."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium heat, fry the bacon in {{ing:olive-oil}} for 5 minutes, until starting to crisp.",
+     "duration_min": 5,
+     "how": "Spread it out and stir every minute or so.",
+     "look_for": "Fat turned see-through and golden, edges starting to crisp. No pink, raw-looking patches left."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Add the pasta and the hot stock. Turn to high and bring to the boil, about 5 minutes.",
+     "about_min": 5,
+     "how": "Stir well as it heats, pushing the pasta under the liquid and scraping the bottom so nothing sticks.",
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Turn to medium. Simmer for 9 minutes, stirring often.",
+     "duration_min": 9,
+     "how": "Steady bubbles, not a fierce boil. Stir every 2 minutes, right to the bottom, or the pasta sticks and catches.",
+     "look_for": "Pasta softening but still firm in the middle, the stock thickening.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Stir in the frozen peas. Simmer on medium for 3 minutes more, until the pasta is tender.",
+     "duration_min": 3,
+     "look_for": "Peas bright green and hot, pasta tender with a tiny firm centre. Dry: add a splash of boiling water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take off the heat. Stir in the crème fraîche for 1 minute.",
+     "about_min": 1,
+     "look_for": "A smooth, creamy sauce coating the pasta. Too thick: loosen with a splash of hot water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -12813,6 +15264,17 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 25,
+   "equipment": [
+    "a large, deep saucepan or casserole (at least 4 litres)",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a wooden spoon",
+    "a tin opener",
+    "a small cup"
+   ],
    "method_note": "The pasta cooks in the sauce, so its starch thickens it. Stir so it does not stick.",
    "course": "main",
    "ingredients": [
@@ -12824,7 +15286,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chilli-flakes",
@@ -12844,30 +15307,77 @@
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large, deep pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, knife, board, wooden spoon, measuring jug and tin opener. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}}. Fry 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Thin, even slices, so they soften together without burning."
     },
     {
-     "instruction": "Add {{ing:garlic-clove}} and {{ing:chilli-flakes}}. Fry 4 minutes, until soft.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:chilli-flakes}} into a small cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Half the chilli for a milder sauce."
     },
     {
-     "instruction": "Add {{ing:penne-dry}}, {{ing:chopped-tomatoes-tinned}} and 600 ml water."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:penne-dry}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Penne contains wheat (gluten)."
     },
     {
-     "instruction": "Simmer 12 minutes, stirring often, until the pasta is tender and the sauce thick.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}}. Measure 600 ml water. About 1 minute.",
+     "about_min": 1,
+     "note": "The water is what the pasta drinks as it cooks, so measure it rather than guessing."
     },
     {
-     "instruction": "Scatter with chopped {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop the leaves of {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a low heat, warm {{ing:olive-oil}} with the garlic and chilli for 2 minutes, until pale gold.",
+     "duration_min": 2,
+     "how": "Start the garlic and chilli in the oil as it warms, and stir it round. Low heat lets them flavour the oil.",
+     "look_for": "Soft, sizzling gently and the palest gold, the oil tinged red. Brown garlic tastes bitter: start again if it darkens."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Add the pasta, tomatoes and 600 ml water. Turn to high and bring to the boil, about 5 minutes.",
+     "about_min": 5,
+     "how": "Stir well as it heats, pushing the pasta under the liquid and scraping the bottom so nothing sticks.",
+     "look_for": "Big bubbles breaking across the whole surface."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Turn to medium. Simmer for 12 minutes, stirring often, until the pasta is tender and the sauce thick.",
+     "duration_min": 12,
+     "how": "Steady bubbles, not a fierce boil. Stir every 2 minutes, right to the bottom, or the pasta sticks and catches.",
+     "look_for": "Pasta tender with a tiny firm centre, sauce clinging. Dry before the pasta is cooked: add a splash of boiling water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste and add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the parsley. Serve in warm bowls. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
