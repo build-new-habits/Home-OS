@@ -14,6 +14,19 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 10,
+   "equipment": [
+    "a cast-iron frying pan (about 25 cm)",
+    "a grill rack over the fire, or a camping stove",
+    "foil",
+    "thick oven gloves",
+    "a grater",
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a tin opener"
+   ],
    "method_note": "Use thick oven gloves. The pan handle gets very hot.",
    "course": "starter",
    "ingredients": [
@@ -25,12 +38,14 @@
     {
      "ref": "kidney-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "cheddar-cheese",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     },
     {
      "ref": "salsa-dip",
@@ -40,27 +55,64 @@
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a cast-iron pan on a grill over the fire."
+     "step_group": "Get ready",
+     "instruction": "Put out the pan, foil, gloves, grater, sieve, knife and board. About 1 minute.",
+     "about_min": 1,
+     "note": "Let the fire burn down to glowing embers before you start; flames scorch the chips."
     },
     {
-     "instruction": "Layer {{ing:tortilla-chips}}, drained {{ing:kidney-beans-tinned}} and grated {{ing:cheddar-cheese}}."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:kidney-beans-tinned}}. Shake dry. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cover with foil. Heat 5 minutes, until the cheese melts.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. About 3 minutes.",
+     "about_min": 3,
+     "note": "Grate it at home to save time at camp. Cheese is made from milk."
     },
     {
-     "instruction": "Spoon over {{ing:salsa-dip}}. Scatter sliced {{ing:chilli-fresh}} and {{ing:spring-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:chilli-fresh}}. Wash your hands straight after. About 1 minute.",
+     "about_min": 1,
+     "note": "Scrape out the seeds first for a milder heat."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Build",
+     "instruction": "In the cold pan, layer {{ing:tortilla-chips}}, beans and cheese twice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Half the chips, half the beans, half the cheese, then again, so every chip gets some."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Cover with foil. Heat on the grill over hot embers for 5 minutes, until the cheese melts.",
+     "duration_min": 5,
+     "look_for": "Cheese melted and bubbling at the edges, a toasty smell. A burning smell: slide the pan to the edge of the grill.",
+     "how": "Wait until the flames have died down to glowing embers. Hold your hand 15 cm above the grill: you should manage about 4 seconds.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift off with gloves. Spoon over {{ing:salsa-dip}}. Scatter the chilli and spring onion. About 1 minute.",
+     "about_min": 1,
+     "note": "The handle stays very hot for a long time. Set the pan on a heatproof board, not the grass."
     }
    ]
   },
@@ -74,6 +126,23 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 70,
+   "wait_minutes": 60,
+   "equipment": [
+    "a baking tray lined with baking paper",
+    "a medium saucepan",
+    "a slotted spoon",
+    "a large bowl of cold water",
+    "a mixing bowl",
+    "3 shallow bowls",
+    "a sharp knife and chopping board",
+    "a pastry brush",
+    "a probe thermometer (if you have one)",
+    "a cooling rack",
+    "a lidded box for the cool box"
+   ],
    "method_note": "Make at home the day before. They travel well in a cool box.",
    "course": "starter",
    "ingredients": [
@@ -85,12 +154,14 @@
     {
      "ref": "sausagemeat",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "divided into 6 balls"
     },
     {
      "ref": "fresh-sage",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves finely chopped"
     },
     {
      "ref": "flour-plain",
@@ -110,24 +181,110 @@
    ],
    "steps": [
     {
-     "instruction": "Boil 6 of {{ing:egg-medium}} 7 minutes. Cool in cold water. Peel.",
-     "duration_min": 7
+     "step_group": "Get ready",
+     "instruction": "Line a baking tray with baking paper. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:fresh-sage}}. Mix into {{ing:sausagemeat}}. Split into 6."
+     "step_group": "Get ready",
+     "instruction": "Put out the saucepan, slotted spoon, bowl of cold water, mixing bowl and 3 shallow bowls. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Flatten each piece. Wrap round an egg. Seal well."
+     "step_group": "Get ready",
+     "instruction": "Take out {{ing:egg-medium}}: 6 to boil, 1 to beat. About 1 minute.",
+     "about_min": 1,
+     "note": "Eggs are an allergen."
     },
     {
-     "instruction": "Roll in {{ing:flour-plain}}, then the last egg beaten, then {{ing:breadcrumbs-dried}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop the leaves of {{ing:fresh-sage}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat the oven to 200C. Brush with {{ing:vegetable-oil}}. Bake 25 minutes, until golden and cooked through.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Mix the sage into {{ing:sausagemeat}}. Divide into 6 equal balls. About 4 minutes.",
+     "about_min": 4,
+     "how": "Squeeze it through your fingers in the mixing bowl until the sage is spread through. Wash your hands after raw pork.",
+     "look_for": "Six balls about the size of a golf ball, all much the same."
     },
     {
-     "instruction": "Cool. Pack for the picnic."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:flour-plain}}, then a beaten egg, then {{ing:breadcrumbs-dried}} in the shallow bowls. About 3 minutes.",
+     "about_min": 3,
+     "how": "Beat the seventh egg with a fork in the middle bowl until no streaks of white show.",
+     "note": "Flour and breadcrumbs contain wheat (gluten)."
+    },
+    {
+     "step_group": "Boil the eggs",
+     "instruction": "Bring the saucepan of water to the boil on high, about 5 minutes.",
+     "about_min": 5,
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Boil the eggs",
+     "instruction": "Lower in the 6 eggs. Boil on medium-high for 7 minutes.",
+     "duration_min": 7,
+     "look_for": "A steady rolling boil, the eggs knocking gently. Fierce bubbling cracks the shells: turn it down a little.",
+     "how": "Lower each egg in on the slotted spoon so it does not crack on the bottom. Start the timer once they are all in.",
+     "technique": "boil-egg"
+    },
+    {
+     "step_group": "Boil the eggs",
+     "instruction": "Lift the eggs into the cold water. Leave for 10 minutes to cool.",
+     "duration_min": 10,
+     "look_for": "Cold enough to hold comfortably. Cooling fast stops a grey ring forming round the yolk."
+    },
+    {
+     "step_group": "Boil the eggs",
+     "instruction": "Peel the eggs under the water. About 5 minutes.",
+     "about_min": 5,
+     "how": "Tap all over on the worktop, then peel from the wide end, where there is an air pocket.",
+     "look_for": "Smooth whites with no shell left. The yolks are soft, so handle gently."
+    },
+    {
+     "step_group": "Wrap",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "It heats while you wrap and crumb the eggs."
+    },
+    {
+     "step_group": "Wrap",
+     "instruction": "Pat each ball flat. Wrap round an egg, sealing the joins. About 10 minutes.",
+     "about_min": 10,
+     "how": "Flatten a ball on a floured palm into a 12 cm circle, set the egg in the middle and cup the meat up round it.",
+     "look_for": "An even layer about 1 cm thick with no gaps or cracks. A crack splits open in the oven."
+    },
+    {
+     "step_group": "Wrap",
+     "instruction": "Roll each in the flour, then the egg, then the crumbs. About 6 minutes.",
+     "about_min": 6,
+     "how": "Keep one hand for the dry bowls and one for the egg, so your fingers do not get clumpy.",
+     "look_for": "An even coat of crumbs all over, no bare patches."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Set on the tray. Brush all over with {{ing:vegetable-oil}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 25 minutes, until deep golden.",
+     "duration_min": 25,
+     "look_for": "Crumbs deep golden and crisp. The meat is cooked when it reaches 70C on a probe pushed into the meat layer, with no pink.",
+     "note": "Pork must reach 70C. Pale crumbs: 5 minutes more."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool on a rack for 30 minutes, then chill in the fridge.",
+     "duration_min": 30,
+     "look_for": "Cool to the touch all over before they go in the fridge."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pack in a lidded box in the cool box with ice packs. About 1 minute.",
+     "about_min": 1,
+     "note": "Keep them below 5C and eat within 2 days."
     }
    ]
   },
@@ -139,12 +296,26 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "wait_minutes": 30,
+   "equipment": [
+    "a mixing bowl",
+    "a fork",
+    "a sharp knife and chopping board",
+    "kitchen scissors",
+    "a lemon squeezer",
+    "a clean jar with a lid (about 400 ml)",
+    "a cool box with ice packs"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "smoked-mackerel",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skin removed, flaked"
     },
     {
      "ref": "creme-fraiche",
@@ -154,17 +325,20 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "capers",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained and chopped"
     },
     {
      "ref": "chives",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "snipped"
     },
     {
      "ref": "oatcakes",
@@ -174,19 +348,64 @@
    ],
    "steps": [
     {
-     "instruction": "Flake {{ing:smoked-mackerel}}. Throw away the skin."
+     "step_group": "Get ready",
+     "instruction": "Put out the bowl, fork, knife, board, scissors, squeezer and jar. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Mix with {{ing:creme-fraiche}}, the juice of {{ing:lemon}} and chopped {{ing:capers}}."
+     "step_group": "Get ready",
+     "instruction": "Peel the skin off {{ing:smoked-mackerel}}. Flake the fish into the bowl. About 4 minutes.",
+     "about_min": 4,
+     "how": "Lift the skin from one corner; it comes away in a sheet. Break the fish up with your fingers.",
+     "look_for": "Small flakes, no skin and no bones. Run your fingers through to feel for them.",
+     "note": "Mackerel is fish."
     },
     {
-     "instruction": "Snip in {{ing:chives}}."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pack into a jar with a lid. Keep cold."
+     "step_group": "Get ready",
+     "instruction": "Drain and finely chop {{ing:capers}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Serve with {{ing:oatcakes}}."
+     "step_group": "Get ready",
+     "instruction": "Snip {{ing:chives}} finely with scissors. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Mash the mackerel with {{ing:creme-fraiche}} and the lemon juice for 2 minutes.",
+     "about_min": 2,
+     "how": "Use the back of the fork, pressing the fish against the side of the bowl.",
+     "look_for": "A rough, spreadable paste with some flakes still showing. Too smooth turns it into pâté.",
+     "note": "Crème fraîche is made from milk."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Stir in the capers and chives. Taste it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Pack into the jar, pressing down. Put the lid on. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Chill in the fridge or cool box for at least 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Cold right through and slightly firmer, so it spreads without running.",
+     "note": "Keep below 5C. Eat within 2 days, and do not leave it out in the sun for more than 2 hours."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spread on {{ing:oatcakes}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Check the oatcake packet: many contain wheat."
     }
    ]
   },
@@ -200,6 +419,18 @@
    "dietary_tags": [
     "gluten_free",
     "dairy_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "4 jars or tubs with lids (about 350 ml each)",
+    "a mixing bowl",
+    "a spoon",
+    "a sharp knife and chopping board",
+    "a lemon squeezer",
+    "kitchen paper",
+    "a cool box with ice packs"
    ],
    "course": "starter",
    "ingredients": [
@@ -216,22 +447,26 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved, one half juiced"
     },
     {
      "ref": "prawns-cooked",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thawed if frozen, drained and patted dry"
     },
     {
      "ref": "lettuce-iceberg",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely shredded"
     },
     {
      "ref": "avocado",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (1 cm)"
     },
     {
      "ref": "paprika",
@@ -241,19 +476,63 @@
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:mayonnaise}}, {{ing:tomato-ketchup}} and the juice of half of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the jars, bowl, spoon, knife, board, squeezer and kitchen paper. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in {{ing:prawns-cooked}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:prawns-cooked}}. Pat dry on kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "note": "Frozen prawns must be fully thawed in the fridge first. Prawns are shellfish."
     },
     {
-     "instruction": "Shred {{ing:lettuce-iceberg}}. Put in the bottom of 4 jars."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. Juice one half. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add diced {{ing:avocado}}. Spoon the prawns on top."
+     "step_group": "Get ready",
+     "instruction": "Finely shred {{ing:lettuce-iceberg}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Fine ribbons about 5 mm wide, so they sit neatly in the jar."
     },
     {
-     "instruction": "Dust with {{ing:paprika}}. Lid on. Keep cold until eating."
+     "step_group": "Get ready",
+     "instruction": "Dice {{ing:avocado}} into 1 cm cubes. Squeeze the other lemon half over. About 2 minutes.",
+     "about_min": 2,
+     "how": "Halve round the stone, twist apart, then score the flesh in a grid and scoop it out with a spoon.",
+     "look_for": "Cubes coated in lemon juice, which stops them going brown."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Mix {{ing:mayonnaise}}, {{ing:tomato-ketchup}} and the lemon juice for 1 minute.",
+     "about_min": 1,
+     "look_for": "A smooth, pale pink sauce with no streaks.",
+     "note": "Mayonnaise contains egg."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Stir in the prawns. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Every prawn coated in the sauce."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Divide the lettuce between the 4 jars. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Add the avocado, then spoon the prawns on top. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep the sauce on top of the lettuce, not down the sides, so the lettuce stays crisp."
+    },
+    {
+     "step_group": "Fill",
+     "instruction": "Dust with {{ing:paprika}}. Put the lids on. Keep cold until eating. About 1 minute.",
+     "about_min": 1,
+     "note": "Keep in a cool box with ice packs, and eat within 4 hours of making."
     }
    ]
   },
@@ -269,13 +548,24 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 12,
+   "equipment": [
+    "a food bag",
+    "a mixing bowl",
+    "a measuring jug",
+    "8 long, clean green sticks or campfire forks",
+    "a small knife"
+   ],
    "method_note": "Embers, not flames: flames burn the outside before the middle cooks.",
    "course": "starter",
    "ingredients": [
     {
      "ref": "flour-self-raising",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "mixed with the baking powder and salt at home"
     },
     {
      "ref": "baking-powder",
@@ -300,20 +590,56 @@
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:flour-self-raising}}, {{ing:baking-powder}} and {{ing:salt}} at home. Pack in a bag."
+     "step_group": "Get ready (at home)",
+     "instruction": "Mix {{ing:flour-self-raising}}, {{ing:baking-powder}} and {{ing:salt}} in a food bag. Seal it. About 3 minutes.",
+     "about_min": 3,
+     "note": "Flour contains wheat (gluten)."
     },
     {
-     "instruction": "At camp, add {{ing:olive-oil}} and about 180 ml water. Knead to a soft dough."
+     "step_group": "Get ready (at camp)",
+     "instruction": "Find 8 green sticks about 1 metre long. Peel the bark off the last 20 cm. About 5 minutes.",
+     "about_min": 5,
+     "how": "Use thumb-thick sticks cut fresh from hazel or willow, or metal campfire forks. Dead wood can be dirty and catch fire.",
+     "note": "Children need an adult beside them at the fire."
     },
     {
-     "instruction": "Roll into 8 long snakes. Wind each round the end of a clean green stick."
+     "step_group": "The dough",
+     "instruction": "Tip the flour mix into the bowl. Add {{ing:olive-oil}} and about 180 ml water. Mix for 2 minutes.",
+     "about_min": 2,
+     "look_for": "A shaggy dough with no dry flour left in the bowl."
     },
     {
-     "instruction": "Hold over hot embers, not flames, 10 minutes, turning, until golden and hollow-sounding.",
-     "duration_min": 10
+     "step_group": "The dough",
+     "instruction": "Knead for 3 minutes, until soft and smooth.",
+     "about_min": 3,
+     "how": "Push the dough away with the heel of your hand, fold it back, turn it and repeat.",
+     "look_for": "Soft and smooth, not sticking to your hands. Sticky: dust with flour. Cracking: a few drops of water.",
+     "technique": "knead"
     },
     {
-     "instruction": "Slide off. Fill the hole with {{ing:jam-strawberry}}."
+     "step_group": "The dough",
+     "instruction": "Split into 8. Roll each into a snake about 30 cm long. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Snakes about as thick as your finger, so they cook through before the outside burns."
+    },
+    {
+     "step_group": "The dough",
+     "instruction": "Wind each snake in a spiral round the end of a stick. Pinch the ends. About 3 minutes.",
+     "about_min": 3,
+     "how": "Leave a small gap between the turns so the heat gets in."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Hold over hot embers, not flames, for 10 minutes, turning often, until golden.",
+     "duration_min": 10,
+     "look_for": "Golden brown all over, sounds hollow when tapped, and twists off the stick. Black outside and doughy inside: too close to the heat.",
+     "how": "About 15 cm above glowing embers. Turn every 30 seconds or so, like toasting a marshmallow."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Slide off the stick. Fill the hole with {{ing:jam-strawberry}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Let it cool for a minute first: the jam and bread hold the heat."
     }
    ]
   },
@@ -330,17 +656,31 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "wait_minutes": 30,
+   "equipment": [
+    "a sieve",
+    "a tin opener",
+    "a mixing bowl",
+    "a sharp knife and chopping board",
+    "a spoon",
+    "4 jars or tubs with lids (about 350 ml each)"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "cannellini-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olives-pitted",
@@ -350,12 +690,14 @@
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "torn"
     },
     {
      "ref": "olive-oil",
@@ -370,19 +712,50 @@
    ],
    "steps": [
     {
-     "instruction": "Drain {{ing:cannellini-beans-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the sieve, tin opener, bowl, knife, board, spoon and jars. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:cherry-tomato}}. Chop {{ing:red-onion}} finely."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:cannellini-beans-tinned}}. Shake dry. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Mix with {{ing:olives-pitted}}, {{ing:olive-oil}} and {{ing:white-wine-vinegar}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Tear in {{ing:fresh-basil}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:red-onion}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Very small pieces, smaller than a pea. Raw onion is strong in big bites.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Pack into jars. It tastes better after a few hours."
+     "step_group": "Mix",
+     "instruction": "Mix the beans, tomatoes, onion, {{ing:olives-pitted}}, {{ing:olive-oil}} and {{ing:white-wine-vinegar}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Turn it over gently with the spoon so the beans stay whole."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Tear in {{ing:fresh-basil}}. Taste and add salt and pepper. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Spoon into the jars. Put the lids on. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Leave in the cool box for at least 30 minutes before eating.",
+     "duration_min": 30,
+     "look_for": "The onion a little softer and the juices pooled at the bottom. A few hours makes it better still.",
+     "note": "Give each jar a shake before you open it."
     }
    ]
   },
@@ -398,6 +771,14 @@
     "vegan",
     "gluten_free",
     "dairy_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 12,
+   "equipment": [
+    "heavy-duty foil",
+    "thick oven gloves",
+    "long tongs"
    ],
    "course": "starter",
    "ingredients": [
@@ -419,22 +800,46 @@
     {
      "ref": "fresh-rosemary",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves stripped"
     }
    ],
    "steps": [
     {
-     "instruction": "Wrap {{ing:chestnuts-cooked}} in a foil parcel with {{ing:olive-oil}}, {{ing:salt}} and {{ing:fresh-rosemary}}."
+     "step_group": "Get ready",
+     "instruction": "Tear a 50 cm sheet of foil. Fold it in half to make it double. About 1 minute.",
+     "about_min": 1,
+     "note": "Let the fire burn down to glowing embers first."
     },
     {
-     "instruction": "Set at the edge of the embers."
+     "step_group": "Get ready",
+     "instruction": "Strip the leaves from {{ing:fresh-rosemary}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat 10 minutes, shaking now and then, until hot and smoky.",
-     "duration_min": 10
+     "step_group": "Parcel",
+     "instruction": "Put {{ing:chestnuts-cooked}} on the foil with {{ing:olive-oil}}, {{ing:salt}} and the rosemary. About 1 minute.",
+     "about_min": 1,
+     "how": "Toss them round with your fingers so every chestnut is shiny with oil."
     },
     {
-     "instruction": "Open carefully. Eat warm."
+     "step_group": "Parcel",
+     "instruction": "Fold the foil over. Crimp the edges tightly to seal. About 1 minute.",
+     "about_min": 1,
+     "look_for": "No gaps at the edges, with a little space inside for steam."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Set at the edge of the embers for 10 minutes, shaking every few minutes.",
+     "duration_min": 10,
+     "look_for": "Sizzling inside the foil, a toasty rosemary smell, the chestnuts hot right through. A burnt smell: pull it further from the heat.",
+     "how": "Use the tongs to move and shake the parcel. Medium heat at the edge of the fire, not in the middle."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Open carefully, away from your face. Eat warm. About 1 minute.",
+     "about_min": 1,
+     "note": "Hot steam rushes out when the foil opens."
     }
    ]
   },
@@ -447,6 +852,17 @@
    "default_serves": 4,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 25,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a wooden spoon",
+    "a lidded box for the cool box"
    ],
    "course": "starter",
    "ingredients": [
@@ -463,12 +879,14 @@
     {
      "ref": "cherry-tomato",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "mozzarella",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and torn"
     },
     {
      "ref": "rocket",
@@ -478,16 +896,66 @@
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:penne-dry}} at home. Rinse under cold water. Drain well."
+     "step_group": "Get ready",
+     "instruction": "Put out the large pan, colander, knife, board, bowl and box. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in {{ing:pesto}}."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:penne-dry}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Penne contains wheat (gluten)."
     },
     {
-     "instruction": "Halve {{ing:cherry-tomato}}. Tear {{ing:mozzarella}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Mix in. Pack in a box. Add {{ing:rocket}} on top as you serve."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:mozzarella}}. Tear into bite-sized pieces. About 2 minutes.",
+     "about_min": 2,
+     "note": "Mozzarella is made from milk."
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Bring a large pan of salted water to the boil on high, about 10 minutes.",
+     "about_min": 10,
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Add the pasta. Boil on medium-high for 10 minutes, until tender.",
+     "duration_min": 10,
+     "look_for": "Tender with a tiny firm centre when you bite a piece. Soft all through is fine here; mushy is too far.",
+     "how": "Stir in the first minute so it does not stick. Check the packet time too.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "Cook the pasta",
+     "instruction": "Drain. Rinse under the cold tap for 1 minute, until cold.",
+     "about_min": 2,
+     "how": "Tip the pan away from you into the colander in the sink. Toss the pasta under the running water.",
+     "look_for": "Cold right through, no steam. Warm pasta goes soggy in the box.",
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Shake the pasta dry. Stir in {{ing:pesto}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Pesto contains milk and usually nuts."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Mix in the tomatoes and mozzarella. Pack into the box. Keep cold. About 2 minutes.",
+     "about_min": 2,
+     "note": "Keep it in a cool box with ice packs until you eat."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pile {{ing:rocket}} on top as you serve. About 1 minute.",
+     "about_min": 1,
+     "note": "Added at the end, the rocket stays crisp."
     }
    ],
    "swaps": [
@@ -507,6 +975,18 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 32,
+   "equipment": [
+    "a camping stove",
+    "a heavy pot with a lid (about 3 litres)",
+    "tongs",
+    "a sharp knife and chopping board",
+    "a wooden spoon",
+    "a tin opener",
+    "a long fork or grill rack for the toast"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -522,7 +1002,8 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "smoked-paprika",
@@ -542,30 +1023,76 @@
     {
      "ref": "sourdough",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a pot on the camping stove. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Set up the stove on flat ground. Put out the pot, tongs, knife, board and spoon. About 2 minutes.",
+     "about_min": 2,
+     "note": "Use the stove on a level surface, well away from the tent."
     },
     {
-     "instruction": "Brown {{ing:sausage-pork}} 8 minutes, turning.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel and chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "note": "Chop it at home to save time at camp.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Add chopped {{ing:onion-medium}}. Fry 5 minutes.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:chopped-tomatoes-tinned}} and {{ing:baked-beans}}. Measure {{ing:smoked-paprika}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:smoked-paprika}}, {{ing:chopped-tomatoes-tinned}} and {{ing:baked-beans}}."
+     "step_group": "Get ready",
+     "instruction": "Separate {{ing:sausage-pork}}. Wash your hands after. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Simmer 15 minutes, until the sausages are cooked through.",
-     "duration_min": 15
+     "step_group": "Cook",
+     "instruction": "On a medium heat, brown the sausages in {{ing:olive-oil}} for 8 minutes, turning.",
+     "duration_min": 8,
+     "look_for": "Browned on all sides. They will still be raw inside: they finish in the sauce.",
+     "how": "Turn them every 2 minutes with the tongs.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Serve with {{ing:sourdough}} toasted over the fire."
+     "step_group": "Cook",
+     "instruction": "Add the onion. Fry on medium for 5 minutes, until soft.",
+     "duration_min": 5,
+     "look_for": "Onion soft and see-through. Dark brown bits mean the heat is too high.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Stir in the paprika, tomatoes and beans. Bring to a bubble, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Bubbles breaking across the surface."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Turn to low. Simmer for 15 minutes, until the sausages are cooked through.",
+     "duration_min": 15,
+     "look_for": "Sauce thick, sausages firm. Cut one: no pink, or 70C on a probe. Catching on the bottom: turn down and add a splash of water.",
+     "how": "Put the lid on half-way. Stir every few minutes, scraping the bottom.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Toast {{ing:sourdough}} over the fire for about 2 minutes a side.",
+     "duration_min": 4,
+     "look_for": "Golden with a few dark stripes. It goes from golden to black fast, so do not walk away.",
+     "how": "Hold it on a long fork over the embers, or lay it on the grill rack.",
+     "while_waiting": true,
+     "note": "Sourdough contains wheat (gluten)."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the stew into bowls. Serve with the toast. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -580,6 +1107,19 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 40,
+   "equipment": [
+    "heavy-duty foil",
+    "a large bowl or food bag",
+    "a sharp knife and chopping board",
+    "a separate board for the raw chicken",
+    "a grill rack over the fire",
+    "long tongs",
+    "thick oven gloves",
+    "a probe thermometer (if you have one)"
+   ],
    "method_note": "Two layers of foil stop it tearing on the grill.",
    "course": "main",
    "ingredients": [
@@ -591,17 +1131,20 @@
     {
      "ref": "new-potatoes",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved (quartered if large)"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 3 cm chunks"
     },
     {
      "ref": "olive-oil",
@@ -616,33 +1159,86 @@
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Halve {{ing:new-potatoes}}. Cut {{ing:red-onion}} and {{ing:pepper-bell}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Put out the foil, bowl, knife, boards, tongs and gloves. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Toss everything with {{ing:chicken-thigh-boneless}}, {{ing:olive-oil}}, {{ing:smoked-paprika}} and sliced {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Tear 8 sheets of foil about 40 cm long. Layer them in pairs. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Split between 4 double-layered foil squares. Seal tightly."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:new-potatoes}}. Quarter any big ones. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Pieces about the size of a walnut, so they soften in the time."
     },
     {
-     "instruction": "Cook on a grill over hot embers 35 minutes, turning once.",
-     "duration_min": 35
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut into 8 wedges. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Open one to check: the chicken should be cooked through and the potatoes soft."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 3 cm chunks. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Parcels",
+     "instruction": "Toss the vegetables, {{ing:chicken-thigh-boneless}}, {{ing:olive-oil}} and {{ing:smoked-paprika}} together. About 2 minutes.",
+     "about_min": 2,
+     "how": "In the bowl or a food bag. Rub the oil and paprika over every piece. Wash your hands after raw chicken."
+    },
+    {
+     "step_group": "Parcels",
+     "instruction": "Split between the 4 double squares, potatoes at the bottom. Seal tightly. About 4 minutes.",
+     "about_min": 4,
+     "how": "Bring the long edges together over the top and fold down twice, then fold in the ends. Leave a little room for steam.",
+     "look_for": "No gaps anywhere. Juices leaking out make the fire flare."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Cook on a grill over hot embers for 35 minutes, turning once halfway.",
+     "duration_min": 35,
+     "look_for": "A steady sizzle from the parcels. A burning smell: move them to a cooler part of the grill.",
+     "how": "Wait until the flames have died down to glowing embers. Hold your hand 15 cm above the grill: you should manage about 4 seconds.",
+     "technique": "grill-safely"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Open one parcel carefully to check the chicken and potatoes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Open away from your face; hot steam rushes out.",
+     "look_for": "Chicken with no pink and 75C on a probe, potatoes soft to a knife. Not there: reseal and cook 5 to 10 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze over the lemon wedges. Serve in the foil. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -657,12 +1253,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a camping stove",
+    "a medium pan",
+    "a colander",
+    "a large frying pan with a lid (or a plate to cover)",
+    "a sharp knife and chopping board",
+    "a spatula",
+    "a cup for cracking the eggs"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "potato-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (1.5 cm)"
     },
     {
      "ref": "olive-oil",
@@ -672,17 +1281,20 @@
     {
      "ref": "bacon-rasher-back",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 1 cm strips"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, diced (1.5 cm)"
     },
     {
      "ref": "egg-medium",
@@ -697,26 +1309,82 @@
    ],
    "steps": [
     {
-     "instruction": "Dice {{ing:potato-medium}} small. Boil 6 minutes. Drain.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Set up the stove. Put out the pans, colander, knife, board and spatula. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fry chopped {{ing:bacon-rasher-back}} in {{ing:olive-oil}} in a big pan 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Dice {{ing:potato-medium}} into 1.5 cm cubes. About 6 minutes.",
+     "about_min": 6,
+     "how": "Scrub or peel them, then cut into slices, strips and cubes.",
+     "look_for": "Small, even cubes, so they cook through and crisp at the same rate."
     },
     {
-     "instruction": "Add the potatoes, chopped {{ing:onion-medium}} and {{ing:pepper-bell}}. Fry 12 minutes, until crisp.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:bacon-rasher-back}} into 1 cm strips. About 2 minutes.",
+     "about_min": 2,
+     "how": "Kitchen scissors work well. Wash your hands after raw pork."
     },
     {
-     "instruction": "Make 4 dips. Crack in {{ing:egg-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Cover. Cook 4 minutes, until the whites set.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Dice into 1.5 cm pieces. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Grind over {{ing:black-pepper-ground}}."
+     "step_group": "The potatoes",
+     "instruction": "Cover the potatoes with water in the medium pan. Bring to the boil on high, about 6 minutes.",
+     "about_min": 6
+    },
+    {
+     "step_group": "The potatoes",
+     "instruction": "Boil on medium for 6 minutes, until nearly tender.",
+     "duration_min": 6,
+     "look_for": "A knife goes in with a little push. Falling apart means too long: they will not crisp.",
+     "technique": "parboil"
+    },
+    {
+     "step_group": "The potatoes",
+     "instruction": "Drain well. Leave to steam dry for 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The hash",
+     "instruction": "On a medium heat, fry the bacon in {{ing:olive-oil}} for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Fat turned golden, edges starting to crisp, no raw pink patches."
+    },
+    {
+     "step_group": "The hash",
+     "instruction": "Add the potatoes, onion and pepper. Fry on medium-high for 12 minutes, until crisp.",
+     "duration_min": 12,
+     "look_for": "Golden crusts on the potatoes, onion soft. Pale after 12 minutes: a few minutes more. Black: turn down.",
+     "how": "Spread it out and turn only every 3 minutes, so a crust can form."
+    },
+    {
+     "step_group": "The eggs",
+     "instruction": "Make 4 dips. Crack {{ing:egg-medium}} in, one in each. About 1 minute.",
+     "about_min": 1,
+     "how": "Crack each into the cup first, then tip it in, so no shell gets in.",
+     "note": "Eggs are an allergen."
+    },
+    {
+     "step_group": "The eggs",
+     "instruction": "Cover. Cook on low for 4 minutes, until the whites set.",
+     "duration_min": 4,
+     "look_for": "Whites firm and white all through, yolks still soft. Clear jelly round the yolk: 1 minute more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Grind over {{ing:black-pepper-ground}}. Serve from the pan. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -730,12 +1398,26 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 25,
+   "wait_minutes": 20,
+   "equipment": [
+    "a grill rack over the fire",
+    "a cast-iron frying pan",
+    "tongs",
+    "thick oven gloves",
+    "a sharp knife and chopping board",
+    "a plate",
+    "foil"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "beef-sirloin",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "out of the cool box 20 minutes before cooking"
     },
     {
      "ref": "olive-oil",
@@ -750,12 +1432,14 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "sourdough",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     },
     {
      "ref": "mustard-dijon",
@@ -770,25 +1454,72 @@
    ],
    "steps": [
     {
-     "instruction": "Rub {{ing:beef-sirloin}} with {{ing:olive-oil}} and {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the pan, tongs, gloves, knife, board, plate and foil. About 1 minute.",
+     "about_min": 1,
+     "note": "Let the fire burn down to glowing embers while the steaks warm up."
     },
     {
-     "instruction": "Cook on a grill over hot embers 3 minutes a side for medium-rare.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Rub {{ing:beef-sirloin}} with {{ing:olive-oil}} and {{ing:salt}}. Leave out for 20 minutes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Take them out of the cool box 20 minutes before cooking, so they cook evenly. Keep them covered, out of the sun."
     },
     {
-     "instruction": "Rest 5 minutes. Slice thinly.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Peel and thinly slice {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Thin half-moons, so they soften in the time."
     },
     {
-     "instruction": "Slice {{ing:onion-medium}}. Fry in the steak pan 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "The steak",
+     "instruction": "Heat the pan on the grill over hot embers for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "A drop of water skitters and vanishes straight away.",
+     "how": "Wait until the flames have died down to glowing embers. Hold your hand 15 cm above the grill: you should manage about 4 seconds.",
+     "technique": "grill-safely"
     },
     {
-     "instruction": "Toast {{ing:sourdough}} on the grill. Spread with {{ing:mustard-dijon}}."
+     "step_group": "The steak",
+     "instruction": "Cook the steaks for 3 minutes a side for medium-rare.",
+     "duration_min": 6,
+     "look_for": "A deep brown crust. Pressed, it feels springy, like the base of your thumb. Cook 4 minutes a side for medium.",
+     "how": "Lay them away from you. Leave them alone until it is time to turn.",
+     "technique": "cook-steak"
     },
     {
-     "instruction": "Fill with steak, onions and {{ing:rocket}}."
+     "step_group": "The steak",
+     "instruction": "Lift onto the plate. Cover loosely with foil. Rest for at least 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Juices settle back into the meat, so they stay in the steak, not on the board.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The steak",
+     "instruction": "Fry the onion in the steak pan for 8 minutes, until soft and golden.",
+     "duration_min": 8,
+     "look_for": "Soft and golden, picking up the brown bits from the pan. Catching black: slide the pan to a cooler spot.",
+     "how": "Stir every minute or two, scraping the bottom.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Toast {{ing:sourdough}} on the grill for about 1 minute a side.",
+     "duration_min": 2,
+     "look_for": "Golden with dark grill lines. It burns fast, so stay with it.",
+     "note": "Sourdough contains wheat (gluten)."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spread the toast with {{ing:mustard-dijon}}. Slice the steak thinly across the grain. About 3 minutes.",
+     "about_min": 3,
+     "how": "Look for the lines running along the meat and cut across them, so each slice is tender.",
+     "note": "Mustard is an allergen."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fill the sandwiches with steak, onions and {{ing:rocket}}. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -802,6 +1533,17 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 15,
+   "equipment": [
+    "heavy-duty foil",
+    "a sharp knife and chopping board",
+    "a grill rack over the fire",
+    "long tongs",
+    "thick oven gloves",
+    "a fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -812,17 +1554,20 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "fresh-dill",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "fronds picked"
     },
     {
      "ref": "butter-unsalted",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into small pieces"
     },
     {
      "ref": "salt",
@@ -832,17 +1577,55 @@
    ],
    "steps": [
     {
-     "instruction": "Lay {{ing:trout-fillet}} on double-layered foil."
+     "step_group": "Get ready",
+     "instruction": "Tear 2 sheets of foil about 60 cm long. Lay one on the other. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Top with slices of {{ing:lemon}}, {{ing:fresh-dill}} and small pieces of {{ing:butter-unsalted}}."
+     "step_group": "Get ready",
+     "instruction": "Lay {{ing:trout-fillet}} skin side down in the middle of the foil. About 1 minute.",
+     "about_min": 1,
+     "note": "Trout is fish. Check for small bones by running a finger along the flesh."
     },
     {
-     "instruction": "Sprinkle with {{ing:salt}}. Seal into a parcel."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook on a grill over embers 12 minutes, until the fish flakes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Pick the fronds from {{ing:fresh-dill}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into small pieces. About 1 minute.",
+     "about_min": 1,
+     "note": "Butter is made from milk."
+    },
+    {
+     "step_group": "Parcel",
+     "instruction": "Top the fish with the lemon, dill and butter. Sprinkle with {{ing:salt}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Parcel",
+     "instruction": "Bring the foil over the fish. Fold the edges tightly to seal. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Sealed all round, with a little room above the fish for steam."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Cook on a grill over medium embers for 12 minutes, until the fish flakes.",
+     "duration_min": 12,
+     "look_for": "Open a corner: the flesh is opaque all through and flakes with a fork. See-through in the middle: reseal, 2 to 3 minutes more.",
+     "how": "Medium embers: you can hold your hand 15 cm above for about 6 seconds.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Open carefully, away from your face. Spoon the buttery juices over. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -857,12 +1640,27 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "wait_minutes": 15,
+   "equipment": [
+    "a medium saucepan",
+    "a colander",
+    "heavy-duty foil",
+    "a sharp knife and chopping board",
+    "kitchen scissors",
+    "a grill rack over the fire",
+    "long tongs",
+    "thick oven gloves"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "new-potatoes",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "boiled at home, cooled and halved"
     },
     {
      "ref": "salmon-fillet",
@@ -872,7 +1670,8 @@
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "olive-oil",
@@ -882,34 +1681,82 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chives",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "snipped"
     }
    ],
    "steps": [
     {
-     "instruction": "Boil {{ing:new-potatoes}} at home 10 minutes. Cool. Halve.",
-     "duration_min": 10
+     "step_group": "Get ready (at home)",
+     "instruction": "Scrub {{ing:new-potatoes}}. Put them in the saucepan and cover with cold water. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Lay the potatoes on 4 double-layered foil squares. Put {{ing:salmon-fillet}} on top."
+     "step_group": "At home: the potatoes",
+     "instruction": "Bring to the boil on high, about 6 minutes.",
+     "about_min": 6
     },
     {
-     "instruction": "Add sliced {{ing:spring-onion}}, {{ing:olive-oil}} and slices of {{ing:lemon}}."
+     "step_group": "At home: the potatoes",
+     "instruction": "Turn to medium. Simmer for 10 minutes, until nearly tender.",
+     "duration_min": 10,
+     "look_for": "A knife goes in with a little push. They finish cooking in the parcel.",
+     "technique": "test-tender"
     },
     {
-     "instruction": "Seal tightly."
+     "step_group": "At home: the potatoes",
+     "instruction": "Drain. Leave to cool for 15 minutes, then halve.",
+     "duration_min": 15,
+     "look_for": "Cool enough to hold. Pack them in a box in the cool box.",
+     "technique": "drain-safely"
     },
     {
-     "instruction": "Cook over embers 15 minutes, until the salmon flakes.",
-     "duration_min": 15
+     "step_group": "Get ready (at camp)",
+     "instruction": "Tear 8 sheets of foil about 40 cm long. Layer them in pairs. About 2 minutes.",
+     "about_min": 2,
+     "note": "Let the fire burn down to glowing embers."
     },
     {
-     "instruction": "Snip over {{ing:chives}}."
+     "step_group": "Get ready (at camp)",
+     "instruction": "Thinly slice {{ing:spring-onion}} and {{ing:lemon}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready (at camp)",
+     "instruction": "Snip {{ing:chives}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Parcels",
+     "instruction": "Lay the potatoes on the 4 double squares. Put {{ing:salmon-fillet}} on top. About 2 minutes.",
+     "about_min": 2,
+     "note": "Salmon is fish."
+    },
+    {
+     "step_group": "Parcels",
+     "instruction": "Add the spring onion, {{ing:olive-oil}} and lemon slices. Seal tightly. About 3 minutes.",
+     "about_min": 3,
+     "how": "Bring the edges together over the top and fold down twice, then fold in the ends. Leave a little room for steam."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Cook on a grill over medium embers for 15 minutes, until the salmon flakes.",
+     "duration_min": 15,
+     "look_for": "Open one: the salmon is pale pink all through and flakes with a fork. Dark and glassy in the middle: reseal, 3 minutes more.",
+     "how": "Medium embers: you can hold your hand 15 cm above for about 6 seconds.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Open carefully. Scatter with the chives. About 1 minute.",
+     "about_min": 1,
+     "note": "Hot steam rushes out when the foil opens."
     }
    ]
   },
