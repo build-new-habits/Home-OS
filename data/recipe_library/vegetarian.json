@@ -14,22 +14,38 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 18,
+   "cook_minutes": 28,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a medium saucepan with a lid",
+    "a large, wide frying pan (about 28 cm)",
+    "a measuring jug",
+    "a small cup",
+    "a wooden spoon",
+    "a fork"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "mushroom-chestnut",
      "quantity": 500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "wiped, sliced (5 mm)"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "paprika",
@@ -49,7 +65,8 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "olive-oil",
@@ -59,40 +76,125 @@
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:mushroom-chestnut}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, saucepan, sieve, jug, knife and board. About 1 minute.",
+     "about_min": 1,
+     "note": "The mushrooms, onion and sauce follow each other with no gap, so everything is cut before any heat goes on."
     },
     {
-     "instruction": "Put a wide pan on a high heat with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Wipe {{ing:mushroom-chestnut}} clean. Slice them about 5 mm thick. About 6 minutes.",
+     "about_min": 6,
+     "how": "Brush off any soil with damp kitchen paper rather than washing them; wet mushrooms will not brown.",
+     "look_for": "Even slices about the thickness of a pound coin stacked twice, so they all brown together."
     },
     {
-     "instruction": "Fry the mushrooms 8 minutes, until browned.",
-     "note": "Do not crowd the pan or they steam.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and add it. Cook 6 minutes.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. Put it in the small cup with {{ing:paprika}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "They go into the pan together, so keeping them in one cup saves a scramble."
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it with {{ing:paprika}}.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:mustard-dijon}} into {{ing:double-cream}} in the jug. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains milk and mustard. Oat or soya cream makes it dairy free."
     },
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} in 600 ml water, covered, 12 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-parsley}}, leaves and thin stalks. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in the sieve until the water runs clear. About 2 minutes.",
+     "about_min": 2,
+     "how": "Swirl the grains with your fingers as the water runs through.",
+     "look_for": "Water running from the sieve nearly clear, not milky. Rinsing off the loose starch keeps the grains separate."
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "On a high heat, bring the rice and 600 ml cold water to the boil. About 5 minutes.",
+     "duration_min": 5,
+     "how": "Use the saucepan, lid off, with a pinch of salt. Stir once so no grains stick to the bottom.",
+     "look_for": "Big bubbles breaking across the whole surface.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Cover, turn the heat to low and cook for 12 minutes. Do not lift the lid.",
      "duration_min": 12,
-     "while_waiting": true
+     "how": "The rice cooks in the steam trapped under the lid, so leave it alone.",
+     "look_for": "After 12 minutes the water is gone and small holes dot the surface. Water still pooling: 2 minutes more."
     },
     {
-     "instruction": "Add {{ing:double-cream}} and {{ing:mustard-dijon}}. Simmer 4 minutes.",
-     "duration_min": 4
+     "step_group": "The mushrooms",
+     "instruction": "On a high heat, warm {{ing:olive-oil}} in the frying pan for 1 minute.",
+     "duration_min": 1,
+     "while_waiting": true,
+     "look_for": "The oil shimmers and runs freely when you tilt the pan. Smoking: lift it off the heat for a moment."
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}} over."
+     "step_group": "The mushrooms",
+     "instruction": "Still on high, fry the mushrooms for 8 minutes, until browned.",
+     "duration_min": 8,
+     "how": "Spread them out and leave them alone for the first 3 minutes, then stir every minute or so. If the pan is full, fry them in two halves.",
+     "look_for": "Golden brown on both sides, shrunk by about half, no liquid left in the pan. Water pooling: keep going until it cooks off.",
+     "note": "Crowded mushrooms steam in their own juice and stay grey."
+    },
+    {
+     "step_group": "The mushrooms",
+     "instruction": "Turn the heat to medium. Add the onion and cook for 6 minutes, until soft.",
+     "duration_min": 6,
+     "how": "Stir every minute or two, scraping up the brown bits from the bottom of the pan.",
+     "look_for": "Onion soft and see-through, lightly golden at the edges. Dark brown and catching: turn the heat down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Take the rice off the heat. Leave it covered for 5 minutes.",
+     "duration_min": 5,
+     "while_waiting": true,
+     "how": "Its 12-minute timer will have gone by now. Lid on, it keeps warm for up to 10 minutes.",
+     "look_for": "Grains tender with no hard centre, steam rising when you lift the lid."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On medium, stir in the garlic and paprika. Cook for 1 minute.",
+     "duration_min": 1,
+     "how": "Keep stirring so the paprika coats everything and does not sit on the hot metal.",
+     "look_for": "A warm, sweet smell and everything tinted red. A bitter, burnt smell means the paprika caught: add the cream straight away."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Pour in the cream and mustard. Simmer on a medium-low heat for 4 minutes.",
+     "duration_min": 4,
+     "how": "Simmer means small, lazy bubbles at the edge, not a rolling boil. Stir now and then.",
+     "look_for": "Sauce thick enough to coat the mushrooms and leave a trail when you drag the spoon through. Too thick: add a splash of water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Taste. Add salt and pepper until it tastes right. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fluff the rice with a fork. Spoon the stroganoff over and scatter with the parsley. About 2 minutes.",
+     "about_min": 2
     }
    ],
    "swaps": [
