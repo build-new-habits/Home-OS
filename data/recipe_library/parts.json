@@ -10535,6 +10535,103 @@
    ]
   },
   {
+   "slug": "part-apple-cinnamon-crumble-crumble",
+   "name": "Crumble topping (from Apple and cinnamon crumble)",
+   "part": "Crumble topping",
+   "part_of": {
+    "slug": "apple-cinnamon-crumble",
+    "name": "Apple and cinnamon crumble"
+   },
+   "cuisine": "Puddings",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 21,
+   "cook_minutes": 0,
+   "method_note": "Part of Apple and cinnamon crumble, on its own.",
+   "ingredients": [
+    {
+     "ref": "apple-medium",
+     "quantity": 5,
+     "unit": "item",
+     "prep": "peeled, cored and sliced (1 cm)"
+    },
+    {
+     "ref": "sugar-soft-brown",
+     "quantity": 100,
+     "unit": "g"
+    },
+    {
+     "ref": "flour-plain",
+     "quantity": 150,
+     "unit": "g"
+    },
+    {
+     "ref": "butter-block",
+     "quantity": 100,
+     "unit": "g",
+     "prep": "cold, cut into 1 cm cubes"
+    },
+    {
+     "ref": "oats-rolled",
+     "quantity": 50,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel, core and slice {{ing:apple-medium}}, about 1 cm thick. About 10 minutes.",
+     "about_min": 10,
+     "look_for": "Even slices, so they all soften at the same time."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-block}} into 1 cm cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep it cold; cold butter makes a crisper crumble.",
+     "note": "Butter is made from milk."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Put a third of {{ing:sugar-soft-brown}} in the cup for the apples. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Rub the butter into {{ing:flour-plain}} with your fingertips for 5 minutes, until like breadcrumbs.",
+     "about_min": 5,
+     "how": "Lift the flour and butter and rub between your fingertips, letting it fall back. Keep your palms out of it.",
+     "look_for": "Even, sandy crumbs with no lumps of butter bigger than a pea. Greasy and clumping: the butter got warm, chill 10 minutes.",
+     "note": "Contains wheat (gluten).",
+     "technique": "rub-in"
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:oats-rolled}} and the rest of the sugar. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the apples without pressing down. About 2 minutes.",
+     "about_min": 2,
+     "how": "Loose crumbs bake crisp; pressed ones turn stodgy."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a baking dish (about 20 x 25 cm, 1.5 litre)",
+    "a large mixing bowl",
+    "a cup",
+    "a baking tray"
+   ]
+  },
+  {
    "slug": "part-chef-vegan-apple-cranberry-crumble-crumble",
    "name": "Crumble topping (from Apple and cranberry oat crumble)",
    "part": "Crumble topping",
@@ -21989,6 +22086,98 @@
     {
      "instruction": "Drain and mash with half of {{ing:butter-block}}."
     }
+   ]
+  },
+  {
+   "slug": "part-pf-tortilla-potatoes",
+   "name": "Potatoes (from Spanish tortilla)",
+   "part": "Potatoes",
+   "part_of": {
+    "slug": "pf-tortilla",
+    "name": "Spanish tortilla"
+   },
+   "cuisine": "Spanish",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 29,
+   "method_note": "Part of Spanish tortilla, on its own.",
+   "ingredients": [
+    {
+     "ref": "olive-oil",
+     "quantity": 90,
+     "unit": "ml"
+    },
+    {
+     "ref": "onion-medium",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "halved and thinly sliced"
+    },
+    {
+     "ref": "egg-medium",
+     "quantity": 6,
+     "unit": "item",
+     "prep": "beaten"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve, peel and thinly slice {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the large bowl with a good pinch of salt. About 1 minute.",
+     "about_min": 1,
+     "how": "Beat until the white and yolk are one even yellow.",
+     "note": "Contains egg."
+    },
+    {
+     "step_group": "The potatoes",
+     "instruction": "On a medium-low heat, warm {{ing:olive-oil}} in the frying pan for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and a slice of potato dropped in fizzes gently. Smoking: too hot, take the pan off for a minute."
+    },
+    {
+     "step_group": "The potatoes",
+     "instruction": "Add the potatoes, onion and a pinch of salt. Cook gently for 20 minutes, until soft.",
+     "duration_min": 20,
+     "how": "Turn them with the spatula every few minutes so the slices cook evenly. They should bubble softly in the oil, not fry hard.",
+     "look_for": "A slice breaks when pressed with the spatula, pale gold at most. Crisp brown edges: the heat is too high, turn it down."
+    },
+    {
+     "step_group": "The potatoes",
+     "instruction": "Tip into the sieve. Drain for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil has stopped dripping steadily.",
+     "note": "Keep 1 tablespoon of the drained oil for the pan."
+    },
+    {
+     "step_group": "The potatoes",
+     "instruction": "Stir the potatoes and onion into the eggs. Leave for 5 minutes.",
+     "duration_min": 5,
+     "how": "The warm potato starts to set the egg a little and soaks it up, which holds the tortilla together.",
+     "look_for": "The mix has thickened slightly and every slice is coated."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large bowl and a fork",
+    "a sieve set over a heatproof bowl",
+    "a non-stick frying pan with sloping sides (about 24 cm)",
+    "a spatula",
+    "a flat plate wider than the pan",
+    "oven gloves"
    ]
   },
   {

@@ -14,12 +14,25 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 50,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a baking dish (about 20 x 25 cm, 1.5 litre)",
+    "a large mixing bowl",
+    "a cup",
+    "a baking tray"
+   ],
    "method_note": "Oats in the topping make it crunchier. Serve with custard, cream or ice cream.",
+   "course": "pudding",
    "ingredients": [
     {
      "ref": "apple-medium",
      "quantity": 5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored and sliced (1 cm)"
     },
     {
      "ref": "sugar-soft-brown",
@@ -39,7 +52,8 @@
     {
      "ref": "butter-block",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cut into 1 cm cubes"
     },
     {
      "ref": "oats-rolled",
@@ -49,29 +63,68 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Put the baking tray on the middle shelf. About 1 minute.",
+     "about_min": 1,
+     "how": "The tray catches any juice that bubbles over."
     },
     {
-     "instruction": "Peel and core {{ing:apple-medium}}. Slice into a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Peel, core and slice {{ing:apple-medium}}, about 1 cm thick. About 10 minutes.",
+     "about_min": 10,
+     "look_for": "Even slices, so they all soften at the same time."
     },
     {
-     "instruction": "Sprinkle over {{ing:cinnamon-ground}} and a third of {{ing:sugar-soft-brown}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-block}} into 1 cm cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep it cold; cold butter makes a crisper crumble.",
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Rub {{ing:butter-block}} into {{ing:flour-plain}} with your fingertips, until like breadcrumbs."
+     "step_group": "Get ready",
+     "instruction": "Put a third of {{ing:sugar-soft-brown}} in the cup for the apples. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in {{ing:oats-rolled}} and the rest of the sugar."
+     "step_group": "The apples",
+     "instruction": "Spread the apples in the dish. Toss with {{ing:cinnamon-ground}} and the cup of sugar. About 2 minutes.",
+     "about_min": 2,
+     "how": "Toss with your hands so every slice gets a little."
     },
     {
-     "instruction": "Scatter the crumble over the apples. Do not press down."
+     "step_group": "The crumble",
+     "instruction": "Rub the butter into {{ing:flour-plain}} with your fingertips for 5 minutes, until like breadcrumbs.",
+     "about_min": 5,
+     "how": "Lift the flour and butter and rub between your fingertips, letting it fall back. Keep your palms out of it.",
+     "look_for": "Even, sandy crumbs with no lumps of butter bigger than a pea. Greasy and clumping: the butter got warm, chill 10 minutes.",
+     "note": "Contains wheat (gluten).",
+     "technique": "rub-in"
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:oats-rolled}} and the rest of the sugar. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the apples without pressing down. About 2 minutes.",
+     "about_min": 2,
+     "how": "Loose crumbs bake crisp; pressed ones turn stodgy."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake on the tray at 190C for 35 minutes, until golden and bubbling.",
+     "duration_min": 35,
+     "look_for": "Golden top, juice bubbling up at the edges, apples soft to a knife. Top browning too early: cover loosely with foil."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Leave to stand for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The juices thicken a little. Still very hot inside, so take care."
     }
    ],
-   "course": "pudding",
    "swaps": [
     {
      "instead": "butter",
@@ -97,12 +150,27 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 50,
+   "equipment": [
+    "a baking dish (about 20 x 30 cm)",
+    "a sharp knife and chopping board",
+    "a kettle",
+    "a heatproof bowl and a fork",
+    "a large mixing bowl and an electric whisk or wooden spoon",
+    "a spatula",
+    "a small saucepan",
+    "a skewer"
+   ],
    "method_note": "Soaking the dates is what makes it sticky. Do not skip it.",
+   "course": "pudding",
    "ingredients": [
     {
      "ref": "dates-pitted",
      "quantity": 25,
-     "unit": "item"
+     "unit": "item",
+     "prep": "roughly chopped"
     },
     {
      "ref": "bicarbonate-of-soda",
@@ -112,7 +180,8 @@
     {
      "ref": "butter-block",
      "quantity": 125,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "sugar-soft-brown",
@@ -122,7 +191,8 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature"
     },
     {
      "ref": "flour-self-raising",
@@ -142,51 +212,89 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Butter a baking dish about 20 by 30 cm.",
-     "step_group": "Sponge"
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Butter the dish with a little of {{ing:butter-block}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rub a thin layer over the base and sides with a piece of butter paper.",
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Chop {{ing:dates-pitted}}. Cover with 250 ml boiling water and {{ing:bicarbonate-of-soda}}.",
-     "step_group": "Sponge"
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:dates-pitted}} into the heatproof bowl. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Leave 10 minutes, until soft. Mash with a fork.",
+     "step_group": "Get ready",
+     "instruction": "Boil the kettle. Weigh 50 g butter and 100 g of {{ing:sugar-soft-brown}} into the bowl. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Crack {{ing:egg-medium}} into a cup. Weigh {{ing:flour-self-raising}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains egg and wheat."
+    },
+    {
+     "step_group": "The sponge",
+     "instruction": "Cover the dates with 250 ml boiling water and {{ing:bicarbonate-of-soda}}. Soak for 10 minutes.",
      "duration_min": 10,
-     "step_group": "Sponge"
+     "look_for": "Dates soft and swollen. It foams up when the bicarbonate goes in; that is normal.",
+     "note": "Soaking the dates is what makes it sticky. Do not skip it."
     },
     {
-     "instruction": "Beat 50 g of the butter with 100 g of the sugar until pale.",
-     "step_group": "Sponge"
+     "step_group": "The sponge",
+     "instruction": "Mash the dates into the water with a fork. About 1 minute.",
+     "about_min": 1,
+     "look_for": "A rough brown purée with a few pieces left."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}}, one at a time.",
-     "step_group": "Sponge"
+     "step_group": "The sponge",
+     "instruction": "Beat the butter and sugar for 3 minutes, until pale and fluffy.",
+     "about_min": 3,
+     "look_for": "Lighter in colour and soft, like thick cream. Gritty and dark: keep beating.",
+     "technique": "cream-butter-sugar"
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}}, then the dates and their water.",
-     "step_group": "Sponge"
+     "step_group": "The sponge",
+     "instruction": "Beat in the eggs one at a time. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Smooth after each egg. Curdled-looking: beat in a spoonful of the flour."
     },
     {
-     "instruction": "Pour into the dish. Bake 30 minutes, until springy in the middle.",
+     "step_group": "The sponge",
+     "instruction": "Fold in the flour, then the dates and their water. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A loose, runny batter with no pockets of flour. It is meant to be wet.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The sponge",
+     "instruction": "Pour into the dish. Bake at 180C for 30 minutes, until springy.",
      "duration_min": 30,
-     "step_group": "Sponge"
+     "look_for": "Risen, dark golden and springy when pressed; a skewer comes out clean. Wet batter on the skewer: 5 minutes more."
     },
     {
-     "instruction": "Melt the rest of the butter and sugar in a pan.",
-     "step_group": "Sauce",
+     "step_group": "The sauce",
+     "instruction": "On a low heat, melt the rest of the butter and sugar for 3 minutes, stirring.",
+     "duration_min": 3,
+     "how": "Use the small saucepan while the sponge bakes.",
+     "look_for": "Butter melted and the sugar dissolving, with no grit when you stir.",
      "while_waiting": true
     },
     {
-     "instruction": "Add {{ing:double-cream}} and {{ing:golden-syrup}}. Bubble 3 minutes, until glossy.",
+     "step_group": "The sauce",
+     "instruction": "Add {{ing:double-cream}} and {{ing:golden-syrup}}. Bubble on a medium heat for 3 minutes.",
      "duration_min": 3,
-     "step_group": "Sauce"
+     "look_for": "Glossy, toffee-coloured and coating the spoon. Smells burnt: start again, it will be bitter.",
+     "note": "Cream is made from milk."
     },
     {
-     "instruction": "Pour half the sauce over the hot sponge. Serve with the rest.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Prick the hot sponge all over. Pour over half the sauce. About 2 minutes.",
+     "about_min": 2,
+     "how": "Prick with the skewer so the sauce soaks in. Serve the rest of the sauce in a jug."
     }
    ],
-   "course": "pudding",
    "swaps": [
     {
      "instead": "butter",
@@ -213,7 +321,20 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 15,
+   "wait_minutes": 180,
+   "equipment": [
+    "a citrus juicer and a small sieve",
+    "a medium, deep saucepan",
+    "a wooden spoon",
+    "a jug",
+    "six small glasses or cups",
+    "a tray"
+   ],
    "method_note": "Three ingredients. The lemon sets the cream on its own.",
+   "course": "pudding",
    "ingredients": [
     {
      "ref": "double-cream",
@@ -228,7 +349,8 @@
     {
      "ref": "lemon",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "raspberries",
@@ -238,27 +360,66 @@
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:double-cream}} and {{ing:sugar-caster}} in a pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}} through the small sieve. About 3 minutes.",
+     "about_min": 3,
+     "how": "Roll each lemon firmly on the board first; it gives more juice.",
+     "look_for": "About 6 to 8 tablespoons of juice, with no pips."
     },
     {
-     "instruction": "Bring to the boil. Bubble 3 minutes, stirring, without letting it rise over.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Set the six glasses on the tray. Put the jug by the hob. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Take off the heat. Stir in the juice of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:double-cream}} and {{ing:sugar-caster}} in the saucepan. About 1 minute.",
+     "about_min": 1,
+     "note": "Cream is made from milk."
     },
     {
-     "instruction": "Leave 5 minutes. Pour into six small glasses or cups.",
-     "duration_min": 5
+     "step_group": "Cook",
+     "instruction": "On a medium heat, bring to the boil, stirring, for about 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Sugar dissolved and small bubbles all over the surface."
     },
     {
-     "instruction": "Chill at least 3 hours, until set."
+     "step_group": "Cook",
+     "instruction": "Bubble for 3 minutes, stirring, without letting it rise over.",
+     "duration_min": 3,
+     "how": "If it climbs the sides, lift the pan off for a moment and turn the heat down a little.",
+     "look_for": "Slightly thicker and coating the spoon. Rising fast: off the heat for a few seconds."
     },
     {
-     "instruction": "Top with {{ing:raspberries}} to serve."
+     "step_group": "Cook",
+     "instruction": "Off the heat, stir in the lemon juice for 1 minute.",
+     "about_min": 1,
+     "look_for": "It thickens noticeably as you stir.",
+     "note": "The lemon sets the cream on its own."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Leave to cool for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The steam settling and a faint skin starting."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Pour into the jug, then into the six glasses. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Chill for at least 3 hours, until set.",
+     "duration_min": 180,
+     "look_for": "Set with a slight wobble when tilted. Still liquid: chill longer."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top with {{ing:raspberries}}. About 1 minute.",
+     "about_min": 1
     }
    ],
-   "course": "pudding",
    "swaps": [
     {
      "instead": "cream",
@@ -277,12 +438,25 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a colander",
+    "three bowls",
+    "a fork",
+    "an electric whisk or balloon whisk",
+    "a large metal spoon or spatula",
+    "four glasses"
+   ],
    "method_note": "Lighter than cream alone. Frozen raspberries work once thawed.",
+   "course": "pudding",
    "ingredients": [
     {
      "ref": "raspberries",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "greek-yoghurt",
@@ -307,22 +481,47 @@
    ],
    "steps": [
     {
-     "instruction": "Crush two thirds of {{ing:raspberries}} with a fork."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:raspberries}}. Crush two thirds with a fork in a bowl for 1 minute.",
+     "about_min": 2,
+     "how": "Keep the best-looking third whole for the top.",
+     "look_for": "Juicy and broken up, with some pieces left."
     },
     {
-     "instruction": "Whip {{ing:double-cream}} until it holds soft peaks (droops at the tip)."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:greek-yoghurt}}, {{ing:honey}} and {{ing:vanilla-extract}} in a second bowl. About 1 minute.",
+     "about_min": 1,
+     "note": "Yoghurt is made from milk."
     },
     {
-     "instruction": "Fold in {{ing:greek-yoghurt}}, {{ing:honey}} and {{ing:vanilla-extract}}."
+     "step_group": "The fool",
+     "instruction": "Whip {{ing:double-cream}} in the third bowl for 3 minutes, until it holds soft peaks.",
+     "about_min": 3,
+     "look_for": "A peak that droops at the tip when you lift the whisk. Grainy or stiff: stop, it is close to turning to butter.",
+     "note": "Cream is made from milk.",
+     "technique": "whip-cream"
     },
     {
-     "instruction": "Ripple the crushed raspberries through. Do not fully mix."
+     "step_group": "The fool",
+     "instruction": "Fold the yoghurt mix into the cream. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Smooth and even, with no streaks of yoghurt.",
+     "technique": "fold"
     },
     {
-     "instruction": "Spoon into four glasses. Top with the whole raspberries."
+     "step_group": "The fool",
+     "instruction": "Ripple the crushed raspberries through with 3 or 4 turns of the spoon. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Pink streaks through the white, not an all-over pink.",
+     "note": "Frozen raspberries work once thawed."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into four glasses. Top with the whole raspberries. About 2 minutes.",
+     "about_min": 2,
+     "note": "Serve straight away, or chill for up to 2 hours."
     }
    ],
-   "course": "pudding",
    "swaps": [
     {
      "instead": "honey",
@@ -348,17 +547,32 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 40,
+   "wait_minutes": 20,
+   "equipment": [
+    "a baking dish (about 20 x 25 cm, 1.5 litre)",
+    "a butter knife",
+    "a bread knife and board",
+    "a large jug and a whisk",
+    "a fork",
+    "a baking tray"
+   ],
    "method_note": "A good use for bread that is a day or two old.",
+   "course": "pudding",
    "ingredients": [
     {
      "ref": "bread-slice-medium",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "buttered, cut into triangles"
     },
     {
      "ref": "butter-block",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "raisins",
@@ -368,7 +582,8 @@
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "milk-whole",
@@ -393,27 +608,58 @@
    ],
    "steps": [
     {
-     "instruction": "Butter {{ing:bread-slice-medium}} with {{ing:butter-block}}. Cut into triangles."
+     "step_group": "Get ready",
+     "instruction": "Soften {{ing:butter-block}}. Grease the dish with a little of it. About 2 minutes.",
+     "about_min": 2,
+     "how": "Leave the butter out for an hour, or microwave for 5 seconds at a time until spreadable.",
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Layer in a baking dish with {{ing:raisins}} between the layers."
+     "step_group": "Get ready",
+     "instruction": "Butter {{ing:bread-slice-medium}} on one side. Cut each into 4 triangles. About 5 minutes.",
+     "about_min": 5,
+     "note": "Contains wheat (gluten)."
     },
     {
-     "instruction": "Whisk {{ing:egg-medium}}, {{ing:milk-whole}}, {{ing:double-cream}} and {{ing:sugar-caster}}."
+     "step_group": "Get ready",
+     "instruction": "Layer the bread, buttered side up, with {{ing:raisins}} between the layers. About 3 minutes.",
+     "about_min": 3,
+     "how": "Overlap like roof tiles. Finish with bread on top, points up, so the tips go crisp."
     },
     {
-     "instruction": "Pour over the bread. Leave 20 minutes to soak.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Whisk {{ing:egg-medium}}, {{ing:milk-whole}}, {{ing:double-cream}} and {{ing:sugar-caster}} in the jug. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "One even colour, sugar mostly dissolved.",
+     "note": "Contains egg and milk."
     },
     {
-     "instruction": "Heat the oven to 180C while it soaks."
+     "step_group": "Soak",
+     "instruction": "Pour the custard over the bread. Leave to soak for 20 minutes.",
+     "duration_min": 20,
+     "how": "Press the bread down gently with a fork so every piece gets wet.",
+     "look_for": "Bread soft and heavy, most of the custard taken up, tips poking above.",
+     "note": "A good use for bread that is a day or two old."
     },
     {
-     "instruction": "Sprinkle with {{ing:cinnamon-ground}}. Bake 35 minutes, until puffed and golden.",
-     "duration_min": 35
+     "step_group": "Soak",
+     "instruction": "Heat the oven to 180C while it soaks. Put the baking tray in. About 1 minute.",
+     "about_min": 1,
+     "while_waiting": true
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Sprinkle with {{ing:cinnamon-ground}}. Bake on the tray at 180C for 35 minutes, until puffed and golden.",
+     "duration_min": 35,
+     "look_for": "Puffed and golden, crisp tips, custard set with a slight wobble. Liquid runs when pressed: 5 minutes more."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Leave to stand for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "It sinks a little and firms up."
     }
    ],
-   "course": "pudding",
    "swaps": [
     {
      "instead": "butter",
@@ -440,7 +686,17 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 135,
+   "equipment": [
+    "a deep baking dish (about 1.5 litre)",
+    "a measuring jug",
+    "a spoon",
+    "a baking tray"
+   ],
    "method_note": "Slow in the oven. The skin on top is the best bit for some people.",
+   "course": "pudding",
    "ingredients": [
     {
      "ref": "rice-arborio-dry",
@@ -460,7 +716,8 @@
     {
      "ref": "butter-block",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "a little for greasing, the rest in small pieces"
     },
     {
      "ref": "vanilla-extract",
@@ -475,24 +732,53 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. Put the baking tray on the middle shelf. About 1 minute.",
+     "about_min": 1,
+     "how": "The tray catches any milk that bubbles over."
     },
     {
-     "instruction": "Put {{ing:rice-arborio-dry}} and {{ing:sugar-caster}} in a buttered baking dish."
+     "step_group": "Get ready",
+     "instruction": "Butter the dish with a little of {{ing:butter-block}}. Cut the rest into small pieces. About 2 minutes.",
+     "about_min": 2,
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Pour in {{ing:milk-whole}} and {{ing:vanilla-extract}}. Stir."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:milk-whole}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains milk."
     },
     {
-     "instruction": "Dot with {{ing:butter-block}}. Sprinkle with {{ing:cinnamon-ground}}."
+     "step_group": "Assemble",
+     "instruction": "Put {{ing:rice-arborio-dry}} and {{ing:sugar-caster}} in the dish. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 2 hours, until thick and creamy.",
-     "note": "Stir once after 30 minutes if you want less skin.",
-     "duration_min": 120
+     "step_group": "Assemble",
+     "instruction": "Pour in the milk and {{ing:vanilla-extract}}. Stir for 1 minute.",
+     "about_min": 1,
+     "look_for": "Sugar spread through and the rice lying evenly over the base."
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Dot with the butter. Sprinkle with {{ing:cinnamon-ground}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake on the tray at 150C for 2 hours, until thick and creamy.",
+     "duration_min": 120,
+     "look_for": "Rice soft and swollen in thick, creamy milk, with a golden skin. Still thin: 15 minutes more. Dry: stir in a splash of warm milk.",
+     "note": "Stir once after 30 minutes if you want less skin."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Leave to stand for 10 minutes before serving.",
+     "duration_min": 10,
+     "look_for": "It thickens as it cools but is still loose enough to spoon."
     }
    ],
-   "course": "pudding",
    "swaps": [
     {
      "instead": "butter",
@@ -516,12 +802,24 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 40,
+   "equipment": [
+    "an apple corer or small sharp knife",
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a teaspoon",
+    "a baking dish that fits 4 apples snugly"
+   ],
    "method_note": "Cooking apples go fluffy; eating apples hold their shape. Both are good.",
+   "course": "pudding",
    "ingredients": [
     {
      "ref": "apple-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored, skin scored round the middle"
     },
     {
      "ref": "oats-rolled",
@@ -541,7 +839,8 @@
     {
      "ref": "walnuts",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "cinnamon-ground",
@@ -551,24 +850,54 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Core {{ing:apple-medium}}. Score a line round the middle of each.",
+     "step_group": "Get ready",
+     "instruction": "Core {{ing:apple-medium}}. Score a line round the middle of each. About 5 minutes.",
+     "about_min": 5,
+     "how": "Push the corer straight down and twist. Widen the hole to about 2 cm with the knife. Score through the skin only.",
      "note": "The line stops the skin splitting."
     },
     {
-     "instruction": "Chop {{ing:walnuts}}. Mix with {{ing:oats-rolled}}, {{ing:raisins}} and {{ing:cinnamon-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:walnuts}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Contains nuts (walnuts)."
     },
     {
-     "instruction": "Stir in {{ing:maple-syrup}}. Pack into the apples."
+     "step_group": "Get ready",
+     "instruction": "Mix the walnuts with {{ing:oats-rolled}}, {{ing:raisins}} and {{ing:cinnamon-ground}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stand in a dish with 3 tablespoons of water. Bake 35 minutes, until soft.",
-     "duration_min": 35
+     "step_group": "Get ready",
+     "instruction": "Stir in {{ing:maple-syrup}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "A sticky mix that clumps together."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Stand the apples in the dish. Pack in the filling. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press it into each hole with the teaspoon and pile any extra on top."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Add 3 tablespoons of water to the dish. Bake at 180C for 35 minutes, until soft.",
+     "duration_min": 35,
+     "look_for": "A knife slides in with no resistance, the skin wrinkled and juices bubbling. Collapsing: cooking apples do this, and it is still good.",
+     "note": "Cooking apples go fluffy; eating apples hold their shape. Both are good."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Leave for 5 minutes. Spoon the juices over to serve.",
+     "duration_min": 5,
+     "look_for": "The juices thickening to a syrup."
     }
    ],
-   "course": "pudding",
    "swaps": [
     {
      "instead": "oats",
@@ -593,12 +922,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "wait_minutes": 60,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a spoon",
+    "a blender or food processor",
+    "a spatula",
+    "four small glasses"
+   ],
    "method_note": "Nobody tastes the avocado. Ripe ones only: they must give when pressed.",
+   "course": "pudding",
    "ingredients": [
     {
      "ref": "avocado",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved, stoned and scooped out"
     },
     {
      "ref": "cocoa-powder",
@@ -628,23 +970,49 @@
    ],
    "steps": [
     {
-     "instruction": "Scoop the flesh of {{ing:avocado}} into a blender."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:avocado}}. Remove the stones. Scoop the flesh into the blender. About 2 minutes.",
+     "about_min": 2,
+     "how": "Run the knife round the stone, twist the halves apart, then lift the stone out with a spoon.",
+     "look_for": "Soft green flesh with no brown patches. Cut away any brown bits.",
+     "note": "Ripe avocados only: they must give when pressed."
     },
     {
-     "instruction": "Add {{ing:cocoa-powder}}, {{ing:maple-syrup}}, {{ing:oat-milk}} and {{ing:vanilla-extract}}."
+     "step_group": "Get ready",
+     "instruction": "Add {{ing:cocoa-powder}}, {{ing:maple-syrup}}, {{ing:oat-milk}} and {{ing:vanilla-extract}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Blend 2 minutes, until completely smooth.",
-     "duration_min": 2
+     "step_group": "The mousse",
+     "instruction": "Blend for 2 minutes, until completely smooth.",
+     "duration_min": 2,
+     "how": "Stop halfway and scrape down the sides with the spatula.",
+     "look_for": "Thick, glossy and dark, with no green flecks. Too thick to move: add a splash more oat milk."
     },
     {
-     "instruction": "Spoon into four small glasses. Chill 1 hour."
+     "step_group": "The mousse",
+     "instruction": "Taste. Add a pinch of salt or a little more syrup if it needs it. About 1 minute.",
+     "about_min": 1,
+     "note": "Nobody tastes the avocado.",
+     "technique": "season-taste"
     },
     {
-     "instruction": "Top with {{ing:raspberries}} to serve."
+     "step_group": "The mousse",
+     "instruction": "Spoon into the four small glasses. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Chill for 1 hour, until firm.",
+     "duration_min": 60,
+     "look_for": "Cold through and holding a spoon mark."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top with {{ing:raspberries}}. About 1 minute.",
+     "about_min": 1
     }
-   ],
-   "course": "pudding"
+   ]
   },
   {
    "slug": "lemon-sugar-pancakes",
@@ -656,7 +1024,23 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 21,
+   "wait_minutes": 10,
+   "equipment": [
+    "a large bowl and a whisk",
+    "a measuring jug",
+    "a small heatproof bowl",
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "a non-stick frying pan (about 20 cm)",
+    "kitchen paper",
+    "a ladle",
+    "a palette knife or thin spatula"
+   ],
    "method_note": "The first pancake is always a test one. Everyone knows this.",
+   "course": "pudding",
    "ingredients": [
     {
      "ref": "flour-plain",
@@ -676,12 +1060,14 @@
     {
      "ref": "butter-block",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "melted"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "sugar-caster",
@@ -691,30 +1077,75 @@
    ],
    "steps": [
     {
-     "instruction": "Whisk {{ing:flour-plain}}, {{ing:egg-medium}} and {{ing:milk-semi-skimmed}} until smooth."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:flour-plain}} and a pinch of salt in the large bowl. Make a well. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains wheat (gluten)."
     },
     {
-     "instruction": "Leave the batter 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Whisk in {{ing:egg-medium}}, then {{ing:milk-semi-skimmed}} a little at a time, for 2 minutes, until smooth.",
+     "about_min": 2,
+     "how": "Start in the middle and draw the flour in gradually so lumps do not form.",
+     "look_for": "Smooth and thin, like single cream. Lumps: push it through a sieve.",
+     "note": "Contains egg and milk."
     },
     {
-     "instruction": "Melt a little of {{ing:butter-block}} in a frying pan on a medium-high heat."
+     "step_group": "Get ready",
+     "instruction": "Leave the batter to rest for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "A few bubbles on top and a little thicker.",
+     "note": "Resting lets the flour soak up the milk, so the pancakes are more tender."
     },
     {
-     "instruction": "Pour in a ladleful. Tilt the pan to cover the base."
+     "step_group": "Get ready",
+     "instruction": "Melt {{ing:butter-block}} in the small bowl in the microwave for 20 seconds.",
+     "about_min": 1,
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Cook 1 minute, until golden underneath. Flip. Cook 30 seconds.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. Put {{ing:sugar-caster}} in the small bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Sprinkle with {{ing:sugar-caster}} and a squeeze of {{ing:lemon}}. Roll up."
+     "step_group": "Cook",
+     "instruction": "On a medium-high heat, heat the pan for 2 minutes. Wipe with a little melted butter.",
+     "duration_min": 2,
+     "how": "Dip folded kitchen paper in the butter and wipe a thin film over the pan.",
+     "look_for": "A drop of batter sizzles at once. Butter smoking: lift the pan off for a moment."
     },
     {
-     "instruction": "Repeat with the rest of the batter."
+     "step_group": "Cook",
+     "instruction": "Pour in a ladleful of batter. Tilt the pan to cover the base, about 1 minute.",
+     "about_min": 1,
+     "look_for": "A thin, even layer. Holes: dab in a drop more batter."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Cook for 1 minute, until golden underneath.",
+     "duration_min": 1,
+     "look_for": "Edges lifting and dry, golden spots underneath. Dark brown: turn the heat down a little."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Flip the pancake. Cook for 30 seconds more.",
+     "about_min": 1,
+     "how": "Slide the palette knife underneath and turn it in one go.",
+     "look_for": "Light brown speckles on the second side."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Sprinkle with sugar and a squeeze of lemon. Roll up. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Repeat with the rest of the batter, buttering the pan each time. About 15 minutes.",
+     "about_min": 15,
+     "note": "The first pancake is always a test one. Everyone knows this."
     }
    ],
-   "course": "pudding",
    "swaps": [
     {
      "instead": "butter",
@@ -742,12 +1173,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 32,
+   "equipment": [
+    "a vegetable peeler",
+    "a small sharp knife",
+    "a saucepan that fits the pears standing snugly",
+    "a slotted spoon",
+    "a serving dish"
+   ],
    "method_note": "Slightly firm pears hold their shape best.",
+   "course": "pudding",
    "ingredients": [
     {
      "ref": "pear",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, stalks left on, base trimmed flat"
     },
     {
      "ref": "orange-juice",
@@ -772,26 +1215,50 @@
    ],
    "steps": [
     {
-     "instruction": "Peel {{ing:pear}}, leaving the stalks on."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:pear}}, leaving the stalks on. Slice a thin piece off each base. About 6 minutes.",
+     "about_min": 6,
+     "how": "Peel from top to bottom in long strokes. The flat base lets them stand up in the pan.",
+     "note": "Slightly firm pears hold their shape best."
     },
     {
-     "instruction": "Put {{ing:orange-juice}}, {{ing:honey}} and {{ing:cinnamon-ground}} in a pan that fits the pears snugly."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:orange-juice}}, {{ing:honey}} and {{ing:cinnamon-ground}} in the saucepan. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stand the pears in it. Simmer (small bubbles) 20 minutes, until a knife slides in.",
+     "step_group": "Poach",
+     "instruction": "Stand the pears in the pan. On a medium heat, bring to a simmer, about 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Small bubbles breaking around the edge of the pan."
+    },
+    {
+     "step_group": "Poach",
+     "instruction": "Turn to low. Simmer for 20 minutes, until a knife slides in.",
+     "duration_min": 20,
+     "look_for": "A knife slides into the thickest part with no resistance and the pears are turning golden. Still firm: 5 minutes more.",
      "note": "Turn them now and then so they colour evenly.",
-     "duration_min": 20
+     "technique": "simmer"
     },
     {
-     "instruction": "Lift out the pears. Boil the juice 5 minutes, until syrupy.",
-     "duration_min": 5
+     "step_group": "Poach",
+     "instruction": "Lift the pears into the serving dish with the slotted spoon. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Serve the pears with the syrup and {{ing:greek-yoghurt}}.",
-     "note": "Dairy-free yoghurt keeps it dairy free."
+     "step_group": "The syrup",
+     "instruction": "On a high heat, boil the juice for 5 minutes, until syrupy.",
+     "duration_min": 5,
+     "look_for": "Reduced by about half and coating the spoon, with big glossy bubbles. Darkening and smelling of caramel: take it off now.",
+     "technique": "reduce"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour the syrup over the pears. Serve with {{ing:greek-yoghurt}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Yoghurt is made from milk. Dairy-free yoghurt keeps it dairy free."
     }
    ],
-   "course": "pudding",
    "swaps": [
     {
      "instead": "honey",
