@@ -21433,6 +21433,118 @@
    ]
   },
   {
+   "slug": "part-hl-beef-broccoli-noodle-salad-noodles",
+   "name": "Noodles (from Beef and broccoli noodle salad)",
+   "part": "Noodles",
+   "part_of": {
+    "slug": "hl-beef-broccoli-noodle-salad",
+    "name": "Beef and broccoli noodle salad"
+   },
+   "cuisine": "Healthy",
+   "budget_tier": "special",
+   "default_slot": "lunch",
+   "default_serves": 2,
+   "dietary_tags": [
+    "dairy_free",
+    "nut_free"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 4,
+   "method_note": "Part of Beef and broccoli noodle salad, on its own.",
+   "ingredients": [
+    {
+     "ref": "rice-noodles-dry",
+     "quantity": 100,
+     "unit": "g"
+    },
+    {
+     "ref": "broccoli-head",
+     "quantity": 0.5,
+     "unit": "item",
+     "prep": "cut into small florets"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Put a large pan of water on a high heat. Cut {{ing:broccoli-head}} into small florets. About 3 minutes.",
+     "about_min": 3,
+     "technique": "cut-florets"
+    },
+    {
+     "step_group": "Noodles",
+     "instruction": "Boil {{ing:rice-noodles-dry}} and the broccoli on high for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Noodles soft but springy, broccoli bright green and tender.",
+     "technique": "cook-noodles",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Noodles",
+     "instruction": "Drain. Rinse under cold water for 1 minute. Drain well again.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a heavy frying pan or griddle",
+    "a sharp knife and chopping board",
+    "a jam jar with a lid",
+    "a large bowl"
+   ]
+  },
+  {
+   "slug": "part-hl-miso-tofu-edamame-noodle-jar-noodles",
+   "name": "Noodles (from Miso, tofu and edamame noodle jar)",
+   "part": "Noodles",
+   "part_of": {
+    "slug": "hl-miso-tofu-edamame-noodle-jar",
+    "name": "Miso, tofu and edamame noodle jar"
+   },
+   "cuisine": "Healthy",
+   "budget_tier": "everyday",
+   "default_slot": "lunch",
+   "default_serves": 2,
+   "dietary_tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free",
+    "nut_free"
+   ],
+   "prep_minutes": 1,
+   "cook_minutes": 5,
+   "method_note": "Part of Miso, tofu and edamame noodle jar, on its own.",
+   "ingredients": [
+    {
+     "ref": "rice-noodles-dry",
+     "quantity": 50,
+     "unit": "g"
+    },
+    {
+     "ref": "edamame-frozen",
+     "quantity": 100,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "instruction": "Cover {{ing:rice-noodles-dry}} and {{ing:edamame-frozen}} with boiling water. Leave for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Noodles soft but springy, edamame bright green. Mushy noodles have soaked too long.",
+     "technique": "cook-noodles"
+    },
+    {
+     "instruction": "Drain. Rinse under cold water for 1 minute. Snip the noodles shorter with scissors.",
+     "about_min": 1,
+     "how": "Cold water stops them sticking together in the jar.",
+     "technique": "drain-safely"
+    }
+   ]
+  },
+  {
    "slug": "part-hob-noodle-miso-ramen-noodles",
    "name": "Noodles (from Mushroom miso ramen)",
    "part": "Noodles",
