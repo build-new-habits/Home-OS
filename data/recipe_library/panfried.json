@@ -14,13 +14,25 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 13,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates",
+    "a citrus squeezer"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "salmon-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -30,41 +42,94 @@
     {
      "ref": "butter-unsalted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into pieces"
     },
     {
      "ref": "capers",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:salmon-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:salmon-fillet}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry skin crisps; wet skin steams and sticks. Take the fish out of the fridge 10 minutes before if you can.",
+     "note": "Salmon is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Fry skin side down 4 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Drain {{ing:capers}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 3 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into pieces. Put the plates somewhere warm. About 1 minute.",
+     "about_min": 1,
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Add {{ing:butter-unsalted}} to the pan. Let it foam. Add {{ing:capers}}, the juice of {{ing:lemon}} and {{ing:fresh-parsley}}."
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the salmon in skin side down. Fry for 4 minutes, without moving it.",
+     "duration_min": 4,
+     "how": "Lay each fillet away from you. Press it flat with the fish slice for the first 20 seconds so the skin does not curl.",
+     "look_for": "Colour creeping two-thirds of the way up the sides, skin crisp, fish letting go of the pan. Stuck: give it another minute.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 3 minutes, until the fish flakes.",
+     "duration_min": 3,
+     "look_for": "Opaque all through and flaking when pressed. Dark pink and glassy in the middle: another minute.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Melt the butter in the pan for 1 minute, until foaming.",
+     "duration_min": 1,
+     "look_for": "Foaming with a nutty smell, flecked light brown. Black specks: wipe the pan and start with fresh butter."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the capers, lemon juice and parsley. Swirl for 1 minute, until it bubbles together.",
+     "duration_min": 1,
+     "look_for": "A glossy, buttery sauce. It spits when the lemon goes in, so stand back."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the salmon. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -79,13 +144,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 11,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates",
+    "a small bowl",
+    "a citrus squeezer"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "salmon-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "vegetable-oil",
@@ -95,17 +173,20 @@
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked, finely chopped"
     },
     {
      "ref": "capers",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained and chopped"
     },
     {
      "ref": "olive-oil",
@@ -115,26 +196,67 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:salmon-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:salmon-fillet}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry skin crisps; wet skin steams and sticks. Take the fish out of the fridge 10 minutes before if you can.",
+     "note": "Salmon is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}} and {{ing:fresh-mint}} leaves. About 5 minutes.",
+     "about_min": 5,
+     "how": "Pick the mint leaves off the stalks first. Use the soft parsley stalks too. Rock the knife back and forth over the pile.",
+     "look_for": "Pieces about the size of a grain of rice."
     },
     {
-     "instruction": "Fry skin side down 4 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Drain and chop {{ing:capers}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Turn. Cook 3 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Mix the herbs, capers, {{ing:olive-oil}} and the juice of {{ing:lemon}} in a bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A loose, bright green sauce. Taste, and add a pinch of salt if needed.",
+     "note": "Make it first so the flavours mingle while the fish cooks."
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}}, {{ing:fresh-mint}} and {{ing:capers}}. Mix with {{ing:olive-oil}} and {{ing:lemon}} juice. Spoon over."
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:vegetable-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the salmon in skin side down. Fry for 4 minutes, without moving it.",
+     "duration_min": 4,
+     "how": "Lay each fillet away from you. Press it flat with the fish slice for the first 20 seconds so the skin does not curl.",
+     "look_for": "Colour creeping two-thirds of the way up the sides, skin crisp, fish letting go of the pan. Stuck: give it another minute.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 3 minutes, until the fish flakes.",
+     "duration_min": 3,
+     "look_for": "Opaque all through and flaking when pressed. Dark pink and glassy in the middle: another minute.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the salsa verde over the salmon. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -149,13 +271,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 12,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "salmon-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -165,42 +298,83 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:salmon-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:salmon-fillet}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry skin crisps; wet skin steams and sticks. Take the fish out of the fridge 10 minutes before if you can.",
+     "note": "Salmon is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}} and {{ing:chilli-fresh}}. About 3 minutes.",
+     "about_min": 3,
+     "note": "Scrape out the chilli seeds for less heat. Wash your hands after: chilli stings eyes."
     },
     {
-     "instruction": "Fry skin side down 4 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}. Halve {{ing:lime}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 3 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 3
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Add sliced {{ing:garlic-clove}} and {{ing:chilli-fresh}} to the pan 1 minute. Squeeze in {{ing:lime}}. Scatter {{ing:fresh-coriander}}.",
-     "duration_min": 1
+     "step_group": "The fish",
+     "instruction": "Lay the salmon in skin side down. Fry for 4 minutes, without moving it.",
+     "duration_min": 4,
+     "how": "Lay each fillet away from you. Press it flat with the fish slice for the first 20 seconds so the skin does not curl.",
+     "look_for": "Colour creeping two-thirds of the way up the sides, skin crisp, fish letting go of the pan. Stuck: give it another minute.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 3 minutes, until the fish flakes.",
+     "duration_min": 3,
+     "look_for": "Opaque all through and flaking when pressed. Dark pink and glassy in the middle: another minute.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Fry the garlic and chilli in the pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Garlic pale gold and smelling sweet. Brown garlic tastes bitter, so take it off sooner if it colours fast."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the lime. Spoon over the salmon. Scatter the coriander. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
