@@ -6938,6 +6938,18 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen scissors",
+    "a bowl and a fork",
+    "a small non-stick frying pan (about 20 cm)",
+    "a spatula",
+    "a small plate",
+    "a warm plate"
+   ],
    "ingredients": [
     {
      "ref": "butter-unsalted",
@@ -6947,33 +6959,89 @@
     {
      "ref": "mushroom-chestnut",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "chives",
      "quantity": 5,
-     "unit": "g"
+     "unit": "g",
+     "prep": "snipped"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:mushroom-chestnut}}. Fry in half of {{ing:butter-unsalted}} 4 minutes in a small frying pan. Tip out.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:mushroom-chestnut}} thinly. Snip {{ing:chives}} with scissors. About 3 minutes.",
+     "about_min": 3,
+     "how": "Slices about 3 mm thick cook evenly. Snip the chives into a cup so they are ready to scatter.",
+     "look_for": "Even slices with no thick chunks left."
     },
     {
-     "instruction": "Melt the rest of the butter. Pour in beaten {{ing:egg-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} with a pinch of salt for 1 minute, until no streaks are left.",
+     "about_min": 1,
+     "how": "Use a fork and beat until the white and yolk are one even yellow.",
+     "note": "Contains egg."
     },
     {
-     "instruction": "Stir 30 seconds, then leave 1 minute to set.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Put the small plate and the warm plate by the hob. About 1 minute.",
+     "about_min": 1,
+     "how": "Once the eggs go in, the omelette takes about 3 minutes, so have everything in reach."
     },
     {
-     "instruction": "Add the mushrooms and snipped {{ing:chives}}. Fold over."
+     "step_group": "The mushrooms",
+     "instruction": "On a medium-high heat, fry the mushrooms in half of {{ing:butter-unsalted}} for 4 minutes.",
+     "duration_min": 4,
+     "how": "Melt the butter until foaming, then add the mushrooms in one layer. Leave them a minute before stirring so they colour.",
+     "look_for": "Golden brown and shrunk, with no liquid left in the pan. Pale and wet: give them another minute.",
+     "note": "Butter is made from milk."
+    },
+    {
+     "step_group": "The mushrooms",
+     "instruction": "Tip the mushrooms onto the small plate. Wipe the pan with kitchen paper. About 1 minute.",
+     "about_min": 1,
+     "how": "Wipe carefully; the pan is hot. A clean pan stops the eggs sticking to mushroom bits."
+    },
+    {
+     "step_group": "The omelette",
+     "instruction": "On a medium heat, melt the rest of the butter for 1 minute, until foaming.",
+     "duration_min": 1,
+     "how": "Swirl it so the butter covers the base and sides.",
+     "look_for": "Foaming with no brown. Browning: lift the pan off the heat for a moment."
+    },
+    {
+     "step_group": "The omelette",
+     "instruction": "Pour in the eggs. Stir gently for 30 seconds, pushing set edges to the middle.",
+     "about_min": 1,
+     "how": "Tilt the pan so runny egg fills the gaps.",
+     "look_for": "Soft curds forming, still wet on top.",
+     "technique": "make-omelette"
+    },
+    {
+     "step_group": "The omelette",
+     "instruction": "Leave for 1 minute to set.",
+     "duration_min": 1,
+     "look_for": "Set underneath, still a little soft and shiny on top. Dry and browning: it has gone too far."
+    },
+    {
+     "step_group": "The omelette",
+     "instruction": "Scatter the mushrooms and chives over one half. Cook for 30 seconds more.",
+     "about_min": 1,
+     "look_for": "Mushrooms warmed through and the top barely glossy."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fold the bare half over the filling. Slide onto the warm plate. About 1 minute.",
+     "about_min": 1,
+     "how": "Slide the spatula under the bare half, fold it over, then tip the pan so the omelette slides out."
     }
    ]
   },
@@ -6988,6 +7056,16 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 5,
+   "equipment": [
+    "a small bowl",
+    "a bowl and a fork",
+    "a small non-stick frying pan (about 20 cm)",
+    "a spatula",
+    "a warm plate"
+   ],
    "ingredients": [
     {
      "ref": "olive-oil",
@@ -6997,30 +7075,76 @@
     {
      "ref": "spinach",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed and dried"
     },
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "feta",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     }
    ],
    "steps": [
     {
-     "instruction": "Wilt {{ing:spinach}} in {{ing:olive-oil}} in a small frying pan 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:feta}} into the small bowl. Rinse and dry {{ing:spinach}} if needed. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake the spinach well or pat it in a tea towel; water left on it makes the omelette soggy.",
+     "note": "Feta is made from milk. Some feta uses animal rennet, so check the label if you are vegetarian."
     },
     {
-     "instruction": "Pour in beaten {{ing:egg-medium}}. Stir 30 seconds, then leave 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} with a pinch of salt for 1 minute, until no streaks are left.",
+     "about_min": 1,
+     "how": "Use a fork and beat until the white and yolk are one even yellow.",
+     "note": "Contains egg."
     },
     {
-     "instruction": "Crumble over {{ing:feta}}. Fold over."
+     "step_group": "Get ready",
+     "instruction": "Put the warm plate by the hob. About 1 minute.",
+     "about_min": 1,
+     "how": "The whole omelette cooks in about 4 minutes, so have everything in reach."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium heat, wilt the spinach in {{ing:olive-oil}} for 1 minute.",
+     "duration_min": 1,
+     "how": "Turn it with the spatula so all the leaves meet the hot oil.",
+     "look_for": "Dark green, collapsed and glossy. Water pooling in the pan: tip it out before the eggs go in.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Spread the spinach out. Pour in the eggs. Stir gently for 30 seconds.",
+     "about_min": 1,
+     "how": "Push set edges to the middle and tilt the pan so runny egg fills the gaps.",
+     "look_for": "Soft curds forming around the spinach, still wet on top.",
+     "technique": "make-omelette"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Leave for 1 minute to set.",
+     "duration_min": 1,
+     "look_for": "Set underneath, still a little soft and shiny on top. Dry and browning: it has gone too far."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Scatter the feta over one half. Fold the bare half over. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Feta warming and softening at the edges."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Slide the omelette onto the warm plate. About 1 minute.",
+     "about_min": 1,
+     "how": "Tip the pan over the plate and let it slide out with the spatula behind it."
     }
    ]
   },
@@ -7036,6 +7160,19 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 46,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large bowl and a fork",
+    "a sieve set over a heatproof bowl",
+    "a non-stick frying pan with sloping sides (about 24 cm)",
+    "a spatula",
+    "a flat plate wider than the pan",
+    "oven gloves"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -7046,37 +7183,106 @@
     {
      "ref": "potato-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and thinly sliced (3 mm)"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and thinly sliced"
     },
     {
      "ref": "egg-medium",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:potato-medium}} and {{ing:onion-medium}} thinly."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Slice into thin rounds, about 3 mm. About 8 minutes.",
+     "about_min": 8,
+     "look_for": "Slices of even thickness, so they soften together. A few thick ones will stay hard."
     },
     {
-     "instruction": "Cook gently in {{ing:olive-oil}} in a frying pan 20 minutes, until soft, not brown.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Halve, peel and thinly slice {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Drain off most of the oil. Mix the potatoes into beaten {{ing:egg-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the large bowl with a good pinch of salt. About 1 minute.",
+     "about_min": 1,
+     "how": "Beat until the white and yolk are one even yellow.",
+     "note": "Contains egg."
     },
     {
-     "instruction": "Pour back into the pan. Cook 6 minutes on a low heat, until the edges set.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Set the sieve over the heatproof bowl by the hob. About 1 minute.",
+     "about_min": 1,
+     "how": "The potatoes drain here. The oil caught underneath is good for cooking again."
     },
     {
-     "instruction": "Flip onto a plate. Slide back in. Cook 4 minutes more.",
-     "duration_min": 4
+     "step_group": "The potatoes",
+     "instruction": "On a medium-low heat, warm {{ing:olive-oil}} in the frying pan for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and a slice of potato dropped in fizzes gently. Smoking: too hot, take the pan off for a minute."
+    },
+    {
+     "step_group": "The potatoes",
+     "instruction": "Add the potatoes, onion and a pinch of salt. Cook gently for 20 minutes, until soft.",
+     "duration_min": 20,
+     "how": "Turn them with the spatula every few minutes so the slices cook evenly. They should bubble softly in the oil, not fry hard.",
+     "look_for": "A slice breaks when pressed with the spatula, pale gold at most. Crisp brown edges: the heat is too high, turn it down."
+    },
+    {
+     "step_group": "The potatoes",
+     "instruction": "Tip into the sieve. Drain for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil has stopped dripping steadily.",
+     "note": "Keep 1 tablespoon of the drained oil for the pan."
+    },
+    {
+     "step_group": "The potatoes",
+     "instruction": "Stir the potatoes and onion into the eggs. Leave for 5 minutes.",
+     "duration_min": 5,
+     "how": "The warm potato starts to set the egg a little and soaks it up, which holds the tortilla together.",
+     "look_for": "The mix has thickened slightly and every slice is coated."
+    },
+    {
+     "step_group": "The tortilla",
+     "instruction": "On a low heat, warm 1 tablespoon of the drained oil in the pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil runs freely when you tilt the pan."
+    },
+    {
+     "step_group": "The tortilla",
+     "instruction": "Pour in the egg mix. Cook on a low heat for 6 minutes, until the edges set.",
+     "duration_min": 6,
+     "how": "After a couple of minutes, run the spatula round the edge to loosen it and tuck it in.",
+     "look_for": "Edges firm and pulling away, the middle still wobbly. A smell of burning: turn the heat down."
+    },
+    {
+     "step_group": "The tortilla",
+     "instruction": "Put the plate over the pan. Turn both over so the tortilla lands on the plate. About 1 minute.",
+     "about_min": 1,
+     "how": "Wear oven gloves. Hold the plate flat against the pan and flip in one firm move, over the sink.",
+     "look_for": "Golden underside facing up, in one piece. A bit stuck in the pan: scrape it out and press it back on."
+    },
+    {
+     "step_group": "The tortilla",
+     "instruction": "Slide the tortilla back into the pan. Cook on a low heat for 4 minutes more.",
+     "duration_min": 4,
+     "look_for": "The middle springs back when pressed lightly and no runny egg shows at the edge. Like it firmer: 2 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Slide onto a board. Leave for 5 minutes before cutting into wedges.",
+     "duration_min": 5,
+     "look_for": "It firms as it cools and cuts cleanly.",
+     "note": "Good warm or at room temperature."
     }
    ]
   },
@@ -7090,6 +7296,21 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 22,
+   "equipment": [
+    "a large bowl and a whisk",
+    "a measuring jug",
+    "a citrus juicer",
+    "two small dishes",
+    "a small heatproof bowl",
+    "a non-stick frying pan (about 20 cm)",
+    "kitchen paper",
+    "a small ladle",
+    "a palette knife or thin spatula",
+    "a warm plate"
+   ],
    "course": "pudding",
    "ingredients": [
     {
@@ -7100,7 +7321,8 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature"
     },
     {
      "ref": "milk-whole",
@@ -7110,12 +7332,14 @@
     {
      "ref": "butter-unsalted",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "melted"
     },
     {
      "ref": "lemon",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sugar-caster",
@@ -7125,20 +7349,75 @@
    ],
    "steps": [
     {
-     "instruction": "Whisk {{ing:flour-plain}}, {{ing:egg-medium}} and {{ing:milk-whole}} to a smooth batter."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:flour-plain}} and a pinch of salt in the large bowl. Make a well in the middle. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains wheat (gluten)."
     },
     {
-     "instruction": "Melt a little {{ing:butter-unsalted}} in a frying pan on a medium-high heat."
+     "step_group": "Get ready",
+     "instruction": "Whisk {{ing:egg-medium}} and a splash of {{ing:milk-whole}} into the well for 2 minutes.",
+     "about_min": 2,
+     "how": "Start in the middle and draw the flour in a little at a time so lumps do not form.",
+     "look_for": "A thick, smooth paste with no dry flour.",
+     "note": "Contains egg and milk."
     },
     {
-     "instruction": "Pour in a thin layer. Tilt to cover. Cook 1 minute, until golden underneath.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Whisk in the rest of the milk for 1 minute, until smooth like single cream.",
+     "about_min": 1,
+     "look_for": "A thin, smooth batter that coats the whisk. Lumps: push it through a sieve."
     },
     {
-     "instruction": "Flip. Cook 30 seconds."
+     "step_group": "Get ready",
+     "instruction": "Melt {{ing:butter-unsalted}} in the small bowl in the microwave for 20 seconds.",
+     "about_min": 1,
+     "how": "You will wipe a little on the pan before each crêpe.",
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}. Sprinkle with {{ing:sugar-caster}}. Roll up."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}} into a small dish. Put {{ing:sugar-caster}} in the other. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium-high heat, heat the pan for 2 minutes. Wipe with a little melted butter.",
+     "duration_min": 2,
+     "how": "Dip a folded piece of kitchen paper in the butter and wipe a thin film over the pan.",
+     "look_for": "A drop of batter sizzles at once. Butter smoking: lift the pan off for a moment."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Pour in a small ladleful of batter. Tilt the pan for 10 seconds to coat the base.",
+     "about_min": 1,
+     "how": "About 3 tablespoons fills a 20 cm pan. Swirl straight away, before it sets.",
+     "look_for": "A thin, even layer with lacy edges. Holes: dab in a drop more batter."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Cook for 1 minute, until golden underneath.",
+     "duration_min": 1,
+     "look_for": "The edges lift and look dry. Lift one with the palette knife to see golden spots. Dark brown: turn the heat down a little."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Flip the crêpe. Cook for 30 seconds, then slide onto the warm plate.",
+     "about_min": 1,
+     "how": "Slide the palette knife underneath and turn it in one go.",
+     "look_for": "Light brown speckles on the second side."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Repeat with the rest of the batter, buttering the pan each time. About 15 minutes.",
+     "about_min": 15,
+     "note": "The first crêpe is often the messy one while the pan settles."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Sprinkle each crêpe with sugar and lemon juice. Roll or fold. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "The sugar starting to dissolve into the lemon."
     }
    ]
   },
@@ -7151,6 +7430,19 @@
    "default_serves": 4,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 20,
+   "equipment": [
+    "a large bowl and a whisk",
+    "a measuring jug and a fork",
+    "a small heatproof bowl and a pastry brush",
+    "a colander",
+    "a large non-stick frying pan",
+    "a tablespoon",
+    "a fish slice",
+    "a baking tray"
    ],
    "ingredients": [
     {
@@ -7166,7 +7458,8 @@
     {
      "ref": "egg-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "milk-whole",
@@ -7176,7 +7469,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "melted"
     },
     {
      "ref": "maple-syrup",
@@ -7186,26 +7480,71 @@
     {
      "ref": "blueberries",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     }
    ],
    "steps": [
     {
-     "instruction": "Whisk {{ing:flour-self-raising}}, {{ing:baking-powder}}, {{ing:egg-medium}} and {{ing:milk-whole}} to a thick batter."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 100C. Put the baking tray in. About 1 minute.",
+     "about_min": 1,
+     "how": "This keeps the first pancakes warm while you cook the rest."
     },
     {
-     "instruction": "Melt a little {{ing:butter-unsalted}} in a frying pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:flour-self-raising}}, {{ing:baking-powder}} and a pinch of salt in the large bowl. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains wheat (gluten)."
     },
     {
-     "instruction": "Pour in small rounds. Cook 2 minutes, until bubbles pop on top.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} into {{ing:milk-whole}} in the jug. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains egg and milk."
     },
     {
-     "instruction": "Flip. Cook 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Whisk the milk mix into the flour for 1 minute, until thick and smooth.",
+     "about_min": 1,
+     "how": "Pour it into a well in the middle and whisk from the centre out. A few small lumps are fine; overmixing makes tough pancakes.",
+     "look_for": "A thick batter that drops slowly from the whisk."
     },
     {
-     "instruction": "Serve with {{ing:maple-syrup}} and {{ing:blueberries}}."
+     "step_group": "Get ready",
+     "instruction": "Melt {{ing:butter-unsalted}} for 20 seconds in the microwave. Rinse {{ing:blueberries}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Butter is made from milk."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium heat, heat the pan for 2 minutes. Brush with a little melted butter.",
+     "duration_min": 2,
+     "look_for": "A drop of batter sizzles gently. Smoking: too hot, lift the pan off for a moment."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Spoon in 3 rounds of batter, 2 tablespoons each. Cook for 2 minutes.",
+     "duration_min": 2,
+     "how": "Leave space between them; they spread a little.",
+     "look_for": "Bubbles rise and pop on top and the edges look dry. Underside golden. Dark brown already: lower the heat."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Flip each pancake. Cook for 1 minute more.",
+     "duration_min": 1,
+     "look_for": "Risen and springy when pressed, with no wet batter at the side."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Move to the tray in the oven. Repeat with the rest, about 12 minutes.",
+     "about_min": 12,
+     "how": "Brush the pan with a little butter before each batch."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stack the pancakes. Top with the blueberries and {{ing:maple-syrup}}. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -7221,6 +7560,18 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 20,
+   "equipment": [
+    "a large bowl, a fork and a whisk",
+    "a sharp knife and chopping board",
+    "a small dish and kitchen paper",
+    "a large non-stick frying pan",
+    "a tablespoon",
+    "a fish slice",
+    "a baking tray"
+   ],
    "ingredients": [
     {
      "ref": "flour-self-raising",
@@ -7230,7 +7581,8 @@
     {
      "ref": "banana-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "mashed"
     },
     {
      "ref": "oat-milk",
@@ -7250,26 +7602,69 @@
     {
      "ref": "strawberries",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled and sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Mash {{ing:banana-medium}}. Whisk with {{ing:oat-milk}} and {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 100C. Put the baking tray in. About 1 minute.",
+     "about_min": 1,
+     "how": "This keeps the first pancakes warm while you cook the rest."
     },
     {
-     "instruction": "Put a frying pan on a medium heat. Add a little {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Mash {{ing:banana-medium}} with a fork in the large bowl until smooth. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Almost smooth; a few small lumps are fine."
     },
     {
-     "instruction": "Pour in small rounds. Cook 2 minutes, until bubbles show.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Whisk in {{ing:oat-milk}}, then {{ing:flour-self-raising}} and a pinch of salt, for 1 minute.",
+     "about_min": 1,
+     "look_for": "A thick batter with no dry flour.",
+     "note": "Contains wheat (gluten)."
     },
     {
-     "instruction": "Flip. Cook 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Hull and slice {{ing:strawberries}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Serve with {{ing:maple-syrup}} and sliced {{ing:strawberries}}."
+     "step_group": "Get ready",
+     "instruction": "Pour {{ing:vegetable-oil}} into the small dish. Put it by the hob with kitchen paper. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium heat, heat the pan for 2 minutes. Wipe with a little oil.",
+     "duration_min": 2,
+     "how": "Dip folded kitchen paper in the oil and wipe a thin film over the pan.",
+     "look_for": "A drop of batter sizzles gently. Smoking: too hot."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Spoon in 3 rounds, 2 tablespoons each. Cook for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Bubbles show and the edges look set. Banana batter browns faster than plain, so check the underside."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Flip. Cook for 1 minute more.",
+     "duration_min": 1,
+     "look_for": "Springy in the middle and golden on both sides."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Keep warm in the oven. Repeat with the rest, about 12 minutes.",
+     "about_min": 12,
+     "how": "Wipe the pan with a little oil before each batch."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top with the strawberries and {{ing:maple-syrup}}. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -7281,22 +7676,37 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 26,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "two forks",
+    "a grater",
+    "a large frying pan wider than the wraps",
+    "a wide fish slice",
+    "a large plate",
+    "a baking tray"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-breast-roast",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "shredded"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and thinly sliced"
     },
     {
      "ref": "cheddar-cheese",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     },
     {
      "ref": "tortilla-wrap",
@@ -7311,17 +7721,58 @@
    ],
    "steps": [
     {
-     "instruction": "Shred {{ing:chicken-breast-roast}}. Slice {{ing:pepper-bell}} thinly."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 100C. Put the baking tray in. About 1 minute.",
+     "about_min": 1,
+     "how": "This keeps the cooked quesadillas warm and crisp."
     },
     {
-     "instruction": "Lay on 4 of {{ing:tortilla-wrap}} with grated {{ing:cheddar-cheese}}. Top with the other wraps."
+     "step_group": "Get ready",
+     "instruction": "Shred {{ing:chicken-breast-roast}} into thin strips with two forks. About 3 minutes.",
+     "about_min": 3,
+     "note": "Cooked chicken: keep it in the fridge until now."
     },
     {
-     "instruction": "Cook in a dry frying pan 3 minutes a side, until crisp and melted.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Slice it into thin strips. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Cut into wedges. Serve with {{ing:salsa-dip}}."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. About 3 minutes.",
+     "about_min": 3,
+     "note": "Cheddar is made from milk."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Lay out 4 of {{ing:tortilla-wrap}}. Add cheese, chicken, pepper, then the other wraps. About 3 minutes.",
+     "about_min": 3,
+     "how": "Keep the filling 1 cm from the edge. Put cheese both under and over the filling so it glues the wraps together.",
+     "note": "Contains wheat (gluten)."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium heat, cook one quesadilla in the dry pan for 3 minutes.",
+     "duration_min": 3,
+     "how": "No oil needed. Press it down gently with the fish slice.",
+     "look_for": "Underside golden with brown spots, cheese starting to melt. Blackening: lower the heat."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Flip it using the plate. Cook for 3 minutes on the other side.",
+     "duration_min": 3,
+     "how": "Slide it onto the plate, turn the pan upside down over it, then turn both together.",
+     "look_for": "Crisp and golden on both sides, cheese melted to the edges, chicken piping hot in the middle."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Keep warm in the oven. Cook the other 3 the same way, about 18 minutes.",
+     "about_min": 18
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cut each into 4 wedges. Serve with {{ing:salsa-dip}}. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -7335,11 +7786,23 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a small bowl",
+    "a large non-stick frying pan",
+    "tongs or a fish slice",
+    "a plate"
+   ],
    "ingredients": [
     {
      "ref": "halloumi",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced 1 cm thick, patted dry"
     },
     {
      "ref": "olive-oil",
@@ -7354,12 +7817,14 @@
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     },
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "tzatziki",
@@ -7369,17 +7834,60 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:halloumi}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:halloumi}} into 8 slices, about 1 cm thick. Pat dry. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry slices brown; wet ones steam and stick.",
+     "note": "Halloumi is made from milk. Some uses animal rennet, so check the label if you are vegetarian."
     },
     {
-     "instruction": "Fry in {{ing:olive-oil}} in a frying pan 2 minutes a side, until golden.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:tomato-medium}} into rounds. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Warm {{ing:pitta-bread}} in the pan."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:cucumber}} thinly. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Fill with halloumi, sliced {{ing:tomato-medium}}, {{ing:cucumber}} and {{ing:tzatziki}}."
+     "step_group": "Get ready",
+     "instruction": "Spoon {{ing:tzatziki}} into the small bowl. Put everything by the hob. About 1 minute.",
+     "about_min": 1,
+     "note": "Tzatziki is made from yoghurt (milk)."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves freely when you tilt the pan."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Lay in the halloumi. Fry for 2 minutes, until golden underneath.",
+     "duration_min": 2,
+     "how": "Leave it untouched so a crust forms.",
+     "look_for": "A deep golden underside. A lot of liquid in the pan means it was wet: keep going."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Turn the slices. Fry for 2 minutes more, then lift onto the plate.",
+     "duration_min": 2,
+     "look_for": "Golden on both sides, soft but holding its shape. It turns rubbery as it cools, so fill the pittas soon."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Turn the heat to medium. Warm {{ing:pitta-bread}} in the pan for 1 minute a side.",
+     "duration_min": 2,
+     "how": "Wipe the pan with kitchen paper first.",
+     "look_for": "Puffed slightly, soft and hot. Hard and crisp: it has been in too long.",
+     "note": "Contains wheat (gluten)."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Split the pittas. Fill with halloumi, tomato, cucumber and tzatziki. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut along one long edge and open the pocket with your fingers."
     }
    ]
   },
@@ -7395,22 +7903,39 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 18,
+   "cook_minutes": 15,
+   "equipment": [
+    "a sieve and kitchen paper",
+    "a sharp knife and chopping board",
+    "a citrus juicer",
+    "a food processor",
+    "a large plate or tray",
+    "a small bowl and a fork",
+    "a large non-stick frying pan",
+    "a fish slice",
+    "a baking tray"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, rinsed and patted dry"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "roughly chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled"
     },
     {
      "ref": "cumin-ground",
@@ -7420,7 +7945,8 @@
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "flour-plain",
@@ -7440,22 +7966,85 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Blend drained {{ing:chickpeas-tinned}}, {{ing:onion-medium}}, {{ing:garlic-clove}}, {{ing:cumin-ground}} and {{ing:fresh-parsley}} to a rough paste."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 100C. Put the baking tray in. About 1 minute.",
+     "about_min": 1,
+     "how": "This keeps the first batch warm."
     },
     {
-     "instruction": "Stir in {{ing:flour-plain}}. Shape into 12 patties."
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:chickpeas-tinned}}. Pat dry with kitchen paper. About 3 minutes.",
+     "about_min": 3,
+     "how": "Dry chickpeas hold together; wet ones make soft patties that break up in the pan."
     },
     {
-     "instruction": "Fry in {{ing:olive-oil}} in a frying pan 3 minutes a side, until crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:onion-medium}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Whisk {{ing:tahini}} with the juice of {{ing:lemon}} and a splash of water. Drizzle over."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Pick the leaves from {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Blend everything so far with {{ing:cumin-ground}} to a rough paste, about 1 minute.",
+     "about_min": 1,
+     "how": "Put the chickpeas, onion, garlic and parsley in the processor. Pulse in short bursts, scraping down the sides.",
+     "look_for": "Like coarse breadcrumbs that clump when squeezed. Smooth like hummus: gone too far, add a little more flour."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Stir in {{ing:flour-plain}} and a pinch of salt. Shape into 12 patties. About 6 minutes.",
+     "about_min": 6,
+     "how": "Wet hands stop it sticking. Make each about the size of a golf ball, then flatten to 1.5 cm.",
+     "look_for": "Firm patties that hold their shape on the plate.",
+     "note": "Contains wheat (gluten)."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Whisk with {{ing:tahini}} and 2 tablespoons of water. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "It thickens at first, then loosens to a pourable sauce. Too thick: a splash more water.",
+     "note": "Tahini is made from sesame."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium heat, warm half of {{ing:olive-oil}} in the pan for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and a crumb of the mix sizzles when dropped in."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Fry 6 patties for 3 minutes, until crisp underneath.",
+     "duration_min": 3,
+     "how": "Lay them in gently and leave them alone so a crust forms.",
+     "look_for": "Deep golden underneath and lifting cleanly. Sticking: give it another minute."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Turn them. Fry for 3 minutes more, then keep warm in the oven.",
+     "duration_min": 3,
+     "how": "Turn with the fish slice, steadying each one with a fork.",
+     "look_for": "Crisp on both sides and hot through. One falling apart: press it back together with the slice."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add the rest of the oil. Fry the other 6 patties for 3 minutes a side.",
+     "duration_min": 6,
+     "look_for": "Golden and crisp, like the first batch."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Drizzle the tahini sauce over the patties. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -7469,11 +8058,22 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 13,
+   "equipment": [
+    "a wide, shallow dish and a fork",
+    "a colander",
+    "a large non-stick frying pan",
+    "a fish slice",
+    "a baking tray"
+   ],
    "ingredients": [
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "milk-whole",
@@ -7498,7 +8098,8 @@
     {
      "ref": "raspberries",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "maple-syrup",
@@ -7508,17 +8109,53 @@
    ],
    "steps": [
     {
-     "instruction": "Whisk {{ing:egg-medium}}, {{ing:milk-whole}} and {{ing:cinnamon-ground}} in a wide dish."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 100C. Put the baking tray in. About 1 minute.",
+     "about_min": 1,
+     "how": "This keeps the first slices warm while you cook the rest."
     },
     {
-     "instruction": "Soak {{ing:bread-slice-medium}} 20 seconds a side."
+     "step_group": "Get ready",
+     "instruction": "Whisk {{ing:egg-medium}}, {{ing:milk-whole}} and {{ing:cinnamon-ground}} in the wide dish for 1 minute.",
+     "about_min": 1,
+     "look_for": "One even colour with no streaks of egg white.",
+     "note": "Contains egg and milk."
     },
     {
-     "instruction": "Fry in {{ing:butter-unsalted}} in a frying pan 2 minutes a side, until golden.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:raspberries}}. Put {{ing:bread-slice-medium}} and {{ing:maple-syrup}} by the hob. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains wheat (gluten)."
     },
     {
-     "instruction": "Top with {{ing:raspberries}} and {{ing:maple-syrup}}."
+     "step_group": "Cook",
+     "instruction": "On a medium heat, melt half of {{ing:butter-unsalted}} in the pan for 1 minute, until foaming.",
+     "duration_min": 1,
+     "look_for": "Foaming with no brown. Browning: lift the pan off for a moment.",
+     "note": "Butter is made from milk."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Soak 2 slices of bread in the egg for 20 seconds a side.",
+     "about_min": 1,
+     "how": "Lift each slice and let the drips fall back into the dish.",
+     "look_for": "Soaked through but still holding together. Falling apart: the bread was too thin or soaked too long."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Fry the 2 slices for 2 minutes a side, until golden.",
+     "duration_min": 4,
+     "look_for": "Golden brown and puffed, with no wet egg at the edge. Browning fast: lower the heat."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Keep warm in the oven. Repeat with the rest of the butter and bread, about 6 minutes.",
+     "about_min": 6
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top with the raspberries and drizzle with the maple syrup. About 1 minute.",
+     "about_min": 1
     }
    ]
   }

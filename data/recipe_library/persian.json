@@ -159,17 +159,32 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 48,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a measuring jug",
+    "a wide, lidded pan (about 28 cm, deep)",
+    "a small frying pan",
+    "a wooden spoon",
+    "a plate",
+    "a meat thermometer, if you have one"
+   ],
    "method_note": "Butter in the rice is traditional and worth it. Olive oil works too.",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm pieces"
     },
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and thinly sliced"
     },
     {
      "ref": "turmeric-ground",
@@ -184,22 +199,26 @@
     {
      "ref": "dates-pitted",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "roughly chopped"
     },
     {
      "ref": "almonds",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "stock-chicken",
      "quantity": 600,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "hot"
     },
     {
      "ref": "butter-block",
@@ -214,39 +233,95 @@
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:onion-medium}} thinly."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Thin, even half-moons so they brown at the same rate."
     },
     {
-     "instruction": "Heat {{ing:olive-oil}} in a wide lidded pan. Fry the onion 12 minutes, until deep golden.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into bite-sized pieces, about 3 cm. About 5 minutes.",
+     "about_min": 5,
+     "note": "Wash your hands and the board after handling raw chicken."
     },
     {
-     "instruction": "Lift out half the onion for the top."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in the sieve for 1 minute, until the water runs clearer.",
+     "about_min": 1,
+     "how": "Swirl it with your fingers under the cold tap.",
+     "look_for": "Water running through almost clear rather than milky."
     },
     {
-     "instruction": "Add {{ing:chicken-thigh-boneless}}, {{ing:turmeric-ground}} and {{ing:cinnamon-ground}}. Fry 6 minutes.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:dates-pitted}} and {{ing:almonds}}. Chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3,
+     "note": "Contains nuts (almonds)."
     },
     {
-     "instruction": "Rinse {{ing:rice-basmati-dry}}. Stir it in with {{ing:stock-chicken}}."
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-chicken}} hot. Mix {{ing:turmeric-ground}} and {{ing:cinnamon-ground}} in a cup. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cover. Cook on a low heat 20 minutes, until the rice is tender.",
+     "step_group": "The onions",
+     "instruction": "On a medium heat, fry the onion in {{ing:olive-oil}} for 12 minutes, until deep golden.",
+     "duration_min": 12,
+     "how": "Use the wide pan. Stir every couple of minutes, more often towards the end as they colour.",
+     "look_for": "Soft, sweet-smelling and deep golden brown. Black edges: turn the heat down."
+    },
+    {
+     "step_group": "The onions",
+     "instruction": "Lift half the onion onto the plate for the top. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The chicken",
+     "instruction": "Turn the heat to medium-high. Fry the chicken and spices for 6 minutes.",
+     "duration_min": 6,
+     "how": "Spread the chicken out and turn it every couple of minutes.",
+     "look_for": "Chicken sealed and golden-yellow all over; the spices smell warm. Spices catching: add a splash of the stock.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Stir in the rice for 1 minute. Pour in the stock with a pinch of salt.",
+     "about_min": 2,
+     "look_for": "Every grain coated and shiny, then the stock coming up to a boil."
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Cover. Cook on a low heat for 20 minutes, until the rice is tender.",
+     "duration_min": 20,
+     "look_for": "Small holes on the surface, no liquid left and the rice tender. Liquid still there: 3 minutes more, lid on.",
      "note": "Do not lift the lid while it cooks.",
-     "duration_min": 20
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Chop {{ing:dates-pitted}} and {{ing:almonds}}. Fry in {{ing:butter-block}} 2 minutes.",
+     "step_group": "The rice",
+     "instruction": "Off the heat, leave covered for 5 minutes. Check the chicken is cooked.",
+     "duration_min": 5,
+     "look_for": "Rice fluffy when forked. The thickest piece of chicken reads 75C, or is white all the way through with no pink.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "The topping",
+     "instruction": "On a medium heat, fry the dates and almonds in {{ing:butter-block}} for 2 minutes.",
      "duration_min": 2,
+     "how": "Use the small frying pan while the rice cooks. Stir all the time.",
+     "look_for": "Almonds lightly golden, butter foaming. Browning fast: take the pan off the heat.",
+     "note": "Butter is made from milk. Olive oil works too.",
      "while_waiting": true
     },
     {
-     "instruction": "Scatter dates, almonds, the saved onion and {{ing:fresh-parsley}} over the rice."
+     "step_group": "To serve",
+     "instruction": "Fork up the rice. Scatter with the dates, almonds, saved onion and parsley. About 2 minutes.",
+     "about_min": 2
     }
    ],
    "swaps": [
