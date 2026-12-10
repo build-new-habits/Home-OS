@@ -51,7 +51,7 @@ const COST = { budget: 1, everyday: 2, special: 3 };
 const TRICKY_TECH = new Set(['roux', 'blind-bake', 'whisk-egg-whites', 'knead', 'poach-egg', 'make-gravy', 'make-omelette']);
 const HOT_TECH = new Set(['pan-fry-fish', 'pan-fry-chicken', 'cook-steak', 'stir-fry', 'brown-meat', 'brown-mince',
   'drain-safely', 'grill-safely', 'fry-egg', 'oven-chips', 'roast-potatoes', 'rest-meat', 'check-chicken', 'check-fish']);
-const TRICKY_WORDS = /\b(deep[- ]fr|caramel|sugar thermometer|temper(ed|ing)? (the )?chocolate|soft-ball|laminat|souffl|choux|hot sugar)/i;
+const TRICKY_WORDS = /\b(deep[- ]fr|(make|making|cook) (a |the )?caramel|sugar thermometer|temper(ed|ing)? (the )?chocolate|soft-ball|laminat|souffl|choux|hot sugar)/i;
 const HOT_WORDS = /\b(hot oil|sear|sizzl|spits?|shallow[- ]fr|flambé|blowtorch)/i;
 
 export function knivesOf(r) {
@@ -68,13 +68,13 @@ export function knivesOf(r) {
 const NAME = (r) => `${r.name || ''}`.toLowerCase();
 const BAKE = [
   ['protein-bars', (r, n) => /\bprotein\b.*\b(bar|bite|ball|square|flapjack)s?\b|\b(bar|bite|ball)s?\b.*\bprotein\b/.test(NAME(r)) || (/\b(oat|seed|nut|date)\b.*\b(bars?|squares?)\b/.test(NAME(r)) && n.protein_share >= 0.15)],
-  ['cakes', (r, n, file) => (/\btraybake\b/.test(NAME(r)) ? (r.course === 'pudding' || file === 'bakes.json' || file === 'birthday.json') : true) && /\b(cake|cakes|loaf|bundt|traybake|brownies?|blondies?|muffins?|cupcakes?|sponge|drizzle|banana bread|gingerbread|torte|roulade|madeleines?|friands?|teabread|bakewell|victoria)\b/.test(NAME(r)) && !/\b(fish ?cakes?|crab|salmon|tuna|cod|haddock|prawn|potato|rice cakes?|pan ?cakes?|oatcakes?|spring onion|bubble|thai|lentil|bean)\b/.test(NAME(r))],
+  ['cakes', (r, n, file) => (/\btraybake\b/.test(NAME(r)) ? (r.course === 'pudding' || file === 'bakes.json' || file === 'birthday.json') : true) && /\b(cake|cakes|loaf|bundt|traybake|brownies?|blondies?|muffins?|cupcakes?|sponge|drizzle|banana bread|gingerbread|torte|roulade|madeleines?|friands?|teabread|bakewell|victoria)\b/.test(NAME(r)) && !/\b(fish ?cakes?|crab|salmon|tuna|cod|haddock|prawn|potato|rice cakes?|pan ?cakes?|oatcakes?|spring onion|bubble|thai|lentil|bean|egg|feta|cheese|spinach|bacon|savoury|flapjacks?|truffles?)\b/.test(NAME(r))],
   ['flapjacks', (r) => /\bflapjacks?\b/.test(NAME(r))],
   ['festive-nibbles', (r, n, file) => (file === 'christmas.json' || file === 'halloween.json') && (/\b(bites?|nibbles?|canap|blinis?|pigs in blankets|mince pies?|mince pie stars|crostini|vol[- ]au[- ]vents?|devils on horseback|sausage rolls?|cheese straws?|chocolate truffles?|biscuits?|cookies?)\b/.test(NAME(r))) && !/\btruffle oil\b/.test(NAME(r)) && n.kcal < 300],
   // Chocolate truffles, not the fungus: truffle oil and truffle butter stay out.
-  ['truffles', (r) => (/\btruffles?\b/.test(NAME(r)) && (r.course === 'pudding' || /\b(chocolate|ganache|brandy|rum|pudding|caramel|coconut|orange)\b/.test(NAME(r))) && !/\b(risotto|pasta|cacio|carpaccio|chicken|butter|oil|tartlets?|mushroom)\b/.test(NAME(r)))
+  ['truffles', (r) => (/\btruffles?\b/.test(NAME(r)) && (r.course === 'pudding' || /\b(chocolate|ganache|brandy|rum|pudding|caramel|coconut|orange)\b/.test(NAME(r))) && !/\b(risotto|pasta|cacio|carpaccio|chicken|truffle butter|truffle oil|tartlets?|mushroom)\b/.test(NAME(r)))
     || /\b(energy balls?|bliss balls?|protein balls?|rocky road|chocolate bark)\b/.test(NAME(r)) || (/\bfudge\b/.test(NAME(r)) && !/\bcake\b/.test(NAME(r)))],
-  ['savoury-nibbles', (r, n) => /\b(cheese straws?|sausage rolls?|oatcakes?|crackers?|nibbles?|spiced nuts?|nut mix|roasted chickpeas|crisps|bhajis?|pakoras?|arancini|samosas?|bites?|scones?|breadsticks?|grissini|popcorn|marinated olives)\b/.test(NAME(r)) && !/\b(chocolate|sweet|caramel|jam|fruit scones?)\b/.test(NAME(r)) && n.kcal < 400],
+  ['savoury-nibbles', (r, n) => /\b(cheese straws?|sausage rolls?|oatcakes?|crackers?|nibbles?|spiced nuts?|nut mix|roasted chickpeas|crisps|bhajis?|pakoras?|arancini|samosas?|bites?|scones?|breadsticks?|grissini|popcorn|marinated olives)\b/.test(NAME(r)) && !/\b(chocolate|sweet|caramel|jam|fruit scones?|cherry|apricot|honey|date|protein|coconut|lemon)\b/.test(NAME(r)) && n.kcal < 400],
   ['lunch-boxes', (r, n, file) => file === 'grab_and_go.json' || (/\b(wraps?|pinwheels?|sandwich(es)?|pittas?|bagels?|rolls?|pasta (salad|pot)|frittata|muffins?|onigiri|rice balls?|sushi|crackers? box|bento|box|jar|pots?)\b/.test(NAME(r)) && (r.default_slot === 'lunch' || r.default_slot === 'snack' || file === 'nocook.json' || file === 'lunch.json'))],
   ['grazing-boards', (r) => /\b(board|platter|grazing|mezze|antipasti|ploughman)\b/.test(NAME(r))]
 ];
