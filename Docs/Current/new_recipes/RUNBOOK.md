@@ -1,5 +1,7 @@
 # Home-OS: New Recipes — Runbook
-10 Dec 2026 v1
+10 Dec 2026 v2
+
+v2: the method rules, allergen and safety notes written out in full (Graeme: "the correct recipe rewrite rules"), and the photo list.
 
 How one batch of NEW library recipes is written: Healthy meals, Bake &
 make, lunch boxes, sport and under-300 kcal. Written for the scheduled runs,
@@ -59,6 +61,51 @@ Every recipe:
   real one. A new food may be added only through `scripts/world_pantry.py`
   with a cited source (see its header), never by hand.
 - `swaps` where useful: vegetarian or vegan versions, nut-free for school.
+
+The method rules (the same as the 3-hourly rewrite, `Docs/Current/recipe_detail/RUNBOOK.md`; the gates check most of them):
+- First stage is always **"Get ready"**: oven on, kit out, everything
+  weighed, cut, drained and laid out before any heat ("Get ready (the night
+  before)" for overnight oats and the like). The Get ready `about_min`
+  values add up to no more than `prep_minutes` + 5.
+- **Every step has a time**: `duration_min` (a timer: cooking, resting,
+  chilling, setting) or `about_min` (rough hands-on minutes). Never both.
+  Every timed step **says its time in the instruction** and **has
+  `look_for`**: what it looks, sounds or smells like when right, and the
+  sign it has gone too far.
+- **Every heated step names the heat**: low, medium-low, medium,
+  medium-high, high, or the oven temperature as "200C" (the app adds fan
+  and gas).
+- `instruction` ≤ 20 words, one action, and it must work alone (Simple
+  mode shows only that). `how` and `look_for` ≤ 40 words.
+- Use each `{{ing:ref}}` token **once**, where the ingredient is first
+  handled; afterwards say "the onion". Every ingredient that is cut,
+  crushed, drained, softened, zested or juiced has a `prep` note.
+- Link a `technique` from `data/techniques.json` where a skill is used
+  (sweat-onions, rub-in, cream-butter-sugar, fold, whip-cream, simmer,
+  boil-veg, drain-safely, cook-rice, cook-pasta, scramble-eggs, check-chicken…).
+  Never invent a slug.
+- Spoon measures go in as millilitres (1 tsp = 5 ml, 1 tbsp = 15 ml): the
+  nutrition cannot be worked out for some foods in tsp or tbsp.
+- No "simply", "just", "obviously", "quickly", "easy", "easily", "merely".
+  No "meanwhile": a parallel job is its own step with `while_waiting`.
+- **Original wording only.** Never copy phrasing from a book, website or scan.
+- **Allergen and safety notes, in the step `note` where the food is first
+  handled**, as the rewrite writes them: "Contains peanuts.", "Contains
+  tree nuts (almonds).", "Contains milk (butter).", "Contains egg.",
+  "Contains wheat (gluten).", "Contains fish.", "Hummus contains sesame
+  (tahini).", "Contains soya.", mustard, celery, sulphites in dried fruit,
+  shellfish. Also: oats are not certified gluten free unless the pack says
+  so; dark chocolate can contain milk; parmesan and some feta use animal
+  rennet; honey is not for babies under one; raw or runny egg, cold-smoked
+  fish, brie and cured meat in pregnancy; cooked chicken, prawns and rice
+  kept cold in a lunch box; caffeine; alcohol units.
+- **Food safety**: chicken and turkey to 75C, pork and sausages to 70C,
+  fish opaque and flaking; reheated food piping hot; a food-flask lunch
+  filled boiling hot.
+
+Photos: `scripts/new_recipes.py add` rebuilds the photo prompt list
+(`Docs/Current/PHOTO_PROMPTS.md` and the grids), so every new recipe is on
+it straight away. Check that your new names appear there.
 
 What each collection needs (the tags script decides membership, so check):
 - **Healthy breakfast / lunch / dinner / snack**: under 450 / 550 / 650 /
