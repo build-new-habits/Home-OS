@@ -1,4 +1,5 @@
-/* css/components.css — 05 Dec 2026 v137 */
+/* css/components.css — 10 Dec 2026 v138 */
+/* v138: card marks (£, knives, prep and cook, kcal) on library rows. */
 /* v137: ideas lists (Lunch ideas) on the plate and in Add to a list. */
 /* v136: smarter dish picker; + My menu. */
 /* v135: your own menus (myMenu.js). */
@@ -2775,6 +2776,37 @@ body.sheet-open {
 .library-row .btn {
   align-self: flex-start;
   margin-top: var(--space-2);
+}
+
+/* ---- Card marks, 10 Dec 2026 ------------------------------------------ */
+/* £, knives and their word, prep and cook, kcal: one line that wraps.
+   Each mark has a word, so nothing depends on the symbol alone. */
+.recipe-marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.recipe-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.recipe-mark-cost,
+.recipe-mark-kcal {
+  font-weight: 700;
+}
+
+.recipe-knives {
+  display: inline-flex;
+}
+
+.recipe-mark-knives {
+  white-space: nowrap;
 }
 
 /* ---- Favourites in the library, 10 Sep 2026 -------------------------- */

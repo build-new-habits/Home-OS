@@ -1,4 +1,8 @@
-// js/views/recipe.js — 5 Dec 2026 v26
+// js/views/recipe.js — 10 Dec 2026 v27
+// v27 (Graeme, 10 Dec 2026): cost reads £ / ££ / £££ with its words, and a
+// library recipe says how hard it is (Kids can help, Steady, Tricky). On
+// Free, a library recipe outside this month's ten shows its ingredients but
+// not its method: "Upgrade to Hearth for method (opens website)".
 // v26: Add to a list moved to components/addToListSheet.js, which opens with
 // "Ideas for" Breakfast, Lunch, Dinner, Snacks.
 // v25: + My menu on a library starter, main or pudding: the course goes into a
@@ -68,7 +72,9 @@ import { toSpoons } from '../lib/units.js';
 import { courseOf, courseLabel } from '../data/courses.js';
 import { everydayName, countedName } from '../lib/foodNames.js';
 import { loadAllRecipes, existingLibraryRefs, addLibraryRecipe, addMissingToList, useRewrittenMethod } from '../data/recipeLibrary.js';
-import { loadHearth, libraryOpen } from '../data/hearth.js';
+import { loadHearth, libraryOpen, FREE_LIMITS } from '../data/hearth.js';
+import { loadTags, KNIFE_WORDS } from '../data/recipeTags.js';
+import { methodUpgradeButton } from '../data/upgradeLink.js';
 import { showHearthCard } from '../components/hearthCard.js';
 import { listStock } from '../data/pantry.js';
 import { haveNames, coverage } from '../data/recipeCoverage.js';
@@ -112,7 +118,7 @@ import { openAddToList } from '../components/addToListSheet.js';
 const SLOT_WORDS = {
   breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack', drink: 'Drink'
 };
-const COST_WORDS = { budget: 'Budget', everyday: 'Everyday', special: 'A treat' };
+const COST_WORDS = { budget: '£ Budget', everyday: '££ Moderate cost', special: '£££ More expensive' };
 const FRACTIONS = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
 const MAX_SERVES = 12;
 
@@ -386,6 +392,7 @@ export function render(mountEl) {
     let original = null; // a library recipe before any diet switch
     let rewrittenSource = null; // 1 Dec 2026: a saved copy whose library recipe has been rewritten
     let libraryLocked = false; // Phase 36a: a library recipe outside Free's ten this month
+    let libraryTag = null;     // 10 Dec 2026: cost, knives, kcal (data/recipe_tags.json)
     let nameIndex = null;
     if (localId) {
       kept = getLocal(localId);
@@ -432,10 +439,12 @@ export function render(mountEl) {
         }
       }
     } else {
-      const [library, refs] = await Promise.all([
+      const [library, refs, tags] = await Promise.all([
         loadAllRecipes(),
-        referenceBySlug().catch(() => new Map())
+        referenceBySlug().catch(() => new Map()),
+        loadTags()
       ]);
+      libraryTag = tags.get(slug) || null;
       if (destroyed) return;
       body.replaceChildren();
       if (!library.ok) {
@@ -529,6 +538,7 @@ export function render(mountEl) {
       SLOT_WORDS[recipe.default_slot],
       recipe.cuisine,
       COST_WORDS[recipe.budget_tier],
+      libraryTag ? KNIFE_WORDS[libraryTag.knives] : null,
       ...(recipe.dietary_tags || []).map((t) => t.replace(/_/g, ' '))
     ].filter(Boolean)) {
       // A breakfast recipe filed under the cuisine "Breakfast" would say so twice.
@@ -1272,6 +1282,15 @@ export function render(mountEl) {
     };
     paintMethod();
     if (recipe.method_note) method.appendChild(el('p', { class: 'field-hint', text: recipe.method_note }));
+    // 10 Dec 2026: on Free, a library recipe outside this month's ten keeps
+    // its ingredients and loses its method, with one clear way to get it.
+    if (libraryLocked) {
+      method.replaceChildren(
+        el('h2', { id: 'recipe-method-h', text: 'Method' }),
+        el('p', { text: `The method comes with Hearth. On Free, ${FREE_LIMITS.libraryPerMonth} library recipes come with their method each month, and a new ${FREE_LIMITS.libraryPerMonth} arrive next month.` }),
+        methodUpgradeButton({ recipeName: recipe.name })
+      );
+    }
     body.appendChild(method);
   })().catch((error) => {
     if (destroyed) return;

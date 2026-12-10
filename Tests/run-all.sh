@@ -78,6 +78,7 @@ run "Import — shared pages, captions and links"     import.mjs
 run "AI import — Hearth photo and text reading"     aiImport.mjs
 run "Shop sections — where it goes, aisle order"   shopSections.mjs
 run "Hearth — Free limits and the paid tier"        hearth.mjs
+run "Recipe tags — card marks and collections"   recipeTags.mjs
 run "Favourites — regulars, lists, weekly build"   favourites.mjs
 run "Week Shaper — rules, events, no AI"          weekShaper.mjs
 run "Pantry — every food has macros, the rule"   pantry.mjs
