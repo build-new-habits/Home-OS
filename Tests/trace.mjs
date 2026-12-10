@@ -1483,8 +1483,10 @@ console.log('\nRecipes page quick filters');
   await settle(50);
   const quick = m.querySelectorAll('.library-row').length;
   check('30 minutes or less narrows the list', quick > 0 && quick < all, `${quick} of ${all}`);
-  check('rows give a time, not a step count', !/\d+ steps/.test(m.querySelector('.library-row-meta')?.textContent || '') && /\d+ min/.test(m.querySelector('.library-row-meta')?.textContent || ''),
-    m.querySelector('.library-row-meta')?.textContent);
+  // 10 Dec 2026: the time moved from the meta line to the card marks
+  // ("Prep 5 min · Cook 10 min"), so the whole row is read.
+  const rowText = m.querySelector('.library-row')?.textContent || '';
+  check('rows give a time, not a step count', !/\d+ steps/.test(rowText) && /\d+ min/.test(rowText), rowText);
   if (typeof clean === 'function') clean();
   m.remove();
 }

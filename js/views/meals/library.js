@@ -1,4 +1,9 @@
-// js/views/meals/library.js — 4 Dec 2026 v11
+// js/views/meals/library.js — 10 Dec 2026 v12
+// v12 (Graeme, 10 Dec 2026): Healthy meals and Bake & make collections, a
+// calories cap, High protein, High fibre and Kids can help; every row shows
+// Library, £, knives, prep and cook and kcal (data/recipeTags.js). Free
+// searches the whole library: this month's ten come with their method and
+// can be saved (5 at most); the rest offer "Upgrade to Hearth for method".
 // v11: Basics chip: every vegetable, potato, grain and simple main, in full.
 // v10: Sauces, sides and parts: parts of dishes on their own (parts.json).
 // v9: How it's cooked: roast, oven-baked, traybake, one pot, on the hob,
@@ -49,6 +54,8 @@ import {
 import { listRecipeNotes } from '../../data/recipeNotes.js';
 import { loadHearth, isHearth, libraryThisMonth, FREE_LIMITS } from '../../data/hearth.js';
 import { showHearthCard } from '../../components/hearthCard.js';
+import { loadTags, COLLECTIONS, KCAL_CAPS, inCollection, hasFlag, collectionsForTerm, cardMarks } from '../../data/recipeTags.js';
+import { methodUpgradeButton } from '../../data/upgradeLink.js';
 
 /**
  * @param {{
@@ -68,9 +75,12 @@ export function createLibraryPanel({ signal, isDestroyed, onAdded, ownPage = fal
   // heart at all.
   let libraryNotes = new Map();
   let libraryLoaded = false;
+  let libraryTags = new Map();
+  let libraryOpenSet = null; // Free: this month's ten, with their method
   const libraryFilters = {
     quick: false, parts: 'search', term: '', cuisine: '', budget_tier: '', default_slot: '', course: COURSES.some((c) => c.value === course) ? course : '', dietary: [], method: '',
-    favouritesOnly: false
+    favouritesOnly: false,
+    collection: '', kcalCap: '', highProtein: false, highFibre: false, kids: false
   };
   const libraryList = el('ul', { class: 'library-list' });
 
@@ -116,11 +126,12 @@ export function createLibraryPanel({ signal, isDestroyed, onAdded, ownPage = fal
 async function loadLibrary() {
   libraryBody.replaceChildren(el('p', { class: 'field-hint', text: 'Loading recipes…' }));
 
-  const [recipes, owned, notes, images] = await Promise.all([
-    loadAllRecipes(), existingLibraryRefs(), listRecipeNotes(), loadImages().catch(() => new Map())
+  const [recipes, owned, notes, images, tags] = await Promise.all([
+    loadAllRecipes(), existingLibraryRefs(), listRecipeNotes(), loadImages().catch(() => new Map()), loadTags()
   ]);
   if (destroyed()) return;
   libraryImages = images;
+  libraryTags = tags;
 
   if (!recipes.ok) {
     libraryBody.replaceChildren(el('p', {
@@ -132,15 +143,13 @@ async function loadLibrary() {
   }
 
   libraryRecipes = recipes.data;
-  // Phase 36a: Free sees this month's ten. Recipes already copied into your
-  // meals are yours and are not affected.
+  // 10 Dec 2026: Free searches and reads every card. This month's ten come
+  // with their method; the rest say so and offer Hearth. Recipes already
+  // copied into your meals are yours and are not affected.
   await loadHearth();
   if (destroyed()) return;
   const fullCount = libraryRecipes.length;
-  if (!isHearth()) {
-    const open = new Set(libraryThisMonth(libraryRecipes.map((r) => r.slug)));
-    libraryRecipes = libraryRecipes.filter((r) => open.has(r.slug));
-  }
+  libraryOpenSet = isHearth() ? null : new Set(libraryThisMonth(libraryRecipes.map((r) => r.slug)));
   libraryOwned = owned.ok ? owned.data : new Map();
   // A failed notes read narrows the panel rather than emptying it: no
   // hearts, no favourites chip, every recipe still browsable.
@@ -158,8 +167,8 @@ function renderLibrary() {
   libraryBody.replaceChildren();
   if (!isHearth() && libraryFullCount) {
     const note = el('p', { class: 'field-hint library-hearth-note' });
-    note.append(`This month’s ${FREE_LIMITS.libraryPerMonth} recipes. A new ${FREE_LIMITS.libraryPerMonth} arrive next month. `);
-    const more = el('button', { type: 'button', class: 'btn btn-small', text: `Hearth opens all ${libraryFullCount}` });
+    note.append(`Search all ${libraryFullCount} recipes. This month’s ${FREE_LIMITS.libraryPerMonth} come with their method, and a new ${FREE_LIMITS.libraryPerMonth} arrive next month. `);
+    const more = el('button', { type: 'button', class: 'btn btn-small', text: 'What Hearth opens' });
     more.addEventListener('click', () => showHearthCard('library'), { signal });
     note.appendChild(more);
     libraryBody.appendChild(note);
@@ -176,11 +185,17 @@ function renderLibrary() {
     renderLibraryList();
   }, { signal });
   filterRow.appendChild(searchWrap);
+  // 10 Dec 2026: Healthy meals and Bake & make, beside the search, because
+  // they are where many searches start. Each says how many it has.
+  filterRow.appendChild(buildLibrarySelect('Collection', 'collection', COLLECTIONS.map((c) => {
+    const n = libraryRecipes.filter((r) => inCollection(libraryTags.get(r.slug), c.value)).length;
+    return { value: c.value, label: `${c.group}: ${c.label} (${n})` };
+  })));
 
   // 3 Oct 2026: on a phone, five dropdowns pushed the first recipe below
   // the fold. Search stays out; the rest fold away under "More filters",
   // which says how many are on and opens itself when any are.
-  const activeCount = ['cuisine', 'budget_tier', 'default_slot', 'course', 'method'].filter((k) => libraryFilters[k]).length
+  const activeCount = ['cuisine', 'budget_tier', 'default_slot', 'course', 'method', 'kcalCap'].filter((k) => libraryFilters[k]).length
     + ((libraryFilters.dietary || []).length ? 1 : 0);
   const more = el('details', { class: 'library-more' });
   // 1 Dec 2026: folds start folded; the summary says how many filters are on.
@@ -191,10 +206,13 @@ function renderLibrary() {
   moreRow.appendChild(buildLibrarySelect('Cuisine', 'cuisine',
     cuisines.map((c) => ({ value: c, label: c }))));
   moreRow.appendChild(buildLibrarySelect('Budget', 'budget_tier', [
-    { value: 'budget', label: 'Budget' },
-    { value: 'everyday', label: 'Everyday' },
-    { value: 'special', label: 'Something special' }
+    { value: 'budget', label: '£ Budget' },
+    { value: 'everyday', label: '££ Moderate cost' },
+    { value: 'special', label: '£££ More expensive' }
   ]));
+  // 10 Dec 2026: a ceiling per serving, worked out from the ingredients.
+  moreRow.appendChild(buildLibrarySelect('Calories a serving', 'kcalCap',
+    KCAL_CAPS.map((n) => ({ value: String(n), label: `Under ${n} kcal` }))));
   moreRow.appendChild(buildLibrarySelect('Meal time', 'default_slot', [
     { value: 'breakfast', label: 'Breakfast' },
     { value: 'lunch', label: 'Lunch' },
@@ -259,6 +277,10 @@ function renderLibrary() {
     ['Vegan', () => (libraryFilters.dietary || [])[0] === 'vegan', (on) => { libraryFilters.dietary = on ? [] : ['vegan']; }],
     ['30 minutes or less', () => libraryFilters.quick === true, (on) => { libraryFilters.quick = !on; }],
     ['Puddings', () => libraryFilters.course === 'pudding', (on) => { libraryFilters.course = on ? '' : 'pudding'; }],
+    // 10 Dec 2026: the UK claim rules, read from the ingredients.
+    ['High protein', () => libraryFilters.highProtein === true, (on) => { libraryFilters.highProtein = !on; }],
+    ['High fibre', () => libraryFilters.highFibre === true, (on) => { libraryFilters.highFibre = !on; }],
+    ['Kids can help', () => libraryFilters.kids === true, (on) => { libraryFilters.kids = !on; }],
     // v11 (Graeme, 4 Dec 2026): the Basics, step by step for a first-time cook.
     ['Basics: veg, rice, potatoes', () => libraryFilters.cuisine === 'Basics', (on) => { libraryFilters.cuisine = on ? '' : 'Basics'; }],
     // v10 (Graeme, 4 Dec 2026): a dish's salsa verde, mash or pastry on its own.
@@ -340,7 +362,20 @@ function renderLibraryList() {
   // filterRecipes knows nothing about favourites — they live in a table, not
   // in the recipe files — so the flag is applied here rather than smuggled
   // into a function that filters static data.
-  let matches = filterRecipes(libraryRecipes, libraryFilters);
+  // A search finds names and ingredients (filterRecipes), and also whole
+  // collections by name: "flapjack" or "healthy lunch" or "after sport".
+  const termCollections = collectionsForTerm(libraryFilters.term);
+  const byTerm = new Set(filterRecipes(libraryRecipes, libraryFilters).map((r) => r.slug));
+  let matches = termCollections.length
+    ? filterRecipes(libraryRecipes, { ...libraryFilters, term: '' }).filter((r) => byTerm.has(r.slug)
+      || termCollections.some((c) => inCollection(libraryTags.get(r.slug), c)))
+    : filterRecipes(libraryRecipes, libraryFilters);
+  const tagOf = (r) => libraryTags.get(r.slug);
+  if (libraryFilters.collection) matches = matches.filter((r) => inCollection(tagOf(r), libraryFilters.collection));
+  if (libraryFilters.kcalCap) matches = matches.filter((r) => tagOf(r) && tagOf(r).kcal > 0 && tagOf(r).kcal < Number(libraryFilters.kcalCap));
+  if (libraryFilters.highProtein) matches = matches.filter((r) => hasFlag(tagOf(r), 'high-protein'));
+  if (libraryFilters.highFibre) matches = matches.filter((r) => hasFlag(tagOf(r), 'high-fibre'));
+  if (libraryFilters.kids) matches = matches.filter((r) => tagOf(r) && tagOf(r).knives === 1);
   if (libraryFilters.favouritesOnly) matches = matches.filter((r) => isFavourite(r.slug));
   if (libraryFilters.quick) {
     matches = matches.filter((r) => {
@@ -387,10 +422,14 @@ function renderLibraryList() {
 
     // Time rather than a step count: "35 min" answers "can I make this
     // tonight". Tags shortened: vegan already says vegetarian and dairy free.
-    const t = estimateRecipeTime(recipe);
-    const meta = [recipe.cuisine, t.total ? `${t.total} min${t.needsWaiting ? ' + chilling' : ''}` : null];
+    // 10 Dec 2026: where it came from first ("Library"), then the marks:
+    // £, knives, prep and cook, kcal. Recipes without tags keep the old time.
+    const tag = libraryTags.get(recipe.slug);
+    const t = tag ? null : estimateRecipeTime(recipe);
+    const meta = ['Library', recipe.cuisine, t && t.total ? `${t.total} min${t.needsWaiting ? ' + chilling' : ''}` : null];
     meta.push(...shortTags(recipe.dietary_tags || []));
     item.appendChild(el('span', { class: 'library-row-meta', text: meta.filter(Boolean).join(' · ') }));
+    if (tag) item.appendChild(cardMarks(tag));
 
     // The heart, out here where the list is. The word goes with it: a glyph
     // alone is a state you have to infer, and the meta line is read aloud.
@@ -406,12 +445,21 @@ function renderLibraryList() {
 
     // Already-added recipes are MARKED, not hidden. Seeing that you own
     // it is information; making it vanish just looks like a bug.
+    const locked = libraryOpenSet && !libraryOpenSet.has(recipe.slug) && !String(recipe.slug).startsWith('basic-');
     if (libraryOwned.has(recipe.slug)) {
-      item.appendChild(el('span', { class: 'library-row-owned', text: 'Already in your meals' }));
+      item.appendChild(el('span', { class: 'library-row-owned', text: 'Saved in your meals' }));
+    } else if (locked) {
+      // 10 Dec 2026: Free reads the card; the method is Hearth's.
+      item.appendChild(methodUpgradeButton({ recipeName: recipe.name }));
     } else {
       const add = el('button', { type: 'button', class: 'btn btn-small', text: 'Add to my meals' });
       add.setAttribute('aria-label', `Add ${recipe.name} to my meals`);
       add.addEventListener('click', async () => {
+        // 10 Dec 2026: Free saves up to 5 library recipes.
+        if (libraryOpenSet && libraryOwned.size >= FREE_LIMITS.librarySaves) {
+          showHearthCard('librarySaves', { limit: FREE_LIMITS.librarySaves });
+          return;
+        }
         add.disabled = true;
         add.textContent = 'Adding…';
         const result = await addLibraryRecipe(recipe);

@@ -1,4 +1,5 @@
-// js/views/hearth.js — 29 Nov 2026 v3
+// js/views/hearth.js — 10 Dec 2026 v4
+// v4: Community library row: Free searches every recipe, gets the method for ten a month and saves 5.
 // v3: Upkeep row: free adds your own jobs and one-offs; Hearth fits the week to your time.
 // v2: the price decided on 27 Nov (£3.99 a month or £34.99 a year), and
 // Upkeep's row in the table.
@@ -25,7 +26,7 @@ export const ROWS = [
   ['Pantry', `A simple list, up to ${FREE_LIMITS.pantryItems} things`, 'Everything, with use-by dates, filled from your shopping'],
   ['Your recipes', `Up to ${FREE_LIMITS.recipes}`, 'As many as you like'],
   ['Import', `${FREE_LIMITS.importsPerMonth} a month, from a link or a caption`, 'As many as you like, plus Instagram, TikTok and cookbook photos'],
-  ['Community library', `${FREE_LIMITS.libraryPerMonth} recipes each month`, 'The whole library'],
+  ['Community library', `Search every recipe; the method for ${FREE_LIMITS.libraryPerMonth} each month; save ${FREE_LIMITS.librarySaves}`, 'Every method; save as many as you like'],
   ['Upkeep', 'Today’s jobs, fitted to your energy and time; Do it with me; add your own jobs and one-offs', 'Seasonal jobs spread over Saturdays, planning weeks ahead for Christmas, Easter or guests, a week fitted to your time each day, an even week with lighter days, jobs shared out, cleaning jobs that follow your cooking, supplies to the shopping list'],
   ['Nutrition', 'Calories', 'Full macros, daily amounts, per person'],
   ['Household', 'One phone', 'The whole family, on every phone'],

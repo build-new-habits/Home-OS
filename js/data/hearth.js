@@ -1,4 +1,6 @@
-// js/data/hearth.js — 4 Dec 2026 v8
+// js/data/hearth.js — 10 Dec 2026 v9
+// v9: Free searches the whole library and sees every card; this month's ten
+// come with their method, and Free saves up to 5 library recipes (Graeme, 10 Dec 2026).
 // v8: a linked home has Hearth while the home that linked it does (046, hearth_via_link).
 // v7: parts of recipes never take a place in Free's month; a part is open with its dish.
 // v7: the Basics are open to everyone and never take a dish's place.
@@ -42,7 +44,8 @@ export const FREE_LIMITS = {
   recipes: 10,          // your own recipes (typed or imported, not library copies)
   importsPerMonth: 3,   // web links or pasted captions
   pantryItems: 30,
-  libraryPerMonth: 10,  // Community library recipes shown each month
+  libraryPerMonth: 10,  // Community library recipes with their method each month
+  librarySaves: 5,      // library recipes saved into My meals (10 Dec 2026)
   planWeeksAhead: 0,    // this week only
   planSlots: ['dinner'], // dinners only
   lists: 3              // lists at a time (30 Nov 2026); the app's own Cooked and pool lists do not count
@@ -53,7 +56,8 @@ export const WHAT_HEARTH_ADDS = {
   recipes: 'Hearth keeps as many of your own recipes as you like.',
   imports: 'Hearth imports as many recipes as you like, and reads Instagram, TikTok and cookbook photos too.',
   pantry: 'Hearth keeps your whole pantry, fills it from your shopping and tells you what to use soon.',
-  library: 'Hearth opens the whole Community library, every month.',
+  library: 'Hearth opens the method of every recipe in the Community library.',
+  librarySaves: 'Hearth saves as many library recipes as you like.',
   planAhead: 'Hearth plans any week ahead, and can repeat a week you liked.',
   planSlots: 'Hearth plans breakfasts, lunches, snacks and drinks as well as dinners.',
   weekShaper: 'Hearth shapes your week from your rules: fish and veggie nights, a match or the gym, what suits everyone, and what is in the pantry.',
