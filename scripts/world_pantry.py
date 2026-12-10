@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# scripts/world_pantry.py — 30 Nov 2026 v3
+# scripts/world_pantry.py — 10 Dec 2026 v4
+# v4: whey protein powder, for protein bars and bites (Graeme, 10 Dec 2026).
 # v3: the macro audit. Meat bought on the bone counted on the bone; duck
 # from labels for the cut (the old row was a whole duck's fat and skin);
 # goose as roasted, fat poured off; a boneless turkey breast and diced lamb
@@ -202,6 +203,10 @@ SPEC = [
        src=('label', 427, 15.1, 31.6, 9.0, 23.2, 'Typical of UK jar labels per 100 g.')),
   dict(slug='ras-el-hanout', name='Ras el hanout', category='food_ambient', aliases=['ras el hanout spice', 'ras al hanout'], grams_per_ml=0.45,
        src=('label', 301, 8.4, 8.8, 35.1, 24.0, 'Typical of UK jar labels per 100 g.')),
+  # 10 Dec 2026: protein bars and bites for the Bake & make collection.
+  dict(slug='whey-protein-powder', name='Whey protein powder, unflavoured', category='food_ambient', aliases=['protein powder', 'whey protein', 'whey protein powder', 'vanilla protein powder', 'unflavoured protein powder'], grams_per_ml=0.4,
+       src=('us', 'Beverages, Protein powder whey based'),
+       basis_extra='Flavoured powders add a little sugar; the figures barely change.'),
   dict(slug='five-spice', name='Chinese five-spice', category='food_ambient', aliases=['five spice', 'chinese five spice', '5 spice', 'five-spice powder'], grams_per_ml=0.45,
        src=('blend', {'star-anise': 1, 'cinnamon-ground': 1, 'fennel-seeds': 1, 'cloves': 1, 'black-pepper-ground': 1},
             'Worked out from its usual equal parts of star anise, cinnamon, fennel seed, cloves and pepper.')),
