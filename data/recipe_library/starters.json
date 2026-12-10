@@ -91,12 +91,23 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large frying pan",
+    "a wooden spoon",
+    "a toaster"
+   ],
    "method_note": "Let the mushrooms brown before you stir. Stirring too soon makes them watery.",
+   "course": "starter",
    "ingredients": [
     {
      "ref": "mushroom-chestnut",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sliced"
     },
     {
      "ref": "butter-block",
@@ -106,17 +117,20 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "lemon",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "bread-slice-medium",
@@ -126,32 +140,62 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:mushroom-chestnut}}. Crush {{ing:garlic-clove}}. Chop {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:mushroom-chestnut}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Slices about 5 mm thick."
     },
     {
-     "instruction": "Melt {{ing:butter-block}} in a large frying pan on a high heat."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add the mushrooms in one layer. Leave 3 minutes, until browned underneath.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:bread-slice-medium}} by the toaster. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains wheat."
     },
     {
-     "instruction": "Stir. Cook 3 minutes more, until golden all over.",
-     "duration_min": 3
+     "step_group": "Cook",
+     "instruction": "On a high heat, melt {{ing:butter-block}} in the frying pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Melted and foaming. Turning brown: add the mushrooms straight away.",
+     "note": "Contains milk."
     },
     {
-     "instruction": "Add the garlic. Stir 1 minute.",
-     "duration_min": 1
+     "step_group": "Cook",
+     "instruction": "Add the mushrooms in one layer. Leave for 3 minutes without stirring.",
+     "duration_min": 3,
+     "look_for": "Browned underneath. Stirring too soon makes them watery."
     },
     {
-     "instruction": "Toast {{ing:bread-slice-medium}}.",
+     "step_group": "Cook",
+     "instruction": "Toast the bread for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Golden and crisp.",
      "while_waiting": true
     },
     {
-     "instruction": "Squeeze in {{ing:lemon}}. Stir in the parsley. Spoon onto the toast."
+     "step_group": "Cook",
+     "instruction": "Stir the mushrooms. Cook for 3 minutes more, until golden all over.",
+     "duration_min": 3,
+     "look_for": "Golden and shrunk, any liquid gone."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add the garlic. Stir for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Fragrant and still pale. Browning garlic turns bitter."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Off the heat, squeeze in {{ing:lemon}}. Stir in the parsley. Spoon onto the toast. About 2 minutes.",
+     "about_min": 2,
+     "how": "Squeeze through your fingers to catch the pips. Season with salt and pepper."
     }
    ],
-   "course": "starter",
    "swaps": [
     {
      "instead": "butter",
@@ -248,12 +292,25 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 8,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a shallow bowl",
+    "a small saucepan",
+    "a large non-stick frying pan",
+    "tongs",
+    "kitchen roll"
+   ],
    "method_note": "Serve straight from the pan. Halloumi turns rubbery as it cools.",
+   "course": "starter",
    "ingredients": [
     {
      "ref": "halloumi",
      "quantity": 225,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into thick fingers"
     },
     {
      "ref": "cornflour",
@@ -273,34 +330,64 @@
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "lime",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:halloumi}} into thick fingers. Toss in {{ing:cornflour}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:halloumi}} into thick fingers. Toss in {{ing:cornflour}} in the shallow bowl. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pat the halloumi dry first. Shake off the loose cornflour.",
+     "look_for": "Fingers about 1.5 cm thick, lightly dusted all over.",
+     "note": "Contains milk. Some halloumi uses animal rennet; check the label for vegetarians."
     },
     {
-     "instruction": "Slice {{ing:chilli-fresh}} thinly. Warm it with {{ing:honey}} in a small pan, 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:chilli-fresh}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Leave the seeds in for more heat. Wash your hands after."
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a frying pan on a medium-high heat."
+     "step_group": "Chilli honey",
+     "instruction": "On a low heat, warm the chilli with {{ing:honey}} in the small pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Runny and fragrant, barely bubbling. Do not let it boil.",
+     "note": "Honey is not for babies under 1."
     },
     {
-     "instruction": "Fry the halloumi 2 minutes each side, until golden and crisp.",
-     "duration_min": 4
+     "step_group": "The halloumi",
+     "instruction": "On a medium-high heat, warm {{ing:vegetable-oil}} in the frying pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs freely."
     },
     {
-     "instruction": "Drizzle with the chilli honey. Squeeze over {{ing:lime}}."
+     "step_group": "The halloumi",
+     "instruction": "Fry the halloumi for 2 minutes, until golden underneath.",
+     "duration_min": 2,
+     "look_for": "Deep golden and crisp on the bottom. It will squeak and spit a little.",
+     "how": "Lay the pieces in one layer with space between; crowded, they steam."
+    },
+    {
+     "step_group": "The halloumi",
+     "instruction": "Turn each finger. Fry for 2 minutes more, until golden and crisp.",
+     "duration_min": 2,
+     "look_for": "Golden on both sides, soft inside. Lift onto kitchen roll for a few seconds."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Drizzle with the chilli honey. Squeeze over {{ing:lime}}. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "note": "Halloumi turns rubbery as it cools, so eat it hot."
     }
    ],
-   "course": "starter",
    "swaps": [
     {
      "instead": "honey",
@@ -391,17 +478,29 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 5,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a small frying pan",
+    "a small bowl and a fork",
+    "a large serving plate"
+   ],
    "method_note": "Ready-cooked beetroot works perfectly. Avoid the kind in vinegar.",
+   "course": "starter",
    "ingredients": [
     {
      "ref": "beetroot",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cooked, cut into wedges"
     },
     {
      "ref": "orange",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and sliced into rounds"
     },
     {
      "ref": "walnuts",
@@ -426,27 +525,45 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:beetroot}} into wedges.",
-     "note": "Raw beetroot? Boil it whole for 40 minutes, until tender, then cool and peel."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:beetroot}} into wedges. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a separate board if you can, or wash it straight after; beetroot stains.",
+     "look_for": "Wedges about 2 cm thick.",
+     "note": "Raw beetroot? Boil it whole for 40 minutes until tender, then cool and peel."
     },
     {
-     "instruction": "Peel {{ing:orange}}. Slice into rounds."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:orange}} with the knife. Slice into rounds. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut off top and bottom, then cut the skin and white pith away in strips, following the curve.",
+     "look_for": "Rounds about 5 mm thick, with no white pith left."
     },
     {
-     "instruction": "Toast {{ing:walnuts}} in a dry pan for 3 minutes, until fragrant.",
-     "duration_min": 3
+     "step_group": "The salad",
+     "instruction": "On a medium heat, toast {{ing:walnuts}} in the dry pan for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Shade darker and smelling toasty. Shake the pan often; they burn fast at the end.",
+     "note": "Contains nuts. Toasted seeds make a nut-free version."
     },
     {
-     "instruction": "Spread {{ing:spinach}} on a plate. Arrange beetroot and orange on top."
+     "step_group": "The salad",
+     "instruction": "Spread {{ing:spinach}} on the plate. Arrange the beetroot and orange on top. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Whisk {{ing:olive-oil}} with {{ing:balsamic-vinegar}}. Drizzle over."
+     "step_group": "The salad",
+     "instruction": "Whisk {{ing:olive-oil}} with {{ing:balsamic-vinegar}} and a pinch of salt. Drizzle over. About 1 minute.",
+     "about_min": 1,
+     "technique": "make-dressing"
     },
     {
-     "instruction": "Scatter the walnuts."
+     "step_group": "The salad",
+     "instruction": "Scatter the walnuts over. About 1 minute.",
+     "about_min": 1,
+     "how": "Roughly break any large pieces in your hands."
     }
    ],
-   "course": "starter",
    "swaps": [
     {
      "instead": "nuts",
@@ -470,12 +587,24 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 20,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a zester or fine grater",
+    "a mixing bowl",
+    "a baking tray",
+    "a teaspoon"
+   ],
    "method_note": "One big mushroom each is a starter. Two is a light supper.",
+   "course": "starter",
    "ingredients": [
     {
      "ref": "portobello-mushroom",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "stalks removed and finely chopped"
     },
     {
      "ref": "breadcrumbs-dried",
@@ -485,46 +614,66 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "lemon",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested"
     },
     {
      "ref": "olive-oil",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "2 tablespoons for the stuffing, the rest to drizzle"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pull the stalks from {{ing:portobello-mushroom}}. Chop the stalks finely."
+     "step_group": "Get ready",
+     "instruction": "Pull the stalks from {{ing:portobello-mushroom}}. Chop the stalks finely. About 3 minutes.",
+     "about_min": 3,
+     "how": "Twist the stalks out. Wipe the caps with damp kitchen roll rather than washing them."
     },
     {
-     "instruction": "Crush {{ing:garlic-clove}}. Chop {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Finely chop {{ing:fresh-parsley}}. Zest {{ing:lemon}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Mix stalks, garlic, parsley and {{ing:breadcrumbs-dried}} with 2 tablespoons of the oil."
+     "step_group": "Stuff",
+     "instruction": "Mix the stalks, garlic, parsley, zest and {{ing:breadcrumbs-dried}} with 2 tablespoons of {{ing:olive-oil}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Crumbs damp all through and clumping when pressed.",
+     "note": "Breadcrumbs contain wheat."
     },
     {
-     "instruction": "Add the zest of {{ing:lemon}}. Pile into the mushroom caps."
+     "step_group": "Stuff",
+     "instruction": "Sit the caps gills up on the tray. Pile in the stuffing. Drizzle over the remaining oil. About 2 minutes.",
+     "about_min": 2,
+     "how": "Press the stuffing down lightly so it stays put."
     },
     {
-     "instruction": "Drizzle with the rest of {{ing:olive-oil}}. Bake 18 minutes, until golden.",
-     "duration_min": 18
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 18 minutes, until golden.",
+     "duration_min": 18,
+     "look_for": "Crumbs golden and crisp, mushrooms soft and juicy. Crumbs browning too fast: cover with foil."
     }
    ],
-   "course": "starter",
    "swaps": [
     {
      "instead": "breadcrumbs",
@@ -542,7 +691,18 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 13,
+   "equipment": [
+    "a grater",
+    "a sharp knife and chopping board",
+    "a large frying pan or wok",
+    "a wooden spoon",
+    "a serving plate"
+   ],
    "method_note": "Eaten with your hands. Fold the lettuce round the filling like a taco.",
+   "course": "starter",
    "ingredients": [
     {
      "ref": "pork-mince",
@@ -552,17 +712,20 @@
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "soy-sauce",
@@ -572,12 +735,14 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "lettuce-iceberg",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "separated into cups"
     },
     {
      "ref": "vegetable-oil",
@@ -587,35 +752,66 @@
     {
      "ref": "peanuts",
      "quantity": 25,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Grate {{ing:ginger-fresh}}. Crush {{ing:garlic-clove}}. Slice {{ing:spring-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and grate {{ing:ginger-fresh}}. Crush {{ing:garlic-clove}}. Slice {{ing:spring-onion}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a frying pan on a high heat."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. Measure {{ing:soy-sauce}} into the juice. About 2 minutes.",
+     "about_min": 2,
+     "note": "Soy sauce contains soya and usually wheat."
     },
     {
-     "instruction": "Fry {{ing:pork-mince}} 8 minutes, breaking it up, until browned and crisp.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Separate {{ing:lettuce-iceberg}} into cup-shaped leaves. Rinse and pat dry. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut out the core, then peel the leaves off gently from the base so they stay whole."
     },
     {
-     "instruction": "Add ginger and garlic. Stir 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:peanuts}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains peanuts."
     },
     {
-     "instruction": "Stir in {{ing:soy-sauce}}, the juice of {{ing:lime}} and the spring onion."
+     "step_group": "Cook",
+     "instruction": "On a high heat, warm {{ing:vegetable-oil}} in the pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers."
     },
     {
-     "instruction": "Separate {{ing:lettuce-iceberg}} into cups. Spoon the pork in."
+     "step_group": "Cook",
+     "instruction": "Fry {{ing:pork-mince}} for 8 minutes, breaking it up, until browned and crisp.",
+     "duration_min": 8,
+     "look_for": "Browned with crisp bits, no pink left; 70C if you check. Grey and wet: leave it longer between stirs.",
+     "technique": "brown-mince"
     },
     {
-     "instruction": "Scatter chopped {{ing:peanuts}} over."
+     "step_group": "Cook",
+     "instruction": "Add the ginger and garlic. Stir for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Fragrant, garlic still pale."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Stir in the soy and lime and the spring onion for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The liquid bubbles away and coats the pork."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the pork into the lettuce cups. Scatter the peanuts over. About 2 minutes.",
+     "about_min": 2,
+     "note": "Fold the leaf round the filling and eat with your hands."
     }
    ],
-   "course": "starter",
    "swaps": [
     {
      "instead": "mince",

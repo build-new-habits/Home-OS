@@ -3680,12 +3680,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 33,
+   "equipment": [
+    "a vegetable brush",
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "sweet-potato",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed, cut into wedges"
     },
     {
      "ref": "olive-oil",
@@ -3700,25 +3710,53 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:sweet-potato}} into wedges."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:sweet-potato}}. Cut each into 6–8 long wedges. About 6 minutes.",
+     "about_min": 6,
+     "how": "Leave the skin on; it crisps. Halve lengthways, then cut each half into 3 or 4 wedges.",
+     "look_for": "Wedges about 2 cm at the thickest point, all a similar size.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:chilli-flakes}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 30
+     "step_group": "Roast",
+     "instruction": "Toss the sweet potato in the tin with {{ing:olive-oil}}, {{ing:chilli-flakes}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer, skin side down, with a little space between. Crowded sweet potato goes soft rather than brown."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Cut sides browning underneath and starting to soften.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the wedges. Roast for 10 minutes more, until tender and browned at the edges.",
+     "duration_min": 10,
+     "look_for": "Soft right through to a knife, edges caramelised. Sugary juices blackening in the tin: take it out now."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime over the hot wedges. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips."
     }
    ]
   },
@@ -3733,12 +3771,23 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 32,
+   "equipment": [
+    "a vegetable brush",
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs",
+    "a grater"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "sweet-potato",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed, cut into wedges"
     },
     {
      "ref": "olive-oil",
@@ -3748,31 +3797,66 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and lightly crushed"
     },
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:sweet-potato}} into wedges."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:sweet-potato}}. Cut each into 6–8 long wedges. About 6 minutes.",
+     "about_min": 6,
+     "how": "Leave the skin on; it crisps. Halve lengthways, then cut each half into 3 or 4 wedges.",
+     "look_for": "Wedges about 2 cm at the thickest point, all a similar size.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Crush each lightly with the flat of the knife. About 1 minute.",
+     "about_min": 1,
+     "how": "Left whole, the garlic softens without burning."
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Parmesan is made from milk and animal rennet. A vegetarian hard cheese keeps this vegetarian."
     },
     {
-     "instruction": "Grate over {{ing:parmesan}} for the last 5 minutes.",
-     "duration_min": 5
+     "step_group": "Roast",
+     "instruction": "Toss the sweet potato and garlic in the tin with {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer, skin side down, with a little space between. Crowded sweet potato goes soft rather than brown."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Cut sides starting to colour underneath.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the wedges. Roast for 10 minutes more.",
+     "duration_min": 10,
+     "look_for": "Softening and browning at the edges; a knife meets a little resistance."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Scatter over the parmesan. Roast for the last 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Cheese melted and golden in spots, wedges soft right through. Cheese dark brown: take them out."
     }
    ],
    "swaps": [
@@ -3795,12 +3879,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 33,
+   "equipment": [
+    "a vegetable brush",
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "sweet-potato",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed, cut into wedges"
     },
     {
      "ref": "olive-oil",
@@ -3815,25 +3909,54 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:sweet-potato}} into wedges."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:sweet-potato}}. Cut each into 6–8 long wedges. About 6 minutes.",
+     "about_min": 6,
+     "how": "Leave the skin on; it crisps. Halve lengthways, then cut each half into 3 or 4 wedges.",
+     "look_for": "Wedges about 2 cm at the thickest point, all a similar size.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:zaatar}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 30
+     "step_group": "Roast",
+     "instruction": "Toss the sweet potato in the tin with {{ing:olive-oil}}, {{ing:zaatar}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer, skin side down, with a little space between. Crowded sweet potato goes soft rather than brown.",
+     "note": "Za'atar is a herb blend that usually contains sesame seeds. Check the label if anyone eating has a sesame allergy."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Cut sides browning underneath and starting to soften.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the wedges. Roast for 10 minutes more, until tender and browned at the edges.",
+     "duration_min": 10,
+     "look_for": "Soft right through to a knife, edges caramelised. The za'atar should smell toasted, not burnt."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over the hot wedges. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips."
     }
    ]
   },
@@ -3849,12 +3972,23 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 32,
+   "equipment": [
+    "a vegetable brush",
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs",
+    "a small bowl"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "sweet-potato",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed, cut into wedges"
     },
     {
      "ref": "olive-oil",
@@ -3874,21 +4008,54 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:sweet-potato}} into wedges."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:sweet-potato}}. Cut each into 6–8 long wedges. About 6 minutes.",
+     "about_min": 6,
+     "how": "Leave the skin on; it crisps. Halve lengthways, then cut each half into 3 or 4 wedges.",
+     "look_for": "Wedges about 2 cm at the thickest point, all a similar size.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:miso-paste}}."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:miso-paste}} into {{ing:olive-oil}} in the small bowl until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Work the miso into the oil with the back of a spoon. Loosened like this, it coats every wedge instead of sitting in lumps.",
+     "note": "Miso is made from soya beans, and some kinds also contain barley. Check the jar if either matters to anyone eating."
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:maple-syrup}} into a cup by the oven. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Toss with {{ing:maple-syrup}} for the last 10 minutes.",
-     "duration_min": 10
+     "step_group": "Roast",
+     "instruction": "Toss the sweet potato in the tin with the miso oil. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer, skin side down, with a little space between. No salt needed: the miso is salty."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 12 minutes.",
+     "duration_min": 12,
+     "look_for": "Cut sides starting to colour underneath.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the wedges. Roast for 8 minutes more.",
+     "duration_min": 8,
+     "look_for": "Softening, browning at the edges; a knife meets a little resistance."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Drizzle over the maple syrup and toss. Roast for the last 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Sticky and glossy, soft right through, edges deep brown. Syrup smoking or turning black in the tin: take it out now."
     }
    ]
   },
@@ -3905,12 +4072,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 28,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "brussels-sprouts",
      "quantity": 500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and halved"
     },
     {
      "ref": "olive-oil",
@@ -3920,27 +4096,64 @@
     {
      "ref": "garlic-clove",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "lightly crushed, skins on"
     },
     {
      "ref": "fresh-rosemary",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pulled into small sprigs"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:brussels-sprouts}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:brussels-sprouts}}. Pull off any tired outer leaves. Halve them. About 6 minutes.",
+     "about_min": 6,
+     "how": "Slice a thin piece off each base, then halve through the base so the leaves hold together.",
+     "look_for": "Halves of a similar size. Quarter any very large ones.",
+     "technique": "prepare-sprouts"
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:garlic-clove}} and {{ing:fresh-rosemary}}."
+     "step_group": "Get ready",
+     "instruction": "Lightly crush {{ing:garlic-clove}} in their skins with the flat of the knife. About 1 minute.",
+     "about_min": 1,
+     "how": "The skins stop the garlic burning; it goes soft and sweet inside."
     },
     {
-     "instruction": "Roast 25 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Pull {{ing:fresh-rosemary}} into small sprigs. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Toss the sprouts, garlic and rosemary in the tin with {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Turn them cut side down in one layer, with a little space between. Crowded sprouts steam and go grey."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Cut sides browning underneath.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the sprouts. Roast for 10 minutes more, until tender and browned at the edges.",
+     "duration_min": 10,
+     "look_for": "A knife slides in with no resistance, outer leaves crisp and dark in places. Black all over: take them out."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the soft garlic out of its skins over the sprouts. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3956,12 +4169,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 28,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "brussels-sprouts",
      "quantity": 500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and halved"
     },
     {
      "ref": "olive-oil",
@@ -3981,21 +4203,48 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:brussels-sprouts}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:brussels-sprouts}}. Pull off any tired outer leaves. Halve them. About 6 minutes.",
+     "about_min": 6,
+     "how": "Slice a thin piece off each base, then halve through the base so the leaves hold together.",
+     "look_for": "Halves of a similar size. Quarter any very large ones.",
+     "technique": "prepare-sprouts"
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:cumin-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:honey}} into a cup by the oven. About 1 minute.",
+     "about_min": 1,
+     "note": "Honey is not for babies under 1."
     },
     {
-     "instruction": "Roast 25 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 25
+     "step_group": "Roast",
+     "instruction": "Toss the sprouts in the tin with {{ing:olive-oil}}, {{ing:cumin-ground}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Turn them cut side down in one layer, with a little space between. Crowded sprouts steam and go grey."
     },
     {
-     "instruction": "Drizzle with {{ing:honey}} for the last 10 minutes.",
-     "duration_min": 10
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Cut sides starting to colour underneath.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the sprouts. Roast for 5 minutes more.",
+     "duration_min": 5,
+     "look_for": "Browning at the edges; a knife meets some resistance."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Drizzle over the honey and toss. Roast for the last 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Sticky and glazed, tender to a knife, edges dark golden. Honey turning black in the tin: take them out now."
     }
    ]
   },
@@ -4012,12 +4261,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 28,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "brussels-sprouts",
      "quantity": 500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and halved"
     },
     {
      "ref": "olive-oil",
@@ -4032,25 +4290,53 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:brussels-sprouts}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:brussels-sprouts}}. Pull off any tired outer leaves. Halve them. About 6 minutes.",
+     "about_min": 6,
+     "how": "Slice a thin piece off each base, then halve through the base so the leaves hold together.",
+     "look_for": "Halves of a similar size. Quarter any very large ones.",
+     "technique": "prepare-sprouts"
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:chilli-flakes}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 25 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 25
+     "step_group": "Roast",
+     "instruction": "Toss the sprouts in the tin with {{ing:olive-oil}}, {{ing:chilli-flakes}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Turn them cut side down in one layer, with a little space between. Crowded sprouts steam and go grey."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Cut sides browning underneath.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the sprouts. Roast for 10 minutes more, until tender and browned at the edges.",
+     "duration_min": 10,
+     "look_for": "A knife slides in with no resistance, outer leaves crisp and dark in places. Black all over: take them out."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime over the hot sprouts. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips."
     }
    ]
   },

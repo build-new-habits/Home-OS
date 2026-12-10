@@ -356,17 +356,29 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 40,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a sieve or colander",
+    "a tin opener",
+    "a large, heavy pan",
+    "a wooden spoon"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "kidney-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "black-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -376,17 +388,20 @@
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (1–2 cm)"
     },
     {
      "ref": "onion-large",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "sweetcorn-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "chilli-powder",
@@ -406,29 +421,55 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-large}} and {{ing:pepper-bell}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-large}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a large pan on a medium heat with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Dice {{ing:pepper-bell}} into 1–2 cm pieces. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off the tops, pull out the seeds and pale ribs, then slice and dice."
     },
     {
-     "instruction": "Cook them 10 minutes, until soft.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:kidney-beans-tinned}} and {{ing:black-beans-tinned}}. Drain {{ing:sweetcorn-tinned}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "drain-safely"
     },
     {
-     "instruction": "Add {{ing:chilli-powder}} and {{ing:cumin-ground}}. Stir 30 seconds.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:chilli-powder}} and {{ing:cumin-ground}} into a cup by the hob. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}. Simmer 15 minutes.",
-     "duration_min": 15
+     "step_group": "Cook",
+     "instruction": "On a medium heat, cook the onion and pepper in {{ing:olive-oil}} for 10 minutes, until soft.",
+     "duration_min": 10,
+     "look_for": "Onion see-through and soft, pepper softened. Dark brown bits: turn the heat down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Drain and add {{ing:kidney-beans-tinned}} and {{ing:black-beans-tinned}}."
+     "step_group": "Cook",
+     "instruction": "Add the spices. Stir for 30 seconds.",
+     "duration_min": 1,
+     "look_for": "Fragrant and darker. Burnt smell: they have gone too far.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Drain {{ing:sweetcorn-tinned}} and add it. Cook 10 minutes.",
-     "duration_min": 10
+     "step_group": "Cook",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}}. Simmer on medium-low for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Thickened and darker red, bubbling gently. Spitting hard: turn it down.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Stir in the beans and sweetcorn. Cook for 10 minutes, until hot through.",
+     "duration_min": 10,
+     "look_for": "Thick, glossy and bubbling. Too thick: a splash of water. Taste and add salt.",
+     "technique": "season-taste"
     }
    ]
   },
@@ -443,17 +484,31 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 55,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a medium saucepan with a tight lid",
+    "a frying pan",
+    "a wooden spoon",
+    "a baking dish that holds 8 pepper halves",
+    "a dessert spoon"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "pepper-bell",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved lengthways, seeds removed"
     },
     {
      "ref": "rice-basmati-dry",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "chopped-tomatoes-tinned",
@@ -463,12 +518,14 @@
     {
      "ref": "feta",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "olive-oil",
@@ -483,33 +540,68 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:pepper-bell}} and scoop out the seeds."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:pepper-bell}} lengthways through the stalk. Scoop out the seeds. About 4 minutes.",
+     "about_min": 4,
+     "how": "Keep the stalk on each half; it helps them hold their shape. Pull out the pale ribs too.",
+     "look_for": "8 clean boat shapes that sit flat in the dish."
     },
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} in 400 ml water, covered, 12 minutes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and cook in {{ing:olive-oil}} 8 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}}. Put it in the saucepan with 400 ml cold water. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Bring the rice to the boil on a high heat. Cover. Cook on low for 12 minutes.",
+     "duration_min": 12,
+     "look_for": "Water all absorbed and the grains tender.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "On a medium heat, cook the onion in {{ing:olive-oil}} for 8 minutes, until soft.",
      "duration_min": 8,
-     "while_waiting": true
+     "look_for": "Soft and see-through, lightly golden. Dark brown bits: the heat is too high.",
+     "while_waiting": true,
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:dried-oregano}}. Simmer 10 minutes.",
-     "duration_min": 10
+     "step_group": "The filling",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:dried-oregano}}. Simmer on medium-low for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Thickened so a spoon drawn through leaves a trail. Spitting hard: turn it down.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Mix the rice into the sauce."
+     "step_group": "The filling",
+     "instruction": "Stir the rice into the sauce. Season with salt and pepper. About 2 minutes.",
+     "about_min": 2,
+     "technique": "season-taste"
     },
     {
-     "instruction": "Fill the pepper halves. Crumble {{ing:feta}} on top."
+     "step_group": "Bake",
+     "instruction": "Sit the pepper halves in the dish. Spoon in the filling. Crumble {{ing:feta}} on top. About 4 minutes.",
+     "about_min": 4,
+     "how": "Pack the filling in firmly and pile it a little above the rim.",
+     "note": "Feta is made from milk and often animal rennet. Check the label for vegetarians."
     },
     {
-     "instruction": "Bake 30 minutes, until the peppers are soft.",
-     "duration_min": 30
+     "step_group": "Bake",
+     "instruction": "Bake at 190C for 30 minutes, until the peppers are soft.",
+     "duration_min": 30,
+     "look_for": "Peppers soft and slumping, wrinkled at the edges, feta golden in spots. Still firm: 5 minutes more."
     }
    ]
   },
@@ -526,17 +618,30 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 42,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a measuring jug",
+    "a large saucepan with a lid",
+    "a wooden spoon"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "sweet-potato",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into 2 cm cubes"
     },
     {
      "ref": "lentils-red-dry",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "coconut-milk-tinned",
@@ -546,12 +651,14 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "curry-powder",
@@ -571,29 +678,59 @@
    ],
    "steps": [
     {
-     "instruction": "Peel {{ing:sweet-potato}} and cut into cubes."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:sweet-potato}}. Cut into 2 cm cubes. About 6 minutes.",
+     "about_min": 6,
+     "look_for": "Cubes of a similar size, so they soften together.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}} and {{ing:garlic-clove}}. About 5 minutes.",
+     "about_min": 5,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Cook the onion in {{ing:vegetable-oil}} 8 minutes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:lentils-red-dry}} in the sieve. Measure out {{ing:stock-vegetable}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rinse under the cold tap until the water runs clearer, picking out any small stones."
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it with {{ing:curry-powder}}.",
-     "duration_min": 1
+     "step_group": "Cook",
+     "instruction": "On a medium heat, cook the onion in {{ing:vegetable-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "look_for": "Soft, see-through and lightly golden. Dark brown bits: turn the heat down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add the sweet potato, {{ing:lentils-red-dry}} and {{ing:stock-vegetable}}."
+     "step_group": "Cook",
+     "instruction": "Add the garlic and {{ing:curry-powder}}. Stir for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Fragrant, the spice coating the onion. Catching on the bottom: add a splash of the stock.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Simmer 20 minutes.",
-     "duration_min": 20
+     "step_group": "Cook",
+     "instruction": "Add the sweet potato, lentils and stock. Bring to the boil on a high heat, about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Bubbling all over."
     },
     {
-     "instruction": "Add {{ing:coconut-milk-tinned}}. Cook 10 minutes more.",
-     "duration_min": 10
+     "step_group": "Cook",
+     "instruction": "Lower to medium-low. Simmer with the lid ajar for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Lentils soft and falling apart, sweet potato tender to a knife. Thick and sticking: a splash of water.",
+     "how": "Stir every 5 minutes; lentils settle and catch on the bottom.",
+     "technique": "cook-lentils"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Stir in {{ing:coconut-milk-tinned}}. Simmer for 10 minutes more.",
+     "duration_min": 10,
+     "look_for": "Creamy and thick, like porridge. Taste and add salt.",
+     "how": "Stir the coconut milk in its tin first; the cream settles on top.",
+     "technique": "season-taste"
     }
    ],
    "swaps": [
@@ -737,6 +874,17 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 20,
+   "equipment": [
+    "a grater",
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large saucepan",
+    "a fork",
+    "a ladle"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -752,22 +900,26 @@
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into batons"
     },
     {
      "ref": "broccoli-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets"
     },
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "soy-sauce",
@@ -782,28 +934,55 @@
    ],
    "steps": [
     {
-     "instruction": "Grate {{ing:ginger-fresh}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon."
     },
     {
-     "instruction": "Put {{ing:stock-vegetable}} and the ginger in a pan. Simmer 5 minutes.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Cut into thin batons. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Batons about 5 mm thick, so they cook in 5 minutes."
     },
     {
-     "instruction": "Cut {{ing:carrot-medium}} into batons and {{ing:broccoli-head}} into florets."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into small florets. Thinly slice {{ing:spring-onion}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Add them to the stock. Cook 5 minutes.",
-     "duration_min": 5
+     "step_group": "The soup",
+     "instruction": "On a medium heat, bring {{ing:stock-vegetable}} and the ginger to a simmer. Simmer for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Small bubbles, smelling of ginger.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Add {{ing:egg-noodles-dry}}. Cook 4 minutes.",
-     "duration_min": 4
+     "step_group": "The soup",
+     "instruction": "Add the carrot and broccoli. Cook for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Broccoli bright green, carrot starting to soften."
     },
     {
-     "instruction": "Add {{ing:soy-sauce}} and {{ing:sesame-oil}}."
+     "step_group": "The soup",
+     "instruction": "Add {{ing:egg-noodles-dry}}. Cook for 4 minutes, until soft.",
+     "duration_min": 4,
+     "look_for": "Noodles soft and separated. Loosen them with a fork as they soften.",
+     "technique": "cook-noodles",
+     "note": "Egg noodles contain egg and wheat. Use rice noodles for a vegan bowl."
     },
     {
-     "instruction": "Chop {{ing:spring-onion}} over."
+     "step_group": "To serve",
+     "instruction": "Off the heat, stir in {{ing:soy-sauce}} and {{ing:sesame-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Taste; add a little more soy if it needs salt.",
+     "note": "Contains soya, wheat and sesame."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into bowls. Scatter the spring onion over. About 2 minutes.",
+     "about_min": 2
     }
    ],
    "swaps": [
@@ -827,6 +1006,19 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 20,
+   "equipment": [
+    "a large saucepan",
+    "a sharp knife and chopping board",
+    "a grater",
+    "a zester or fine grater",
+    "a large frying pan",
+    "a wooden spoon",
+    "a colander",
+    "a mug"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -847,12 +1039,14 @@
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     },
     {
      "ref": "olive-oil",
@@ -862,37 +1056,77 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested"
     }
    ],
    "steps": [
     {
-     "instruction": "Boil {{ing:penne-dry}} for the time on the packet.",
-     "duration_min": 11
+     "step_group": "Get ready",
+     "instruction": "Put a large pan of salted water on a high heat to boil. About 1 minute.",
+     "about_min": 1,
+     "technique": "boil-water",
+     "note": "It takes about 10 minutes to boil, so it goes on first."
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}}.",
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. Zest {{ing:lemon}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Grate only the yellow of the lemon skin; the white underneath is bitter.",
+     "note": "Parmesan is made with animal rennet. A vegetarian hard cheese keeps this vegetarian."
+    },
+    {
+     "step_group": "The pasta",
+     "instruction": "Add {{ing:penne-dry}} to the boiling water. Cook for 11 minutes, or the time on the packet.",
+     "duration_min": 11,
+     "look_for": "Tender with a slight bite in the middle. Soft and swollen: overdone.",
+     "how": "Stir once or twice in the first minute so it does not stick.",
+     "technique": "cook-pasta"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a low heat, cook the garlic in {{ing:olive-oil}} for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Sizzling softly and smelling sweet, still pale. Brown garlic tastes bitter: start again.",
      "while_waiting": true
     },
     {
-     "instruction": "Cook it in {{ing:olive-oil}} on a low heat 2 minutes.",
-     "duration_min": 2
+     "step_group": "The sauce",
+     "instruction": "Add {{ing:spinach}} a handful at a time. Cook on a medium heat for 4 minutes, until wilted.",
+     "duration_min": 4,
+     "look_for": "All the spinach dark green and collapsed. Add the next handful once the last has shrunk.",
+     "technique": "wilt-greens"
     },
     {
-     "instruction": "Add {{ing:spinach}} a handful at a time until wilted.",
-     "duration_min": 4
+     "step_group": "The sauce",
+     "instruction": "Turn to low. Stir in {{ing:cream-cheese}} for 2 minutes, until melted.",
+     "duration_min": 2,
+     "look_for": "A smooth, creamy sauce coating the spinach, with no lumps of cheese.",
+     "note": "Contains milk."
     },
     {
-     "instruction": "Stir in {{ing:cream-cheese}} until melted."
+     "step_group": "To finish",
+     "instruction": "Scoop out a mugful of pasta water. Drain the pasta. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
     },
     {
-     "instruction": "Drain the pasta, keeping a mugful of water."
+     "step_group": "To finish",
+     "instruction": "Tip the pasta into the sauce. Stir for 1 minute, loosening with the pasta water.",
+     "duration_min": 1,
+     "look_for": "Every piece coated in a glossy sauce. Thick and claggy: another splash of water.",
+     "how": "Add the water a splash at a time; it thins the sauce and helps it cling."
     },
     {
-     "instruction": "Stir the pasta through, loosening with the water."
-    },
-    {
-     "instruction": "Grate {{ing:parmesan}} in. Zest {{ing:lemon}} over."
+     "step_group": "To finish",
+     "instruction": "Off the heat, stir in the parmesan. Scatter over the lemon zest. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -1497,12 +1731,29 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 75,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large saucepan",
+    "a colander",
+    "a potato masher",
+    "a frying pan",
+    "a wooden spoon",
+    "a mixing bowl",
+    "a measuring jug",
+    "a rolling pin",
+    "a pie dish (about 23 cm)"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "potato-large",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into 3 cm chunks"
     },
     {
      "ref": "peas-frozen",
@@ -1512,7 +1763,8 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garam-masala",
@@ -1527,7 +1779,8 @@
     {
      "ref": "vegetable-oil",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "half for the filling, half for the pastry"
     },
     {
      "ref": "flour-plain",
@@ -1542,44 +1795,104 @@
    ],
    "steps": [
     {
-     "instruction": "Peel {{ing:potato-large}} and boil 15 minutes. Drain and mash roughly.",
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-large}}. Cut into chunks about 3 cm. About 8 minutes.",
+     "about_min": 8,
+     "look_for": "Chunks of a similar size, so they cook through together.",
+     "technique": "peel-and-chop-roots"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:vegetable-oil}} into two cups: half for the filling, half for the pastry. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Put a full kettle on to boil. About 1 minute.",
+     "about_min": 1,
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "The filling",
+     "instruction": "Cover the potatoes with boiling water. Boil on a high heat for 15 minutes, until tender.",
      "duration_min": 15,
-     "step_group": "Filling"
+     "look_for": "A knife slides into a chunk with no resistance. Falling apart at the edges is fine here.",
+     "how": "Add a good pinch of salt. Once it boils hard, turn down to medium so it does not boil over.",
+     "technique": "boil-veg"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} and cook in half the {{ing:vegetable-oil}} 8 minutes.",
+     "step_group": "The filling",
+     "instruction": "On a medium heat, cook the onion in the filling oil for 8 minutes, until soft.",
      "duration_min": 8,
-     "step_group": "Filling"
+     "look_for": "Soft, see-through and lightly golden. Dark brown edges: the heat is too high.",
+     "while_waiting": true,
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Add {{ing:garam-masala}} and {{ing:cumin-ground}}. Stir 30 seconds.",
+     "step_group": "The filling",
+     "instruction": "Stir in {{ing:garam-masala}} and {{ing:cumin-ground}}. Cook for 30 seconds.",
      "duration_min": 1,
-     "step_group": "Filling"
+     "look_for": "The spices smell warm and toasty. Burnt smell: they have gone too far.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Mix in the potato and {{ing:peas-frozen}}.",
-     "step_group": "Filling"
+     "step_group": "The filling",
+     "instruction": "Drain the potatoes. Mash roughly in the pan. About 2 minutes.",
+     "about_min": 2,
+     "how": "Leave some lumps; a rough mash gives the filling texture.",
+     "technique": "drain-safely"
     },
     {
-     "instruction": "Rub the rest of the oil into {{ing:flour-plain}}.",
-     "step_group": "Pastry"
+     "step_group": "The filling",
+     "instruction": "Stir in the spiced onion and {{ing:peas-frozen}}. Season with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "The peas go in frozen; they cook in the oven.",
+     "look_for": "The potato evenly yellow with spice, peas spread through."
     },
     {
-     "instruction": "Add {{ing:water}} and bring together into a dough.",
-     "step_group": "Pastry"
+     "step_group": "The pastry",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat the oven to 200C.",
-     "step_group": "Bake"
+     "step_group": "The pastry",
+     "instruction": "Rub the pastry oil into {{ing:flour-plain}} with your fingertips. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add a pinch of salt. Lift and rub the flour between your fingers until the oil is spread through.",
+     "look_for": "Like damp sand, with no dry patches of flour left.",
+     "technique": "rub-in"
     },
     {
-     "instruction": "Roll the pastry out and line a dish. Add the filling.",
-     "step_group": "Bake"
+     "step_group": "The pastry",
+     "instruction": "Stir in {{ing:water}} a little at a time. Bring together into a dough. About 3 minutes.",
+     "about_min": 3,
+     "how": "Stop adding water once it holds together. Press it into a ball with your hands.",
+     "look_for": "Soft and smooth, not sticky. Too dry and cracking: a spoonful more water.",
+     "note": "Contains wheat."
     },
     {
-     "instruction": "Bake 35 minutes, until golden.",
+     "step_group": "Bake",
+     "instruction": "Roll out the pastry on a floured surface. Line the pie dish. About 6 minutes.",
+     "about_min": 6,
+     "how": "Roll to about 3 mm thick, a little wider than the dish. Lift it over the rolling pin and press into the corners.",
+     "look_for": "An even layer with no holes. Patch any tears with offcuts."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Spoon the filling into the pastry case. Smooth the top. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 35 minutes, until golden.",
      "duration_min": 35,
-     "step_group": "Bake"
+     "look_for": "Pastry edges golden and crisp, the filling hot and lightly browned on top. Edges darkening fast: cover them with foil."
     }
    ],
    "swaps": [

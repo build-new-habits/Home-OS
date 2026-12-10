@@ -21905,12 +21905,15 @@
     "vegan",
     "dairy_free"
    ],
+   "prep_minutes": 8,
+   "cook_minutes": 0,
    "method_note": "Part of Spiced potato and pea pie, on its own.",
    "ingredients": [
     {
      "ref": "vegetable-oil",
      "quantity": 45,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "half for the filling, half for the pastry"
     },
     {
      "ref": "flour-plain",
@@ -21925,11 +21928,45 @@
    ],
    "steps": [
     {
-     "instruction": "Rub the rest of the oil into {{ing:flour-plain}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:vegetable-oil}} into two cups: half for the filling, half for the pastry. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:water}} and bring together into a dough."
+     "step_group": "The pastry",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The pastry",
+     "instruction": "Rub the pastry oil into {{ing:flour-plain}} with your fingertips. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add a pinch of salt. Lift and rub the flour between your fingers until the oil is spread through.",
+     "look_for": "Like damp sand, with no dry patches of flour left.",
+     "technique": "rub-in"
+    },
+    {
+     "step_group": "The pastry",
+     "instruction": "Stir in {{ing:water}} a little at a time. Bring together into a dough. About 3 minutes.",
+     "about_min": 3,
+     "how": "Stop adding water once it holds together. Press it into a ball with your hands.",
+     "look_for": "Soft and smooth, not sticky. Too dry and cracking: a spoonful more water.",
+     "note": "Contains wheat."
     }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large saucepan",
+    "a colander",
+    "a potato masher",
+    "a frying pan",
+    "a wooden spoon",
+    "a mixing bowl",
+    "a measuring jug",
+    "a rolling pin",
+    "a pie dish (about 23 cm)"
    ]
   },
   {
@@ -22471,6 +22508,97 @@
      "note": "Parboiling first gives a fluffy middle and a crisp outside.",
      "technique": "roast-vegetables"
     }
+   ]
+  },
+  {
+   "slug": "part-spanish-potato-omelette-potatoes",
+   "name": "Potatoes (from Spanish potato omelette)",
+   "part": "Potatoes",
+   "part_of": {
+    "slug": "spanish-potato-omelette",
+    "name": "Spanish potato omelette"
+   },
+   "cuisine": "Spanish",
+   "budget_tier": "budget",
+   "default_slot": "lunch",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 11,
+   "cook_minutes": 27,
+   "method_note": "Part of Spanish potato omelette, on its own.",
+   "ingredients": [
+    {
+     "ref": "potato-medium",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "peeled and thinly sliced (3 mm)"
+    },
+    {
+     "ref": "onion-medium",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "halved and thinly sliced"
+    },
+    {
+     "ref": "egg-medium",
+     "quantity": 6,
+     "unit": "item",
+     "prep": "beaten"
+    },
+    {
+     "ref": "olive-oil",
+     "quantity": 60,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Slice into thin rounds, about 3 mm. About 8 minutes.",
+     "about_min": 8,
+     "look_for": "Slices all about the same thickness, so they soften together. A few thick ones will stay hard."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve, peel and thinly slice {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "The potatoes",
+     "instruction": "On a low heat, warm {{ing:olive-oil}} in the frying pan for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil runs thin and a potato slice dropped in fizzes softly. Smoking: far too hot, take the pan off for a minute."
+    },
+    {
+     "step_group": "The potatoes",
+     "instruction": "Add the potato and onion. Cook on a low heat for 20 minutes, turning now and then, until soft.",
+     "duration_min": 20,
+     "look_for": "A slice breaks when pressed with the spatula, pale and soft, not crisp. Brown crispy edges mean the heat is too high: turn it down.",
+     "how": "Turn the slices with the spatula every few minutes so the ones on top get their turn in the oil. They should bubble gently."
+    },
+    {
+     "step_group": "The potatoes",
+     "instruction": "Lift the potato and onion into the eggs. Stir, then leave for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The mix has thickened a little and every slice is coated in egg.",
+     "how": "Use the slotted spoon so most of the oil stays in the pan. Keep the pan off the heat while you wait.",
+     "note": "The warm potato soaks up the egg, which holds the omelette together."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large bowl and a fork",
+    "a non-stick frying pan with sloping sides (about 24 cm)",
+    "a slotted spoon",
+    "a spatula",
+    "a flat plate wider than the pan",
+    "oven gloves"
    ]
   },
   {
@@ -32980,6 +33108,88 @@
     "a colander",
     "a mug",
     "tongs"
+   ]
+  },
+  {
+   "slug": "part-spinach-ricotta-style-pasta-sauce",
+   "name": "Sauce (from Spinach and cream cheese pasta)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "spinach-ricotta-style-pasta",
+    "name": "Spinach and cream cheese pasta"
+   },
+   "cuisine": "Vegetarian",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 2,
+   "cook_minutes": 8,
+   "method_note": "Part of Spinach and cream cheese pasta, on its own.",
+   "ingredients": [
+    {
+     "ref": "spinach",
+     "quantity": 300,
+     "unit": "g"
+    },
+    {
+     "ref": "cream-cheese",
+     "quantity": 200,
+     "unit": "g"
+    },
+    {
+     "ref": "garlic-clove",
+     "quantity": 3,
+     "unit": "item",
+     "prep": "finely chopped"
+    },
+    {
+     "ref": "olive-oil",
+     "quantity": 20,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a low heat, cook the garlic in {{ing:olive-oil}} for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Sizzling softly and smelling sweet, still pale. Brown garlic tastes bitter: start again.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add {{ing:spinach}} a handful at a time. Cook on a medium heat for 4 minutes, until wilted.",
+     "duration_min": 4,
+     "look_for": "All the spinach dark green and collapsed. Add the next handful once the last has shrunk.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn to low. Stir in {{ing:cream-cheese}} for 2 minutes, until melted.",
+     "duration_min": 2,
+     "look_for": "A smooth, creamy sauce coating the spinach, with no lumps of cheese.",
+     "note": "Contains milk."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large saucepan",
+    "a sharp knife and chopping board",
+    "a grater",
+    "a zester or fine grater",
+    "a large frying pan",
+    "a wooden spoon",
+    "a colander",
+    "a mug"
    ]
   },
   {
