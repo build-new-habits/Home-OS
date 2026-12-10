@@ -16081,6 +16081,74 @@
    ]
   },
   {
+   "slug": "part-hl-seeded-wholemeal-soda-bread-dough",
+   "name": "Dough (from Seeded wholemeal soda bread)",
+   "part": "Dough",
+   "part_of": {
+    "slug": "hl-seeded-wholemeal-soda-bread",
+    "name": "Seeded wholemeal soda bread"
+   },
+   "cuisine": "Healthy",
+   "budget_tier": "budget",
+   "default_slot": "breakfast",
+   "default_serves": 10,
+   "dietary_tags": [
+    "vegetarian",
+    "nut_free"
+   ],
+   "prep_minutes": 4,
+   "method_note": "Part of Seeded wholemeal soda bread, on its own.",
+   "ingredients": [
+    {
+     "ref": "flour-wholemeal",
+     "quantity": 450,
+     "unit": "g"
+    },
+    {
+     "ref": "chia-seeds",
+     "quantity": 45,
+     "unit": "g"
+    },
+    {
+     "ref": "pumpkin-seeds",
+     "quantity": 15,
+     "unit": "g"
+    },
+    {
+     "ref": "natural-yoghurt",
+     "quantity": 250,
+     "unit": "g"
+    },
+    {
+     "ref": "milk-skimmed",
+     "quantity": 175,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "instruction": "Stir {{ing:natural-yoghurt}} into the soured milk, then pour it into the flour. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "instruction": "Mix with a knife for 1 minute, until it comes together as a soft, sticky dough.",
+     "about_min": 1,
+     "how": "Work fast and lightly: the rise starts the moment the liquid hits the bicarbonate. Do not knead.",
+     "look_for": "Shaggy, damp and sticky, with no dry flour left in the bowl."
+    },
+    {
+     "instruction": "Shape into a round on the tray, about 5 cm deep. About 1 minute.",
+     "about_min": 1,
+     "how": "Floured hands help. Pat it, do not squeeze."
+    },
+    {
+     "instruction": "Press {{ing:pumpkin-seeds}} on top. Cut a deep cross. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut most of the way through with the floured knife, so it bakes through in the middle."
+    }
+   ]
+  },
+  {
    "slug": "part-bk-cookie-spiced-oat-dough",
    "name": "Dough (from Spiced oat and sultana cookies)",
    "part": "Dough",
@@ -16625,6 +16693,88 @@
      "how": "Whisk with the fork after each spoonful. It usually takes 3 to 5 tablespoons.",
      "look_for": "Smooth, pale and pourable, running off the fork in a ribbon. Too thin? Add a spoonful more tahini."
     }
+   ]
+  },
+  {
+   "slug": "part-hl-lentil-feta-roast-beetroot-salad-dressing",
+   "name": "Dressing (from Lentil, feta and roast beetroot salad)",
+   "part": "Dressing",
+   "part_of": {
+    "slug": "hl-lentil-feta-roast-beetroot-salad",
+    "name": "Lentil, feta and roast beetroot salad"
+   },
+   "cuisine": "Healthy",
+   "budget_tier": "budget",
+   "default_slot": "lunch",
+   "default_serves": 2,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free",
+    "nut_free"
+   ],
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "method_note": "Part of Lentil, feta and roast beetroot salad, on its own.",
+   "ingredients": [
+    {
+     "ref": "olive-oil",
+     "quantity": 10,
+     "unit": "ml"
+    },
+    {
+     "ref": "lentils-tinned",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "drained and rinsed"
+    },
+    {
+     "ref": "balsamic-vinegar",
+     "quantity": 15,
+     "unit": "ml"
+    },
+    {
+     "ref": "mustard-dijon",
+     "quantity": 5,
+     "unit": "ml"
+    },
+    {
+     "ref": "red-onion",
+     "quantity": 0.25,
+     "unit": "item",
+     "prep": "very thinly sliced"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:lentils-tinned}}. Thinly slice {{ing:red-onion}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Dressing",
+     "instruction": "Shake {{ing:balsamic-vinegar}}, {{ing:mustard-dijon}} and the rest of the oil in the jar. About 1 minute.",
+     "about_min": 1,
+     "how": "Season with salt and pepper. Shake until it looks thick and cloudy.",
+     "note": "Contains mustard.",
+     "technique": "make-dressing",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Dressing",
+     "instruction": "Toss the lentils and onion with the dressing in the bowl. About 1 minute.",
+     "about_min": 1,
+     "how": "The lentils soak up the dressing while the beetroot roasts.",
+     "while_waiting": true
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a roasting tray",
+    "a sieve",
+    "a jam jar with a lid",
+    "a large bowl"
    ]
   },
   {
@@ -32273,6 +32423,129 @@
     "a sharp knife and chopping board",
     "a small cup",
     "a large, deep frying pan with a lid (about 28 cm)",
+    "a wooden spoon"
+   ]
+  },
+  {
+   "slug": "part-hl-spinach-chickpea-shakshuka-sauce",
+   "name": "Sauce (from Shakshuka with spinach and chickpeas)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "hl-spinach-chickpea-shakshuka",
+    "name": "Shakshuka with spinach and chickpeas"
+   },
+   "cuisine": "Healthy",
+   "budget_tier": "budget",
+   "default_slot": "breakfast",
+   "default_serves": 2,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free",
+    "dairy_free",
+    "nut_free"
+   ],
+   "prep_minutes": 6,
+   "cook_minutes": 20,
+   "method_note": "Part of Shakshuka with spinach and chickpeas, on its own.",
+   "ingredients": [
+    {
+     "ref": "olive-oil",
+     "quantity": 5,
+     "unit": "ml"
+    },
+    {
+     "ref": "onion-medium",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "thinly sliced"
+    },
+    {
+     "ref": "pepper-bell",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "thinly sliced"
+    },
+    {
+     "ref": "garlic-clove",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "crushed"
+    },
+    {
+     "ref": "cumin-ground",
+     "quantity": 5,
+     "unit": "ml"
+    },
+    {
+     "ref": "smoked-paprika",
+     "quantity": 5,
+     "unit": "ml"
+    },
+    {
+     "ref": "chopped-tomatoes-tinned",
+     "quantity": 1,
+     "unit": "item"
+    },
+    {
+     "ref": "chickpeas-tinned",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "drained and rinsed"
+    },
+    {
+     "ref": "spinach",
+     "quantity": 80,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:onion-medium}} and {{ing:pepper-bell}} into thin strips. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Drain and rinse {{ing:chickpeas-tinned}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium-low heat, cook the onion and pepper in {{ing:olive-oil}} for 8 minutes.",
+     "duration_min": 8,
+     "how": "Stir every couple of minutes. If it starts to stick, add 2 tablespoons of water rather than more oil.",
+     "look_for": "Soft, floppy and sweet-smelling, with a little colour at the edges. Dark brown bits mean turn the heat down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Stir in the garlic, {{ing:cumin-ground}} and {{ing:smoked-paprika}}. Cook for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The spices smell warm and toasty. Stop before the garlic browns, or it turns bitter."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and the chickpeas. Simmer on medium for 10 minutes.",
+     "duration_min": 10,
+     "how": "Simmer means small bubbles breaking the surface, not a rolling boil. Stir now and then.",
+     "look_for": "Thick enough that a spoon dragged through leaves a gap for a second. Still watery? Give it 2 more minutes.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Stir in {{ing:spinach}} for 1 minute, until it wilts.",
+     "duration_min": 1,
+     "look_for": "Dark green and collapsed into the sauce. Season with salt and pepper.",
+     "technique": "wilt-greens"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a large frying pan with a lid (about 28 cm)",
     "a wooden spoon"
    ]
   },

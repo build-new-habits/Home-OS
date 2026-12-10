@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# scripts/world_pantry.py — 10 Dec 2026 v4
+# scripts/world_pantry.py — 10 Dec 2026 v5
+# v5: wholemeal flour (CoFID), for the new-recipe queue's soda bread.
 # v4: whey protein powder, for protein bars and bites (Graeme, 10 Dec 2026).
 # v3: the macro audit. Meat bought on the bone counted on the bone; duck
 # from labels for the cut (the old row was a whole duck's fat and skin);
@@ -207,6 +208,9 @@ SPEC = [
   dict(slug='whey-protein-powder', name='Whey protein powder, unflavoured', category='food_ambient', aliases=['protein powder', 'whey protein', 'whey protein powder', 'vanilla protein powder', 'unflavoured protein powder'], grams_per_ml=0.4,
        src=('us', 'Beverages, Protein powder whey based'),
        basis_extra='Flavoured powders add a little sugar; the figures barely change.'),
+  # v5: wholemeal flour, for the new soda bread (Graeme, 10 Dec 2026: "a full and impressive library").
+  dict(slug='flour-wholemeal', name='Wholemeal flour', category='food_ambient', aliases=['wholemeal flour', 'plain wholemeal flour', 'wholewheat flour', 'whole wheat flour', 'wholemeal plain flour'], grams_per_ml=0.55,
+       src=('uk', 'Flour, wheat, wholemeal')),
   dict(slug='five-spice', name='Chinese five-spice', category='food_ambient', aliases=['five spice', 'chinese five spice', '5 spice', 'five-spice powder'], grams_per_ml=0.45,
        src=('blend', {'star-anise': 1, 'cinnamon-ground': 1, 'fennel-seeds': 1, 'cloves': 1, 'black-pepper-ground': 1},
             'Worked out from its usual equal parts of star anise, cinnamon, fennel seed, cloves and pepper.')),
