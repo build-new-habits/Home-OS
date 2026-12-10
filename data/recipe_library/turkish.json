@@ -17,27 +17,44 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 40,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a vegetable peeler",
+    "a garlic crusher",
+    "a measuring jug and a kettle",
+    "a sieve",
+    "a large saucepan with a lid",
+    "a wooden spoon",
+    "a stick blender or jug blender"
+   ],
    "method_note": "Squeeze the lemon in at the table. It lifts the whole bowl.",
    "ingredients": [
     {
      "ref": "lentils-red-dry",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, chopped (1 cm)"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "cumin-ground",
@@ -67,7 +84,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "chilli-powder",
@@ -77,31 +95,64 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:onion-medium}} and {{ing:carrot-medium}}. Crush {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. Peel and chop {{ing:carrot-medium}}. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Pieces about 1 cm. They get blended, so neatness does not matter.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Heat {{ing:olive-oil}} in a large pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Measure out {{ing:cumin-ground}}, {{ing:paprika}} and {{ing:passata}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Fry onion and carrot 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} with boiling water. Rinse {{ing:lentils-red-dry}} in the sieve. About 3 minutes.",
+     "about_min": 3,
+     "how": "Rinse the lentils until the water runs clearer; it stops them frothing over."
     },
     {
-     "instruction": "Stir in garlic, {{ing:cumin-ground}}, {{ing:paprika}} and {{ing:passata}}. Cook 2 minutes.",
-     "duration_min": 2
+     "step_group": "The base",
+     "instruction": "On a medium heat, fry the onion and carrot in {{ing:olive-oil}} for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Use the large saucepan. Add a pinch of salt and stir every couple of minutes.",
+     "look_for": "Onion soft and see-through, carrot starting to soften. Dark brown edges: turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Rinse {{ing:lentils-red-dry}}. Add with {{ing:stock-vegetable}}."
+     "step_group": "The base",
+     "instruction": "Stir in the garlic, spices and passata. Cook on medium for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Smelling warm and spicy, the passata darkened slightly and thick."
     },
     {
-     "instruction": "Simmer (small bubbles) 25 minutes, until the lentils fall apart.",
-     "duration_min": 25
+     "step_group": "The soup",
+     "instruction": "Add the lentils and stock. Bring to the boil on high. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Bubbling all over. Skim off any froth with a spoon."
     },
     {
-     "instruction": "Blend until smooth."
+     "step_group": "The soup",
+     "instruction": "Simmer on low, lid ajar, for 25 minutes, until the lentils fall apart.",
+     "duration_min": 25,
+     "how": "Small bubbles only. Stir every 5 minutes so the lentils do not catch on the bottom.",
+     "look_for": "Lentils collapsed into a thick, golden soup, carrot soft. Too thick: add a splash of water.",
+     "technique": "cook-lentils"
     },
     {
-     "instruction": "Serve with wedges of {{ing:lemon}} and a pinch of {{ing:chilli-powder}}."
+     "step_group": "The soup",
+     "instruction": "Off the heat, blend for 1 minute, until smooth.",
+     "duration_min": 1,
+     "how": "Keep the stick blender's head under the surface so it does not spray. Taste and add salt if needed.",
+     "look_for": "Smooth and velvety, thick enough to coat a spoon.",
+     "note": "With a jug blender, fill it only half full with hot soup and hold the lid on with a tea towel."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into bowls. Serve with wedges of {{ing:lemon}} and a pinch of {{ing:chilli-powder}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Squeeze the lemon in at the table. It lifts the whole bowl."
     }
    ]
   },
@@ -115,22 +166,39 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 10,
+   "equipment": [
+    "a fine grater or garlic crusher",
+    "a small bowl and spoon",
+    "two plates",
+    "a wide, deep frying pan or shallow saucepan",
+    "four cups",
+    "a slotted spoon",
+    "kitchen paper",
+    "a small saucepan",
+    "a toaster"
+   ],
    "method_note": "The yoghurt is served at room temperature, the eggs hot, the butter sizzling.",
    "ingredients": [
     {
      "ref": "greek-yoghurt",
      "quantity": 200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "at room temperature"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "egg-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "each cracked into a cup"
     },
     {
      "ref": "butter-block",
@@ -155,35 +223,67 @@
     {
      "ref": "fresh-parsley",
      "quantity": 5,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Take {{ing:greek-yoghurt}} out of the fridge. Crush {{ing:garlic-clove}} into it. Stir."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:greek-yoghurt}} out of the fridge. Crush {{ing:garlic-clove}} into it with a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir well. It should be at room temperature when the hot eggs go on."
     },
     {
-     "instruction": "Spread the yoghurt over two plates."
+     "step_group": "Get ready",
+     "instruction": "Spread the yoghurt over the two plates. About 1 minute.",
+     "about_min": 1,
+     "how": "Swirl it out with the back of the spoon, leaving a dip in the middle for the eggs."
     },
     {
-     "instruction": "Bring a pan of water to a gentle simmer (small bubbles)."
+     "step_group": "Get ready",
+     "instruction": "Crack {{ing:egg-medium}} into four cups, one in each. Chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Fresh eggs hold together best in the water."
     },
     {
-     "instruction": "Crack in {{ing:egg-medium}}. Poach 3 minutes, until the whites are firm.",
-     "duration_min": 3
+     "step_group": "Eggs",
+     "instruction": "On a medium heat, bring 5 cm of water to a gentle simmer. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Small bubbles rising from the bottom, the surface barely moving. A rolling boil tears the whites."
     },
     {
-     "instruction": "Melt {{ing:butter-block}} in a small pan with {{ing:paprika}} and {{ing:chilli-powder}}.",
-     "while_waiting": true
+     "step_group": "Eggs",
+     "instruction": "Slide in the eggs one by one. Poach on low for 3 minutes, until the whites are set.",
+     "duration_min": 3,
+     "how": "Tip each cup right down at the water's surface so the egg slips in gently. Keep them apart.",
+     "look_for": "Whites firm and opaque, yolks still wobbly when the egg is lifted.",
+     "technique": "poach-egg"
     },
     {
-     "instruction": "Lift the eggs onto the yoghurt with a slotted spoon."
+     "step_group": "Eggs",
+     "instruction": "Melt {{ing:butter-block}} with {{ing:paprika}} and {{ing:chilli-powder}} on low for 2 minutes.",
+     "duration_min": 2,
+     "while_waiting": true,
+     "look_for": "Butter foaming and turned red. Smoking or dark brown: it has burnt; start again."
     },
     {
-     "instruction": "Spoon the red butter over. Scatter {{ing:fresh-parsley}}."
+     "step_group": "Eggs",
+     "instruction": "Toast {{ing:bread-slice-medium}} in the toaster for about 2 minutes.",
+     "duration_min": 2,
+     "while_waiting": true,
+     "look_for": "Golden and crisp."
     },
     {
-     "instruction": "Toast {{ing:bread-slice-medium}} for dipping."
+     "step_group": "To serve",
+     "instruction": "Lift the eggs onto the yoghurt with the slotted spoon. About 1 minute.",
+     "about_min": 1,
+     "how": "Rest the spoon on kitchen paper for a second so no water lands on the plate."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the red butter over. Scatter the parsley. Serve with the toast. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [

@@ -922,22 +922,38 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 35,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs",
+    "a heatproof bowl and a plate to cover it",
+    "a measuring jug and a kettle",
+    "a small bowl",
+    "a fork",
+    "a lemon squeezer"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "courgette",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "seeds out, cut into 3 cm pieces"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "couscous-dry",
@@ -957,41 +973,78 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:courgette}}, {{ing:pepper-bell}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:courgette}} into 2 cm chunks. Seed {{ing:pepper-bell}} and cut into 3 cm pieces. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Pieces roughly the same size, so they cook at the same pace."
     },
     {
-     "instruction": "Toss on a tray with half the {{ing:olive-oil}}. Roast 30 minutes.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut into 8 wedges through the root. About 2 minutes.",
+     "about_min": 2,
+     "how": "Leave the root on so the layers hold together."
     },
     {
-     "instruction": "Put {{ing:couscous-dry}} in a bowl with 300 ml boiling water.",
+     "step_group": "Roast",
+     "instruction": "Toss the vegetables in the tin with half of {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer. Crowded vegetables steam rather than brown."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Starting to brown underneath and soften.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the vegetables. Roast for 15 minutes more, until browned at the edges.",
+     "duration_min": 15,
+     "look_for": "Soft, with dark golden edges and the onion sweet. Blackened tips are fine; burnt pieces lift out."
+    },
+    {
+     "step_group": "Couscous",
+     "instruction": "Pour 300 ml boiling water over {{ing:couscous-dry}} in the bowl. Cover for 10 minutes.",
+     "duration_min": 10,
+     "while_waiting": true,
+     "look_for": "All the water soaked up, grains soft.",
+     "technique": "cook-couscous",
+     "note": "Couscous is made from wheat."
+    },
+    {
+     "step_group": "Couscous",
+     "instruction": "Mix {{ing:harissa-paste}} with the rest of the oil. Juice {{ing:lemon}}. Chop {{ing:fresh-coriander}}. About 3 minutes.",
+     "about_min": 3,
      "while_waiting": true
     },
     {
-     "instruction": "Cover and leave 10 minutes, then fluff with a fork.",
-     "duration_min": 10
+     "step_group": "To serve",
+     "instruction": "Fluff the couscous with a fork. Stir through the vegetables and harissa oil. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Grains separate and tinged red all over."
     },
     {
-     "instruction": "Mix {{ing:harissa-paste}} with the rest of the oil."
-    },
-    {
-     "instruction": "Stir the vegetables and harissa through the couscous."
-    },
-    {
-     "instruction": "Squeeze {{ing:lemon}} in. Chop {{ing:fresh-coriander}} over."
+     "step_group": "To serve",
+     "instruction": "Squeeze in the lemon juice. Scatter the coriander. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -1316,32 +1369,50 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 20,
+   "wait_minutes": 10,
+   "equipment": [
+    "a fine sieve",
+    "a medium saucepan with a lid",
+    "a measuring jug",
+    "a sharp knife and chopping board",
+    "a large bowl",
+    "a lemon squeezer",
+    "a fork"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "quinoa-dry",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "feta",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved"
     },
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (1 cm)"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "olive-oil",
@@ -1351,39 +1422,66 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Rinse {{ing:quinoa-dry}} under cold water.",
-     "note": "Rinsing takes the bitterness off."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:quinoa-dry}} in the fine sieve under cold water for 1 minute. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rub it between your fingers as the water runs. This takes the bitter coating off.",
+     "look_for": "Water running clear rather than frothy."
     },
     {
-     "instruction": "Cook it in 400 ml water 15 minutes, until the grains uncurl.",
-     "duration_min": 15
+     "step_group": "Cook",
+     "instruction": "On a high heat, bring the quinoa and 400 ml water to the boil. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Halve {{ing:cherry-tomato}} and chop {{ing:cucumber}} and {{ing:red-onion}}.",
+     "step_group": "Cook",
+     "instruction": "Cover. Simmer on low for 15 minutes, until the grains uncurl.",
+     "duration_min": 15,
+     "how": "Small bubbles only. Leave the lid on.",
+     "look_for": "Water absorbed, each grain see-through with a little white curl. Water left: drain it off.",
+     "technique": "cook-grains"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Halve {{ing:cherry-tomato}}. Dice {{ing:cucumber}}. Finely chop {{ing:red-onion}}. About 8 minutes.",
+     "about_min": 8,
+     "while_waiting": true,
+     "look_for": "Cucumber in 1 cm cubes, onion small enough to sit on a fork with everything else."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Juice {{ing:lemon}}. Chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2,
      "while_waiting": true
     },
     {
-     "instruction": "Drain the quinoa and cool it 10 minutes.",
-     "duration_min": 10
+     "step_group": "Cool",
+     "instruction": "Fluff the quinoa with a fork. Spread it in the large bowl to cool for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Warm, no longer steaming. Hot quinoa wilts the vegetables and melts the feta."
     },
     {
-     "instruction": "Mix in the vegetables."
+     "step_group": "To serve",
+     "instruction": "Mix in the vegetables, {{ing:olive-oil}}, the lemon juice and a pinch of salt. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:olive-oil}} and squeeze in {{ing:lemon}}."
-    },
-    {
-     "instruction": "Crumble {{ing:feta}} over. Chop {{ing:fresh-parsley}} on top."
+     "step_group": "To serve",
+     "instruction": "Crumble {{ing:feta}} over. Scatter the parsley. About 1 minute.",
+     "about_min": 1,
+     "note": "Feta is made with animal rennet unless the label says vegetarian."
     }
    ]
   },

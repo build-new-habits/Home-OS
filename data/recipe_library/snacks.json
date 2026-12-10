@@ -397,6 +397,20 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 12,
+   "wait_minutes": 120,
+   "equipment": [
+    "a 20 cm square tin",
+    "baking paper",
+    "a medium saucepan",
+    "a wooden spoon",
+    "a heatproof bowl that sits on a small pan",
+    "a small saucepan",
+    "a spatula",
+    "a sharp knife"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -417,7 +431,8 @@
     {
      "ref": "dark-chocolate",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into pieces"
     },
     {
      "ref": "sunflower-seeds",
@@ -427,26 +442,66 @@
    ],
    "steps": [
     {
-     "instruction": "Line a small tin."
+     "step_group": "Get ready",
+     "instruction": "Line the tin with baking paper, leaving some hanging over the sides. About 2 minutes.",
+     "about_min": 2,
+     "how": "The overhang works as handles for lifting the set slab out."
     },
     {
-     "instruction": "Warm {{ing:peanut-butter}} and {{ing:honey}} in a pan until loose."
+     "step_group": "Get ready",
+     "instruction": "Weigh out {{ing:oats-rolled}} and {{ing:sunflower-seeds}} into one bowl. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Take off the heat. Stir in {{ing:oats-rolled}} and {{ing:sunflower-seeds}}."
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:dark-chocolate}} into pieces in the heatproof bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Press firmly into the tin."
+     "step_group": "The base",
+     "instruction": "On a low heat, warm {{ing:peanut-butter}} with {{ing:honey}} for 3 minutes, stirring.",
+     "duration_min": 3,
+     "look_for": "Loose, smooth and runny. Bubbling or catching on the bottom: take it off the heat.",
+     "note": "Contains peanuts. Honey is not for babies under 1."
     },
     {
-     "instruction": "Melt {{ing:dark-chocolate}} in a bowl over hot water."
+     "step_group": "The base",
+     "instruction": "Off the heat, stir in the oats and seeds for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Every oat coated, no dry patches at the bottom of the pan."
     },
     {
-     "instruction": "Pour it over and spread flat."
+     "step_group": "The base",
+     "instruction": "Press firmly into the tin. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the back of the spoon or a sheet of baking paper and your hand. Push into the corners.",
+     "look_for": "Flat, even and packed tight. Loose mixture crumbles when you cut it."
     },
     {
-     "instruction": "Chill 2 hours, then cut into bars.",
-     "duration_min": 120
+     "step_group": "The topping",
+     "instruction": "On a low heat, melt the chocolate over simmering water for 5 minutes, stirring now and then.",
+     "duration_min": 5,
+     "how": "Put a few cm of water in the small pan and sit the bowl on top. The bowl should not touch the water.",
+     "look_for": "Smooth and glossy with no lumps. Grainy or thick: the bowl got too hot; take it off.",
+     "note": "Some dark chocolate contains milk. Check the label if that matters."
+    },
+    {
+     "step_group": "The topping",
+     "instruction": "Pour the chocolate over the base. Spread flat. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Set",
+     "instruction": "Chill in the fridge for 2 hours, until firm.",
+     "duration_min": 120,
+     "look_for": "Chocolate hard and the base firm when pressed in the middle."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift out by the paper. Cut into 12 bars. About 3 minutes.",
+     "about_min": 3,
+     "how": "Use a sharp knife dipped in hot water and dried. The chocolate cracks less.",
+     "note": "Keeps in a tin in a cool place for a week."
     }
    ],
    "swaps": [
@@ -763,6 +818,15 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 2,
+   "cook_minutes": 9,
+   "equipment": [
+    "a kettle",
+    "a medium saucepan",
+    "a colander",
+    "a serving bowl"
+   ],
    "method_note": "Eat the beans and leave the pods.",
    "ingredients": [
     {
@@ -778,22 +842,40 @@
     {
      "ref": "lime",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Boil a pan of water."
+     "step_group": "Get ready",
+     "instruction": "Boil the kettle. Cut {{ing:lime}} into wedges. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:edamame-frozen}}. Cook for 4 minutes, until bright green.",
-     "duration_min": 4
+     "step_group": "Cook",
+     "instruction": "Pour the water into the pan. Bring back to the boil on high. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Drain well."
+     "step_group": "Cook",
+     "instruction": "Add {{ing:edamame-frozen}}. Boil on high for 4 minutes, until bright green.",
+     "duration_min": 4,
+     "look_for": "Pods bright green and the beans inside tender when you squeeze one out. Dull olive green: overcooked.",
+     "technique": "boil-veg"
     },
     {
-     "instruction": "Toss with {{ing:salt}} and a squeeze of {{ing:lime}}."
+     "step_group": "Cook",
+     "instruction": "Drain well in the colander. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely",
+     "how": "Shake to get rid of the water so the salt sticks."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Toss with {{ing:salt}} and a squeeze of the lime. About 1 minute.",
+     "about_min": 1,
+     "note": "Eat the beans and leave the pods. Edamame are soya beans."
     }
    ],
    "swaps": [
@@ -1015,17 +1097,28 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 3,
+   "cook_minutes": 4,
+   "equipment": [
+    "a toaster",
+    "a sharp knife and chopping board",
+    "a tin opener",
+    "a fork"
+   ],
    "method_note": "Cheap, filling and full of omega-3. The bones are soft enough to eat.",
    "ingredients": [
     {
      "ref": "sardines-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "wholemeal-bread-slice",
@@ -1035,7 +1128,8 @@
     {
      "ref": "lemon",
      "quantity": 0.25,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into a wedge"
     },
     {
      "ref": "chilli-powder",
@@ -1045,16 +1139,27 @@
    ],
    "steps": [
     {
-     "instruction": "Toast {{ing:wholemeal-bread-slice}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. Open and drain {{ing:sardines-tinned}}. Cut {{ing:lemon}} into a wedge. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Halve {{ing:cherry-tomato}}. Put them on the toast."
+     "step_group": "Toast",
+     "instruction": "Toast {{ing:wholemeal-bread-slice}} for about 2 minutes, until golden.",
+     "duration_min": 2,
+     "look_for": "Golden and crisp enough to hold the topping without going soggy."
     },
     {
-     "instruction": "Drain {{ing:sardines-tinned}}. Lay them over the tomatoes."
+     "step_group": "To serve",
+     "instruction": "Put the tomatoes on the toast. Lay the sardines over. About 1 minute.",
+     "about_min": 1,
+     "how": "Squash the tomatoes a little with the fork so their juice soaks in.",
+     "note": "The bones are soft enough to eat. Sardines are fish; bread contains wheat."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}. Sprinkle with {{ing:chilli-powder}}."
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over. Sprinkle with {{ing:chilli-powder}}. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
