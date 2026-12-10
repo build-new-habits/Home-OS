@@ -3606,12 +3606,25 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 14,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "beef-sirloin",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -3626,12 +3639,14 @@
     {
      "ref": "shallot",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "green-peppercorns-brine",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained, lightly crushed"
     },
     {
      "ref": "double-cream",
@@ -3641,25 +3656,79 @@
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:beef-sirloin}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:beef-sirloin}} dry with kitchen paper. Season with {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Take them out of the fridge 20 minutes before if you can, so they cook evenly. Dry meat browns; wet meat steams."
     },
     {
-     "instruction": "Fry 3 minutes a side for medium-rare, turning once.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:shallot}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about the size of a grain of rice.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Rest on a warm plate 5 minutes.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:green-peppercorns-brine}} and crush lightly. Measure out {{ing:double-cream}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Press the peppercorns with the back of a spoon so a few split.",
+     "note": "Cream is made from milk."
     },
     {
-     "instruction": "Fry chopped {{ing:shallot}} in the pan 2 minutes. Add {{ing:green-peppercorns-brine}} and {{ing:double-cream}}. Bubble 2 minutes.",
-     "duration_min": 2
+     "step_group": "The meat",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Lay the steaks in. Fry for 3 minutes without moving them.",
+     "duration_min": 3,
+     "how": "Lay each steak away from you so the oil does not spit towards you. Leave a gap between them.",
+     "look_for": "A deep brown crust underneath, and the steak lets go of the pan. Grey and stuck: give it another 30 seconds.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the steaks. Fry for 3 minutes more, for medium-rare.",
+     "duration_min": 3,
+     "how": "Turn with tongs, not a fork, so the juices stay in. For medium, give them 1 more minute a side.",
+     "look_for": "Brown on both sides, and the middle feels soft but springy when pressed. Firm all over means well done.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the steaks onto the warm plate. Rest for 5 minutes.",
+     "duration_min": 5,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The steaks relax and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Fry the shallot in the pan for 2 minutes, until soft.",
+     "duration_min": 2,
+     "how": "Stir the shallot through the browned bits in the pan. Pour off all but about 1 tbsp of fat first if the pan looks greasy.",
+     "look_for": "Soft, see-through and picking up colour from the pan. Black at the edges: lower the heat.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the peppercorns and cream. Bubble for 2 minutes, until it coats a spoon.",
+     "duration_min": 2,
+     "how": "Stir, scraping up the brown bits from the bottom: they are flavour. Pour in any juices from the resting plate.",
+     "look_for": "Thick enough to coat the back of a spoon, a pale coffee colour. Oily or split: take it off the heat and stir in a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the steaks. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3673,12 +3742,25 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 14,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "beef-sirloin",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -3693,12 +3775,14 @@
     {
      "ref": "mushroom-chestnut",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced (5 mm)"
     },
     {
      "ref": "fresh-thyme",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves picked"
     },
     {
      "ref": "creme-fraiche",
@@ -3708,25 +3792,78 @@
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:beef-sirloin}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:beef-sirloin}} dry with kitchen paper. Season with {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Take them out of the fridge 20 minutes before if you can, so they cook evenly. Dry meat browns; wet meat steams."
     },
     {
-     "instruction": "Fry 3 minutes a side for medium-rare, turning once.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:mushroom-chestnut}} about 5 mm thick. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Even slices, so they brown at the same rate."
     },
     {
-     "instruction": "Rest on a warm plate 5 minutes.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Pull the leaves from {{ing:fresh-thyme}}. Measure out {{ing:creme-fraiche}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Run your fingers down each stalk against the way the leaves grow; the leaves strip off in one go.",
+     "note": "Crème fraîche is made from milk."
     },
     {
-     "instruction": "Fry sliced {{ing:mushroom-chestnut}} in the pan 4 minutes. Add {{ing:fresh-thyme}} and {{ing:creme-fraiche}}. Bubble 1 minute.",
-     "duration_min": 4
+     "step_group": "The meat",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Lay the steaks in. Fry for 3 minutes without moving them.",
+     "duration_min": 3,
+     "how": "Lay each steak away from you so the oil does not spit towards you. Leave a gap between them.",
+     "look_for": "A deep brown crust underneath, and the steak lets go of the pan. Grey and stuck: give it another 30 seconds.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the steaks. Fry for 3 minutes more, for medium-rare.",
+     "duration_min": 3,
+     "how": "Turn with tongs, not a fork, so the juices stay in. For medium, give them 1 more minute a side.",
+     "look_for": "Brown on both sides, and the middle feels soft but springy when pressed. Firm all over means well done.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the steaks onto the warm plate. Rest for 5 minutes.",
+     "duration_min": 5,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The steaks relax and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium-high. Fry the mushrooms in the pan for 4 minutes, until browned.",
+     "duration_min": 4,
+     "how": "Spread them out in the fat left in the pan. Stir every minute.",
+     "look_for": "Golden brown, shrunk, with no liquid left in the pan. Pale and wet: another minute.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Stir in the thyme and crème fraîche. Bubble for 1 minute.",
+     "duration_min": 1,
+     "how": "Pour in any juices from the resting plate as well.",
+     "look_for": "A creamy sauce coating the mushrooms. Too thick: stir in a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the steaks. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3740,12 +3877,25 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 14,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "beef-sirloin",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -3760,39 +3910,94 @@
     {
      "ref": "butter-unsalted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into pieces"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:beef-sirloin}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:beef-sirloin}} dry with kitchen paper. Season with {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Take them out of the fridge 20 minutes before if you can, so they cook evenly. Dry meat browns; wet meat steams."
     },
     {
-     "instruction": "Fry 3 minutes a side for medium-rare, turning once.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Finely chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Garlic a smooth paste; parsley pieces about the size of a grain of rice.",
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Rest on a warm plate 5 minutes.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into pieces. About 1 minute.",
+     "about_min": 1,
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Add {{ing:butter-unsalted}} and crushed {{ing:garlic-clove}} to the pan. Spoon over the meat. Scatter {{ing:fresh-parsley}}."
+     "step_group": "The meat",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Lay the steaks in. Fry for 3 minutes without moving them.",
+     "duration_min": 3,
+     "how": "Lay each steak away from you so the oil does not spit towards you. Leave a gap between them.",
+     "look_for": "A deep brown crust underneath, and the steak lets go of the pan. Grey and stuck: give it another 30 seconds.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the steaks. Fry for 3 minutes more, for medium-rare.",
+     "duration_min": 3,
+     "how": "Turn with tongs, not a fork, so the juices stay in. For medium, give them 1 more minute a side.",
+     "look_for": "Brown on both sides, and the middle feels soft but springy when pressed. Firm all over means well done.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the steaks onto the warm plate. Rest for 5 minutes.",
+     "duration_min": 5,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The steaks relax and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium-low. Melt the butter with the garlic for 1 minute, until foaming.",
+     "duration_min": 1,
+     "how": "Wipe out any burnt bits from the pan first. Swirl the pan so the butter melts evenly.",
+     "look_for": "Foaming and smelling sweetly of garlic, the garlic pale gold at most. Brown garlic tastes bitter: start again with fresh.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Take the pan off the heat. Stir in the parsley. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the garlic butter over the steaks. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3806,12 +4011,26 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 14,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "kitchen scissors",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "beef-sirloin",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -3836,30 +4055,80 @@
     {
      "ref": "chives",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "snipped"
     }
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:beef-sirloin}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:beef-sirloin}} dry with kitchen paper. Season with {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Take them out of the fridge 20 minutes before if you can, so they cook evenly. Dry meat browns; wet meat steams."
     },
     {
-     "instruction": "Fry 3 minutes a side for medium-rare, turning once.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Snip {{ing:chives}} into short lengths. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Rest on a warm plate 5 minutes.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:wholegrain-mustard}} and {{ing:double-cream}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Mustard is an allergen. Cream is made from milk."
     },
     {
-     "instruction": "Add {{ing:wholegrain-mustard}} and {{ing:double-cream}} to the pan. Bubble 2 minutes. Snip in {{ing:chives}}.",
-     "duration_min": 2
+     "step_group": "The meat",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Lay the steaks in. Fry for 3 minutes without moving them.",
+     "duration_min": 3,
+     "how": "Lay each steak away from you so the oil does not spit towards you. Leave a gap between them.",
+     "look_for": "A deep brown crust underneath, and the steak lets go of the pan. Grey and stuck: give it another 30 seconds.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the steaks. Fry for 3 minutes more, for medium-rare.",
+     "duration_min": 3,
+     "how": "Turn with tongs, not a fork, so the juices stay in. For medium, give them 1 more minute a side.",
+     "look_for": "Brown on both sides, and the middle feels soft but springy when pressed. Firm all over means well done.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the steaks onto the warm plate. Rest for 5 minutes.",
+     "duration_min": 5,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The steaks relax and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Stir the mustard and cream into the pan. Bubble for 2 minutes.",
+     "duration_min": 2,
+     "how": "Scrape up the brown bits from the bottom as you stir. Pour in any juices from the resting plate.",
+     "look_for": "Thick enough to coat a spoon, flecked with mustard seeds. Oily or split: off the heat, stir in a splash of water.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Take the pan off the heat. Stir in the chives. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the steaks. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3873,12 +4142,26 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 17,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "a probe thermometer, if you have one",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-chops",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -3893,12 +4176,14 @@
     {
      "ref": "shallot",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "green-peppercorns-brine",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained, lightly crushed"
     },
     {
      "ref": "double-cream",
@@ -3908,25 +4193,77 @@
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:pork-chops}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:pork-chops}} dry with kitchen paper. Season with {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Snip the fat edge in two or three places with scissors so the chops stay flat. Dry meat browns; wet meat steams."
     },
     {
-     "instruction": "Fry 5 minutes a side, until no longer pink in the middle.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:shallot}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about the size of a grain of rice.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Rest on a warm plate 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:green-peppercorns-brine}} and crush lightly. Measure out {{ing:double-cream}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Press the peppercorns with the back of a spoon so a few split.",
+     "note": "Cream is made from milk."
     },
     {
-     "instruction": "Fry chopped {{ing:shallot}} in the pan 2 minutes. Add {{ing:green-peppercorns-brine}} and {{ing:double-cream}}. Bubble 2 minutes.",
-     "duration_min": 2
+     "step_group": "The meat",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Lay the chops in. Fry for 5 minutes without moving them.",
+     "duration_min": 5,
+     "how": "Leave a gap between the chops. For crisp fat, hold each one on its fat edge with tongs for the last minute.",
+     "look_for": "Golden brown underneath, and the chop lets go of the pan. Smoking hard: turn the heat down a little."
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the chops. Fry for 5 minutes more, until cooked through.",
+     "duration_min": 5,
+     "how": "Push a probe thermometer into the thickest part, away from the bone, if you have one.",
+     "look_for": "70C in the middle, or clear juices and no pink when cut near the bone. Still pink: another 2 minutes."
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the pork chops onto the warm plate. Rest for 3 minutes.",
+     "duration_min": 3,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The chops relax and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Fry the shallot in the pan for 2 minutes, until soft.",
+     "duration_min": 2,
+     "how": "Stir the shallot through the browned bits in the pan. Pour off all but about 1 tbsp of fat first if the pan looks greasy.",
+     "look_for": "Soft, see-through and picking up colour from the pan. Black at the edges: lower the heat.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the peppercorns and cream. Bubble for 2 minutes, until it coats a spoon.",
+     "duration_min": 2,
+     "how": "Stir, scraping up the brown bits from the bottom: they are flavour. Pour in any juices from the resting plate.",
+     "look_for": "Thick enough to coat the back of a spoon, a pale coffee colour. Oily or split: take it off the heat and stir in a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the pork chops. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3940,12 +4277,26 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 18,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "a probe thermometer, if you have one",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-chops",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -3960,12 +4311,14 @@
     {
      "ref": "mushroom-chestnut",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced (5 mm)"
     },
     {
      "ref": "fresh-thyme",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves picked"
     },
     {
      "ref": "creme-fraiche",
@@ -3975,25 +4328,76 @@
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:pork-chops}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:pork-chops}} dry with kitchen paper. Season with {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Snip the fat edge in two or three places with scissors so the chops stay flat. Dry meat browns; wet meat steams."
     },
     {
-     "instruction": "Fry 5 minutes a side, until no longer pink in the middle.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:mushroom-chestnut}} about 5 mm thick. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Even slices, so they brown at the same rate."
     },
     {
-     "instruction": "Rest on a warm plate 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Pull the leaves from {{ing:fresh-thyme}}. Measure out {{ing:creme-fraiche}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Run your fingers down each stalk against the way the leaves grow; the leaves strip off in one go.",
+     "note": "Crème fraîche is made from milk."
     },
     {
-     "instruction": "Fry sliced {{ing:mushroom-chestnut}} in the pan 4 minutes. Add {{ing:fresh-thyme}} and {{ing:creme-fraiche}}. Bubble 1 minute.",
-     "duration_min": 4
+     "step_group": "The meat",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Lay the chops in. Fry for 5 minutes without moving them.",
+     "duration_min": 5,
+     "how": "Leave a gap between the chops. For crisp fat, hold each one on its fat edge with tongs for the last minute.",
+     "look_for": "Golden brown underneath, and the chop lets go of the pan. Smoking hard: turn the heat down a little."
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the chops. Fry for 5 minutes more, until cooked through.",
+     "duration_min": 5,
+     "how": "Push a probe thermometer into the thickest part, away from the bone, if you have one.",
+     "look_for": "70C in the middle, or clear juices and no pink when cut near the bone. Still pink: another 2 minutes."
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the pork chops onto the warm plate. Rest for 3 minutes.",
+     "duration_min": 3,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The chops relax and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium-high. Fry the mushrooms in the pan for 4 minutes, until browned.",
+     "duration_min": 4,
+     "how": "Spread them out in the fat left in the pan. Stir every minute.",
+     "look_for": "Golden brown, shrunk, with no liquid left in the pan. Pale and wet: another minute.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Stir in the thyme and crème fraîche. Bubble for 1 minute.",
+     "duration_min": 1,
+     "how": "Pour in any juices from the resting plate as well.",
+     "look_for": "A creamy sauce coating the mushrooms. Too thick: stir in a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the pork chops. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4007,12 +4411,26 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 16,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "a probe thermometer, if you have one",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-chops",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -4027,39 +4445,92 @@
     {
      "ref": "butter-unsalted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into pieces"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:pork-chops}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:pork-chops}} dry with kitchen paper. Season with {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Snip the fat edge in two or three places with scissors so the chops stay flat. Dry meat browns; wet meat steams."
     },
     {
-     "instruction": "Fry 5 minutes a side, until no longer pink in the middle.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Finely chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Garlic a smooth paste; parsley pieces about the size of a grain of rice.",
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Rest on a warm plate 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into pieces. About 1 minute.",
+     "about_min": 1,
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Add {{ing:butter-unsalted}} and crushed {{ing:garlic-clove}} to the pan. Spoon over the meat. Scatter {{ing:fresh-parsley}}."
+     "step_group": "The meat",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Lay the chops in. Fry for 5 minutes without moving them.",
+     "duration_min": 5,
+     "how": "Leave a gap between the chops. For crisp fat, hold each one on its fat edge with tongs for the last minute.",
+     "look_for": "Golden brown underneath, and the chop lets go of the pan. Smoking hard: turn the heat down a little."
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the chops. Fry for 5 minutes more, until cooked through.",
+     "duration_min": 5,
+     "how": "Push a probe thermometer into the thickest part, away from the bone, if you have one.",
+     "look_for": "70C in the middle, or clear juices and no pink when cut near the bone. Still pink: another 2 minutes."
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the pork chops onto the warm plate. Rest for 3 minutes.",
+     "duration_min": 3,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The chops relax and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium-low. Melt the butter with the garlic for 1 minute, until foaming.",
+     "duration_min": 1,
+     "how": "Wipe out any burnt bits from the pan first. Swirl the pan so the butter melts evenly.",
+     "look_for": "Foaming and smelling sweetly of garlic, the garlic pale gold at most. Brown garlic tastes bitter: start again with fresh.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Take the pan off the heat. Stir in the parsley. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the garlic butter over the pork chops. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4073,12 +4544,27 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 16,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "kitchen scissors",
+    "a probe thermometer, if you have one",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-chops",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -4103,30 +4589,78 @@
     {
      "ref": "chives",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "snipped"
     }
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:pork-chops}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:pork-chops}} dry with kitchen paper. Season with {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Snip the fat edge in two or three places with scissors so the chops stay flat. Dry meat browns; wet meat steams."
     },
     {
-     "instruction": "Fry 5 minutes a side, until no longer pink in the middle.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Snip {{ing:chives}} into short lengths. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Rest on a warm plate 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:wholegrain-mustard}} and {{ing:double-cream}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Mustard is an allergen. Cream is made from milk."
     },
     {
-     "instruction": "Add {{ing:wholegrain-mustard}} and {{ing:double-cream}} to the pan. Bubble 2 minutes. Snip in {{ing:chives}}.",
-     "duration_min": 2
+     "step_group": "The meat",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Lay the chops in. Fry for 5 minutes without moving them.",
+     "duration_min": 5,
+     "how": "Leave a gap between the chops. For crisp fat, hold each one on its fat edge with tongs for the last minute.",
+     "look_for": "Golden brown underneath, and the chop lets go of the pan. Smoking hard: turn the heat down a little."
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the chops. Fry for 5 minutes more, until cooked through.",
+     "duration_min": 5,
+     "how": "Push a probe thermometer into the thickest part, away from the bone, if you have one.",
+     "look_for": "70C in the middle, or clear juices and no pink when cut near the bone. Still pink: another 2 minutes."
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the pork chops onto the warm plate. Rest for 3 minutes.",
+     "duration_min": 3,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The chops relax and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Stir the mustard and cream into the pan. Bubble for 2 minutes.",
+     "duration_min": 2,
+     "how": "Scrape up the brown bits from the bottom as you stir. Pour in any juices from the resting plate.",
+     "look_for": "Thick enough to coat a spoon, flecked with mustard seeds. Oily or split: off the heat, stir in a splash of water.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Take the pan off the heat. Stir in the chives. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the pork chops. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4140,12 +4674,25 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 13,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "lamb-chops",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -4160,12 +4707,14 @@
     {
      "ref": "shallot",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "green-peppercorns-brine",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained, lightly crushed"
     },
     {
      "ref": "double-cream",
@@ -4175,25 +4724,79 @@
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:lamb-chops}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:lamb-chops}} dry with kitchen paper. Season with {{ing:salt}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Dry meat browns; wet meat steams. Lay them out on a board so they go into the pan in one move."
     },
     {
-     "instruction": "Fry 3 minutes a side, until browned but pink inside.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:shallot}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about the size of a grain of rice.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Rest on a warm plate 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:green-peppercorns-brine}} and crush lightly. Measure out {{ing:double-cream}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Press the peppercorns with the back of a spoon so a few split.",
+     "note": "Cream is made from milk."
     },
     {
-     "instruction": "Fry chopped {{ing:shallot}} in the pan 2 minutes. Add {{ing:green-peppercorns-brine}} and {{ing:double-cream}}. Bubble 2 minutes.",
-     "duration_min": 2
+     "step_group": "The meat",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Lay the chops in. Fry for 3 minutes without moving them.",
+     "duration_min": 3,
+     "how": "Leave a gap between them. If all 8 will not fit, fry in two batches and keep the first warm on the plate.",
+     "look_for": "A deep brown crust underneath and the fat starting to crisp. Grey and stuck: give it another 30 seconds.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the chops. Fry for 3 minutes more, until browned but pink inside.",
+     "duration_min": 3,
+     "how": "Turn with tongs. For less pink, give them 1 more minute a side.",
+     "look_for": "Brown on both sides, the meat soft but springy when pressed. Firm all over means well done.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the lamb chops onto the warm plate. Rest for 3 minutes.",
+     "duration_min": 3,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The chops relax and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Fry the shallot in the pan for 2 minutes, until soft.",
+     "duration_min": 2,
+     "how": "Stir the shallot through the browned bits in the pan. Pour off all but about 1 tbsp of fat first if the pan looks greasy.",
+     "look_for": "Soft, see-through and picking up colour from the pan. Black at the edges: lower the heat.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the peppercorns and cream. Bubble for 2 minutes, until it coats a spoon.",
+     "duration_min": 2,
+     "how": "Stir, scraping up the brown bits from the bottom: they are flavour. Pour in any juices from the resting plate.",
+     "look_for": "Thick enough to coat the back of a spoon, a pale coffee colour. Oily or split: take it off the heat and stir in a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the lamb chops. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4207,12 +4810,25 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 14,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "lamb-chops",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -4227,12 +4843,14 @@
     {
      "ref": "mushroom-chestnut",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced (5 mm)"
     },
     {
      "ref": "fresh-thyme",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves picked"
     },
     {
      "ref": "creme-fraiche",
@@ -4242,25 +4860,78 @@
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:lamb-chops}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:lamb-chops}} dry with kitchen paper. Season with {{ing:salt}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Dry meat browns; wet meat steams. Lay them out on a board so they go into the pan in one move."
     },
     {
-     "instruction": "Fry 3 minutes a side, until browned but pink inside.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:mushroom-chestnut}} about 5 mm thick. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Even slices, so they brown at the same rate."
     },
     {
-     "instruction": "Rest on a warm plate 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Pull the leaves from {{ing:fresh-thyme}}. Measure out {{ing:creme-fraiche}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Run your fingers down each stalk against the way the leaves grow; the leaves strip off in one go.",
+     "note": "Crème fraîche is made from milk."
     },
     {
-     "instruction": "Fry sliced {{ing:mushroom-chestnut}} in the pan 4 minutes. Add {{ing:fresh-thyme}} and {{ing:creme-fraiche}}. Bubble 1 minute.",
-     "duration_min": 4
+     "step_group": "The meat",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Lay the chops in. Fry for 3 minutes without moving them.",
+     "duration_min": 3,
+     "how": "Leave a gap between them. If all 8 will not fit, fry in two batches and keep the first warm on the plate.",
+     "look_for": "A deep brown crust underneath and the fat starting to crisp. Grey and stuck: give it another 30 seconds.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the chops. Fry for 3 minutes more, until browned but pink inside.",
+     "duration_min": 3,
+     "how": "Turn with tongs. For less pink, give them 1 more minute a side.",
+     "look_for": "Brown on both sides, the meat soft but springy when pressed. Firm all over means well done.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the lamb chops onto the warm plate. Rest for 3 minutes.",
+     "duration_min": 3,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The chops relax and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium-high. Fry the mushrooms in the pan for 4 minutes, until browned.",
+     "duration_min": 4,
+     "how": "Spread them out in the fat left in the pan. Stir every minute.",
+     "look_for": "Golden brown, shrunk, with no liquid left in the pan. Pale and wet: another minute.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Stir in the thyme and crème fraîche. Bubble for 1 minute.",
+     "duration_min": 1,
+     "how": "Pour in any juices from the resting plate as well.",
+     "look_for": "A creamy sauce coating the mushrooms. Too thick: stir in a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the lamb chops. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4274,12 +4945,25 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 12,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "lamb-chops",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -4294,39 +4978,94 @@
     {
      "ref": "butter-unsalted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into pieces"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:lamb-chops}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:lamb-chops}} dry with kitchen paper. Season with {{ing:salt}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Dry meat browns; wet meat steams. Lay them out on a board so they go into the pan in one move."
     },
     {
-     "instruction": "Fry 3 minutes a side, until browned but pink inside.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Finely chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Garlic a smooth paste; parsley pieces about the size of a grain of rice.",
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Rest on a warm plate 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into pieces. About 1 minute.",
+     "about_min": 1,
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Add {{ing:butter-unsalted}} and crushed {{ing:garlic-clove}} to the pan. Spoon over the meat. Scatter {{ing:fresh-parsley}}."
+     "step_group": "The meat",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Lay the chops in. Fry for 3 minutes without moving them.",
+     "duration_min": 3,
+     "how": "Leave a gap between them. If all 8 will not fit, fry in two batches and keep the first warm on the plate.",
+     "look_for": "A deep brown crust underneath and the fat starting to crisp. Grey and stuck: give it another 30 seconds.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the chops. Fry for 3 minutes more, until browned but pink inside.",
+     "duration_min": 3,
+     "how": "Turn with tongs. For less pink, give them 1 more minute a side.",
+     "look_for": "Brown on both sides, the meat soft but springy when pressed. Firm all over means well done.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the lamb chops onto the warm plate. Rest for 3 minutes.",
+     "duration_min": 3,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The chops relax and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium-low. Melt the butter with the garlic for 1 minute, until foaming.",
+     "duration_min": 1,
+     "how": "Wipe out any burnt bits from the pan first. Swirl the pan so the butter melts evenly.",
+     "look_for": "Foaming and smelling sweetly of garlic, the garlic pale gold at most. Brown garlic tastes bitter: start again with fresh.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Take the pan off the heat. Stir in the parsley. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the garlic butter over the lamb chops. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4340,12 +5079,26 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 12,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "kitchen scissors",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "lamb-chops",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -4370,30 +5123,80 @@
     {
      "ref": "chives",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "snipped"
     }
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:lamb-chops}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:lamb-chops}} dry with kitchen paper. Season with {{ing:salt}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Dry meat browns; wet meat steams. Lay them out on a board so they go into the pan in one move."
     },
     {
-     "instruction": "Fry 3 minutes a side, until browned but pink inside.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Snip {{ing:chives}} into short lengths. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Rest on a warm plate 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:wholegrain-mustard}} and {{ing:double-cream}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Mustard is an allergen. Cream is made from milk."
     },
     {
-     "instruction": "Add {{ing:wholegrain-mustard}} and {{ing:double-cream}} to the pan. Bubble 2 minutes. Snip in {{ing:chives}}.",
-     "duration_min": 2
+     "step_group": "The meat",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Lay the chops in. Fry for 3 minutes without moving them.",
+     "duration_min": 3,
+     "how": "Leave a gap between them. If all 8 will not fit, fry in two batches and keep the first warm on the plate.",
+     "look_for": "A deep brown crust underneath and the fat starting to crisp. Grey and stuck: give it another 30 seconds.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the chops. Fry for 3 minutes more, until browned but pink inside.",
+     "duration_min": 3,
+     "how": "Turn with tongs. For less pink, give them 1 more minute a side.",
+     "look_for": "Brown on both sides, the meat soft but springy when pressed. Firm all over means well done.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the lamb chops onto the warm plate. Rest for 3 minutes.",
+     "duration_min": 3,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The chops relax and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Stir the mustard and cream into the pan. Bubble for 2 minutes.",
+     "duration_min": 2,
+     "how": "Scrape up the brown bits from the bottom as you stir. Pour in any juices from the resting plate.",
+     "look_for": "Thick enough to coat a spoon, flecked with mustard seeds. Oily or split: off the heat, stir in a splash of water.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Take the pan off the heat. Stir in the chives. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the lamb chops. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4407,12 +5210,26 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 19,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "a probe thermometer, if you have one",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-breast-skinless",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -4427,12 +5244,14 @@
     {
      "ref": "shallot",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "green-peppercorns-brine",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained, lightly crushed"
     },
     {
      "ref": "double-cream",
@@ -4442,25 +5261,79 @@
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:chicken-breast-skinless}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:chicken-breast-skinless}} dry with kitchen paper. Season with {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "If one end is much thicker, press it flatter with the heel of your hand so it cooks evenly. Wash your hands after."
     },
     {
-     "instruction": "Fry 6 minutes a side, until cooked through.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:shallot}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about the size of a grain of rice.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Rest on a warm plate 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:green-peppercorns-brine}} and crush lightly. Measure out {{ing:double-cream}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Press the peppercorns with the back of a spoon so a few split.",
+     "note": "Cream is made from milk."
     },
     {
-     "instruction": "Fry chopped {{ing:shallot}} in the pan 2 minutes. Add {{ing:green-peppercorns-brine}} and {{ing:double-cream}}. Bubble 2 minutes.",
-     "duration_min": 2
+     "step_group": "The meat",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Lay the chicken in. Fry for 6 minutes without moving it.",
+     "duration_min": 6,
+     "how": "Lay each breast away from you, smooth side down, with a gap between them.",
+     "look_for": "Golden brown underneath, white creeping up the sides, letting go of the pan. Dark brown at 3 minutes: turn the heat down.",
+     "technique": "pan-fry-chicken"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the chicken. Fry for 6 minutes more, until cooked through.",
+     "duration_min": 6,
+     "how": "Push a probe thermometer into the thickest part, if you have one, or cut into it.",
+     "look_for": "75C in the thickest part, white all the way through with clear juices. Any pink: another 2 minutes, then check again.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the chicken onto the warm plate. Rest for 3 minutes.",
+     "duration_min": 3,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The chicken relaxes and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Fry the shallot in the pan for 2 minutes, until soft.",
+     "duration_min": 2,
+     "how": "Stir the shallot through the browned bits in the pan. Pour off all but about 1 tbsp of fat first if the pan looks greasy.",
+     "look_for": "Soft, see-through and picking up colour from the pan. Black at the edges: lower the heat.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the peppercorns and cream. Bubble for 2 minutes, until it coats a spoon.",
+     "duration_min": 2,
+     "how": "Stir, scraping up the brown bits from the bottom: they are flavour. Pour in any juices from the resting plate.",
+     "look_for": "Thick enough to coat the back of a spoon, a pale coffee colour. Oily or split: take it off the heat and stir in a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the chicken. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4474,12 +5347,26 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 20,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "a probe thermometer, if you have one",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-breast-skinless",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -4494,12 +5381,14 @@
     {
      "ref": "mushroom-chestnut",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced (5 mm)"
     },
     {
      "ref": "fresh-thyme",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves picked"
     },
     {
      "ref": "creme-fraiche",
@@ -4509,25 +5398,78 @@
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:chicken-breast-skinless}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:chicken-breast-skinless}} dry with kitchen paper. Season with {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "If one end is much thicker, press it flatter with the heel of your hand so it cooks evenly. Wash your hands after."
     },
     {
-     "instruction": "Fry 6 minutes a side, until cooked through.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:mushroom-chestnut}} about 5 mm thick. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Even slices, so they brown at the same rate."
     },
     {
-     "instruction": "Rest on a warm plate 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Pull the leaves from {{ing:fresh-thyme}}. Measure out {{ing:creme-fraiche}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Run your fingers down each stalk against the way the leaves grow; the leaves strip off in one go.",
+     "note": "Crème fraîche is made from milk."
     },
     {
-     "instruction": "Fry sliced {{ing:mushroom-chestnut}} in the pan 4 minutes. Add {{ing:fresh-thyme}} and {{ing:creme-fraiche}}. Bubble 1 minute.",
-     "duration_min": 4
+     "step_group": "The meat",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Lay the chicken in. Fry for 6 minutes without moving it.",
+     "duration_min": 6,
+     "how": "Lay each breast away from you, smooth side down, with a gap between them.",
+     "look_for": "Golden brown underneath, white creeping up the sides, letting go of the pan. Dark brown at 3 minutes: turn the heat down.",
+     "technique": "pan-fry-chicken"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the chicken. Fry for 6 minutes more, until cooked through.",
+     "duration_min": 6,
+     "how": "Push a probe thermometer into the thickest part, if you have one, or cut into it.",
+     "look_for": "75C in the thickest part, white all the way through with clear juices. Any pink: another 2 minutes, then check again.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the chicken onto the warm plate. Rest for 3 minutes.",
+     "duration_min": 3,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The chicken relaxes and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium-high. Fry the mushrooms in the pan for 4 minutes, until browned.",
+     "duration_min": 4,
+     "how": "Spread them out in the fat left in the pan. Stir every minute.",
+     "look_for": "Golden brown, shrunk, with no liquid left in the pan. Pale and wet: another minute.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Stir in the thyme and crème fraîche. Bubble for 1 minute.",
+     "duration_min": 1,
+     "how": "Pour in any juices from the resting plate as well.",
+     "look_for": "A creamy sauce coating the mushrooms. Too thick: stir in a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the chicken. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4541,12 +5483,26 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 18,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "a probe thermometer, if you have one",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-breast-skinless",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -4561,39 +5517,94 @@
     {
      "ref": "butter-unsalted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into pieces"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:chicken-breast-skinless}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:chicken-breast-skinless}} dry with kitchen paper. Season with {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "If one end is much thicker, press it flatter with the heel of your hand so it cooks evenly. Wash your hands after."
     },
     {
-     "instruction": "Fry 6 minutes a side, until cooked through.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Finely chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Garlic a smooth paste; parsley pieces about the size of a grain of rice.",
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Rest on a warm plate 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into pieces. About 1 minute.",
+     "about_min": 1,
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Add {{ing:butter-unsalted}} and crushed {{ing:garlic-clove}} to the pan. Spoon over the meat. Scatter {{ing:fresh-parsley}}."
+     "step_group": "The meat",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Lay the chicken in. Fry for 6 minutes without moving it.",
+     "duration_min": 6,
+     "how": "Lay each breast away from you, smooth side down, with a gap between them.",
+     "look_for": "Golden brown underneath, white creeping up the sides, letting go of the pan. Dark brown at 3 minutes: turn the heat down.",
+     "technique": "pan-fry-chicken"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the chicken. Fry for 6 minutes more, until cooked through.",
+     "duration_min": 6,
+     "how": "Push a probe thermometer into the thickest part, if you have one, or cut into it.",
+     "look_for": "75C in the thickest part, white all the way through with clear juices. Any pink: another 2 minutes, then check again.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the chicken onto the warm plate. Rest for 3 minutes.",
+     "duration_min": 3,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The chicken relaxes and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium-low. Melt the butter with the garlic for 1 minute, until foaming.",
+     "duration_min": 1,
+     "how": "Wipe out any burnt bits from the pan first. Swirl the pan so the butter melts evenly.",
+     "look_for": "Foaming and smelling sweetly of garlic, the garlic pale gold at most. Brown garlic tastes bitter: start again with fresh.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Take the pan off the heat. Stir in the parsley. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the garlic butter over the chicken. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4607,12 +5618,27 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 18,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "kitchen scissors",
+    "a probe thermometer, if you have one",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-breast-skinless",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -4637,30 +5663,80 @@
     {
      "ref": "chives",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "snipped"
     }
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:chicken-breast-skinless}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:chicken-breast-skinless}} dry with kitchen paper. Season with {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "If one end is much thicker, press it flatter with the heel of your hand so it cooks evenly. Wash your hands after."
     },
     {
-     "instruction": "Fry 6 minutes a side, until cooked through.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Snip {{ing:chives}} into short lengths. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Rest on a warm plate 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:wholegrain-mustard}} and {{ing:double-cream}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Mustard is an allergen. Cream is made from milk."
     },
     {
-     "instruction": "Add {{ing:wholegrain-mustard}} and {{ing:double-cream}} to the pan. Bubble 2 minutes. Snip in {{ing:chives}}.",
-     "duration_min": 2
+     "step_group": "The meat",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Lay the chicken in. Fry for 6 minutes without moving it.",
+     "duration_min": 6,
+     "how": "Lay each breast away from you, smooth side down, with a gap between them.",
+     "look_for": "Golden brown underneath, white creeping up the sides, letting go of the pan. Dark brown at 3 minutes: turn the heat down.",
+     "technique": "pan-fry-chicken"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the chicken. Fry for 6 minutes more, until cooked through.",
+     "duration_min": 6,
+     "how": "Push a probe thermometer into the thickest part, if you have one, or cut into it.",
+     "look_for": "75C in the thickest part, white all the way through with clear juices. Any pink: another 2 minutes, then check again.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the chicken onto the warm plate. Rest for 3 minutes.",
+     "duration_min": 3,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The chicken relaxes and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Stir the mustard and cream into the pan. Bubble for 2 minutes.",
+     "duration_min": 2,
+     "how": "Scrape up the brown bits from the bottom as you stir. Pour in any juices from the resting plate.",
+     "look_for": "Thick enough to coat a spoon, flecked with mustard seeds. Oily or split: off the heat, stir in a splash of water.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Take the pan off the heat. Stir in the chives. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the chicken. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4674,12 +5750,26 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 19,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "a heatproof bowl for the fat",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "duck-breast",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin scored"
     },
     {
      "ref": "olive-oil",
@@ -4694,12 +5784,14 @@
     {
      "ref": "shallot",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "green-peppercorns-brine",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained, lightly crushed"
     },
     {
      "ref": "double-cream",
@@ -4709,25 +5801,85 @@
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:duck-breast}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:duck-breast}} dry. Score the skin in a criss-cross. Rub with {{ing:salt}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut through the skin and fat about 1 cm apart with a sharp knife, but not into the meat. The cuts let the fat melt out.",
+     "look_for": "Lines through the skin with the pink meat showing only faintly. Cuts into the meat let juice escape."
     },
     {
-     "instruction": "Start skin side down in a cold pan. Fry 8 minutes, then 3 minutes on the other side.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:shallot}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about the size of a grain of rice.",
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Rest on a warm plate 5 minutes.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:green-peppercorns-brine}} and crush lightly. Measure out {{ing:double-cream}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Press the peppercorns with the back of a spoon so a few split.",
+     "note": "Cream is made from milk."
     },
     {
-     "instruction": "Fry chopped {{ing:shallot}} in the pan 2 minutes. Add {{ing:green-peppercorns-brine}} and {{ing:double-cream}}. Bubble 2 minutes.",
-     "duration_min": 2
+     "step_group": "The meat",
+     "instruction": "Lay the duck skin side down in the cold frying pan with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Starting cold lets the fat melt out slowly, so the skin turns crisp instead of burning."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Turn the heat to medium. Fry for 8 minutes, skin side down, without moving.",
+     "duration_min": 8,
+     "how": "The fat will melt and bubble around the duck. Press each breast flat with the tongs for the first minute.",
+     "look_for": "Deep golden, crisp skin and a good pool of melted fat. Smoking or blackening: turn the heat down."
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Pour most of the fat into a heatproof bowl, leaving about 1 tbsp. About 1 minute.",
+     "about_min": 1,
+     "how": "Hold the duck back with the tongs and tip the pan away from you. The fat is very hot.",
+     "note": "Keep the duck fat in the fridge for roast potatoes."
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the duck. Cook for 3 minutes, for pink in the middle.",
+     "duration_min": 3,
+     "look_for": "Browned underneath and springy when pressed. For less pink, give it 2 minutes more.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the duck onto the warm plate. Rest for 5 minutes.",
+     "duration_min": 5,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The duck relaxes and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Fry the shallot in the pan for 2 minutes, until soft.",
+     "duration_min": 2,
+     "how": "Stir the shallot through the browned bits in the pan. Pour off all but about 1 tbsp of fat first if the pan looks greasy.",
+     "look_for": "Soft, see-through and picking up colour from the pan. Black at the edges: lower the heat.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the peppercorns and cream. Bubble for 2 minutes, until it coats a spoon.",
+     "duration_min": 2,
+     "how": "Stir, scraping up the brown bits from the bottom: they are flavour. Pour in any juices from the resting plate.",
+     "look_for": "Thick enough to coat the back of a spoon, a pale coffee colour. Oily or split: take it off the heat and stir in a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the duck. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4741,12 +5893,26 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 19,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "a heatproof bowl for the fat",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "duck-breast",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin scored"
     },
     {
      "ref": "olive-oil",
@@ -4761,12 +5927,14 @@
     {
      "ref": "mushroom-chestnut",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced (5 mm)"
     },
     {
      "ref": "fresh-thyme",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves picked"
     },
     {
      "ref": "creme-fraiche",
@@ -4776,25 +5944,84 @@
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:duck-breast}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:duck-breast}} dry. Score the skin in a criss-cross. Rub with {{ing:salt}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut through the skin and fat about 1 cm apart with a sharp knife, but not into the meat. The cuts let the fat melt out.",
+     "look_for": "Lines through the skin with the pink meat showing only faintly. Cuts into the meat let juice escape."
     },
     {
-     "instruction": "Start skin side down in a cold pan. Fry 8 minutes, then 3 minutes on the other side.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:mushroom-chestnut}} about 5 mm thick. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Even slices, so they brown at the same rate."
     },
     {
-     "instruction": "Rest on a warm plate 5 minutes.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Pull the leaves from {{ing:fresh-thyme}}. Measure out {{ing:creme-fraiche}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Run your fingers down each stalk against the way the leaves grow; the leaves strip off in one go.",
+     "note": "Crème fraîche is made from milk."
     },
     {
-     "instruction": "Fry sliced {{ing:mushroom-chestnut}} in the pan 4 minutes. Add {{ing:fresh-thyme}} and {{ing:creme-fraiche}}. Bubble 1 minute.",
-     "duration_min": 4
+     "step_group": "The meat",
+     "instruction": "Lay the duck skin side down in the cold frying pan with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Starting cold lets the fat melt out slowly, so the skin turns crisp instead of burning."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Turn the heat to medium. Fry for 8 minutes, skin side down, without moving.",
+     "duration_min": 8,
+     "how": "The fat will melt and bubble around the duck. Press each breast flat with the tongs for the first minute.",
+     "look_for": "Deep golden, crisp skin and a good pool of melted fat. Smoking or blackening: turn the heat down."
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Pour most of the fat into a heatproof bowl, leaving about 1 tbsp. About 1 minute.",
+     "about_min": 1,
+     "how": "Hold the duck back with the tongs and tip the pan away from you. The fat is very hot.",
+     "note": "Keep the duck fat in the fridge for roast potatoes."
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the duck. Cook for 3 minutes, for pink in the middle.",
+     "duration_min": 3,
+     "look_for": "Browned underneath and springy when pressed. For less pink, give it 2 minutes more.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the duck onto the warm plate. Rest for 5 minutes.",
+     "duration_min": 5,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The duck relaxes and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium-high. Fry the mushrooms in the pan for 4 minutes, until browned.",
+     "duration_min": 4,
+     "how": "Spread them out in the fat left in the pan. Stir every minute.",
+     "look_for": "Golden brown, shrunk, with no liquid left in the pan. Pale and wet: another minute.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Stir in the thyme and crème fraîche. Bubble for 1 minute.",
+     "duration_min": 1,
+     "how": "Pour in any juices from the resting plate as well.",
+     "look_for": "A creamy sauce coating the mushrooms. Too thick: stir in a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the duck. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4808,12 +6035,26 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 19,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "a heatproof bowl for the fat",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "warm plates to serve"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "duck-breast",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin scored"
     },
     {
      "ref": "olive-oil",
@@ -4828,39 +6069,100 @@
     {
      "ref": "butter-unsalted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into pieces"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:duck-breast}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, tongs and a plate for resting somewhere warm. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:duck-breast}} dry. Score the skin in a criss-cross. Rub with {{ing:salt}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut through the skin and fat about 1 cm apart with a sharp knife, but not into the meat. The cuts let the fat melt out.",
+     "look_for": "Lines through the skin with the pink meat showing only faintly. Cuts into the meat let juice escape."
     },
     {
-     "instruction": "Start skin side down in a cold pan. Fry 8 minutes, then 3 minutes on the other side.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Finely chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Garlic a smooth paste; parsley pieces about the size of a grain of rice.",
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Rest on a warm plate 5 minutes.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into pieces. About 1 minute.",
+     "about_min": 1,
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Add {{ing:butter-unsalted}} and crushed {{ing:garlic-clove}} to the pan. Spoon over the meat. Scatter {{ing:fresh-parsley}}."
+     "step_group": "The meat",
+     "instruction": "Lay the duck skin side down in the cold frying pan with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Starting cold lets the fat melt out slowly, so the skin turns crisp instead of burning."
     },
     {
-     "instruction": "Spoon the sauce over to serve."
+     "step_group": "The meat",
+     "instruction": "Turn the heat to medium. Fry for 8 minutes, skin side down, without moving.",
+     "duration_min": 8,
+     "how": "The fat will melt and bubble around the duck. Press each breast flat with the tongs for the first minute.",
+     "look_for": "Deep golden, crisp skin and a good pool of melted fat. Smoking or blackening: turn the heat down."
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Pour most of the fat into a heatproof bowl, leaving about 1 tbsp. About 1 minute.",
+     "about_min": 1,
+     "how": "Hold the duck back with the tongs and tip the pan away from you. The fat is very hot.",
+     "note": "Keep the duck fat in the fridge for roast potatoes."
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Turn the duck. Cook for 3 minutes, for pink in the middle.",
+     "duration_min": 3,
+     "look_for": "Browned underneath and springy when pressed. For less pink, give it 2 minutes more.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "The meat",
+     "instruction": "Lift the duck onto the warm plate. Rest for 5 minutes.",
+     "duration_min": 5,
+     "how": "Keep the pan on the hob: the sauce is made in it while the meat rests.",
+     "look_for": "The duck relaxes and a little juice gathers on the plate. Pour that juice into the sauce.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium-low. Melt the butter with the garlic for 1 minute, until foaming.",
+     "duration_min": 1,
+     "how": "Wipe out any burnt bits from the pan first. Swirl the pan so the butter melts evenly.",
+     "look_for": "Foaming and smelling sweetly of garlic, the garlic pale gold at most. Brown garlic tastes bitter: start again with fresh.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Take the pan off the heat. Stir in the parsley. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the garlic butter over the duck. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4874,12 +6176,26 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 22,
+   "equipment": [
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a citrus squeezer",
+    "2 bowls",
+    "a whisk",
+    "a large non-stick frying pan (about 28 cm)",
+    "a fish slice",
+    "a baking tray lined with kitchen paper"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "sweetcorn-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained"
     },
     {
      "ref": "flour-self-raising",
@@ -4889,7 +6205,8 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "milk-whole",
@@ -4899,7 +6216,8 @@
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "vegetable-oil",
@@ -4909,30 +6227,85 @@
     {
      "ref": "avocado",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "diced (1 cm)"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Whisk {{ing:flour-self-raising}}, {{ing:egg-medium}} and {{ing:milk-whole}} to a thick batter."
+     "step_group": "Get ready",
+     "instruction": "Turn the oven to 100C. Put out the bowls, frying pan and lined tray. About 1 minute.",
+     "about_min": 1,
+     "how": "The low oven keeps the first fritters warm while the rest fry."
     },
     {
-     "instruction": "Stir in drained {{ing:sweetcorn-tinned}} and sliced {{ing:spring-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:sweetcorn-tinned}} in the sieve. Shake it dry. About 1 minute.",
+     "about_min": 1,
+     "how": "Wet sweetcorn thins the batter and makes the oil spit, so shake it well."
     },
     {
-     "instruction": "Put a frying pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Thin rings, white and green parts both."
     },
     {
-     "instruction": "Fry spoonfuls 3 minutes a side, until golden.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Dice {{ing:avocado}}. Toss it in a small bowl with the juice of {{ing:lime}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Halve the avocado around the stone, twist apart, lift out the stone, then scoop out and dice. The lime stops it browning.",
+     "look_for": "Pieces about 1 cm."
     },
     {
-     "instruction": "Dice {{ing:avocado}} with the juice of {{ing:lime}}. Spoon on top."
+     "step_group": "The batter",
+     "instruction": "Whisk {{ing:flour-self-raising}}, {{ing:egg-medium}} and {{ing:milk-whole}} to a thick batter. About 2 minutes.",
+     "about_min": 2,
+     "how": "Make a well in the flour, add the eggs and milk, and whisk from the middle outwards.",
+     "look_for": "Thick and smooth, dropping slowly off the whisk, with no dry flour.",
+     "note": "Contains wheat, egg and milk."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Stir in the sweetcorn and spring onion. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Heat {{ing:vegetable-oil}} in the frying pan on a medium heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers, and a drop of batter sizzles at once. Smoking: lift the pan off the heat for a moment."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Drop in 4 heaped tablespoons of batter. Fry for 3 minutes, until golden underneath.",
+     "duration_min": 3,
+     "how": "Leave space between them and press each one a little flatter with the back of the spoon.",
+     "look_for": "Bubbles on top, edges set, golden brown underneath. Dark brown before 3 minutes: turn the heat down."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Turn the fritters. Fry for 3 minutes more, until golden and set.",
+     "duration_min": 3,
+     "how": "Slide the fish slice right under each one and turn it away from you.",
+     "look_for": "Golden on both sides and springy in the middle, with no wet batter when pressed."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Move them to the tray in the oven. Fry the rest in 2 batches, 3 minutes a side.",
+     "duration_min": 12,
+     "look_for": "Every fritter golden on both sides. Pan looking dry: add a little more of the oil from the bottle before the next batch."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the avocado salsa on top. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4946,17 +6319,31 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 14,
+   "equipment": [
+    "a sieve",
+    "a mixing bowl",
+    "a potato masher or fork",
+    "a sharp knife and chopping board",
+    "a large non-stick frying pan (about 28 cm)",
+    "a fish slice",
+    "a plate lined with kitchen paper"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "peas-frozen",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "defrosted, lightly crushed"
     },
     {
      "ref": "feta",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "flour-self-raising",
@@ -4966,12 +6353,14 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "olive-oil",
@@ -4981,17 +6370,64 @@
    ],
    "steps": [
     {
-     "instruction": "Defrost {{ing:peas-frozen}}. Crush lightly."
+     "step_group": "Get ready",
+     "instruction": "Run {{ing:peas-frozen}} under the warm tap in the sieve for 2 minutes, until thawed. Shake dry.",
+     "about_min": 2,
+     "how": "Shake the sieve as the water runs so they thaw evenly.",
+     "look_for": "No ice left and the peas soft enough to squash."
     },
     {
-     "instruction": "Mix with crumbled {{ing:feta}}, {{ing:flour-self-raising}}, {{ing:egg-medium}} and chopped {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "Crush the peas lightly in the mixing bowl. About 2 minutes.",
+     "about_min": 2,
+     "how": "Press with the masher or a fork a few times.",
+     "look_for": "About half crushed, half whole. A smooth paste makes heavy fritters."
     },
     {
-     "instruction": "Put a frying pan on a medium heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:feta}}. Finely chop {{ing:fresh-mint}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Feta in pea-sized crumbs; mint pieces about the size of a grain of rice.",
+     "note": "Feta is made from milk. Some feta uses animal rennet: check the label if cooking for vegetarians."
     },
     {
-     "instruction": "Fry spoonfuls 3 minutes a side, until golden.",
-     "duration_min": 3
+     "step_group": "The mix",
+     "instruction": "Stir the feta, mint, {{ing:flour-self-raising}} and {{ing:egg-medium}} into the peas. About 2 minutes.",
+     "about_min": 2,
+     "how": "Beat the eggs in a cup first, then stir everything together with a spoon.",
+     "look_for": "A thick, sticky mix that holds its shape on a spoon.",
+     "note": "Contains wheat and egg."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers, and a little of the mix sizzles at once."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Drop in heaped tablespoons of the mix. Fry for 3 minutes, until golden underneath.",
+     "duration_min": 3,
+     "how": "Fit about 6 in the pan with space between them. Press each one flatter with the back of the spoon.",
+     "look_for": "Golden brown underneath, edges firm. Dark brown before 3 minutes: turn the heat down."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Turn them. Fry for 3 minutes more, until golden.",
+     "duration_min": 3,
+     "how": "Slide the fish slice right under each one; they are soft until cooked.",
+     "look_for": "Golden on both sides and firm in the middle when pressed."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Lift onto the lined plate. Fry the rest of the mix, 3 minutes a side.",
+     "duration_min": 6,
+     "look_for": "Every fritter golden and firm. Pan dry: add a little more oil before the batch."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve warm. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -5006,21 +6442,37 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 28,
+   "equipment": [
+    "a vegetable peeler",
+    "a box grater",
+    "a large bowl",
+    "a clean tea towel",
+    "a non-stick frying pan (about 24 cm)",
+    "a large flat plate, wider than the pan",
+    "a fish slice",
+    "warm plates"
+   ],
    "ingredients": [
     {
      "ref": "potato-large",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, coarsely grated"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "coarsely grated"
     },
     {
      "ref": "butter-unsalted",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved"
     },
     {
      "ref": "egg-medium",
@@ -5030,21 +6482,74 @@
    ],
    "steps": [
     {
-     "instruction": "Grate {{ing:potato-large}} and {{ing:onion-medium}}. Squeeze out the water in a clean tea towel."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-large}}. Grate on the coarse side into the bowl. About 6 minutes.",
+     "about_min": 6,
+     "how": "Grate along the length of the potato for long strands; they hold together better.",
+     "look_for": "Long, thick strands."
     },
     {
-     "instruction": "Melt half of {{ing:butter-unsalted}} in a frying pan."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:onion-medium}}. Grate it coarsely into the potato. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Press in the potato. Fry 10 minutes, until golden underneath.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Squeeze the water out of the potato and onion in the tea towel. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tip it into the middle of the towel, gather the corners and twist hard over the sink. Add a pinch of salt after, if you like.",
+     "look_for": "Only a drop or two comes out when you squeeze again. Wet potato steams and will not crisp."
     },
     {
-     "instruction": "Slide onto a plate. Flip back into the pan. Fry 10 minutes more.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} in half. Crack {{ing:egg-medium}} into a cup. About 1 minute.",
+     "about_min": 1,
+     "note": "Butter is made from milk. Contains egg."
     },
     {
-     "instruction": "Fry {{ing:egg-medium}} in the rest of the butter. Serve on the rösti."
+     "step_group": "The rösti",
+     "instruction": "On a medium heat, melt half the butter in the frying pan for 1 minute, until foaming.",
+     "duration_min": 1,
+     "look_for": "Foaming, not browning."
+    },
+    {
+     "step_group": "The rösti",
+     "instruction": "Press in the potato. Fry for 10 minutes, until golden underneath.",
+     "duration_min": 10,
+     "how": "Spread it to the edges and press flat with the fish slice. Leave it alone; shake the pan now and then so it does not stick.",
+     "look_for": "Golden brown and crisp when you lift an edge. Dark brown at 5 minutes: turn the heat down."
+    },
+    {
+     "step_group": "The rösti",
+     "instruction": "Slide it onto the plate. Flip it back into the pan. About 1 minute.",
+     "about_min": 1,
+     "how": "Slide it out uncooked side up. Put the pan upside down over the plate, hold both together firmly and turn them over.",
+     "note": "Use oven gloves: the pan is hot."
+    },
+    {
+     "step_group": "The rösti",
+     "instruction": "Fry for 10 minutes more, until golden and tender.",
+     "duration_min": 10,
+     "look_for": "Golden underneath, and a knife slides into the middle with no resistance. Hard in the middle: another 3 minutes on a lower heat."
+    },
+    {
+     "step_group": "The eggs",
+     "instruction": "Slide the rösti onto a board. Cut into 4 wedges. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the wedges on the warm plates."
+    },
+    {
+     "step_group": "The eggs",
+     "instruction": "Melt the rest of the butter on a medium-low heat. Fry the eggs for 4 minutes.",
+     "duration_min": 4,
+     "how": "Slide the eggs in one at a time. Spoon the hot butter over the yolks to set the tops.",
+     "look_for": "Whites set and opaque all the way, yolks still soft. Cook longer for firm yolks if serving anyone vulnerable.",
+     "technique": "fry-egg"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lay an egg on each wedge of rösti. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -5058,12 +6563,27 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 42,
+   "equipment": [
+    "a large frying pan with a lid (about 28 cm)",
+    "a fish slice",
+    "a plate",
+    "a fine grater",
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a fork",
+    "kitchen paper",
+    "warm plates"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "mashed-potato",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold"
     },
     {
      "ref": "salmon-fillet",
@@ -5073,12 +6593,14 @@
     {
      "ref": "fresh-dill",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested"
     },
     {
      "ref": "flour-plain",
@@ -5093,18 +6615,81 @@
    ],
    "steps": [
     {
-     "instruction": "Poach {{ing:salmon-fillet}} in a little water in a frying pan 8 minutes. Flake.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Put out the frying pan, fish slice and mixing bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Mix with cold {{ing:mashed-potato}}, chopped {{ing:fresh-dill}} and the zest of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-dill}}. Zest {{ing:lemon}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Grate only the yellow skin; the white underneath is bitter. Keep the lemon for another dish.",
+     "look_for": "Dill pieces about the size of a grain of rice."
     },
     {
-     "instruction": "Shape into 8 cakes. Dust with {{ing:flour-plain}}."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:mashed-potato}} in the mixing bowl. Spread {{ing:flour-plain}} on a plate. About 2 minutes.",
+     "about_min": 2,
+     "how": "The mash must be cold, or the cakes go soft and fall apart.",
+     "note": "Check your mash has no butter or milk if cooking dairy-free. Flour contains wheat."
     },
     {
-     "instruction": "Wipe the pan. Fry the cakes in {{ing:vegetable-oil}} 4 minutes a side, until golden.",
-     "duration_min": 4
+     "step_group": "Poach the salmon",
+     "instruction": "Lay {{ing:salmon-fillet}} in the pan. Add water to come halfway up. About 1 minute.",
+     "about_min": 1,
+     "note": "Salmon is fish."
+    },
+    {
+     "step_group": "Poach the salmon",
+     "instruction": "Cover. On a medium-low heat, poach for 8 minutes, until it flakes.",
+     "duration_min": 8,
+     "how": "Bring it to a gentle simmer (small bubbles, not a rolling boil), then keep it there.",
+     "look_for": "Pale pink and opaque all through, parting into flakes when pressed. Dark and glassy in the middle: another 2 minutes."
+    },
+    {
+     "step_group": "Poach the salmon",
+     "instruction": "Lift the salmon onto a plate. Cool for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Cool enough to handle. Pour the water away and dry the pan while you wait."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Flake the salmon into the mash, leaving out the skin. Add the dill and zest. About 3 minutes.",
+     "about_min": 3,
+     "how": "Run your fingers through the flakes for small bones. Fold gently with a fork so some flakes stay whole.",
+     "look_for": "Pink flakes all through the mash, not a smooth paste."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Shape into 8 cakes. Turn each in the flour. About 5 minutes.",
+     "about_min": 5,
+     "how": "Wet your hands so the mix does not stick. Pat each cake about 2 cm thick and shake off loose flour.",
+     "look_for": "Flat, even cakes with no cracks at the edges. Falling apart: chill them for 20 minutes first."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Heat {{ing:vegetable-oil}} in the dry pan on a medium heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and a pinch of flour sizzles at once."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Lay the cakes in. Fry for 4 minutes, until golden underneath.",
+     "duration_min": 4,
+     "how": "Leave a gap between them. If they will not all fit, fry two batches.",
+     "look_for": "A golden crust that lets go of the pan. Dark brown before 4 minutes: turn the heat down."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Turn the cakes gently. Fry for 4 minutes more, until golden and hot through.",
+     "duration_min": 4,
+     "how": "Slide the fish slice right under each one, steady it with a fork and turn it away from you.",
+     "look_for": "Golden on both sides and steaming hot in the middle when you push a knife in."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Drain briefly on kitchen paper. Serve hot. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -5118,12 +6703,26 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 10,
+   "wait_minutes": 20,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a fork",
+    "a plate or tray that fits in the fridge",
+    "a large non-stick frying pan (about 28 cm)",
+    "a fish slice",
+    "kitchen paper"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "crab-white-meat",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "picked over for shell"
     },
     {
      "ref": "breadcrumbs-dried",
@@ -5133,7 +6732,8 @@
     {
      "ref": "egg-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "mayonnaise",
@@ -5143,7 +6743,8 @@
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "vegetable-oil",
@@ -5153,26 +6754,75 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:crab-white-meat}}, {{ing:breadcrumbs-dried}}, {{ing:egg-medium}}, {{ing:mayonnaise}} and sliced {{ing:spring-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Spread {{ing:crab-white-meat}} on a plate. Pick out any bits of shell. About 2 minutes.",
+     "about_min": 2,
+     "how": "Press it gently between your fingers; shell feels hard and sharp.",
+     "note": "Crab is a crustacean."
     },
     {
-     "instruction": "Shape into 8 small cakes. Chill 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. Beat {{ing:egg-medium}} in a cup. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Thin rings of spring onion, white and green both.",
+     "note": "Contains egg."
     },
     {
-     "instruction": "Put a frying pan on a medium heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Fry 3 minutes a side, until golden.",
-     "duration_min": 3
+     "step_group": "Shape",
+     "instruction": "Mix the crab, spring onion, egg, {{ing:breadcrumbs-dried}} and {{ing:mayonnaise}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir with a fork until it comes together. Keep some texture in the crab.",
+     "look_for": "A damp mix that holds when squeezed. Too wet to hold: let it stand 5 minutes for the crumbs to soak.",
+     "note": "Breadcrumbs contain wheat. Mayonnaise contains egg and sometimes mustard."
     },
     {
-     "instruction": "Serve with wedges of {{ing:lemon}}."
+     "step_group": "Shape",
+     "instruction": "Shape into 8 small cakes on the plate. About 4 minutes.",
+     "about_min": 4,
+     "how": "Wet your hands. Pat each cake about 2 cm thick and smooth the edges.",
+     "look_for": "Even cakes with no cracks."
+    },
+    {
+     "step_group": "Shape",
+     "instruction": "Chill the cakes in the fridge for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Firm and cold to the touch. Chilling stops them falling apart in the pan."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Heat {{ing:vegetable-oil}} in the frying pan on a medium heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and a crumb sizzles at once."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Lay the cakes in. Fry for 3 minutes, until golden underneath.",
+     "duration_min": 3,
+     "how": "Leave a gap between them and do not move them.",
+     "look_for": "A golden crust underneath. Dark brown before 3 minutes: turn the heat down."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Turn the cakes gently. Fry for 3 minutes more, until golden and hot through.",
+     "duration_min": 3,
+     "how": "Slide the fish slice right under each one and turn it away from you.",
+     "look_for": "Golden on both sides and steaming hot in the middle."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Drain on kitchen paper. Serve with the lemon wedges. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -5186,11 +6836,22 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 4,
+   "equipment": [
+    "a grater",
+    "a bowl and a fork",
+    "a small non-stick frying pan (about 20 cm)",
+    "a spatula",
+    "a warm plate"
+   ],
    "ingredients": [
     {
      "ref": "egg-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "butter-unsalted",
@@ -5200,30 +6861,69 @@
     {
      "ref": "ham-slice",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn"
     },
     {
      "ref": "cheddar-cheese",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Beat {{ing:egg-medium}} with a pinch of salt."
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. Tear {{ing:ham-slice}} into pieces. About 2 minutes.",
+     "about_min": 2,
+     "note": "Cheddar is made from milk."
     },
     {
-     "instruction": "Melt {{ing:butter-unsalted}} in a small frying pan on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} with a pinch of salt for 1 minute, until no streaks are left.",
+     "about_min": 1,
+     "how": "Use a fork and beat until the white and yolk are one even yellow.",
+     "note": "Contains egg."
     },
     {
-     "instruction": "Pour in the eggs. Stir gently 30 seconds, then leave 1 minute to set.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Put the plate by the hob. About 1 minute.",
+     "about_min": 1,
+     "how": "An omelette cooks in about 3 minutes, so have everything in reach before the pan goes on."
     },
     {
-     "instruction": "Scatter torn {{ing:ham-slice}} and grated {{ing:cheddar-cheese}} over half."
+     "step_group": "Cook",
+     "instruction": "On a medium heat, melt {{ing:butter-unsalted}} in the pan for 1 minute, until foaming.",
+     "duration_min": 1,
+     "how": "Swirl it so the butter covers the base and sides.",
+     "look_for": "Foaming with no brown. Browning: lift the pan off the heat for a moment.",
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Fold over. Slide onto a plate."
+     "step_group": "Cook",
+     "instruction": "Pour in the eggs. Stir gently for 30 seconds, pushing set edges to the middle.",
+     "about_min": 1,
+     "how": "Tilt the pan so runny egg fills the gaps.",
+     "look_for": "Soft curds forming, still wet on top.",
+     "technique": "make-omelette"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Leave for 1 minute to set.",
+     "duration_min": 1,
+     "look_for": "Set underneath, still a little soft and shiny on top. Dry and browning: it has gone too far."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Scatter the ham and cheese over one half. Cook for 30 seconds more.",
+     "about_min": 1,
+     "look_for": "The cheese starting to melt at the edges."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fold the bare half over the filling. Slide onto the plate. About 1 minute.",
+     "about_min": 1,
+     "how": "Slide the spatula under the bare half, fold it over, then tip the pan so the omelette slides out."
     }
    ]
   },
