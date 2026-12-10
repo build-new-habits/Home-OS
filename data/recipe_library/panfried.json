@@ -389,13 +389,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 15,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "salmon-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -405,42 +416,97 @@
     {
      "ref": "cherry-tomato",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olives-pitted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked, torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:salmon-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:salmon-fillet}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry skin crisps; wet skin steams and sticks. Take the fish out of the fridge 10 minutes before if you can.",
+     "note": "Salmon is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Hold a few at a time against the board with your fingertips curled under, and cut through the middle."
     },
     {
-     "instruction": "Fry skin side down 4 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. Drain {{ing:olives-pitted}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 3 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. Put the plates somewhere warm. About 1 minute.",
+     "about_min": 1,
+     "note": "Tear the basil at the end, not now: cut basil turns black."
     },
     {
-     "instruction": "Add halved {{ing:cherry-tomato}}, {{ing:olives-pitted}} and {{ing:garlic-clove}} to the pan. Warm 3 minutes. Add {{ing:fresh-basil}}.",
-     "duration_min": 3
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the salmon in skin side down. Fry for 4 minutes, without moving it.",
+     "duration_min": 4,
+     "how": "Lay each fillet away from you. Press it flat with the fish slice for the first 20 seconds so the skin does not curl.",
+     "look_for": "Colour creeping two-thirds of the way up the sides, skin crisp, fish letting go of the pan. Stuck: give it another minute.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 3 minutes, until the fish flakes.",
+     "duration_min": 3,
+     "look_for": "Opaque all through and flaking when pressed. Dark pink and glassy in the middle: another minute.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Turn the heat to medium. Add the tomatoes, olives and garlic. Warm for 3 minutes.",
+     "duration_min": 3,
+     "how": "Tip them into the oil left in the pan with a pinch of salt. Stir now and then, pressing a few tomatoes with the spoon.",
+     "look_for": "Tomatoes soft and starting to split, juices running, garlic smelling sweet. Garlic browning: take the pan off the heat."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Off the heat, tear in the basil leaves. Stir for about 1 minute.",
+     "about_min": 1,
+     "look_for": "The basil wilted into the warm, glossy juices and smelling fresh."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the dressing over and around the salmon. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -454,13 +520,25 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 13,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates",
+    "a citrus squeezer"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "cod-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -470,41 +548,96 @@
     {
      "ref": "butter-unsalted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into pieces"
     },
     {
      "ref": "capers",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:cod-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry fish browns; wet fish steams and sticks. Cod holds a lot of water, so press the kitchen paper on firmly.",
+     "note": "Cod is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a grain of rice."
     },
     {
-     "instruction": "Fry skin side down 4 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Drain {{ing:capers}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 3 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into pieces. Put the plates somewhere warm. About 1 minute.",
+     "about_min": 1,
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Add {{ing:butter-unsalted}} to the pan. Let it foam. Add {{ing:capers}}, the juice of {{ing:lemon}} and {{ing:fresh-parsley}}."
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the cod in skin side down. Fry for 4 minutes, without moving it.",
+     "duration_min": 4,
+     "how": "Lay each fillet away from you, skin side down (or the rounder side down if skinless). Press it flat for the first 20 seconds.",
+     "look_for": "A golden crust underneath, white creeping halfway up the sides, the fish letting go of the pan. Stuck: give it another minute.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 3 minutes, until the fish flakes.",
+     "duration_min": 3,
+     "look_for": "Bright white all through, parting into big pearly flakes when pressed. Grey and see-through in the middle: another minute. Cod is fragile, so turn it gently.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Melt the butter in the pan for 1 minute, until foaming.",
+     "duration_min": 1,
+     "look_for": "Foaming with a nutty smell, flecked light brown. Black specks: wipe the pan and start with fresh butter."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the capers, lemon juice and parsley. Swirl for 1 minute, until it bubbles together.",
+     "duration_min": 1,
+     "look_for": "A glossy, buttery sauce. It spits when the lemon goes in, so stand back."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the cod. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -519,13 +652,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 11,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates",
+    "a small bowl",
+    "a citrus squeezer"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "cod-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "vegetable-oil",
@@ -535,17 +681,20 @@
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked, finely chopped"
     },
     {
      "ref": "capers",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained and chopped"
     },
     {
      "ref": "olive-oil",
@@ -555,26 +704,69 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:cod-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry fish browns; wet fish steams and sticks. Cod holds a lot of water, so press the kitchen paper on firmly.",
+     "note": "Cod is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}} and {{ing:fresh-mint}} leaves. About 5 minutes.",
+     "about_min": 5,
+     "how": "Pick the mint leaves off the stalks first. Use the soft parsley stalks too. Rock the knife back and forth over the pile.",
+     "look_for": "Pieces about the size of a grain of rice."
     },
     {
-     "instruction": "Fry skin side down 4 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Drain and chop {{ing:capers}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Turn. Cook 3 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Mix the herbs, capers, {{ing:olive-oil}} and the juice of {{ing:lemon}} in a bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A loose, bright green sauce. Taste, and add a pinch of salt if needed.",
+     "note": "Make it first so the flavours mingle while the fish cooks."
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}}, {{ing:fresh-mint}} and {{ing:capers}}. Mix with {{ing:olive-oil}} and {{ing:lemon}} juice. Spoon over."
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:vegetable-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the cod in skin side down. Fry for 4 minutes, without moving it.",
+     "duration_min": 4,
+     "how": "Lay each fillet away from you, skin side down (or the rounder side down if skinless). Press it flat for the first 20 seconds.",
+     "look_for": "A golden crust underneath, white creeping halfway up the sides, the fish letting go of the pan. Stuck: give it another minute.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 3 minutes, until the fish flakes.",
+     "duration_min": 3,
+     "look_for": "Bright white all through, parting into big pearly flakes when pressed. Grey and see-through in the middle: another minute. Cod is fragile, so turn it gently.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the salsa verde over the cod. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir the salsa first; the oil settles. Spoon it over the flesh and beside the fish so the skin stays crisp."
     }
    ]
   },
@@ -589,13 +781,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 12,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "cod-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -605,42 +808,86 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:cod-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry fish browns; wet fish steams and sticks. Cod holds a lot of water, so press the kitchen paper on firmly.",
+     "note": "Cod is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}} and {{ing:chilli-fresh}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Slices thin enough to see the knife through.",
+     "note": "Scrape out the chilli seeds for less heat. Wash your hands after: chilli stings eyes."
     },
     {
-     "instruction": "Fry skin side down 4 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}. Halve {{ing:lime}}. Warm the plates. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 3 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 3
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Add sliced {{ing:garlic-clove}} and {{ing:chilli-fresh}} to the pan 1 minute. Squeeze in {{ing:lime}}. Scatter {{ing:fresh-coriander}}.",
-     "duration_min": 1
+     "step_group": "The fish",
+     "instruction": "Lay the cod in skin side down. Fry for 4 minutes, without moving it.",
+     "duration_min": 4,
+     "how": "Lay each fillet away from you, skin side down (or the rounder side down if skinless). Press it flat for the first 20 seconds.",
+     "look_for": "A golden crust underneath, white creeping halfway up the sides, the fish letting go of the pan. Stuck: give it another minute.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 3 minutes, until the fish flakes.",
+     "duration_min": 3,
+     "look_for": "Bright white all through, parting into big pearly flakes when pressed. Grey and see-through in the middle: another minute. Cod is fragile, so turn it gently.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Fry the garlic and chilli in the pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Garlic pale gold and smelling sweet. Brown garlic tastes bitter, so take it off sooner if it colours fast."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the lime. Spoon over the cod. Scatter the coriander. About 1 minute.",
+     "about_min": 1,
+     "how": "Take the pan off the heat before the lime goes in; it hisses. Swirl once, then spoon the garlic, chilli and juices over the fish."
     }
    ]
   },
@@ -655,13 +902,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 15,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "cod-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -671,42 +929,97 @@
     {
      "ref": "cherry-tomato",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olives-pitted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked, torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:cod-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry fish browns; wet fish steams and sticks. Cod holds a lot of water, so press the kitchen paper on firmly.",
+     "note": "Cod is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Hold a few at a time against the board with your fingertips curled under, and cut through the middle."
     },
     {
-     "instruction": "Fry skin side down 4 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. Drain {{ing:olives-pitted}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 3 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. Put the plates somewhere warm. About 1 minute.",
+     "about_min": 1,
+     "note": "Tear the basil at the end, not now: cut basil turns black."
     },
     {
-     "instruction": "Add halved {{ing:cherry-tomato}}, {{ing:olives-pitted}} and {{ing:garlic-clove}} to the pan. Warm 3 minutes. Add {{ing:fresh-basil}}.",
-     "duration_min": 3
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the cod in skin side down. Fry for 4 minutes, without moving it.",
+     "duration_min": 4,
+     "how": "Lay each fillet away from you, skin side down (or the rounder side down if skinless). Press it flat for the first 20 seconds.",
+     "look_for": "A golden crust underneath, white creeping halfway up the sides, the fish letting go of the pan. Stuck: give it another minute.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 3 minutes, until the fish flakes.",
+     "duration_min": 3,
+     "look_for": "Bright white all through, parting into big pearly flakes when pressed. Grey and see-through in the middle: another minute. Cod is fragile, so turn it gently.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Turn the heat to medium. Add the tomatoes, olives and garlic. Warm for 3 minutes.",
+     "duration_min": 3,
+     "how": "Tip them into the oil left in the pan with a pinch of salt. Stir now and then, pressing a few tomatoes with the spoon.",
+     "look_for": "Tomatoes soft and starting to split, juices running, garlic smelling sweet. Garlic browning: take the pan off the heat."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Off the heat, tear in the basil leaves. Stir for about 1 minute.",
+     "about_min": 1,
+     "look_for": "The basil wilted into the warm, glossy juices and smelling fresh."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the dressing over and around the cod. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -720,13 +1033,25 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 10,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates",
+    "a citrus squeezer"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bass-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -736,41 +1061,96 @@
     {
      "ref": "butter-unsalted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into pieces"
     },
     {
      "ref": "capers",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:sea-bass-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bass-fillet}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry skin crisps; wet skin steams and sticks. Make 2 or 3 shallow cuts across the skin so the thin fillets stay flat.",
+     "note": "Sea bass is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a grain of rice."
     },
     {
-     "instruction": "Fry skin side down 3 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Drain {{ing:capers}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 1 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into pieces. Put the plates somewhere warm. About 1 minute.",
+     "about_min": 1,
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Add {{ing:butter-unsalted}} to the pan. Let it foam. Add {{ing:capers}}, the juice of {{ing:lemon}} and {{ing:fresh-parsley}}."
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the sea bass in skin side down. Fry for 3 minutes, without moving it.",
+     "duration_min": 3,
+     "how": "Lay each fillet away from you. Press it flat with the fish slice for the first 30 seconds: sea bass skin curls hard as it hits the heat.",
+     "look_for": "Skin golden and crisp, the flesh white nearly all the way up, the fillet letting go of the pan. Stuck: give it another 30 seconds.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 1 minute, until the fish flakes.",
+     "duration_min": 1,
+     "look_for": "White all through and flaking at a touch. These fillets are thin, so 1 minute is plenty; they keep cooking on the plate.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Melt the butter in the pan for 1 minute, until foaming.",
+     "duration_min": 1,
+     "look_for": "Foaming with a nutty smell, flecked light brown. Black specks: wipe the pan and start with fresh butter."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the capers, lemon juice and parsley. Swirl for 1 minute, until it bubbles together.",
+     "duration_min": 1,
+     "look_for": "A glossy, buttery sauce. It spits when the lemon goes in, so stand back."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the sea bass. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -785,13 +1165,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 8,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates",
+    "a small bowl",
+    "a citrus squeezer"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bass-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "vegetable-oil",
@@ -801,17 +1194,20 @@
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked, finely chopped"
     },
     {
      "ref": "capers",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained and chopped"
     },
     {
      "ref": "olive-oil",
@@ -821,26 +1217,69 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:sea-bass-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bass-fillet}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry skin crisps; wet skin steams and sticks. Make 2 or 3 shallow cuts across the skin so the thin fillets stay flat.",
+     "note": "Sea bass is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}} and {{ing:fresh-mint}} leaves. About 5 minutes.",
+     "about_min": 5,
+     "how": "Pick the mint leaves off the stalks first. Use the soft parsley stalks too. Rock the knife back and forth over the pile.",
+     "look_for": "Pieces about the size of a grain of rice."
     },
     {
-     "instruction": "Fry skin side down 3 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Drain and chop {{ing:capers}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Turn. Cook 1 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Mix the herbs, capers, {{ing:olive-oil}} and the juice of {{ing:lemon}} in a bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A loose, bright green sauce. Taste, and add a pinch of salt if needed.",
+     "note": "Make it first so the flavours mingle while the fish cooks."
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}}, {{ing:fresh-mint}} and {{ing:capers}}. Mix with {{ing:olive-oil}} and {{ing:lemon}} juice. Spoon over."
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:vegetable-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the sea bass in skin side down. Fry for 3 minutes, without moving it.",
+     "duration_min": 3,
+     "how": "Lay each fillet away from you. Press it flat with the fish slice for the first 30 seconds: sea bass skin curls hard as it hits the heat.",
+     "look_for": "Skin golden and crisp, the flesh white nearly all the way up, the fillet letting go of the pan. Stuck: give it another 30 seconds.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 1 minute, until the fish flakes.",
+     "duration_min": 1,
+     "look_for": "White all through and flaking at a touch. These fillets are thin, so 1 minute is plenty; they keep cooking on the plate.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the salsa verde over the sea bass. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir the salsa first; the oil settles. Spoon it over the flesh and beside the fish so the skin stays crisp."
     }
    ]
   },
@@ -855,13 +1294,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 9,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bass-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -871,42 +1321,86 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:sea-bass-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bass-fillet}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry skin crisps; wet skin steams and sticks. Make 2 or 3 shallow cuts across the skin so the thin fillets stay flat.",
+     "note": "Sea bass is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}} and {{ing:chilli-fresh}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Slices thin enough to see the knife through.",
+     "note": "Scrape out the chilli seeds for less heat. Wash your hands after: chilli stings eyes."
     },
     {
-     "instruction": "Fry skin side down 3 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}. Halve {{ing:lime}}. Warm the plates. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 1 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 1
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Add sliced {{ing:garlic-clove}} and {{ing:chilli-fresh}} to the pan 1 minute. Squeeze in {{ing:lime}}. Scatter {{ing:fresh-coriander}}.",
-     "duration_min": 1
+     "step_group": "The fish",
+     "instruction": "Lay the sea bass in skin side down. Fry for 3 minutes, without moving it.",
+     "duration_min": 3,
+     "how": "Lay each fillet away from you. Press it flat with the fish slice for the first 30 seconds: sea bass skin curls hard as it hits the heat.",
+     "look_for": "Skin golden and crisp, the flesh white nearly all the way up, the fillet letting go of the pan. Stuck: give it another 30 seconds.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 1 minute, until the fish flakes.",
+     "duration_min": 1,
+     "look_for": "White all through and flaking at a touch. These fillets are thin, so 1 minute is plenty; they keep cooking on the plate.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Fry the garlic and chilli in the pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Garlic pale gold and smelling sweet. Brown garlic tastes bitter, so take it off sooner if it colours fast."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the lime. Spoon over the sea bass. Scatter the coriander. About 1 minute.",
+     "about_min": 1,
+     "how": "Take the pan off the heat before the lime goes in; it hisses. Swirl once, then spoon the garlic, chilli and juices over the fish."
     }
    ]
   },
@@ -921,13 +1415,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 12,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bass-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -937,42 +1442,97 @@
     {
      "ref": "cherry-tomato",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olives-pitted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked, torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:sea-bass-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bass-fillet}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry skin crisps; wet skin steams and sticks. Make 2 or 3 shallow cuts across the skin so the thin fillets stay flat.",
+     "note": "Sea bass is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Hold a few at a time against the board with your fingertips curled under, and cut through the middle."
     },
     {
-     "instruction": "Fry skin side down 3 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. Drain {{ing:olives-pitted}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 1 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. Put the plates somewhere warm. About 1 minute.",
+     "about_min": 1,
+     "note": "Tear the basil at the end, not now: cut basil turns black."
     },
     {
-     "instruction": "Add halved {{ing:cherry-tomato}}, {{ing:olives-pitted}} and {{ing:garlic-clove}} to the pan. Warm 3 minutes. Add {{ing:fresh-basil}}.",
-     "duration_min": 3
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the sea bass in skin side down. Fry for 3 minutes, without moving it.",
+     "duration_min": 3,
+     "how": "Lay each fillet away from you. Press it flat with the fish slice for the first 30 seconds: sea bass skin curls hard as it hits the heat.",
+     "look_for": "Skin golden and crisp, the flesh white nearly all the way up, the fillet letting go of the pan. Stuck: give it another 30 seconds.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 1 minute, until the fish flakes.",
+     "duration_min": 1,
+     "look_for": "White all through and flaking at a touch. These fillets are thin, so 1 minute is plenty; they keep cooking on the plate.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Turn the heat to medium. Add the tomatoes, olives and garlic. Warm for 3 minutes.",
+     "duration_min": 3,
+     "how": "Tip them into the oil left in the pan with a pinch of salt. Stir now and then, pressing a few tomatoes with the spoon.",
+     "look_for": "Tomatoes soft and starting to split, juices running, garlic smelling sweet. Garlic browning: take the pan off the heat."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Off the heat, tear in the basil leaves. Stir for about 1 minute.",
+     "about_min": 1,
+     "look_for": "The basil wilted into the warm, glossy juices and smelling fresh."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the dressing over and around the sea bass. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -986,13 +1546,25 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 12,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates",
+    "a citrus squeezer"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "hake-fillet",
      "quantity": 600,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 4 pieces, patted dry"
     },
     {
      "ref": "olive-oil",
@@ -1002,41 +1574,97 @@
     {
      "ref": "butter-unsalted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into pieces"
     },
     {
      "ref": "capers",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:hake-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:hake-fillet}} into 4 pieces. Pat dry with kitchen paper. Salt the skin. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut into 4 even pieces so they cook together. Dry fish browns; wet fish steams. Hake is soft, so pat rather than rub.",
+     "look_for": "Four pieces of about the same size and thickness, dry to the touch.",
+     "note": "Hake is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a grain of rice."
     },
     {
-     "instruction": "Fry skin side down 4 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Drain {{ing:capers}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 2 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into pieces. Put the plates somewhere warm. About 1 minute.",
+     "about_min": 1,
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Add {{ing:butter-unsalted}} to the pan. Let it foam. Add {{ing:capers}}, the juice of {{ing:lemon}} and {{ing:fresh-parsley}}."
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the hake in skin side down. Fry for 4 minutes, without moving it.",
+     "duration_min": 4,
+     "how": "Lay each piece away from you, skin side down. Press it flat for the first 20 seconds, then leave it.",
+     "look_for": "Skin golden and crisp, white creeping two-thirds of the way up, the fish letting go of the pan. Stuck: give it another minute.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the pieces. Cook for 2 minutes, until the fish flakes.",
+     "duration_min": 2,
+     "look_for": "White all through and flaking when pressed. See-through in the middle: another minute. Hake is delicate, so slide the fish slice right under it.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Melt the butter in the pan for 1 minute, until foaming.",
+     "duration_min": 1,
+     "look_for": "Foaming with a nutty smell, flecked light brown. Black specks: wipe the pan and start with fresh butter."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the capers, lemon juice and parsley. Swirl for 1 minute, until it bubbles together.",
+     "duration_min": 1,
+     "look_for": "A glossy, buttery sauce. It spits when the lemon goes in, so stand back."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the hake. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1051,13 +1679,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 10,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates",
+    "a small bowl",
+    "a citrus squeezer"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "hake-fillet",
      "quantity": 600,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 4 pieces, patted dry"
     },
     {
      "ref": "vegetable-oil",
@@ -1067,17 +1708,20 @@
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked, finely chopped"
     },
     {
      "ref": "capers",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained and chopped"
     },
     {
      "ref": "olive-oil",
@@ -1087,26 +1731,70 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:hake-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:hake-fillet}} into 4 pieces. Pat dry with kitchen paper. Salt the skin. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut into 4 even pieces so they cook together. Dry fish browns; wet fish steams. Hake is soft, so pat rather than rub.",
+     "look_for": "Four pieces of about the same size and thickness, dry to the touch.",
+     "note": "Hake is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}} and {{ing:fresh-mint}} leaves. About 5 minutes.",
+     "about_min": 5,
+     "how": "Pick the mint leaves off the stalks first. Use the soft parsley stalks too. Rock the knife back and forth over the pile.",
+     "look_for": "Pieces about the size of a grain of rice."
     },
     {
-     "instruction": "Fry skin side down 4 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Drain and chop {{ing:capers}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Turn. Cook 2 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Mix the herbs, capers, {{ing:olive-oil}} and the juice of {{ing:lemon}} in a bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A loose, bright green sauce. Taste, and add a pinch of salt if needed.",
+     "note": "Make it first so the flavours mingle while the fish cooks."
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}}, {{ing:fresh-mint}} and {{ing:capers}}. Mix with {{ing:olive-oil}} and {{ing:lemon}} juice. Spoon over."
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:vegetable-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the hake in skin side down. Fry for 4 minutes, without moving it.",
+     "duration_min": 4,
+     "how": "Lay each piece away from you, skin side down. Press it flat for the first 20 seconds, then leave it.",
+     "look_for": "Skin golden and crisp, white creeping two-thirds of the way up, the fish letting go of the pan. Stuck: give it another minute.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the pieces. Cook for 2 minutes, until the fish flakes.",
+     "duration_min": 2,
+     "look_for": "White all through and flaking when pressed. See-through in the middle: another minute. Hake is delicate, so slide the fish slice right under it.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the salsa verde over the hake. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir the salsa first; the oil settles. Spoon it over the flesh and beside the fish so the skin stays crisp."
     }
    ]
   },
@@ -1121,13 +1809,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 11,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "hake-fillet",
      "quantity": 600,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 4 pieces, patted dry"
     },
     {
      "ref": "olive-oil",
@@ -1137,42 +1836,87 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:hake-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:hake-fillet}} into 4 pieces. Pat dry with kitchen paper. Salt the skin. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut into 4 even pieces so they cook together. Dry fish browns; wet fish steams. Hake is soft, so pat rather than rub.",
+     "look_for": "Four pieces of about the same size and thickness, dry to the touch.",
+     "note": "Hake is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}} and {{ing:chilli-fresh}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Slices thin enough to see the knife through.",
+     "note": "Scrape out the chilli seeds for less heat. Wash your hands after: chilli stings eyes."
     },
     {
-     "instruction": "Fry skin side down 4 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}. Halve {{ing:lime}}. Warm the plates. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 2 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 2
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Add sliced {{ing:garlic-clove}} and {{ing:chilli-fresh}} to the pan 1 minute. Squeeze in {{ing:lime}}. Scatter {{ing:fresh-coriander}}.",
-     "duration_min": 1
+     "step_group": "The fish",
+     "instruction": "Lay the hake in skin side down. Fry for 4 minutes, without moving it.",
+     "duration_min": 4,
+     "how": "Lay each piece away from you, skin side down. Press it flat for the first 20 seconds, then leave it.",
+     "look_for": "Skin golden and crisp, white creeping two-thirds of the way up, the fish letting go of the pan. Stuck: give it another minute.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the pieces. Cook for 2 minutes, until the fish flakes.",
+     "duration_min": 2,
+     "look_for": "White all through and flaking when pressed. See-through in the middle: another minute. Hake is delicate, so slide the fish slice right under it.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Fry the garlic and chilli in the pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Garlic pale gold and smelling sweet. Brown garlic tastes bitter, so take it off sooner if it colours fast."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the lime. Spoon over the hake. Scatter the coriander. About 1 minute.",
+     "about_min": 1,
+     "how": "Take the pan off the heat before the lime goes in; it hisses. Swirl once, then spoon the garlic, chilli and juices over the fish."
     }
    ]
   },
@@ -1187,13 +1931,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 14,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "hake-fillet",
      "quantity": 600,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 4 pieces, patted dry"
     },
     {
      "ref": "olive-oil",
@@ -1203,42 +1958,98 @@
     {
      "ref": "cherry-tomato",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olives-pitted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked, torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:hake-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:hake-fillet}} into 4 pieces. Pat dry with kitchen paper. Salt the skin. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut into 4 even pieces so they cook together. Dry fish browns; wet fish steams. Hake is soft, so pat rather than rub.",
+     "look_for": "Four pieces of about the same size and thickness, dry to the touch.",
+     "note": "Hake is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Hold a few at a time against the board with your fingertips curled under, and cut through the middle."
     },
     {
-     "instruction": "Fry skin side down 4 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. Drain {{ing:olives-pitted}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 2 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. Put the plates somewhere warm. About 1 minute.",
+     "about_min": 1,
+     "note": "Tear the basil at the end, not now: cut basil turns black."
     },
     {
-     "instruction": "Add halved {{ing:cherry-tomato}}, {{ing:olives-pitted}} and {{ing:garlic-clove}} to the pan. Warm 3 minutes. Add {{ing:fresh-basil}}.",
-     "duration_min": 3
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the hake in skin side down. Fry for 4 minutes, without moving it.",
+     "duration_min": 4,
+     "how": "Lay each piece away from you, skin side down. Press it flat for the first 20 seconds, then leave it.",
+     "look_for": "Skin golden and crisp, white creeping two-thirds of the way up, the fish letting go of the pan. Stuck: give it another minute.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the pieces. Cook for 2 minutes, until the fish flakes.",
+     "duration_min": 2,
+     "look_for": "White all through and flaking when pressed. See-through in the middle: another minute. Hake is delicate, so slide the fish slice right under it.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Turn the heat to medium. Add the tomatoes, olives and garlic. Warm for 3 minutes.",
+     "duration_min": 3,
+     "how": "Tip them into the oil left in the pan with a pinch of salt. Stir now and then, pressing a few tomatoes with the spoon.",
+     "look_for": "Tomatoes soft and starting to split, juices running, garlic smelling sweet. Garlic browning: take the pan off the heat."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Off the heat, tear in the basil leaves. Stir for about 1 minute.",
+     "about_min": 1,
+     "look_for": "The basil wilted into the warm, glossy juices and smelling fresh."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the dressing over and around the hake. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1252,13 +2063,25 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 10,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates",
+    "a citrus squeezer"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "mackerel-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -1268,41 +2091,96 @@
     {
      "ref": "butter-unsalted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into pieces"
     },
     {
      "ref": "capers",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:mackerel-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:mackerel-fillet}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Run a finger down each fillet and pull out any small bones. Dry skin crisps; wet skin steams and sticks.",
+     "note": "Mackerel is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a grain of rice."
     },
     {
-     "instruction": "Fry skin side down 3 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Drain {{ing:capers}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 1 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into pieces. Put the plates somewhere warm. About 1 minute.",
+     "about_min": 1,
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Add {{ing:butter-unsalted}} to the pan. Let it foam. Add {{ing:capers}}, the juice of {{ing:lemon}} and {{ing:fresh-parsley}}."
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the mackerel in skin side down. Fry for 3 minutes, without moving it.",
+     "duration_min": 3,
+     "how": "Lay each fillet away from you. Press it flat with the fish slice for the first 30 seconds so the thin fillet does not curl.",
+     "look_for": "Skin blistered, crisp and silvery-gold, the flesh pale almost to the top. Mackerel is oily and spits, so stand back.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 1 minute, until the fish flakes.",
+     "duration_min": 1,
+     "look_for": "Opaque and flaking when pressed. Thin fillets need only 1 minute on this side; any longer and they dry out.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Melt the butter in the pan for 1 minute, until foaming.",
+     "duration_min": 1,
+     "look_for": "Foaming with a nutty smell, flecked light brown. Black specks: wipe the pan and start with fresh butter."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the capers, lemon juice and parsley. Swirl for 1 minute, until it bubbles together.",
+     "duration_min": 1,
+     "look_for": "A glossy, buttery sauce. It spits when the lemon goes in, so stand back."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the mackerel. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1317,13 +2195,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 8,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates",
+    "a small bowl",
+    "a citrus squeezer"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "mackerel-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "vegetable-oil",
@@ -1333,17 +2224,20 @@
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked, finely chopped"
     },
     {
      "ref": "capers",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained and chopped"
     },
     {
      "ref": "olive-oil",
@@ -1353,26 +2247,69 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:mackerel-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:mackerel-fillet}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Run a finger down each fillet and pull out any small bones. Dry skin crisps; wet skin steams and sticks.",
+     "note": "Mackerel is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}} and {{ing:fresh-mint}} leaves. About 5 minutes.",
+     "about_min": 5,
+     "how": "Pick the mint leaves off the stalks first. Use the soft parsley stalks too. Rock the knife back and forth over the pile.",
+     "look_for": "Pieces about the size of a grain of rice."
     },
     {
-     "instruction": "Fry skin side down 3 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Drain and chop {{ing:capers}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Turn. Cook 1 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Mix the herbs, capers, {{ing:olive-oil}} and the juice of {{ing:lemon}} in a bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A loose, bright green sauce. Taste, and add a pinch of salt if needed.",
+     "note": "Make it first so the flavours mingle while the fish cooks."
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}}, {{ing:fresh-mint}} and {{ing:capers}}. Mix with {{ing:olive-oil}} and {{ing:lemon}} juice. Spoon over."
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:vegetable-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the mackerel in skin side down. Fry for 3 minutes, without moving it.",
+     "duration_min": 3,
+     "how": "Lay each fillet away from you. Press it flat with the fish slice for the first 30 seconds so the thin fillet does not curl.",
+     "look_for": "Skin blistered, crisp and silvery-gold, the flesh pale almost to the top. Mackerel is oily and spits, so stand back.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 1 minute, until the fish flakes.",
+     "duration_min": 1,
+     "look_for": "Opaque and flaking when pressed. Thin fillets need only 1 minute on this side; any longer and they dry out.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the salsa verde over the mackerel. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir the salsa first; the oil settles. Spoon it over the flesh and beside the fish so the skin stays crisp."
     }
    ]
   },
@@ -1387,13 +2324,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 9,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "mackerel-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -1403,42 +2351,86 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:mackerel-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:mackerel-fillet}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Run a finger down each fillet and pull out any small bones. Dry skin crisps; wet skin steams and sticks.",
+     "note": "Mackerel is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}} and {{ing:chilli-fresh}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Slices thin enough to see the knife through.",
+     "note": "Scrape out the chilli seeds for less heat. Wash your hands after: chilli stings eyes."
     },
     {
-     "instruction": "Fry skin side down 3 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}. Halve {{ing:lime}}. Warm the plates. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 1 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 1
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Add sliced {{ing:garlic-clove}} and {{ing:chilli-fresh}} to the pan 1 minute. Squeeze in {{ing:lime}}. Scatter {{ing:fresh-coriander}}.",
-     "duration_min": 1
+     "step_group": "The fish",
+     "instruction": "Lay the mackerel in skin side down. Fry for 3 minutes, without moving it.",
+     "duration_min": 3,
+     "how": "Lay each fillet away from you. Press it flat with the fish slice for the first 30 seconds so the thin fillet does not curl.",
+     "look_for": "Skin blistered, crisp and silvery-gold, the flesh pale almost to the top. Mackerel is oily and spits, so stand back.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 1 minute, until the fish flakes.",
+     "duration_min": 1,
+     "look_for": "Opaque and flaking when pressed. Thin fillets need only 1 minute on this side; any longer and they dry out.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Fry the garlic and chilli in the pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Garlic pale gold and smelling sweet. Brown garlic tastes bitter, so take it off sooner if it colours fast."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the lime. Spoon over the mackerel. Scatter the coriander. About 1 minute.",
+     "about_min": 1,
+     "how": "Take the pan off the heat before the lime goes in; it hisses. Swirl once, then spoon the garlic, chilli and juices over the fish."
     }
    ]
   },
@@ -1453,13 +2445,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 12,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "mackerel-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -1469,42 +2472,97 @@
     {
      "ref": "cherry-tomato",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olives-pitted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked, torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:mackerel-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:mackerel-fillet}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Run a finger down each fillet and pull out any small bones. Dry skin crisps; wet skin steams and sticks.",
+     "note": "Mackerel is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Hold a few at a time against the board with your fingertips curled under, and cut through the middle."
     },
     {
-     "instruction": "Fry skin side down 3 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. Drain {{ing:olives-pitted}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 1 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. Put the plates somewhere warm. About 1 minute.",
+     "about_min": 1,
+     "note": "Tear the basil at the end, not now: cut basil turns black."
     },
     {
-     "instruction": "Add halved {{ing:cherry-tomato}}, {{ing:olives-pitted}} and {{ing:garlic-clove}} to the pan. Warm 3 minutes. Add {{ing:fresh-basil}}.",
-     "duration_min": 3
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the mackerel in skin side down. Fry for 3 minutes, without moving it.",
+     "duration_min": 3,
+     "how": "Lay each fillet away from you. Press it flat with the fish slice for the first 30 seconds so the thin fillet does not curl.",
+     "look_for": "Skin blistered, crisp and silvery-gold, the flesh pale almost to the top. Mackerel is oily and spits, so stand back.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 1 minute, until the fish flakes.",
+     "duration_min": 1,
+     "look_for": "Opaque and flaking when pressed. Thin fillets need only 1 minute on this side; any longer and they dry out.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Turn the heat to medium. Add the tomatoes, olives and garlic. Warm for 3 minutes.",
+     "duration_min": 3,
+     "how": "Tip them into the oil left in the pan with a pinch of salt. Stir now and then, pressing a few tomatoes with the spoon.",
+     "look_for": "Tomatoes soft and starting to split, juices running, garlic smelling sweet. Garlic browning: take the pan off the heat."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Off the heat, tear in the basil leaves. Stir for about 1 minute.",
+     "about_min": 1,
+     "look_for": "The basil wilted into the warm, glossy juices and smelling fresh."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the dressing over and around the mackerel. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1518,13 +2576,25 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 11,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates",
+    "a citrus squeezer"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "trout-fillet",
      "quantity": 520,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 4 pieces, patted dry"
     },
     {
      "ref": "olive-oil",
@@ -1534,41 +2604,97 @@
     {
      "ref": "butter-unsalted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into pieces"
     },
     {
      "ref": "capers",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:trout-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:trout-fillet}} into 4 pieces. Pat dry with kitchen paper. Salt the skin. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut into 4 even pieces so they cook together. Dry skin crisps; wet skin steams and sticks.",
+     "look_for": "Four pieces of about the same size and thickness, dry to the touch.",
+     "note": "Trout is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a grain of rice."
     },
     {
-     "instruction": "Fry skin side down 3 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Drain {{ing:capers}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 2 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into pieces. Put the plates somewhere warm. About 1 minute.",
+     "about_min": 1,
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Add {{ing:butter-unsalted}} to the pan. Let it foam. Add {{ing:capers}}, the juice of {{ing:lemon}} and {{ing:fresh-parsley}}."
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the trout in skin side down. Fry for 3 minutes, without moving it.",
+     "duration_min": 3,
+     "how": "Lay each piece away from you. Press it flat with the fish slice for the first 20 seconds so the skin does not curl.",
+     "look_for": "Skin crisp and golden, pale colour creeping most of the way up, the fish letting go of the pan. Stuck: give it another minute.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the pieces. Cook for 2 minutes, until the fish flakes.",
+     "duration_min": 2,
+     "look_for": "Pale pink and opaque all through, flaking when pressed. Dark pink and glassy in the middle: another minute.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Melt the butter in the pan for 1 minute, until foaming.",
+     "duration_min": 1,
+     "look_for": "Foaming with a nutty smell, flecked light brown. Black specks: wipe the pan and start with fresh butter."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the capers, lemon juice and parsley. Swirl for 1 minute, until it bubbles together.",
+     "duration_min": 1,
+     "look_for": "A glossy, buttery sauce. It spits when the lemon goes in, so stand back."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the trout. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1583,13 +2709,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 9,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates",
+    "a small bowl",
+    "a citrus squeezer"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "trout-fillet",
      "quantity": 520,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 4 pieces, patted dry"
     },
     {
      "ref": "vegetable-oil",
@@ -1599,17 +2738,20 @@
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked, finely chopped"
     },
     {
      "ref": "capers",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained and chopped"
     },
     {
      "ref": "olive-oil",
@@ -1619,26 +2761,70 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:trout-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:trout-fillet}} into 4 pieces. Pat dry with kitchen paper. Salt the skin. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut into 4 even pieces so they cook together. Dry skin crisps; wet skin steams and sticks.",
+     "look_for": "Four pieces of about the same size and thickness, dry to the touch.",
+     "note": "Trout is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}} and {{ing:fresh-mint}} leaves. About 5 minutes.",
+     "about_min": 5,
+     "how": "Pick the mint leaves off the stalks first. Use the soft parsley stalks too. Rock the knife back and forth over the pile.",
+     "look_for": "Pieces about the size of a grain of rice."
     },
     {
-     "instruction": "Fry skin side down 3 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Drain and chop {{ing:capers}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Turn. Cook 2 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Mix the herbs, capers, {{ing:olive-oil}} and the juice of {{ing:lemon}} in a bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A loose, bright green sauce. Taste, and add a pinch of salt if needed.",
+     "note": "Make it first so the flavours mingle while the fish cooks."
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}}, {{ing:fresh-mint}} and {{ing:capers}}. Mix with {{ing:olive-oil}} and {{ing:lemon}} juice. Spoon over."
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:vegetable-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the trout in skin side down. Fry for 3 minutes, without moving it.",
+     "duration_min": 3,
+     "how": "Lay each piece away from you. Press it flat with the fish slice for the first 20 seconds so the skin does not curl.",
+     "look_for": "Skin crisp and golden, pale colour creeping most of the way up, the fish letting go of the pan. Stuck: give it another minute.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the pieces. Cook for 2 minutes, until the fish flakes.",
+     "duration_min": 2,
+     "look_for": "Pale pink and opaque all through, flaking when pressed. Dark pink and glassy in the middle: another minute.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the salsa verde over the trout. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir the salsa first; the oil settles. Spoon it over the flesh and beside the fish so the skin stays crisp."
     }
    ]
   },
@@ -1653,13 +2839,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 10,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "trout-fillet",
      "quantity": 520,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 4 pieces, patted dry"
     },
     {
      "ref": "olive-oil",
@@ -1669,42 +2866,87 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:trout-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:trout-fillet}} into 4 pieces. Pat dry with kitchen paper. Salt the skin. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut into 4 even pieces so they cook together. Dry skin crisps; wet skin steams and sticks.",
+     "look_for": "Four pieces of about the same size and thickness, dry to the touch.",
+     "note": "Trout is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}} and {{ing:chilli-fresh}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Slices thin enough to see the knife through.",
+     "note": "Scrape out the chilli seeds for less heat. Wash your hands after: chilli stings eyes."
     },
     {
-     "instruction": "Fry skin side down 3 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}. Halve {{ing:lime}}. Warm the plates. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 2 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 2
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Add sliced {{ing:garlic-clove}} and {{ing:chilli-fresh}} to the pan 1 minute. Squeeze in {{ing:lime}}. Scatter {{ing:fresh-coriander}}.",
-     "duration_min": 1
+     "step_group": "The fish",
+     "instruction": "Lay the trout in skin side down. Fry for 3 minutes, without moving it.",
+     "duration_min": 3,
+     "how": "Lay each piece away from you. Press it flat with the fish slice for the first 20 seconds so the skin does not curl.",
+     "look_for": "Skin crisp and golden, pale colour creeping most of the way up, the fish letting go of the pan. Stuck: give it another minute.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the pieces. Cook for 2 minutes, until the fish flakes.",
+     "duration_min": 2,
+     "look_for": "Pale pink and opaque all through, flaking when pressed. Dark pink and glassy in the middle: another minute.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Fry the garlic and chilli in the pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Garlic pale gold and smelling sweet. Brown garlic tastes bitter, so take it off sooner if it colours fast."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the lime. Spoon over the trout. Scatter the coriander. About 1 minute.",
+     "about_min": 1,
+     "how": "Take the pan off the heat before the lime goes in; it hisses. Swirl once, then spoon the garlic, chilli and juices over the fish."
     }
    ]
   },
@@ -1719,13 +2961,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 13,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "trout-fillet",
      "quantity": 520,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 4 pieces, patted dry"
     },
     {
      "ref": "olive-oil",
@@ -1735,42 +2988,98 @@
     {
      "ref": "cherry-tomato",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olives-pitted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked, torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:trout-fillet}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:trout-fillet}} into 4 pieces. Pat dry with kitchen paper. Salt the skin. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut into 4 even pieces so they cook together. Dry skin crisps; wet skin steams and sticks.",
+     "look_for": "Four pieces of about the same size and thickness, dry to the touch.",
+     "note": "Trout is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Hold a few at a time against the board with your fingertips curled under, and cut through the middle."
     },
     {
-     "instruction": "Fry skin side down 3 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. Drain {{ing:olives-pitted}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 2 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. Put the plates somewhere warm. About 1 minute.",
+     "about_min": 1,
+     "note": "Tear the basil at the end, not now: cut basil turns black."
     },
     {
-     "instruction": "Add halved {{ing:cherry-tomato}}, {{ing:olives-pitted}} and {{ing:garlic-clove}} to the pan. Warm 3 minutes. Add {{ing:fresh-basil}}.",
-     "duration_min": 3
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the trout in skin side down. Fry for 3 minutes, without moving it.",
+     "duration_min": 3,
+     "how": "Lay each piece away from you. Press it flat with the fish slice for the first 20 seconds so the skin does not curl.",
+     "look_for": "Skin crisp and golden, pale colour creeping most of the way up, the fish letting go of the pan. Stuck: give it another minute.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the pieces. Cook for 2 minutes, until the fish flakes.",
+     "duration_min": 2,
+     "look_for": "Pale pink and opaque all through, flaking when pressed. Dark pink and glassy in the middle: another minute.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Turn the heat to medium. Add the tomatoes, olives and garlic. Warm for 3 minutes.",
+     "duration_min": 3,
+     "how": "Tip them into the oil left in the pan with a pinch of salt. Stir now and then, pressing a few tomatoes with the spoon.",
+     "look_for": "Tomatoes soft and starting to split, juices running, garlic smelling sweet. Garlic browning: take the pan off the heat."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Off the heat, tear in the basil leaves. Stir for about 1 minute.",
+     "about_min": 1,
+     "look_for": "The basil wilted into the warm, glossy juices and smelling fresh."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the dressing over and around the trout. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1784,13 +3093,25 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 10,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates",
+    "a citrus squeezer"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bream",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -1800,41 +3121,96 @@
     {
      "ref": "butter-unsalted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into pieces"
     },
     {
      "ref": "capers",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:sea-bream}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bream}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry skin crisps; wet skin steams and sticks. Make 2 or 3 shallow cuts across the skin so the fillets stay flat.",
+     "note": "Sea bream is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a grain of rice."
     },
     {
-     "instruction": "Fry skin side down 3 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Drain {{ing:capers}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 1 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into pieces. Put the plates somewhere warm. About 1 minute.",
+     "about_min": 1,
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Add {{ing:butter-unsalted}} to the pan. Let it foam. Add {{ing:capers}}, the juice of {{ing:lemon}} and {{ing:fresh-parsley}}."
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the sea bream in skin side down. Fry for 3 minutes, without moving it.",
+     "duration_min": 3,
+     "how": "Lay each fillet away from you. Press it flat with the fish slice for the first 30 seconds: bream skin curls as it hits the heat.",
+     "look_for": "Skin golden and crisp, the flesh white nearly all the way up, the fillet letting go of the pan. Stuck: give it another 30 seconds.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 1 minute, until the fish flakes.",
+     "duration_min": 1,
+     "look_for": "White all through and flaking at a touch. Thin fillets need only 1 minute here; they keep cooking on the plate.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Melt the butter in the pan for 1 minute, until foaming.",
+     "duration_min": 1,
+     "look_for": "Foaming with a nutty smell, flecked light brown. Black specks: wipe the pan and start with fresh butter."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the capers, lemon juice and parsley. Swirl for 1 minute, until it bubbles together.",
+     "duration_min": 1,
+     "look_for": "A glossy, buttery sauce. It spits when the lemon goes in, so stand back."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the sauce over the sea bream. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1849,13 +3225,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 8,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates",
+    "a small bowl",
+    "a citrus squeezer"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bream",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "vegetable-oil",
@@ -1865,17 +3254,20 @@
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked, finely chopped"
     },
     {
      "ref": "capers",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained and chopped"
     },
     {
      "ref": "olive-oil",
@@ -1885,26 +3277,69 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:sea-bream}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bream}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry skin crisps; wet skin steams and sticks. Make 2 or 3 shallow cuts across the skin so the fillets stay flat.",
+     "note": "Sea bream is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:vegetable-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}} and {{ing:fresh-mint}} leaves. About 5 minutes.",
+     "about_min": 5,
+     "how": "Pick the mint leaves off the stalks first. Use the soft parsley stalks too. Rock the knife back and forth over the pile.",
+     "look_for": "Pieces about the size of a grain of rice."
     },
     {
-     "instruction": "Fry skin side down 3 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Drain and chop {{ing:capers}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Turn. Cook 1 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Mix the herbs, capers, {{ing:olive-oil}} and the juice of {{ing:lemon}} in a bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A loose, bright green sauce. Taste, and add a pinch of salt if needed.",
+     "note": "Make it first so the flavours mingle while the fish cooks."
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}}, {{ing:fresh-mint}} and {{ing:capers}}. Mix with {{ing:olive-oil}} and {{ing:lemon}} juice. Spoon over."
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:vegetable-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the sea bream in skin side down. Fry for 3 minutes, without moving it.",
+     "duration_min": 3,
+     "how": "Lay each fillet away from you. Press it flat with the fish slice for the first 30 seconds: bream skin curls as it hits the heat.",
+     "look_for": "Skin golden and crisp, the flesh white nearly all the way up, the fillet letting go of the pan. Stuck: give it another 30 seconds.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 1 minute, until the fish flakes.",
+     "duration_min": 1,
+     "look_for": "White all through and flaking at a touch. Thin fillets need only 1 minute here; they keep cooking on the plate.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the salsa verde over the sea bream. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir the salsa first; the oil settles. Spoon it over the flesh and beside the fish so the skin stays crisp."
     }
    ]
   },
@@ -1919,13 +3354,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 9,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bream",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -1935,42 +3381,86 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:sea-bream}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bream}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry skin crisps; wet skin steams and sticks. Make 2 or 3 shallow cuts across the skin so the fillets stay flat.",
+     "note": "Sea bream is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}} and {{ing:chilli-fresh}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Slices thin enough to see the knife through.",
+     "note": "Scrape out the chilli seeds for less heat. Wash your hands after: chilli stings eyes."
     },
     {
-     "instruction": "Fry skin side down 3 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}. Halve {{ing:lime}}. Warm the plates. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 1 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 1
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Add sliced {{ing:garlic-clove}} and {{ing:chilli-fresh}} to the pan 1 minute. Squeeze in {{ing:lime}}. Scatter {{ing:fresh-coriander}}.",
-     "duration_min": 1
+     "step_group": "The fish",
+     "instruction": "Lay the sea bream in skin side down. Fry for 3 minutes, without moving it.",
+     "duration_min": 3,
+     "how": "Lay each fillet away from you. Press it flat with the fish slice for the first 30 seconds: bream skin curls as it hits the heat.",
+     "look_for": "Skin golden and crisp, the flesh white nearly all the way up, the fillet letting go of the pan. Stuck: give it another 30 seconds.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 1 minute, until the fish flakes.",
+     "duration_min": 1,
+     "look_for": "White all through and flaking at a touch. Thin fillets need only 1 minute here; they keep cooking on the plate.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Fry the garlic and chilli in the pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Garlic pale gold and smelling sweet. Brown garlic tastes bitter, so take it off sooner if it colours fast."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze in the lime. Spoon over the sea bream. Scatter the coriander. About 1 minute.",
+     "about_min": 1,
+     "how": "Take the pan off the heat before the lime goes in; it hisses. Swirl once, then spoon the garlic, chilli and juices over the fish."
     }
    ]
   },
@@ -1985,13 +3475,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 12,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large non-stick or heavy frying pan (about 28 cm)",
+    "a fish slice",
+    "warm plates"
+   ],
    "method_note": "Leave the fish alone while the skin crisps. It lets go of the pan when it is ready.",
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bream",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -2001,42 +3502,97 @@
     {
      "ref": "cherry-tomato",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olives-pitted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked, torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:sea-bream}} dry. Season with salt."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bream}} dry with kitchen paper. Season the skin with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry skin crisps; wet skin steams and sticks. Make 2 or 3 shallow cuts across the skin so the fillets stay flat.",
+     "note": "Sea bream is fish."
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Hold a few at a time against the board with your fingertips curled under, and cut through the middle."
     },
     {
-     "instruction": "Fry skin side down 3 minutes, pressing gently, until the skin is crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. Drain {{ing:olives-pitted}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Turn. Cook 1 minutes more, until the fish flakes. Lift onto plates.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. Put the plates somewhere warm. About 1 minute.",
+     "about_min": 1,
+     "note": "Tear the basil at the end, not now: cut basil turns black."
     },
     {
-     "instruction": "Add halved {{ing:cherry-tomato}}, {{ing:olives-pitted}} and {{ing:garlic-clove}} to the pan. Warm 3 minutes. Add {{ing:fresh-basil}}.",
-     "duration_min": 3
+     "step_group": "The fish",
+     "instruction": "Heat {{ing:olive-oil}} in the frying pan on a medium-high heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil shimmers and runs like water when you tilt the pan. Smoking hard: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lay the sea bream in skin side down. Fry for 3 minutes, without moving it.",
+     "duration_min": 3,
+     "how": "Lay each fillet away from you. Press it flat with the fish slice for the first 30 seconds: bream skin curls as it hits the heat.",
+     "look_for": "Skin golden and crisp, the flesh white nearly all the way up, the fillet letting go of the pan. Stuck: give it another 30 seconds.",
+     "technique": "pan-fry-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 1 minute, until the fish flakes.",
+     "duration_min": 1,
+     "look_for": "White all through and flaking at a touch. Thin fillets need only 1 minute here; they keep cooking on the plate.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto warm plates, skin side up. About 1 minute.",
+     "about_min": 1,
+     "how": "Skin side up keeps it crisp. Slide the fish slice right under each piece in one go."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Turn the heat to medium. Add the tomatoes, olives and garlic. Warm for 3 minutes.",
+     "duration_min": 3,
+     "how": "Tip them into the oil left in the pan with a pinch of salt. Stir now and then, pressing a few tomatoes with the spoon.",
+     "look_for": "Tomatoes soft and starting to split, juices running, garlic smelling sweet. Garlic browning: take the pan off the heat."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Off the heat, tear in the basil leaves. Stir for about 1 minute.",
+     "about_min": 1,
+     "look_for": "The basil wilted into the warm, glossy juices and smelling fresh."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the dressing over and around the sea bream. Serve straight away. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
