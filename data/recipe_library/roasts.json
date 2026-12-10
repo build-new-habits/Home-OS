@@ -406,12 +406,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 38,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "carrot-medium",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, halved lengthways"
     },
     {
      "ref": "olive-oil",
@@ -426,25 +436,54 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:carrot-medium}} lengthways."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Halve lengthways. About 6 minutes.",
+     "how": "Halve any very thick ones again so the pieces are about the same size.",
+     "look_for": "Pieces of similar thickness, so they are all tender at once.",
+     "technique": "peel-and-chop-roots",
+     "about_min": 6
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:zaatar}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 35 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 35
+     "step_group": "Roast",
+     "instruction": "Toss the carrots in the tin with {{ing:olive-oil}}, {{ing:zaatar}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer, cut side down. Crowded carrots steam rather than brown.",
+     "note": "Za'atar is a herb blend that usually contains sesame seeds. Check the label if anyone eating has a sesame allergy."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Cut sides browning underneath and starting to soften.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the carrots. Roast for 15 minutes more, until tender and browned at the edges.",
+     "duration_min": 15,
+     "look_for": "A knife slides in with no resistance and the edges are caramelised. Black tips: lift them out sooner next time. The za'atar should smell toasted, not burnt."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over the hot carrots. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips."
     }
    ]
   },
@@ -460,12 +499,23 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 37,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs",
+    "a small bowl and a spoon"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "carrot-medium",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, halved lengthways"
     },
     {
      "ref": "olive-oil",
@@ -485,21 +535,54 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:carrot-medium}} lengthways."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Halve lengthways. About 6 minutes.",
+     "how": "Halve any very thick ones again so the pieces are about the same size.",
+     "look_for": "Pieces of similar thickness, so they are all tender at once.",
+     "technique": "peel-and-chop-roots",
+     "about_min": 6
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:miso-paste}}."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:miso-paste}} into {{ing:olive-oil}} in the small bowl until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Work the miso into the oil with the back of the spoon. Loosened like this, it coats every piece instead of sitting in lumps.",
+     "note": "Miso is made from soya beans, and some kinds also contain barley. Check the jar if either matters to anyone eating."
     },
     {
-     "instruction": "Roast 35 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 35
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:maple-syrup}} into a cup by the oven. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Toss with {{ing:maple-syrup}} for the last 10 minutes.",
-     "duration_min": 10
+     "step_group": "Roast",
+     "instruction": "Toss the carrots in the tin with the miso oil. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer, cut side down. Crowded carrots steam rather than brown. No salt needed: the miso is salty."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Cut sides browning underneath and starting to soften.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the carrots. Roast for 10 minutes more.",
+     "duration_min": 10,
+     "look_for": "Softening and browning at the edges; a knife meets some resistance."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Drizzle over the maple syrup and toss. Roast for the last 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Sticky and glossy, tender to a knife, edges deep brown. Syrup smoking or turning black in the tin: take it out now."
     }
    ]
   },
@@ -516,12 +599,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 38,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "parsnip",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, quartered lengthways"
     },
     {
      "ref": "olive-oil",
@@ -531,27 +624,64 @@
     {
      "ref": "garlic-clove",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "lightly crushed, skins on"
     },
     {
      "ref": "fresh-rosemary",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pulled into small sprigs"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Quarter {{ing:parsnip}} lengthways."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:parsnip}}. Quarter each one lengthways. About 6 minutes.",
+     "how": "Cut from the root end to the tip. If the core of a big parsnip looks woody and pale, slice it out.",
+     "look_for": "Long batons roughly a finger thick at the wide end, so they all cook at the same pace.",
+     "technique": "peel-and-chop-roots",
+     "about_min": 6
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:garlic-clove}} and {{ing:fresh-rosemary}}."
+     "step_group": "Get ready",
+     "instruction": "Lightly crush {{ing:garlic-clove}} in their skins with the flat of the knife. About 1 minute.",
+     "about_min": 1,
+     "how": "The skins stop the garlic burning; it goes soft and sweet inside."
     },
     {
-     "instruction": "Roast 35 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 35
+     "step_group": "Get ready",
+     "instruction": "Pull {{ing:fresh-rosemary}} into small sprigs. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Toss the parsnips, garlic and rosemary in the tin with {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer, cut side down, with a little space between. Crowded parsnips steam and go soggy."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Cut sides turning golden underneath, thin tips starting to colour.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the parsnips. Roast for 15 minutes more, until tender and browned at the edges.",
+     "duration_min": 15,
+     "look_for": "Soft right through to a knife, golden and crisp at the edges. Thin tips going black: pull those out first."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the soft garlic out of its skins over the parsnips. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -567,12 +697,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 37,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "parsnip",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, quartered lengthways"
     },
     {
      "ref": "olive-oil",
@@ -592,21 +732,47 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Quarter {{ing:parsnip}} lengthways."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:parsnip}}. Quarter each one lengthways. About 6 minutes.",
+     "how": "Cut from the root end to the tip. If the core of a big parsnip looks woody and pale, slice it out.",
+     "look_for": "Long batons roughly a finger thick at the wide end, so they all cook at the same pace.",
+     "technique": "peel-and-chop-roots",
+     "about_min": 6
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:cumin-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:honey}} into a cup by the oven. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 35 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 35
+     "step_group": "Roast",
+     "instruction": "Toss the parsnips in the tin with {{ing:olive-oil}}, {{ing:cumin-ground}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer, cut side down, with a little space between. Crowded parsnips steam and go soggy."
     },
     {
-     "instruction": "Drizzle with {{ing:honey}} for the last 10 minutes.",
-     "duration_min": 10
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Cut sides turning golden underneath, thin tips starting to colour.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the parsnips. Roast for 10 minutes more.",
+     "duration_min": 10,
+     "look_for": "Golden underneath and softening; a knife meets some resistance in the thick ends."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Drizzle over the honey and toss. Roast for the last 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Sticky and glazed, tender to a knife, edges dark golden. Honey turning black in the tin: take it out now."
     }
    ]
   },
@@ -623,12 +789,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 38,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "parsnip",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, quartered lengthways"
     },
     {
      "ref": "olive-oil",
@@ -643,25 +819,53 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Quarter {{ing:parsnip}} lengthways."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:parsnip}}. Quarter each one lengthways. About 6 minutes.",
+     "how": "Cut from the root end to the tip. If the core of a big parsnip looks woody and pale, slice it out.",
+     "look_for": "Long batons roughly a finger thick at the wide end, so they all cook at the same pace.",
+     "technique": "peel-and-chop-roots",
+     "about_min": 6
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:chilli-flakes}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 35 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 35
+     "step_group": "Roast",
+     "instruction": "Toss the parsnips in the tin with {{ing:olive-oil}}, {{ing:chilli-flakes}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer, cut side down, with a little space between. Crowded parsnips steam and go soggy."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Cut sides turning golden underneath, thin tips starting to colour.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the parsnips. Roast for 15 minutes more, until tender and browned at the edges.",
+     "duration_min": 15,
+     "look_for": "Soft right through to a knife, golden and crisp at the edges. Thin tips going black: pull those out first."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime over the hot parsnips. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips."
     }
    ]
   },
@@ -676,12 +880,23 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 37,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs",
+    "a grater"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "parsnip",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, quartered lengthways"
     },
     {
      "ref": "olive-oil",
@@ -691,31 +906,66 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and lightly crushed"
     },
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Quarter {{ing:parsnip}} lengthways."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:parsnip}}. Quarter each one lengthways. About 6 minutes.",
+     "how": "Cut from the root end to the tip. If the core of a big parsnip looks woody and pale, slice it out.",
+     "look_for": "Long batons roughly a finger thick at the wide end, so they all cook at the same pace.",
+     "technique": "peel-and-chop-roots",
+     "about_min": 6
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Crush each lightly with the flat of the knife. About 1 minute.",
+     "about_min": 1,
+     "how": "Left whole, the garlic softens without burning."
     },
     {
-     "instruction": "Roast 35 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 35
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Parmesan is made from milk and animal rennet. A vegetarian hard cheese keeps this vegetarian."
     },
     {
-     "instruction": "Grate over {{ing:parmesan}} for the last 5 minutes.",
-     "duration_min": 5
+     "step_group": "Roast",
+     "instruction": "Toss the parsnips and garlic in the tin with {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer, cut side down, with a little space between. Crowded parsnips steam and go soggy."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Cut sides turning golden underneath, thin tips starting to colour.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the parsnips. Roast for 10 minutes more.",
+     "duration_min": 10,
+     "look_for": "Golden underneath and softening; a knife meets some resistance in the thick ends."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Scatter over the parmesan. Roast for the last 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Cheese melted and turning golden in spots, parsnips tender. Cheese dark brown: take them out."
     }
    ],
    "swaps": [
@@ -738,12 +988,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 38,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "parsnip",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, quartered lengthways"
     },
     {
      "ref": "olive-oil",
@@ -758,25 +1018,54 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Quarter {{ing:parsnip}} lengthways."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:parsnip}}. Quarter each one lengthways. About 6 minutes.",
+     "how": "Cut from the root end to the tip. If the core of a big parsnip looks woody and pale, slice it out.",
+     "look_for": "Long batons roughly a finger thick at the wide end, so they all cook at the same pace.",
+     "technique": "peel-and-chop-roots",
+     "about_min": 6
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:zaatar}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 35 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 35
+     "step_group": "Roast",
+     "instruction": "Toss the parsnips in the tin with {{ing:olive-oil}}, {{ing:zaatar}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer, cut side down, with a little space between. Crowded parsnips steam and go soggy.",
+     "note": "Za'atar is a herb blend that usually contains sesame seeds. Check the label if anyone eating has a sesame allergy."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Cut sides turning golden underneath, thin tips starting to colour.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the parsnips. Roast for 15 minutes more, until tender and browned at the edges.",
+     "duration_min": 15,
+     "look_for": "Soft right through to a knife, golden and crisp at the edges. Thin tips going black: pull those out first. The za'atar should smell toasted, not burnt."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over the hot parsnips. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips."
     }
    ]
   },
@@ -792,12 +1081,23 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 37,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs",
+    "a small bowl and a spoon"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "parsnip",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, quartered lengthways"
     },
     {
      "ref": "olive-oil",
@@ -817,21 +1117,54 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Quarter {{ing:parsnip}} lengthways."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:parsnip}}. Quarter each one lengthways. About 6 minutes.",
+     "how": "Cut from the root end to the tip. If the core of a big parsnip looks woody and pale, slice it out.",
+     "look_for": "Long batons roughly a finger thick at the wide end, so they all cook at the same pace.",
+     "technique": "peel-and-chop-roots",
+     "about_min": 6
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:miso-paste}}."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:miso-paste}} into {{ing:olive-oil}} in the small bowl until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Work the miso into the oil with the back of the spoon. Loosened like this, it coats every piece instead of sitting in lumps.",
+     "note": "Miso is made from soya beans, and some kinds also contain barley. Check the jar if either matters to anyone eating."
     },
     {
-     "instruction": "Roast 35 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 35
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:maple-syrup}} into a cup by the oven. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Toss with {{ing:maple-syrup}} for the last 10 minutes.",
-     "duration_min": 10
+     "step_group": "Roast",
+     "instruction": "Toss the parsnips in the tin with the miso oil. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer, cut side down, with a little space between. Crowded parsnips steam and go soggy. No salt needed: the miso is salty."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Cut sides turning golden underneath, thin tips starting to colour.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the parsnips. Roast for 10 minutes more.",
+     "duration_min": 10,
+     "look_for": "Golden underneath and softening; a knife meets some resistance in the thick ends."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Drizzle over the maple syrup and toss. Roast for the last 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Sticky and glossy, tender to a knife, edges deep brown. Syrup smoking or turning black in the tin: take it out now."
     }
    ]
   },
@@ -848,12 +1181,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 43,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a clean tea towel",
+    "a large roasting tin (about 30 x 40 cm)",
+    "a fish slice or spatula"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "new-potatoes",
      "quantity": 24,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed, halved"
     },
     {
      "ref": "olive-oil",
@@ -863,27 +1206,63 @@
     {
      "ref": "garlic-clove",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "lightly crushed, skins on"
     },
     {
      "ref": "fresh-rosemary",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pulled into small sprigs"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:new-potatoes}}."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:new-potatoes}}. Halve each one. About 6 minutes.",
+     "how": "No need to peel. Cut any much bigger than the rest into quarters, then pat them dry in the tea towel.",
+     "look_for": "Pieces about the size of a walnut, dry on the surface. Wet potatoes will not crisp.",
+     "about_min": 6
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:garlic-clove}} and {{ing:fresh-rosemary}}."
+     "step_group": "Get ready",
+     "instruction": "Lightly crush {{ing:garlic-clove}} in their skins with the flat of the knife. About 1 minute.",
+     "about_min": 1,
+     "how": "The skins stop the garlic burning; it goes soft and sweet inside."
     },
     {
-     "instruction": "Roast 40 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Pull {{ing:fresh-rosemary}} into small sprigs. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Toss the potatoes, garlic and rosemary in the tin with {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer, cut side down, so the flat faces sit on the hot metal and crisp."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 25 minutes.",
+     "duration_min": 25,
+     "look_for": "Cut sides golden and starting to crisp where they touch the tin.",
+     "technique": "roast-potatoes"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the potatoes with the fish slice. Roast for 15 minutes more, until tender and browned at the edges.",
+     "duration_min": 15,
+     "look_for": "Crisp and golden on the cut side, soft all the way through to a knife. Still pale: give them 5 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the soft garlic out of its skins over the potatoes. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -900,12 +1279,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 43,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a clean tea towel",
+    "a large roasting tin (about 30 x 40 cm)",
+    "a fish slice or spatula"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "new-potatoes",
      "quantity": 24,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed, halved"
     },
     {
      "ref": "olive-oil",
@@ -920,25 +1309,52 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:new-potatoes}}."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:new-potatoes}}. Halve each one. About 6 minutes.",
+     "how": "No need to peel. Cut any much bigger than the rest into quarters, then pat them dry in the tea towel.",
+     "look_for": "Pieces about the size of a walnut, dry on the surface. Wet potatoes will not crisp.",
+     "about_min": 6
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:chilli-flakes}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 40 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 40
+     "step_group": "Roast",
+     "instruction": "Toss the potatoes in the tin with {{ing:olive-oil}}, {{ing:chilli-flakes}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer, cut side down, so the flat faces sit on the hot metal and crisp."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 25 minutes.",
+     "duration_min": 25,
+     "look_for": "Cut sides golden and starting to crisp where they touch the tin.",
+     "technique": "roast-potatoes"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the potatoes with the fish slice. Roast for 15 minutes more, until tender and browned at the edges.",
+     "duration_min": 15,
+     "look_for": "Crisp and golden on the cut side, soft all the way through to a knife. Still pale: give them 5 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime over the hot potatoes. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips."
     }
    ]
   },
@@ -953,12 +1369,23 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 42,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a clean tea towel",
+    "a large roasting tin (about 30 x 40 cm)",
+    "a fish slice or spatula",
+    "a grater"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "new-potatoes",
      "quantity": 24,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed, halved"
     },
     {
      "ref": "olive-oil",
@@ -968,31 +1395,65 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and lightly crushed"
     },
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:new-potatoes}}."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:new-potatoes}}. Halve each one. About 6 minutes.",
+     "how": "No need to peel. Cut any much bigger than the rest into quarters, then pat them dry in the tea towel.",
+     "look_for": "Pieces about the size of a walnut, dry on the surface. Wet potatoes will not crisp.",
+     "about_min": 6
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Crush each lightly with the flat of the knife. About 1 minute.",
+     "about_min": 1,
+     "how": "Left whole, the garlic softens without burning."
     },
     {
-     "instruction": "Roast 40 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Parmesan is made from milk and animal rennet. A vegetarian hard cheese keeps this vegetarian."
     },
     {
-     "instruction": "Grate over {{ing:parmesan}} for the last 5 minutes.",
-     "duration_min": 5
+     "step_group": "Roast",
+     "instruction": "Toss the potatoes and garlic in the tin with {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer, cut side down, so the flat faces sit on the hot metal and crisp."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 25 minutes.",
+     "duration_min": 25,
+     "look_for": "Cut sides golden and starting to crisp where they touch the tin.",
+     "technique": "roast-potatoes"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the potatoes with the fish slice. Roast for 10 minutes more.",
+     "duration_min": 10,
+     "look_for": "Golden underneath; a knife goes most of the way in."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Scatter over the parmesan. Roast for the last 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Cheese melted and turning golden in spots, potatoes tender. Cheese dark brown: take them out."
     }
    ],
    "swaps": [
@@ -1015,12 +1476,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 43,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a clean tea towel",
+    "a large roasting tin (about 30 x 40 cm)",
+    "a fish slice or spatula"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "new-potatoes",
      "quantity": 24,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed, halved"
     },
     {
      "ref": "olive-oil",
@@ -1035,25 +1506,53 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:new-potatoes}}."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:new-potatoes}}. Halve each one. About 6 minutes.",
+     "how": "No need to peel. Cut any much bigger than the rest into quarters, then pat them dry in the tea towel.",
+     "look_for": "Pieces about the size of a walnut, dry on the surface. Wet potatoes will not crisp.",
+     "about_min": 6
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:zaatar}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 40 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 40
+     "step_group": "Roast",
+     "instruction": "Toss the potatoes in the tin with {{ing:olive-oil}}, {{ing:zaatar}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in one layer, cut side down, so the flat faces sit on the hot metal and crisp.",
+     "note": "Za'atar is a herb blend that usually contains sesame seeds. Check the label if anyone eating has a sesame allergy."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 25 minutes.",
+     "duration_min": 25,
+     "look_for": "Cut sides golden and starting to crisp where they touch the tin.",
+     "technique": "roast-potatoes"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the potatoes with the fish slice. Roast for 15 minutes more, until tender and browned at the edges.",
+     "duration_min": 15,
+     "look_for": "Crisp and golden on the cut side, soft all the way through to a knife. Still pale: give them 5 minutes more. The za'atar should smell toasted, not burnt."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over the hot potatoes. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips."
     }
    ]
   },
@@ -1070,12 +1569,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 28,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "cauliflower-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "olive-oil",
@@ -1085,27 +1593,64 @@
     {
      "ref": "garlic-clove",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and lightly crushed"
     },
     {
      "ref": "fresh-rosemary",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pulled into small sprigs"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:cauliflower-head}} into florets."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cauliflower-head}} into florets. About 5 minutes.",
+     "how": "Pull off the leaves, then cut the florets away from the thick stalk. Slice the stalk into thin rounds; it roasts too.",
+     "look_for": "Florets about the size of a golf ball. Halve bigger ones through the stem so they cook evenly.",
+     "technique": "cut-florets",
+     "about_min": 5
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:garlic-clove}} and {{ing:fresh-rosemary}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Crush each lightly with the flat of the knife. About 2 minutes.",
+     "about_min": 2,
+     "how": "Kept whole, the cloves soften and turn sweet in the short roast instead of burning."
     },
     {
-     "instruction": "Roast 25 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Pull {{ing:fresh-rosemary}} into small sprigs. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Toss the cauliflower, garlic and rosemary in the tin with {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread in one layer, flat sides down where you can. Florets piled up steam and stay pale. Tuck the garlic under the pieces so it does not catch."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Undersides of the florets turning golden.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the cauliflower. Roast for 10 minutes more, until tender and browned at the edges.",
+     "duration_min": 10,
+     "look_for": "Tender to a knife, deep golden and nutty-looking at the edges. A few dark tips are good; black all over has gone too far."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squash the soft garlic with a fork and toss it through the cauliflower. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1121,12 +1666,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 27,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "cauliflower-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "olive-oil",
@@ -1146,21 +1700,47 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:cauliflower-head}} into florets."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cauliflower-head}} into florets. About 5 minutes.",
+     "how": "Pull off the leaves, then cut the florets away from the thick stalk. Slice the stalk into thin rounds; it roasts too.",
+     "look_for": "Florets about the size of a golf ball. Halve bigger ones through the stem so they cook evenly.",
+     "technique": "cut-florets",
+     "about_min": 5
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:cumin-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:honey}} into a cup by the oven. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 25 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 25
+     "step_group": "Roast",
+     "instruction": "Toss the cauliflower in the tin with {{ing:olive-oil}}, {{ing:cumin-ground}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread in one layer, flat sides down where you can. Florets piled up steam and stay pale."
     },
     {
-     "instruction": "Drizzle with {{ing:honey}} for the last 10 minutes.",
-     "duration_min": 10
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Undersides of the florets turning golden.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the cauliflower. Roast for 5 minutes more.",
+     "duration_min": 5,
+     "look_for": "Golden underneath; the stems still firm to a knife."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Drizzle over the honey and toss. Roast for the last 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Sticky and glazed, tender to a knife, edges dark golden. Honey turning black in the tin: take it out now."
     }
    ]
   },
@@ -1177,12 +1757,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 28,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "cauliflower-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "olive-oil",
@@ -1197,25 +1786,53 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:cauliflower-head}} into florets."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cauliflower-head}} into florets. About 5 minutes.",
+     "how": "Pull off the leaves, then cut the florets away from the thick stalk. Slice the stalk into thin rounds; it roasts too.",
+     "look_for": "Florets about the size of a golf ball. Halve bigger ones through the stem so they cook evenly.",
+     "technique": "cut-florets",
+     "about_min": 5
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:chilli-flakes}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 25 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 25
+     "step_group": "Roast",
+     "instruction": "Toss the cauliflower in the tin with {{ing:olive-oil}}, {{ing:chilli-flakes}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread in one layer, flat sides down where you can. Florets piled up steam and stay pale."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Undersides of the florets turning golden.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the cauliflower. Roast for 10 minutes more, until tender and browned at the edges.",
+     "duration_min": 10,
+     "look_for": "Tender to a knife, deep golden and nutty-looking at the edges. A few dark tips are good; black all over has gone too far."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime over the hot cauliflower. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips."
     }
    ]
   },
@@ -1230,12 +1847,22 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 27,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs",
+    "a grater"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "cauliflower-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "olive-oil",
@@ -1245,31 +1872,66 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and lightly crushed"
     },
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:cauliflower-head}} into florets."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cauliflower-head}} into florets. About 5 minutes.",
+     "how": "Pull off the leaves, then cut the florets away from the thick stalk. Slice the stalk into thin rounds; it roasts too.",
+     "look_for": "Florets about the size of a golf ball. Halve bigger ones through the stem so they cook evenly.",
+     "technique": "cut-florets",
+     "about_min": 5
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Crush each lightly with the flat of the knife. About 1 minute.",
+     "about_min": 1,
+     "how": "Left whole, the garlic softens without burning."
     },
     {
-     "instruction": "Roast 25 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Parmesan is made from milk and animal rennet. A vegetarian hard cheese keeps this vegetarian."
     },
     {
-     "instruction": "Grate over {{ing:parmesan}} for the last 5 minutes.",
-     "duration_min": 5
+     "step_group": "Roast",
+     "instruction": "Toss the cauliflower and garlic in the tin with {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread in one layer, flat sides down where you can. Florets piled up steam and stay pale."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Undersides of the florets turning golden.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the cauliflower. Roast for 5 minutes more.",
+     "duration_min": 5,
+     "look_for": "Golden underneath; the stems still firm to a knife."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Scatter over the parmesan. Roast for the last 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Cheese melted and turning golden in spots, cauliflower tender. Cheese dark brown: take them out."
     }
    ],
    "swaps": [
@@ -1292,12 +1954,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 28,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "cauliflower-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "olive-oil",
@@ -1312,25 +1983,54 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:cauliflower-head}} into florets."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cauliflower-head}} into florets. About 5 minutes.",
+     "how": "Pull off the leaves, then cut the florets away from the thick stalk. Slice the stalk into thin rounds; it roasts too.",
+     "look_for": "Florets about the size of a golf ball. Halve bigger ones through the stem so they cook evenly.",
+     "technique": "cut-florets",
+     "about_min": 5
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:zaatar}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 25 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 25
+     "step_group": "Roast",
+     "instruction": "Toss the cauliflower in the tin with {{ing:olive-oil}}, {{ing:zaatar}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread in one layer, flat sides down where you can. Florets piled up steam and stay pale.",
+     "note": "Za'atar is a herb blend that usually contains sesame seeds. Check the label if anyone eating has a sesame allergy."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Undersides of the florets turning golden.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the cauliflower. Roast for 10 minutes more, until tender and browned at the edges.",
+     "duration_min": 10,
+     "look_for": "Tender to a knife, deep golden and nutty-looking at the edges. A few dark tips are good; black all over has gone too far. The za'atar should smell toasted, not burnt."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over the hot cauliflower. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips."
     }
    ]
   },
@@ -1346,12 +2046,22 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 27,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs",
+    "a small bowl and a spoon"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "cauliflower-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "olive-oil",
@@ -1371,21 +2081,54 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:cauliflower-head}} into florets."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cauliflower-head}} into florets. About 5 minutes.",
+     "how": "Pull off the leaves, then cut the florets away from the thick stalk. Slice the stalk into thin rounds; it roasts too.",
+     "look_for": "Florets about the size of a golf ball. Halve bigger ones through the stem so they cook evenly.",
+     "technique": "cut-florets",
+     "about_min": 5
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:miso-paste}}."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:miso-paste}} into {{ing:olive-oil}} in the small bowl until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Work the miso into the oil with the back of the spoon. Loosened like this, it coats every piece instead of sitting in lumps.",
+     "note": "Miso is made from soya beans, and some kinds also contain barley. Check the jar if either matters to anyone eating."
     },
     {
-     "instruction": "Roast 25 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:maple-syrup}} into a cup by the oven. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Toss with {{ing:maple-syrup}} for the last 10 minutes.",
-     "duration_min": 10
+     "step_group": "Roast",
+     "instruction": "Toss the cauliflower in the tin with the miso oil. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread in one layer, flat sides down where you can. Florets piled up steam and stay pale. No salt needed: the miso is salty."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Undersides of the florets turning golden.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the cauliflower. Roast for 5 minutes more.",
+     "duration_min": 5,
+     "look_for": "Golden underneath; the stems still firm to a knife."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Drizzle over the maple syrup and toss. Roast for the last 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Sticky and glossy, tender to a knife, edges deep brown. Syrup smoking or turning black in the tin: take it out now."
     }
    ]
   },
@@ -1402,12 +2145,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 18,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a vegetable peeler",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "broccoli-head",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "olive-oil",
@@ -1417,27 +2170,64 @@
     {
      "ref": "garlic-clove",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and lightly crushed"
     },
     {
      "ref": "fresh-rosemary",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pulled into small sprigs"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:broccoli-head}} into florets."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into florets. About 5 minutes.",
+     "how": "Cut the florets off the stalk. Peel the stalk and slice it into thin coins. Pat everything dry if you washed it.",
+     "look_for": "Florets about the size of a walnut, each with a short stem. Wet broccoli steams instead of roasting.",
+     "technique": "cut-florets",
+     "about_min": 5
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:garlic-clove}} and {{ing:fresh-rosemary}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Crush each lightly with the flat of the knife. About 2 minutes.",
+     "about_min": 2,
+     "how": "Kept whole, the cloves soften and turn sweet in the short roast instead of burning."
     },
     {
-     "instruction": "Roast 15 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Pull {{ing:fresh-rosemary}} into small sprigs. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Toss the broccoli, garlic and rosemary in the tin with {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread in one layer with a little space between the florets, so the tips crisp. Tuck the garlic under the pieces so it does not catch."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Floret tips starting to darken and crisp.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the broccoli. Roast for 5 minutes more, until tender and browned at the edges.",
+     "duration_min": 5,
+     "look_for": "Stems tender to a knife, tips crisp and charred in places. Mostly black: take it out sooner next time."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squash the soft garlic with a fork and toss it through the broccoli. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -1454,12 +2244,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 18,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a vegetable peeler",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "broccoli-head",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "olive-oil",
@@ -1474,25 +2274,53 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:broccoli-head}} into florets."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into florets. About 5 minutes.",
+     "how": "Cut the florets off the stalk. Peel the stalk and slice it into thin coins. Pat everything dry if you washed it.",
+     "look_for": "Florets about the size of a walnut, each with a short stem. Wet broccoli steams instead of roasting.",
+     "technique": "cut-florets",
+     "about_min": 5
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:chilli-flakes}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 15 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 15
+     "step_group": "Roast",
+     "instruction": "Toss the broccoli in the tin with {{ing:olive-oil}}, {{ing:chilli-flakes}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread in one layer with a little space between the florets, so the tips crisp."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Floret tips starting to darken and crisp.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the broccoli. Roast for 5 minutes more, until tender and browned at the edges.",
+     "duration_min": 5,
+     "look_for": "Stems tender to a knife, tips crisp and charred in places. Mostly black: take it out sooner next time."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime over the hot broccoli. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips."
     }
    ]
   },
@@ -1507,12 +2335,23 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 17,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a vegetable peeler",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs",
+    "a grater"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "broccoli-head",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "olive-oil",
@@ -1522,31 +2361,60 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and lightly crushed"
     },
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:broccoli-head}} into florets."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into florets. About 5 minutes.",
+     "how": "Cut the florets off the stalk. Peel the stalk and slice it into thin coins. Pat everything dry if you washed it.",
+     "look_for": "Florets about the size of a walnut, each with a short stem. Wet broccoli steams instead of roasting.",
+     "technique": "cut-florets",
+     "about_min": 5
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Crush each lightly with the flat of the knife. About 1 minute.",
+     "about_min": 1,
+     "how": "Left whole, the garlic softens without burning."
     },
     {
-     "instruction": "Roast 15 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Parmesan is made from milk and animal rennet. A vegetarian hard cheese keeps this vegetarian."
     },
     {
-     "instruction": "Grate over {{ing:parmesan}} for the last 5 minutes.",
-     "duration_min": 5
+     "step_group": "Roast",
+     "instruction": "Toss the broccoli and garlic in the tin with {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread in one layer with a little space between the florets, so the tips crisp."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Floret tips starting to darken and crisp.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the broccoli. Scatter over the parmesan. Roast for the last 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Cheese melted and turning golden in spots, broccoli tender. Cheese dark brown: take them out."
     }
    ],
    "swaps": [
@@ -1569,12 +2437,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 18,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a vegetable peeler",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "broccoli-head",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "olive-oil",
@@ -1589,25 +2467,54 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:broccoli-head}} into florets."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into florets. About 5 minutes.",
+     "how": "Cut the florets off the stalk. Peel the stalk and slice it into thin coins. Pat everything dry if you washed it.",
+     "look_for": "Florets about the size of a walnut, each with a short stem. Wet broccoli steams instead of roasting.",
+     "technique": "cut-florets",
+     "about_min": 5
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:zaatar}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 15 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 15
+     "step_group": "Roast",
+     "instruction": "Toss the broccoli in the tin with {{ing:olive-oil}}, {{ing:zaatar}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread in one layer with a little space between the florets, so the tips crisp.",
+     "note": "Za'atar is a herb blend that usually contains sesame seeds. Check the label if anyone eating has a sesame allergy."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Floret tips starting to darken and crisp.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the broccoli. Roast for 5 minutes more, until tender and browned at the edges.",
+     "duration_min": 5,
+     "look_for": "Stems tender to a knife, tips crisp and charred in places. Mostly black: take it out sooner next time. The za'atar should smell toasted, not burnt."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over the hot broccoli. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips."
     }
    ]
   },
@@ -1623,12 +2530,23 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 17,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a vegetable peeler",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs",
+    "a small bowl and a spoon"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "broccoli-head",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "olive-oil",
@@ -1648,21 +2566,48 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:broccoli-head}} into florets."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into florets. About 5 minutes.",
+     "how": "Cut the florets off the stalk. Peel the stalk and slice it into thin coins. Pat everything dry if you washed it.",
+     "look_for": "Florets about the size of a walnut, each with a short stem. Wet broccoli steams instead of roasting.",
+     "technique": "cut-florets",
+     "about_min": 5
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:miso-paste}}."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:miso-paste}} into {{ing:olive-oil}} in the small bowl until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Work the miso into the oil with the back of the spoon. Loosened like this, it coats every piece instead of sitting in lumps.",
+     "note": "Miso is made from soya beans, and some kinds also contain barley. Check the jar if either matters to anyone eating."
     },
     {
-     "instruction": "Roast 15 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:maple-syrup}} into a cup by the oven. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Toss with {{ing:maple-syrup}} for the last 10 minutes.",
-     "duration_min": 10
+     "step_group": "Roast",
+     "instruction": "Toss the broccoli in the tin with the miso oil. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread in one layer with a little space between the florets, so the tips crisp. No salt needed: the miso is salty."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Floret tips starting to darken and crisp.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the broccoli. Drizzle over the maple syrup and toss. Roast for the last 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Sticky and glossy, tender to a knife, edges deep brown. Syrup smoking or turning black in the tin: take it out now."
     }
    ]
   },
@@ -1679,12 +2624,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 43,
+   "equipment": [
+    "a large sharp knife and chopping board",
+    "a dessert spoon",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges, seeds scooped out"
     },
     {
      "ref": "olive-oil",
@@ -1694,27 +2649,64 @@
     {
      "ref": "garlic-clove",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "lightly crushed, skins on"
     },
     {
      "ref": "fresh-rosemary",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pulled into small sprigs"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:butternut-squash}} into wedges. Scoop out the seeds."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butternut-squash}} into long wedges. Scoop out the seeds. About 8 minutes.",
+     "how": "Trim both ends, halve lengthways, scoop the seeds out with the spoon, then cut each half into 4 wedges. Leave the skin on; it softens.",
+     "look_for": "Wedges about 3 cm at the thickest point, all roughly the same size.",
+     "technique": "prepare-squash",
+     "about_min": 8
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:garlic-clove}} and {{ing:fresh-rosemary}}."
+     "step_group": "Get ready",
+     "instruction": "Lightly crush {{ing:garlic-clove}} in their skins with the flat of the knife. About 1 minute.",
+     "about_min": 1,
+     "how": "The skins stop the garlic burning; it goes soft and sweet inside."
     },
     {
-     "instruction": "Roast 40 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Pull {{ing:fresh-rosemary}} into small sprigs. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Toss the squash, garlic and rosemary in the tin with {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lay the wedges on one side in a single layer, with a little space between."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 25 minutes.",
+     "duration_min": 25,
+     "look_for": "Cut faces browning underneath and starting to soften.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the wedges onto their other side. Roast for 15 minutes more, until tender and browned at the edges.",
+     "duration_min": 15,
+     "look_for": "Soft right through to a knife, edges caramelised. Still firm in the middle: 5 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the soft garlic out of its skins over the squash. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
