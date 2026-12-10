@@ -6175,6 +6175,93 @@
    ]
   },
   {
+   "slug": "part-pf-sweetcorn-fritters-batter",
+   "name": "Batter (from Sweetcorn fritters with avocado salsa)",
+   "part": "Batter",
+   "part_of": {
+    "slug": "pf-sweetcorn-fritters",
+    "name": "Sweetcorn fritters with avocado salsa"
+   },
+   "cuisine": "Mexican",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 6,
+   "cook_minutes": 0,
+   "method_note": "Part of Sweetcorn fritters with avocado salsa, on its own.",
+   "ingredients": [
+    {
+     "ref": "sweetcorn-tinned",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "drained"
+    },
+    {
+     "ref": "flour-self-raising",
+     "quantity": 100,
+     "unit": "g"
+    },
+    {
+     "ref": "egg-medium",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "beaten"
+    },
+    {
+     "ref": "milk-whole",
+     "quantity": 100,
+     "unit": "ml"
+    },
+    {
+     "ref": "spring-onion",
+     "quantity": 3,
+     "unit": "item",
+     "prep": "thinly sliced"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:sweetcorn-tinned}} in the sieve. Shake it dry. About 1 minute.",
+     "about_min": 1,
+     "how": "Wet sweetcorn thins the batter and makes the oil spit, so shake it well."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Thin rings, white and green parts both."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Whisk {{ing:flour-self-raising}}, {{ing:egg-medium}} and {{ing:milk-whole}} to a thick batter. About 2 minutes.",
+     "about_min": 2,
+     "how": "Make a well in the flour, add the eggs and milk, and whisk from the middle outwards.",
+     "look_for": "Thick and smooth, dropping slowly off the whisk, with no dry flour.",
+     "note": "Contains wheat, egg and milk."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Stir in the sweetcorn and spring onion. About 1 minute.",
+     "about_min": 1
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a citrus squeezer",
+    "2 bowls",
+    "a whisk",
+    "a large non-stick frying pan (about 28 cm)",
+    "a fish slice",
+    "a baking tray lined with kitchen paper"
+   ]
+  },
+  {
    "slug": "part-chef-tahini-chocolate-brownies-batter",
    "name": "Batter (from Tahini swirl chocolate brownies)",
    "part": "Batter",
@@ -31973,6 +32060,302 @@
     "a colander",
     "a mug",
     "tongs"
+   ]
+  },
+  {
+   "slug": "part-pf-garlic-butter-steak-sauce",
+   "name": "Sauce (from Steak with garlic and herb butter)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "pf-garlic-butter-steak",
+    "name": "Steak with garlic and herb butter"
+   },
+   "cuisine": "French",
+   "budget_tier": "special",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "gluten_free"
+   ],
+   "prep_minutes": 5,
+   "cook_minutes": 1,
+   "method_note": "Part of Steak with garlic and herb butter, on its own.",
+   "ingredients": [
+    {
+     "ref": "butter-unsalted",
+     "quantity": 50,
+     "unit": "g",
+     "prep": "cut into pieces"
+    },
+    {
+     "ref": "garlic-clove",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "crushed"
+    },
+    {
+     "ref": "fresh-parsley",
+     "quantity": 10,
+     "unit": "g",
+     "prep": "finely chopped"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Finely chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Garlic a smooth paste; parsley pieces about the size of a grain of rice.",
+     "technique": "crush-garlic"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into pieces. About 1 minute.",
+     "about_min": 1,
+     "note": "Butter is made from milk."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium-low. Melt the butter with the garlic for 1 minute, until foaming.",
+     "duration_min": 1,
+     "how": "Wipe out any burnt bits from the pan first. Swirl the pan so the butter melts evenly.",
+     "look_for": "Foaming and smelling sweetly of garlic, the garlic pale gold at most. Brown garlic tastes bitter: start again with fresh.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Take the pan off the heat. Stir in the parsley. About 1 minute.",
+     "about_min": 1
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "warm plates to serve"
+   ]
+  },
+  {
+   "slug": "part-pf-peppercorn-steak-sauce",
+   "name": "Sauce (from Steak with green peppercorn sauce)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "pf-peppercorn-steak",
+    "name": "Steak with green peppercorn sauce"
+   },
+   "cuisine": "French",
+   "budget_tier": "special",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "gluten_free"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 4,
+   "method_note": "Part of Steak with green peppercorn sauce, on its own.",
+   "ingredients": [
+    {
+     "ref": "shallot",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "finely chopped"
+    },
+    {
+     "ref": "green-peppercorns-brine",
+     "quantity": 15,
+     "unit": "ml",
+     "prep": "drained, lightly crushed"
+    },
+    {
+     "ref": "double-cream",
+     "quantity": 150,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:shallot}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about the size of a grain of rice.",
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:green-peppercorns-brine}} and crush lightly. Measure out {{ing:double-cream}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Press the peppercorns with the back of a spoon so a few split.",
+     "note": "Cream is made from milk."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Fry the shallot in the pan for 2 minutes, until soft.",
+     "duration_min": 2,
+     "how": "Stir the shallot through the browned bits in the pan. Pour off all but about 1 tbsp of fat first if the pan looks greasy.",
+     "look_for": "Soft, see-through and picking up colour from the pan. Black at the edges: lower the heat.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add the peppercorns and cream. Bubble for 2 minutes, until it coats a spoon.",
+     "duration_min": 2,
+     "how": "Stir, scraping up the brown bits from the bottom: they are flavour. Pour in any juices from the resting plate.",
+     "look_for": "Thick enough to coat the back of a spoon, a pale coffee colour. Oily or split: take it off the heat and stir in a splash of water."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "warm plates to serve"
+   ]
+  },
+  {
+   "slug": "part-pf-mushroom-steak-sauce",
+   "name": "Sauce (from Steak with mushroom and thyme sauce)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "pf-mushroom-steak",
+    "name": "Steak with mushroom and thyme sauce"
+   },
+   "cuisine": "British",
+   "budget_tier": "special",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "gluten_free"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 5,
+   "method_note": "Part of Steak with mushroom and thyme sauce, on its own.",
+   "ingredients": [
+    {
+     "ref": "mushroom-chestnut",
+     "quantity": 10,
+     "unit": "item",
+     "prep": "sliced (5 mm)"
+    },
+    {
+     "ref": "fresh-thyme",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "leaves picked"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:mushroom-chestnut}} about 5 mm thick. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Even slices, so they brown at the same rate."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium-high. Fry the mushrooms in the pan for 4 minutes, until browned.",
+     "duration_min": 4,
+     "how": "Spread them out in the fat left in the pan. Stir every minute.",
+     "look_for": "Golden brown, shrunk, with no liquid left in the pan. Pale and wet: another minute.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Stir in the thyme and crème fraîche. Bubble for 1 minute.",
+     "duration_min": 1,
+     "how": "Pour in any juices from the resting plate as well.",
+     "look_for": "A creamy sauce coating the mushrooms. Too thick: stir in a splash of water."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "warm plates to serve"
+   ]
+  },
+  {
+   "slug": "part-pf-mustard-cream-steak-sauce",
+   "name": "Sauce (from Steak with mustard cream sauce)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "pf-mustard-cream-steak",
+    "name": "Steak with mustard cream sauce"
+   },
+   "cuisine": "French",
+   "budget_tier": "special",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "gluten_free"
+   ],
+   "prep_minutes": 3,
+   "cook_minutes": 2,
+   "method_note": "Part of Steak with mustard cream sauce, on its own.",
+   "ingredients": [
+    {
+     "ref": "wholegrain-mustard",
+     "quantity": 15,
+     "unit": "ml"
+    },
+    {
+     "ref": "double-cream",
+     "quantity": 150,
+     "unit": "ml"
+    },
+    {
+     "ref": "chives",
+     "quantity": 10,
+     "unit": "g",
+     "prep": "snipped"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Snip {{ing:chives}} into short lengths. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure out {{ing:wholegrain-mustard}} and {{ing:double-cream}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Mustard is an allergen. Cream is made from milk."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Turn the heat to medium. Stir the mustard and cream into the pan. Bubble for 2 minutes.",
+     "duration_min": 2,
+     "how": "Scrape up the brown bits from the bottom as you stir. Pour in any juices from the resting plate.",
+     "look_for": "Thick enough to coat a spoon, flecked with mustard seeds. Oily or split: off the heat, stir in a splash of water.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Take the pan off the heat. Stir in the chives. About 1 minute.",
+     "about_min": 1
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a large, heavy frying pan (about 28 cm)",
+    "tongs",
+    "a plate for resting",
+    "a wooden spoon",
+    "kitchen scissors",
+    "warm plates to serve"
    ]
   },
   {
