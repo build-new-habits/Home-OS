@@ -972,12 +972,24 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 25,
+   "equipment": [
+    "a baking tray",
+    "baking paper",
+    "a mixing bowl",
+    "a fork",
+    "a wooden spoon",
+    "a wire rack (optional)"
+   ],
    "method_note": "Spotty bananas are sweetest. These are soft, not crunchy.",
    "ingredients": [
     {
      "ref": "banana-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "mashed"
     },
     {
      "ref": "oats-rolled",
@@ -1002,25 +1014,42 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a baking tray with baking paper."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the baking tray with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Mash {{ing:banana-medium}} in a bowl with a fork."
+     "step_group": "Get ready",
+     "instruction": "Mash {{ing:banana-medium}} in the bowl with a fork. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Mostly smooth, with a few small lumps."
     },
     {
-     "instruction": "Stir in {{ing:oats-rolled}}, {{ing:raisins}}, {{ing:cinnamon-ground}} and {{ing:peanut-butter}}."
+     "step_group": "Get ready",
+     "instruction": "Stir in {{ing:oats-rolled}}, {{ing:raisins}}, {{ing:cinnamon-ground}} and {{ing:peanut-butter}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A thick, sticky mix with no dry oats left.",
+     "note": "Contains peanuts."
     },
     {
-     "instruction": "Roll into 12 balls. Flatten each on the tray."
+     "step_group": "Shape",
+     "instruction": "Roll into 12 balls. Flatten each on the tray. About 4 minutes.",
+     "about_min": 4,
+     "how": "Wet your hands to stop it sticking. Press each ball to about 1 cm thick, with a little space between.",
+     "look_for": "12 rounds the same size, so they bake evenly."
     },
     {
-     "instruction": "Bake for 15 minutes, until golden at the edges.",
-     "duration_min": 15
+     "step_group": "Bake",
+     "instruction": "Bake at 180C for 15 minutes, until golden at the edges.",
+     "duration_min": 15,
+     "look_for": "Golden edges, the tops set and dry to touch. Dark brown underneath: next time, a shelf higher."
     },
     {
+     "step_group": "Bake",
      "instruction": "Cool on the tray for 10 minutes before moving.",
-     "note": "They firm up as they cool.",
-     "duration_min": 10
+     "duration_min": 10,
+     "look_for": "Firm enough to lift with a slice without breaking.",
+     "note": "They firm up as they cool. Soft, not crunchy."
     }
    ],
    "swaps": [
@@ -1047,22 +1076,34 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 0,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "a small serving bowl"
+   ],
    "method_note": "Cut a batch on Sunday. Kept in water in the fridge, they stay crunchy for three days.",
    "ingredients": [
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into sticks"
     },
     {
      "ref": "cucumber",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into sticks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into sticks"
     },
     {
      "ref": "hummus",
@@ -1077,13 +1118,35 @@
    ],
    "steps": [
     {
-     "instruction": "Peel {{ing:carrot-medium}}. Cut into sticks."
+     "step_group": "Get ready",
+     "instruction": "Put out the peeler, knife, board and a small bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:cucumber}} and {{ing:pepper-bell}} into sticks."
+     "step_group": "Cut",
+     "instruction": "Peel {{ing:carrot-medium}}. Cut into sticks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut into lengths about 8 cm, then into quarters lengthways.",
+     "look_for": "Sticks about 1 cm thick: sturdy enough to scoop with.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Spoon {{ing:hummus}} into a bowl. Sprinkle with {{ing:paprika}}."
+     "step_group": "Cut",
+     "instruction": "Cut {{ing:cucumber}} into sticks. About 2 minutes.",
+     "about_min": 2,
+     "how": "Halve lengthways and scrape out the seeds with the teaspoon so the sticks stay crisp."
+    },
+    {
+     "step_group": "Cut",
+     "instruction": "Cut {{ing:pepper-bell}} into sticks. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut off the top, pull out the seeds and pale ribs, then slice into strips."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon {{ing:hummus}} into the bowl. Sprinkle with {{ing:paprika}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Hummus contains sesame (tahini)."
     }
    ]
   },

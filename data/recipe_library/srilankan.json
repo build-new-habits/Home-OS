@@ -199,12 +199,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 50,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a grater",
+    "a mixing bowl",
+    "a sieve",
+    "a large, deep pan with a lid",
+    "a medium saucepan with a tight lid",
+    "a wooden spoon",
+    "a meat thermometer if you have one"
+   ],
    "method_note": "Toasting the curry powder in the dry pan first deepens the flavour.",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into bite-sized chunks"
     },
     {
      "ref": "curry-powder",
@@ -214,17 +228,20 @@
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "cinnamon-ground",
@@ -249,51 +266,112 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     }
    ],
    "steps": [
     {
-     "instruction": "Toast {{ing:curry-powder}} in a dry pan for 1 minute, until it smells nutty.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into bite-sized chunks. Put them in the mixing bowl. About 5 minutes.",
+     "about_min": 5,
+     "how": "Trim off any large pieces of fat as you go. Wash your hands and the board afterwards.",
+     "look_for": "Chunks about 3 cm, a similar size so they cook evenly."
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks. Toss with the toasted powder."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:onion-medium}}. Crush {{ing:garlic-clove}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Slice {{ing:onion-medium}}. Crush {{ing:garlic-clove}}. Grate {{ing:ginger-fresh}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. Halve {{ing:lime}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off the ginger with the edge of a teaspoon."
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a large pan. Fry the onion 10 minutes, until golden.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in the sieve. Put it in the saucepan with 450 ml cold water. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rinse under the cold tap until the water runs clearer. This washes off loose starch."
     },
     {
-     "instruction": "Add garlic, ginger and {{ing:cinnamon-ground}}. Fry 1 minute.",
-     "duration_min": 1
+     "step_group": "The spice",
+     "instruction": "On a medium heat, toast {{ing:curry-powder}} in the dry large pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "It darkens a shade and smells nutty. Smoking or bitter-smelling: it has burnt, start again.",
+     "how": "Stir it all the time.",
+     "technique": "toast-spices"
     },
     {
-     "instruction": "Add the chicken. Fry 5 minutes, until sealed.",
-     "duration_min": 5
+     "step_group": "The spice",
+     "instruction": "Tip the toasted powder over the chicken. Toss to coat. About 1 minute.",
+     "about_min": 1,
+     "how": "Wipe out any loose powder left in the pan with kitchen roll."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:coconut-milk-tinned}}."
+     "step_group": "The curry",
+     "instruction": "On a medium heat, fry the onion in {{ing:vegetable-oil}} for 10 minutes, until golden.",
+     "duration_min": 10,
+     "look_for": "Soft and evenly golden, sweet-smelling. Dark brown edges: turn the heat down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Simmer (small bubbles) 25 minutes, until the chicken is tender.",
-     "duration_min": 25
+     "step_group": "The curry",
+     "instruction": "Add the garlic, ginger and {{ing:cinnamon-ground}}. Fry for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Fragrant, with the garlic softening. Stir so nothing catches."
     },
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
+     "step_group": "The curry",
+     "instruction": "Add the chicken. Fry on a medium-high heat for 5 minutes, until sealed all over.",
+     "duration_min": 5,
+     "look_for": "No raw pink surfaces left on the outside.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "The curry",
+     "instruction": "Pour in {{ing:chopped-tomatoes-tinned}} and {{ing:coconut-milk-tinned}}. Bring to a simmer, about 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Small bubbles across the surface.",
+     "how": "Stir the coconut milk in its tin first; the cream settles on top.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The curry",
+     "instruction": "Simmer on a low heat for 25 minutes, lid ajar, until the chicken is tender.",
+     "duration_min": 25,
+     "look_for": "Chicken tender and cooked through, 75C in the thickest piece, sauce thickened. Catching on the bottom: a splash of water.",
+     "how": "Stir every 5 minutes.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Bring the rice to the boil on a high heat. Cover. Cook on low for 12 minutes.",
      "duration_min": 12,
-     "while_waiting": true
+     "look_for": "Water all absorbed, small holes on the surface, grains tender.",
+     "while_waiting": true,
+     "technique": "cook-rice",
+     "note": "Start this about 10 minutes into the curry simmering."
     },
     {
-     "instruction": "Squeeze in the juice of {{ing:lime}}. Serve with the rice."
+     "step_group": "The rice",
+     "instruction": "Off the heat, leave the rice covered for 5 minutes. Fluff with a fork.",
+     "duration_min": 5,
+     "look_for": "Grains separate and fluffy."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime juice into the curry. Taste for salt. Serve with the rice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "technique": "season-taste"
     }
    ],
    "swaps": [

@@ -841,12 +841,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 40,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a medium saucepan with a tight lid",
+    "a wok or large, deep pan",
+    "a wooden spoon",
+    "a tin opener"
+   ],
    "method_note": "Fry the paste in the thick top of the coconut milk first. That is where the fragrance comes from.",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into bite-sized pieces"
     },
     {
      "ref": "thai-green-curry-paste",
@@ -861,12 +873,14 @@
     {
      "ref": "green-beans",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and halved"
     },
     {
      "ref": "courgette",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and sliced into half moons"
     },
     {
      "ref": "fish-sauce",
@@ -881,12 +895,14 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-basil",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "vegetable-oil",
@@ -896,46 +912,101 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     }
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into bite-sized pieces. About 5 minutes.",
+     "about_min": 5,
+     "how": "Trim off any large pieces of fat. Wash your hands and the board afterwards.",
+     "look_for": "Pieces about 3 cm, a similar size."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:courgette}} lengthways. Slice into half moons. Trim and halve {{ing:green-beans}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Courgette slices about 1 cm thick.",
+     "technique": "trim-beans"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. Pick the leaves from {{ing:fresh-basil}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:coconut-milk-tinned}} without shaking it. About 1 minute.",
+     "about_min": 1,
+     "how": "The thick cream sits at the top; you fry the paste in it first."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}}. Put it in the saucepan with 450 ml cold water. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The curry",
+     "instruction": "On a medium heat, warm {{ing:vegetable-oil}} in the wok for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil runs freely when you tilt the wok."
+    },
+    {
+     "step_group": "The curry",
+     "instruction": "Spoon in the thick cream from the top of the coconut milk. Bubble for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Bubbling and thickening, with little beads of oil starting to show.",
+     "note": "That oil carries the fragrance of the paste."
+    },
+    {
+     "step_group": "The curry",
+     "instruction": "Stir in {{ing:thai-green-curry-paste}}. Fry for 2 minutes, until fragrant.",
+     "duration_min": 2,
+     "look_for": "Smells strongly of lemongrass and chilli. Sticking and darkening: add a spoon of the coconut milk."
+    },
+    {
+     "step_group": "The curry",
+     "instruction": "Add the chicken. Stir for 3 minutes, until coated and sealed.",
+     "duration_min": 3,
+     "look_for": "No raw pink surfaces on the outside."
+    },
+    {
+     "step_group": "The curry",
+     "instruction": "Pour in the rest of the coconut milk. Simmer on medium-low for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Small bubbles, the chicken firming up. A hard boil can split the sauce: turn it down.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The rice",
+     "instruction": "Bring the rice to the boil on a high heat. Cover. Cook on low for 12 minutes.",
      "duration_min": 12,
-     "while_waiting": true
+     "look_for": "Water all absorbed, small holes on the surface, grains tender.",
+     "while_waiting": true,
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into bite-sized pieces. Slice {{ing:courgette}} into half moons."
+     "step_group": "The curry",
+     "instruction": "Add the beans and courgette. Simmer for 5 minutes, until tender but still bright.",
+     "duration_min": 5,
+     "look_for": "Beans bright green with a little bite. The chicken is cooked through, 75C in the thickest piece.",
+     "technique": "check-chicken"
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wok or large pan on a medium heat."
+     "step_group": "The curry",
+     "instruction": "Off the heat, stir in {{ing:fish-sauce}}, {{ing:sugar-soft-brown}} and the lime juice. About 1 minute.",
+     "about_min": 1,
+     "how": "Taste: it should be salty, sweet and sour together. Add more fish sauce or lime to suit.",
+     "note": "Fish sauce contains fish.",
+     "technique": "season-taste"
     },
     {
-     "instruction": "Spoon in the thick cream from the top of {{ing:coconut-milk-tinned}}. Bubble 2 minutes.",
-     "duration_min": 2
-    },
-    {
-     "instruction": "Stir in {{ing:thai-green-curry-paste}}. Fry 2 minutes, until it smells fragrant.",
-     "duration_min": 2
-    },
-    {
-     "instruction": "Add the chicken. Stir 3 minutes, until coated and sealed.",
-     "duration_min": 3
-    },
-    {
-     "instruction": "Pour in the rest of the coconut milk. Simmer (small bubbles) 10 minutes.",
-     "duration_min": 10
-    },
-    {
-     "instruction": "Add {{ing:green-beans}} and the courgette. Simmer 5 minutes, until tender but still bright.",
-     "duration_min": 5
-    },
-    {
-     "instruction": "Stir in {{ing:fish-sauce}}, {{ing:sugar-soft-brown}} and the juice of {{ing:lime}}."
-    },
-    {
-     "instruction": "Tear in {{ing:fresh-basil}}. Serve with the rice."
+     "step_group": "To serve",
+     "instruction": "Tear in the basil. Serve with the rice. About 1 minute.",
+     "about_min": 1,
+     "how": "Fluff the rice with a fork first."
     }
    ],
    "swaps": [
@@ -966,17 +1037,32 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen roll",
+    "a baking tray",
+    "a sieve",
+    "a medium saucepan with a tight lid",
+    "a large, deep frying pan or wok",
+    "a spatula",
+    "a tin opener"
+   ],
    "method_note": "Roasting the cauliflower first gives it colour and stops it going watery in the sauce.",
    "ingredients": [
     {
      "ref": "cauliflower-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "tofu-firm",
      "quantity": 396,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 2 cm cubes and patted dry"
     },
     {
      "ref": "thai-red-curry-paste",
@@ -991,7 +1077,8 @@
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced into strips"
     },
     {
      "ref": "spinach",
@@ -1011,64 +1098,114 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "vegetable-oil",
      "quantity": 30,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "1 tablespoon for the tray, the rest for the pan"
     },
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 220C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 220C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:cauliflower-head}} into florets. Toss with 1 tablespoon of the oil on a tray."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cauliflower-head}} into florets. Toss with 1 tablespoon of {{ing:vegetable-oil}} on the tray. About 5 minutes.",
+     "about_min": 5,
+     "how": "Slice the stalk too; it roasts well. Keep the rest of the oil for the pan.",
+     "look_for": "Florets about the size of a walnut.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Roast 20 minutes, until golden at the edges.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:tofu-firm}} into 2 cm cubes. Pat dry with kitchen roll. About 4 minutes.",
+     "about_min": 4,
+     "how": "Press firmly between sheets of kitchen roll. Dry tofu browns; wet tofu spits and sticks."
     },
     {
-     "instruction": "Cut {{ing:tofu-firm}} into cubes. Pat dry with kitchen roll.",
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:pepper-bell}} into strips. Halve {{ing:lime}}. Chop {{ing:fresh-coriander}}. About 4 minutes.",
+     "about_min": 4
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}}. Put it in the saucepan with 450 ml cold water. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast the cauliflower at 220C for 20 minutes, until golden at the edges.",
+     "duration_min": 20,
+     "look_for": "Browned edges and tender stalks. Pale all over: 5 minutes more.",
+     "technique": "roast-vegetables",
+     "note": "Roasting first stops it going watery in the sauce."
+    },
+    {
+     "step_group": "The tofu",
+     "instruction": "On a medium-high heat, fry the tofu in the rest of the oil for 8 minutes, until golden.",
+     "duration_min": 8,
+     "look_for": "Golden and crisp on most sides. Let each side colour before turning.",
      "while_waiting": true
     },
     {
-     "instruction": "Fry the tofu in the rest of {{ing:vegetable-oil}} 8 minutes, until golden.",
-     "duration_min": 8
-    },
-    {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
+     "step_group": "The rice",
+     "instruction": "Bring the rice to the boil on a high heat. Cover. Cook on low for 12 minutes.",
      "duration_min": 12,
-     "while_waiting": true
+     "look_for": "Water all absorbed, small holes on the surface, grains tender.",
+     "while_waiting": true,
+     "technique": "cook-rice"
     },
     {
-     "instruction": "Add {{ing:thai-red-curry-paste}} to the tofu pan. Fry 1 minute.",
-     "duration_min": 1
+     "step_group": "The curry",
+     "instruction": "Turn the tofu pan to medium. Stir in {{ing:thai-red-curry-paste}}. Fry for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells fragrant and toasty. Darkening fast: add the coconut milk now."
     },
     {
-     "instruction": "Pour in {{ing:coconut-milk-tinned}}. Add {{ing:pepper-bell}}, sliced. Simmer 8 minutes.",
-     "duration_min": 8
+     "step_group": "The curry",
+     "instruction": "Pour in {{ing:coconut-milk-tinned}}. Add the pepper. Simmer on medium-low for 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Pepper softened but still bright. A hard boil can split the sauce: turn it down.",
+     "how": "Stir the coconut milk in its tin first.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Add the cauliflower and {{ing:spinach}}. Stir until the spinach wilts."
+     "step_group": "The curry",
+     "instruction": "Add the cauliflower and {{ing:spinach}}. Stir for 2 minutes, until the spinach wilts.",
+     "duration_min": 2,
+     "look_for": "Spinach dark green and collapsed into the sauce.",
+     "technique": "wilt-greens"
     },
     {
-     "instruction": "Stir in {{ing:soy-sauce}}, {{ing:maple-syrup}} and the juice of {{ing:lime}}."
+     "step_group": "The curry",
+     "instruction": "Off the heat, stir in {{ing:soy-sauce}}, {{ing:maple-syrup}} and the lime juice. About 1 minute.",
+     "about_min": 1,
+     "how": "Taste and add more soy or lime to suit.",
+     "note": "Soy sauce contains soya and usually wheat. Tamari is a gluten-free swap.",
+     "technique": "season-taste"
     },
     {
-     "instruction": "Serve with the rice. Scatter {{ing:fresh-coriander}} over."
+     "step_group": "To serve",
+     "instruction": "Serve with the rice. Scatter the coriander over. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -1285,7 +1422,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 22,
+   "equipment": [
+    "a rolling pin",
+    "a sharp knife and chopping board",
+    "a large saucepan",
+    "a ladle"
+   ],
    "method_note": "Hot, sour and salty all at once. Taste at the end and adjust with lime and fish sauce.",
+   "course": "starter",
    "ingredients": [
     {
      "ref": "stock-chicken",
@@ -1295,32 +1442,38 @@
     {
      "ref": "lemongrass",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "bashed and cut into short lengths"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "mushroom-chestnut",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sliced"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "prawns-cooked",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "defrosted if frozen"
     },
     {
      "ref": "fish-sauce",
@@ -1330,7 +1483,8 @@
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "sugar-soft-brown",
@@ -1340,37 +1494,78 @@
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     }
    ],
    "steps": [
     {
-     "instruction": "Bash {{ing:lemongrass}} with a rolling pin. Cut into short lengths.",
-     "note": "Bashing releases the oils. The pieces are not eaten."
+     "step_group": "Get ready",
+     "instruction": "Bash {{ing:lemongrass}} with the rolling pin. Cut into short lengths. About 2 minutes.",
+     "about_min": 2,
+     "how": "Bash along the length until it splits. Cut into pieces about 4 cm.",
+     "note": "Bashing releases the oils. The pieces flavour the soup and are not eaten."
     },
     {
-     "instruction": "Slice {{ing:ginger-fresh}}, {{ing:chilli-fresh}} and {{ing:mushroom-chestnut}}. Halve {{ing:cherry-tomato}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:ginger-fresh}} and {{ing:chilli-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "No need to peel the ginger. Wash your hands after the chilli."
     },
     {
-     "instruction": "Bring {{ing:stock-chicken}} to a simmer (small bubbles) with the lemongrass, ginger and chilli."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:mushroom-chestnut}}. Halve {{ing:cherry-tomato}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Simmer 10 minutes, until it smells of lemongrass.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. Pick the leaves from {{ing:fresh-coriander}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add the mushrooms and tomatoes. Simmer 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:prawns-cooked}}. About 1 minute.",
+     "about_min": 1,
+     "how": "If frozen, defrost them in the fridge first.",
+     "note": "Contains crustaceans."
     },
     {
-     "instruction": "Add {{ing:prawns-cooked}}. Heat 2 minutes, until hot through.",
-     "duration_min": 2
+     "step_group": "Cook",
+     "instruction": "On a medium-high heat, bring {{ing:stock-chicken}}, lemongrass, ginger and chilli to a simmer, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Small bubbles across the surface.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Take off the heat. Stir in {{ing:fish-sauce}}, {{ing:sugar-soft-brown}} and the juice of {{ing:lime}}."
+     "step_group": "Cook",
+     "instruction": "Lower to medium-low. Simmer for 10 minutes, until it smells of lemongrass.",
+     "duration_min": 10,
+     "look_for": "Fragrant and lightly golden. Boiling hard: turn it down."
     },
     {
-     "instruction": "Ladle into bowls, leaving the lemongrass behind. Top with {{ing:fresh-coriander}}."
+     "step_group": "Cook",
+     "instruction": "Add the mushrooms and tomatoes. Simmer for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Mushrooms soft, tomatoes starting to slump."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add the prawns. Heat for 2 minutes, until hot through.",
+     "duration_min": 2,
+     "look_for": "Prawns steaming hot. Longer makes them tough."
+    },
+    {
+     "step_group": "To finish",
+     "instruction": "Off the heat, stir in {{ing:fish-sauce}}, {{ing:sugar-soft-brown}} and the lime juice. About 1 minute.",
+     "about_min": 1,
+     "how": "Taste: it should be hot, sour and salty at once. Add more lime or fish sauce to suit.",
+     "note": "Fish sauce contains fish.",
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle into bowls, leaving the lemongrass behind. Top with the coriander. About 2 minutes.",
+     "about_min": 2
     }
    ],
    "swaps": [
@@ -1382,8 +1577,7 @@
      "instead": "lemongrass",
      "text": "The grated zest of a lime if you cannot get lemongrass"
     }
-   ],
-   "course": "starter"
+   ]
   },
   {
    "slug": "pad-thai-prawns-tofu",

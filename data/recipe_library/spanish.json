@@ -16,22 +16,38 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 42,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large bowl and a fork",
+    "a non-stick frying pan with sloping sides (about 24 cm)",
+    "a slotted spoon",
+    "a spatula",
+    "a flat plate wider than the pan",
+    "oven gloves"
+   ],
    "method_note": "Low and slow. A high heat burns the bottom before the middle sets.",
    "ingredients": [
     {
      "ref": "potato-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and thinly sliced (3 mm)"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and thinly sliced"
     },
     {
      "ref": "egg-medium",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "olive-oil",
@@ -46,34 +62,71 @@
    ],
    "steps": [
     {
-     "instruction": "Peel {{ing:potato-medium}}. Slice thinly. Slice {{ing:onion-medium}} thinly."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Slice into thin rounds, about 3 mm. About 8 minutes.",
+     "about_min": 8,
+     "look_for": "Slices all about the same thickness, so they soften together. A few thick ones will stay hard."
     },
     {
-     "instruction": "Heat {{ing:olive-oil}} in a non-stick frying pan on a low heat."
+     "step_group": "Get ready",
+     "instruction": "Halve, peel and thinly slice {{ing:onion-medium}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add potato and onion. Cook 20 minutes, turning now and then, until soft.",
-     "note": "They should go soft, not crisp.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} with {{ing:salt}} in the large bowl. About 2 minutes.",
+     "about_min": 2,
+     "how": "Beat with the fork until white and yolk are one even yellow. Leave the bowl by the hob.",
+     "note": "Contains egg."
     },
     {
-     "instruction": "Beat {{ing:egg-medium}} with {{ing:salt}} in a large bowl."
+     "step_group": "The potatoes",
+     "instruction": "On a low heat, warm {{ing:olive-oil}} in the frying pan for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The oil runs thin and a potato slice dropped in fizzes softly. Smoking: far too hot, take the pan off for a minute."
     },
     {
-     "instruction": "Tip the potato into the eggs. Stir. Leave 5 minutes.",
-     "duration_min": 5
+     "step_group": "The potatoes",
+     "instruction": "Add the potato and onion. Cook on a low heat for 20 minutes, turning now and then, until soft.",
+     "duration_min": 20,
+     "look_for": "A slice breaks when pressed with the spatula, pale and soft, not crisp. Brown crispy edges mean the heat is too high: turn it down.",
+     "how": "Turn the slices with the spatula every few minutes so the ones on top get their turn in the oil. They should bubble gently."
     },
     {
-     "instruction": "Pour back into the pan on a low heat. Cook 10 minutes, until the edges set.",
-     "duration_min": 10
+     "step_group": "The potatoes",
+     "instruction": "Lift the potato and onion into the eggs. Stir, then leave for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The mix has thickened a little and every slice is coated in egg.",
+     "how": "Use the slotted spoon so most of the oil stays in the pan. Keep the pan off the heat while you wait.",
+     "note": "The warm potato soaks up the egg, which holds the omelette together."
     },
     {
-     "instruction": "Put a plate over the pan. Turn it over in one go.",
-     "note": "Use oven gloves. Or finish it under a hot grill instead."
+     "step_group": "The omelette",
+     "instruction": "On a low heat, pour the egg mix into the pan. Cook for 10 minutes, until the edges set.",
+     "duration_min": 10,
+     "look_for": "Edges firm and pulling away from the pan, the middle still a little wobbly. A smell of burning: turn the heat down.",
+     "how": "After a couple of minutes, run the spatula round the edge to loosen it and neaten the sides."
     },
     {
-     "instruction": "Slide back in. Cook 5 minutes, until set in the middle.",
-     "duration_min": 5
+     "step_group": "The omelette",
+     "instruction": "Put the plate over the pan. Turn both over so the omelette lands on the plate. About 1 minute.",
+     "about_min": 1,
+     "how": "Wear oven gloves. Hold the plate flat against the pan and turn in one firm move, over the sink.",
+     "look_for": "Golden side facing up, in one piece. A bit stuck in the pan: scrape it out and press it back on.",
+     "note": "Nervous about turning it? Finish it under a hot grill for 4 minutes instead, pan handle away from the heat."
+    },
+    {
+     "step_group": "The omelette",
+     "instruction": "Slide it back into the pan. Cook on a low heat for 5 minutes, until set in the middle.",
+     "duration_min": 5,
+     "look_for": "The middle springs back when pressed lightly and no runny egg shows at the edge."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Slide onto a board. Leave for 5 minutes, then cut into wedges.",
+     "duration_min": 5,
+     "look_for": "It firms as it cools and cuts cleanly.",
+     "note": "Good warm or at room temperature."
     }
    ]
   },
