@@ -182,32 +182,48 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 8,
+   "equipment": [
+    "a large heatproof bowl and a kettle",
+    "a colander",
+    "a sharp knife and chopping board",
+    "a cup and a teaspoon",
+    "a wide frying pan or wok",
+    "a wooden spoon or tongs"
+   ],
    "method_note": "Everything happens fast at the end. Have it all chopped first.",
    "ingredients": [
     {
      "ref": "rice-noodles-dry",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soaked and drained"
     },
     {
      "ref": "prawns-cooked",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "defrosted if frozen"
     },
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cracked into a cup"
     },
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "fish-sauce",
@@ -217,12 +233,14 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "peanuts",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly crushed"
     },
     {
      "ref": "vegetable-oil",
@@ -237,49 +255,72 @@
    ],
    "steps": [
     {
-     "instruction": "Soak {{ing:rice-noodles-dry}} in hot water 8 minutes. Drain.",
+     "step_group": "Get ready",
+     "instruction": "Pour boiling water over {{ing:rice-noodles-dry}} in the bowl. Soak for 8 minutes. Drain.",
      "duration_min": 8,
-     "step_group": "Prep"
+     "how": "Push them under so every strand is covered. Stir once halfway.",
+     "look_for": "Bendy, still a little firm in the middle. They finish cooking in the pan.",
+     "technique": "cook-noodles"
     },
     {
-     "instruction": "Chop {{ing:spring-onion}} and {{ing:garlic-clove}}.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. Finely chop {{ing:garlic-clove}}. About 4 minutes.",
+     "about_min": 4,
+     "while_waiting": true
     },
     {
-     "instruction": "Crush {{ing:peanuts}} roughly.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:peanuts}} roughly with the flat of the knife. About 2 minutes.",
+     "about_min": 2,
+     "while_waiting": true,
+     "note": "Peanuts are a common allergen; serve them on the side if anyone needs to."
     },
     {
-     "instruction": "Mix {{ing:fish-sauce}} and {{ing:sugar-soft-brown}} in a cup.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:fish-sauce}} and {{ing:sugar-soft-brown}} in a cup. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Sugar dissolved, no grains left.",
+     "note": "Fish sauce contains fish."
     },
     {
-     "instruction": "Put a wide pan on a high heat with {{ing:vegetable-oil}}.",
-     "step_group": "Cook"
+     "step_group": "Get ready",
+     "instruction": "Crack {{ing:egg-medium}} into a cup. Halve {{ing:lime}}. Line everything up by the hob. About 2 minutes.",
+     "about_min": 2,
+     "note": "Everything happens in about 6 minutes once the pan is hot."
     },
     {
-     "instruction": "Add the garlic. Stir 30 seconds.",
+     "step_group": "Cook",
+     "instruction": "On a high heat, fry the garlic in {{ing:vegetable-oil}} for 30 seconds.",
      "duration_min": 1,
-     "step_group": "Cook"
+     "how": "Heat the oil until it shimmers first. Keep it moving.",
+     "look_for": "Smelling strongly, pale gold. Brown garlic turns bitter.",
+     "technique": "stir-fry"
     },
     {
-     "instruction": "Push it aside. Crack in {{ing:egg-medium}} and scramble.",
-     "duration_min": 2,
-     "step_group": "Cook"
-    },
-    {
-     "instruction": "Add the noodles and the sauce. Toss 2 minutes.",
-     "duration_min": 2,
-     "step_group": "Cook"
-    },
-    {
-     "instruction": "Add {{ing:prawns-cooked}} and the spring onions. Toss 1 minute.",
+     "step_group": "Cook",
+     "instruction": "Push the garlic aside. Scramble the eggs in the space for 1–2 minutes.",
      "duration_min": 1,
-     "step_group": "Cook"
+     "look_for": "Set, in soft pieces, no runny egg left.",
+     "technique": "scramble-eggs"
     },
     {
-     "instruction": "Squeeze {{ing:lime}} over. Scatter the peanuts.",
-     "step_group": "Finish"
+     "step_group": "Cook",
+     "instruction": "Add the noodles and sauce. Toss on high for 2 minutes.",
+     "duration_min": 2,
+     "how": "Lift and turn with tongs so the noodles do not clump.",
+     "look_for": "Noodles soft and coated, sauce soaked in. Sticking: a splash of water."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add {{ing:prawns-cooked}} and the spring onion. Toss for 1 minute, until hot.",
+     "duration_min": 1,
+     "look_for": "Prawns hot right through. Longer and cooked prawns go rubbery.",
+     "note": "Prawns are shellfish."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime over. Scatter the peanuts. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -470,6 +511,17 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 22,
+   "equipment": [
+    "a sieve",
+    "a medium saucepan with a lid",
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "a wok or large frying pan",
+    "a wooden spoon"
+   ],
    "method_note": "A fried egg on top is how it is often eaten in Thailand.",
    "ingredients": [
     {
@@ -480,17 +532,20 @@
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "green-beans",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed, cut into 2 cm lengths"
     },
     {
      "ref": "soy-sauce",
@@ -510,7 +565,8 @@
     {
      "ref": "fresh-basil",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "vegetable-oil",
@@ -520,34 +576,78 @@
     {
      "ref": "rice-basmati-dry",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed"
     }
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:rice-basmati-dry}} following the packet.",
-     "duration_min": 12,
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:rice-basmati-dry}} in the sieve until the water runs clear. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "On a high heat, boil the rice in plenty of water for 10 minutes, then drain.",
+     "duration_min": 10,
+     "how": "Use a large pan of boiling water, like pasta. Drain, return to the pan and put the lid on to keep warm.",
+     "look_for": "Grains soft right through with no chalky centre.",
+     "technique": "cook-rice"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}} and {{ing:chilli-fresh}}. About 4 minutes.",
+     "about_min": 4,
+     "while_waiting": true,
+     "how": "Wash your hands after the chilli and keep them away from your eyes."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:green-beans}}. Cut into 2 cm lengths. About 3 minutes.",
+     "about_min": 3,
      "while_waiting": true
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and {{ing:chilli-fresh}} finely. Cut {{ing:green-beans}} into short lengths."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:soy-sauce}}, {{ing:fish-sauce}} and {{ing:honey}} in the small bowl. Pick {{ing:fresh-basil}} leaves. About 2 minutes.",
+     "about_min": 2,
+     "note": "Soy sauce usually contains wheat; fish sauce contains fish.",
+     "look_for": "Honey stirred in, not sitting on the bottom."
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wok on a high heat. Fry garlic and chilli 30 seconds."
+     "step_group": "Fry",
+     "instruction": "On a high heat, fry the garlic and chilli in {{ing:vegetable-oil}} for 30 seconds.",
+     "duration_min": 1,
+     "how": "Heat the oil until it shimmers first. Keep stirring.",
+     "look_for": "Smelling strongly, garlic pale gold. Brown garlic tastes bitter.",
+     "technique": "stir-fry"
     },
     {
-     "instruction": "Add {{ing:pork-mince}}. Fry 8 minutes, breaking it up, until browned.",
-     "duration_min": 8
+     "step_group": "Fry",
+     "instruction": "Add {{ing:pork-mince}}. Fry on high for 8 minutes, breaking it up, until browned.",
+     "duration_min": 8,
+     "how": "Spread it out and leave it 1 minute before stirring, so it browns rather than steams.",
+     "look_for": "No pink left, brown crisp bits, any liquid cooked off. Pork must reach 70C.",
+     "technique": "brown-mince"
     },
     {
-     "instruction": "Add the beans. Stir-fry 3 minutes.",
-     "duration_min": 3
+     "step_group": "Fry",
+     "instruction": "Add the beans. Stir-fry on high for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Bright green, hot, still with some crunch."
     },
     {
-     "instruction": "Stir in {{ing:soy-sauce}}, {{ing:fish-sauce}} and {{ing:honey}}."
+     "step_group": "Fry",
+     "instruction": "Stir in the sauce. Cook on high for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Sauce bubbling and coating the pork, not pooling."
     },
     {
-     "instruction": "Take off the heat. Stir in {{ing:fresh-basil}} until wilted. Serve with the rice."
+     "step_group": "To serve",
+     "instruction": "Take off the heat. Stir in the basil for 1 minute, until wilted. Serve with the rice.",
+     "duration_min": 1,
+     "look_for": "Leaves dark and soft, smelling sweet and peppery.",
+     "note": "A fried egg on top is how it is often eaten in Thailand."
     }
    ],
    "swaps": [
@@ -1296,27 +1396,44 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 12,
+   "equipment": [
+    "a large heatproof bowl and a kettle",
+    "a colander",
+    "a lemon squeezer",
+    "a small jug or bowl",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a wok or your widest frying pan",
+    "a wooden spoon or tongs"
+   ],
    "method_note": "Have everything chopped and by the hob before you start. It cooks in under ten minutes.",
    "ingredients": [
     {
      "ref": "rice-noodles-dry",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soaked and drained"
     },
     {
      "ref": "prawns-cooked",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "defrosted if frozen"
     },
     {
      "ref": "tofu-firm",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "patted dry, cut into 2 cm cubes"
     },
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cracked into a cup"
     },
     {
      "ref": "beansprouts",
@@ -1326,12 +1443,14 @@
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "fish-sauce",
@@ -1346,7 +1465,8 @@
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "1 juiced, 1 cut into wedges"
     },
     {
      "ref": "tomato-ketchup",
@@ -1356,7 +1476,8 @@
     {
      "ref": "peanuts",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "vegetable-oil",
@@ -1371,34 +1492,88 @@
    ],
    "steps": [
     {
-     "instruction": "Soak {{ing:rice-noodles-dry}} in hot water following the packet. Drain.",
-     "note": "Slightly firm is right. They finish cooking in the pan."
+     "step_group": "Get ready",
+     "instruction": "Put out the bowl, colander, jug, board, knife, wok and spoon. Boil the kettle. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Mix {{ing:fish-sauce}}, {{ing:sugar-soft-brown}}, the juice of 1 lime and {{ing:tomato-ketchup}}.",
-     "note": "Ketchup stands in for tamarind: sweet and sour."
+     "step_group": "Get ready",
+     "instruction": "Pour boiling water over {{ing:rice-noodles-dry}} in the bowl. Soak for the time on the packet, about 8 minutes.",
+     "duration_min": 8,
+     "how": "Push them under so every strand is covered. Stir once halfway so they do not stick together.",
+     "look_for": "Bendy and white, still a little firm in the middle. They finish cooking in the wok; soft now means mushy later.",
+     "technique": "cook-noodles"
     },
     {
-     "instruction": "Cut {{ing:tofu-firm}} into small cubes. Slice {{ing:spring-onion}}. Crush {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. Juice two halves; cut the others into wedges. About 2 minutes.",
+     "about_min": 2,
+     "while_waiting": true
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wok on a high heat. Fry the tofu 5 minutes, until golden.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Stir the lime juice, {{ing:fish-sauce}}, {{ing:sugar-soft-brown}} and {{ing:tomato-ketchup}} in the jug. About 1 minute.",
+     "about_min": 1,
+     "look_for": "The sugar dissolved, no grains on the bottom.",
+     "note": "The ketchup stands in for tamarind and gives the sweet-sour taste. Fish sauce contains fish."
     },
     {
-     "instruction": "Push to one side. Crack in {{ing:egg-medium}}. Scramble 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:tofu-firm}} dry. Cut into 2 cm cubes. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press it gently between sheets of kitchen paper first. Dry tofu browns; wet tofu spits and sticks."
     },
     {
-     "instruction": "Add the garlic, noodles and sauce. Toss 2 minutes.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. Crush {{ing:garlic-clove}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Keep a small handful of the green tops apart for the end."
     },
     {
-     "instruction": "Add {{ing:prawns-cooked}}, {{ing:beansprouts}} and most of the spring onion. Toss 2 minutes.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:peanuts}}. Crack {{ing:egg-medium}} into a cup. About 2 minutes.",
+     "about_min": 2,
+     "note": "Peanuts are a common allergen; leave them off and serve on the side if anyone needs to."
     },
     {
-     "instruction": "Serve topped with chopped {{ing:peanuts}}, {{ing:chilli-powder}}, the last spring onion and lime wedges."
+     "step_group": "Get ready",
+     "instruction": "Drain the noodles. Check {{ing:prawns-cooked}} are defrosted. Line everything up by the hob. About 2 minutes.",
+     "about_min": 2,
+     "note": "Once the wok is hot, everything happens in about 10 minutes. There is no time to chop then."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "On a high heat, fry the tofu in {{ing:vegetable-oil}} for 5 minutes, until golden.",
+     "duration_min": 5,
+     "how": "Heat the oil until it shimmers first. Spread the cubes out and turn them every minute or so.",
+     "look_for": "Golden on most sides with a light crust. Pale and soft: give it another minute.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Push the tofu to one side. Scramble the eggs in the space for 1 minute.",
+     "duration_min": 1,
+     "how": "Let them set for a few seconds, then stir and break them into soft pieces.",
+     "look_for": "Set, in soft yellow pieces, no runny egg left.",
+     "technique": "scramble-eggs"
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Add the garlic, noodles and sauce. Toss on high for 2 minutes.",
+     "duration_min": 2,
+     "how": "Lift and turn with tongs so the noodles do not clump.",
+     "look_for": "Noodles soft, coated and slightly sticky, sauce mostly soaked in. Sticking to the wok: a splash of water."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Add the prawns, {{ing:beansprouts}} and most of the spring onion. Toss for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Prawns hot right through, beansprouts warm but still crunchy."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top with the peanuts, {{ing:chilli-powder}}, the last spring onion and lime wedges. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [

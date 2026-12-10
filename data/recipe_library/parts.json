@@ -9546,6 +9546,71 @@
    ]
   },
   {
+   "slug": "part-roasted-veg-couscous-couscous",
+   "name": "Couscous (from Roasted vegetable couscous)",
+   "part": "Couscous",
+   "part_of": {
+    "slug": "roasted-veg-couscous",
+    "name": "Roasted vegetable couscous"
+   },
+   "cuisine": "Vegetarian",
+   "budget_tier": "budget",
+   "default_slot": "lunch",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 3,
+   "cook_minutes": 10,
+   "method_note": "Part of Roasted vegetable couscous, on its own.",
+   "ingredients": [
+    {
+     "ref": "couscous-dry",
+     "quantity": 250,
+     "unit": "g"
+    },
+    {
+     "ref": "olive-oil",
+     "quantity": 45,
+     "unit": "ml"
+    },
+    {
+     "ref": "harissa-paste",
+     "quantity": 30,
+     "unit": "g"
+    },
+    {
+     "ref": "lemon",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "juiced"
+    },
+    {
+     "ref": "fresh-coriander",
+     "quantity": 20,
+     "unit": "g",
+     "prep": "chopped"
+    }
+   ],
+   "steps": [
+    {
+     "instruction": "Pour 300 ml boiling water over {{ing:couscous-dry}} in the bowl. Cover for 10 minutes.",
+     "duration_min": 10,
+     "while_waiting": true,
+     "look_for": "All the water soaked up, grains soft.",
+     "technique": "cook-couscous",
+     "note": "Couscous is made from wheat."
+    },
+    {
+     "instruction": "Mix {{ing:harissa-paste}} with the rest of the oil. Juice {{ing:lemon}}. Chop {{ing:fresh-coriander}}. About 3 minutes.",
+     "about_min": 3,
+     "while_waiting": true
+    }
+   ]
+  },
+  {
    "slug": "part-lux-chocolate-chilli-pots-cream",
    "name": "Cream (from Chocolate, chilli and cinnamon pots (Mexican style))",
    "part": "Cream",
@@ -16657,12 +16722,14 @@
     "gluten_free",
     "dairy_free"
    ],
+   "prep_minutes": 4,
    "method_note": "Part of Rice noodle salad with chicken and herbs, on its own.",
    "ingredients": [
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fish-sauce",
@@ -16677,18 +16744,20 @@
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Squeeze the juice from {{ing:lime}} into a jar."
+     "instruction": "Juice {{ing:lime}} into the jar. Add {{ing:fish-sauce}}, {{ing:honey}} and {{ing:chilli-fresh}}, finely chopped. About 3 minutes.",
+     "about_min": 3,
+     "note": "Fish sauce smells strong from the bottle. In the dressing it tastes savoury."
     },
     {
-     "instruction": "Add {{ing:fish-sauce}} and {{ing:honey}}. Chop {{ing:chilli-fresh}} finely and add."
-    },
-    {
-     "instruction": "Put the lid on. Shake until the honey dissolves."
+     "instruction": "Put the lid on the jar. Shake for 30 seconds, until the honey dissolves. About 1 minute.",
+     "about_min": 1,
+     "technique": "make-dressing"
     }
    ]
   },
@@ -18613,13 +18682,15 @@
    "dietary_tags": [
     "gluten_free"
    ],
-   "cook_minutes": 4,
+   "prep_minutes": 4,
+   "cook_minutes": 5,
    "method_note": "Part of Sea bass with greens, on its own.",
    "ingredients": [
     {
      "ref": "kale",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "tough stalks removed"
     },
     {
      "ref": "butter-block",
@@ -18629,25 +18700,49 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:garlic-clove}}. Add it to the pan with {{ing:kale}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. Strip any tough stalks from {{ing:kale}}. Halve {{ing:lemon}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Cook 4 minutes, until the kale is bright and wilted.",
-     "duration_min": 4
+     "step_group": "Greens",
+     "instruction": "Turn the heat to medium. Cook the garlic and kale in the same pan for 4 minutes.",
+     "duration_min": 4,
+     "how": "Turn the kale with tongs. Add a splash of water if it starts to catch.",
+     "look_for": "Kale bright green and wilted, garlic soft and pale. Browning garlic: lower the heat.",
+     "technique": "wilt-greens"
     },
     {
-     "instruction": "Add the rest of the butter and a squeeze of {{ing:lemon}}."
+     "step_group": "Greens",
+     "instruction": "Add the rest of the butter and a squeeze of the lemon. Toss for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Butter melted into a glossy coat over the kale.",
+     "note": "Contains milk (butter) and fish."
     }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large saucepan with a lid",
+    "a colander",
+    "a potato masher",
+    "kitchen paper",
+    "a large non-stick frying pan",
+    "a fish slice",
+    "a warm plate"
    ]
   },
   {
@@ -22225,45 +22320,6 @@
      "look_for": "Deep golden and crisp all over, crunchy when tapped with a spoon. Still pale: give them 5-10 more minutes.",
      "note": "Parboiling first gives a fluffy middle and a crisp outside.",
      "technique": "roast-vegetables"
-    }
-   ]
-  },
-  {
-   "slug": "part-roast-sea-bass-polenta-potatoes",
-   "name": "Potatoes (from Sea bass with greens)",
-   "part": "Potatoes",
-   "part_of": {
-    "slug": "roast-sea-bass-polenta",
-    "name": "Sea bass with greens"
-   },
-   "cuisine": "Special",
-   "budget_tier": "special",
-   "default_slot": "dinner",
-   "default_serves": 2,
-   "dietary_tags": [
-    "gluten_free"
-   ],
-   "cook_minutes": 18,
-   "method_note": "Part of Sea bass with greens, on its own.",
-   "ingredients": [
-    {
-     "ref": "butter-block",
-     "quantity": 60,
-     "unit": "g"
-    },
-    {
-     "ref": "potato-medium",
-     "quantity": 4,
-     "unit": "item"
-    }
-   ],
-   "steps": [
-    {
-     "instruction": "Peel {{ing:potato-medium}} and boil 18 minutes.",
-     "duration_min": 18
-    },
-    {
-     "instruction": "Drain and mash with half of {{ing:butter-block}}."
     }
    ]
   },
@@ -26008,7 +26064,8 @@
    "dietary_tags": [
     "gluten_free"
    ],
-   "cook_minutes": 26,
+   "prep_minutes": 2,
+   "cook_minutes": 19,
    "method_note": "Part of Prawn and lemon risotto, on its own.",
    "ingredients": [
     {
@@ -26020,35 +26077,38 @@
      "ref": "stock-vegetable",
      "quantity": 1200,
      "unit": "ml"
-    },
-    {
-     "ref": "garlic-clove",
-     "quantity": 3,
-     "unit": "item"
-    },
-    {
-     "ref": "olive-oil",
-     "quantity": 20,
-     "unit": "ml"
     }
    ],
    "steps": [
     {
-     "instruction": "Cook it in {{ing:olive-oil}} 6 minutes, until see-through.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} with boiling water in the jug. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it. Cook 1 minute.",
-     "duration_min": 1
+     "step_group": "Risotto",
+     "instruction": "Add the rice. Stir on a medium heat for 1 minute.",
+     "duration_min": 1,
+     "how": "Keep it moving so every grain is coated in the oil.",
+     "look_for": "Grains glossy, edges turning see-through, centres still white. Crackling and browning: add the first ladle now."
     },
     {
-     "instruction": "Add {{ing:rice-arborio-dry}}. Stir until the grains look glassy.",
-     "duration_min": 1
-    },
-    {
-     "instruction": "Add stock a ladle at a time, stirring, for 18 minutes.",
-     "duration_min": 18
+     "step_group": "Risotto",
+     "instruction": "Add the stock a ladle at a time, stirring, for about 18 minutes.",
+     "duration_min": 18,
+     "how": "Wait until each ladle has almost soaked in before the next. Stir often and keep small bubbles.",
+     "look_for": "Creamy and loose enough to slowly spread on a plate; grains soft with a slight bite. Chalky in the middle: a few minutes more."
     }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a measuring jug and a kettle",
+    "a small saucepan for the stock",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a wide, heavy pan or deep frying pan (about 28 cm)",
+    "a wooden spoon",
+    "a ladle"
    ]
   },
   {
@@ -26738,6 +26798,7 @@
     "vegan",
     "dairy_free"
    ],
+   "prep_minutes": 6,
    "cook_minutes": 3,
    "method_note": "Part of Roast cauliflower with romesco sauce, on its own.",
    "ingredients": [
@@ -26754,7 +26815,8 @@
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "quartered, seeds out"
     },
     {
      "ref": "almonds",
@@ -26764,12 +26826,14 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "skins on"
     },
     {
      "ref": "bread-slice-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn into pieces"
     },
     {
      "ref": "white-wine-vinegar",
@@ -26784,19 +26848,45 @@
    ],
    "steps": [
     {
-     "instruction": "Toast {{ing:almonds}} and {{ing:bread-slice-medium}} in a dry pan, 3 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Quarter {{ing:pepper-bell}}. Pull out the seeds. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Romesco",
+     "instruction": "On a medium heat, toast {{ing:almonds}} and the bread in the dry pan for 3 minutes.",
      "duration_min": 3,
-     "while_waiting": true
+     "while_waiting": true,
+     "how": "Shake the pan every 30 seconds.",
+     "look_for": "Almonds smelling toasted and lightly golden, bread crisp. Dark brown: take them off now.",
+     "note": "Contains almonds (nuts) and wheat in the bread."
     },
     {
-     "instruction": "Squeeze the garlic from its skins into a blender."
+     "step_group": "Romesco",
+     "instruction": "Squeeze the soft garlic out of its skins into the blender. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add peppers, almonds, bread, {{ing:white-wine-vinegar}}, {{ing:salt}} and the last paprika."
+     "step_group": "Romesco",
+     "instruction": "Add the peppers, almonds, bread, {{ing:white-wine-vinegar}}, {{ing:salt}} and the rest of the paprika. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Blend with the rest of {{ing:olive-oil}} until thick and nearly smooth."
+     "step_group": "Romesco",
+     "instruction": "Blend with the rest of the oil for about 1 minute, until thick and nearly smooth.",
+     "about_min": 1,
+     "look_for": "Thick enough to hold a ridge on a spoon, with a little texture. Too thick: a spoonful of water.",
+     "note": "Romesco keeps a week in the fridge and is good with fish, eggs or toast."
     }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large sharp knife and chopping board",
+    "two roasting tins",
+    "a measuring spoon",
+    "a dry frying pan",
+    "a blender or food processor",
+    "a spatula"
    ]
   },
   {

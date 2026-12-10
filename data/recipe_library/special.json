@@ -217,17 +217,33 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 35,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large saucepan with a lid",
+    "a colander",
+    "a potato masher",
+    "kitchen paper",
+    "a large non-stick frying pan",
+    "a fish slice",
+    "a warm plate"
+   ],
    "method_note": null,
    "ingredients": [
     {
      "ref": "sea-bass-fillet",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "kale",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "tough stalks removed"
     },
     {
      "ref": "butter-block",
@@ -237,12 +253,14 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "olive-oil",
@@ -252,54 +270,88 @@
     {
      "ref": "potato-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into chunks"
     }
    ],
    "steps": [
     {
-     "instruction": "Peel {{ing:potato-medium}} and boil 18 minutes.",
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Cut into even chunks, about 4 cm. About 6 minutes.",
+     "about_min": 6,
+     "look_for": "Chunks the same size, so they are all soft at once.",
+     "technique": "peel-and-chop-roots"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:garlic-clove}}. Strip any tough stalks from {{ing:kale}}. Halve {{ing:lemon}}. About 4 minutes.",
+     "about_min": 4
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bass-fillet}} dry with kitchen paper. Season the skin with salt. About 1 minute.",
+     "about_min": 1,
+     "note": "Wet skin will not crisp."
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "Cover the potatoes with cold salted water. Bring to the boil on high. About 8 minutes.",
+     "about_min": 8
+    },
+    {
+     "step_group": "Potatoes",
+     "instruction": "Simmer on medium for 18 minutes, until soft.",
      "duration_min": 18,
-     "step_group": "Potatoes"
+     "look_for": "A knife slides in with no resistance. Falling apart at the edges is fine for mash.",
+     "technique": "boil-veg"
     },
     {
-     "instruction": "Drain and mash with half of {{ing:butter-block}}.",
-     "step_group": "Potatoes"
+     "step_group": "Potatoes",
+     "instruction": "Drain. Mash with half of {{ing:butter-block}} for about 2 minutes. Cover to keep warm.",
+     "about_min": 2,
+     "look_for": "Smooth, no lumps. Put the lid on while you cook the fish.",
+     "technique": "mash-potatoes"
     },
     {
-     "instruction": "Pat {{ing:sea-bass-fillet}} dry with kitchen paper.",
-     "note": "Wet skin will not crisp.",
-     "step_group": "Fish"
-    },
-    {
-     "instruction": "Put a frying pan on a high heat with {{ing:olive-oil}}.",
-     "step_group": "Fish"
-    },
-    {
-     "instruction": "Lay the fish in skin side down. Press it flat for 10 seconds.",
-     "step_group": "Fish"
-    },
-    {
-     "instruction": "Cook 4 minutes without moving it.",
-     "duration_min": 4,
-     "step_group": "Fish"
-    },
-    {
-     "instruction": "Turn it over. Cook 1 minute more, then lift out.",
+     "step_group": "Fish",
+     "instruction": "On a high heat, heat {{ing:olive-oil}} in the frying pan for 1 minute.",
      "duration_min": 1,
-     "step_group": "Fish"
+     "look_for": "The oil shimmers and moves like water."
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}}. Add it to the pan with {{ing:kale}}.",
-     "step_group": "Greens"
-    },
-    {
-     "instruction": "Cook 4 minutes, until the kale is bright and wilted.",
+     "step_group": "Fish",
+     "instruction": "Lay the fish in skin side down. Press flat for 10 seconds. Cook 4 minutes without moving.",
      "duration_min": 4,
-     "step_group": "Greens"
+     "how": "Press with the fish slice so the skin stays in contact with the pan and does not curl.",
+     "look_for": "Flesh turning white from the bottom up most of the way through; skin crisp and golden at the edges.",
+     "technique": "pan-fry-fish"
     },
     {
-     "instruction": "Add the rest of the butter and a squeeze of {{ing:lemon}}.",
-     "step_group": "Greens"
+     "step_group": "Fish",
+     "instruction": "Turn the fish. Cook 1 minute more, then lift onto the warm plate.",
+     "duration_min": 1,
+     "look_for": "Opaque all the way through and flaking when pressed. Fish should be opaque, never see-through in the middle.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "Greens",
+     "instruction": "Turn the heat to medium. Cook the garlic and kale in the same pan for 4 minutes.",
+     "duration_min": 4,
+     "how": "Turn the kale with tongs. Add a splash of water if it starts to catch.",
+     "look_for": "Kale bright green and wilted, garlic soft and pale. Browning garlic: lower the heat.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "Greens",
+     "instruction": "Add the rest of the butter and a squeeze of the lemon. Toss for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Butter melted into a glossy coat over the kale.",
+     "note": "Contains milk (butter) and fish."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the fish skin side up on the mash and greens. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -653,6 +705,18 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 35,
+   "equipment": [
+    "a measuring jug and a kettle",
+    "a small saucepan for the stock",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a wide, heavy pan or deep frying pan (about 28 cm)",
+    "a wooden spoon",
+    "a ladle"
+   ],
    "method_note": null,
    "ingredients": [
     {
@@ -663,7 +727,8 @@
     {
      "ref": "prawns-cooked",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "defrosted if frozen"
     },
     {
      "ref": "stock-vegetable",
@@ -673,12 +738,14 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "butter-block",
@@ -688,12 +755,14 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely zested"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 25,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "olive-oil",
@@ -703,46 +772,86 @@
    ],
    "steps": [
     {
-     "instruction": "Heat {{ing:stock-vegetable}} and keep it warm.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Put out the jug, small saucepan, wide pan, board, knife, grater, spoon and ladle. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:onion-medium}} finely.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} with boiling water in the jug. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook it in {{ing:olive-oil}} 6 minutes, until see-through.",
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}} and {{ing:garlic-clove}}. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Onion in small even pieces about the size of a pea.",
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh out {{ing:rice-arborio-dry}}. Zest {{ing:lemon}}. Chop {{ing:fresh-parsley}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Do not rinse risotto rice. The starch on the outside is what makes it creamy. Keep the zested lemon for wedges."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Check {{ing:prawns-cooked}} are fully defrosted. Keep them in the fridge. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The base",
+     "instruction": "Pour the stock into the small saucepan. Keep it hot on a low heat. About 1 minute.",
+     "about_min": 1,
+     "how": "Hot stock keeps the risotto bubbling; cold stock stops it every time you add a ladle.",
+     "look_for": "Steaming, with no more than the odd bubble."
+    },
+    {
+     "step_group": "The base",
+     "instruction": "On a medium-low heat, cook the onion in {{ing:olive-oil}} for 6 minutes, until see-through.",
      "duration_min": 6,
-     "step_group": "Risotto"
+     "how": "Stir every minute or two with a pinch of salt.",
+     "look_for": "Soft and see-through, not browned. Browning: turn it down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Chop {{ing:garlic-clove}} and add it. Cook 1 minute.",
+     "step_group": "The base",
+     "instruction": "Add the garlic. Cook on medium-low for 1 minute.",
      "duration_min": 1,
-     "step_group": "Risotto"
+     "look_for": "Smelling sweet, still pale."
     },
     {
-     "instruction": "Add {{ing:rice-arborio-dry}}. Stir until the grains look glassy.",
+     "step_group": "Risotto",
+     "instruction": "Add the rice. Stir on a medium heat for 1 minute.",
      "duration_min": 1,
-     "step_group": "Risotto"
+     "how": "Keep it moving so every grain is coated in the oil.",
+     "look_for": "Grains glossy, edges turning see-through, centres still white. Crackling and browning: add the first ladle now."
     },
     {
-     "instruction": "Add stock a ladle at a time, stirring, for 18 minutes.",
+     "step_group": "Risotto",
+     "instruction": "Add the stock a ladle at a time, stirring, for about 18 minutes.",
      "duration_min": 18,
-     "step_group": "Risotto"
+     "how": "Wait until each ladle has almost soaked in before the next. Stir often and keep small bubbles.",
+     "look_for": "Creamy and loose enough to slowly spread on a plate; grains soft with a slight bite. Chalky in the middle: a few minutes more."
     },
     {
-     "instruction": "Stir in {{ing:prawns-cooked}}. Cook 2 minutes.",
+     "step_group": "Finish",
+     "instruction": "Stir in the prawns. Cook on medium for 2 minutes, until hot through.",
      "duration_min": 2,
-     "step_group": "Finish"
+     "how": "Add a splash more stock if it has gone stiff.",
+     "look_for": "Prawns steaming hot right through. Longer and cooked prawns turn rubbery.",
+     "note": "Prawns are shellfish."
     },
     {
-     "instruction": "Off the heat, add {{ing:butter-block}} and the zest of {{ing:lemon}}.",
-     "step_group": "Finish"
-    },
-    {
-     "instruction": "Chop {{ing:fresh-parsley}} over. Rest 2 minutes.",
+     "step_group": "Finish",
+     "instruction": "Off the heat, stir in {{ing:butter-block}} and the lemon zest. Cover and rest for 2 minutes.",
      "duration_min": 2,
-     "step_group": "Finish"
+     "look_for": "Glossy and loose, smelling of lemon. Stiff: stir in a splash of hot stock."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into warm bowls. Scatter the parsley. Serve with lemon wedges. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -1908,12 +2017,24 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 40,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a roasting tin",
+    "a heatproof bowl and a plate to cover it",
+    "a measuring jug and a kettle",
+    "a fork",
+    "a spoon"
+   ],
    "method_note": "A good one for a vegetarian at a meat table: it looks like a main course.",
    "ingredients": [
     {
      "ref": "pepper-bell",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved through the stalk, seeds out"
     },
     {
      "ref": "couscous-dry",
@@ -1928,22 +2049,26 @@
     {
      "ref": "feta",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "quartered"
     },
     {
      "ref": "olives-pitted",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves chopped"
     },
     {
      "ref": "olive-oil",
@@ -1958,35 +2083,60 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:pepper-bell}} through the stalk. Scoop out the seeds."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:pepper-bell}} through the stalk. Scoop out the seeds. About 4 minutes.",
+     "about_min": 4,
+     "how": "Keep the stalk on each half; it helps the pepper hold its shape like a little boat."
     },
     {
-     "instruction": "Put cut side up in a roasting tin. Drizzle with half of {{ing:olive-oil}}."
+     "step_group": "Roast",
+     "instruction": "Put the peppers cut side up in the tin. Drizzle with half of {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 15 minutes, until starting to soften.",
-     "duration_min": 15
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes, until starting to soften.",
+     "duration_min": 15,
+     "look_for": "Edges starting to soften and slightly wrinkled, still holding their shape.",
+     "technique": "roast-vegetables"
     },
     {
-     "instruction": "Put {{ing:couscous-dry}} in a bowl. Pour over {{ing:stock-vegetable}}, boiling. Cover 5 minutes.",
+     "step_group": "Roast",
+     "instruction": "Pour {{ing:stock-vegetable}}, boiling, over {{ing:couscous-dry}} in the bowl. Cover for 5 minutes.",
      "duration_min": 5,
+     "while_waiting": true,
+     "look_for": "All the liquid soaked up, grains swollen and soft.",
+     "technique": "cook-couscous"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Quarter {{ing:cherry-tomato}}. Chop {{ing:olives-pitted}} and {{ing:fresh-mint}}. About 5 minutes.",
+     "about_min": 5,
      "while_waiting": true
     },
     {
-     "instruction": "Quarter {{ing:cherry-tomato}}. Chop {{ing:olives-pitted}} and {{ing:fresh-mint}}."
+     "step_group": "Roast",
+     "instruction": "Fork the couscous. Stir in the tomatoes, olives, mint and {{ing:pumpkin-seeds}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Grains loose and separate, no clumps."
     },
     {
-     "instruction": "Fork the couscous. Stir in tomatoes, olives, mint and {{ing:pumpkin-seeds}}."
+     "step_group": "Roast",
+     "instruction": "Fill the peppers. Crumble {{ing:feta}} on top. Drizzle with the rest of the oil. About 3 minutes.",
+     "about_min": 3,
+     "how": "Press the filling in gently and pile it a little high; it settles.",
+     "note": "Feta is made with animal rennet unless the label says vegetarian."
     },
     {
-     "instruction": "Fill the peppers. Crumble {{ing:feta}} on top. Drizzle with the rest of the oil."
-    },
-    {
-     "instruction": "Roast 20 minutes, until the feta is golden at the edges.",
-     "duration_min": 20
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 20 minutes, until the feta is golden at the edges.",
+     "duration_min": 20,
+     "look_for": "Peppers soft and slumping, feta golden at the edges. Pepper still firm: 5 minutes more."
     }
    ],
    "swaps": [

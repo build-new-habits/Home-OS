@@ -571,12 +571,24 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 30,
+   "equipment": [
+    "a large sharp knife and chopping board",
+    "two roasting tins",
+    "a measuring spoon",
+    "a dry frying pan",
+    "a blender or food processor",
+    "a spatula"
+   ],
    "method_note": "Romesco is a roasted pepper and almond sauce. It keeps a week in the fridge and is good with fish, eggs or toast.",
    "ingredients": [
     {
      "ref": "cauliflower-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into thick slices and florets"
     },
     {
      "ref": "olive-oil",
@@ -591,7 +603,8 @@
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "quartered, seeds out"
     },
     {
      "ref": "almonds",
@@ -601,12 +614,14 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "skins on"
     },
     {
      "ref": "bread-slice-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn into pieces"
     },
     {
      "ref": "white-wine-vinegar",
@@ -616,12 +631,14 @@
     {
      "ref": "chickpeas-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "salt",
@@ -631,47 +648,82 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 220C.",
-     "step_group": "Roast"
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 220C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:cauliflower-head}} into thick slices and florets.",
-     "step_group": "Roast"
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cauliflower-head}} into 2 cm slices through the middle, then the ends into florets. About 5 minutes.",
+     "about_min": 5,
+     "how": "Trim the stalk but leave the core on the slices; it holds them together. The small leaves roast well too.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}. Toss with the cauliflower, 2 tablespoons of the oil and 1 teaspoon paprika.",
-     "step_group": "Roast"
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:chickpeas-tinned}}. Pat dry. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry chickpeas crisp in the oven; wet ones steam."
     },
     {
-     "instruction": "Quarter {{ing:pepper-bell}}. Add to a second tray with {{ing:garlic-clove}}, unpeeled.",
-     "step_group": "Roast"
+     "step_group": "Get ready",
+     "instruction": "Quarter {{ing:pepper-bell}}. Pull out the seeds. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Roast both trays 25 minutes, until charred at the edges.",
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:bread-slice-medium}} into pieces. Chop {{ing:fresh-parsley}}. Measure out {{ing:olive-oil}} and {{ing:paprika}}. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Toss the cauliflower and chickpeas with 2 tbsp of the oil and 1 tsp of the paprika. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them on the first tin in one layer. The rest of the oil and paprika go in the sauce."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Put the peppers, skin up, and {{ing:garlic-clove}} in their skins on the second tin. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast both trays at 220C for 25 minutes, until charred at the edges.",
      "duration_min": 25,
-     "step_group": "Roast"
+     "how": "Turn the cauliflower once halfway.",
+     "look_for": "Cauliflower golden with dark edges and tender to a knife; pepper skins blistered and blackened in patches.",
+     "technique": "roast-vegetables"
     },
     {
-     "instruction": "Toast {{ing:almonds}} and {{ing:bread-slice-medium}} in a dry pan, 3 minutes.",
-     "duration_min": 3,
      "step_group": "Romesco",
-     "while_waiting": true
+     "instruction": "On a medium heat, toast {{ing:almonds}} and the bread in the dry pan for 3 minutes.",
+     "duration_min": 3,
+     "while_waiting": true,
+     "how": "Shake the pan every 30 seconds.",
+     "look_for": "Almonds smelling toasted and lightly golden, bread crisp. Dark brown: take them off now.",
+     "note": "Contains almonds (nuts) and wheat in the bread."
     },
     {
-     "instruction": "Squeeze the garlic from its skins into a blender.",
-     "step_group": "Romesco"
+     "step_group": "Romesco",
+     "instruction": "Squeeze the soft garlic out of its skins into the blender. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add peppers, almonds, bread, {{ing:white-wine-vinegar}}, {{ing:salt}} and the last paprika.",
-     "step_group": "Romesco"
+     "step_group": "Romesco",
+     "instruction": "Add the peppers, almonds, bread, {{ing:white-wine-vinegar}}, {{ing:salt}} and the rest of the paprika. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Blend with the rest of {{ing:olive-oil}} until thick and nearly smooth.",
-     "step_group": "Romesco"
+     "step_group": "Romesco",
+     "instruction": "Blend with the rest of the oil for about 1 minute, until thick and nearly smooth.",
+     "about_min": 1,
+     "look_for": "Thick enough to hold a ridge on a spoon, with a little texture. Too thick: a spoonful of water.",
+     "note": "Romesco keeps a week in the fridge and is good with fish, eggs or toast."
     },
     {
-     "instruction": "Spread romesco on plates. Pile the cauliflower on top. Scatter {{ing:fresh-parsley}}.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Spread the romesco on plates. Pile the cauliflower on top. Scatter the parsley. About 2 minutes.",
+     "about_min": 2
     }
    ],
    "swaps": [

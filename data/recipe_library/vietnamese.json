@@ -15,47 +15,69 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 10,
+   "equipment": [
+    "a large heatproof bowl and a kettle",
+    "a colander",
+    "a sharp knife and chopping board",
+    "a box grater",
+    "a lemon squeezer",
+    "a jam jar with a lid",
+    "a large frying pan or wok",
+    "tongs",
+    "a large serving bowl"
+   ],
    "method_note": "Fish sauce smells strong from the bottle. In the dressing it just tastes savoury.",
    "ingredients": [
     {
      "ref": "rice-noodles-dry",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "soaked, rinsed cold"
     },
     {
      "ref": "chicken-breast-skinless",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced (5 mm)"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, coarsely grated"
     },
     {
      "ref": "cucumber",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into thin sticks"
     },
     {
      "ref": "fresh-mint",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "peanuts",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fish-sauce",
@@ -70,7 +92,8 @@
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "vegetable-oil",
@@ -80,45 +103,68 @@
    ],
    "steps": [
     {
-     "instruction": "Soak {{ing:rice-noodles-dry}} following the packet. Drain. Rinse in cold water.",
-     "step_group": "Noodles"
+     "step_group": "Get ready",
+     "instruction": "Pour boiling water over {{ing:rice-noodles-dry}} in the bowl. Soak for the time on the packet, about 8 minutes.",
+     "duration_min": 8,
+     "how": "Push them under so every strand is covered. Stir once halfway.",
+     "look_for": "Soft right through; this time they are not cooked again.",
+     "technique": "cook-noodles"
     },
     {
-     "instruction": "Slice {{ing:chicken-breast-skinless}} thinly.",
-     "step_group": "Chicken"
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:chicken-breast-skinless}}, about 5 mm thick. About 4 minutes.",
+     "about_min": 4,
+     "while_waiting": true,
+     "how": "Cut across the grain. Wash the board, knife and your hands before the vegetables.",
+     "look_for": "Even strips, so they all cook in the same time."
     },
     {
-     "instruction": "Fry in {{ing:vegetable-oil}} on a high heat for 6 minutes, until cooked through.",
+     "step_group": "Get ready",
+     "instruction": "Drain the noodles. Rinse in cold water and leave to drain. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Cold and separate, not sticking in a lump."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel and coarsely grate {{ing:carrot-medium}}. Cut {{ing:cucumber}} into thin sticks. About 5 minutes.",
+     "about_min": 5
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}} and {{ing:fresh-coriander}}. Chop {{ing:peanuts}}. About 3 minutes.",
+     "about_min": 3,
+     "note": "Peanuts are a common allergen; serve them on the side if anyone needs to."
+    },
+    {
+     "step_group": "Dressing",
+     "instruction": "Juice {{ing:lime}} into the jar. Add {{ing:fish-sauce}}, {{ing:honey}} and {{ing:chilli-fresh}}, finely chopped. About 3 minutes.",
+     "about_min": 3,
+     "note": "Fish sauce smells strong from the bottle. In the dressing it tastes savoury."
+    },
+    {
+     "step_group": "Dressing",
+     "instruction": "Put the lid on the jar. Shake for 30 seconds, until the honey dissolves. About 1 minute.",
+     "about_min": 1,
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "Chicken",
+     "instruction": "On a high heat, fry the chicken in {{ing:vegetable-oil}} for 6 minutes, until cooked through.",
      "duration_min": 6,
-     "step_group": "Chicken"
+     "how": "Heat the oil until it shimmers. Spread the strips out, leave 1 minute, then turn and keep them moving.",
+     "look_for": "White all through with no pink in the thickest strip, 75C, golden at the edges.",
+     "technique": "check-chicken"
     },
     {
-     "instruction": "Squeeze the juice from {{ing:lime}} into a jar.",
-     "step_group": "Dressing"
+     "step_group": "To serve",
+     "instruction": "Toss the noodles, carrot, cucumber, herbs and chicken with the dressing. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use your hands or tongs and lift from the bottom so it all gets coated."
     },
     {
-     "instruction": "Add {{ing:fish-sauce}} and {{ing:honey}}. Chop {{ing:chilli-fresh}} finely and add.",
-     "step_group": "Dressing"
-    },
-    {
-     "instruction": "Put the lid on. Shake until the honey dissolves.",
-     "step_group": "Dressing"
-    },
-    {
-     "instruction": "Grate {{ing:carrot-medium}}. Cut {{ing:cucumber}} into thin sticks.",
-     "step_group": "To serve"
-    },
-    {
-     "instruction": "Pick the leaves from {{ing:fresh-mint}} and {{ing:fresh-coriander}}.",
-     "step_group": "To serve"
-    },
-    {
-     "instruction": "Chop {{ing:peanuts}} roughly.",
-     "step_group": "To serve"
-    },
-    {
-     "instruction": "Toss noodles, vegetables, herbs and chicken with the dressing. Top with peanuts.",
-     "step_group": "To serve"
+     "step_group": "To serve",
+     "instruction": "Pile onto plates. Scatter the peanuts. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
