@@ -15,18 +15,31 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 13,
+   "equipment": [
+    "a medium pan",
+    "a slotted spoon",
+    "a large frying pan",
+    "tongs",
+    "four egg cups",
+    "a timer"
+   ],
    "method_note": "The asparagus should bend a little, not flop.",
    "course": "starter",
    "ingredients": [
     {
      "ref": "asparagus",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "woody ends snapped off"
     },
     {
      "ref": "egg-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature"
     },
     {
      "ref": "butter-unsalted",
@@ -41,24 +54,55 @@
    ],
    "steps": [
     {
-     "instruction": "Put a pan of water on a high heat until it boils."
+     "step_group": "Get ready",
+     "instruction": "Snap the woody ends off {{ing:asparagus}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Hold each spear near the base and bend it. It breaks where the tender part starts.",
+     "look_for": "A clean snap, leaving a pale, stringy end to throw away."
     },
     {
-     "instruction": "Lower in {{ing:egg-medium}}. Boil 6 minutes for runny yolks.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:egg-medium}} out of the fridge. Set out the egg cups. About 1 minute.",
+     "about_min": 1,
+     "note": "Cold eggs can crack in boiling water and take longer to cook."
     },
     {
-     "instruction": "Snap the woody ends off {{ing:asparagus}}."
+     "step_group": "The eggs",
+     "instruction": "On a high heat, bring the medium pan of water to the boil, about 5 minutes.",
+     "about_min": 5,
+     "how": "Use enough water to cover the eggs by about 2 cm.",
+     "look_for": "Big bubbles rolling all over the surface.",
+     "technique": "boil-water"
     },
     {
-     "instruction": "Put a frying pan on a medium heat. Add {{ing:butter-unsalted}}."
+     "step_group": "The eggs",
+     "instruction": "Lower in the eggs with the slotted spoon. Boil for 6 minutes for runny yolks.",
+     "duration_min": 6,
+     "how": "Lower them gently so they do not crack on the bottom. Start the timer as soon as they are in.",
+     "look_for": "Whites set, yolks runny. 7 minutes gives a jammy yolk.",
+     "technique": "boil-egg"
     },
     {
-     "instruction": "Fry the asparagus 4 minutes, turning, until bright green and tender.",
-     "duration_min": 4
+     "step_group": "The asparagus",
+     "instruction": "On a medium heat, melt {{ing:butter-unsalted}} in the frying pan, about 1 minute.",
+     "about_min": 1,
+     "while_waiting": true,
+     "look_for": "Melted and foaming. Turning brown: lower the heat."
     },
     {
-     "instruction": "Sprinkle with {{ing:salt}}. Serve with the eggs in cups for dipping."
+     "step_group": "The asparagus",
+     "instruction": "On a medium heat, fry the asparagus for 4 minutes, turning, until bright green and tender.",
+     "duration_min": 4,
+     "while_waiting": true,
+     "how": "Lay the spears in one layer and roll them with tongs every minute.",
+     "look_for": "Bright green, a little golden in places, and bending slightly when lifted. Dull green and floppy means overdone."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift the eggs into the cups. Sprinkle the asparagus with {{ing:salt}}. Serve for dipping. About 1 minute.",
+     "about_min": 1,
+     "how": "Tap the top of each egg with a knife and slice it off, so the yolk is ready for dipping.",
+     "note": "Runny yolks: use eggs with the British Lion stamp if serving anyone pregnant, very young or elderly."
     }
    ]
   },
@@ -75,6 +119,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 21,
+   "equipment": [
+    "a large pan",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a wooden spoon",
+    "a stick blender or jug blender",
+    "a ladle"
+   ],
    "method_note": "Five minutes is enough. Longer and the peas turn grey.",
    "course": "starter",
    "ingredients": [
@@ -86,7 +141,8 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "peas-frozen",
@@ -101,7 +157,8 @@
     {
      "ref": "fresh-mint",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "black-pepper-ground",
@@ -111,24 +168,65 @@
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft and see-through.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. Throw away the stalks. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:peas-frozen}} and {{ing:stock-vegetable}}. Simmer 5 minutes, until the peas are tender.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} in the jug. Set {{ing:peas-frozen}} by the hob. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Take off the heat. Add {{ing:fresh-mint}} leaves."
+     "step_group": "The soup",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the large pan for 1 minute.",
+     "about_min": 1,
+     "look_for": "The oil runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Blend until smooth."
+     "step_group": "The soup",
+     "instruction": "On a medium heat, fry the onion for 8 minutes, until soft and see-through.",
+     "duration_min": 8,
+     "how": "Stir every minute or two, scraping the bottom.",
+     "look_for": "Soft enough to squash with the spoon and see-through. Browning fast: turn the heat down.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Season with {{ing:black-pepper-ground}}."
+     "step_group": "The soup",
+     "instruction": "Add the peas and stock. On a high heat, bring to the boil, about 4 minutes.",
+     "about_min": 4,
+     "look_for": "Bubbles breaking all over the surface."
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "On a medium heat, simmer for 5 minutes, until the peas are tender.",
+     "duration_min": 5,
+     "look_for": "Peas bright green and soft enough to squash against the side of the pan. Turning grey means they have gone too long.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Take the pan off the heat. Stir in the mint leaves. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The soup",
+     "instruction": "Blend for about 2 minutes, until smooth.",
+     "about_min": 2,
+     "how": "Keep a stick blender's head under the surface so it does not spray. In a jug blender, fill it half full and hold the lid down with a tea towel: steam pushes it up.",
+     "look_for": "Smooth and bright green. Too thick: add a splash of hot water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Season with {{ing:black-pepper-ground}}. Taste and add salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ]
   },
@@ -142,12 +240,24 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 4,
+   "equipment": [
+    "a mixing bowl",
+    "a stick blender or small food processor (or a fork)",
+    "a citrus juicer",
+    "a sharp knife and chopping board",
+    "a toaster or grill",
+    "a serving plate"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "feta",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "greek-yoghurt",
@@ -157,7 +267,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "olive-oil",
@@ -167,7 +278,8 @@
     {
      "ref": "radish",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed and halved"
     },
     {
      "ref": "sourdough",
@@ -177,19 +289,45 @@
    ],
    "steps": [
     {
-     "instruction": "Crumble {{ing:feta}} into a bowl."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:feta}} into the bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:greek-yoghurt}} and the juice of {{ing:lemon}}. Beat until smooth."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Pick out any pips. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Spread on a plate. Pour {{ing:olive-oil}} over the top."
+     "step_group": "Get ready",
+     "instruction": "Trim and halve {{ing:radish}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off the thin root tail. Leave a little green stalk on as a handle for scooping."
     },
     {
-     "instruction": "Halve {{ing:radish}}."
+     "step_group": "The feta",
+     "instruction": "Add {{ing:greek-yoghurt}} and the lemon juice. Beat for about 3 minutes, until smooth.",
+     "about_min": 3,
+     "how": "A stick blender or small food processor gives the smoothest result. A fork works too and leaves a few small lumps.",
+     "look_for": "Thick, creamy and spreadable, like soft butter. Too stiff: beat in a spoonful of water."
     },
     {
-     "instruction": "Toast {{ing:sourdough}}. Serve the radishes and toast for scooping."
+     "step_group": "The feta",
+     "instruction": "Spread on the plate. Pour {{ing:olive-oil}} over the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Swirl the feta with the back of a spoon so the oil pools in the dips."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "In the toaster or under a high grill, toast {{ing:sourdough}} for about 3 minutes, until golden.",
+     "about_min": 3,
+     "look_for": "Golden and crisp on both sides. Black edges: scrape them off with a knife."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the radishes and toast alongside for scooping. About 1 minute.",
+     "about_min": 1,
+     "note": "Feta contains milk; some is made with animal rennet, so check the label for vegetarians. The bread contains wheat."
     }
    ]
   },
@@ -205,22 +343,37 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 25,
+   "equipment": [
+    "a medium pan",
+    "a colander",
+    "a fine grater",
+    "a citrus juicer",
+    "a mixing bowl and a fork",
+    "a sharp knife and chopping board",
+    "a toaster or grill"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "broad-beans",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "podded"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "olive-oil",
@@ -230,7 +383,8 @@
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves finely chopped"
     },
     {
      "ref": "sourdough",
@@ -240,24 +394,72 @@
    ],
    "steps": [
     {
-     "instruction": "Boil {{ing:broad-beans}} 4 minutes. Drain and cool under cold water.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Zest and juice {{ing:lemon}} into the mixing bowl. About 3 minutes.",
+     "about_min": 3,
+     "how": "Grate only the yellow skin: the white underneath is bitter."
     },
     {
-     "instruction": "Squeeze the bright green beans out of their pale skins.",
+     "step_group": "Get ready",
+     "instruction": "Pick and finely chop the leaves of {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:garlic-clove}}. Keep it for rubbing on the toast. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The beans",
+     "instruction": "On a high heat, bring the medium pan of water to the boil, about 5 minutes.",
+     "about_min": 5,
+     "look_for": "Big bubbles rolling all over the surface.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "The beans",
+     "instruction": "On a high heat, boil {{ing:broad-beans}} for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Bright green and tender when you squeeze one. Hard in the middle: 1 minute more.",
+     "technique": "boil-veg"
+    },
+    {
+     "step_group": "The beans",
+     "instruction": "Drain in the colander. Cool under cold running water for 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "The beans",
+     "instruction": "Squeeze the bright green beans out of their pale skins. About 8 minutes.",
+     "about_min": 8,
+     "how": "Nick the skin with a thumbnail, then pinch the other end. The bean pops out.",
      "note": "Fiddly but worth it: the skins are tough."
     },
     {
-     "instruction": "Crush the beans with a fork. Add the zest and juice of {{ing:lemon}}."
+     "step_group": "The beans",
+     "instruction": "Crush the beans with the fork. Stir into the lemon with {{ing:olive-oil}} and the mint. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A rough, chunky crush with some beans still half whole. Not a smooth purée."
     },
     {
-     "instruction": "Stir in {{ing:olive-oil}} and chopped {{ing:fresh-mint}}."
+     "step_group": "To serve",
+     "instruction": "In the toaster or under a high grill, toast {{ing:sourdough}} for about 3 minutes, until golden.",
+     "about_min": 3,
+     "look_for": "Golden and crisp on both sides. Black edges: scrape them off with a knife."
     },
     {
-     "instruction": "Toast {{ing:sourdough}}. Rub with {{ing:garlic-clove}} cut in half."
+     "step_group": "To serve",
+     "instruction": "Rub the cut garlic over each hot toast. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut side down, a few strokes each. The crisp surface grates it like sandpaper."
     },
     {
-     "instruction": "Pile the beans on the toast."
+     "step_group": "To serve",
+     "instruction": "Taste the beans and add salt if needed. Pile onto the toast. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste",
+     "note": "The bread contains wheat. Check the label if it needs to be vegan: some sourdough has milk."
     }
    ]
   },
@@ -269,13 +471,23 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 0,
+   "equipment": [
+    "a mixing bowl and a fork",
+    "a citrus juicer",
+    "kitchen scissors",
+    "a serving bowl"
+   ],
    "method_note": "Keeps two days in the fridge, covered.",
    "course": "starter",
    "ingredients": [
     {
      "ref": "smoked-mackerel",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skinned and flaked"
     },
     {
      "ref": "cream-cheese",
@@ -285,7 +497,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "horseradish-sauce",
@@ -295,7 +508,8 @@
     {
      "ref": "chives",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely snipped"
     },
     {
      "ref": "oatcakes",
@@ -305,19 +519,44 @@
    ],
    "steps": [
     {
-     "instruction": "Peel the skin off {{ing:smoked-mackerel}}. Flake into a bowl."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Pick out any pips. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:cream-cheese}}, {{ing:horseradish-sauce}} and the juice of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Finely snip {{ing:chives}} with scissors. Set aside for the end. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Mash with a fork until mostly smooth."
+     "step_group": "The pâté",
+     "instruction": "Peel the skin off {{ing:smoked-mackerel}}. Flake the fish into the bowl. About 4 minutes.",
+     "about_min": 4,
+     "how": "The skin lifts off in one piece from the thick end. Run your fingertips over the flakes for small bones.",
+     "look_for": "Small flakes with no skin or bones left."
     },
     {
-     "instruction": "Snip {{ing:chives}} over the top."
+     "step_group": "The pâté",
+     "instruction": "Add {{ing:cream-cheese}}, {{ing:horseradish-sauce}} and the lemon juice. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Serve with {{ing:oatcakes}}."
+     "step_group": "The pâté",
+     "instruction": "Mash with the fork for about 2 minutes, until mostly smooth.",
+     "about_min": 2,
+     "look_for": "Creamy with a few small flakes still showing. Too stiff to spread: mash in a teaspoon of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into the serving bowl. Scatter the chives over. About 1 minute.",
+     "about_min": 1,
+     "note": "Keeps two days in the fridge, covered."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve with {{ing:oatcakes}} for spreading. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains fish and milk. Horseradish sauce often has mustard, egg or milk, and many oatcakes contain wheat: check the labels."
     }
    ]
   },
@@ -331,12 +570,22 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 5,
+   "equipment": [
+    "a mixing bowl and a fork",
+    "a sharp knife and chopping board",
+    "a citrus juicer",
+    "a toaster or grill"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "crab-white-meat",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "picked over for shell"
     },
     {
      "ref": "mayonnaise",
@@ -346,17 +595,20 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and finely chopped"
     },
     {
      "ref": "sourdough",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "toasted"
     },
     {
      "ref": "watercress",
@@ -366,19 +618,41 @@
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:crab-white-meat}} in a bowl. Pick out any shell."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:crab-white-meat}} into the bowl. Pick out any shell. About 3 minutes.",
+     "about_min": 3,
+     "how": "Spread it out and run your fingertips through it. Shell feels thin, hard and sharp.",
+     "look_for": "Loose, soft flakes with nothing crunchy left."
     },
     {
-     "instruction": "Add {{ing:mayonnaise}} and the juice of half of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. Cut one half into 4 wedges for serving. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Chop {{ing:chilli-fresh}} finely. Stir in."
+     "step_group": "Get ready",
+     "instruction": "Deseed and finely chop {{ing:chilli-fresh}}. Wash your hands after. About 3 minutes.",
+     "about_min": 3,
+     "how": "Halve it lengthways and scrape out the seeds with a teaspoon. Keep fingers away from your eyes."
     },
     {
-     "instruction": "Toast {{ing:sourdough}}."
+     "step_group": "The crab",
+     "instruction": "Stir {{ing:mayonnaise}}, the chilli and the juice of the other lemon half into the crab. About 2 minutes.",
+     "about_min": 2,
+     "how": "Fork it through gently so the crab stays in flakes.",
+     "look_for": "Every flake coated and holding together loosely, not wet."
     },
     {
-     "instruction": "Pile on the crab. Top with {{ing:watercress}}."
+     "step_group": "To serve",
+     "instruction": "In the toaster or under a high grill, toast {{ing:sourdough}} for about 3 minutes, until golden.",
+     "about_min": 3,
+     "look_for": "Golden and crisp on both sides. Black edges: scrape them off with a knife."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pile the crab onto the toast. Top with {{ing:watercress}}. Add a lemon wedge. About 2 minutes.",
+     "about_min": 2,
+     "note": "Contains crustaceans (crab), egg (mayonnaise) and wheat (bread)."
     }
    ]
   },
@@ -392,17 +666,29 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 12,
+   "equipment": [
+    "a baking tray",
+    "baking paper",
+    "a fine grater",
+    "tongs",
+    "oven gloves"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "asparagus",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "woody ends snapped off"
     },
     {
      "ref": "prosciutto",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn in half lengthways"
     },
     {
      "ref": "olive-oil",
@@ -412,28 +698,50 @@
     {
      "ref": "parmesan",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Line the tray with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Snap the woody ends off {{ing:asparagus}}."
+     "step_group": "Get ready",
+     "instruction": "Snap the woody ends off {{ing:asparagus}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Hold each spear near the base and bend it. It breaks where the tender part starts."
     },
     {
-     "instruction": "Tear {{ing:prosciutto}} in half lengthways. Wrap a strip round each spear."
+     "step_group": "Get ready",
+     "instruction": "Tear {{ing:prosciutto}} in half lengthways. Wrap a strip round each spear. About 5 minutes.",
+     "about_min": 5,
+     "how": "Start near the base and wind it up in a spiral, leaving the tip bare. Press the end so it sticks to itself."
     },
     {
-     "instruction": "Lay on a tray. Drizzle with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. Set aside for the end. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Roast 10 minutes, until the ham is crisp.",
-     "duration_min": 10
+     "step_group": "Roast",
+     "instruction": "Lay the spears on the tray, loose end down. Drizzle with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Leave a little space between them so the ham crisps rather than steams."
     },
     {
-     "instruction": "Grate {{ing:parmesan}} over."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 10 minutes, until the ham is crisp.",
+     "duration_min": 10,
+     "look_for": "Ham crisp and darker at the edges, spears bright green and tender to a knife. Ham turning black: take them out now."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the parmesan over while hot. About 1 minute.",
+     "about_min": 1,
+     "note": "No extra salt: the ham and cheese are salty. Parmesan contains milk and is made with animal rennet."
     }
    ]
   },
@@ -446,6 +754,18 @@
    "default_serves": 4,
    "dietary_tags": [
     "gluten_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 10,
+   "equipment": [
+    "a mixing bowl",
+    "a small bowl",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a large frying pan",
+    "tongs",
+    "a meat thermometer if you have one"
    ],
    "course": "starter",
    "ingredients": [
@@ -462,12 +782,14 @@
     {
      "ref": "fresh-mint",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely grated"
     },
     {
      "ref": "natural-yoghurt",
@@ -482,28 +804,63 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:lamb-mince}} in a bowl with {{ing:cumin-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop the leaves of {{ing:fresh-mint}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Chop {{ing:fresh-mint}}. Add two thirds to the lamb."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:lamb-mince}} in the mixing bowl with {{ing:cumin-ground}} and two thirds of the mint. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Grate in {{ing:garlic-clove}}. Mix with your hands."
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:garlic-clove}} into the lamb. Mix with your hands. About 2 minutes.",
+     "about_min": 2,
+     "how": "Squeeze the mixture through your fingers until the mint and spice are spread evenly. Wash your hands well after touching raw meat."
     },
     {
-     "instruction": "Shape into 12 small sausages."
+     "step_group": "Get ready",
+     "instruction": "Shape into 12 small sausages, about 8 cm long. About 5 minutes.",
+     "about_min": 5,
+     "how": "Wet hands stop the mince sticking. Keep them the same size so they cook in the same time.",
+     "look_for": "Smooth, even sausages with no cracks."
     },
     {
-     "instruction": "Fry in {{ing:olive-oil}} 8 minutes, turning, until browned all over.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Stir the rest of the mint into {{ing:natural-yoghurt}} in the small bowl. Chill for the end. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir the rest of the mint into {{ing:natural-yoghurt}}. Serve with wedges of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the frying pan for 1 minute.",
+     "about_min": 1,
+     "look_for": "The oil runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium heat, fry the koftas for 8 minutes, turning, until browned and cooked through.",
+     "duration_min": 8,
+     "how": "Leave each side a couple of minutes before turning with tongs, so a crust forms.",
+     "look_for": "Brown on every side. Cut one open: no pink in the middle, juices clear, or 70C on a thermometer.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve with the minted yoghurt and lemon wedges. About 1 minute.",
+     "about_min": 1,
+     "note": "The yoghurt contains milk."
     }
    ]
   },
@@ -518,22 +875,37 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 105,
+   "wait_minutes": 60,
+   "equipment": [
+    "a roasting tin",
+    "a small sharp knife and chopping board",
+    "a meat thermometer if you have one",
+    "foil",
+    "a carving knife and board",
+    "oven gloves"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "lamb-leg",
      "quantity": 1800,
-     "unit": "g"
+     "unit": "g",
+     "prep": "out of the fridge 1 hour before"
     },
     {
      "ref": "garlic-clove",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "fresh-rosemary",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pulled into 12 small sprigs"
     },
     {
      "ref": "olive-oil",
@@ -543,7 +915,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "salt",
@@ -553,25 +926,59 @@
    ],
    "steps": [
     {
-     "instruction": "Take {{ing:lamb-leg}} out of the fridge an hour before. Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:lamb-leg}} out of the fridge 1 hour before cooking. About 1 minute.",
+     "about_min": 1,
+     "note": "Meat that is not fridge-cold roasts more evenly, so the outside is not overdone before the middle is ready."
     },
     {
-     "instruction": "Cut 12 small slits in the lamb with a sharp knife."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf in the middle, with room above for the joint."
     },
     {
-     "instruction": "Slice {{ing:garlic-clove}}. Push a slice and a little {{ing:fresh-rosemary}} into each slit."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. Pull {{ing:fresh-rosemary}} into 12 small sprigs. About 5 minutes.",
+     "about_min": 5
     },
     {
-     "instruction": "Rub with {{ing:olive-oil}} and {{ing:salt}}. Put in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Cut 12 slits, about 2 cm deep, all over the lamb. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the tip of the small knife and twist it a little to open each slit."
     },
     {
-     "instruction": "Roast 1 hour 20 minutes for pink, 1 hour 40 for well done.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Push a garlic slice and a rosemary sprig into each slit. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Rest under foil 20 minutes. Squeeze over {{ing:lemon}} to serve.",
+     "step_group": "Get ready",
+     "instruction": "Rub with {{ing:olive-oil}} and {{ing:salt}}. Put in the roasting tin. About 2 minutes.",
+     "about_min": 2,
+     "how": "Wash your hands well after touching raw meat."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 1 hour 20 minutes for pink.",
+     "duration_min": 80,
+     "look_for": "Browned and sizzling. A thermometer in the thickest part, away from the bone, reads 60C for pink.",
+     "note": "For well done, roast 1 hour 40 minutes in all, until 70C in the middle."
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Lift onto the board. Cover loosely with foil. Rest for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Juices settle back in, so little runs out when you carve.",
      "note": "Resting lets the juices settle back into the meat.",
-     "duration_min": 20
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Carve the lamb. Squeeze {{ing:lemon}} over the slices. About 5 minutes.",
+     "about_min": 5,
+     "how": "Carve across the grain in thin slices, working round the bone. Pour any resting juices over the meat."
     }
    ]
   },
@@ -585,6 +992,18 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large, wide frying pan or shallow casserole (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a colander",
+    "a measuring jug",
+    "tongs and a plate",
+    "a wooden spoon",
+    "a meat thermometer if you have one"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -595,12 +1014,14 @@
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "leek",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced (1 cm) and washed"
     },
     {
      "ref": "stock-chicken",
@@ -620,31 +1041,80 @@
     {
      "ref": "fresh-tarragon",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a wide pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:leek}} into 1 cm rounds. Wash in the colander. Drain well. About 5 minutes.",
+     "about_min": 5,
+     "how": "Swish the rounds in a bowl of water if they are gritty: the soil sinks.",
+     "technique": "wash-leeks"
     },
     {
-     "instruction": "Brown {{ing:chicken-thigh-boneless}} 6 minutes, turning once. Lift onto a plate.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Pick and chop the leaves of {{ing:fresh-tarragon}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Slice {{ing:leek}}. Fry in the same pan 6 minutes, until soft.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:stock-chicken}} into the jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:stock-chicken}} and return the chicken. Simmer 15 minutes, until cooked through.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:chicken-thigh-boneless}} dry with kitchen paper. Wash your hands after. About 2 minutes.",
+     "about_min": 2,
+     "note": "Dry chicken browns; wet chicken steams."
     },
     {
-     "instruction": "Add {{ing:peas-frozen}}. Cook 3 minutes.",
-     "duration_min": 3
+     "step_group": "Brown the chicken",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the wide pan for 1 minute.",
+     "about_min": 1,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking hard: lift it off the heat for a moment."
     },
     {
-     "instruction": "Stir in {{ing:creme-fraiche}} and chopped {{ing:fresh-tarragon}}. Warm through."
+     "step_group": "Brown the chicken",
+     "instruction": "On a medium-high heat, brown the chicken for 6 minutes, turning once. Lift onto the plate.",
+     "duration_min": 6,
+     "how": "Lay the thighs smooth side down and leave them 3 minutes before turning. They let go of the pan when ready.",
+     "look_for": "Deep golden on both sides. Sticking hard to the pan means it is not ready to turn.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium heat, fry the leeks in the same pan for 6 minutes, until soft.",
+     "duration_min": 6,
+     "how": "Stir now and then, scraping up the brown bits from the chicken.",
+     "look_for": "Soft, bright and silky. Browning at the edges: turn the heat down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Pour in the stock. Return the chicken and its juices. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a low heat, simmer for 15 minutes, until the chicken is cooked through.",
+     "duration_min": 15,
+     "look_for": "Gentle bubbles. Cut into the thickest piece: no pink, juices clear, or 75C on a thermometer.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Add {{ing:peas-frozen}}. Cook on a low heat for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Peas bright green and hot through."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Stir in {{ing:creme-fraiche}} and the tarragon. Warm on a low heat for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Creamy and steaming. Boiling hard can split the sauce, so keep the heat low.",
+     "note": "Contains milk (crème fraîche)."
     }
    ]
   },
@@ -659,12 +1129,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 18,
+   "equipment": [
+    "a large frying pan",
+    "a sharp knife and chopping board",
+    "a fine grater and a teaspoon",
+    "a small bowl",
+    "tongs",
+    "a warm plate and foil",
+    "a meat thermometer if you have one"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-chops",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -674,7 +1157,8 @@
     {
      "ref": "rhubarb",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 3 cm lengths"
     },
     {
      "ref": "sugar-soft-brown",
@@ -684,7 +1168,8 @@
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "salt",
@@ -694,24 +1179,60 @@
    ],
    "steps": [
     {
-     "instruction": "Season {{ing:pork-chops}} with {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:pork-chops}} dry. Season with {{ing:salt}}. Wash your hands after. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Put a frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:rhubarb}}. Cut into 3 cm lengths. About 3 minutes.",
+     "about_min": 3,
+     "note": "Rhubarb leaves are poisonous. Throw away any leaf left on the stalks."
     },
     {
-     "instruction": "Fry the chops 5 minutes each side, until no longer pink in the middle.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Peel and grate {{ing:ginger-fresh}} into the small bowl with {{ing:sugar-soft-brown}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon."
     },
     {
-     "instruction": "Lift onto a warm plate to rest."
+     "step_group": "The chops",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the frying pan for 1 minute.",
+     "about_min": 1,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan."
     },
     {
-     "instruction": "Cut {{ing:rhubarb}} into short lengths. Add to the pan with {{ing:sugar-soft-brown}} and {{ing:ginger-fresh}}."
+     "step_group": "The chops",
+     "instruction": "On a medium-high heat, fry the chops for 5 minutes, until golden underneath.",
+     "duration_min": 5,
+     "how": "Lay them away from you. Leave them alone so a crust forms.",
+     "look_for": "Deep golden underneath and letting go of the pan."
     },
     {
-     "instruction": "Cook 5 minutes, until the rhubarb is soft but holds its shape. Spoon over the chops.",
-     "duration_min": 5
+     "step_group": "The chops",
+     "instruction": "Turn the chops. Fry for 5 minutes more, until cooked through.",
+     "duration_min": 5,
+     "look_for": "No pink in the middle and juices clear, or 70C on a thermometer. Thick chops may need 2 minutes more."
+    },
+    {
+     "step_group": "The chops",
+     "instruction": "Lift onto the warm plate. Cover with foil. Rest for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Juices gathering on the plate. Pour them over at the end.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "The rhubarb",
+     "instruction": "On a medium heat, cook the rhubarb, sugar and ginger in the pan for 5 minutes.",
+     "duration_min": 5,
+     "while_waiting": true,
+     "how": "Stir gently, scraping up the brown bits from the chops.",
+     "look_for": "Soft to a knife but still holding its shape, in a pink, syrupy juice. Collapsing into mush means it went too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the rhubarb and pan juices over the chops. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -726,13 +1247,23 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 36,
+   "equipment": [
+    "a large roasting tin",
+    "a sharp knife and chopping board",
+    "a fish slice",
+    "oven gloves"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "new-potatoes",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -742,7 +1273,8 @@
     {
      "ref": "asparagus",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "woody ends snapped off"
     },
     {
      "ref": "salmon-fillet",
@@ -752,34 +1284,64 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "fresh-dill",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:new-potatoes}}. Toss in a roasting tin with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:new-potatoes}}. Toss in the tin with {{ing:olive-oil}}. About 5 minutes.",
+     "about_min": 5,
+     "how": "Turn them cut side down: that side browns best."
     },
     {
-     "instruction": "Roast 20 minutes, until starting to colour.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Snap the woody ends off {{ing:asparagus}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Bend each spear near the base. It breaks where the tender part starts."
     },
     {
-     "instruction": "Add {{ing:asparagus}} and {{ing:salmon-fillet}} to the tin. Slice {{ing:lemon}} over the fish."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:lemon}}. Chop {{ing:fresh-dill}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Roast 12 minutes, until the salmon flakes.",
-     "duration_min": 12
+     "step_group": "Roast",
+     "instruction": "Roast the potatoes at 200C for 20 minutes, until starting to colour.",
+     "duration_min": 20,
+     "look_for": "Golden underneath and starting to soften. Still pale: 5 minutes more.",
+     "technique": "roast-vegetables"
     },
     {
-     "instruction": "Scatter with chopped {{ing:fresh-dill}}."
+     "step_group": "Roast",
+     "instruction": "Add the asparagus and {{ing:salmon-fillet}}, skin side down. Lay the lemon slices over the fish. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use oven gloves. Push the potatoes to the sides to make room, and roll the asparagus in the oil in the tin."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 12 minutes, until the salmon flakes.",
+     "duration_min": 12,
+     "look_for": "Salmon pale pink all through and flaking when pressed with a fork. Dark and see-through in the middle: 2 minutes more.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the dill. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains fish."
     }
    ]
   },
@@ -791,12 +1353,24 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 11,
+   "equipment": [
+    "a large frying pan (about 28 cm)",
+    "a plate for the flour",
+    "a fish slice",
+    "a sharp knife and chopping board",
+    "a citrus juicer",
+    "four warm plates"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "trout-fillet",
      "quantity": 520,
-     "unit": "g"
+     "unit": "g",
+     "prep": "patted dry"
     },
     {
      "ref": "flour-plain",
@@ -811,39 +1385,77 @@
     {
      "ref": "almonds",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Dust {{ing:trout-fillet}} in {{ing:flour-plain}}. Shake off the extra."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:trout-fillet}} dry. Dust in {{ing:flour-plain}}. Shake off the extra. About 3 minutes.",
+     "about_min": 3,
+     "how": "Spread the flour on a plate and press each side in lightly."
     },
     {
-     "instruction": "Put a large frying pan on a medium heat. Melt half of {{ing:butter-unsalted}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:almonds}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Fry the trout skin side down 3 minutes. Turn and cook 2 minutes more.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}}. Chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Lift onto warm plates."
+     "step_group": "The fish",
+     "instruction": "On a medium heat, melt half of {{ing:butter-unsalted}} in the frying pan, about 1 minute.",
+     "about_min": 1,
+     "look_for": "Melted and foaming. Turning brown already: lower the heat."
     },
     {
-     "instruction": "Add the rest of the butter and {{ing:almonds}}. Cook 2 minutes, until golden and nutty-smelling.",
-     "duration_min": 2
+     "step_group": "The fish",
+     "instruction": "On a medium heat, fry the trout skin side down for 3 minutes, until crisp.",
+     "duration_min": 3,
+     "how": "Press each fillet flat with the fish slice for a few seconds so the skin does not curl. Cook in two batches if the pan is crowded.",
+     "look_for": "Skin golden and crisp, flesh turning pale from the bottom up.",
+     "technique": "pan-fry-fish"
     },
     {
-     "instruction": "Add the juice of {{ing:lemon}} and chopped {{ing:fresh-parsley}}. Spoon over the fish."
+     "step_group": "The fish",
+     "instruction": "Turn the fillets. Cook for 2 minutes more, until the fish flakes.",
+     "duration_min": 2,
+     "look_for": "Pale pink and opaque all through, flaking when pressed. See-through in the middle: 1 minute more.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "The fish",
+     "instruction": "Lift onto the warm plates. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The butter",
+     "instruction": "On a medium heat, cook the rest of the butter and the almonds for 2 minutes, until golden.",
+     "duration_min": 2,
+     "how": "Swirl the pan so the almonds colour evenly.",
+     "look_for": "Nutty smell, butter light brown with toasty flecks. Dark brown and smoking: lift it off the heat straight away."
+    },
+    {
+     "step_group": "The butter",
+     "instruction": "Add the lemon juice and parsley. Spoon over the fish. About 1 minute.",
+     "about_min": 1,
+     "note": "It spits when the juice goes in. Contains fish, wheat (flour), milk (butter) and almonds."
     }
    ]
   },
@@ -856,6 +1468,18 @@
    "default_serves": 4,
    "dietary_tags": [
     "dairy_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 18,
+   "equipment": [
+    "a large pan for the pasta",
+    "a large frying pan",
+    "a colander and a mug",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a citrus juicer",
+    "tongs"
    ],
    "course": "main",
    "ingredients": [
@@ -872,17 +1496,20 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and thinly sliced"
     },
     {
      "ref": "king-prawns-raw",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thawed if frozen"
     },
     {
      "ref": "peas-frozen",
@@ -892,37 +1519,88 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan of salted water on to boil."
+     "step_group": "Get ready",
+     "instruction": "Put a large pan of salted water on a high heat to boil. About 1 minute.",
+     "about_min": 1,
+     "note": "It takes about 10 minutes to boil, so it goes on first.",
+     "technique": "boil-water"
     },
     {
-     "instruction": "Cook {{ing:spaghetti-dry}} for the time on the packet. Keep a mug of the water."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. Deseed and thinly slice {{ing:chilli-fresh}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Wash your hands after the chilli and keep fingers away from your eyes."
     },
     {
-     "instruction": "Put a frying pan on a medium heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Zest and juice {{ing:lemon}}. Chop {{ing:fresh-parsley}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Slice {{ing:garlic-clove}} and {{ing:chilli-fresh}}. Fry 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Set {{ing:king-prawns-raw}} and {{ing:peas-frozen}} by the hob. About 1 minute.",
+     "about_min": 1,
+     "note": "Frozen prawns: thaw them overnight in the fridge, or in a bowl of cold water for 20 minutes."
     },
     {
-     "instruction": "Add {{ing:king-prawns-raw}} and {{ing:peas-frozen}}. Cook 3 minutes, until the prawns turn pink.",
-     "duration_min": 3
+     "step_group": "The pasta",
+     "instruction": "Add {{ing:spaghetti-dry}} to the boiling water. Boil for the time on the packet, about 10 minutes.",
+     "duration_min": 10,
+     "how": "Stir in the first minute so the strands do not stick together.",
+     "look_for": "Tender with a little bite in the middle.",
+     "technique": "cook-pasta"
     },
     {
-     "instruction": "Add the drained pasta, the zest and juice of {{ing:lemon}}, and {{ing:fresh-parsley}}."
+     "step_group": "The prawns",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the frying pan for 1 minute.",
+     "about_min": 1,
+     "while_waiting": true
     },
     {
-     "instruction": "Toss, adding pasta water until glossy."
+     "step_group": "The prawns",
+     "instruction": "On a medium heat, fry the garlic and chilli for 1 minute.",
+     "duration_min": 1,
+     "while_waiting": true,
+     "look_for": "Sizzling and smelling sweet, still pale gold. Browning: turn the heat down, or it turns bitter."
+    },
+    {
+     "step_group": "The prawns",
+     "instruction": "On a medium heat, add the prawns and peas. Cook for 3 minutes, until the prawns turn pink.",
+     "duration_min": 3,
+     "while_waiting": true,
+     "how": "Turn the prawns once halfway.",
+     "look_for": "Pink all over, white inside, curled into a loose C. A tight O means overcooked."
+    },
+    {
+     "step_group": "Bring it together",
+     "instruction": "Scoop out a mugful of the pasta water. Drain the pasta. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "Bring it together",
+     "instruction": "Tip the pasta into the frying pan with the lemon and parsley. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bring it together",
+     "instruction": "On a low heat, toss for 2 minutes, adding pasta water until glossy.",
+     "duration_min": 2,
+     "how": "Add the water a splash at a time and toss with tongs.",
+     "look_for": "A thin, shiny coating clinging to every strand. Looking dry: another splash.",
+     "note": "Contains crustaceans (prawns) and wheat (pasta)."
     }
    ]
   },
@@ -936,6 +1614,16 @@
    "dietary_tags": [
     "vegetarian",
     "gluten_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 32,
+   "equipment": [
+    "a medium pan for the stock, with a ladle",
+    "a wide, heavy pan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a wooden spoon"
    ],
    "method_note": "Wait for each ladle to soak in before the next.",
    "course": "main",
@@ -953,7 +1641,8 @@
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "rice-arborio-dry",
@@ -963,7 +1652,8 @@
     {
      "ref": "asparagus",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "woody ends snapped off, cut into 3 cm lengths"
     },
     {
      "ref": "peas-frozen",
@@ -973,39 +1663,83 @@
     {
      "ref": "parmesan",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested"
     }
    ],
    "steps": [
     {
-     "instruction": "Warm {{ing:stock-vegetable}} in a pan."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Put a wide pan on a medium heat. Melt {{ing:butter-unsalted}}."
+     "step_group": "Get ready",
+     "instruction": "Snap the woody ends off {{ing:asparagus}}. Cut into 3 cm lengths. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Chop {{ing:onion-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. Zest {{ing:lemon}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:rice-arborio-dry}}. Stir 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:rice-arborio-dry}}. Set {{ing:peas-frozen}} by the hob. About 1 minute.",
+     "about_min": 1,
+     "note": "Risotto needs stirring from start to finish, so have everything out first."
     },
     {
-     "instruction": "Add the stock a ladle at a time, stirring. Take about 18 minutes.",
-     "duration_min": 18
+     "step_group": "The risotto",
+     "instruction": "On a low heat, warm {{ing:stock-vegetable}} in the medium pan. Keep it hot. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Steaming, with no more than a lazy bubble."
     },
     {
-     "instruction": "Cut {{ing:asparagus}} into short lengths. Add with {{ing:peas-frozen}} for the last 5 minutes.",
-     "duration_min": 5
+     "step_group": "The risotto",
+     "instruction": "On a medium heat, melt {{ing:butter-unsalted}} in the wide pan, about 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in grated {{ing:parmesan}} and the zest of {{ing:lemon}}."
+     "step_group": "The risotto",
+     "instruction": "On a medium heat, fry the onion for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two.",
+     "look_for": "Soft and see-through with no brown. Browning: turn the heat down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The risotto",
+     "instruction": "On a medium heat, stir in the rice for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Every grain coated and shiny, the edges turning see-through."
+    },
+    {
+     "step_group": "The risotto",
+     "instruction": "On a medium heat, add the hot stock a ladle at a time, stirring, for 13 minutes.",
+     "duration_min": 13,
+     "how": "Wait for each ladle to soak in before adding the next. Stir often.",
+     "look_for": "Creamy and loose, the rice swelling but still chalky in the middle."
+    },
+    {
+     "step_group": "The risotto",
+     "instruction": "On a medium heat, stir in the asparagus and peas. Keep adding stock for 5 minutes more.",
+     "duration_min": 5,
+     "look_for": "Rice tender with a slight bite, loose enough to spread slowly on a plate. Out of stock: use hot water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Off the heat, stir in the parmesan and lemon zest. Rest for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Glossy and oozy. Gone stiff: stir in a splash of hot water.",
+     "note": "Parmesan contains milk and is made with animal rennet: use a vegetarian hard cheese to keep it vegetarian."
     }
    ],
    "swaps": [
@@ -1025,32 +1759,48 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 30,
+   "equipment": [
+    "a large baking tray",
+    "baking paper",
+    "a small sharp knife and chopping board",
+    "a small bowl and a fork",
+    "a pastry brush",
+    "oven gloves"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "puff-pastry",
      "quantity": 320,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chilled"
     },
     {
      "ref": "egg-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "goats-cheese",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "asparagus",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "woody ends snapped off"
     },
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "olive-oil",
@@ -1060,23 +1810,55 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C. Unroll {{ing:puff-pastry}} onto a lined tray."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Line the tray with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Score a border 2 cm in from the edge. Do not cut through."
+     "step_group": "Get ready",
+     "instruction": "Snap the woody ends off {{ing:asparagus}}. Thinly slice {{ing:spring-onion}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Beat {{ing:egg-medium}}. Brush over the border."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the small bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Crumble {{ing:goats-cheese}} inside the border."
+     "step_group": "Build the tart",
+     "instruction": "Unroll {{ing:puff-pastry}} onto the tray. Score a border 2 cm in from the edge. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the tip of the knife and do not cut through. The border puffs up round the filling. Keep the pastry fridge-cold until now.",
+     "look_for": "A shallow line all the way round, the pastry still in one piece."
     },
     {
-     "instruction": "Lay {{ing:asparagus}} and sliced {{ing:spring-onion}} on top. Drizzle with {{ing:olive-oil}}."
+     "step_group": "Build the tart",
+     "instruction": "Brush the egg over the border. About 1 minute.",
+     "about_min": 1,
+     "how": "Keep it off the cut edge: egg there glues the layers and stops them rising."
     },
     {
-     "instruction": "Bake 25 minutes, until puffed and golden.",
-     "duration_min": 25
+     "step_group": "Build the tart",
+     "instruction": "Crumble {{ing:goats-cheese}} inside the border. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Build the tart",
+     "instruction": "Lay the asparagus and spring onions on top. Drizzle with {{ing:olive-oil}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 200C for 25 minutes, until puffed and golden.",
+     "duration_min": 25,
+     "look_for": "Border risen and deep golden, base crisp when you lift a corner with a fish slice. Pale underneath: 5 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Cool on the tray for 5 minutes. Cut into 4.",
+     "duration_min": 5,
+     "look_for": "The cheese has firmed enough to cut cleanly.",
+     "note": "Contains wheat (pastry), egg and milk. Some goats cheese uses animal rennet: check the label for vegetarians."
     }
    ]
   },
@@ -1091,12 +1873,25 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 38,
+   "equipment": [
+    "a medium pan",
+    "a colander",
+    "an ovenproof non-stick frying pan (about 24 cm)",
+    "a mixing bowl and a fork",
+    "kitchen scissors",
+    "a sharp knife and chopping board",
+    "oven gloves"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "new-potatoes",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "boiled, then sliced (1 cm)"
     },
     {
      "ref": "olive-oil",
@@ -1106,7 +1901,8 @@
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "spinach",
@@ -1116,44 +1912,111 @@
     {
      "ref": "egg-medium",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "feta",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "chives",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "snipped"
     }
    ],
    "steps": [
     {
-     "instruction": "Boil {{ing:new-potatoes}} 15 minutes, until tender. Slice.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:new-potatoes}} in the medium pan. Cover with cold water. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Put an ovenproof frying pan on a medium heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Fry the potatoes and sliced {{ing:spring-onion}} 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the bowl. Snip in {{ing:chives}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:spinach}}. Stir until wilted."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:feta}}. Set aside. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Beat {{ing:egg-medium}} with snipped {{ing:chives}}. Pour into the pan."
+     "step_group": "The potatoes",
+     "instruction": "On a high heat, bring the potatoes to the boil. Simmer for 15 minutes, until tender.",
+     "duration_min": 15,
+     "look_for": "A knife slides into the biggest one with no push. Falling apart means overdone.",
+     "technique": "test-tender"
     },
     {
-     "instruction": "Crumble over {{ing:feta}}. Cook 6 minutes, until the edges set.",
-     "duration_min": 6
+     "step_group": "The potatoes",
+     "instruction": "Drain. Leave in the colander to steam dry for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "The surface turns dry and matt.",
+     "technique": "drain-safely"
     },
     {
-     "instruction": "Finish under a hot grill 3 minutes, until set in the middle.",
-     "duration_min": 3
+     "step_group": "The potatoes",
+     "instruction": "Slice the potatoes into 1 cm rounds. About 3 minutes.",
+     "about_min": 3,
+     "how": "Hold them with a fork: they are hot."
+    },
+    {
+     "step_group": "The frittata",
+     "instruction": "Heat the grill to high. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The frittata",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the ovenproof pan for 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The frittata",
+     "instruction": "On a medium heat, fry the potatoes and spring onions for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Potatoes hot and lightly golden, spring onions soft."
+    },
+    {
+     "step_group": "The frittata",
+     "instruction": "On a medium heat, stir in {{ing:spinach}} for 2 minutes, until wilted.",
+     "duration_min": 2,
+     "look_for": "Dark green and collapsed, with no water pooling. Wet: cook 1 minute more.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "The frittata",
+     "instruction": "Pour in the eggs. Scatter the feta over. About 1 minute.",
+     "about_min": 1,
+     "how": "Tilt the pan so the egg runs into every gap."
+    },
+    {
+     "step_group": "The frittata",
+     "instruction": "On a medium heat, cook for 6 minutes, until the edges set.",
+     "duration_min": 6,
+     "look_for": "Edges firm and pulling away from the pan, middle still runny. Smelling of burning: turn the heat down."
+    },
+    {
+     "step_group": "The frittata",
+     "instruction": "Under the hot grill, cook for 3 minutes, until set in the middle.",
+     "duration_min": 3,
+     "how": "Keep the handle out from under the grill if you can, and use oven gloves: it gets very hot.",
+     "look_for": "Puffed, golden on top and no longer wobbly when you shake the pan."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rest for 2 minutes. Slide onto a board. Cut into wedges.",
+     "duration_min": 2,
+     "look_for": "It slides out in one piece. Stuck: loosen the edge with a spatula.",
+     "note": "Contains egg and milk. Some feta uses animal rennet: check the label for vegetarians."
     }
    ]
   },
@@ -1170,6 +2033,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 27,
+   "equipment": [
+    "a large pan",
+    "a sharp knife and chopping board",
+    "a colander and a sieve",
+    "a fine grater",
+    "a measuring jug",
+    "a wooden spoon"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -1180,17 +2054,20 @@
     {
      "ref": "leek",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced (1 cm) and washed"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "cannellini-beans-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "stock-vegetable",
@@ -1200,7 +2077,8 @@
     {
      "ref": "asparagus",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "woody ends snapped off, cut into 3 cm lengths"
     },
     {
      "ref": "peas-frozen",
@@ -1210,36 +2088,81 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan on a medium heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:leek}} into 1 cm rounds. Wash in the colander. Drain well. About 5 minutes.",
+     "about_min": 5,
+     "technique": "wash-leeks"
     },
     {
-     "instruction": "Slice {{ing:leek}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Slice {{ing:garlic-clove}}. Fry 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:cannellini-beans-tinned}} in the sieve. Rinse. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Drain {{ing:cannellini-beans-tinned}}. Add with {{ing:stock-vegetable}}. Simmer 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Snap the woody ends off {{ing:asparagus}}. Cut into 3 cm lengths. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Cut {{ing:asparagus}} into short lengths. Add with {{ing:peas-frozen}}. Cook 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Zest {{ing:lemon}}. Chop {{ing:fresh-parsley}}. Make up {{ing:stock-vegetable}} in the jug. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Stir in the zest of {{ing:lemon}} and chopped {{ing:fresh-parsley}}."
+     "step_group": "The stew",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the large pan for 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "On a medium heat, fry the leeks for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two.",
+     "look_for": "Soft, silky and bright. Browning: turn the heat down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "On a medium heat, fry the garlic for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smelling sweet and still pale. Browning turns it bitter."
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Add the beans and stock. On a medium-low heat, simmer for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Small, steady bubbles and the liquid tasting of leek. A hard boil breaks the beans: turn it down.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The stew",
+     "instruction": "Add the asparagus and {{ing:peas-frozen}}. On a medium heat, cook for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Asparagus bright green and tender to a knife, peas hot through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir in the lemon zest and parsley. Taste and add salt if needed. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste",
+     "note": "For a vegan stew, check the stock cube label."
     }
    ]
   },
@@ -1255,12 +2178,26 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 16,
+   "equipment": [
+    "kitchen paper and a heavy pan for pressing",
+    "a sharp knife and chopping board",
+    "a fine grater and a teaspoon",
+    "a mixing bowl",
+    "a heatproof bowl and a kettle",
+    "a colander",
+    "a wok or large frying pan",
+    "a slotted spoon"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "tofu-firm",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pressed, cut into 2 cm cubes"
     },
     {
      "ref": "cornflour",
@@ -1280,17 +2217,20 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "spring-greens",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thick stalks removed, finely shredded"
     },
     {
      "ref": "soy-sauce",
@@ -1305,33 +2245,106 @@
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Press {{ing:tofu-firm}} between kitchen paper. Cut into cubes."
+     "step_group": "Get ready",
+     "instruction": "Wrap {{ing:tofu-firm}} in kitchen paper. Press under a heavy pan for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The paper soaked through and the tofu firmer to the touch.",
+     "note": "Pressed tofu fries crisp instead of steaming."
     },
     {
-     "instruction": "Toss in {{ing:cornflour}}."
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Peel and grate {{ing:ginger-fresh}}. About 4 minutes.",
+     "about_min": 4,
+     "while_waiting": true
     },
     {
-     "instruction": "Fry in {{ing:vegetable-oil}} 8 minutes, turning, until crisp. Lift out.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Cut the thick stalks from {{ing:spring-greens}}. Shred the leaves finely. About 4 minutes.",
+     "about_min": 4,
+     "while_waiting": true,
+     "technique": "shred-cabbage"
     },
     {
-     "instruction": "Soak {{ing:rice-noodles-dry}} in boiling water for the time on the packet. Drain."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. Mix {{ing:soy-sauce}} and {{ing:sesame-oil}} in a cup. About 2 minutes.",
+     "about_min": 2,
+     "while_waiting": true
     },
     {
-     "instruction": "Fry {{ing:garlic-clove}} and {{ing:ginger-fresh}} 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Cut the tofu into 2 cm cubes. Toss in {{ing:cornflour}} in the mixing bowl. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Every cube dusted all over, with no wet patches."
     },
     {
-     "instruction": "Add shredded {{ing:spring-greens}}. Stir-fry 3 minutes.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:rice-noodles-dry}} in the heatproof bowl. Boil the kettle. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add the noodles, tofu, {{ing:soy-sauce}} and {{ing:sesame-oil}}. Toss. Top with sliced {{ing:spring-onion}}."
+     "step_group": "Get ready",
+     "instruction": "Line everything up by the hob. Once the wok is hot, it all moves fast. About 1 minute.",
+     "about_min": 1,
+     "note": "This is a stir-fry: everything after this takes about 15 minutes, with no time to chop.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "The tofu",
+     "instruction": "On a medium-high heat, warm {{ing:vegetable-oil}} in the wok for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers. A cube dropped in sizzles straight away."
+    },
+    {
+     "step_group": "The tofu",
+     "instruction": "On a medium-high heat, fry the tofu for 8 minutes, turning, until crisp. Lift onto kitchen paper.",
+     "duration_min": 8,
+     "how": "Leave the cubes alone for a minute or two before turning so they release from the pan.",
+     "look_for": "Golden and crisp on most sides. Pale and soft: 2 minutes more."
+    },
+    {
+     "step_group": "The tofu",
+     "instruction": "Cover the noodles with boiling water. Soak for the time on the packet, about 5 minutes.",
+     "duration_min": 5,
+     "while_waiting": true,
+     "look_for": "Soft and bendy with no hard white middle.",
+     "technique": "cook-noodles"
+    },
+    {
+     "step_group": "The tofu",
+     "instruction": "Drain the noodles in the colander. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The greens",
+     "instruction": "On a medium heat, fry the garlic and ginger in the oil left in the wok for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Sizzling and fragrant, still pale. Browning: add the greens straight away."
+    },
+    {
+     "step_group": "The greens",
+     "instruction": "On a high heat, stir-fry the greens for 3 minutes, until bright and wilted.",
+     "duration_min": 3,
+     "how": "Keep everything moving with the spoon.",
+     "look_for": "Bright green, glossy and barely softened. Dull and dark means overdone.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "The greens",
+     "instruction": "Add the noodles, tofu and soy mix. Toss on a high heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Noodles evenly brown from the soy and piping hot."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top with the spring onions. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains soya and sesame. Soy sauce usually contains wheat: use tamari for gluten free."
     }
    ]
   },
@@ -1348,17 +2361,30 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 37,
+   "equipment": [
+    "a large roasting tin",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a small bowl",
+    "a citrus juicer",
+    "oven gloves"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "new-potatoes",
      "quantity": 20,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -1368,54 +2394,93 @@
     {
      "ref": "chickpeas-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "asparagus",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "woody ends snapped off"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Halve {{ing:new-potatoes}}. Cut {{ing:red-onion}} into wedges."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:new-potatoes}}. Cut {{ing:red-onion}} into 8 wedges. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut the onion through the root so the wedges hold together."
     },
     {
-     "instruction": "Toss in a tin with 2 tbsp of {{ing:olive-oil}}. Roast 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:olive-oil}}. Toss the potatoes and onion in the tin with 2 tbsp. Keep the rest. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}. Add with {{ing:asparagus}}. Roast 15 minutes more.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Drain and rinse {{ing:chickpeas-tinned}}. Snap the woody ends off {{ing:asparagus}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Chop {{ing:fresh-parsley}}, {{ing:fresh-mint}} and {{ing:garlic-clove}} together finely."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Potatoes starting to turn golden underneath, onion softening at the edges.",
+     "technique": "roast-vegetables"
     },
     {
-     "instruction": "Mix with the juice of {{ing:lemon}} and the rest of the oil. Spoon over."
+     "step_group": "Roast",
+     "instruction": "Add the chickpeas and asparagus. Toss. Roast at 200C for 15 minutes more.",
+     "duration_min": 15,
+     "look_for": "Potatoes golden and tender to a knife, chickpeas a little crisp, asparagus bright. Pale potatoes: 5 minutes more."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Finely chop {{ing:fresh-parsley}}, {{ing:fresh-mint}} leaves and {{ing:garlic-clove}} together. About 5 minutes.",
+     "about_min": 5,
+     "while_waiting": true,
+     "how": "Pile them up and keep chopping and gathering until it is fine, like a rough paste."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Mix in the small bowl with the juice of {{ing:lemon}} and the rest of the oil. About 2 minutes.",
+     "about_min": 2,
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the dressing over the hot traybake. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ]
   },
@@ -1432,12 +2497,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 26,
+   "equipment": [
+    "a large pan",
+    "a colander",
+    "a sharp knife and chopping board"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "new-potatoes",
      "quantity": 24,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed"
     },
     {
      "ref": "olive-oil",
@@ -1447,7 +2521,8 @@
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves chopped"
     },
     {
      "ref": "salt",
@@ -1457,17 +2532,46 @@
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:new-potatoes}} in a pan. Cover with cold water and add {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:new-potatoes}}. Halve any bigger than a golf ball. About 3 minutes.",
+     "about_min": 3,
+     "note": "Pieces the same size cook in the same time."
     },
     {
-     "instruction": "Bring to the boil. Simmer 15 minutes, until a knife slides in.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Chop the leaves of {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Drain. Return to the pan."
+     "step_group": "Boil",
+     "instruction": "Put the potatoes in the pan. Cover with cold water. Add {{ing:salt}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:olive-oil}} and chopped {{ing:fresh-mint}}. Shake to coat."
+     "step_group": "Boil",
+     "instruction": "On a high heat, bring to the boil, about 8 minutes.",
+     "about_min": 8,
+     "look_for": "Big bubbles rolling all over the surface.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Boil",
+     "instruction": "On a medium heat, simmer for 15 minutes, until a knife slides in.",
+     "duration_min": 15,
+     "look_for": "A knife slides into the biggest one with no push. Skins splitting wide means overdone.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Drain. Return to the pan. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Add {{ing:olive-oil}} and the mint. Shake to coat. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the lid on and give the pan a gentle shake."
     }
    ]
   },
@@ -1482,6 +2586,15 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 9,
+   "equipment": [
+    "a medium pan",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a wooden spoon"
+   ],
    "side": true,
    "ingredients": [
     {
@@ -1492,7 +2605,8 @@
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "peas-frozen",
@@ -1502,7 +2616,8 @@
     {
      "ref": "cos-lettuce",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely shredded"
     },
     {
      "ref": "stock-vegetable",
@@ -1512,18 +2627,52 @@
    ],
    "steps": [
     {
-     "instruction": "Put a pan on a medium heat. Melt {{ing:butter-unsalted}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Slice {{ing:spring-onion}}. Fry 2 minutes.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Finely shred {{ing:cos-lettuce}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "shred-cabbage"
     },
     {
-     "instruction": "Add {{ing:peas-frozen}} and {{ing:stock-vegetable}}. Simmer 4 minutes.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:stock-vegetable}} into the jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Shred {{ing:cos-lettuce}}. Stir in until wilted."
+     "step_group": "Cook",
+     "instruction": "On a medium heat, melt {{ing:butter-unsalted}} in the pan, about 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium heat, fry the spring onions for 2 minutes, until soft.",
+     "duration_min": 2,
+     "look_for": "Soft and bright green. Browning: turn the heat down."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add {{ing:peas-frozen}} and the stock. On a medium heat, simmer for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Peas bright green and tender, most of the stock bubbled away.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a medium heat, stir in the lettuce for 1 minute, until wilted.",
+     "duration_min": 1,
+     "look_for": "Soft and silky but still pale green. Grey and slimy means too long.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste",
+     "note": "Contains milk (butter)."
     }
    ]
   },
