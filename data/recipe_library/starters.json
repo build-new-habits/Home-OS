@@ -15,17 +15,31 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 16,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sieve",
+    "kitchen paper",
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "a mixing bowl",
+    "a serving plate"
+   ],
    "method_note": "Make the sauce up to a day ahead. Assemble just before serving so the lettuce stays crisp.",
+   "course": "starter",
    "ingredients": [
     {
      "ref": "prawns-cooked",
      "quantity": 250,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained and patted dry"
     },
     {
      "ref": "lettuce-iceberg",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "separated into 8 cup-shaped leaves"
     },
     {
      "ref": "mayonnaise",
@@ -40,7 +54,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "half juiced, half cut into wedges"
     },
     {
      "ref": "paprika",
@@ -50,30 +65,65 @@
     {
      "ref": "cucumber",
      "quantity": 0.25,
-     "unit": "item"
+     "unit": "item",
+     "prep": "seeded, finely diced"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:mayonnaise}} and {{ing:tomato-ketchup}} with a squeeze of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:prawns-cooked}} in the sieve. Pat dry on kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "No water pooling. Wet prawns make a thin, watery sauce.",
+     "note": "Frozen prawns: thaw overnight in the fridge, never at room temperature."
     },
     {
-     "instruction": "Stir in {{ing:prawns-cooked}} until coated."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. Juice one half; cut the other into wedges. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Separate {{ing:lettuce-iceberg}} into 8 cup-shaped leaves."
+     "step_group": "Get ready",
+     "instruction": "Cut out the core of {{ing:lettuce-iceberg}}. Peel off 8 cup-shaped leaves. About 3 minutes.",
+     "about_min": 3,
+     "how": "Run cold water into the hole left by the core; it helps the leaves come away whole. Shake them dry.",
+     "look_for": "Whole cups that hold a spoonful. A torn one: double it up with another."
     },
     {
-     "instruction": "Dice {{ing:cucumber}} finely. Put a little in each leaf."
+     "step_group": "Get ready",
+     "instruction": "Seed {{ing:cucumber}} and dice finely. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Dice about 5 mm, with no watery seeds."
     },
     {
-     "instruction": "Spoon the prawns on top. Dust with {{ing:paprika}}."
+     "step_group": "The sauce",
+     "instruction": "Mix {{ing:mayonnaise}}, {{ing:tomato-ketchup}} and 1 tsp lemon juice in the bowl. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Smooth and pale salmon pink. Taste: add more lemon if you like it sharp."
     },
     {
-     "instruction": "Serve with the rest of the lemon in wedges."
+     "step_group": "The sauce",
+     "instruction": "Stir in the prawns until coated. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Put a little cucumber in each lettuce cup. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Spoon the prawns on top. Dust with {{ing:paprika}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pinch the paprika high above the plate so it falls evenly."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve straight away with the lemon wedges. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains crustaceans (prawns) and egg (mayonnaise); some mayonnaise has mustard. Keep in the fridge until serving."
     }
    ],
-   "course": "starter",
    "swaps": [
     {
      "instead": "prawns",
@@ -217,12 +267,24 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 4,
+   "cook_minutes": 8,
+   "equipment": [
+    "a food processor, or a stick blender and its beaker",
+    "a spatula",
+    "a shallow serving bowl",
+    "a toaster",
+    "a sharp knife and chopping board"
+   ],
    "method_note": "Blend it longer than you think. It goes from grainy to silky.",
+   "course": "starter",
    "ingredients": [
     {
      "ref": "feta",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained and crumbled"
     },
     {
      "ref": "greek-yoghurt",
@@ -252,20 +314,47 @@
    ],
    "steps": [
     {
-     "instruction": "Blend {{ing:feta}} and {{ing:greek-yoghurt}} for 2 minutes, until smooth.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:feta}}. Crumble it into the food processor. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Spread in a shallow bowl with the back of a spoon."
+     "step_group": "Get ready",
+     "instruction": "Add {{ing:greek-yoghurt}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Drizzle over {{ing:olive-oil}} and {{ing:honey}}. Sprinkle with {{ing:dried-oregano}}."
+     "step_group": "Whip",
+     "instruction": "Blend for 2 minutes, scraping down once, until smooth.",
+     "duration_min": 2,
+     "how": "Stop after a minute, scrape the sides with the spatula, then carry on.",
+     "look_for": "Silky and smooth, like thick cream cheese. Still grainy: blend another minute."
     },
     {
-     "instruction": "Warm {{ing:pitta-bread}} in a toaster. Cut into strips for dipping."
+     "step_group": "Whip",
+     "instruction": "Spread in the shallow bowl with the back of a spoon. About 1 minute.",
+     "about_min": 1,
+     "how": "Make swirls and dips for the oil and honey to sit in."
+    },
+    {
+     "step_group": "Whip",
+     "instruction": "Drizzle over {{ing:olive-oil}} and {{ing:honey}}. Sprinkle with {{ing:dried-oregano}}. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains milk. Feta is often made with animal rennet; check the label if vegetarian. Honey is not suitable for babies under 1."
+    },
+    {
+     "step_group": "The pitta",
+     "instruction": "Toast {{ing:pitta-bread}} on a medium setting for 2 minutes, until puffed and warm.",
+     "duration_min": 2,
+     "look_for": "Soft, puffed and pale gold. Hard and brown is too far.",
+     "note": "Contains wheat (gluten). Steam escapes when you cut it; take care."
+    },
+    {
+     "step_group": "The pitta",
+     "instruction": "Cut each pitta into strips for dipping. About 2 minutes.",
+     "about_min": 2
     }
    ],
-   "course": "starter",
    "swaps": [
     {
      "instead": "honey",
@@ -407,17 +496,32 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 0,
+   "equipment": [
+    "a fine grater or zester",
+    "a small bowl",
+    "a fork",
+    "a butter knife",
+    "a bread knife and chopping board",
+    "a sharp knife",
+    "a serving plate"
+   ],
    "method_note": "Can be made an hour ahead and kept covered in the fridge.",
+   "course": "starter",
    "ingredients": [
     {
      "ref": "smoked-salmon",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 16 strips"
     },
     {
      "ref": "cream-cheese",
      "quantity": 100,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "softened"
     },
     {
      "ref": "wholemeal-bread-slice",
@@ -427,12 +531,14 @@
     {
      "ref": "cucumber",
      "quantity": 0.25,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "lemon",
      "quantity": 0.5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested"
     },
     {
      "ref": "black-pepper-ground",
@@ -442,22 +548,53 @@
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:cream-cheese}} with the zest of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:lemon}} into the small bowl. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Only the yellow skin. White pith tastes bitter."
     },
     {
-     "instruction": "Spread over {{ing:wholemeal-bread-slice}}. Cut off the crusts."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:cucumber}}. You need 16 slices. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Slices about 2 mm thick, all the same."
     },
     {
-     "instruction": "Cut each slice into four squares."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:smoked-salmon}} into 16 strips. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Slice {{ing:cucumber}} thinly. Lay a slice on each square."
+     "step_group": "Assemble",
+     "instruction": "Beat {{ing:cream-cheese}} into the zest with the fork. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Soft and spreadable with flecks of yellow all through."
     },
     {
-     "instruction": "Top with folds of {{ing:smoked-salmon}}. Finish with {{ing:black-pepper-ground}}."
+     "step_group": "Assemble",
+     "instruction": "Spread over {{ing:wholemeal-bread-slice}} right to the edges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spreading to the edge seals the bread so the cucumber does not make it soggy."
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Cut off the crusts. Cut each slice into four squares. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the bread knife with a gentle sawing motion so the topping does not squash out."
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Lay a cucumber slice on each square. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Assemble",
+     "instruction": "Top each with a folded strip of salmon. Finish with {{ing:black-pepper-ground}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Fold or twist each strip so it sits up off the bread.",
+     "note": "Contains fish, milk and wheat (gluten). NHS advice is to avoid cold-smoked fish in pregnancy unless it is cooked."
     }
    ],
-   "course": "starter",
    "swaps": [
     {
      "instead": "bread",
