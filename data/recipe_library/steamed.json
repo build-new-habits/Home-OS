@@ -837,17 +837,31 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 15,
+   "equipment": [
+    "a steamer pan with a lid, or a large pan with a colander that sits on top and a lid",
+    "a heatproof plate with a rim that fits inside with a gap round the edge",
+    "a sharp knife and chopping board",
+    "a teaspoon and a fine grater",
+    "kitchen paper",
+    "oven gloves",
+    "a small jug"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "tofu-silken",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained, cut into 8 squares on the plate"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and cut into thin matchsticks"
     },
     {
      "ref": "soy-sauce",
@@ -857,7 +871,8 @@
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced on the diagonal"
     },
     {
      "ref": "chilli-flakes",
@@ -867,20 +882,67 @@
    ],
    "steps": [
     {
-     "instruction": "Set a steamer, or a colander covered with a lid, over a pan of simmering water."
+     "step_group": "Get ready",
+     "instruction": "Pour about 5 cm of water into the steamer pan. Check it sits below the steamer basket. About 1 minute.",
+     "about_min": 1,
+     "how": "The water must not touch the basket, or the food boils instead of steams."
     },
     {
-     "instruction": "Lay {{ing:tofu-silken}} on a heatproof plate that fits inside."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tofu-silken}}. Slide it out onto the heatproof plate. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut the packet open on three sides and peel it back, then tip the block gently onto the plate. Dab the water off with kitchen paper.",
+     "look_for": "One whole block, unbroken. Silken tofu is very soft; a crack or two does not matter."
     },
     {
-     "instruction": "Scatter over {{ing:ginger-fresh}}, {{ing:soy-sauce}} and {{ing:spring-onion}}, sliced as needed."
+     "step_group": "Get ready",
+     "instruction": "Cut the tofu into 8 squares where it sits on the plate. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut down straight with a sharp knife, once lengthways and three times across. Do not try to move the pieces."
     },
     {
-     "instruction": "Steam 8 minutes, until cooked through.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}}. Cut it into thin matchsticks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Scrape the skin off with the edge of a teaspoon. Slice thinly, stack the slices and cut them into thin strips.",
+     "look_for": "Strips as thin as a matchstick, so they soften in the steam."
     },
     {
-     "instruction": "Finish with {{ing:chilli-flakes}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}} on the diagonal. Keep the green tops apart. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Scatter the ginger and white spring onion over the tofu. Pour {{ing:soy-sauce}} into the jug. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "On a high heat, bring the water to the boil, about 5 minutes.",
+     "about_min": 5,
+     "look_for": "Steam pouring steadily out from under the lid.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Set the plate in the steamer. Cover. On a medium heat, steam for 8 minutes.",
+     "duration_min": 8,
+     "how": "Keep the water at a steady bubble. Lift the lid away from you: the steam burns.",
+     "look_for": "Tofu hot right through, wobbly and slightly puffed, with clear liquid pooled on the plate. Still cold in the middle: 2 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift the plate out with oven gloves. Tip off the watery liquid. About 1 minute.",
+     "about_min": 1,
+     "how": "Hold the tofu back with a fish slice or spoon as you tip, and tip away from you."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour the soy sauce over the tofu. Scatter the green spring onion and {{ing:chilli-flakes}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour slowly over each square so the soy runs into the cuts.",
+     "note": "Contains soya, and wheat in most soy sauce. Use tamari if you need it gluten free."
     }
    ]
   },
@@ -897,22 +959,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 15,
+   "equipment": [
+    "a steamer pan with a lid, or a large pan with a colander that sits on top and a lid",
+    "a sharp knife and chopping board",
+    "a small saucepan",
+    "a large serving bowl",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "broccoli-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets"
     },
     {
      "ref": "green-beans",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "stalk ends trimmed"
     },
     {
      "ref": "spring-greens",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "tough stalks cut out, leaves shredded (2 cm)"
     },
     {
      "ref": "olive-oil",
@@ -922,22 +997,76 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Set a steamer, or a colander covered with a lid, over a pan of simmering water."
+     "step_group": "Get ready",
+     "instruction": "Pour about 5 cm of water into the steamer pan. Check it sits below the steamer basket. About 1 minute.",
+     "about_min": 1,
+     "how": "The water must not touch the basket, or the food boils instead of steams."
     },
     {
-     "instruction": "Add {{ing:broccoli-head}}, {{ing:green-beans}} and {{ing:spring-greens}}, cut as needed."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into small florets. Peel and slice the stalk. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Florets about the size of a large grape, so they cook evenly.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Steam 6 minutes, until bright and tender. Potatoes need 15.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Trim the stalk ends off {{ing:green-beans}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "trim-beans"
     },
     {
-     "instruction": "Toss with {{ing:olive-oil}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Cut the tough stalks out of {{ing:spring-greens}}. Shred the leaves into 2 cm strips. About 3 minutes.",
+     "about_min": 3,
+     "how": "Fold each leaf in half along the stalk and cut the stalk away. Roll a few leaves up together and slice across.",
+     "technique": "shred-cabbage"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Slice thinly. Put in the small pan with {{ing:olive-oil}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "On a high heat, bring the water to the boil, about 5 minutes.",
+     "about_min": 5,
+     "look_for": "Steam pouring steadily out from under the lid.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Put the broccoli and beans in the steamer. Cover. On a medium heat, steam for 3 minutes.",
+     "duration_min": 3,
+     "how": "Spread them out in an even layer. Lift the lid away from you: the steam burns.",
+     "look_for": "Brighter green, but still firm when poked with a knife."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "On a low heat, warm the garlic in the oil for 3 minutes, until pale gold.",
+     "duration_min": 3,
+     "how": "Start it as the broccoli goes in. Swirl the pan now and then.",
+     "look_for": "Garlic pale gold and smelling sweet. Brown garlic tastes bitter: pull it off the heat at the first sign of colour.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Add the spring greens on top. Cover. On a medium heat, steam for 3 minutes more.",
+     "duration_min": 3,
+     "look_for": "Everything bright green and tender with a little bite. A knife slides into the broccoli stalk. Dull, olive green means too long.",
+     "technique": "steam-veg"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tip the greens into the serving bowl. Pour over the garlic oil. Toss. About 1 minute.",
+     "about_min": 1,
+     "how": "Toss with tongs so every piece is glossy. Add a pinch of salt."
     }
    ]
   },
@@ -952,12 +1081,22 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 15,
+   "equipment": [
+    "a steamer pan with a lid, or a large pan with a colander that sits on top and a lid",
+    "a sharp knife and chopping board",
+    "a peeler",
+    "a serving bowl"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "carrot-medium",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into batons (1 cm thick)"
     },
     {
      "ref": "honey",
@@ -967,27 +1106,57 @@
     {
      "ref": "butter-unsalted",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "fresh-thyme",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves stripped"
     }
    ],
    "steps": [
     {
-     "instruction": "Set a steamer, or a colander covered with a lid, over a pan of simmering water."
+     "step_group": "Get ready",
+     "instruction": "Pour about 5 cm of water into the steamer pan. Check it sits below the steamer basket. About 1 minute.",
+     "about_min": 1,
+     "how": "The water must not touch the basket, or the food boils instead of steams."
     },
     {
-     "instruction": "Add {{ing:carrot-medium}}, cut as needed."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Cut into batons about 1 cm thick and 6 cm long. About 6 minutes.",
+     "about_min": 6,
+     "look_for": "Batons all about the same size, so they are tender together.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Steam 6 minutes, until bright and tender. Potatoes need 15.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Strip the leaves from {{ing:fresh-thyme}}. Put in the serving bowl with {{ing:butter-unsalted}} and {{ing:honey}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pinch the top of each sprig and run your fingers down against the way the leaves grow."
     },
     {
-     "instruction": "Toss with {{ing:honey}}, {{ing:butter-unsalted}} and {{ing:fresh-thyme}}."
+     "step_group": "Steam",
+     "instruction": "On a high heat, bring the water to the boil, about 5 minutes.",
+     "about_min": 5,
+     "look_for": "Steam pouring steadily out from under the lid.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Put the carrots in the steamer. Cover. On a medium heat, steam for 8 minutes.",
+     "duration_min": 8,
+     "how": "Spread them in an even layer. Lift the lid away from you: the steam burns.",
+     "look_for": "A knife slides in with only a little resistance and the colour is still bright. Soft and pale means too long.",
+     "technique": "steam-veg"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tip the hot carrots into the bowl. Toss with the butter, honey and thyme. About 1 minute.",
+     "about_min": 1,
+     "how": "The heat of the carrots melts the butter. Toss until every baton is glossy. Add a pinch of salt.",
+     "note": "Honey is not for babies under 1. Contains milk."
     }
    ]
   },
@@ -1002,37 +1171,77 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 25,
+   "equipment": [
+    "a steamer pan with a lid, or a large pan with a colander that sits on top and a lid",
+    "a sharp knife and chopping board",
+    "a small bowl and a fork",
+    "a serving bowl"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "new-potatoes",
      "quantity": 24,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed, larger ones halved"
     },
     {
      "ref": "butter-unsalted",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Set a steamer, or a colander covered with a lid, over a pan of simmering water."
+     "step_group": "Get ready",
+     "instruction": "Pour about 5 cm of water into the steamer pan. Check it sits below the steamer basket. About 1 minute.",
+     "about_min": 1,
+     "how": "The water must not touch the basket, or the food boils instead of steams."
     },
     {
-     "instruction": "Add {{ing:new-potatoes}}, cut as needed."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:new-potatoes}} under the cold tap. Halve any bigger than a walnut. About 4 minutes.",
+     "about_min": 4,
+     "how": "Leave the skins on. Rub off any soil with your thumb or a brush.",
+     "look_for": "Pieces all about the same size, so they cook together."
     },
     {
-     "instruction": "Steam 6 minutes, until bright and tender. Potatoes need 15.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Finely chop the leaves of {{ing:fresh-mint}}. Mash into {{ing:butter-unsalted}} in the small bowl. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pick the leaves off the stalks. Mash with the fork until the mint is spread all through the butter."
     },
     {
-     "instruction": "Toss with {{ing:butter-unsalted}} and {{ing:fresh-mint}}."
+     "step_group": "Steam",
+     "instruction": "On a high heat, bring the water to the boil, about 5 minutes.",
+     "about_min": 5,
+     "look_for": "Steam pouring steadily out from under the lid.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Put the potatoes in the steamer. Cover. On a medium heat, steam for 15 minutes.",
+     "duration_min": 15,
+     "how": "Check the water level after 10 minutes and top up from the kettle if it is low. Lift the lid away from you: the steam burns.",
+     "look_for": "A knife slides into the biggest potato with no push. Still firm in the middle: 3 to 5 minutes more.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tip the potatoes into the serving bowl. Add the mint butter. Toss. About 1 minute.",
+     "about_min": 1,
+     "how": "Toss gently so the skins stay on. Add a pinch of salt.",
+     "note": "Contains milk."
     }
    ]
   },
@@ -1048,12 +1257,24 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 12,
+   "equipment": [
+    "a steamer pan with a lid, or a large pan with a colander that sits on top and a lid",
+    "a sharp knife and chopping board",
+    "a small frying pan",
+    "a small cup",
+    "a serving plate",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "pak-choi",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved lengthways and washed"
     },
     {
      "ref": "soy-sauce",
@@ -1073,17 +1294,50 @@
    ],
    "steps": [
     {
-     "instruction": "Set a steamer, or a colander covered with a lid, over a pan of simmering water."
+     "step_group": "Get ready",
+     "instruction": "Pour about 5 cm of water into the steamer pan. Check it sits below the steamer basket. About 1 minute.",
+     "about_min": 1,
+     "how": "The water must not touch the basket, or the food boils instead of steams."
     },
     {
-     "instruction": "Add {{ing:pak-choi}}, cut as needed."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:pak-choi}} lengthways. Rinse out any grit. Shake dry. About 3 minutes.",
+     "about_min": 3,
+     "how": "Keep the base on so each half holds together. Run water between the leaves at the base, where soil hides."
     },
     {
-     "instruction": "Steam 6 minutes, until bright and tender. Potatoes need 15.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:soy-sauce}} and {{ing:sesame-oil}} in the small cup. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Toss with {{ing:soy-sauce}}, {{ing:sesame-oil}} and {{ing:sesame-seeds}}."
+     "step_group": "Get ready",
+     "instruction": "On a medium heat, toast {{ing:sesame-seeds}} in the dry frying pan for 2 minutes.",
+     "duration_min": 2,
+     "how": "Shake the pan every 20 seconds. Tip them onto a plate as soon as they colour.",
+     "look_for": "Pale gold and smelling nutty. Dark brown seeds taste bitter.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "On a high heat, bring the water to the boil, about 5 minutes.",
+     "about_min": 5,
+     "look_for": "Steam pouring steadily out from under the lid.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Lay the pak choi cut side up in the steamer. Cover. On a medium heat, steam for 5 minutes.",
+     "duration_min": 5,
+     "how": "Lay them in one layer if you can. Lift the lid away from you: the steam burns.",
+     "look_for": "Leaves wilted and bright green, the thick stalks tender when poked with a knife. Yellowing leaves mean too long.",
+     "technique": "steam-veg"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift the pak choi onto the plate with tongs. Spoon over the soy mix. Scatter the seeds. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains soya and sesame, and wheat in most soy sauce."
     }
    ]
   },
@@ -1098,12 +1352,24 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 12,
+   "equipment": [
+    "a steamer pan with a lid, or a large pan with a colander that sits on top and a lid",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a small saucepan",
+    "a serving plate",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "asparagus",
      "quantity": 20,
-     "unit": "item"
+     "unit": "item",
+     "prep": "woody ends snapped off"
     },
     {
      "ref": "butter-unsalted",
@@ -1113,22 +1379,62 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested; half juiced, half cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Set a steamer, or a colander covered with a lid, over a pan of simmering water."
+     "step_group": "Get ready",
+     "instruction": "Pour about 5 cm of water into the steamer pan. Check it sits below the steamer basket. About 1 minute.",
+     "about_min": 1,
+     "how": "The water must not touch the basket, or the food boils instead of steams."
     },
     {
-     "instruction": "Add {{ing:asparagus}}, cut as needed."
+     "step_group": "Get ready",
+     "instruction": "Snap the woody ends off {{ing:asparagus}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Bend each spear near the bottom; it snaps where the tough part ends. Throw the ends away.",
+     "look_for": "Clean green ends with no stringy white left."
     },
     {
-     "instruction": "Steam 6 minutes, until bright and tender. Potatoes need 15.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:lemon}}. Halve it. Juice one half; cut the other into wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Grate only the yellow skin, not the white pith."
     },
     {
-     "instruction": "Toss with {{ing:butter-unsalted}} and {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:butter-unsalted}}, the zest and the juice in the small pan. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "On a high heat, bring the water to the boil, about 5 minutes.",
+     "about_min": 5,
+     "look_for": "Steam pouring steadily out from under the lid.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Lay the asparagus in the steamer. Cover. On a medium heat, steam for 5 minutes.",
+     "duration_min": 5,
+     "how": "Thick spears need 6 minutes, very thin ones 3. Lift the lid away from you: the steam burns.",
+     "look_for": "Bright green and tender with a little bite: a spear held in the middle droops slightly. Olive green and floppy means too long.",
+     "technique": "steam-veg"
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "On a low heat, melt the lemon butter for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Melted and foaming gently. Turn it off before it browns.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift the asparagus onto the plate. Pour over the lemon butter. Serve with the wedges. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains milk."
     }
    ]
   },
@@ -1143,12 +1449,22 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 12,
+   "equipment": [
+    "a steamer pan with a lid, or a large pan with a colander that sits on top and a lid",
+    "a sharp knife and chopping board",
+    "a small saucepan",
+    "a serving bowl"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "cauliflower-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into florets"
     },
     {
      "ref": "butter-unsalted",
@@ -1163,22 +1479,63 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Set a steamer, or a colander covered with a lid, over a pan of simmering water."
+     "step_group": "Get ready",
+     "instruction": "Pour about 5 cm of water into the steamer pan. Check it sits below the steamer basket. About 1 minute.",
+     "about_min": 1,
+     "how": "The water must not touch the basket, or the food boils instead of steams."
     },
     {
-     "instruction": "Add {{ing:cauliflower-head}}, cut as needed."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cauliflower-head}} into florets. Slice the stalk. About 5 minutes.",
+     "about_min": 5,
+     "look_for": "Florets about the size of a golf ball, so they cook evenly.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Steam 6 minutes, until bright and tender. Potatoes need 15.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Toss with {{ing:butter-unsalted}}, {{ing:turmeric-ground}} and {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:butter-unsalted}} and {{ing:turmeric-ground}} in the small pan. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "On a high heat, bring the water to the boil, about 5 minutes.",
+     "about_min": 5,
+     "look_for": "Steam pouring steadily out from under the lid.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Put the cauliflower in the steamer. Cover. On a medium heat, steam for 6 minutes.",
+     "duration_min": 6,
+     "how": "Spread it in an even layer. Lift the lid away from you: the steam burns.",
+     "look_for": "A knife slides into a stalk with only a little resistance. Watery and crumbling means too long.",
+     "technique": "steam-veg"
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "On a low heat, melt the butter with the turmeric for 2 minutes, stirring.",
+     "duration_min": 2,
+     "look_for": "Golden yellow, foaming and smelling warm and earthy. Turn it off before the butter browns.",
+     "note": "Turmeric stains. Wipe spills straight away.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tip the cauliflower into the bowl. Pour over the turmeric butter. Scatter the coriander. About 1 minute.",
+     "about_min": 1,
+     "how": "Toss gently so every floret is coated yellow.",
+     "note": "Contains milk."
     }
    ]
   },
@@ -1192,6 +1549,21 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 105,
+   "wait_minutes": 60,
+   "equipment": [
+    "a 1 litre pudding basin",
+    "baking paper, foil and string",
+    "a large, deep saucepan with a lid",
+    "a saucer or trivet to sit the basin on",
+    "a mixing bowl and an electric hand whisk or wooden spoon",
+    "a large metal spoon",
+    "a kettle",
+    "oven gloves",
+    "a serving plate"
+   ],
    "method_note": "Keep the water simmering, never boiling dry.",
    "course": "pudding",
    "ingredients": [
@@ -1203,7 +1575,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 125,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "sugar-caster",
@@ -1213,7 +1586,8 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -1228,23 +1602,94 @@
    ],
    "steps": [
     {
-     "instruction": "Butter a 1 litre pudding basin."
+     "step_group": "Get ready",
+     "instruction": "Take the butter and eggs out of the fridge 1 hour before you start.",
+     "duration_min": 60,
+     "look_for": "Butter soft enough to press a finger into with no effort, but not oily or melting."
     },
     {
-     "instruction": "Put {{ing:golden-syrup}} in the bottom, chopped or zested as needed."
+     "step_group": "Get ready",
+     "instruction": "Rub the inside of the basin with a little of {{ing:butter-unsalted}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Use a piece of baking paper to spread it, rim included, so the pudding turns out cleanly."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}}, {{ing:sugar-caster}} and {{ing:egg-medium}} until pale. Fold in {{ing:flour-self-raising}} and {{ing:milk-whole}}."
+     "step_group": "Get ready",
+     "instruction": "Spoon {{ing:golden-syrup}} into the bottom of the basin. About 1 minute.",
+     "about_min": 1,
+     "how": "Dip the spoon in hot water first and the syrup slides off."
     },
     {
-     "instruction": "Spoon into the basin. Cover with baking paper and foil, pleated to let it rise."
+     "step_group": "Mix",
+     "instruction": "Beat the rest of the butter with {{ing:sugar-caster}} for 4 minutes, until pale.",
+     "duration_min": 4,
+     "how": "Use an electric whisk on medium, or a wooden spoon and some elbow grease. Scrape the bowl down once.",
+     "look_for": "Pale, almost white, light and fluffy, and much bigger. Greasy or grainy means the butter was too cold or too warm.",
+     "technique": "cream-butter-sugar"
     },
     {
-     "instruction": "Set a steamer, or a colander covered with a lid, over a pan of simmering water."
+     "step_group": "Mix",
+     "instruction": "Beat {{ing:egg-medium}} in a cup. Add to the butter a little at a time, beating well. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter at a time and beat each in before the next.",
+     "look_for": "Smooth and glossy. If it looks curdled, beat in a spoonful of the flour."
     },
     {
-     "instruction": "Steam 1 hour 30 minutes, topping up the water, until risen and springy.",
-     "duration_min": 60
+     "step_group": "Mix",
+     "instruction": "Fold in {{ing:flour-self-raising}} and {{ing:milk-whole}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Sift the flour in, add the milk, then cut through the middle with the metal spoon and turn the mixture over until smooth.",
+     "look_for": "No streaks of flour left, and the mix drops off the spoon in a soft blob.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Spoon the mixture into the basin. Smooth the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Spoon it gently over whatever is in the bottom so it stays put.",
+     "look_for": "About two-thirds full, leaving room to rise."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Cut baking paper and foil 10 cm wider than the basin. Pleat them together. About 3 minutes.",
+     "about_min": 3,
+     "how": "Lay the foil on the paper and fold a 3 cm pleat across the middle of both. The pleat gives the pudding room to rise.",
+     "note": "The paper side goes against the pudding."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Cover the basin, paper side down. Tie on tightly under the rim with string. About 3 minutes.",
+     "about_min": 3,
+     "how": "Wrap string twice under the rim and knot it. Loop a length over the top as a handle for lifting it out.",
+     "look_for": "Sealed all round so no water can get in."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Sit the basin on the saucer in the deep pan. Pour boiling water halfway up the basin. About 3 minutes.",
+     "about_min": 3,
+     "how": "Boil the kettle first. Pour down the side of the pan, not over the foil."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Cover. On a low heat, simmer for 1 hour 30 minutes, topping up with boiling water.",
+     "duration_min": 90,
+     "how": "Keep the lid on and the water at a gentle bubble. Check every 30 minutes and top up from a hot kettle.",
+     "look_for": "Steady gentle bubbling. When done, a skewer pushed through the foil into the middle comes out clean, and the top feels springy.",
+     "note": "The pan must never boil dry."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift the basin out with oven gloves and the string handle. Leave for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The pudding shrinks slightly from the side of the basin as it settles."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Remove the foil and paper. Run a knife round the edge. Turn out onto the plate. About 2 minutes.",
+     "about_min": 2,
+     "how": "Put the plate upside down on the basin and turn both over together. Lift the basin off slowly.",
+     "look_for": "Golden syrup running down the sides of the sponge. A pale, sunken middle means it needed longer.",
+     "note": "Contains milk, egg and wheat."
     }
    ]
   },
@@ -1258,6 +1703,21 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 105,
+   "wait_minutes": 60,
+   "equipment": [
+    "a 1 litre pudding basin",
+    "baking paper, foil and string",
+    "a large, deep saucepan with a lid",
+    "a saucer or trivet to sit the basin on",
+    "a mixing bowl and an electric hand whisk or wooden spoon",
+    "a large metal spoon",
+    "a kettle",
+    "oven gloves",
+    "a serving plate"
+   ],
    "method_note": "Keep the water simmering, never boiling dry.",
    "course": "pudding",
    "ingredients": [
@@ -1269,7 +1729,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 125,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "sugar-caster",
@@ -1279,7 +1740,8 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -1294,23 +1756,93 @@
    ],
    "steps": [
     {
-     "instruction": "Butter a 1 litre pudding basin."
+     "step_group": "Get ready",
+     "instruction": "Take the butter and eggs out of the fridge 1 hour before you start.",
+     "duration_min": 60,
+     "look_for": "Butter soft enough to press a finger into with no effort, but not oily or melting."
     },
     {
-     "instruction": "Put {{ing:jam-strawberry}} in the bottom, chopped or zested as needed."
+     "step_group": "Get ready",
+     "instruction": "Rub the inside of the basin with a little of {{ing:butter-unsalted}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Use a piece of baking paper to spread it, rim included, so the pudding turns out cleanly."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}}, {{ing:sugar-caster}} and {{ing:egg-medium}} until pale. Fold in {{ing:flour-self-raising}} and {{ing:milk-whole}}."
+     "step_group": "Get ready",
+     "instruction": "Spoon {{ing:jam-strawberry}} into the bottom of the basin. Spread it level. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Spoon into the basin. Cover with baking paper and foil, pleated to let it rise."
+     "step_group": "Mix",
+     "instruction": "Beat the rest of the butter with {{ing:sugar-caster}} for 4 minutes, until pale.",
+     "duration_min": 4,
+     "how": "Use an electric whisk on medium, or a wooden spoon and some elbow grease. Scrape the bowl down once.",
+     "look_for": "Pale, almost white, light and fluffy, and much bigger. Greasy or grainy means the butter was too cold or too warm.",
+     "technique": "cream-butter-sugar"
     },
     {
-     "instruction": "Set a steamer, or a colander covered with a lid, over a pan of simmering water."
+     "step_group": "Mix",
+     "instruction": "Beat {{ing:egg-medium}} in a cup. Add to the butter a little at a time, beating well. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter at a time and beat each in before the next.",
+     "look_for": "Smooth and glossy. If it looks curdled, beat in a spoonful of the flour."
     },
     {
-     "instruction": "Steam 1 hour 30 minutes, topping up the water, until risen and springy.",
-     "duration_min": 60
+     "step_group": "Mix",
+     "instruction": "Fold in {{ing:flour-self-raising}} and {{ing:milk-whole}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Sift the flour in, add the milk, then cut through the middle with the metal spoon and turn the mixture over until smooth.",
+     "look_for": "No streaks of flour left, and the mix drops off the spoon in a soft blob.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Spoon the mixture into the basin. Smooth the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Spoon it gently over whatever is in the bottom so it stays put.",
+     "look_for": "About two-thirds full, leaving room to rise."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Cut baking paper and foil 10 cm wider than the basin. Pleat them together. About 3 minutes.",
+     "about_min": 3,
+     "how": "Lay the foil on the paper and fold a 3 cm pleat across the middle of both. The pleat gives the pudding room to rise.",
+     "note": "The paper side goes against the pudding."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Cover the basin, paper side down. Tie on tightly under the rim with string. About 3 minutes.",
+     "about_min": 3,
+     "how": "Wrap string twice under the rim and knot it. Loop a length over the top as a handle for lifting it out.",
+     "look_for": "Sealed all round so no water can get in."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Sit the basin on the saucer in the deep pan. Pour boiling water halfway up the basin. About 3 minutes.",
+     "about_min": 3,
+     "how": "Boil the kettle first. Pour down the side of the pan, not over the foil."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Cover. On a low heat, simmer for 1 hour 30 minutes, topping up with boiling water.",
+     "duration_min": 90,
+     "how": "Keep the lid on and the water at a gentle bubble. Check every 30 minutes and top up from a hot kettle.",
+     "look_for": "Steady gentle bubbling. When done, a skewer pushed through the foil into the middle comes out clean, and the top feels springy.",
+     "note": "The pan must never boil dry."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift the basin out with oven gloves and the string handle. Leave for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The pudding shrinks slightly from the side of the basin as it settles."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Remove the foil and paper. Run a knife round the edge. Turn out onto the plate. About 2 minutes.",
+     "about_min": 2,
+     "how": "Put the plate upside down on the basin and turn both over together. Lift the basin off slowly.",
+     "look_for": "A red jam cap running down the sides of a golden sponge. A pale, sunken middle means it needed longer.",
+     "note": "Contains milk, egg and wheat."
     }
    ]
   },
@@ -1324,18 +1856,35 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 105,
+   "wait_minutes": 60,
+   "equipment": [
+    "a 1 litre pudding basin",
+    "baking paper, foil and string",
+    "a large, deep saucepan with a lid",
+    "a saucer or trivet to sit the basin on",
+    "a mixing bowl and an electric hand whisk or wooden spoon",
+    "a large metal spoon",
+    "a kettle",
+    "oven gloves",
+    "a serving plate"
+   ],
    "method_note": "Keep the water simmering, never boiling dry.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "dark-chocolate",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "butter-unsalted",
      "quantity": 125,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "sugar-caster",
@@ -1345,7 +1894,8 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -1360,23 +1910,95 @@
    ],
    "steps": [
     {
-     "instruction": "Butter a 1 litre pudding basin."
+     "step_group": "Get ready",
+     "instruction": "Take the butter and eggs out of the fridge 1 hour before you start.",
+     "duration_min": 60,
+     "look_for": "Butter soft enough to press a finger into with no effort, but not oily or melting."
     },
     {
-     "instruction": "Put {{ing:dark-chocolate}} in the bottom, chopped or zested as needed."
+     "step_group": "Get ready",
+     "instruction": "Rub the inside of the basin with a little of {{ing:butter-unsalted}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Use a piece of baking paper to spread it, rim included, so the pudding turns out cleanly."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}}, {{ing:sugar-caster}} and {{ing:egg-medium}} until pale. Fold in {{ing:flour-self-raising}} and {{ing:cocoa-powder}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:dark-chocolate}}. Scatter it in the bottom of the basin. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pieces about the size of a hazelnut. They melt into a sauce in the steam.",
+     "note": "This chocolate becomes the sauce when the pudding is turned out."
     },
     {
-     "instruction": "Spoon into the basin. Cover with baking paper and foil, pleated to let it rise."
+     "step_group": "Mix",
+     "instruction": "Beat the rest of the butter with {{ing:sugar-caster}} for 4 minutes, until pale.",
+     "duration_min": 4,
+     "how": "Use an electric whisk on medium, or a wooden spoon and some elbow grease. Scrape the bowl down once.",
+     "look_for": "Pale, almost white, light and fluffy, and much bigger. Greasy or grainy means the butter was too cold or too warm.",
+     "technique": "cream-butter-sugar"
     },
     {
-     "instruction": "Set a steamer, or a colander covered with a lid, over a pan of simmering water."
+     "step_group": "Mix",
+     "instruction": "Beat {{ing:egg-medium}} in a cup. Add to the butter a little at a time, beating well. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter at a time and beat each in before the next.",
+     "look_for": "Smooth and glossy. If it looks curdled, beat in a spoonful of the flour."
     },
     {
-     "instruction": "Steam 1 hour 30 minutes, topping up the water, until risen and springy.",
-     "duration_min": 60
+     "step_group": "Mix",
+     "instruction": "Fold in {{ing:flour-self-raising}} and {{ing:cocoa-powder}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Sift the flour and cocoa in together, then fold. The mix is thick; if it will not drop off the spoon, fold in 2 tbsp cold water.",
+     "look_for": "No streaks of flour left, and the mix drops off the spoon in a soft blob.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Spoon the mixture into the basin. Smooth the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Spoon it gently over whatever is in the bottom so it stays put.",
+     "look_for": "About two-thirds full, leaving room to rise."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Cut baking paper and foil 10 cm wider than the basin. Pleat them together. About 3 minutes.",
+     "about_min": 3,
+     "how": "Lay the foil on the paper and fold a 3 cm pleat across the middle of both. The pleat gives the pudding room to rise.",
+     "note": "The paper side goes against the pudding."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Cover the basin, paper side down. Tie on tightly under the rim with string. About 3 minutes.",
+     "about_min": 3,
+     "how": "Wrap string twice under the rim and knot it. Loop a length over the top as a handle for lifting it out.",
+     "look_for": "Sealed all round so no water can get in."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Sit the basin on the saucer in the deep pan. Pour boiling water halfway up the basin. About 3 minutes.",
+     "about_min": 3,
+     "how": "Boil the kettle first. Pour down the side of the pan, not over the foil."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Cover. On a low heat, simmer for 1 hour 30 minutes, topping up with boiling water.",
+     "duration_min": 90,
+     "how": "Keep the lid on and the water at a gentle bubble. Check every 30 minutes and top up from a hot kettle.",
+     "look_for": "Steady gentle bubbling. When done, a skewer pushed through the foil into the middle comes out clean, and the top feels springy.",
+     "note": "The pan must never boil dry."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift the basin out with oven gloves and the string handle. Leave for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The pudding shrinks slightly from the side of the basin as it settles."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Remove the foil and paper. Run a knife round the edge. Turn out onto the plate. About 2 minutes.",
+     "about_min": 2,
+     "how": "Put the plate upside down on the basin and turn both over together. Lift the basin off slowly.",
+     "look_for": "A dark, shiny chocolate sauce running down the sponge from the top. A wet, sunken middle means it needed longer.",
+     "note": "Contains milk, egg and wheat. Dark chocolate may contain milk and soya: check the label."
     }
    ]
   },
@@ -1390,13 +2012,29 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 105,
+   "wait_minutes": 60,
+   "equipment": [
+    "a 1 litre pudding basin",
+    "baking paper, foil and string",
+    "a large, deep saucepan with a lid",
+    "a saucer or trivet to sit the basin on",
+    "a mixing bowl and an electric hand whisk or wooden spoon",
+    "a large metal spoon",
+    "a kettle",
+    "oven gloves",
+    "a serving plate"
+   ],
    "method_note": "Keep the water simmering, never boiling dry.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "stem-ginger",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "golden-syrup",
@@ -1406,7 +2044,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 125,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "sugar-soft-brown",
@@ -1416,7 +2055,8 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -1426,23 +2066,95 @@
    ],
    "steps": [
     {
-     "instruction": "Butter a 1 litre pudding basin."
+     "step_group": "Get ready",
+     "instruction": "Take the butter and eggs out of the fridge 1 hour before you start.",
+     "duration_min": 60,
+     "look_for": "Butter soft enough to press a finger into with no effort, but not oily or melting."
     },
     {
-     "instruction": "Put {{ing:stem-ginger}} in the bottom, chopped or zested as needed."
+     "step_group": "Get ready",
+     "instruction": "Rub the inside of the basin with a little of {{ing:butter-unsalted}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Use a piece of baking paper to spread it, rim included, so the pudding turns out cleanly."
     },
     {
-     "instruction": "Beat {{ing:golden-syrup}}, {{ing:butter-unsalted}} and {{ing:sugar-soft-brown}} until pale. Fold in {{ing:egg-medium}} and {{ing:flour-self-raising}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:stem-ginger}}. Mix with {{ing:golden-syrup}} in the bottom of the basin. About 3 minutes.",
+     "about_min": 3,
+     "how": "Slice each ball thinly, then chop across. Spread the sticky mix level over the bottom.",
+     "look_for": "Small pieces, about the size of a grain of rice, all coated in syrup."
     },
     {
-     "instruction": "Spoon into the basin. Cover with baking paper and foil, pleated to let it rise."
+     "step_group": "Mix",
+     "instruction": "Beat the rest of the butter with {{ing:sugar-soft-brown}} for 4 minutes, until pale.",
+     "duration_min": 4,
+     "how": "Use an electric whisk on medium, or a wooden spoon and some elbow grease. Scrape the bowl down once.",
+     "look_for": "Pale, almost white, light and fluffy, and much bigger. Greasy or grainy means the butter was too cold or too warm.",
+     "technique": "cream-butter-sugar"
     },
     {
-     "instruction": "Set a steamer, or a colander covered with a lid, over a pan of simmering water."
+     "step_group": "Mix",
+     "instruction": "Beat {{ing:egg-medium}} in a cup. Add to the butter a little at a time, beating well. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter at a time and beat each in before the next.",
+     "look_for": "Smooth and glossy. If it looks curdled, beat in a spoonful of the flour."
     },
     {
-     "instruction": "Steam 1 hour 30 minutes, topping up the water, until risen and springy.",
-     "duration_min": 60
+     "step_group": "Mix",
+     "instruction": "Fold in {{ing:flour-self-raising}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Sift the flour in, then cut through the middle with the metal spoon and turn the mixture over until smooth.",
+     "look_for": "No streaks of flour left, and the mix drops off the spoon in a soft blob.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Spoon the mixture into the basin. Smooth the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Spoon it gently over whatever is in the bottom so it stays put.",
+     "look_for": "About two-thirds full, leaving room to rise."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Cut baking paper and foil 10 cm wider than the basin. Pleat them together. About 3 minutes.",
+     "about_min": 3,
+     "how": "Lay the foil on the paper and fold a 3 cm pleat across the middle of both. The pleat gives the pudding room to rise.",
+     "note": "The paper side goes against the pudding."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Cover the basin, paper side down. Tie on tightly under the rim with string. About 3 minutes.",
+     "about_min": 3,
+     "how": "Wrap string twice under the rim and knot it. Loop a length over the top as a handle for lifting it out.",
+     "look_for": "Sealed all round so no water can get in."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Sit the basin on the saucer in the deep pan. Pour boiling water halfway up the basin. About 3 minutes.",
+     "about_min": 3,
+     "how": "Boil the kettle first. Pour down the side of the pan, not over the foil."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Cover. On a low heat, simmer for 1 hour 30 minutes, topping up with boiling water.",
+     "duration_min": 90,
+     "how": "Keep the lid on and the water at a gentle bubble. Check every 30 minutes and top up from a hot kettle.",
+     "look_for": "Steady gentle bubbling. When done, a skewer pushed through the foil into the middle comes out clean, and the top feels springy.",
+     "note": "The pan must never boil dry."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift the basin out with oven gloves and the string handle. Leave for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The pudding shrinks slightly from the side of the basin as it settles."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Remove the foil and paper. Run a knife round the edge. Turn out onto the plate. About 2 minutes.",
+     "about_min": 2,
+     "how": "Put the plate upside down on the basin and turn both over together. Lift the basin off slowly.",
+     "look_for": "Sticky ginger syrup running down a dark golden sponge. A pale, sunken middle means it needed longer.",
+     "note": "Contains milk, egg and wheat."
     }
    ]
   },
@@ -1456,18 +2168,35 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 105,
+   "wait_minutes": 60,
+   "equipment": [
+    "a 1 litre pudding basin",
+    "baking paper, foil and string",
+    "a large, deep saucepan with a lid",
+    "a saucer or trivet to sit the basin on",
+    "a mixing bowl and an electric hand whisk or wooden spoon",
+    "a large metal spoon",
+    "a kettle",
+    "oven gloves",
+    "a serving plate"
+   ],
    "method_note": "Keep the water simmering, never boiling dry.",
    "course": "pudding",
    "ingredients": [
     {
      "ref": "lemon",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "butter-unsalted",
      "quantity": 125,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "sugar-caster",
@@ -1477,7 +2206,8 @@
     {
      "ref": "egg-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature, beaten"
     },
     {
      "ref": "flour-self-raising",
@@ -1492,23 +2222,106 @@
    ],
    "steps": [
     {
-     "instruction": "Butter a 1 litre pudding basin."
+     "step_group": "Get ready",
+     "instruction": "Take the butter and eggs out of the fridge 1 hour before you start.",
+     "duration_min": 60,
+     "look_for": "Butter soft enough to press a finger into with no effort, but not oily or melting."
     },
     {
-     "instruction": "Put {{ing:lemon}} in the bottom, chopped or zested as needed."
+     "step_group": "Get ready",
+     "instruction": "Rub the inside of the basin with a little of {{ing:butter-unsalted}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Use a piece of baking paper to spread it, rim included, so the pudding turns out cleanly."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}}, {{ing:sugar-caster}} and {{ing:egg-medium}} until pale. Fold in {{ing:flour-self-raising}} and {{ing:milk-whole}}."
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:lemon}}. Keep the zest for the sponge. About 2 minutes.",
+     "about_min": 2,
+     "how": "Grate only the yellow skin, not the white pith. Put the zest in the mixing bowl."
     },
     {
-     "instruction": "Spoon into the basin. Cover with baking paper and foil, pleated to let it rise."
+     "step_group": "Get ready",
+     "instruction": "Weigh out {{ing:sugar-caster}}. Take out 2 tbsp of it for the lemon syrup. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Set a steamer, or a colander covered with a lid, over a pan of simmering water."
+     "step_group": "Get ready",
+     "instruction": "Juice both lemons. Stir in the 2 tbsp of sugar. Pour into the bottom of the basin. About 2 minutes.",
+     "about_min": 2,
+     "how": "Roll each lemon hard on the board first to get more juice. Catch the pips in your fingers.",
+     "look_for": "The sugar mostly dissolved into a sharp syrup."
     },
     {
-     "instruction": "Steam 1 hour 30 minutes, topping up the water, until risen and springy.",
-     "duration_min": 60
+     "step_group": "Mix",
+     "instruction": "Beat the rest of the butter with the rest of the sugar and the zest for 4 minutes, until pale.",
+     "duration_min": 4,
+     "how": "Use an electric whisk on medium, or a wooden spoon and some elbow grease. Scrape the bowl down once.",
+     "look_for": "Pale, almost white, light and fluffy, and much bigger. Greasy or grainy means the butter was too cold or too warm.",
+     "technique": "cream-butter-sugar"
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Beat {{ing:egg-medium}} in a cup. Add to the butter a little at a time, beating well. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add about a quarter at a time and beat each in before the next.",
+     "look_for": "Smooth and glossy. If it looks curdled, beat in a spoonful of the flour."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Fold in {{ing:flour-self-raising}} and {{ing:milk-whole}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Sift the flour in, add the milk, then cut through the middle with the metal spoon and turn the mixture over until smooth.",
+     "look_for": "No streaks of flour left, and the mix drops off the spoon in a soft blob.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Spoon the mixture into the basin. Smooth the top. About 1 minute.",
+     "about_min": 1,
+     "how": "Spoon it gently over whatever is in the bottom so it stays put.",
+     "look_for": "About two-thirds full, leaving room to rise."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Cut baking paper and foil 10 cm wider than the basin. Pleat them together. About 3 minutes.",
+     "about_min": 3,
+     "how": "Lay the foil on the paper and fold a 3 cm pleat across the middle of both. The pleat gives the pudding room to rise.",
+     "note": "The paper side goes against the pudding."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Cover the basin, paper side down. Tie on tightly under the rim with string. About 3 minutes.",
+     "about_min": 3,
+     "how": "Wrap string twice under the rim and knot it. Loop a length over the top as a handle for lifting it out.",
+     "look_for": "Sealed all round so no water can get in."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Sit the basin on the saucer in the deep pan. Pour boiling water halfway up the basin. About 3 minutes.",
+     "about_min": 3,
+     "how": "Boil the kettle first. Pour down the side of the pan, not over the foil."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Cover. On a low heat, simmer for 1 hour 30 minutes, topping up with boiling water.",
+     "duration_min": 90,
+     "how": "Keep the lid on and the water at a gentle bubble. Check every 30 minutes and top up from a hot kettle.",
+     "look_for": "Steady gentle bubbling. When done, a skewer pushed through the foil into the middle comes out clean, and the top feels springy.",
+     "note": "The pan must never boil dry."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift the basin out with oven gloves and the string handle. Leave for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The pudding shrinks slightly from the side of the basin as it settles."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Remove the foil and paper. Run a knife round the edge. Turn out onto the plate. About 2 minutes.",
+     "about_min": 2,
+     "how": "Put the plate upside down on the basin and turn both over together. Lift the basin off slowly.",
+     "look_for": "Lemon syrup soaked into the top and running down the sides. A pale, sunken middle means it needed longer.",
+     "note": "Contains milk, egg and wheat."
     }
    ]
   },
@@ -1521,6 +2334,19 @@
    "default_serves": 6,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 105,
+   "equipment": [
+    "a mixing bowl",
+    "a fine grater",
+    "a table knife",
+    "baking paper, foil and string",
+    "a steamer pan with a lid, or a large pan with a colander that sits on top and a lid",
+    "a kettle",
+    "oven gloves",
+    "a serving plate"
    ],
    "method_note": "Keep the water simmering, never boiling dry.",
    "course": "pudding",
@@ -1553,25 +2379,77 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely zested"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:flour-self-raising}}, {{ing:suet-vegetable}}, {{ing:sugar-caster}}, {{ing:currants}} and the zest of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Pour about 5 cm of water into the steamer pan. Check it sits below the steamer basket. About 1 minute.",
+     "about_min": 1,
+     "how": "The water must not touch the pudding."
     },
     {
-     "instruction": "Stir in {{ing:milk-whole}} to a soft dough. Shape into a log."
+     "step_group": "Get ready",
+     "instruction": "Cut a sheet each of baking paper and foil, about 40 by 30 cm. Pleat them together. About 3 minutes.",
+     "about_min": 3,
+     "how": "Lay the paper on the foil and fold a 3 cm pleat down the long middle of both. The pleat gives it room to rise."
     },
     {
-     "instruction": "Wrap loosely in baking paper, then foil, with a pleat for it to rise."
+     "step_group": "Mix",
+     "instruction": "Mix {{ing:flour-self-raising}}, {{ing:suet-vegetable}}, {{ing:sugar-caster}} and {{ing:currants}} in the bowl. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Set a steamer, or a colander covered with a lid, over a pan of simmering water."
+     "step_group": "Mix",
+     "instruction": "Finely zest {{ing:lemon}} into the bowl. Stir through. About 2 minutes.",
+     "about_min": 2,
+     "how": "Grate only the yellow skin, not the white pith.",
+     "note": "The juice is not needed here. Keep it for a dressing or a drink."
     },
     {
-     "instruction": "Steam 1 hour 30 minutes, topping up the water.",
-     "duration_min": 60
+     "step_group": "Mix",
+     "instruction": "Stir in {{ing:milk-whole}} with the table knife to a soft dough. About 2 minutes.",
+     "about_min": 2,
+     "how": "Add the milk a little at a time and stop when there is no dry flour left.",
+     "look_for": "A soft, slightly sticky dough that holds together. Wet and sloppy: add a spoonful of flour."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Shape the dough into a log about 20 cm long. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shape it on the baking paper with lightly floured hands. Handle it gently; pressing hard makes it heavy."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Lay the log on the paper. Wrap loosely, twisting the ends shut like a sweet wrapper. About 3 minutes.",
+     "about_min": 3,
+     "how": "Roll it up with the pleat on top so it can rise. Tie each twisted end with string.",
+     "look_for": "Sealed all round with room inside to grow."
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "On a high heat, bring the water to the boil, about 5 minutes.",
+     "about_min": 5,
+     "look_for": "Steam pouring steadily out from under the lid.",
+     "technique": "boil-water"
+    },
+    {
+     "step_group": "Steam",
+     "instruction": "Lay the parcel in the steamer. Cover. On a medium-low heat, steam for 1 hour 30 minutes.",
+     "duration_min": 90,
+     "how": "Keep the water at a steady simmer. Check every 30 minutes and top up from a hot kettle. Lift the lid away from you: the steam burns.",
+     "look_for": "Steam rising steadily. When done, a skewer pushed into the middle comes out clean and the log feels firm.",
+     "note": "The pan must never boil dry."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift the parcel out with oven gloves. Leave for 5 minutes, then unwrap onto the plate.",
+     "duration_min": 5,
+     "how": "Snip the string and open the parcel away from you: steam comes out.",
+     "look_for": "Risen, pale gold and spongy, freckled with currants. Doughy in the middle means it needed longer.",
+     "note": "Slice thickly. Contains wheat and milk. Vegetable suet keeps it vegetarian."
     }
    ]
   }
