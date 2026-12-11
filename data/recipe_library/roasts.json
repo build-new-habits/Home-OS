@@ -9373,12 +9373,24 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 46,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "a small sieve",
+    "kitchen paper",
+    "oven gloves",
+    "a fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "potato-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed, thinly sliced (3 mm)"
     },
     {
      "ref": "olive-oil",
@@ -9388,36 +9400,83 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "hake-fillet",
      "quantity": 600,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 4 even pieces"
     },
     {
      "ref": "capers",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf in the middle of the oven."
     },
     {
-     "instruction": "Slice {{ing:potato-medium}} thinly. Toss with {{ing:olive-oil}} in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:potato-medium}}. Slice thinly, about 3 mm. About 6 minutes.",
+     "about_min": 6,
+     "how": "Leave the skins on. Keep the slices even so they cook at the same rate.",
+     "look_for": "Slices about the thickness of a pound coin. Thick ones stay hard in the middle."
     },
     {
-     "instruction": "Roast 25 minutes, until starting to crisp.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:lemon}}. Pick out the pips. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Lay {{ing:hake-fillet}} in a roasting tin. Add {{ing:lemon}} and {{ing:capers}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:capers}} in the small sieve. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 15 minutes, until the fish flakes.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:hake-fillet}} into 4 even pieces. Pat dry. Season with salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Hake is soft and falls apart if pushed about, so use a sharp knife and handle it as little as you can."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Toss the potatoes with {{ing:olive-oil}} and salt in the tin. Spread out. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them in a thin, even layer, overlapping as little as possible, so they crisp rather than steam."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast the potatoes at 200C for 25 minutes, until starting to crisp.",
+     "duration_min": 25,
+     "look_for": "Edges golden and curling, a knife slides into the slices with no push. Still pale all over: 5 minutes more.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Lay the lemon slices on the potatoes. Sit the hake on top. Scatter the capers. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use oven gloves: the tin is very hot. Brush the hake with a little oil from the tin so it does not dry out."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes, until the hake flakes.",
+     "duration_min": 15,
+     "look_for": "White all the way through and flaking into big pieces when pressed with a fork. Glassy in the middle: 3 minutes more. Dry and shrinking means it has gone too far.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift the hake and potatoes onto warm plates. Spoon over the juices. About 2 minutes.",
+     "about_min": 2,
+     "how": "Slide the fish slice right under each piece of hake so it stays whole."
     }
    ]
   },
@@ -9432,22 +9491,34 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 22,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a roasting tin (about 20 x 30 cm)",
+    "a fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "monkfish",
      "quantity": 600,
-     "unit": "g"
+     "unit": "g",
+     "prep": "grey membrane removed, cut into 4 pieces"
     },
     {
      "ref": "pancetta",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "thin slices"
     },
     {
      "ref": "fresh-sage",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves picked"
     },
     {
      "ref": "olive-oil",
@@ -9457,19 +9528,58 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf in the middle of the oven."
     },
     {
-     "instruction": "Lay {{ing:monkfish}} in a roasting tin. Add {{ing:pancetta}}, {{ing:fresh-sage}}, {{ing:olive-oil}} and {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Peel the thin grey skin off {{ing:monkfish}}. Cut into 4 even pieces. About 4 minutes.",
+     "about_min": 4,
+     "how": "Slide a small knife under the grey membrane and pull it away. Left on, it shrinks and toughens in the oven. Pat the pieces dry.",
+     "look_for": "Clean white flesh, no grey film. Pieces of a similar size so they cook together."
     },
     {
-     "instruction": "Roast 18 minutes, until the fish flakes.",
-     "duration_min": 18
+     "step_group": "Get ready",
+     "instruction": "Lay {{ing:fresh-sage}} leaves on the fish. Wrap each piece in {{ing:pancetta}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Grind over pepper but skip the salt: the pancetta is salty. Overlap the slices a little and tuck the ends underneath.",
+     "look_for": "Each piece snugly wrapped, ends underneath so it holds without string."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Sit the parcels in the tin, ends down. Drizzle with {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 18 minutes, until the fish is white all through.",
+     "duration_min": 18,
+     "look_for": "Pancetta crisp and golden. Cut into the thickest piece: white right through and firm when pressed. Glassy centre: 3 minutes more.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Rest in the tin for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Juices gather in the tin. Spoon them over the fish to serve."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve with the lemon wedges and tin juices. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -9483,44 +9593,100 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 15,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a roasting tin (about 20 x 30 cm)",
+    "a lemon squeezer",
+    "a fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "trout-fillet",
      "quantity": 520,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 4 even pieces"
     },
     {
      "ref": "almonds",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "butter-unsalted",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into small cubes"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "half juiced, half cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf in the middle of the oven."
     },
     {
-     "instruction": "Lay {{ing:trout-fillet}} in a roasting tin. Add {{ing:almonds}}, {{ing:butter-unsalted}}, {{ing:fresh-parsley}} and {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:trout-fillet}} into 4 even pieces. Pat dry. Season. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lay them skin side down in the tin with a little space between each."
     },
     {
-     "instruction": "Roast 12 minutes, until the fish flakes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:almonds}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a lentil, with some bigger bits. Not ground to dust."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into small cubes. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-parsley}} leaves. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. Juice one half. Cut the other into wedges. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Scatter the almonds and butter over the trout. Pour over the lemon juice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 12 minutes, until the trout flakes.",
+     "duration_min": 12,
+     "look_for": "Flesh pale pink, opaque and flaking when pressed. Almonds golden, butter foaming. Almonds darkening fast: take it out.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the parsley. Spoon the buttery almonds over. Serve with the wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lift each piece with the fish slice right underneath so it stays whole."
     }
    ]
   },
@@ -9535,17 +9701,29 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 18,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a lemon squeezer",
+    "a roasting tin or ovenproof dish (about 20 x 30 cm)",
+    "a large spoon"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "rhubarb",
      "quantity": 500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed, cut into 4 cm lengths"
     },
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "sugar-caster",
@@ -9565,20 +9743,40 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf in the middle of the oven."
     },
     {
-     "instruction": "Cut {{ing:rhubarb}} as needed. Lay in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:rhubarb}}. Cut into 4 cm lengths. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off any leaves (they are poisonous) and the dry root end. Halve any very thick stalks lengthways.",
+     "look_for": "Pieces of a similar size so they soften together."
     },
     {
-     "instruction": "Add {{ing:orange}}, {{ing:sugar-caster}} and {{ing:ginger-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Finely grate the zest from {{ing:orange}}, then squeeze the juice. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Roast 15 minutes, until soft and syrupy.",
-     "duration_min": 15
+     "step_group": "Roast",
+     "instruction": "Spread the rhubarb in the dish. Scatter over {{ing:sugar-caster}}, {{ing:ginger-ground}}, zest and juice. About 2 minutes.",
+     "about_min": 2,
+     "how": "Keep the rhubarb in one layer and turn it once in the sugar so every piece is coated."
     },
     {
-     "instruction": "Serve warm with {{ing:greek-yoghurt}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes, until soft and syrupy.",
+     "duration_min": 15,
+     "look_for": "A knife slides in with no push but the pieces hold their shape, sitting in pink syrup. Falling into strands means a little long; it still tastes good.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into bowls warm, with {{ing:greek-yoghurt}}. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -9593,12 +9791,22 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 28,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "a roasting tin or ovenproof dish (about 20 x 30 cm)",
+    "a large spoon"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "pear",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved lengthways, cored"
     },
     {
      "ref": "honey",
@@ -9608,7 +9816,8 @@
     {
      "ref": "walnuts",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "creme-fraiche",
@@ -9618,20 +9827,46 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf in the middle of the oven."
     },
     {
-     "instruction": "Cut {{ing:pear}} as needed. Lay in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:pear}} lengthways. Scoop out the cores with a teaspoon. About 4 minutes.",
+     "about_min": 4,
+     "how": "Leave the skins on and the stalks too if they are there; they help the halves hold their shape."
     },
     {
-     "instruction": "Add {{ing:honey}} and {{ing:walnuts}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:walnuts}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Roast 25 minutes, until soft and syrupy.",
-     "duration_min": 25
+     "step_group": "Roast",
+     "instruction": "Sit the pears cut side up in the dish. Drizzle with {{ing:honey}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Serve warm with {{ing:creme-fraiche}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 17 minutes.",
+     "duration_min": 17,
+     "look_for": "Pears starting to soften and colour at the edges, honey bubbling in the dish."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Scatter the walnuts over. Roast 8 minutes more, until the pears are soft.",
+     "duration_min": 8,
+     "how": "Spoon some of the honey juices over the pears as you add the nuts.",
+     "look_for": "A knife slides in with no resistance; walnuts toasted and smelling nutty. Walnuts going dark: take it out.",
+     "note": "The walnuts go in late so they toast rather than burn.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve warm with {{ing:creme-fraiche}} and the honey juices. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -9646,12 +9881,22 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 18,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a roasting tin or ovenproof dish (about 20 x 30 cm)",
+    "a large spoon",
+    "a measuring jug"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "figs-fresh",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "stalks trimmed, a cross cut in the top"
     },
     {
      "ref": "port",
@@ -9671,20 +9916,34 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf in the middle of the oven."
     },
     {
-     "instruction": "Cut {{ing:figs-fresh}} as needed. Lay in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Trim the stalks from {{ing:figs-fresh}}. Cut a deep cross in the top of each. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut down about two thirds of the way so they open like a flower but stay joined at the base."
     },
     {
-     "instruction": "Add {{ing:port}} and {{ing:honey}}."
+     "step_group": "Roast",
+     "instruction": "Stand the figs in the dish. Pour over {{ing:port}} and {{ing:honey}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Pack them in snugly so they hold each other up."
     },
     {
-     "instruction": "Roast 15 minutes, until soft and syrupy.",
-     "duration_min": 15
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes, until soft and syrupy.",
+     "duration_min": 15,
+     "look_for": "Figs open and slumped, juices bubbling and thick around them. Split skins are fine.",
+     "note": "The port does not all cook off."
     },
     {
-     "instruction": "Serve warm with {{ing:mascarpone}}."
+     "step_group": "To serve",
+     "instruction": "Serve warm with the syrup and {{ing:mascarpone}}. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -9699,12 +9958,22 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 17,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a roasting tin or ovenproof dish (about 20 x 30 cm)",
+    "a large spoon",
+    "an ice cream scoop"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "strawberries",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled, big ones halved"
     },
     {
      "ref": "balsamic-vinegar",
@@ -9729,20 +9998,39 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf in the middle of the oven."
     },
     {
-     "instruction": "Cut {{ing:strawberries}} as needed. Lay in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Hull {{ing:strawberries}}. Halve any big ones. About 5 minutes.",
+     "about_min": 5,
+     "how": "Twist out the green tops with the tip of a small knife.",
+     "look_for": "Pieces about the same size so they soften together."
     },
     {
-     "instruction": "Add {{ing:balsamic-vinegar}}, {{ing:sugar-caster}} and {{ing:black-pepper-ground}}."
+     "step_group": "Roast",
+     "instruction": "Toss in the dish with {{ing:balsamic-vinegar}}, {{ing:sugar-caster}} and {{ing:black-pepper-ground}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 12 minutes, until soft and syrupy.",
-     "duration_min": 12
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 12 minutes, until soft and syrupy.",
+     "duration_min": 12,
+     "look_for": "Berries soft and slumped in a red syrup. Collapsing into jam means a little long; still good."
     },
     {
-     "instruction": "Serve warm with {{ing:ice-cream-vanilla}}."
+     "step_group": "Roast",
+     "instruction": "Cool in the dish for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "The syrup thickens a little as it cools."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the warm berries and syrup over {{ing:ice-cream-vanilla}}. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -9759,12 +10047,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 28,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a roasting tin or ovenproof dish (about 20 x 30 cm)",
+    "a large spoon"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "apple-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored, cut into 8 wedges"
     },
     {
      "ref": "maple-syrup",
@@ -9784,20 +10081,39 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf in the middle of the oven."
     },
     {
-     "instruction": "Cut {{ing:apple-medium}} as needed. Lay in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Quarter {{ing:apple-medium}}. Cut out the cores. Halve each quarter into wedges. About 5 minutes.",
+     "about_min": 5,
+     "how": "Leave the skins on; they help the wedges hold their shape."
     },
     {
-     "instruction": "Add {{ing:maple-syrup}} and {{ing:cinnamon-ground}}."
+     "step_group": "Roast",
+     "instruction": "Toss the wedges in the dish with {{ing:maple-syrup}} and {{ing:cinnamon-ground}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 25 minutes, until soft and syrupy.",
-     "duration_min": 25
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 12 minutes.",
+     "duration_min": 12,
+     "look_for": "Starting to soften, syrup bubbling at the edges."
     },
     {
-     "instruction": "Serve warm with {{ing:coconut-yoghurt}}."
+     "step_group": "Roast",
+     "instruction": "Turn the wedges. Roast 13 minutes more, until soft and syrupy.",
+     "duration_min": 13,
+     "look_for": "Tender right through when poked with a knife, golden and sticky. Syrup turning dark and smoky: take it out.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve warm with {{ing:coconut-yoghurt}}. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -9812,12 +10128,22 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 18,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "a roasting tin or ovenproof dish (about 20 x 30 cm)",
+    "a large spoon"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "peach",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved and stoned"
     },
     {
      "ref": "sugar-caster",
@@ -9837,20 +10163,33 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf in the middle of the oven."
     },
     {
-     "instruction": "Cut {{ing:peach}} as needed. Lay in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:peach}} round the stone. Twist apart and lift the stones out. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut all the way round along the groove. If a stone clings, ease it out with a teaspoon."
     },
     {
-     "instruction": "Add {{ing:sugar-caster}} and {{ing:vanilla-extract}}."
+     "step_group": "Roast",
+     "instruction": "Sit cut side up. Sprinkle over {{ing:sugar-caster}} and {{ing:vanilla-extract}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 15 minutes, until soft and syrupy.",
-     "duration_min": 15
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes, until soft and syrupy.",
+     "duration_min": 15,
+     "look_for": "Soft when pressed, edges caramel coloured, juice pooling in the hollows. Firm, under-ripe peaches may need 5 minutes more.",
+     "technique": "test-tender"
     },
     {
-     "instruction": "Serve warm with {{ing:double-cream}}."
+     "step_group": "To serve",
+     "instruction": "Serve warm with {{ing:double-cream}} poured over. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -9867,12 +10206,23 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 28,
+   "equipment": [
+    "a large sharp knife and chopping board",
+    "a fine grater",
+    "a lemon squeezer",
+    "a roasting tin (about 30 x 40 cm)",
+    "a large spoon"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "pineapple",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored, cut into wedges"
     },
     {
      "ref": "sugar-soft-brown",
@@ -9882,7 +10232,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "coconut-yoghurt",
@@ -9892,20 +10243,48 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf in the middle of the oven."
     },
     {
-     "instruction": "Cut {{ing:pineapple}} as needed. Lay in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Cut the top and base off {{ing:pineapple}}. Slice off the skin. About 5 minutes.",
+     "about_min": 5,
+     "how": "Stand it on the flat base and cut down in strips following the curve. Dig out any brown eyes with the knife tip."
     },
     {
-     "instruction": "Add {{ing:sugar-soft-brown}} and {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Quarter lengthways. Cut out the hard core. Cut each quarter into 3 wedges. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Roast 25 minutes, until soft and syrupy.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Finely grate the zest from {{ing:lime}}, then squeeze the juice. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Serve warm with {{ing:coconut-yoghurt}}."
+     "step_group": "Roast",
+     "instruction": "Toss the wedges in the tin with {{ing:sugar-soft-brown}} and the lime juice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 12 minutes.",
+     "duration_min": 12,
+     "look_for": "Sugar melted and bubbling, wedges starting to colour underneath."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the wedges. Roast 13 minutes more, until golden and syrupy.",
+     "duration_min": 13,
+     "look_for": "Golden brown at the edges, soft but still juicy, glossy with syrup. Syrup turning black: take it out."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the lime zest. Serve warm with {{ing:coconut-yoghurt}}. About 2 minutes.",
+     "about_min": 2
     }
    ]
   },
@@ -9920,12 +10299,21 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 19,
+   "equipment": [
+    "a roasting tin (about 20 x 30 cm)",
+    "a large spoon",
+    "4 plates"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "grapes",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "in small clusters"
     },
     {
      "ref": "olive-oil",
@@ -9945,20 +10333,43 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf in the middle of the oven."
     },
     {
-     "instruction": "Cut {{ing:grapes}} as needed. Lay in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Snip or pull {{ing:grapes}} into small clusters of 3 or 4. About 3 minutes.",
+     "about_min": 3,
+     "how": "Small clusters look lovely and are simple to share out. Loose grapes work too."
     },
     {
-     "instruction": "Add {{ing:olive-oil}} and {{ing:ricotta}}."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:ricotta}} out of the fridge. About 1 minute.",
+     "about_min": 1,
+     "how": "It spreads better and tastes of more once it has lost its chill."
     },
     {
-     "instruction": "Roast 15 minutes, until soft and syrupy.",
-     "duration_min": 15
+     "step_group": "Roast",
+     "instruction": "Toss the grapes with {{ing:olive-oil}} in the tin. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Serve warm with {{ing:honey}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes, until soft and syrupy.",
+     "duration_min": 15,
+     "look_for": "Skins wrinkled and splitting, juices bubbling in the tin. A few burst grapes are good."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spread the ricotta on the plates. Spoon the warm grapes on top. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Drizzle with {{ing:honey}}. About 1 minute.",
+     "about_min": 1
     }
    ]
   }
