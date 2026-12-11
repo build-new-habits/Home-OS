@@ -2172,6 +2172,92 @@
    ]
   },
   {
+   "slug": "part-sum-cherry-clafoutis-batter",
+   "name": "Batter (from Cherry clafoutis)",
+   "part": "Batter",
+   "part_of": {
+    "slug": "sum-cherry-clafoutis",
+    "name": "Cherry clafoutis"
+   },
+   "cuisine": "Summer",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 6,
+   "cook_minutes": 0,
+   "method_note": "Part of Cherry clafoutis, on its own.",
+   "ingredients": [
+    {
+     "ref": "egg-medium",
+     "quantity": 3,
+     "unit": "item"
+    },
+    {
+     "ref": "sugar-caster",
+     "quantity": 75,
+     "unit": "g"
+    },
+    {
+     "ref": "flour-plain",
+     "quantity": 50,
+     "unit": "g"
+    },
+    {
+     "ref": "milk-whole",
+     "quantity": 250,
+     "unit": "ml"
+    },
+    {
+     "ref": "vanilla-extract",
+     "quantity": 5,
+     "unit": "ml"
+    },
+    {
+     "ref": "icing-sugar",
+     "quantity": 15,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:milk-whole}} and {{ing:vanilla-extract}} into the jug. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Whisk {{ing:egg-medium}} and {{ing:sugar-caster}} for 2 minutes, until frothy.",
+     "about_min": 2,
+     "look_for": "Paler and frothy on top, with the sugar mostly dissolved."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Sift in {{ing:flour-plain}}. Whisk until smooth, about 1 minute.",
+     "about_min": 1,
+     "look_for": "A thick, smooth paste with no dry flour."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Whisk in the milk and vanilla a little at a time. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Thin and smooth, like single cream, with no lumps."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a baking dish (about 25 cm, 1.5 litres)",
+    "a cherry stoner or small sharp knife",
+    "a large bowl",
+    "a whisk",
+    "a sieve",
+    "a measuring jug",
+    "a small sieve or tea strainer"
+   ]
+  },
+  {
    "slug": "part-bk-muffin-chocolate-banana-m-batter",
    "name": "Batter (from Chocolate and banana muffins)",
    "part": "Batter",
@@ -11769,6 +11855,147 @@
    ]
   },
   {
+   "slug": "part-sum-herb-couscous-couscous",
+   "name": "Couscous (from Lemon and herb couscous)",
+   "part": "Couscous",
+   "part_of": {
+    "slug": "sum-herb-couscous",
+    "name": "Lemon and herb couscous"
+   },
+   "cuisine": "Summer",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 7,
+   "cook_minutes": 5,
+   "method_note": "Part of Lemon and herb couscous, on its own.",
+   "ingredients": [
+    {
+     "ref": "couscous-dry",
+     "quantity": 200,
+     "unit": "g"
+    },
+    {
+     "ref": "stock-vegetable",
+     "quantity": 250,
+     "unit": "ml",
+     "prep": "made up with boiling water"
+    },
+    {
+     "ref": "olive-oil",
+     "quantity": 30,
+     "unit": "ml"
+    },
+    {
+     "ref": "lemon",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "zested, then juiced"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Boil the kettle. Make up {{ing:stock-vegetable}} with boiling water. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:lemon}}, then juice it. About 2 minutes.",
+     "about_min": 2,
+     "how": "Grate only the yellow skin; the white underneath is bitter."
+    },
+    {
+     "step_group": "Couscous",
+     "instruction": "Pour the hot stock over {{ing:couscous-dry}} in the bowl. Cover for 5 minutes.",
+     "duration_min": 5,
+     "technique": "cook-couscous",
+     "how": "Stir once, then cover with the plate.",
+     "look_for": "All the stock soaked up and the grains plump. Still crunchy: cover for 2 minutes more."
+    },
+    {
+     "step_group": "Couscous",
+     "instruction": "Fluff with a fork. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Loose, separate grains with no clumps."
+    },
+    {
+     "step_group": "Couscous",
+     "instruction": "Stir in {{ing:olive-oil}}, the lemon zest and the juice. About 1 minute.",
+     "about_min": 1
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a kettle and measuring jug",
+    "a fine grater",
+    "a lemon squeezer",
+    "a sharp knife and chopping board",
+    "a heatproof bowl with a plate to cover it",
+    "a fork"
+   ]
+  },
+  {
+   "slug": "part-sum-pepper-chickpea-couscous-couscous",
+   "name": "Couscous (from Roast pepper and chickpea couscous)",
+   "part": "Couscous",
+   "part_of": {
+    "slug": "sum-pepper-chickpea-couscous",
+    "name": "Roast pepper and chickpea couscous"
+   },
+   "cuisine": "Summer",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 3,
+   "cook_minutes": 5,
+   "method_note": "Part of Roast pepper and chickpea couscous, on its own.",
+   "ingredients": [
+    {
+     "ref": "couscous-dry",
+     "quantity": 250,
+     "unit": "g"
+    },
+    {
+     "ref": "stock-vegetable",
+     "quantity": 300,
+     "unit": "ml",
+     "prep": "made up with boiling water"
+    }
+   ],
+   "steps": [
+    {
+     "instruction": "Make up {{ing:stock-vegetable}} with boiling water from the kettle. About 2 minutes.",
+     "about_min": 2,
+     "while_waiting": true
+    },
+    {
+     "instruction": "Pour the hot stock over {{ing:couscous-dry}} in the bowl. Cover for 5 minutes.",
+     "duration_min": 5,
+     "while_waiting": true,
+     "technique": "cook-couscous",
+     "how": "Stir once, then cover with the plate. Leave it alone while it soaks.",
+     "look_for": "All the stock soaked up and the grains plump. Still crunchy: cover for 2 minutes more."
+    },
+    {
+     "instruction": "Fluff the couscous with a fork. About 1 minute.",
+     "about_min": 1,
+     "while_waiting": true,
+     "look_for": "Loose, separate grains with no clumps."
+    }
+   ]
+  },
+  {
    "slug": "part-roasted-veg-couscous-couscous",
    "name": "Couscous (from Roasted vegetable couscous)",
    "part": "Couscous",
@@ -12076,6 +12303,54 @@
    ]
   },
   {
+   "slug": "part-sum-eton-mess-cream",
+   "name": "Cream (from Eton mess)",
+   "part": "Cream",
+   "part_of": {
+    "slug": "sum-eton-mess",
+    "name": "Eton mess"
+   },
+   "cuisine": "Summer",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 4,
+   "method_note": "Part of Eton mess, on its own.",
+   "ingredients": [
+    {
+     "ref": "double-cream",
+     "quantity": 300,
+     "unit": "ml"
+    },
+    {
+     "ref": "meringue-nests",
+     "quantity": 6,
+     "unit": "item",
+     "prep": "broken into chunks"
+    }
+   ],
+   "steps": [
+    {
+     "instruction": "Whip {{ing:double-cream}} to soft peaks, about 3 minutes.",
+     "about_min": 3,
+     "while_waiting": true,
+     "technique": "whip-cream",
+     "how": "Use a cold bowl. With an electric whisk, use a medium speed and watch closely near the end.",
+     "look_for": "Holds a peak that flops over at the tip. Stiff and grainy means too far: stop as soon as it holds."
+    },
+    {
+     "instruction": "Break {{ing:meringue-nests}} into bite-sized chunks. About 1 minute.",
+     "about_min": 1,
+     "while_waiting": true,
+     "look_for": "A mix of chunks and some crumbs; the crumbs help it hold together."
+    }
+   ]
+  },
+  {
    "slug": "part-chef-fondant-swede-gratin-cream",
    "name": "Cream (from Fondant swede gratin with thyme)",
    "part": "Cream",
@@ -12294,6 +12569,71 @@
     "a wooden spoon",
     "a jug",
     "6 small glasses"
+   ]
+  },
+  {
+   "slug": "part-sum-no-churn-ice-cream-cream",
+   "name": "Cream (from No-churn raspberry ripple ice cream)",
+   "part": "Cream",
+   "part_of": {
+    "slug": "sum-no-churn-ice-cream",
+    "name": "No-churn raspberry ripple ice cream"
+   },
+   "cuisine": "Summer",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 8,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 8,
+   "method_note": "Part of No-churn raspberry ripple ice cream, on its own.",
+   "ingredients": [
+    {
+     "ref": "raspberries",
+     "quantity": 200,
+     "unit": "g",
+     "prep": "mashed"
+    },
+    {
+     "ref": "double-cream",
+     "quantity": 600,
+     "unit": "ml"
+    },
+    {
+     "ref": "condensed-milk",
+     "quantity": 397,
+     "unit": "g"
+    },
+    {
+     "ref": "vanilla-extract",
+     "quantity": 5,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "instruction": "Whip {{ing:double-cream}}, {{ing:condensed-milk}} and {{ing:vanilla-extract}} to soft peaks, about 4 minutes.",
+     "about_min": 4,
+     "technique": "whip-cream",
+     "how": "Use the large bowl and a medium speed. Scrape the condensed milk off the sides once.",
+     "look_for": "Thick, holding a peak that flops at the tip. Stiff and grainy means too far."
+    },
+    {
+     "instruction": "Spoon half into the box. Dot with half the raspberries. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "instruction": "Add the rest of the cream, then the rest of the raspberries. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "instruction": "Swirl through with the knife 4 or 5 times. About 1 minute.",
+     "about_min": 1,
+     "how": "Draw the knife through in big loops.",
+     "look_for": "Clear red ribbons through white. Too much swirling turns it all pink."
+    }
    ]
   },
   {
@@ -40948,6 +41288,105 @@
     "a large bowl and a wooden spoon",
     "a medium saucepan for the sauce",
     "a skewer"
+   ]
+  },
+  {
+   "slug": "part-sum-victoria-sponge-sponge",
+   "name": "Sponge (from Victoria sponge with strawberries)",
+   "part": "Sponge",
+   "part_of": {
+    "slug": "sum-victoria-sponge",
+    "name": "Victoria sponge with strawberries"
+   },
+   "cuisine": "Summer",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 8,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 14,
+   "cook_minutes": 60,
+   "method_note": "Part of Victoria sponge with strawberries, on its own.",
+   "ingredients": [
+    {
+     "ref": "butter-unsalted",
+     "quantity": 200,
+     "unit": "g",
+     "prep": "softened"
+    },
+    {
+     "ref": "sugar-caster",
+     "quantity": 200,
+     "unit": "g"
+    },
+    {
+     "ref": "egg-medium",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "at room temperature, beaten"
+    },
+    {
+     "ref": "flour-self-raising",
+     "quantity": 200,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:butter-unsalted}} and {{ing:egg-medium}} out of the fridge for 1 hour.",
+     "duration_min": 60,
+     "look_for": "The butter dents when pressed lightly with a finger but is not melting."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:sugar-caster}} and {{ing:flour-self-raising}}. Beat the eggs in the jug. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "The sponge",
+     "instruction": "Beat the butter and sugar for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "technique": "cream-butter-sugar",
+     "look_for": "Much paler, almost white, light and soft. Still yellow and gritty: keep going."
+    },
+    {
+     "step_group": "The sponge",
+     "instruction": "Beat in the eggs a little at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Add a splash, beat until it disappears, then add more. If it looks lumpy, beat in a spoonful of the flour.",
+     "look_for": "Smooth and thick."
+    },
+    {
+     "step_group": "The sponge",
+     "instruction": "Sift in the flour. Fold until no streaks remain. About 2 minutes.",
+     "about_min": 2,
+     "technique": "fold",
+     "how": "Cut down through the middle with the big spoon and turn the mix over. Stop once it is even.",
+     "look_for": "Smooth batter that drops off the spoon in a soft dollop."
+    },
+    {
+     "step_group": "The sponge",
+     "instruction": "Divide between the tins. Level the tops. About 2 minutes.",
+     "about_min": 2,
+     "how": "Weigh the tins if you want them exactly even."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "two 20 cm sandwich tins",
+    "baking paper and scissors",
+    "a large bowl",
+    "an electric hand whisk or wooden spoon",
+    "a jug and a fork",
+    "a sieve",
+    "a large metal spoon",
+    "a skewer",
+    "a wire rack",
+    "a second bowl for the cream",
+    "a sharp knife and chopping board",
+    "a palette knife or table knife"
    ]
   },
   {
