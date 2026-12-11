@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-# scripts/world_pantry.py — 10 Dec 2026 v5
+# scripts/world_pantry.py — 11 Dec 2026 v6
+# v6: popcorn kernels (USDA) and cooked turkey breast (CoFID), for the
+# new-recipe queue's spiced popcorn and turkey roll-ups.
 # v5: wholemeal flour (CoFID), for the new-recipe queue's soda bread.
 # v4: whey protein powder, for protein bars and bites (Graeme, 10 Dec 2026).
 # v3: the macro audit. Meat bought on the bone counted on the bone; duck
@@ -211,6 +213,12 @@ SPEC = [
   # v5: wholemeal flour, for the new soda bread (Graeme, 10 Dec 2026: "a full and impressive library").
   dict(slug='flour-wholemeal', name='Wholemeal flour', category='food_ambient', aliases=['wholemeal flour', 'plain wholemeal flour', 'wholewheat flour', 'whole wheat flour', 'wholemeal plain flour'], grams_per_ml=0.55,
        src=('uk', 'Flour, wheat, wholemeal')),
+  # v6: for the new healthy snacks (Graeme, 10 Dec 2026: "a full and impressive library").
+  dict(slug='popcorn-kernels', name='Popcorn kernels', category='food_ambient', aliases=['popcorn kernels', 'popping corn', 'unpopped popcorn', 'plain popcorn'],
+       src=('us', 'Snacks, popcorn, air-popped'),
+       basis_extra='Weighed unpopped: popping adds air, not weight.'),
+  dict(slug='turkey-breast-cooked', name='Turkey breast, cooked', category='food_fresh', aliases=['cooked turkey breast', 'cooked turkey', 'turkey breast slices', 'sliced cooked turkey', 'roast turkey slices'],
+       src=('uk', 'Turkey, breast, fillet, grilled, meat only')),
   dict(slug='five-spice', name='Chinese five-spice', category='food_ambient', aliases=['five spice', 'chinese five spice', '5 spice', 'five-spice powder'], grams_per_ml=0.45,
        src=('blend', {'star-anise': 1, 'cinnamon-ground': 1, 'fennel-seeds': 1, 'cloves': 1, 'black-pepper-ground': 1},
             'Worked out from its usual equal parts of star anise, cinnamon, fennel seed, cloves and pepper.')),
