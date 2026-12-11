@@ -1088,22 +1088,40 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 50,
+   "wait_minutes": 120,
+   "equipment": [
+    "a 23 cm round springform cake tin",
+    "baking paper and scissors",
+    "a medium pan with a heatproof bowl that sits on top",
+    "a large mixing bowl and an electric whisk",
+    "a large metal spoon or spatula",
+    "a sieve and a small bowl",
+    "a wire rack",
+    "oven gloves"
+   ],
    "method_note": "Dense on purpose. It should sink slightly in the middle.",
+   "course": "pudding",
    "ingredients": [
     {
      "ref": "dark-chocolate",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "broken into small pieces"
     },
     {
      "ref": "butter-block",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cubed"
     },
     {
      "ref": "egg-medium",
      "quantity": 5,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature"
     },
     {
      "ref": "sugar-caster",
@@ -1113,40 +1131,99 @@
     {
      "ref": "cocoa-powder",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sifted"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 170C. Line a round tin."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 170C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf in the middle of the oven."
     },
     {
-     "instruction": "Melt {{ing:dark-chocolate}} and {{ing:butter-block}} in a bowl over hot water."
+     "step_group": "Get ready",
+     "instruction": "Line the base and sides of the tin with baking paper. About 5 minutes.",
+     "about_min": 5,
+     "how": "Draw round the tin base on the paper and cut out the circle. Cut a long strip for the sides. A smear of butter holds the paper in place."
     },
     {
-     "instruction": "Let it cool 5 minutes.",
-     "note": "Hot chocolate will scramble the eggs.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Break {{ing:dark-chocolate}} into small pieces. Cube {{ing:butter-block}}. Put both in the heatproof bowl. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Pieces and cubes about 2 cm. Small pieces melt evenly and fast."
     },
     {
-     "instruction": "Whisk {{ing:egg-medium}} and {{ing:sugar-caster}} until pale and thick.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:sugar-caster}} into the large bowl. Crack in {{ing:egg-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "note": "Eggs at room temperature whisk up thicker. Take them out of the fridge 30 minutes before if you can."
     },
     {
-     "instruction": "Fold the chocolate in gently."
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:cocoa-powder}} into the sieve, sitting over the small bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Sift {{ing:cocoa-powder}} over and fold again."
+     "step_group": "Melt",
+     "instruction": "On a low heat, set the bowl over simmering water. Stir for 6 minutes, until melted.",
+     "duration_min": 6,
+     "how": "Put about 3 cm of water in the pan. The bowl must not touch the water. Stir gently with the spoon.",
+     "look_for": "Smooth, glossy and runny with no lumps. Grainy and stiff means it got too hot: lift it off and stir hard."
     },
     {
-     "instruction": "Pour into the tin. Bake 30 minutes.",
-     "duration_min": 30
+     "step_group": "Melt",
+     "instruction": "Lift the bowl off the pan. Leave the chocolate to cool for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Warm, not hot, when you touch the side of the bowl.",
+     "note": "Hot chocolate will scramble the eggs."
     },
     {
-     "instruction": "The middle should still wobble. Cool completely in the tin."
+     "step_group": "Mix",
+     "instruction": "Whisk the eggs and sugar on high for 5 minutes, until pale and thick.",
+     "duration_min": 5,
+     "how": "Use the electric whisk on its highest setting. Move it round the bowl so all of the mixture gets beaten.",
+     "look_for": "Pale, about doubled, and a trail of mixture sits on the surface for a few seconds when the whisk is lifted. Still runny: 2 minutes more."
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Fold the chocolate into the eggs with the metal spoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pour the chocolate down the side of the bowl. Cut down through the middle, then turn the mixture over, round the bowl. Gentle, so the air stays in.",
+     "look_for": "Even brown colour with no dark streaks, and still thick and airy. Flat and runny means it was stirred too hard.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "Mix",
+     "instruction": "Sift the cocoa over the mixture. Fold it in until there are no dry patches. About 1 minute.",
+     "about_min": 1,
+     "technique": "fold"
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Scrape the mixture into the tin. Smooth the top. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake at 170C for 30 minutes, until set at the edges with a wobbly middle.",
+     "duration_min": 30,
+     "look_for": "Puffed and cracked round the edge, the middle wobbling like set jelly when you nudge the tin. A liquid ripple in the middle: 5 minutes more."
+    },
+    {
+     "step_group": "Cool",
+     "instruction": "Cool completely in the tin on the rack, about 2 hours.",
+     "duration_min": 120,
+     "look_for": "Cold to the touch and sunk a little in the middle. The sinking is meant to happen."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Run a knife round the edge. Unclip the tin. Slide the cake onto a plate. About 2 minutes.",
+     "about_min": 2,
+     "how": "Peel the paper off the sides first, then slide a palette knife or fish slice under the base paper."
     }
    ],
-   "course": "pudding",
    "swaps": [
     {
      "instead": "butter",
@@ -2157,12 +2234,27 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 10,
+   "wait_minutes": 180,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a heatproof bowl",
+    "a small pan",
+    "a spatula or wooden spoon",
+    "a jug",
+    "six small cups, ramekins or glasses on a tray",
+    "cling film or small plates to cover"
+   ],
    "method_note": "Rich, so the pots are small. Make them in the morning for the evening.",
+   "course": "pudding",
    "ingredients": [
     {
      "ref": "dark-chocolate",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped into small pieces"
     },
     {
      "ref": "double-cream",
@@ -2182,36 +2274,71 @@
     {
      "ref": "raspberries",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed and patted dry"
     }
    ],
    "steps": [
     {
-     "instruction": "Break {{ing:dark-chocolate}} into small pieces in a heatproof bowl."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:dark-chocolate}} into small pieces. Put in the heatproof bowl. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Pieces about the size of a pea. Big chunks stay solid when the cream goes on."
     },
     {
-     "instruction": "Warm {{ing:double-cream}} and {{ing:sugar-caster}} in a pan for 4 minutes, until steaming.",
-     "note": "Steaming, not boiling. Bubbles at the edge mean it is ready.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Set out six small cups or glasses on a tray. About 1 minute.",
+     "about_min": 1,
+     "note": "A tray helps you carry them to the fridge without spilling."
     },
     {
-     "instruction": "Pour the cream over the chocolate. Leave 2 minutes.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:raspberries}}. Pat dry on kitchen paper. Chill for the end. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Stir slowly until smooth and glossy. Stir in {{ing:vanilla-extract}}."
+     "step_group": "The chocolate",
+     "instruction": "On a medium-low heat, warm {{ing:double-cream}} and {{ing:sugar-caster}} for 4 minutes, until steaming.",
+     "duration_min": 4,
+     "how": "Stir now and then so the sugar dissolves.",
+     "look_for": "Steam rising and small bubbles at the edge. Rising up the pan means it is boiling: lift it off straight away."
     },
     {
-     "instruction": "Pour into six small cups or glasses."
+     "step_group": "The chocolate",
+     "instruction": "Pour the hot cream over the chocolate. Leave for 2 minutes without stirring.",
+     "duration_min": 2,
+     "look_for": "The chocolate under the cream looks soft and starts to melt at the edges."
     },
     {
-     "instruction": "Chill at least 3 hours, until set."
+     "step_group": "The chocolate",
+     "instruction": "Stir slowly from the middle out for about 2 minutes, until smooth and glossy.",
+     "about_min": 2,
+     "how": "Start in small circles in the middle and widen them. Slow stirring keeps air bubbles out.",
+     "look_for": "Thick, dark and shiny with no flecks. Lumps left: set the bowl over a pan of hot water for a minute and stir."
     },
     {
-     "instruction": "Top with {{ing:raspberries}} to serve."
+     "step_group": "The chocolate",
+     "instruction": "Stir in {{ing:vanilla-extract}}. Pour into the jug. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Set",
+     "instruction": "Pour into the six cups. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pouring from a jug keeps the sides clean. Share it out evenly, then top up any that look low."
+    },
+    {
+     "step_group": "Set",
+     "instruction": "Cover. Chill in the fridge for at least 3 hours, until set.",
+     "duration_min": 180,
+     "look_for": "Firm when you tilt a cup, with no wobble in the middle. Still soft: another hour."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top each pot with the raspberries. About 1 minute.",
+     "about_min": 1
     }
    ],
-   "course": "pudding",
    "swaps": [
     {
      "instead": "cream",

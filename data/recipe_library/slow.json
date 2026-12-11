@@ -7832,13 +7832,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 140,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "a fine grater and a teaspoon",
+    "a small bowl",
+    "a sieve",
+    "a wooden spoon",
+    "oven gloves"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "butter-beans-tinned",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "olive-oil",
@@ -7848,17 +7861,20 @@
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "garam-masala",
@@ -7888,35 +7904,116 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Warm {{ing:olive-oil}} in a casserole on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:butter-beans-tinned}} in the sieve. Rinse. Set aside. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:onion-large}}, {{ing:garlic-clove}} and {{ing:ginger-fresh}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-large}}. Crush {{ing:garlic-clove}}. About 5 minutes.",
+     "about_min": 5,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:garam-masala}} and {{ing:turmeric-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon: it follows the bumps better than a peeler."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:coconut-milk-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:garam-masala}} and {{ing:turmeric-ground}} into the small bowl. About 1 minute.",
+     "about_min": 1,
+     "note": "Turmeric stains worktops and fingers. Wipe any spills straight away."
     },
     {
-     "instruction": "Drain {{ing:butter-beans-tinned}}. Add to the casserole. Cover."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-coriander}}. Set aside for the end. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook in the oven 2 hours, until the sauce is thick and rich.",
-     "duration_min": 120
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the casserole for 1 minute.",
+     "about_min": 1,
+     "look_for": "The oil runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Stir in {{ing:spinach}} until wilted. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, fry the onion, garlic and ginger for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two so nothing catches on the bottom.",
+     "look_for": "Onion soft, see-through and golden at the edges. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "On a low heat, stir in the spices for 1 minute.",
+     "about_min": 1,
+     "how": "Keep stirring so the spices cook in the oil rather than sit on the hot base.",
+     "look_for": "The onion turns yellow and it smells warm and toasty. Smelling sharp or burnt: add the tomatoes straight away.",
+     "technique": "toast-spices"
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "Pour in {{ing:chopped-tomatoes-tinned}} and {{ing:coconut-milk-tinned}}. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake the coconut milk tin before opening: it separates. Scrape the brown bits off the bottom into the sauce."
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "On a high heat, bring the sauce to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over the surface. A hard, spitting boil: turn it down.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Bubbling gently at the edges when you lift the lid. Boiling hard: turn the oven down 10 degrees."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Stir the butter beans into the casserole. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use oven gloves: the lid and pot are very hot. Stir gently so the beans stay whole."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook at 150C for 1 hour more, until the sauce is thick and rich.",
+     "duration_min": 60,
+     "look_for": "Sauce thick and glossy, beans soft and creamy but still whole. Too thin: 15 minutes more with the lid off."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "On a low heat on the hob, stir in {{ing:spinach}} for 2 minutes, until wilted.",
+     "duration_min": 2,
+     "how": "Add the spinach a handful at a time. It looks like far too much and shrinks to almost nothing.",
+     "look_for": "Dark green, soft and folded through the sauce. Grey and stringy means it has cooked too long.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the curry. Add salt if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. About 1 minute.",
+     "about_min": 1
     }
    ]
   }

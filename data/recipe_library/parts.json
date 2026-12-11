@@ -19444,6 +19444,88 @@
    ]
   },
   {
+   "slug": "part-spr-chickpea-traybake-dressing",
+   "name": "Dressing (from New potato, asparagus and chickpea traybake)",
+   "part": "Dressing",
+   "part_of": {
+    "slug": "spr-chickpea-traybake",
+    "name": "New potato, asparagus and chickpea traybake"
+   },
+   "cuisine": "Spring",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 9,
+   "cook_minutes": 0,
+   "method_note": "Part of New potato, asparagus and chickpea traybake, on its own.",
+   "ingredients": [
+    {
+     "ref": "olive-oil",
+     "quantity": 45,
+     "unit": "ml"
+    },
+    {
+     "ref": "lemon",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "juiced"
+    },
+    {
+     "ref": "garlic-clove",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "finely chopped"
+    },
+    {
+     "ref": "fresh-parsley",
+     "quantity": 20,
+     "unit": "g",
+     "prep": "finely chopped"
+    },
+    {
+     "ref": "fresh-mint",
+     "quantity": 10,
+     "unit": "g",
+     "prep": "leaves finely chopped"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:olive-oil}}. Toss the potatoes and onion in the tin with 2 tbsp. Keep the rest. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Finely chop {{ing:fresh-parsley}}, {{ing:fresh-mint}} leaves and {{ing:garlic-clove}} together. About 5 minutes.",
+     "about_min": 5,
+     "while_waiting": true,
+     "how": "Pile them up and keep chopping and gathering until it is fine, like a rough paste."
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Mix in the small bowl with the juice of {{ing:lemon}} and the rest of the oil. About 2 minutes.",
+     "about_min": 2,
+     "while_waiting": true
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large roasting tin",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a small bowl",
+    "a citrus juicer",
+    "oven gloves"
+   ]
+  },
+  {
    "slug": "part-pf-tomato-olive-salmon-dressing",
    "name": "Dressing (from Pan-fried salmon with warm tomato and olive dressing)",
    "part": "Dressing",
@@ -22008,6 +22090,131 @@
      "instruction": "Pour through the sieve into the jug, pressing the vegetables. Taste for salt.",
      "about_min": 2
     }
+   ]
+  },
+  {
+   "slug": "part-spr-tofu-greens-noodles-greens",
+   "name": "Greens (from Crispy tofu with spring greens and noodles)",
+   "part": "Greens",
+   "part_of": {
+    "slug": "spr-tofu-greens-noodles",
+    "name": "Crispy tofu with spring greens and noodles"
+   },
+   "cuisine": "Spring",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 9,
+   "cook_minutes": 15,
+   "method_note": "Part of Crispy tofu with spring greens and noodles, on its own.",
+   "ingredients": [
+    {
+     "ref": "tofu-firm",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "pressed, cut into 2 cm cubes"
+    },
+    {
+     "ref": "vegetable-oil",
+     "quantity": 30,
+     "unit": "ml"
+    },
+    {
+     "ref": "rice-noodles-dry",
+     "quantity": 200,
+     "unit": "g"
+    },
+    {
+     "ref": "garlic-clove",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "crushed"
+    },
+    {
+     "ref": "ginger-fresh",
+     "quantity": 15,
+     "unit": "ml",
+     "prep": "peeled and finely grated"
+    },
+    {
+     "ref": "spring-greens",
+     "quantity": 200,
+     "unit": "g",
+     "prep": "thick stalks removed, finely shredded"
+    },
+    {
+     "ref": "soy-sauce",
+     "quantity": 45,
+     "unit": "ml"
+    },
+    {
+     "ref": "sesame-oil",
+     "quantity": 15,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Wrap {{ing:tofu-firm}} in kitchen paper. Press under a heavy pan for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "The paper soaked through and the tofu firmer to the touch.",
+     "note": "Pressed tofu fries crisp instead of steaming."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Peel and grate {{ing:ginger-fresh}}. About 4 minutes.",
+     "about_min": 4,
+     "while_waiting": true
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut the thick stalks from {{ing:spring-greens}}. Shred the leaves finely. About 4 minutes.",
+     "about_min": 4,
+     "while_waiting": true,
+     "technique": "shred-cabbage"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:rice-noodles-dry}} in the heatproof bowl. Boil the kettle. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The greens",
+     "instruction": "On a medium heat, fry the garlic and ginger in the oil left in the wok for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Sizzling and fragrant, still pale. Browning: add the greens straight away."
+    },
+    {
+     "step_group": "The greens",
+     "instruction": "On a high heat, stir-fry the greens for 3 minutes, until bright and wilted.",
+     "duration_min": 3,
+     "how": "Keep everything moving with the spoon.",
+     "look_for": "Bright green, glossy and barely softened. Dull and dark means overdone.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "The greens",
+     "instruction": "Add the noodles, tofu and soy mix. Toss on a high heat for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Noodles evenly brown from the soy and piping hot."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "kitchen paper and a heavy pan for pressing",
+    "a sharp knife and chopping board",
+    "a fine grater and a teaspoon",
+    "a mixing bowl",
+    "a heatproof bowl and a kettle",
+    "a colander",
+    "a wok or large frying pan",
+    "a slotted spoon"
    ]
   },
   {
@@ -29482,6 +29689,125 @@
     "a sieve",
     "a sharp knife and chopping board",
     "kitchen paper"
+   ]
+  },
+  {
+   "slug": "part-spr-asparagus-pea-risotto-risotto",
+   "name": "Risotto (from Asparagus and pea risotto)",
+   "part": "Risotto",
+   "part_of": {
+    "slug": "spr-asparagus-pea-risotto",
+    "name": "Asparagus and pea risotto"
+   },
+   "cuisine": "Spring",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 12,
+   "cook_minutes": 27,
+   "method_note": "Part of Asparagus and pea risotto, on its own.",
+   "ingredients": [
+    {
+     "ref": "stock-vegetable",
+     "quantity": 1200,
+     "unit": "ml"
+    },
+    {
+     "ref": "butter-unsalted",
+     "quantity": 30,
+     "unit": "g"
+    },
+    {
+     "ref": "onion-medium",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "chopped"
+    },
+    {
+     "ref": "rice-arborio-dry",
+     "quantity": 300,
+     "unit": "g"
+    },
+    {
+     "ref": "asparagus",
+     "quantity": 12,
+     "unit": "item",
+     "prep": "woody ends snapped off, cut into 3 cm lengths"
+    },
+    {
+     "ref": "peas-frozen",
+     "quantity": 150,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Snap the woody ends off {{ing:asparagus}}. Cut into 3 cm lengths. About 4 minutes.",
+     "about_min": 4
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:rice-arborio-dry}}. Set {{ing:peas-frozen}} by the hob. About 1 minute.",
+     "about_min": 1,
+     "note": "Risotto needs stirring from start to finish, so have everything out first."
+    },
+    {
+     "step_group": "The risotto",
+     "instruction": "On a low heat, warm {{ing:stock-vegetable}} in the medium pan. Keep it hot. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Steaming, with no more than a lazy bubble."
+    },
+    {
+     "step_group": "The risotto",
+     "instruction": "On a medium heat, melt {{ing:butter-unsalted}} in the wide pan, about 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The risotto",
+     "instruction": "On a medium heat, fry the onion for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two.",
+     "look_for": "Soft and see-through with no brown. Browning: turn the heat down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "The risotto",
+     "instruction": "On a medium heat, stir in the rice for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Every grain coated and shiny, the edges turning see-through."
+    },
+    {
+     "step_group": "The risotto",
+     "instruction": "On a medium heat, add the hot stock a ladle at a time, stirring, for 13 minutes.",
+     "duration_min": 13,
+     "how": "Wait for each ladle to soak in before adding the next. Stir often.",
+     "look_for": "Creamy and loose, the rice swelling but still chalky in the middle."
+    },
+    {
+     "step_group": "The risotto",
+     "instruction": "On a medium heat, stir in the asparagus and peas. Keep adding stock for 5 minutes more.",
+     "duration_min": 5,
+     "look_for": "Rice tender with a slight bite, loose enough to spread slowly on a plate. Out of stock: use hot water."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a medium pan for the stock, with a ladle",
+    "a wide, heavy pan (about 28 cm)",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a wooden spoon"
    ]
   },
   {
