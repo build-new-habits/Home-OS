@@ -1824,13 +1824,28 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 16,
+   "equipment": [
+    "a wok or your widest frying pan",
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "kitchen paper",
+    "a plate",
+    "tongs",
+    "a large heatproof bowl",
+    "a kettle",
+    "a colander"
+   ],
    "method_note": "Have everything cut before the wok goes on. It moves fast.",
    "course": "main",
    "ingredients": [
     {
      "ref": "king-prawns-raw",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "patted dry"
     },
     {
      "ref": "vegetable-oil",
@@ -1840,12 +1855,14 @@
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into thin matchsticks"
     },
     {
      "ref": "red-cabbage",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely shredded"
     },
     {
      "ref": "peanut-butter",
@@ -1860,7 +1877,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "rice-noodles-dry",
@@ -1870,28 +1888,79 @@
    ],
    "steps": [
     {
-     "instruction": "Pat {{ing:king-prawns-raw}} dry."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:king-prawns-raw}} dry with kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pull out any dark vein along the back with the tip of a knife. Dry prawns sizzle; wet ones stew.",
+     "note": "Wash your hands and the board after handling raw prawns."
     },
     {
-     "instruction": "Mix {{ing:peanut-butter}}, {{ing:soy-sauce}} and {{ing:lime}} with 3 tbsp water."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Cut into thin matchsticks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut into 6 cm lengths, slice each thinly, then stack the slices and cut into strips."
     },
     {
-     "instruction": "Get {{ing:rice-noodles-dry}} ready: soak or heat as the packet says."
+     "step_group": "Get ready",
+     "instruction": "Finely shred {{ing:red-cabbage}}, cutting out the hard core. About 3 minutes.",
+     "about_min": 3,
+     "technique": "shred-cabbage"
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wok on the highest heat until it shimmers."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. Whisk with {{ing:peanut-butter}}, {{ing:soy-sauce}} and 3 tbsp warm water until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use a fork in the small bowl. Warm water from the kettle loosens the peanut butter.",
+     "look_for": "Smooth and pourable, like single cream. Too thick: another spoonful of water."
     },
     {
-     "instruction": "Stir-fry {{ing:king-prawns-raw}} 3 minutes, until browned. Lift out.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Line everything up by the hob in the order it goes in. About 1 minute.",
+     "about_min": 1,
+     "note": "Once the wok is hot, everything happens in about 10 minutes. There is no time to chop then."
     },
     {
-     "instruction": "Stir-fry {{ing:carrot-medium}} and {{ing:red-cabbage}} 3 minutes, until bright but crisp.",
-     "duration_min": 3
+     "step_group": "Noodles",
+     "instruction": "Cover {{ing:rice-noodles-dry}} with freshly boiled water. Soak for the packet time, about 6 minutes.",
+     "duration_min": 6,
+     "how": "Push them under with a fork and separate them once or twice.",
+     "look_for": "Soft and bendy with no hard white middle. Mushy means too long.",
+     "technique": "cook-noodles"
     },
     {
-     "instruction": "Return the king prawn. Add the sauce and {{ing:rice-noodles-dry}}. Toss 1 minute until glossy.",
-     "duration_min": 1
+     "step_group": "Noodles",
+     "instruction": "Drain the noodles. Rinse under the cold tap. About 1 minute.",
+     "about_min": 1,
+     "how": "Rinsing stops them sticking together while you stir-fry."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, warm {{ing:vegetable-oil}} in the wok for 1 minute, until shimmering.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water. Smoking hard means too hot: lift the wok off for a moment."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, stir-fry the prawns for 3 minutes, until pink. Lift onto a plate.",
+     "duration_min": 3,
+     "how": "Spread them out and turn them once they colour underneath.",
+     "look_for": "Pink all over and curled into a loose C. A tight O means overcooked and rubbery; any grey: 30 seconds more.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Add the carrot and cabbage. On a high heat, stir-fry for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Glossy, bright and still crunchy. Limp and dull means too long.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Return the prawns. Add the sauce and noodles. On a high heat, toss for 2 minutes.",
+     "duration_min": 2,
+     "how": "Lift and turn the noodles through everything with tongs.",
+     "look_for": "Noodles evenly coated and glossy, steaming hot all through. Sticking: add a splash of water.",
+     "note": "Contains crustaceans. Contains peanuts, soya and wheat (soy sauce)."
     }
    ]
   },
@@ -1907,13 +1976,30 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 17,
+   "equipment": [
+    "a wok or your widest frying pan",
+    "a sharp knife and chopping board",
+    "a spatula",
+    "a fine grater and a teaspoon",
+    "a small bowl",
+    "kitchen paper",
+    "a heavy pan or a few tins for pressing",
+    "a plate",
+    "tongs",
+    "a large saucepan",
+    "a colander"
+   ],
    "method_note": "Have everything cut before the wok goes on. It moves fast.",
    "course": "main",
    "ingredients": [
     {
      "ref": "tofu-firm",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, pressed and cut into 2 cm cubes"
     },
     {
      "ref": "vegetable-oil",
@@ -1923,12 +2009,14 @@
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into thin strips"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into thin wedges"
     },
     {
      "ref": "soy-sauce",
@@ -1938,12 +2026,14 @@
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "egg-noodles-dry",
@@ -1953,28 +2043,93 @@
    ],
    "steps": [
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into cubes."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tofu-firm}}. Wrap in kitchen paper. Press under a heavy pan for 10 minutes.",
+     "duration_min": 10,
+     "how": "Set it on a plate with the pan or a couple of tins on top. Do the vegetables while it presses.",
+     "look_for": "The paper soaked through and the block a little flatter and firmer. Pressed tofu browns instead of steaming."
     },
     {
-     "instruction": "Mix {{ing:soy-sauce}}, {{ing:garlic-clove}} and {{ing:ginger-fresh}} with 3 tbsp water."
+     "step_group": "Get ready",
+     "instruction": "Cut the pressed tofu into 2 cm cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Slice the block into 2 cm slabs, then across both ways. Handle the cubes gently; they break when warm."
     },
     {
-     "instruction": "Get {{ing:egg-noodles-dry}} ready: soak or heat as the packet says."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into thin strips. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wok on the highest heat until it shimmers."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:onion-medium}}. Cut into thin wedges through the root. About 2 minutes.",
+     "about_min": 2,
+     "how": "Halve it from top to root, then cut each half into 4 wedges so the layers hold together."
     },
     {
-     "instruction": "Stir-fry {{ing:tofu-firm}} 6 minutes, until browned. Lift out.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Stir-fry {{ing:pepper-bell}} and {{ing:onion-medium}} 3 minutes, until bright but crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}} and finely grate it. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon."
     },
     {
-     "instruction": "Return the tofu. Add the sauce and {{ing:egg-noodles-dry}}. Toss 1 minute until glossy.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:soy-sauce}}, the garlic and ginger with 3 tbsp water in the small bowl. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Line everything up by the hob in the order it goes in. About 1 minute.",
+     "about_min": 1,
+     "note": "Once the wok is hot, everything happens in about 10 minutes. There is no time to chop then."
+    },
+    {
+     "step_group": "Noodles",
+     "instruction": "On a high heat, cook {{ing:egg-noodles-dry}} in a large pan of boiling water for the packet time, about 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Soft but still springy when bitten.",
+     "technique": "cook-noodles"
+    },
+    {
+     "step_group": "Noodles",
+     "instruction": "Drain the noodles. Rinse under the cold tap. About 1 minute.",
+     "about_min": 1,
+     "how": "Rinsing stops them sticking together while you stir-fry."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, warm {{ing:vegetable-oil}} in the wok for 1 minute, until shimmering.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water. Smoking hard means too hot: lift the wok off for a moment."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, stir-fry the tofu for 6 minutes, until golden. Lift onto a plate.",
+     "duration_min": 6,
+     "how": "Spread the cubes out and leave them 1 minute before turning, so a crust forms. Turn with a spatula, not a spoon.",
+     "look_for": "Golden and crisp on most sides. Sticking to the wok means it was turned too soon: leave it another 30 seconds.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Add the pepper and onion. On a high heat, stir-fry for 3 minutes, until crisp-tender.",
+     "duration_min": 3,
+     "look_for": "Bright colours, edges starting to catch, still with a crunch. Floppy and dull means too long.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Return the tofu. Add the sauce and noodles. On a high heat, toss for 2 minutes.",
+     "duration_min": 2,
+     "how": "Lift and turn the noodles through everything with tongs.",
+     "look_for": "Noodles evenly coated and glossy, steaming hot all through. Sticking: add a splash of water.",
+     "note": "Contains soya (tofu, soy sauce) and wheat (soy sauce). Egg noodles contain egg and wheat. Egg noodles are not vegan: use egg-free noodles for a vegan dish."
     }
    ]
   },
@@ -1989,13 +2144,29 @@
     "vegetarian",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 13,
+   "equipment": [
+    "a wok or your widest frying pan",
+    "a sharp knife and chopping board",
+    "a spatula",
+    "a small bowl",
+    "kitchen paper",
+    "a heavy pan or a few tins for pressing",
+    "a plate",
+    "tongs",
+    "a microwave",
+    "a serving bowl"
+   ],
    "method_note": "Have everything cut before the wok goes on. It moves fast.",
    "course": "main",
    "ingredients": [
     {
      "ref": "tofu-firm",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, pressed and cut into 2 cm cubes"
     },
     {
      "ref": "vegetable-oil",
@@ -2005,12 +2176,14 @@
     {
      "ref": "broccoli-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets"
     },
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm lengths"
     },
     {
      "ref": "soy-sauce",
@@ -2030,33 +2203,90 @@
     {
      "ref": "rice-white-cooked",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pouches, squeezed to break up"
     }
    ],
    "steps": [
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into cubes."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tofu-firm}}. Wrap in kitchen paper. Press under a heavy pan for 10 minutes.",
+     "duration_min": 10,
+     "how": "Set it on a plate with the pan or a couple of tins on top. Do the vegetables while it presses.",
+     "look_for": "The paper soaked through and the block a little flatter and firmer. Pressed tofu browns instead of steaming."
     },
     {
-     "instruction": "Mix {{ing:soy-sauce}}, {{ing:mirin}} and {{ing:honey}} with 3 tbsp water."
+     "step_group": "Get ready",
+     "instruction": "Cut the pressed tofu into 2 cm cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Slice the block into 2 cm slabs, then across both ways. Handle the cubes gently; they break when warm."
     },
     {
-     "instruction": "Get {{ing:rice-white-cooked}} ready: soak or heat as the packet says."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into small florets. Peel and slice the stalk thinly. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Florets about the size of a large grape, so they cook in 3 minutes.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wok on the highest heat until it shimmers."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:spring-onion}}. Cut into 3 cm lengths. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir-fry {{ing:tofu-firm}} 6 minutes, until browned. Lift out.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:soy-sauce}}, {{ing:mirin}} and {{ing:honey}} with 3 tbsp water in the small bowl. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir until the honey dissolves."
     },
     {
-     "instruction": "Stir-fry {{ing:broccoli-head}} and {{ing:spring-onion}} 3 minutes, until bright but crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Line everything up by the hob in the order it goes in. About 1 minute.",
+     "about_min": 1,
+     "note": "Once the wok is hot, everything happens in about 10 minutes. There is no time to chop then."
     },
     {
-     "instruction": "Return the tofu. Add the sauce and {{ing:rice-white-cooked}}. Toss 1 minute until glossy.",
-     "duration_min": 1
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, warm {{ing:vegetable-oil}} in the wok for 1 minute, until shimmering.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water. Smoking hard means too hot: lift the wok off for a moment."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, stir-fry the tofu for 6 minutes, until golden. Lift onto a plate.",
+     "duration_min": 6,
+     "how": "Spread the cubes out and leave them 1 minute before turning, so a crust forms. Turn with a spatula, not a spoon.",
+     "look_for": "Golden and crisp on most sides. Sticking to the wok means it was turned too soon: leave it another 30 seconds.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, stir-fry the broccoli and spring onion for 3 minutes, adding 2 tbsp water halfway.",
+     "duration_min": 3,
+     "how": "The splash of water steams the broccoli so the stalks soften. Keep tossing.",
+     "look_for": "Broccoli bright green and tender with a crunch. Dull olive green means too long.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Return the tofu. Pour in the sauce. On a high heat, bubble for 2 minutes, until glossy.",
+     "duration_min": 2,
+     "how": "Keep the heat high so the sauce thickens and clings. Turn the tofu gently so it stays whole.",
+     "look_for": "Sauce reduced to a sticky glaze coating everything. Burning at the edges: add a splash of water."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Heat {{ing:rice-white-cooked}} in the microwave for the packet time, about 2 minutes.",
+     "duration_min": 2,
+     "how": "Squeeze the pouches first to break up the rice, and tear the corner open as the packet says.",
+     "look_for": "Steaming hot all through, grains soft and separate.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the rice into bowls. Top with the stir-fry and its sauce. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains soya (tofu, soy sauce) and wheat (soy sauce). Honey is not for babies under 1. Leftover rice must be cooled fast, chilled and eaten within a day."
     }
    ]
   },
@@ -2072,13 +2302,30 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 17,
+   "equipment": [
+    "a wok or your widest frying pan",
+    "a sharp knife and chopping board",
+    "a spatula",
+    "a fine grater and a teaspoon",
+    "a small bowl",
+    "kitchen paper",
+    "a heavy pan or a few tins for pressing",
+    "a plate",
+    "tongs",
+    "a large saucepan",
+    "a colander"
+   ],
    "method_note": "Have everything cut before the wok goes on. It moves fast.",
    "course": "main",
    "ingredients": [
     {
      "ref": "tofu-firm",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, pressed and cut into 2 cm cubes"
     },
     {
      "ref": "vegetable-oil",
@@ -2088,12 +2335,14 @@
     {
      "ref": "pak-choi",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "stalks sliced, leaves halved"
     },
     {
      "ref": "beansprouts",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed and drained"
     },
     {
      "ref": "hoisin-sauce",
@@ -2108,7 +2357,8 @@
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "egg-noodles-dry",
@@ -2118,28 +2368,87 @@
    ],
    "steps": [
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into cubes."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tofu-firm}}. Wrap in kitchen paper. Press under a heavy pan for 10 minutes.",
+     "duration_min": 10,
+     "how": "Set it on a plate with the pan or a couple of tins on top. Do the vegetables while it presses.",
+     "look_for": "The paper soaked through and the block a little flatter and firmer. Pressed tofu browns instead of steaming."
     },
     {
-     "instruction": "Mix {{ing:hoisin-sauce}}, {{ing:soy-sauce}} and {{ing:ginger-fresh}} with 3 tbsp water."
+     "step_group": "Get ready",
+     "instruction": "Cut the pressed tofu into 2 cm cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Slice the block into 2 cm slabs, then across both ways. Handle the cubes gently; they break when warm."
     },
     {
-     "instruction": "Get {{ing:egg-noodles-dry}} ready: soak or heat as the packet says."
+     "step_group": "Get ready",
+     "instruction": "Separate the leaves of {{ing:pak-choi}}. Wash. Slice the stalks; halve the leaves. About 3 minutes.",
+     "about_min": 3,
+     "how": "Keep the stalks and leaves in separate piles; the stalks go in first."
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wok on the highest heat until it shimmers."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:beansprouts}} in the colander. Leave to drain. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir-fry {{ing:tofu-firm}} 6 minutes, until browned. Lift out.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}} and finely grate it. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon."
     },
     {
-     "instruction": "Stir-fry {{ing:pak-choi}} and {{ing:beansprouts}} 3 minutes, until bright but crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:hoisin-sauce}}, {{ing:soy-sauce}} and the ginger with 3 tbsp water in the small bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Return the tofu. Add the sauce and {{ing:egg-noodles-dry}}. Toss 1 minute until glossy.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Line everything up by the hob in the order it goes in. About 1 minute.",
+     "about_min": 1,
+     "note": "Once the wok is hot, everything happens in about 10 minutes. There is no time to chop then."
+    },
+    {
+     "step_group": "Noodles",
+     "instruction": "On a high heat, cook {{ing:egg-noodles-dry}} in a large pan of boiling water for the packet time, about 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Soft but still springy when bitten.",
+     "technique": "cook-noodles"
+    },
+    {
+     "step_group": "Noodles",
+     "instruction": "Drain the noodles. Rinse under the cold tap. About 1 minute.",
+     "about_min": 1,
+     "how": "Rinsing stops them sticking together while you stir-fry."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, warm {{ing:vegetable-oil}} in the wok for 1 minute, until shimmering.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water. Smoking hard means too hot: lift the wok off for a moment."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, stir-fry the tofu for 6 minutes, until golden. Lift onto a plate.",
+     "duration_min": 6,
+     "how": "Spread the cubes out and leave them 1 minute before turning, so a crust forms. Turn with a spatula, not a spoon.",
+     "look_for": "Golden and crisp on most sides. Sticking to the wok means it was turned too soon: leave it another 30 seconds.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, stir-fry the pak choi stalks 1 minute, then leaves and beansprouts 2 minutes.",
+     "duration_min": 3,
+     "look_for": "Leaves wilted and bright green, stalks and sprouts still crunchy. Watery and limp means too long.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Return the tofu. Add the sauce and noodles. On a high heat, toss for 2 minutes.",
+     "duration_min": 2,
+     "how": "Lift and turn the noodles through everything with tongs.",
+     "look_for": "Noodles evenly coated and glossy, steaming hot all through. Sticking: add a splash of water.",
+     "note": "Contains soya (tofu, soy sauce, hoisin) and wheat (soy sauce, most hoisin). Egg noodles contain egg and wheat. Egg noodles are not vegan: use egg-free noodles for a vegan dish."
     }
    ]
   },
@@ -2155,13 +2464,30 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 19,
+   "equipment": [
+    "a wok or your widest frying pan",
+    "a sharp knife and chopping board",
+    "a spatula",
+    "a small bowl",
+    "kitchen paper",
+    "a heavy pan or a few tins for pressing",
+    "a plate",
+    "tongs",
+    "a large heatproof bowl",
+    "a kettle",
+    "a colander"
+   ],
    "method_note": "Have everything cut before the wok goes on. It moves fast.",
    "course": "main",
    "ingredients": [
     {
      "ref": "tofu-firm",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, pressed and cut into 2 cm cubes"
     },
     {
      "ref": "vegetable-oil",
@@ -2171,12 +2497,14 @@
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into thin matchsticks"
     },
     {
      "ref": "red-cabbage",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely shredded"
     },
     {
      "ref": "peanut-butter",
@@ -2191,7 +2519,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "rice-noodles-dry",
@@ -2201,28 +2530,85 @@
    ],
    "steps": [
     {
-     "instruction": "Press {{ing:tofu-firm}}. Cut into cubes."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tofu-firm}}. Wrap in kitchen paper. Press under a heavy pan for 10 minutes.",
+     "duration_min": 10,
+     "how": "Set it on a plate with the pan or a couple of tins on top. Do the vegetables while it presses.",
+     "look_for": "The paper soaked through and the block a little flatter and firmer. Pressed tofu browns instead of steaming."
     },
     {
-     "instruction": "Mix {{ing:peanut-butter}}, {{ing:soy-sauce}} and {{ing:lime}} with 3 tbsp water."
+     "step_group": "Get ready",
+     "instruction": "Cut the pressed tofu into 2 cm cubes. About 2 minutes.",
+     "about_min": 2,
+     "how": "Slice the block into 2 cm slabs, then across both ways. Handle the cubes gently; they break when warm."
     },
     {
-     "instruction": "Get {{ing:rice-noodles-dry}} ready: soak or heat as the packet says."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Cut into thin matchsticks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut into 6 cm lengths, slice each thinly, then stack the slices and cut into strips."
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wok on the highest heat until it shimmers."
+     "step_group": "Get ready",
+     "instruction": "Finely shred {{ing:red-cabbage}}, cutting out the hard core. About 3 minutes.",
+     "about_min": 3,
+     "technique": "shred-cabbage"
     },
     {
-     "instruction": "Stir-fry {{ing:tofu-firm}} 6 minutes, until browned. Lift out.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. Whisk with {{ing:peanut-butter}}, {{ing:soy-sauce}} and 3 tbsp warm water until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use a fork in the small bowl. Warm water from the kettle loosens the peanut butter.",
+     "look_for": "Smooth and pourable, like single cream. Too thick: another spoonful of water."
     },
     {
-     "instruction": "Stir-fry {{ing:carrot-medium}} and {{ing:red-cabbage}} 3 minutes, until bright but crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Line everything up by the hob in the order it goes in. About 1 minute.",
+     "about_min": 1,
+     "note": "Once the wok is hot, everything happens in about 10 minutes. There is no time to chop then."
     },
     {
-     "instruction": "Return the tofu. Add the sauce and {{ing:rice-noodles-dry}}. Toss 1 minute until glossy.",
-     "duration_min": 1
+     "step_group": "Noodles",
+     "instruction": "Cover {{ing:rice-noodles-dry}} with freshly boiled water. Soak for the packet time, about 6 minutes.",
+     "duration_min": 6,
+     "how": "Push them under with a fork and separate them once or twice.",
+     "look_for": "Soft and bendy with no hard white middle. Mushy means too long.",
+     "technique": "cook-noodles"
+    },
+    {
+     "step_group": "Noodles",
+     "instruction": "Drain the noodles. Rinse under the cold tap. About 1 minute.",
+     "about_min": 1,
+     "how": "Rinsing stops them sticking together while you stir-fry."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, warm {{ing:vegetable-oil}} in the wok for 1 minute, until shimmering.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water. Smoking hard means too hot: lift the wok off for a moment."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, stir-fry the tofu for 6 minutes, until golden. Lift onto a plate.",
+     "duration_min": 6,
+     "how": "Spread the cubes out and leave them 1 minute before turning, so a crust forms. Turn with a spatula, not a spoon.",
+     "look_for": "Golden and crisp on most sides. Sticking to the wok means it was turned too soon: leave it another 30 seconds.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Add the carrot and cabbage. On a high heat, stir-fry for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Glossy, bright and still crunchy. Limp and dull means too long.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Return the tofu. Add the sauce and noodles. On a high heat, toss for 2 minutes.",
+     "duration_min": 2,
+     "how": "Lift and turn the noodles through everything with tongs.",
+     "look_for": "Noodles evenly coated and glossy, steaming hot all through. Sticking: add a splash of water.",
+     "note": "Contains peanuts, soya (tofu, soy sauce) and wheat (soy sauce)."
     }
    ]
   },
@@ -2236,13 +2622,27 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 16,
+   "cook_minutes": 15,
+   "equipment": [
+    "a wok or your widest frying pan",
+    "a sharp knife and chopping board",
+    "a fine grater and a teaspoon",
+    "a small bowl",
+    "a plate",
+    "tongs",
+    "a large saucepan",
+    "a colander"
+   ],
    "method_note": "Have everything cut before the wok goes on. It moves fast.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-tenderloin",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and thinly sliced (5 mm)"
     },
     {
      "ref": "vegetable-oil",
@@ -2252,12 +2652,14 @@
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into thin strips"
     },
     {
      "ref": "onion-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into thin wedges"
     },
     {
      "ref": "soy-sauce",
@@ -2267,12 +2669,14 @@
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "egg-noodles-dry",
@@ -2282,28 +2686,87 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:pork-tenderloin}} thinly."
+     "step_group": "Get ready",
+     "instruction": "Trim the silvery skin from {{ing:pork-tenderloin}}. Slice into rounds about 5 mm thick. About 5 minutes.",
+     "about_min": 5,
+     "how": "Slide the knife tip under the thin shiny skin and cut it away. Wash the board, knife and your hands afterwards.",
+     "note": "Keep raw pork away from the vegetables."
     },
     {
-     "instruction": "Mix {{ing:soy-sauce}}, {{ing:garlic-clove}} and {{ing:ginger-fresh}} with 3 tbsp water."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into thin strips. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Get {{ing:egg-noodles-dry}} ready: soak or heat as the packet says."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:onion-medium}}. Cut into thin wedges through the root. About 2 minutes.",
+     "about_min": 2,
+     "how": "Halve it from top to root, then cut each half into 4 wedges so the layers hold together."
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wok on the highest heat until it shimmers."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely chop {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Stir-fry {{ing:pork-tenderloin}} 4 minutes, until browned. Lift out.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}} and finely grate it. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon."
     },
     {
-     "instruction": "Stir-fry {{ing:pepper-bell}} and {{ing:onion-medium}} 3 minutes, until bright but crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:soy-sauce}}, the garlic and ginger with 3 tbsp water in the small bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Return the pork. Add the sauce and {{ing:egg-noodles-dry}}. Toss 1 minute until glossy.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Line everything up by the hob in the order it goes in. About 1 minute.",
+     "about_min": 1,
+     "note": "Once the wok is hot, everything happens in about 10 minutes. There is no time to chop then."
+    },
+    {
+     "step_group": "Noodles",
+     "instruction": "On a high heat, cook {{ing:egg-noodles-dry}} in a large pan of boiling water for the packet time, about 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Soft but still springy when bitten.",
+     "technique": "cook-noodles"
+    },
+    {
+     "step_group": "Noodles",
+     "instruction": "Drain the noodles. Rinse under the cold tap. About 1 minute.",
+     "about_min": 1,
+     "how": "Rinsing stops them sticking together while you stir-fry."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, warm {{ing:vegetable-oil}} in the wok for 1 minute, until shimmering.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water. Smoking hard means too hot: lift the wok off for a moment."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, stir-fry the pork for 4 minutes, until cooked through. Lift onto a plate.",
+     "duration_min": 4,
+     "how": "Do it in two batches if the wok is crowded, or the pork stews instead of browning.",
+     "look_for": "Browned at the edges with no pink inside, or 70C in the thickest slice. Still pink: 1 minute more.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Add the pepper and onion. On a high heat, stir-fry for 3 minutes, until crisp-tender.",
+     "duration_min": 3,
+     "look_for": "Bright colours, edges starting to catch, still with a crunch. Floppy and dull means too long.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Return the pork. Add the sauce and noodles. On a high heat, toss for 2 minutes.",
+     "duration_min": 2,
+     "how": "Lift and turn the noodles through everything with tongs.",
+     "look_for": "Noodles evenly coated and glossy, steaming hot all through. Sticking: add a splash of water.",
+     "note": "Contains soya and wheat (soy sauce). Egg noodles contain egg and wheat."
     }
    ]
   },
@@ -2317,13 +2780,26 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 11,
+   "equipment": [
+    "a wok or your widest frying pan",
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "a plate",
+    "tongs",
+    "a microwave",
+    "a serving bowl"
+   ],
    "method_note": "Have everything cut before the wok goes on. It moves fast.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-tenderloin",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and thinly sliced (5 mm)"
     },
     {
      "ref": "vegetable-oil",
@@ -2333,12 +2809,14 @@
     {
      "ref": "broccoli-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets"
     },
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm lengths"
     },
     {
      "ref": "soy-sauce",
@@ -2358,33 +2836,84 @@
     {
      "ref": "rice-white-cooked",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pouches, squeezed to break up"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:pork-tenderloin}} thinly."
+     "step_group": "Get ready",
+     "instruction": "Trim the silvery skin from {{ing:pork-tenderloin}}. Slice into rounds about 5 mm thick. About 5 minutes.",
+     "about_min": 5,
+     "how": "Slide the knife tip under the thin shiny skin and cut it away. Wash the board, knife and your hands afterwards.",
+     "note": "Keep raw pork away from the vegetables."
     },
     {
-     "instruction": "Mix {{ing:soy-sauce}}, {{ing:mirin}} and {{ing:honey}} with 3 tbsp water."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into small florets. Peel and slice the stalk thinly. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Florets about the size of a large grape, so they cook in 3 minutes.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Get {{ing:rice-white-cooked}} ready: soak or heat as the packet says."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:spring-onion}}. Cut into 3 cm lengths. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wok on the highest heat until it shimmers."
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:soy-sauce}}, {{ing:mirin}} and {{ing:honey}} with 3 tbsp water in the small bowl. About 1 minute.",
+     "about_min": 1,
+     "how": "Stir until the honey dissolves."
     },
     {
-     "instruction": "Stir-fry {{ing:pork-tenderloin}} 4 minutes, until browned. Lift out.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Line everything up by the hob in the order it goes in. About 1 minute.",
+     "about_min": 1,
+     "note": "Once the wok is hot, everything happens in about 10 minutes. There is no time to chop then."
     },
     {
-     "instruction": "Stir-fry {{ing:broccoli-head}} and {{ing:spring-onion}} 3 minutes, until bright but crisp.",
-     "duration_min": 3
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, warm {{ing:vegetable-oil}} in the wok for 1 minute, until shimmering.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water. Smoking hard means too hot: lift the wok off for a moment."
     },
     {
-     "instruction": "Return the pork. Add the sauce and {{ing:rice-white-cooked}}. Toss 1 minute until glossy.",
-     "duration_min": 1
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, stir-fry the pork for 4 minutes, until cooked through. Lift onto a plate.",
+     "duration_min": 4,
+     "how": "Do it in two batches if the wok is crowded, or the pork stews instead of browning.",
+     "look_for": "Browned at the edges with no pink inside, or 70C in the thickest slice. Still pink: 1 minute more.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, stir-fry the broccoli and spring onion for 3 minutes, adding 2 tbsp water halfway.",
+     "duration_min": 3,
+     "how": "The splash of water steams the broccoli so the stalks soften. Keep tossing.",
+     "look_for": "Broccoli bright green and tender with a crunch. Dull olive green means too long.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Return the pork. Pour in the sauce. On a high heat, bubble for 2 minutes, until glossy.",
+     "duration_min": 2,
+     "how": "Keep the heat high so the sauce thickens and clings.",
+     "look_for": "Sauce reduced to a sticky glaze coating everything. Burning at the edges: add a splash of water."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Heat {{ing:rice-white-cooked}} in the microwave for the packet time, about 2 minutes.",
+     "duration_min": 2,
+     "how": "Squeeze the pouches first to break up the rice, and tear the corner open as the packet says.",
+     "look_for": "Steaming hot all through, grains soft and separate.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the rice into bowls. Top with the stir-fry and its sauce. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains soya and wheat (soy sauce). Honey is not for babies under 1. Leftover rice must be cooled fast, chilled and eaten within a day."
     }
    ]
   },
@@ -2399,13 +2928,27 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 17,
+   "equipment": [
+    "a wok or your widest frying pan",
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "a plate",
+    "tongs",
+    "a large heatproof bowl",
+    "a kettle",
+    "a colander"
+   ],
    "method_note": "Have everything cut before the wok goes on. It moves fast.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-tenderloin",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and thinly sliced (5 mm)"
     },
     {
      "ref": "vegetable-oil",
@@ -2415,12 +2958,14 @@
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into thin strips"
     },
     {
      "ref": "sugar-snap-peas",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved on the diagonal"
     },
     {
      "ref": "sweet-chilli-sauce",
@@ -2430,7 +2975,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fish-sauce",
@@ -2445,28 +2991,76 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:pork-tenderloin}} thinly."
+     "step_group": "Get ready",
+     "instruction": "Trim the silvery skin from {{ing:pork-tenderloin}}. Slice into rounds about 5 mm thick. About 5 minutes.",
+     "about_min": 5,
+     "how": "Slide the knife tip under the thin shiny skin and cut it away. Wash the board, knife and your hands afterwards.",
+     "note": "Keep raw pork away from the vegetables."
     },
     {
-     "instruction": "Mix {{ing:sweet-chilli-sauce}}, {{ing:lime}} and {{ing:fish-sauce}} with 3 tbsp water."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into thin strips. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Get {{ing:rice-noodles-dry}} ready: soak or heat as the packet says."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:sugar-snap-peas}} on the diagonal. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wok on the highest heat until it shimmers."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. Mix with {{ing:sweet-chilli-sauce}}, {{ing:fish-sauce}} and 3 tbsp water. About 2 minutes.",
+     "about_min": 2,
+     "how": "Roll the lime hard on the board first to get more juice. Mix in the small bowl."
     },
     {
-     "instruction": "Stir-fry {{ing:pork-tenderloin}} 4 minutes, until browned. Lift out.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Line everything up by the hob in the order it goes in. About 1 minute.",
+     "about_min": 1,
+     "note": "Once the wok is hot, everything happens in about 10 minutes. There is no time to chop then."
     },
     {
-     "instruction": "Stir-fry {{ing:pepper-bell}} and {{ing:sugar-snap-peas}} 3 minutes, until bright but crisp.",
-     "duration_min": 3
+     "step_group": "Noodles",
+     "instruction": "Cover {{ing:rice-noodles-dry}} with freshly boiled water. Soak for the packet time, about 6 minutes.",
+     "duration_min": 6,
+     "how": "Push them under with a fork and separate them once or twice.",
+     "look_for": "Soft and bendy with no hard white middle. Mushy means too long.",
+     "technique": "cook-noodles"
     },
     {
-     "instruction": "Return the pork. Add the sauce and {{ing:rice-noodles-dry}}. Toss 1 minute until glossy.",
-     "duration_min": 1
+     "step_group": "Noodles",
+     "instruction": "Drain the noodles. Rinse under the cold tap. About 1 minute.",
+     "about_min": 1,
+     "how": "Rinsing stops them sticking together while you stir-fry."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, warm {{ing:vegetable-oil}} in the wok for 1 minute, until shimmering.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water. Smoking hard means too hot: lift the wok off for a moment."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, stir-fry the pork for 4 minutes, until cooked through. Lift onto a plate.",
+     "duration_min": 4,
+     "how": "Do it in two batches if the wok is crowded, or the pork stews instead of browning.",
+     "look_for": "Browned at the edges with no pink inside, or 70C in the thickest slice. Still pink: 1 minute more.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Add the pepper and sugar snaps. On a high heat, stir-fry for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Bright green and red, still crunchy when bitten. Wrinkled sugar snaps mean too long.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Return the pork. Add the sauce and noodles. On a high heat, toss for 2 minutes.",
+     "duration_min": 2,
+     "how": "Lift and turn the noodles through everything with tongs.",
+     "look_for": "Noodles evenly coated and glossy, steaming hot all through. Sticking: add a splash of water.",
+     "note": "Contains fish (fish sauce). Check the sweet chilli sauce label if you need it gluten free."
     }
    ]
   },
@@ -2480,13 +3074,27 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 15,
+   "equipment": [
+    "a wok or your widest frying pan",
+    "a sharp knife and chopping board",
+    "a fine grater and a teaspoon",
+    "a small bowl",
+    "a plate",
+    "tongs",
+    "a large saucepan",
+    "a colander"
+   ],
    "method_note": "Have everything cut before the wok goes on. It moves fast.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-tenderloin",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and thinly sliced (5 mm)"
     },
     {
      "ref": "vegetable-oil",
@@ -2496,12 +3104,14 @@
     {
      "ref": "pak-choi",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "stalks sliced, leaves halved"
     },
     {
      "ref": "beansprouts",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rinsed and drained"
     },
     {
      "ref": "hoisin-sauce",
@@ -2516,7 +3126,8 @@
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled and finely grated"
     },
     {
      "ref": "egg-noodles-dry",
@@ -2526,28 +3137,81 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:pork-tenderloin}} thinly."
+     "step_group": "Get ready",
+     "instruction": "Trim the silvery skin from {{ing:pork-tenderloin}}. Slice into rounds about 5 mm thick. About 5 minutes.",
+     "about_min": 5,
+     "how": "Slide the knife tip under the thin shiny skin and cut it away. Wash the board, knife and your hands afterwards.",
+     "note": "Keep raw pork away from the vegetables."
     },
     {
-     "instruction": "Mix {{ing:hoisin-sauce}}, {{ing:soy-sauce}} and {{ing:ginger-fresh}} with 3 tbsp water."
+     "step_group": "Get ready",
+     "instruction": "Separate the leaves of {{ing:pak-choi}}. Wash. Slice the stalks; halve the leaves. About 3 minutes.",
+     "about_min": 3,
+     "how": "Keep the stalks and leaves in separate piles; the stalks go in first."
     },
     {
-     "instruction": "Get {{ing:egg-noodles-dry}} ready: soak or heat as the packet says."
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:beansprouts}} in the colander. Leave to drain. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wok on the highest heat until it shimmers."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:ginger-fresh}} and finely grate it. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon."
     },
     {
-     "instruction": "Stir-fry {{ing:pork-tenderloin}} 4 minutes, until browned. Lift out.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:hoisin-sauce}}, {{ing:soy-sauce}} and the ginger with 3 tbsp water in the small bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir-fry {{ing:pak-choi}} and {{ing:beansprouts}} 3 minutes, until bright but crisp.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Line everything up by the hob in the order it goes in. About 1 minute.",
+     "about_min": 1,
+     "note": "Once the wok is hot, everything happens in about 10 minutes. There is no time to chop then."
     },
     {
-     "instruction": "Return the pork. Add the sauce and {{ing:egg-noodles-dry}}. Toss 1 minute until glossy.",
-     "duration_min": 1
+     "step_group": "Noodles",
+     "instruction": "On a high heat, cook {{ing:egg-noodles-dry}} in a large pan of boiling water for the packet time, about 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Soft but still springy when bitten.",
+     "technique": "cook-noodles"
+    },
+    {
+     "step_group": "Noodles",
+     "instruction": "Drain the noodles. Rinse under the cold tap. About 1 minute.",
+     "about_min": 1,
+     "how": "Rinsing stops them sticking together while you stir-fry."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, warm {{ing:vegetable-oil}} in the wok for 1 minute, until shimmering.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water. Smoking hard means too hot: lift the wok off for a moment."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, stir-fry the pork for 4 minutes, until cooked through. Lift onto a plate.",
+     "duration_min": 4,
+     "how": "Do it in two batches if the wok is crowded, or the pork stews instead of browning.",
+     "look_for": "Browned at the edges with no pink inside, or 70C in the thickest slice. Still pink: 1 minute more.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, stir-fry the pak choi stalks 1 minute, then leaves and beansprouts 2 minutes.",
+     "duration_min": 3,
+     "look_for": "Leaves wilted and bright green, stalks and sprouts still crunchy. Watery and limp means too long.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Return the pork. Add the sauce and noodles. On a high heat, toss for 2 minutes.",
+     "duration_min": 2,
+     "how": "Lift and turn the noodles through everything with tongs.",
+     "look_for": "Noodles evenly coated and glossy, steaming hot all through. Sticking: add a splash of water.",
+     "note": "Contains soya and wheat (soy sauce, and most hoisin). Egg noodles contain egg and wheat."
     }
    ]
   },
@@ -2561,13 +3225,27 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 17,
+   "equipment": [
+    "a wok or your widest frying pan",
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "a plate",
+    "tongs",
+    "a large heatproof bowl",
+    "a kettle",
+    "a colander"
+   ],
    "method_note": "Have everything cut before the wok goes on. It moves fast.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-tenderloin",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed and thinly sliced (5 mm)"
     },
     {
      "ref": "vegetable-oil",
@@ -2577,12 +3255,14 @@
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into thin matchsticks"
     },
     {
      "ref": "red-cabbage",
      "quantity": 150,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely shredded"
     },
     {
      "ref": "peanut-butter",
@@ -2597,7 +3277,8 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "rice-noodles-dry",
@@ -2607,28 +3288,79 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:pork-tenderloin}} thinly."
+     "step_group": "Get ready",
+     "instruction": "Trim the silvery skin from {{ing:pork-tenderloin}}. Slice into rounds about 5 mm thick. About 5 minutes.",
+     "about_min": 5,
+     "how": "Slide the knife tip under the thin shiny skin and cut it away. Wash the board, knife and your hands afterwards.",
+     "note": "Keep raw pork away from the vegetables."
     },
     {
-     "instruction": "Mix {{ing:peanut-butter}}, {{ing:soy-sauce}} and {{ing:lime}} with 3 tbsp water."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Cut into thin matchsticks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut into 6 cm lengths, slice each thinly, then stack the slices and cut into strips."
     },
     {
-     "instruction": "Get {{ing:rice-noodles-dry}} ready: soak or heat as the packet says."
+     "step_group": "Get ready",
+     "instruction": "Finely shred {{ing:red-cabbage}}, cutting out the hard core. About 3 minutes.",
+     "about_min": 3,
+     "technique": "shred-cabbage"
     },
     {
-     "instruction": "Heat {{ing:vegetable-oil}} in a wok on the highest heat until it shimmers."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. Whisk with {{ing:peanut-butter}}, {{ing:soy-sauce}} and 3 tbsp warm water until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use a fork in the small bowl. Warm water from the kettle loosens the peanut butter.",
+     "look_for": "Smooth and pourable, like single cream. Too thick: another spoonful of water."
     },
     {
-     "instruction": "Stir-fry {{ing:pork-tenderloin}} 4 minutes, until browned. Lift out.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Line everything up by the hob in the order it goes in. About 1 minute.",
+     "about_min": 1,
+     "note": "Once the wok is hot, everything happens in about 10 minutes. There is no time to chop then."
     },
     {
-     "instruction": "Stir-fry {{ing:carrot-medium}} and {{ing:red-cabbage}} 3 minutes, until bright but crisp.",
-     "duration_min": 3
+     "step_group": "Noodles",
+     "instruction": "Cover {{ing:rice-noodles-dry}} with freshly boiled water. Soak for the packet time, about 6 minutes.",
+     "duration_min": 6,
+     "how": "Push them under with a fork and separate them once or twice.",
+     "look_for": "Soft and bendy with no hard white middle. Mushy means too long.",
+     "technique": "cook-noodles"
     },
     {
-     "instruction": "Return the pork. Add the sauce and {{ing:rice-noodles-dry}}. Toss 1 minute until glossy.",
-     "duration_min": 1
+     "step_group": "Noodles",
+     "instruction": "Drain the noodles. Rinse under the cold tap. About 1 minute.",
+     "about_min": 1,
+     "how": "Rinsing stops them sticking together while you stir-fry."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, warm {{ing:vegetable-oil}} in the wok for 1 minute, until shimmering.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and moves like water. Smoking hard means too hot: lift the wok off for a moment."
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "On a high heat, stir-fry the pork for 4 minutes, until cooked through. Lift onto a plate.",
+     "duration_min": 4,
+     "how": "Do it in two batches if the wok is crowded, or the pork stews instead of browning.",
+     "look_for": "Browned at the edges with no pink inside, or 70C in the thickest slice. Still pink: 1 minute more.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Add the carrot and cabbage. On a high heat, stir-fry for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Glossy, bright and still crunchy. Limp and dull means too long.",
+     "technique": "stir-fry"
+    },
+    {
+     "step_group": "Stir-fry",
+     "instruction": "Return the pork. Add the sauce and noodles. On a high heat, toss for 2 minutes.",
+     "duration_min": 2,
+     "how": "Lift and turn the noodles through everything with tongs.",
+     "look_for": "Noodles evenly coated and glossy, steaming hot all through. Sticking: add a splash of water.",
+     "note": "Contains peanuts, soya and wheat (soy sauce)."
     }
    ]
   }
