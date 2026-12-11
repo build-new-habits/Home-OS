@@ -4652,6 +4652,127 @@
    ]
   },
   {
+   "slug": "part-spr-lemon-drizzle-batter",
+   "name": "Batter (from Lemon drizzle loaf)",
+   "part": "Batter",
+   "part_of": {
+    "slug": "spr-lemon-drizzle",
+    "name": "Lemon drizzle loaf"
+   },
+   "cuisine": "Spring",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 8,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 15,
+   "cook_minutes": 60,
+   "method_note": "Part of Lemon drizzle loaf, on its own.",
+   "ingredients": [
+    {
+     "ref": "butter-unsalted",
+     "quantity": 225,
+     "unit": "g",
+     "prep": "softened"
+    },
+    {
+     "ref": "sugar-caster",
+     "quantity": 225,
+     "unit": "g"
+    },
+    {
+     "ref": "egg-medium",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "at room temperature"
+    },
+    {
+     "ref": "flour-self-raising",
+     "quantity": 225,
+     "unit": "g"
+    },
+    {
+     "ref": "lemon",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "zested, then juiced"
+    },
+    {
+     "ref": "icing-sugar",
+     "quantity": 100,
+     "unit": "g",
+     "prep": "sifted"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:butter-unsalted}} and {{ing:egg-medium}} out of the fridge 1 hour before.",
+     "duration_min": 60,
+     "look_for": "A finger leaves a dent in the butter with no push, but it is not greasy or melting.",
+     "note": "Room-temperature eggs are less likely to curdle the mixture."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:lemon}}, then juice into the cup. About 4 minutes.",
+     "about_min": 4,
+     "how": "Zest first: it is hard to zest a squeezed lemon.",
+     "look_for": "Only the yellow skin. White pith tastes bitter."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Sift {{ing:icing-sugar}} into the small bowl. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}} for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "look_for": "Pale, light and fluffy, noticeably bigger. Still yellow and gritty: keep going.",
+     "note": "Contains milk (butter).",
+     "technique": "cream-butter-sugar"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs one at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Beat well after each before adding the next.",
+     "look_for": "Smooth and glossy. Looking curdled: beat in 1 tbsp of the flour.",
+     "note": "Contains egg."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in {{ing:flour-self-raising}} and the lemon zest. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut down with the metal spoon, lift and turn the bowl. Stop as soon as no flour shows.",
+     "look_for": "No dry pockets of flour. Over-mixing knocks the air out.",
+     "note": "Contains wheat (gluten).",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Scrape into the tin and level the top. About 1 minute.",
+     "about_min": 1
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a 900 g loaf tin",
+    "baking paper and scissors",
+    "a fine grater or zester",
+    "a citrus juicer",
+    "a cup",
+    "a jug",
+    "a sieve and a small bowl",
+    "a large mixing bowl",
+    "an electric hand whisk or wooden spoon",
+    "a large metal spoon",
+    "a skewer",
+    "a wire rack"
+   ]
+  },
+  {
    "slug": "part-bk-cake-lemon-poppy-batter",
    "name": "Batter (from Lemon drizzle traybake)",
    "part": "Batter",
@@ -9833,6 +9954,88 @@
    ]
   },
   {
+   "slug": "part-st-fish-mussels-steamed-broth",
+   "name": "Broth (from Steamed mussels with lemongrass and coconut)",
+   "part": "Broth",
+   "part_of": {
+    "slug": "st-fish-mussels-steamed",
+    "name": "Steamed mussels with lemongrass and coconut"
+   },
+   "cuisine": "Thai",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 10,
+   "cook_minutes": 3,
+   "method_note": "Part of Steamed mussels with lemongrass and coconut, on its own.",
+   "ingredients": [
+    {
+     "ref": "lemongrass",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "outer layer removed, bashed, finely sliced"
+    },
+    {
+     "ref": "coconut-milk-tinned",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "shaken"
+    },
+    {
+     "ref": "lime",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "zested, then juiced"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Peel the tough outer layer off {{ing:lemongrass}}. Bash with the knife handle, then slice finely. About 3 minutes.",
+     "about_min": 3,
+     "how": "Trim the root end and the dry top. Bashing opens it up so it gives more flavour.",
+     "look_for": "Thin pale rings. Woody pieces will not soften: leave them out."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:lime}}, then juice it. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Shake {{ing:coconut-milk-tinned}}. Pour into the pan with the lemongrass and lime zest. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "On a medium heat, bring to a gentle bubble, about 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small bubbles all over and a strong lemongrass smell. A hard boil can split the coconut milk."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "On a low heat, simmer for 3 minutes so the lemongrass flavours the broth.",
+     "duration_min": 3,
+     "look_for": "Smooth and creamy. Oily spots or grainy bits mean it has boiled too hard: turn it down.",
+     "technique": "simmer"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large, deep pan with a tight lid",
+    "a sharp knife and chopping board",
+    "a fine grater or zester",
+    "a citrus juicer",
+    "a wooden spoon",
+    "a ladle",
+    "4 warm bowls"
+   ]
+  },
+  {
    "slug": "part-hob-soup-tom-kha-broth",
    "name": "Broth (from Thai coconut chicken soup)",
    "part": "Broth",
@@ -12393,6 +12596,82 @@
    ]
   },
   {
+   "slug": "part-spr-rhubarb-fool-cream",
+   "name": "Cream (from Rhubarb and ginger fool)",
+   "part": "Cream",
+   "part_of": {
+    "slug": "spr-rhubarb-fool",
+    "name": "Rhubarb and ginger fool"
+   },
+   "cuisine": "Spring",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 11,
+   "cook_minutes": 0,
+   "method_note": "Part of Rhubarb and ginger fool, on its own.",
+   "ingredients": [
+    {
+     "ref": "rhubarb",
+     "quantity": 400,
+     "unit": "g",
+     "prep": "trimmed, cut into 2 cm lengths"
+    },
+    {
+     "ref": "double-cream",
+     "quantity": 300,
+     "unit": "ml",
+     "prep": "chilled"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:rhubarb}}. Cut it into 2 cm lengths. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut off the dry base and any leaf.",
+     "note": "Rhubarb leaves are poisonous. Throw them away."
+    },
+    {
+     "step_group": "The cream",
+     "instruction": "Whip {{ing:double-cream}} for about 3 minutes, to soft peaks.",
+     "about_min": 3,
+     "how": "Use the large bowl. Stop and check often near the end.",
+     "look_for": "Holds a soft curl that flops over at the tip. Grainy and stiff has gone too far: stop at once.",
+     "note": "Cream is made from milk.",
+     "technique": "whip-cream"
+    },
+    {
+     "step_group": "The cream",
+     "instruction": "Fold the rhubarb through the cream in 3 or 4 turns, leaving ripples. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut down through the middle with the metal spoon, lift and turn. Stop while it is still streaky.",
+     "look_for": "Pink and white streaks. Mixed smooth and pink still tastes good.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The cream",
+     "instruction": "Spoon into the 4 glasses. About 2 minutes.",
+     "about_min": 2
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a medium pan with a lid",
+    "a wooden spoon",
+    "a shallow bowl",
+    "a large mixing bowl",
+    "an electric hand whisk or balloon whisk",
+    "a large metal spoon",
+    "4 glasses"
+   ]
+  },
+  {
    "slug": "part-lux-honey-saffron-ice-cream-cream",
    "name": "Cream (from Saffron, honey and pistachio ice cream (no churn))",
    "part": "Cream",
@@ -14075,6 +14354,98 @@
     "a baking dish (about 1.5 litres)",
     "a large mixing bowl",
     "scales"
+   ]
+  },
+  {
+   "slug": "part-spr-rhubarb-crumble-crumble",
+   "name": "Crumble topping (from Rhubarb crumble)",
+   "part": "Crumble topping",
+   "part_of": {
+    "slug": "spr-rhubarb-crumble",
+    "name": "Rhubarb crumble"
+   },
+   "cuisine": "Spring",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 16,
+   "cook_minutes": 0,
+   "method_note": "Part of Rhubarb crumble, on its own.",
+   "ingredients": [
+    {
+     "ref": "rhubarb",
+     "quantity": 600,
+     "unit": "g",
+     "prep": "trimmed, cut into 3 cm lengths"
+    },
+    {
+     "ref": "sugar-caster",
+     "quantity": 100,
+     "unit": "g"
+    },
+    {
+     "ref": "flour-plain",
+     "quantity": 150,
+     "unit": "g"
+    },
+    {
+     "ref": "butter-unsalted",
+     "quantity": 100,
+     "unit": "g",
+     "prep": "cold, cut into 1 cm cubes"
+    },
+    {
+     "ref": "sugar-demerara",
+     "quantity": 50,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:rhubarb}}. Cut it into 3 cm lengths. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut off the dry base and any leaf. Halve very thick stalks lengthways first.",
+     "look_for": "Even pieces, so they soften at the same time.",
+     "note": "Rhubarb leaves are poisonous. Throw them away."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into 1 cm cubes. Keep it cold. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cold butter gives a crisper crumble. Put it back in the fridge until you need it.",
+     "note": "Butter is made from milk."
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Rub the butter into {{ing:flour-plain}} with your fingertips for 5 minutes, until like breadcrumbs.",
+     "about_min": 5,
+     "how": "Lift the flour and butter and rub between your fingertips, letting it fall back into the bowl. Keep your palms out of it.",
+     "look_for": "Even, sandy crumbs with no lumps of butter bigger than a pea. Greasy and clumping: chill the bowl 10 minutes.",
+     "note": "Contains wheat (gluten).",
+     "technique": "rub-in"
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:sugar-demerara}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the rhubarb without pressing down. About 2 minutes.",
+     "about_min": 2,
+     "how": "Loose crumbs bake crisp; pressed ones turn stodgy."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a baking dish (about 20 x 25 cm, 1.5 litre)",
+    "a large mixing bowl",
+    "a baking tray"
    ]
   },
   {
@@ -40797,6 +41168,87 @@
     "a sieve over a large jug",
     "a citrus squeezer",
     "a shallow freezer box with a lid",
+    "a fork"
+   ]
+  },
+  {
+   "slug": "part-spr-lemon-elderflower-sorbet-syrup",
+   "name": "Syrup (from Lemon and elderflower sorbet)",
+   "part": "Syrup",
+   "part_of": {
+    "slug": "spr-lemon-elderflower-sorbet",
+    "name": "Lemon and elderflower sorbet"
+   },
+   "cuisine": "Spring",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 6,
+   "cook_minutes": 34,
+   "method_note": "Part of Lemon and elderflower sorbet, on its own.",
+   "ingredients": [
+    {
+     "ref": "sugar-caster",
+     "quantity": 200,
+     "unit": "g"
+    },
+    {
+     "ref": "water",
+     "quantity": 500,
+     "unit": "ml"
+    },
+    {
+     "ref": "lemon",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "juiced"
+    },
+    {
+     "ref": "elderflower-cordial",
+     "quantity": 60,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}} through the small sieve. About 5 minutes.",
+     "about_min": 5,
+     "how": "Roll each lemon firmly on the board first; it gives more juice.",
+     "look_for": "About 160 ml of juice, with no pips."
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Put {{ing:sugar-caster}} and {{ing:water}} in the pan. On a medium-low heat, stir for 4 minutes.",
+     "duration_min": 4,
+     "how": "Stir until every grain has gone. It does not need to boil.",
+     "look_for": "Clear syrup with no grains on the spoon or the bottom of the pan."
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Pour into the jug. Leave to cool for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Room temperature to the touch. Warm syrup freezes slowly and forms big crystals."
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Stir in the lemon juice and {{ing:elderflower-cordial}}. About 1 minute.",
+     "about_min": 1
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a citrus juicer and a small sieve",
+    "a medium pan",
+    "a wooden spoon",
+    "a jug",
+    "a shallow freezer-proof box with a lid (about 1 litre)",
     "a fork"
    ]
   },

@@ -2689,12 +2689,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 7,
+   "equipment": [
+    "a colander",
+    "a sharp knife and chopping board",
+    "a large, wide frying pan or wok",
+    "a wooden spoon"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "spring-greens",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "washed, thick stalks cut out, shredded (1 cm)"
     },
     {
      "ref": "olive-oil",
@@ -2704,31 +2714,65 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Shred {{ing:spring-greens}}, leaving out the thickest stalks."
+     "step_group": "Get ready",
+     "instruction": "Wash {{ing:spring-greens}} in the colander. Cut out the thickest stalks. About 2 minutes.",
+     "about_min": 2,
+     "how": "Fold each leaf in half along the stalk and run the knife down beside it. Thin stalks can stay in."
     },
     {
-     "instruction": "Put a wide pan on a medium heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Roll the leaves up tightly and shred them about 1 cm wide. About 4 minutes.",
+     "about_min": 4,
+     "how": "Stack a few leaves, roll them like a cigar and slice across the roll.",
+     "look_for": "Ribbons about 1 cm wide. Wider pieces take longer to soften.",
+     "technique": "shred-cabbage"
     },
     {
-     "instruction": "Slice {{ing:garlic-clove}}. Fry 1 minute.",
-     "duration_min": 1
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. Cut {{ing:lemon}} in half. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Thin, even slices of garlic, so they all colour at the same rate."
     },
     {
-     "instruction": "Add the greens and a splash of water. Stir-fry 4 minutes, until tender.",
-     "duration_min": 4
+     "step_group": "Cook",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the wide pan for 1 minute.",
+     "about_min": 1,
+     "look_for": "The oil runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Cook",
+     "instruction": "On a medium heat, fry the garlic for 1 minute, until it smells sweet.",
+     "duration_min": 1,
+     "how": "Stir all the time so the slices do not stick together.",
+     "look_for": "Pale gold at the edges and smelling sweet. Brown garlic tastes bitter: wipe the pan and start again with fresh."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add the greens and 2 tbsp water. On a medium-high heat, stir-fry for 4 minutes.",
+     "duration_min": 4,
+     "how": "Toss every 30 seconds so the leaves on top get to the hot pan. The water makes steam that helps them wilt.",
+     "look_for": "Dark green and wilted, stalks tender with a little bite. Dull olive green and soft means they have gone too long.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Off the heat, squeeze over the lemon. Taste and add salt. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips.",
+     "note": "The lemon goes on at the end. Cooked in, it turns the greens a dull colour.",
+     "technique": "season-taste"
     }
    ]
   },
@@ -2743,12 +2787,23 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 14,
+   "equipment": [
+    "a vegetable peeler or brush",
+    "a sharp knife and chopping board",
+    "a wide pan with a lid",
+    "measuring spoons",
+    "a wooden spoon"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "carrot-medium",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed, halved lengthways"
     },
     {
      "ref": "butter-unsalted",
@@ -2763,23 +2818,56 @@
     {
      "ref": "fresh-thyme",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sprigs, left whole"
     }
    ],
    "steps": [
     {
-     "instruction": "Halve {{ing:carrot-medium}} lengthways."
+     "step_group": "Get ready",
+     "instruction": "Scrub or peel {{ing:carrot-medium}}. Trim off the tops. About 4 minutes.",
+     "about_min": 4,
+     "how": "Young carrots only need a scrub under the cold tap. Peel older ones thinly."
     },
     {
-     "instruction": "Put in a pan with {{ing:butter-unsalted}}, {{ing:honey}} and a splash of water."
+     "step_group": "Get ready",
+     "instruction": "Halve each carrot lengthways. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Even halves. Quarter any very fat ones so they all cook in the same time."
     },
     {
-     "instruction": "Cover. Cook 8 minutes on a medium heat.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:honey}}. Set {{ing:fresh-thyme}} by the hob. About 1 minute.",
+     "about_min": 1,
+     "how": "Dip the spoon in hot water first and the honey slides off it."
     },
     {
-     "instruction": "Uncover. Add {{ing:fresh-thyme}}. Cook 4 minutes, until glossy.",
-     "duration_min": 4
+     "step_group": "Cook",
+     "instruction": "Put the carrots, {{ing:butter-unsalted}}, the honey and 4 tbsp water in the pan. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread the carrots out so they sit in one layer, cut side down where they fit."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Cover. On a medium heat, cook for 8 minutes, until nearly tender.",
+     "duration_min": 8,
+     "how": "Shake the pan once or twice without lifting the lid.",
+     "look_for": "A knife slides in with a little resistance in the middle. Hissing and smelling of caramel early: add a splash of water.",
+     "technique": "test-tender"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Take off the lid. Add the thyme. On a medium heat, cook for 4 minutes, until glossy.",
+     "duration_min": 4,
+     "how": "Toss every minute so the carrots roll in the glaze as it thickens.",
+     "look_for": "The liquid has become a sticky glaze coating the carrots, edges lightly golden. Dark brown and smoking: the honey is burning, take it off the heat."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift out the thyme stalks. Season with a pinch of salt. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains milk (butter). Honey is not suitable for babies under 1.",
+     "technique": "season-taste"
     }
    ]
   },
@@ -2796,22 +2884,34 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a teaspoon",
+    "a small jar with a lid",
+    "a serving bowl"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "radish",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, thinly sliced"
     },
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved, seeded, thinly sliced"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "white-wine-vinegar",
@@ -2826,16 +2926,46 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:radish}} and {{ing:cucumber}} thinly."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:radish}} and slice thinly, about 2 mm. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off the root and leaves. Slice with the flat side down so they do not roll.",
+     "look_for": "Thin pink-edged coins you can almost see light through."
     },
     {
-     "instruction": "Tear in {{ing:fresh-mint}} leaves."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cucumber}} lengthways. Scrape out the seeds with the teaspoon. About 2 minutes.",
+     "about_min": 2,
+     "how": "Run the teaspoon down the middle. The seeds hold most of the water and make a salad soggy."
     },
     {
-     "instruction": "Whisk {{ing:white-wine-vinegar}} with {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Slice the cucumber thinly into half-moons. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Slices about 3 mm thick, close to the radish in size."
     },
     {
-     "instruction": "Toss with the salad as you serve it."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The dressing",
+     "instruction": "Shake {{ing:white-wine-vinegar}} and {{ing:olive-oil}} in the jar with a pinch of salt. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Cloudy and blended. It separates as it stands: shake again before pouring.",
+     "technique": "make-dressing"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Put the radish and cucumber in the bowl. Tear in the mint. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour over the dressing and toss as you serve. About 1 minute.",
+     "about_min": 1,
+     "note": "Dressed early, the cucumber goes limp and the bowl fills with water."
     }
    ]
   },
@@ -2849,12 +2979,22 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 16,
+   "cook_minutes": 40,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a baking dish (about 20 x 25 cm, 1.5 litre)",
+    "a large mixing bowl",
+    "a baking tray"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "rhubarb",
      "quantity": 600,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed, cut into 3 cm lengths"
     },
     {
      "ref": "sugar-caster",
@@ -2869,7 +3009,8 @@
     {
      "ref": "butter-unsalted",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cold, cut into 1 cm cubes"
     },
     {
      "ref": "sugar-demerara",
@@ -2879,23 +3020,63 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. Put the baking tray on the middle shelf. About 1 minute.",
+     "about_min": 1,
+     "how": "The tray catches any juice that bubbles over."
     },
     {
-     "instruction": "Cut {{ing:rhubarb}} into short lengths. Toss with {{ing:sugar-caster}} in a baking dish."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:rhubarb}}. Cut it into 3 cm lengths. About 6 minutes.",
+     "about_min": 6,
+     "how": "Cut off the dry base and any leaf. Halve very thick stalks lengthways first.",
+     "look_for": "Even pieces, so they soften at the same time.",
+     "note": "Rhubarb leaves are poisonous. Throw them away."
     },
     {
-     "instruction": "Rub {{ing:butter-unsalted}} into {{ing:flour-plain}} until it looks like breadcrumbs."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:butter-unsalted}} into 1 cm cubes. Keep it cold. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cold butter gives a crisper crumble. Put it back in the fridge until you need it.",
+     "note": "Butter is made from milk."
     },
     {
-     "instruction": "Stir in {{ing:sugar-demerara}}."
+     "step_group": "The fruit",
+     "instruction": "Toss the rhubarb with {{ing:sugar-caster}} in the baking dish. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread it in an even layer."
     },
     {
-     "instruction": "Scatter over the rhubarb."
+     "step_group": "The crumble",
+     "instruction": "Rub the butter into {{ing:flour-plain}} with your fingertips for 5 minutes, until like breadcrumbs.",
+     "about_min": 5,
+     "how": "Lift the flour and butter and rub between your fingertips, letting it fall back into the bowl. Keep your palms out of it.",
+     "look_for": "Even, sandy crumbs with no lumps of butter bigger than a pea. Greasy and clumping: chill the bowl 10 minutes.",
+     "note": "Contains wheat (gluten).",
+     "technique": "rub-in"
     },
     {
-     "instruction": "Bake 35 minutes, until golden and bubbling at the edges.",
-     "duration_min": 35
+     "step_group": "The crumble",
+     "instruction": "Stir in {{ing:sugar-demerara}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The crumble",
+     "instruction": "Scatter the crumble over the rhubarb without pressing down. About 2 minutes.",
+     "about_min": 2,
+     "how": "Loose crumbs bake crisp; pressed ones turn stodgy."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake on the tray at 190C for 35 minutes, until golden and bubbling at the edges.",
+     "duration_min": 35,
+     "look_for": "Golden top, pink juice bubbling up at the edges, rhubarb soft to a knife. Browning too early: cover loosely with foil."
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Leave to stand for 5 minutes before serving.",
+     "duration_min": 5,
+     "look_for": "The juices thicken a little. Still very hot inside, so take care."
     }
    ]
   },
@@ -2910,12 +3091,27 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 18,
+   "wait_minutes": 90,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a medium pan with a lid",
+    "a wooden spoon",
+    "a shallow bowl",
+    "a large mixing bowl",
+    "an electric hand whisk or balloon whisk",
+    "a large metal spoon",
+    "4 glasses"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "rhubarb",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed, cut into 2 cm lengths"
     },
     {
      "ref": "sugar-caster",
@@ -2925,34 +3121,80 @@
     {
      "ref": "stem-ginger",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "double-cream",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:rhubarb}} into short lengths. Put in a pan with {{ing:sugar-caster}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:rhubarb}}. Cut it into 2 cm lengths. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut off the dry base and any leaf.",
+     "note": "Rhubarb leaves are poisonous. Throw them away."
     },
     {
-     "instruction": "Cook gently 10 minutes, until soft. Cool completely.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:stem-ginger}}. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "Pieces about the size of a lentil, so you get a little warmth in each spoonful."
     },
     {
-     "instruction": "Chop {{ing:stem-ginger}} finely. Stir into the rhubarb."
+     "step_group": "The rhubarb",
+     "instruction": "Put the rhubarb, {{ing:sugar-caster}} and 1 tbsp water in the pan. About 1 minute.",
+     "about_min": 1,
+     "how": "The water stops the sugar catching before the rhubarb lets out its juice."
     },
     {
-     "instruction": "Whip {{ing:double-cream}} to soft peaks (it holds a soft curl)."
+     "step_group": "The rhubarb",
+     "instruction": "Cover. On a low heat, cook for 10 minutes, stirring twice, until soft.",
+     "duration_min": 10,
+     "look_for": "Pieces collapse when pressed with the spoon, pink and juicy. Catching on the bottom: add a splash of water and turn the heat down."
     },
     {
-     "instruction": "Fold the rhubarb through the cream in ripples."
+     "step_group": "The rhubarb",
+     "instruction": "Tip into the shallow bowl. Leave for 30 minutes, until completely cold.",
+     "duration_min": 30,
+     "look_for": "Cold in the middle when you touch it. Warm rhubarb melts the cream."
     },
     {
-     "instruction": "Chill 1 hour.",
-     "duration_min": 60
+     "step_group": "The rhubarb",
+     "instruction": "Stir in the ginger. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The cream",
+     "instruction": "Whip {{ing:double-cream}} for about 3 minutes, to soft peaks.",
+     "about_min": 3,
+     "how": "Use the large bowl. Stop and check often near the end.",
+     "look_for": "Holds a soft curl that flops over at the tip. Grainy and stiff has gone too far: stop at once.",
+     "note": "Cream is made from milk.",
+     "technique": "whip-cream"
+    },
+    {
+     "step_group": "The cream",
+     "instruction": "Fold the rhubarb through the cream in 3 or 4 turns, leaving ripples. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut down through the middle with the metal spoon, lift and turn. Stop while it is still streaky.",
+     "look_for": "Pink and white streaks. Mixed smooth and pink still tastes good.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The cream",
+     "instruction": "Spoon into the 4 glasses. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Chill for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Firm enough to hold its shape on a spoon."
     }
    ]
   },
@@ -2966,6 +3208,18 @@
    "dietary_tags": [
     "vegetarian",
     "gluten_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 15,
+   "wait_minutes": 180,
+   "equipment": [
+    "a citrus juicer and a small sieve",
+    "a medium, deep saucepan",
+    "a wooden spoon",
+    "a jug",
+    "six small glasses or cups",
+    "a tray"
    ],
    "method_note": "The lemon sets the cream. No gelatine needed.",
    "course": "pudding",
@@ -2983,26 +3237,66 @@
     {
      "ref": "lemon",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:double-cream}} and {{ing:sugar-caster}} in a pan."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}} through the small sieve. About 4 minutes.",
+     "about_min": 4,
+     "how": "Roll each lemon firmly on the board first; it gives more juice.",
+     "look_for": "About 9 to 10 tablespoons of juice, with no pips."
     },
     {
-     "instruction": "Bring to the boil. Bubble 3 minutes, stirring.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Set the six glasses on the tray. Put the jug by the hob. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Take off the heat. Stir in the juice of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:double-cream}} and {{ing:sugar-caster}} in the saucepan. About 1 minute.",
+     "about_min": 1,
+     "note": "Cream is made from milk."
     },
     {
-     "instruction": "Pour into 6 small glasses."
+     "step_group": "Cook",
+     "instruction": "On a medium heat, bring to the boil, stirring, for about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Sugar dissolved and small bubbles all over the surface."
     },
     {
-     "instruction": "Chill at least 3 hours, until set.",
-     "duration_min": 180
+     "step_group": "Cook",
+     "instruction": "Bubble for 3 minutes, stirring, without letting it rise over.",
+     "duration_min": 3,
+     "how": "Use the deep pan. If it climbs the sides, lift it off for a moment and turn the heat down a little.",
+     "look_for": "Slightly thicker and coating the spoon. Rising fast: off the heat for a few seconds."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Off the heat, stir in the lemon juice for 1 minute.",
+     "about_min": 1,
+     "look_for": "It thickens noticeably as you stir.",
+     "note": "The acid in the lemon sets the cream on its own."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Leave to cool for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "The steam settling and a faint skin starting."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Pour into the jug, then into the six glasses. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pouring from a jug keeps the rims clean."
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Chill for at least 3 hours, until set.",
+     "duration_min": 180,
+     "look_for": "Set with a slight wobble when tilted. Still liquid: chill longer."
     }
    ]
   },
@@ -3019,12 +3313,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 13,
+   "wait_minutes": 30,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a fine grater or zester",
+    "a citrus juicer",
+    "a medium pan",
+    "a wooden spoon",
+    "4 bowls"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "rhubarb",
      "quantity": 500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed, cut into 3 cm lengths"
     },
     {
      "ref": "sugar-caster",
@@ -3034,12 +3341,14 @@
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "stem-ginger",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "coconut-yoghurt",
@@ -3049,20 +3358,54 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:rhubarb}} into short lengths."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:rhubarb}}. Cut it into 3 cm lengths. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut off the dry base and any leaf.",
+     "note": "Rhubarb leaves are poisonous. Throw them away."
     },
     {
-     "instruction": "Put in a pan with {{ing:sugar-caster}} and the zest and juice of {{ing:orange}}."
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:orange}}, then juice it. About 2 minutes.",
+     "about_min": 2,
+     "how": "Zest first: it is hard to zest a squeezed orange.",
+     "look_for": "Only the bright orange skin. White pith tastes bitter."
     },
     {
-     "instruction": "Simmer 8 minutes, until soft but holding its shape.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:stem-ginger}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Chop {{ing:stem-ginger}}. Stir in. Cool."
+     "step_group": "The compote",
+     "instruction": "Put the rhubarb, {{ing:sugar-caster}}, orange zest and juice in the pan. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Spoon over {{ing:coconut-yoghurt}}."
+     "step_group": "The compote",
+     "instruction": "On a medium heat, bring to a gentle bubble, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles round the edge and the sugar dissolving into a pink syrup."
+    },
+    {
+     "step_group": "The compote",
+     "instruction": "On a low heat, simmer for 8 minutes, until soft but holding its shape.",
+     "duration_min": 8,
+     "how": "Lid off. Shake the pan now and then rather than stirring, so the pieces stay whole.",
+     "look_for": "Tender to the tip of a knife but still in pieces. Collapsed into a purée: still lovely, now a sauce.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The compote",
+     "instruction": "Off the heat, stir in the ginger. Leave to cool for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Warm or cold, not hot. Hot compote makes the yoghurt runny."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon {{ing:coconut-yoghurt}} into the 4 bowls. Top with the compote. About 2 minutes.",
+     "about_min": 2,
+     "note": "Keeps 4 days in a covered box in the fridge."
     }
    ]
   },
@@ -3079,6 +3422,18 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 8,
+   "wait_minutes": 270,
+   "equipment": [
+    "a citrus juicer and a small sieve",
+    "a medium pan",
+    "a wooden spoon",
+    "a jug",
+    "a shallow freezer-proof box with a lid (about 1 litre)",
+    "a fork"
+   ],
    "course": "pudding",
    "ingredients": [
     {
@@ -3094,7 +3449,8 @@
     {
      "ref": "lemon",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "elderflower-cordial",
@@ -3104,21 +3460,58 @@
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:sugar-caster}} and {{ing:water}} in a pan. Heat until the sugar dissolves."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}} through the small sieve. About 5 minutes.",
+     "about_min": 5,
+     "how": "Roll each lemon firmly on the board first; it gives more juice.",
+     "look_for": "About 160 ml of juice, with no pips."
     },
     {
-     "instruction": "Cool. Add the juice of {{ing:lemon}} and {{ing:elderflower-cordial}}."
+     "step_group": "Get ready",
+     "instruction": "Clear a flat space in the freezer for the box. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pour into a shallow box. Freeze 1 hour.",
-     "duration_min": 60
+     "step_group": "The syrup",
+     "instruction": "Put {{ing:sugar-caster}} and {{ing:water}} in the pan. On a medium-low heat, stir for 4 minutes.",
+     "duration_min": 4,
+     "how": "Stir until every grain has gone. It does not need to boil.",
+     "look_for": "Clear syrup with no grains on the spoon or the bottom of the pan."
     },
     {
-     "instruction": "Fork it through to break up the ice."
+     "step_group": "The syrup",
+     "instruction": "Pour into the jug. Leave to cool for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Room temperature to the touch. Warm syrup freezes slowly and forms big crystals."
     },
     {
-     "instruction": "Freeze 3 hours more, forking every hour, until firm and snowy.",
-     "duration_min": 180
+     "step_group": "The syrup",
+     "instruction": "Stir in the lemon juice and {{ing:elderflower-cordial}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Freeze",
+     "instruction": "Pour into the box. Freeze for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Frozen round the edges, slushy in the middle."
+    },
+    {
+     "step_group": "Freeze",
+     "instruction": "Fork it through for 1 minute, breaking up the ice.",
+     "about_min": 1,
+     "how": "Scrape the frozen edges into the middle and mash any lumps."
+    },
+    {
+     "step_group": "Freeze",
+     "instruction": "Freeze for 3 hours more, forking through every hour, until firm and snowy.",
+     "duration_min": 180,
+     "look_for": "Fine, snowy crystals, firm enough to scoop. Rock hard on a later day: 10 minutes in the fridge before scooping."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scoop into glasses. About 2 minutes.",
+     "about_min": 2,
+     "note": "Keeps a month in the freezer with the lid on."
     }
    ]
   },
@@ -3135,17 +3528,27 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a citrus juicer",
+    "a large bowl"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "strawberries",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "hulled and halved"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "sugar-caster",
@@ -3155,21 +3558,45 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     }
    ],
    "steps": [
     {
-     "instruction": "Hull and halve {{ing:strawberries}}."
+     "step_group": "Get ready",
+     "instruction": "Hull {{ing:strawberries}} and halve them. Quarter any big ones. About 5 minutes.",
+     "about_min": 5,
+     "how": "Twist out the green top with the tip of the knife.",
+     "look_for": "Bite-sized pieces, all about the same size."
     },
     {
-     "instruction": "Chop {{ing:fresh-mint}} with {{ing:sugar-caster}} until green and fragrant."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Toss the strawberries with the juice of {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Sprinkle with the mint sugar."
+     "step_group": "Mint sugar",
+     "instruction": "Chop the mint with {{ing:sugar-caster}} on the board for 2 minutes, until green.",
+     "about_min": 2,
+     "how": "Pile the sugar on the leaves and rock the knife through, pulling it back into a heap. The sugar grinds the mint.",
+     "look_for": "Damp, pale green sugar smelling strongly of mint. Big pieces of leaf still: keep chopping."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Toss the strawberries with the lime juice in the bowl. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Sprinkle with the mint sugar as you serve. About 1 minute.",
+     "about_min": 1,
+     "note": "The sugar dissolves within a few minutes, so add it at the table for the crunch."
     }
    ]
   },
@@ -3183,12 +3610,31 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 20,
+   "cook_minutes": 50,
+   "wait_minutes": 120,
+   "equipment": [
+    "a 900 g loaf tin",
+    "baking paper and scissors",
+    "a fine grater or zester",
+    "a citrus juicer",
+    "a cup",
+    "a jug",
+    "a sieve and a small bowl",
+    "a large mixing bowl",
+    "an electric hand whisk or wooden spoon",
+    "a large metal spoon",
+    "a skewer",
+    "a wire rack"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "butter-unsalted",
      "quantity": 225,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "sugar-caster",
@@ -3198,7 +3644,8 @@
     {
      "ref": "egg-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "at room temperature"
     },
     {
      "ref": "flour-self-raising",
@@ -3208,33 +3655,101 @@
     {
      "ref": "lemon",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "icing-sugar",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sifted"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C. Line a 900 g loaf tin."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:butter-unsalted}} and {{ing:egg-medium}} out of the fridge 1 hour before.",
+     "duration_min": 60,
+     "look_for": "A finger leaves a dent in the butter with no push, but it is not greasy or melting.",
+     "note": "Room-temperature eggs are less likely to curdle the mixture."
     },
     {
-     "instruction": "Beat {{ing:butter-unsalted}} with {{ing:sugar-caster}} until pale."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. Line the loaf tin with baking paper. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut one strip to run along the bottom and up both long sides, with some hanging over. You lift the cake out by it."
     },
     {
-     "instruction": "Beat in {{ing:egg-medium}} one at a time."
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:lemon}}, then juice into the cup. About 4 minutes.",
+     "about_min": 4,
+     "how": "Zest first: it is hard to zest a squeezed lemon.",
+     "look_for": "Only the yellow skin. White pith tastes bitter."
     },
     {
-     "instruction": "Fold in {{ing:flour-self-raising}} and the zest of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Crack the eggs into the jug. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Bake 45 minutes, until a skewer comes out clean.",
-     "duration_min": 45
+     "step_group": "Get ready",
+     "instruction": "Sift {{ing:icing-sugar}} into the small bowl. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Mix the lemon juice with {{ing:icing-sugar}}. Pour over while warm."
+     "step_group": "The batter",
+     "instruction": "Beat the butter with {{ing:sugar-caster}} for 4 minutes, until pale and fluffy.",
+     "about_min": 4,
+     "look_for": "Pale, light and fluffy, noticeably bigger. Still yellow and gritty: keep going.",
+     "note": "Contains milk (butter).",
+     "technique": "cream-butter-sugar"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Beat in the eggs one at a time. About 3 minutes.",
+     "about_min": 3,
+     "how": "Beat well after each before adding the next.",
+     "look_for": "Smooth and glossy. Looking curdled: beat in 1 tbsp of the flour.",
+     "note": "Contains egg."
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Fold in {{ing:flour-self-raising}} and the lemon zest. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut down with the metal spoon, lift and turn the bowl. Stop as soon as no flour shows.",
+     "look_for": "No dry pockets of flour. Over-mixing knocks the air out.",
+     "note": "Contains wheat (gluten).",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The batter",
+     "instruction": "Scrape into the tin and level the top. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Bake",
+     "instruction": "Bake on the middle shelf at 180C for 45 minutes, until a skewer comes out clean.",
+     "duration_min": 45,
+     "look_for": "Risen and golden with a crack along the top; the skewer comes out clean. Wet batter on it: 5 minutes more. Browning fast: cover loosely with foil."
+    },
+    {
+     "step_group": "The drizzle",
+     "instruction": "Stir the lemon juice into the icing sugar. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Runny and slightly gritty. The grit gives the crisp top."
+    },
+    {
+     "step_group": "The drizzle",
+     "instruction": "Prick the warm cake all over with the skewer. Pour over the drizzle. About 2 minutes.",
+     "about_min": 2,
+     "how": "Leave the cake in its tin. Make about 20 holes most of the way down, then pour slowly so it soaks in.",
+     "note": "Pour it while the cake is warm so it soaks in and sets crisp on top."
+    },
+    {
+     "step_group": "The drizzle",
+     "instruction": "Leave in the tin for 1 hour, until cool.",
+     "duration_min": 60,
+     "look_for": "A crisp, sugary crust and the tin cool to touch. Lift out by the paper onto the rack."
     }
    ]
   },
@@ -3249,12 +3764,27 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 18,
+   "wait_minutes": 90,
+   "equipment": [
+    "kitchen scissors or a small knife",
+    "a medium pan with a lid",
+    "a wooden spoon",
+    "a shallow bowl",
+    "a large mixing bowl",
+    "an electric hand whisk or balloon whisk",
+    "a large metal spoon",
+    "4 glasses"
+   ],
    "course": "pudding",
    "ingredients": [
     {
      "ref": "gooseberries",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "topped and tailed"
     },
     {
      "ref": "sugar-caster",
@@ -3269,26 +3799,67 @@
     {
      "ref": "double-cream",
      "quantity": 300,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Top and tail {{ing:gooseberries}}."
+     "step_group": "Get ready",
+     "instruction": "Top and tail {{ing:gooseberries}}. About 8 minutes.",
+     "about_min": 8,
+     "how": "Snip off the stalk and the dry flower end of each berry with scissors or a small knife.",
+     "look_for": "Clean berries with no brown tufts left on."
     },
     {
-     "instruction": "Cook with {{ing:sugar-caster}} 10 minutes, until they burst. Cool.",
-     "duration_min": 10
+     "step_group": "The fruit",
+     "instruction": "Put the gooseberries, {{ing:sugar-caster}} and 1 tbsp water in the pan. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Stir in {{ing:elderflower-cordial}}."
+     "step_group": "The fruit",
+     "instruction": "Cover. On a low heat, cook for 10 minutes, stirring now and then, until they burst.",
+     "duration_min": 10,
+     "look_for": "Skins split and the fruit collapsing into a thick, pale green purée. Catching on the bottom: add a splash of water."
     },
     {
-     "instruction": "Whip {{ing:double-cream}} to soft peaks."
+     "step_group": "The fruit",
+     "instruction": "Tip into the shallow bowl. Leave for 30 minutes, until completely cold.",
+     "duration_min": 30,
+     "look_for": "Cold in the middle when you touch it. Warm fruit melts the cream."
     },
     {
-     "instruction": "Fold the gooseberries through in ripples. Chill 1 hour.",
-     "duration_min": 60
+     "step_group": "The fruit",
+     "instruction": "Stir in {{ing:elderflower-cordial}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The cream",
+     "instruction": "Whip {{ing:double-cream}} for about 3 minutes, to soft peaks.",
+     "about_min": 3,
+     "how": "Use the large bowl. Stop and check often near the end.",
+     "look_for": "Holds a soft curl that flops over at the tip. Grainy and stiff has gone too far: stop at once.",
+     "note": "Cream is made from milk.",
+     "technique": "whip-cream"
+    },
+    {
+     "step_group": "The cream",
+     "instruction": "Fold the gooseberries through the cream in 3 or 4 turns, leaving ripples. About 1 minute.",
+     "about_min": 1,
+     "how": "Cut down through the middle with the metal spoon, lift and turn. Stop while it is still streaky.",
+     "look_for": "Green and white ripples.",
+     "technique": "fold"
+    },
+    {
+     "step_group": "The cream",
+     "instruction": "Spoon into the 4 glasses. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Chill for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Firm enough to hold its shape on a spoon."
     }
    ]
   },
@@ -3305,6 +3876,15 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 0,
+   "equipment": [
+    "a citrus juicer",
+    "a large jug",
+    "a long spoon",
+    "4 tall glasses"
+   ],
    "ingredients": [
     {
      "ref": "elderflower-cordial",
@@ -3314,28 +3894,51 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "sparkling-water",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Put {{ing:elderflower-cordial}} in a jug."
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add the juice of {{ing:lime}} and {{ing:fresh-mint}} leaves."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Top up with {{ing:sparkling-water}} and ice."
+     "step_group": "The drink",
+     "instruction": "Put {{ing:elderflower-cordial}}, the lime juice and mint in the jug. Press the mint for 30 seconds.",
+     "about_min": 1,
+     "how": "Press the leaves against the side of the jug with the back of the spoon.",
+     "look_for": "A strong smell of mint. Leaves bruised, not torn to shreds, which tastes grassy."
+    },
+    {
+     "step_group": "The drink",
+     "instruction": "Top up with {{ing:sparkling-water}} and a handful of ice. Stir once. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour the water slowly down the side of the jug so it keeps its fizz.",
+     "look_for": "Fizzing and pale. Serve straight away; it goes flat as it stands."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour into the 4 glasses. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3352,11 +3955,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 19,
+   "wait_minutes": 60,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a medium pan",
+    "a wooden spoon",
+    "a sieve",
+    "a bowl",
+    "a jug or clean bottle",
+    "6 glasses"
+   ],
    "ingredients": [
     {
      "ref": "rhubarb",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed, cut into 2 cm lengths"
     },
     {
      "ref": "sugar-caster",
@@ -3371,22 +3988,54 @@
     {
      "ref": "ginger-ale",
      "quantity": 500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:rhubarb}}. Simmer with {{ing:sugar-caster}} and {{ing:water}} 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:rhubarb}}. Cut it into 2 cm lengths. About 4 minutes.",
+     "about_min": 4,
+     "note": "Rhubarb leaves are poisonous. Throw them away."
     },
     {
-     "instruction": "Strain through a sieve. Cool the pink syrup."
+     "step_group": "The syrup",
+     "instruction": "Put the rhubarb, {{ing:sugar-caster}} and {{ing:water}} in the pan. On a medium heat, bring to a simmer, about 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small bubbles round the edge and the sugar dissolved."
     },
     {
-     "instruction": "Pour a little into each glass with ice."
+     "step_group": "The syrup",
+     "instruction": "On a low heat, simmer for 10 minutes, until the rhubarb falls apart.",
+     "duration_min": 10,
+     "look_for": "Soft, pale threads of rhubarb in a bright pink liquid.",
+     "technique": "simmer"
     },
     {
-     "instruction": "Top up with {{ing:ginger-ale}}."
+     "step_group": "The syrup",
+     "instruction": "Strain through the sieve into the bowl without pressing. About 3 minutes.",
+     "about_min": 3,
+     "how": "Let it drip through. Pressing the pulp makes the syrup cloudy.",
+     "note": "The leftover pulp is good stirred into yoghurt."
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Pour into the jug. Leave to cool for 1 hour, then chill.",
+     "duration_min": 60,
+     "look_for": "Cold and a clear, deep pink."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pour about 3 tbsp syrup into each glass over ice. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Top up with {{ing:ginger-ale}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour slowly down the side of the glass so it keeps its fizz.",
+     "note": "Keep any spare syrup in the fridge for up to a week."
     }
    ]
   },
@@ -3403,12 +4052,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 6,
+   "cook_minutes": 0,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a spirit measure or measuring spoons",
+    "4 tall glasses",
+    "a long spoon"
+   ],
    "method_note": "The spirit is gin.",
    "ingredients": [
     {
      "ref": "spirit-40",
      "quantity": 100,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "measured, 25 ml a glass"
     },
     {
      "ref": "elderflower-cordial",
@@ -3418,26 +4077,49 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "tonic-water",
      "quantity": 400,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Fill 4 glasses with ice."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into 8 wedges. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Divide {{ing:spirit-40}} and {{ing:elderflower-cordial}} between them."
+     "step_group": "Get ready",
+     "instruction": "Fill the 4 glasses with ice. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add a squeeze of {{ing:lemon}}."
+     "step_group": "The drinks",
+     "instruction": "Measure 25 ml of {{ing:spirit-40}} into each glass. About 1 minute.",
+     "about_min": 1,
+     "note": "25 ml of 40% gin is 1 unit of alcohol."
     },
     {
-     "instruction": "Top up with {{ing:tonic-water}}."
+     "step_group": "The drinks",
+     "instruction": "Add 2 tsp of {{ing:elderflower-cordial}} to each glass. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The drinks",
+     "instruction": "Squeeze a lemon wedge into each glass and drop it in. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The drinks",
+     "instruction": "Top up with {{ing:tonic-water}}. Stir once. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour slowly down the side of the glass so it keeps its fizz.",
+     "look_for": "Fizzing, pale and cold. Serve with the spare wedges."
     }
    ]
   },
@@ -3454,11 +4136,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 5,
+   "cook_minutes": 19,
+   "wait_minutes": 120,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a small pan",
+    "a wooden spoon",
+    "a sieve",
+    "a bowl",
+    "a small jug",
+    "6 flute glasses"
+   ],
    "ingredients": [
     {
      "ref": "rhubarb",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed, cut into 2 cm lengths"
     },
     {
      "ref": "sugar-caster",
@@ -3473,22 +4169,54 @@
     {
      "ref": "sparkling-wine",
      "quantity": 750,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "chilled"
     }
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:rhubarb}}. Simmer with {{ing:sugar-caster}} and {{ing:water}} 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Put {{ing:sparkling-wine}} in the fridge to chill. About 1 minute.",
+     "about_min": 1,
+     "note": "It needs at least 2 hours, about the time the syrup takes to cool."
     },
     {
-     "instruction": "Strain and chill the syrup."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:rhubarb}}. Cut it into 2 cm lengths. About 3 minutes.",
+     "about_min": 3,
+     "note": "Rhubarb leaves are poisonous. Throw them away."
     },
     {
-     "instruction": "Put a spoonful in each glass."
+     "step_group": "The syrup",
+     "instruction": "Put the rhubarb, {{ing:sugar-caster}} and {{ing:water}} in the pan. On a medium heat, bring to a simmer, about 4 minutes.",
+     "about_min": 4,
+     "look_for": "Small bubbles round the edge and the sugar dissolved."
     },
     {
-     "instruction": "Top up with chilled {{ing:sparkling-wine}}."
+     "step_group": "The syrup",
+     "instruction": "On a low heat, simmer for 10 minutes, until the rhubarb falls apart.",
+     "duration_min": 10,
+     "look_for": "Soft, pale threads of rhubarb in a bright pink liquid.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Strain through the sieve into the bowl without pressing. About 3 minutes.",
+     "about_min": 3,
+     "how": "Let it drip through. Pressing the pulp makes the syrup cloudy."
+    },
+    {
+     "step_group": "The syrup",
+     "instruction": "Pour into the small jug. Cool, then chill for 2 hours.",
+     "duration_min": 120,
+     "look_for": "Cold and a clear, deep pink."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Put 1 tbsp of the syrup in each flute. Top up with the wine. About 2 minutes.",
+     "about_min": 2,
+     "how": "Tilt the glass and pour slowly down the side; it fizzes up fast.",
+     "note": "About 1.5 units of alcohol a glass. Not all sparkling wine is vegan: check the label."
     }
    ],
    "swaps": [
