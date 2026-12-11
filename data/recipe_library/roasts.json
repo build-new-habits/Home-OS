@@ -6681,12 +6681,22 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 32,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs",
+    "a grater"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "aubergine",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "olive-oil",
@@ -6696,31 +6706,59 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and lightly crushed"
     },
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:aubergine}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:aubergine}}. Cut into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off the green tops, slice lengthways into 3 cm thick slabs, then cut across into chunks. Leave the skin on.",
+     "look_for": "Chunks about 3 cm, roughly the same size so they cook evenly."
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Crush each lightly with the flat of the knife. About 1 minute.",
+     "about_min": 1,
+     "how": "Left whole, the garlic softens without burning."
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Parmesan is made from milk and animal rennet. A vegetarian hard cheese keeps this vegetarian."
     },
     {
-     "instruction": "Grate over {{ing:parmesan}} for the last 5 minutes.",
-     "duration_min": 5
+     "step_group": "Roast",
+     "instruction": "Toss the aubergine and garlic in the tin with {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Toss until every chunk is shiny; aubergine soaks oil up fast. Spread in one layer, with a little space between."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 25 minutes.",
+     "duration_min": 25,
+     "look_for": "Undersides golden, chunks starting to soften.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the chunks. Scatter over the parmesan. Roast for the last 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Cheese melted and golden in spots, aubergine tender to a knife. Cheese dark brown: take it out."
     }
    ],
    "swaps": [
@@ -6743,12 +6781,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 7,
+   "cook_minutes": 33,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "aubergine",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "olive-oil",
@@ -6763,25 +6810,53 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:aubergine}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:aubergine}}. Cut into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off the green tops, slice lengthways into 3 cm thick slabs, then cut across into chunks. Leave the skin on.",
+     "look_for": "Chunks about 3 cm, roughly the same size so they cook evenly."
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:zaatar}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 30
+     "step_group": "Roast",
+     "instruction": "Toss the aubergine in the tin with {{ing:olive-oil}}, {{ing:zaatar}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Toss until every chunk is shiny; aubergine soaks oil up fast. Spread in one layer, with a little space between."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Undersides golden, chunks starting to soften.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the chunks. Roast for 10 minutes more, until tender and browned at the edges.",
+     "duration_min": 10,
+     "look_for": "Creamy and soft inside, golden brown outside. Still spongy or squeaky when bitten: 5 minutes more.",
+     "note": "Za'atar usually contains sesame seeds. Check the jar if anyone eating has a sesame allergy."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over the hot aubergine. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips. Taste, and add a pinch more salt if it needs it."
     }
    ]
   },
@@ -6797,12 +6872,22 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 9,
+   "cook_minutes": 32,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs",
+    "a small bowl"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "aubergine",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "olive-oil",
@@ -6822,21 +6907,47 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:aubergine}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:aubergine}}. Cut into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off the green tops, slice lengthways into 3 cm thick slabs, then cut across into chunks. Leave the skin on.",
+     "look_for": "Chunks about 3 cm, roughly the same size so they cook evenly."
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:miso-paste}}."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:miso-paste}} into {{ing:olive-oil}} in the small bowl until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Work the miso into the oil with the back of a spoon. Loosened like this, it coats everything instead of sitting in lumps.",
+     "note": "Miso is made from soya beans, and some kinds also contain barley. Check the jar if either matters to anyone eating."
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:maple-syrup}} into a cup by the oven. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Toss with {{ing:maple-syrup}} for the last 10 minutes.",
-     "duration_min": 10
+     "step_group": "Roast",
+     "instruction": "Toss the aubergine in the tin with the miso oil. About 2 minutes.",
+     "about_min": 2,
+     "how": "Toss until every chunk is shiny; aubergine soaks oil up fast. Spread in one layer, with a little space between. No salt needed: the miso is salty."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Undersides golden, chunks starting to soften.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the chunks. Drizzle over the maple syrup and toss. Roast for the last 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Sticky and glossy, soft to a knife, edges deep brown. Syrup smoking or turning black in the tin: take it out now."
     }
    ]
   },
@@ -6853,12 +6964,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 28,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large bowl and a clean tea towel",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "leek",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, cut into 4 cm lengths and washed"
     },
     {
      "ref": "olive-oil",
@@ -6868,27 +6989,65 @@
     {
      "ref": "garlic-clove",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "lightly crushed, skins on"
     },
     {
      "ref": "fresh-rosemary",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pulled into small sprigs"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:leek}} into short lengths."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:leek}}. Cut into 4 cm lengths. Wash and dry them. About 7 minutes.",
+     "about_min": 7,
+     "how": "Cut off the root and the dark green tops. Swish the pieces in a bowl of cold water to loosen any grit, then dry well in a tea towel.",
+     "look_for": "Clean pieces about 4 cm long, no grit between the layers. Wet leeks steam instead of browning, so dry them well.",
+     "technique": "wash-leeks"
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:garlic-clove}} and {{ing:fresh-rosemary}}."
+     "step_group": "Get ready",
+     "instruction": "Lightly crush {{ing:garlic-clove}} in their skins with the flat of the knife. About 1 minute.",
+     "about_min": 1,
+     "how": "The skins stop the garlic burning; it goes soft and sweet inside."
     },
     {
-     "instruction": "Roast 25 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Pull {{ing:fresh-rosemary}} into small sprigs. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Toss the leeks, garlic and rosemary in the tin with {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lay the pieces on their sides in one layer, with a little space between, so the cut ends catch the heat."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Cut ends and undersides turning golden, leeks starting to soften.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the pieces. Roast for 10 minutes more, until tender and browned at the edges.",
+     "duration_min": 10,
+     "look_for": "Soft right through to a knife, outer layers golden and crisp at the edges. A few dark tips are fine; black all over is too far."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the soft garlic out of its skins over the leeks. About 1 minute.",
+     "about_min": 1,
+     "how": "Pick the cloves out with the tongs; they will be hot. Discard the skins and any blackened rosemary."
     }
    ]
   },
@@ -6904,12 +7063,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 27,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large bowl and a clean tea towel",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "leek",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, cut into 4 cm lengths and washed"
     },
     {
      "ref": "olive-oil",
@@ -6929,21 +7098,42 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:leek}} into short lengths."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:leek}}. Cut into 4 cm lengths. Wash and dry them. About 7 minutes.",
+     "about_min": 7,
+     "how": "Cut off the root and the dark green tops. Swish the pieces in a bowl of cold water to loosen any grit, then dry well in a tea towel.",
+     "look_for": "Clean pieces about 4 cm long, no grit between the layers. Wet leeks steam instead of browning, so dry them well.",
+     "technique": "wash-leeks"
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:cumin-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:honey}} into a cup by the oven. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 25 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 25
+     "step_group": "Roast",
+     "instruction": "Toss the leeks in the tin with {{ing:olive-oil}}, {{ing:cumin-ground}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lay the pieces on their sides in one layer, with a little space between, so the cut ends catch the heat."
     },
     {
-     "instruction": "Drizzle with {{ing:honey}} for the last 10 minutes.",
-     "duration_min": 10
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Cut ends and undersides turning golden, leeks starting to soften.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the pieces. Drizzle over the honey. Roast for the last 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Sticky and glazed, soft right through to a knife, edges dark golden. Honey turning black in the tin: take it out now.",
+     "note": "Honey is not for babies under 1."
     }
    ]
   },
@@ -6958,12 +7148,23 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 27,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large bowl and a clean tea towel",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs",
+    "a grater"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "leek",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, cut into 4 cm lengths and washed"
     },
     {
      "ref": "olive-oil",
@@ -6973,31 +7174,60 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and lightly crushed"
     },
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:leek}} into short lengths."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:leek}}. Cut into 4 cm lengths. Wash and dry them. About 7 minutes.",
+     "about_min": 7,
+     "how": "Cut off the root and the dark green tops. Swish the pieces in a bowl of cold water to loosen any grit, then dry well in a tea towel.",
+     "look_for": "Clean pieces about 4 cm long, no grit between the layers. Wet leeks steam instead of browning, so dry them well.",
+     "technique": "wash-leeks"
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Crush each lightly with the flat of the knife. About 1 minute.",
+     "about_min": 1,
+     "how": "Left whole, the garlic softens without burning."
     },
     {
-     "instruction": "Roast 25 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 25
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Parmesan is made from milk and animal rennet. A vegetarian hard cheese keeps this vegetarian."
     },
     {
-     "instruction": "Grate over {{ing:parmesan}} for the last 5 minutes.",
-     "duration_min": 5
+     "step_group": "Roast",
+     "instruction": "Toss the leeks and garlic in the tin with {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lay the pieces on their sides in one layer, with a little space between, so the cut ends catch the heat."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 20 minutes.",
+     "duration_min": 20,
+     "look_for": "Cut ends and undersides turning golden, leeks starting to soften.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the pieces. Scatter over the parmesan. Roast for the last 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Cheese melted and golden in spots, leeks tender to a knife. Cheese dark brown: take it out."
     }
    ],
    "swaps": [
@@ -7020,12 +7250,22 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 28,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large bowl and a clean tea towel",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "leek",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, cut into 4 cm lengths and washed"
     },
     {
      "ref": "olive-oil",
@@ -7040,25 +7280,54 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cut {{ing:leek}} into short lengths."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:leek}}. Cut into 4 cm lengths. Wash and dry them. About 7 minutes.",
+     "about_min": 7,
+     "how": "Cut off the root and the dark green tops. Swish the pieces in a bowl of cold water to loosen any grit, then dry well in a tea towel.",
+     "look_for": "Clean pieces about 4 cm long, no grit between the layers. Wet leeks steam instead of browning, so dry them well.",
+     "technique": "wash-leeks"
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:zaatar}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 25 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 25
+     "step_group": "Roast",
+     "instruction": "Toss the leeks in the tin with {{ing:olive-oil}}, {{ing:zaatar}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lay the pieces on their sides in one layer, with a little space between, so the cut ends catch the heat."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes.",
+     "duration_min": 15,
+     "look_for": "Cut ends and undersides turning golden, leeks starting to soften.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the pieces. Roast for 10 minutes more, until tender and browned at the edges.",
+     "duration_min": 10,
+     "look_for": "Soft right through to a knife, outer layers golden and crisp at the edges. A few dark tips are fine; black all over is too far.",
+     "note": "Za'atar usually contains sesame seeds. Check the jar if anyone eating has a sesame allergy."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lemon over the hot leeks. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips. Taste, and add a pinch more salt if it needs it."
     }
    ]
   },
@@ -7075,12 +7344,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 43,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "swede",
      "quantity": 700,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and cut into 3 cm chunks"
     },
     {
      "ref": "olive-oil",
@@ -7090,27 +7368,65 @@
     {
      "ref": "garlic-clove",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "lightly crushed, skins on"
     },
     {
      "ref": "fresh-rosemary",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "pulled into small sprigs"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Peel {{ing:swede}}. Cut into chunks."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:swede}} with a knife. Cut into 3 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Swede is hard, so use a big sharp knife. Slice off top and bottom so it sits flat, cut the thick skin away in strips, then slice and cut into chunks.",
+     "look_for": "Chunks about 3 cm, roughly the same size, with no waxy skin left on.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:garlic-clove}} and {{ing:fresh-rosemary}}."
+     "step_group": "Get ready",
+     "instruction": "Lightly crush {{ing:garlic-clove}} in their skins with the flat of the knife. About 1 minute.",
+     "about_min": 1,
+     "how": "The skins stop the garlic burning; it goes soft and sweet inside."
     },
     {
-     "instruction": "Roast 40 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Pull {{ing:fresh-rosemary}} into small sprigs. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Toss the swede, garlic and rosemary in the tin with {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread the chunks in one layer, with a little space between."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Undersides turning golden, chunks still firm.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the chunks. Roast for 10 minutes more, until tender and browned at the edges.",
+     "duration_min": 10,
+     "look_for": "Soft right through to a knife, edges golden brown and a little caramelised. Still hard in the middle: 5 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the soft garlic out of its skins over the swede. About 1 minute.",
+     "about_min": 1,
+     "how": "Pick the cloves out with the tongs; they will be hot. Discard the skins and any blackened rosemary."
     }
    ]
   },
@@ -7126,12 +7442,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 42,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "swede",
      "quantity": 700,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and cut into 3 cm chunks"
     },
     {
      "ref": "olive-oil",
@@ -7151,21 +7476,42 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Peel {{ing:swede}}. Cut into chunks."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:swede}} with a knife. Cut into 3 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Swede is hard, so use a big sharp knife. Slice off top and bottom so it sits flat, cut the thick skin away in strips, then slice and cut into chunks.",
+     "look_for": "Chunks about 3 cm, roughly the same size, with no waxy skin left on.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:cumin-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:honey}} into a cup by the oven. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 40 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 40
+     "step_group": "Roast",
+     "instruction": "Toss the swede in the tin with {{ing:olive-oil}}, {{ing:cumin-ground}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread the chunks in one layer, with a little space between."
     },
     {
-     "instruction": "Drizzle with {{ing:honey}} for the last 10 minutes.",
-     "duration_min": 10
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Undersides turning golden, chunks still firm.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the chunks. Drizzle over the honey. Roast for the last 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Sticky and glazed, soft right through to a knife, edges dark golden. Honey turning black in the tin: take it out now.",
+     "note": "Honey is not for babies under 1."
     }
    ]
   },
@@ -7182,12 +7528,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 43,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "swede",
      "quantity": 700,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and cut into 3 cm chunks"
     },
     {
      "ref": "olive-oil",
@@ -7202,25 +7557,53 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Peel {{ing:swede}}. Cut into chunks."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:swede}} with a knife. Cut into 3 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Swede is hard, so use a big sharp knife. Slice off top and bottom so it sits flat, cut the thick skin away in strips, then slice and cut into chunks.",
+     "look_for": "Chunks about 3 cm, roughly the same size, with no waxy skin left on.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:chilli-flakes}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 40 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 40
+     "step_group": "Roast",
+     "instruction": "Toss the swede in the tin with {{ing:olive-oil}}, {{ing:chilli-flakes}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread the chunks in one layer, with a little space between."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Undersides turning golden, chunks still firm.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the chunks. Roast for 10 minutes more, until tender and browned at the edges.",
+     "duration_min": 10,
+     "look_for": "Soft right through to a knife, edges golden brown and a little caramelised. Still hard in the middle: 5 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime over the hot swede. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze through your fingers to catch the pips. Taste, and add a pinch more salt if it needs it."
     }
    ]
   },
@@ -7235,12 +7618,22 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 42,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs",
+    "a grater"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "swede",
      "quantity": 700,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and cut into 3 cm chunks"
     },
     {
      "ref": "olive-oil",
@@ -7250,31 +7643,60 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and lightly crushed"
     },
     {
      "ref": "parmesan",
      "quantity": 40,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Peel {{ing:swede}}. Cut into chunks."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:swede}} with a knife. Cut into 3 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Swede is hard, so use a big sharp knife. Slice off top and bottom so it sits flat, cut the thick skin away in strips, then slice and cut into chunks.",
+     "look_for": "Chunks about 3 cm, roughly the same size, with no waxy skin left on.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Crush each lightly with the flat of the knife. About 1 minute.",
+     "about_min": 1,
+     "how": "Left whole, the garlic softens without burning."
     },
     {
-     "instruction": "Roast 40 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Finely grate {{ing:parmesan}}. About 2 minutes.",
+     "about_min": 2,
+     "note": "Parmesan is made from milk and animal rennet. A vegetarian hard cheese keeps this vegetarian."
     },
     {
-     "instruction": "Grate over {{ing:parmesan}} for the last 5 minutes.",
-     "duration_min": 5
+     "step_group": "Roast",
+     "instruction": "Toss the swede and garlic in the tin with {{ing:olive-oil}} and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread the chunks in one layer, with a little space between."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 35 minutes.",
+     "duration_min": 35,
+     "look_for": "Undersides turning golden, chunks still firm.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the chunks. Scatter over the parmesan. Roast for the last 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Cheese melted and golden in spots, swede tender to a knife. Cheese dark brown: take it out."
     }
    ],
    "swaps": [
@@ -7296,12 +7718,22 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 42,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large roasting tin (about 30 x 40 cm)",
+    "tongs",
+    "a small bowl"
+   ],
    "side": true,
    "ingredients": [
     {
      "ref": "swede",
      "quantity": 700,
-     "unit": "g"
+     "unit": "g",
+     "prep": "peeled and cut into 3 cm chunks"
     },
     {
      "ref": "olive-oil",
@@ -7321,21 +7753,48 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Peel {{ing:swede}}. Cut into chunks."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:swede}} with a knife. Cut into 3 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Swede is hard, so use a big sharp knife. Slice off top and bottom so it sits flat, cut the thick skin away in strips, then slice and cut into chunks.",
+     "look_for": "Chunks about 3 cm, roughly the same size, with no waxy skin left on.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Toss in a roasting tin with {{ing:olive-oil}} and {{ing:miso-paste}}."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:miso-paste}} into {{ing:olive-oil}} in the small bowl until smooth. About 2 minutes.",
+     "about_min": 2,
+     "how": "Work the miso into the oil with the back of a spoon. Loosened like this, it coats everything instead of sitting in lumps.",
+     "note": "Miso is made from soya beans, and some kinds also contain barley. Check the jar if either matters to anyone eating."
     },
     {
-     "instruction": "Roast 40 minutes, turning once, until tender and browned at the edges.",
-     "duration_min": 40
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:maple-syrup}} into a cup by the oven. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Toss with {{ing:maple-syrup}} for the last 10 minutes.",
-     "duration_min": 10
+     "step_group": "Roast",
+     "instruction": "Toss the swede in the tin with the miso oil. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread the chunks in one layer, with a little space between. No salt needed: the miso is salty."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "Undersides turning golden, chunks still firm.",
+     "technique": "roast-vegetables"
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the chunks. Drizzle over the maple syrup and toss. Roast for the last 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Sticky and glossy, soft to a knife, edges deep brown. Syrup smoking or turning black in the tin: take it out now."
     }
    ]
   },
@@ -7349,6 +7808,18 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 97,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a roasting tin a little bigger than the chicken",
+    "kitchen paper",
+    "a small bowl",
+    "a meat thermometer",
+    "foil",
+    "a carving knife and board"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -7359,42 +7830,102 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-thyme",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves picked from 3 sprigs, 3 left whole"
     },
     {
      "ref": "butter-unsalted",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "lightly crushed, skins on"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pat {{ing:chicken-whole}} dry. Rub with {{ing:lemon}} and {{ing:fresh-thyme}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:chicken-whole}} dry all over with kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dab the skin and the inside of the cavity. Wash your hands afterwards, and do not rinse the chicken.",
+     "look_for": "Skin dry to the touch: dry skin browns and crisps.",
+     "note": "If you can, take the meat out of the fridge 30 minutes before; it cooks more evenly."
     },
     {
-     "instruction": "Sit on {{ing:butter-unsalted}} and {{ing:garlic-clove}} in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from half of {{ing:fresh-thyme}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Roast 1 hour 20 minutes, until the juices run clear.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Mash {{ing:butter-unsalted}} with the thyme leaves and a good pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use a fork in the small bowl. Soft butter mixes in seconds; hard butter from the fridge will not spread."
     },
     {
-     "instruction": "Rest under foil 15 minutes before carving.",
-     "note": "Resting lets the juices settle back in.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lemon}}. Lightly crush {{ing:garlic-clove}} in their skins. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rub the butter all over the chicken. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread it over the breast and legs with your hands, pushing a little under the breast skin where it lifts without tearing."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Squeeze one lemon half over the chicken. Push both halves and the thyme sprigs inside. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Scatter the garlic in the tin. Sit the chicken on top, breast up. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 1 hour 20 minutes, until golden.",
+     "duration_min": 80,
+     "how": "Spoon the buttery juices over the breast once, after about 45 minutes.",
+     "look_for": "Deep golden, crisp skin, juices bubbling in the tin. Browning too fast: cover the breast loosely with foil."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Check the thickest part of the thigh reads 75C. About 1 minute.",
+     "about_min": 1,
+     "technique": "check-chicken",
+     "look_for": "75C on the thermometer, or juices that run clear with no pink when you pierce the thigh. Not there: 10 minutes more, then check again."
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Lift onto a board. Cover loosely with foil. Rest for 15 minutes.",
+     "duration_min": 15,
+     "technique": "rest-meat",
+     "how": "Tip the juices from the cavity into the tin as you lift; they make a good quick gravy.",
+     "look_for": "Juices settled back into the meat; still hot to carve.",
+     "note": "Resting lets the juices settle back in."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Carve the chicken. Spoon over the juices and squeeze out the soft garlic. About 5 minutes.",
+     "about_min": 5,
+     "how": "Take off the legs first, then slice the breast across. Squeeze the garlic from its skins into the tin juices and stir."
     }
    ]
   },
@@ -7408,6 +7939,18 @@
    "dietary_tags": [
     "gluten_free",
     "dairy_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 97,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a roasting tin a little bigger than the chicken",
+    "kitchen paper",
+    "a small bowl",
+    "a meat thermometer",
+    "foil",
+    "a carving knife and board"
    ],
    "course": "main",
    "ingredients": [
@@ -7424,7 +7967,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced, halves kept"
     },
     {
      "ref": "olive-oil",
@@ -7434,27 +7978,79 @@
     {
      "ref": "red-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges through the root"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pat {{ing:chicken-whole}} dry. Rub with {{ing:harissa-paste}} and {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:chicken-whole}} dry all over with kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dab the skin and the inside of the cavity. Wash your hands afterwards, and do not rinse the chicken.",
+     "look_for": "Skin dry to the touch, so the paste sticks and the skin colours.",
+     "note": "If you can, take the meat out of the fridge 30 minutes before; it cooks more evenly."
     },
     {
-     "instruction": "Sit on {{ing:olive-oil}} and {{ing:red-onion}} in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges through the root. About 3 minutes.",
+     "about_min": 3,
+     "how": "Keep a little root on each wedge so the layers hold together."
     },
     {
-     "instruction": "Roast 1 hour 20 minutes, until the juices run clear.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}} into the small bowl. Keep the squeezed halves. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Rest under foil 15 minutes before carving.",
-     "note": "Resting lets the juices settle back in.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:harissa-paste}} and a pinch of salt into the lemon juice. About 1 minute.",
+     "about_min": 1,
+     "note": "Harissa varies a lot in heat. Taste a little first and use less for a milder bird."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rub the harissa mix all over the chicken. About 2 minutes.",
+     "about_min": 2,
+     "how": "Wear gloves or wash your hands well after: chilli stings eyes. Push the lemon halves into the cavity."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Toss the onion with {{ing:olive-oil}} in the tin. Sit the chicken on top, breast up. About 2 minutes.",
+     "about_min": 2,
+     "how": "The onion lifts the chicken so hot air reaches underneath, and soaks up the spicy juices."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 1 hour 20 minutes, until dark red-brown.",
+     "duration_min": 80,
+     "look_for": "Skin deep red-brown and crisp, onions soft and catching at the edges. Paste going black after 40 minutes: cover loosely with foil."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Check the thickest part of the thigh reads 75C. About 1 minute.",
+     "about_min": 1,
+     "technique": "check-chicken",
+     "look_for": "75C on the thermometer, or juices that run clear with no pink when you pierce the thigh. Not there: 10 minutes more, then check again."
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Lift onto a board. Cover loosely with foil. Rest for 15 minutes.",
+     "duration_min": 15,
+     "technique": "rest-meat",
+     "look_for": "Juices settled back into the meat; still hot to carve.",
+     "note": "Resting lets the juices settle back in."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Carve the chicken. Serve with the onions and tin juices spooned over. About 5 minutes.",
+     "about_min": 5,
+     "how": "Take off the legs first, then slice the breast across."
     }
    ]
   },
@@ -7469,12 +8065,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 205,
+   "equipment": [
+    "a very sharp knife or clean craft knife",
+    "a chopping board",
+    "kitchen paper",
+    "a pestle and mortar or rolling pin",
+    "a large roasting tin",
+    "a meat thermometer",
+    "foil",
+    "a carving knife and board"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-shoulder",
      "quantity": 2000,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skin scored and patted very dry"
     },
     {
      "ref": "salt",
@@ -7484,41 +8094,93 @@
     {
      "ref": "fennel-seeds",
      "quantity": 5,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "lightly crushed"
     },
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved, skins on"
     },
     {
      "ref": "apple-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 220C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 220C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pat {{ing:pork-shoulder}} dry. Rub with {{ing:salt}} and {{ing:fennel-seeds}}."
+     "step_group": "Get ready",
+     "instruction": "Score the skin of {{ing:pork-shoulder}} in lines 1 cm apart, if not already done. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut through the skin and into the fat, but not into the meat. A clean craft knife is easier than a kitchen knife.",
+     "look_for": "Neat cuts all over the skin, the white fat showing in each one."
     },
     {
-     "instruction": "Sit on {{ing:onion-large}} and {{ing:apple-medium}} in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Pat the pork very dry all over with kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry skin is what makes crackling; press the paper into the cuts.",
+     "note": "If you can, take the meat out of the fridge 30 minutes before; it cooks more evenly."
     },
     {
-     "instruction": "Roast 30 minutes. Turn the oven down to 170C.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:fennel-seeds}} lightly. Mix with {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "A few bashes in a pestle and mortar, or under a rolling pin in a folded bag, to crack them open."
     },
     {
-     "instruction": "Roast for the rest of 3 hours, until the meat is tender and the skin crackles.",
-     "duration_min": 180
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:onion-large}} and {{ing:apple-medium}}. Lay them cut side down in the tin. About 2 minutes.",
+     "about_min": 2,
+     "how": "Leave the onion skins on; they add colour to the juices. These are a rack for the pork."
     },
     {
-     "instruction": "Rest under foil 20 minutes before carving.",
-     "note": "Resting lets the juices settle back in.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Rub the fennel salt into the skin. Sit the pork on top, skin up. About 2 minutes.",
+     "about_min": 2,
+     "how": "Work it right into the cuts. Keep the skin level so the heat reaches all of it."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 220C for 30 minutes, to start the crackling.",
+     "duration_min": 30,
+     "look_for": "Skin blistering and bubbling, starting to puff and turn golden."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the oven down to 170C. Roast for 2 hours 30 minutes more.",
+     "duration_min": 150,
+     "how": "Do not baste or cover the skin: wet skin will not crackle.",
+     "look_for": "Meat tender when poked with a knife, skin hard and crisp when tapped. Edges of the skin going black: cover those bits with foil."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Check the middle of the meat reads at least 70C. About 1 minute.",
+     "about_min": 1,
+     "look_for": "70C or above in the thickest part, juices clear. A slow shoulder will be well above that and soft."
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Lift onto a board. Rest for 20 minutes, uncovered.",
+     "duration_min": 20,
+     "technique": "rest-meat",
+     "how": "Leave the skin uncovered: foil makes crackling soft.",
+     "look_for": "Juices settled, crackling still hard.",
+     "note": "Resting lets the juices settle back in."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift off the crackling and break it up. Slice or pull the meat. About 5 minutes.",
+     "about_min": 5,
+     "how": "Slide a knife under the skin to lift it in one sheet, then snap it into pieces. Serve with the soft apple and onion."
     }
    ]
   },
@@ -7532,6 +8194,17 @@
    "dietary_tags": [
     "gluten_free",
     "dairy_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 85,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a roasting tin a little bigger than the beef",
+    "a meat thermometer",
+    "foil",
+    "a carving knife and board"
    ],
    "course": "main",
    "ingredients": [
@@ -7553,36 +8226,73 @@
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thickly sliced"
     },
     {
      "ref": "fresh-thyme",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sprigs left whole"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 220C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 220C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pat {{ing:beef-topside}} dry. Rub with {{ing:mustard-dijon}} and {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:beef-topside}} dry with kitchen paper. Season with salt and pepper. About 2 minutes.",
+     "about_min": 2,
+     "note": "If you can, take the beef out of the fridge 1 hour before. A cold middle cooks unevenly."
     },
     {
-     "instruction": "Sit on {{ing:onion-large}} and {{ing:fresh-thyme}} in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:onion-large}}. Cut into 1 cm thick slices. About 3 minutes.",
+     "about_min": 3,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Roast 30 minutes. Turn the oven down to 180C.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Lay the onion and {{ing:fresh-thyme}} in the tin. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread them in a layer the size of the beef. They hold it up off the tin and flavour the juices."
     },
     {
-     "instruction": "Roast for the rest of 1 hour, until it is pink in the middle.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:mustard-dijon}} with {{ing:olive-oil}}. Spread all over the beef. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the back of a spoon. A thin, even coat all over, ends included.",
+     "note": "Contains mustard."
     },
     {
-     "instruction": "Rest under foil 20 minutes before carving.",
-     "note": "Resting lets the juices settle back in.",
-     "duration_min": 20
+     "step_group": "Roast",
+     "instruction": "Sit the beef on the onions. Roast at 220C for 30 minutes.",
+     "duration_min": 30,
+     "look_for": "The outside browned and the mustard crust set and darkening."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the oven down to 180C. Roast for 30 minutes more.",
+     "duration_min": 30,
+     "look_for": "50C in the middle for pink (medium-rare), 55C for medium. It springs back softly when pressed. Above 60C it will be well done.",
+     "note": "Topside is lean, so pink is kinder to it. Give 10 minutes more for medium."
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Lift onto a board. Cover loosely with foil. Rest for 20 minutes.",
+     "duration_min": 20,
+     "technique": "rest-meat",
+     "look_for": "Juices pooling a little on the board, not running. The middle rises a few degrees while it rests.",
+     "note": "Resting lets the juices settle back in."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Slice the beef thinly across the grain. Spoon over the tin juices. About 5 minutes.",
+     "about_min": 5,
+     "how": "Look for the lines in the meat and cut across them, as thin as you can. Thin slices of lean beef eat tender."
     }
    ]
   },
@@ -7597,6 +8307,17 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 265,
+   "equipment": [
+    "a small sharp knife and chopping board",
+    "kitchen paper",
+    "a deep roasting tin",
+    "foil",
+    "a large spoon",
+    "two forks or a carving knife and board"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -7607,17 +8328,20 @@
     {
      "ref": "garlic-clove",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into thin slivers"
     },
     {
      "ref": "anchovy-fillet",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and cut in half"
     },
     {
      "ref": "fresh-rosemary",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "1 sprig pulled into small tufts, 2 left whole"
     },
     {
      "ref": "olive-oil",
@@ -7627,22 +8351,72 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 160C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 160C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pat {{ing:lamb-leg}} dry. Rub with {{ing:garlic-clove}} and {{ing:anchovy-fillet}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:lamb-leg}} dry with kitchen paper. About 1 minute.",
+     "about_min": 1,
+     "note": "If you can, take the meat out of the fridge 30 minutes before; it cooks more evenly."
     },
     {
-     "instruction": "Sit on {{ing:fresh-rosemary}} and {{ing:olive-oil}} in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Cut into thin slivers. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Roast 4 hours, until it falls from the bone.",
-     "duration_min": 240
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:anchovy-fillet}}. Cut each in half. About 1 minute.",
+     "about_min": 1,
+     "note": "Anchovies melt into the meat and taste savoury, not fishy. They are fish, for anyone allergic."
     },
     {
-     "instruction": "Rest under foil 20 minutes before carving.",
-     "note": "Resting lets the juices settle back in.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Pull one sprig of {{ing:fresh-rosemary}} into small tufts. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Make 12 small cuts all over the lamb. Push in the garlic, anchovy and rosemary tufts. About 5 minutes.",
+     "about_min": 5,
+     "how": "Stab about 2 cm deep with a small knife and wiggle it to open a pocket. Push a sliver of garlic, a piece of anchovy and a tuft into each.",
+     "look_for": "Pockets spread over the top and sides, each filled and closed over."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Lay the whole rosemary sprigs in the tin. Sit the lamb on top. Rub with {{ing:olive-oil}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Season the outside with pepper. Little salt: the anchovies are salty."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Cover the tin tightly with foil. Roast at 160C for 3 hours.",
+     "duration_min": 180,
+     "how": "Crimp the foil round the edges so the steam stays in; it keeps the meat moist while it softens.",
+     "look_for": "After 3 hours, juices bubbling in the tin and the meat starting to shrink back from the bone."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Take off the foil. Baste. Roast for 1 hour more, until it falls from the bone.",
+     "duration_min": 60,
+     "how": "Spoon the tin juices over the top before it goes back in.",
+     "look_for": "Deep brown outside, and the meat pulls away with a fork. Still firm: 20 minutes more, covered again."
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Rest in the tin under foil for 20 minutes.",
+     "duration_min": 20,
+     "technique": "rest-meat",
+     "look_for": "Juices settled; the meat stays hot under the foil.",
+     "note": "Resting lets the juices settle back in."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pull the lamb into chunks with two forks. Spoon over the tin juices. About 5 minutes.",
+     "about_min": 5,
+     "how": "Skim off the clear fat from the tin first with a spoon. Lift out the bone as it comes free."
     }
    ]
   },
@@ -7656,6 +8430,19 @@
    "dietary_tags": [
     "gluten_free",
     "dairy_free"
+   ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 117,
+   "equipment": [
+    "a roasting tin",
+    "foil",
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a small bowl",
+    "a pastry brush or spoon",
+    "a meat thermometer",
+    "a carving knife and board"
    ],
    "course": "main",
    "ingredients": [
@@ -7672,7 +8459,8 @@
     {
      "ref": "orange",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "mustard-dijon",
@@ -7682,27 +8470,82 @@
     {
      "ref": "cloves",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "counted out"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pat {{ing:gammon-joint}} dry. Rub with {{ing:honey}} and {{ing:orange}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:gammon-joint}} dry. Wrap it loosely in foil in the tin. About 2 minutes.",
+     "about_min": 2,
+     "how": "Make a loose tent and seal the edges. The foil keeps it moist while it cooks through.",
+     "note": "Check the label: some gammon is very salty and asks to be soaked overnight first."
     },
     {
-     "instruction": "Sit on {{ing:mustard-dijon}} and {{ing:cloves}} in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Zest, then juice, {{ing:orange}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Roast 1 hour 30 minutes, until the glaze is sticky.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:honey}}, {{ing:mustard-dijon}}, the zest and 2 tbsp of the juice for the glaze. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains mustard. Honey is not for babies under 1."
     },
     {
-     "instruction": "Rest under foil 15 minutes before carving.",
-     "note": "Resting lets the juices settle back in.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Count out {{ing:cloves}} onto a saucer. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast the wrapped gammon at 180C for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Juices bubbling inside the foil, the joint firm when pressed."
+    },
+    {
+     "step_group": "Glaze",
+     "instruction": "Unwrap the gammon. Cool for 5 minutes, until you can hold it.",
+     "duration_min": 5,
+     "look_for": "Cool enough to steady with a fork and a cloth while you cut."
+    },
+    {
+     "step_group": "Glaze",
+     "instruction": "Cut off the skin, leaving a thin layer of fat. Score the fat in diamonds. About 5 minutes.",
+     "about_min": 5,
+     "how": "Slide the knife under the skin and peel it back as you go. Score 2 cm diamonds through the fat only, not into the meat."
+    },
+    {
+     "step_group": "Glaze",
+     "instruction": "Push a clove into each diamond. Brush over half the glaze. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Glaze",
+     "instruction": "Roast at 180C for 30 minutes, brushing on the rest of the glaze halfway.",
+     "duration_min": 30,
+     "look_for": "Glossy, dark golden and sticky, catching at the edges. Glaze going black: cover loosely with foil.",
+     "note": "Pour the rest of the orange juice into the tin to stop the drips burning."
+    },
+    {
+     "step_group": "Glaze",
+     "instruction": "Check the middle reads at least 70C. About 1 minute.",
+     "about_min": 1,
+     "look_for": "70C or above in the thickest part. Not there: 10 minutes more, covered with foil."
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Rest for 15 minutes before carving.",
+     "duration_min": 15,
+     "technique": "rest-meat",
+     "look_for": "The glaze has set into a sticky shell.",
+     "note": "Resting lets the juices settle back in."
     }
    ]
   },
@@ -7717,17 +8560,31 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 185,
+   "equipment": [
+    "a very sharp knife or clean craft knife",
+    "a chopping board",
+    "kitchen paper",
+    "a pestle and mortar or rolling pin",
+    "a roasting tin",
+    "a meat thermometer",
+    "a carving knife and board"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-belly",
      "quantity": 1500,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skin scored and patted very dry"
     },
     {
      "ref": "fennel-seeds",
      "quantity": 10,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "lightly crushed"
     },
     {
      "ref": "salt",
@@ -7737,32 +8594,91 @@
     {
      "ref": "fennel-bulb",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges through the root"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "lightly crushed, skins on"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 160C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 160C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pat {{ing:pork-belly}} dry. Rub with {{ing:fennel-seeds}} and {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Score the skin of {{ing:pork-belly}} in lines 1 cm apart, if not already done. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut through the skin and into the fat, but not into the meat.",
+     "look_for": "Neat cuts all over the skin, the white fat showing in each one."
     },
     {
-     "instruction": "Sit on {{ing:fennel-bulb}} and {{ing:garlic-clove}} in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Pat the pork very dry all over with kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dry skin is what makes crackling; press the paper into the cuts."
     },
     {
-     "instruction": "Roast 3 hours, until the meat is meltingly tender.",
-     "duration_min": 180
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:fennel-seeds}} lightly. Mix with {{ing:salt}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "A few bashes in a pestle and mortar, or under a rolling pin in a folded bag, to crack them open."
     },
     {
-     "instruction": "Rest under foil 15 minutes before carving.",
-     "note": "Resting lets the juices settle back in.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:fennel-bulb}}. Cut each into 8 wedges through the root. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut off the stalks level with the bulb and keep the core, so each wedge holds together."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Lightly crush {{ing:garlic-clove}} in their skins. Spread with the fennel in the tin. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Rub the fennel salt into the skin and meat. Sit the pork on the fennel, skin up. About 2 minutes.",
+     "about_min": 2,
+     "how": "Most of the salt goes on the skin: it draws out moisture and helps the crackle."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 160C for 2 hours 40 minutes.",
+     "duration_min": 160,
+     "how": "Do not baste or cover the skin: wet skin will not crackle.",
+     "look_for": "Meat soft when poked with a knife, fat melted into the fennel, skin golden but not yet crisp."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Turn the oven up to 220C. Roast for 20 minutes more to crisp the skin.",
+     "duration_min": 20,
+     "look_for": "Skin puffed, blistered and hard when tapped. Watch the last 5 minutes: black patches mean take it out."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Check the meat reads at least 70C. About 1 minute.",
+     "about_min": 1,
+     "look_for": "70C or above in the thickest part; slow belly will be well above that and soft."
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Lift onto a board. Rest for 15 minutes, uncovered.",
+     "duration_min": 15,
+     "technique": "rest-meat",
+     "how": "Leave the skin uncovered: foil makes crackling soft.",
+     "look_for": "Juices settled, crackling still hard.",
+     "note": "Resting lets the juices settle back in."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Turn the pork skin side down. Cut into thick slices. Serve on the fennel. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cutting through the meat side first stops the crackling shattering. Squeeze the garlic out of its skins over the fennel."
     }
    ]
   },
@@ -7776,6 +8692,18 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 107,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large bowl and a clean tea towel",
+    "a large lidded casserole dish (or a deep roasting tin and foil)",
+    "kitchen paper",
+    "a small bowl",
+    "a meat thermometer",
+    "a carving knife and board"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -7786,7 +8714,8 @@
     {
      "ref": "leek",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "trimmed, cut into 3 cm lengths and washed"
     },
     {
      "ref": "wine-white",
@@ -7796,32 +8725,92 @@
     {
      "ref": "fresh-tarragon",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked and chopped"
     },
     {
      "ref": "butter-unsalted",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pat {{ing:chicken-whole}} dry. Rub with {{ing:leek}} and {{ing:wine-white}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:leek}}. Cut into 3 cm lengths. Wash and dry them. About 6 minutes.",
+     "about_min": 6,
+     "technique": "wash-leeks",
+     "how": "Swish the pieces in a bowl of cold water to loosen any grit, then drain in the tea towel.",
+     "look_for": "Clean pieces about 3 cm long, no grit between the layers."
     },
     {
-     "instruction": "Sit on {{ing:fresh-tarragon}} and {{ing:butter-unsalted}} in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:chicken-whole}} dry with kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Dab the skin and the cavity. Wash your hands afterwards, and do not rinse the chicken."
     },
     {
-     "instruction": "Roast 1 hour 30 minutes, until the juices run clear.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Pick and chop the leaves of {{ing:fresh-tarragon}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Rest under foil 10 minutes before carving.",
-     "note": "Resting lets the juices settle back in.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Mash {{ing:butter-unsalted}} with the tarragon and a pinch of salt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use a fork in the small bowl. Soft butter mixes in seconds."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Rub the tarragon butter all over the chicken. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread it over the breast and legs with your hands, pushing a little under the breast skin where it lifts without tearing."
+    },
+    {
+     "step_group": "Pot-roast",
+     "instruction": "Spread the leeks in the dish. Sit the chicken on top. Pour in {{ing:wine-white}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour the wine around the chicken, not over it, so the butter stays on.",
+     "note": "The alcohol mostly cooks off, but not all of it."
+    },
+    {
+     "step_group": "Pot-roast",
+     "instruction": "Cover with the lid. Roast at 190C for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Wine and juices bubbling gently round the chicken, leeks softening."
+    },
+    {
+     "step_group": "Pot-roast",
+     "instruction": "Take off the lid. Roast for 30 minutes more to brown the skin.",
+     "duration_min": 30,
+     "look_for": "Skin golden, leeks soft and silky in the juices. Juices dried up: add a splash of water."
+    },
+    {
+     "step_group": "Pot-roast",
+     "instruction": "Check the thickest part of the thigh reads 75C. About 1 minute.",
+     "about_min": 1,
+     "technique": "check-chicken",
+     "look_for": "75C on the thermometer, or juices that run clear with no pink. Not there: 10 minutes more."
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Lift onto a board. Cover loosely with foil. Rest for 10 minutes.",
+     "duration_min": 10,
+     "technique": "rest-meat",
+     "look_for": "Juices settled; still hot to carve.",
+     "note": "Resting lets the juices settle back in."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Carve the chicken. Serve on the leeks with the pan juices spooned over. About 5 minutes.",
+     "about_min": 5,
+     "how": "Take off the legs first, then slice the breast across. Taste the juices and add salt if they need it."
     }
    ]
   },
@@ -7836,22 +8825,38 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 97,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a fork or skewer",
+    "a roasting tin",
+    "a fine grater",
+    "a small bowl",
+    "a heatproof jug for the fat",
+    "a pastry brush or spoon"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "duck-leg",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry, skin pricked"
     },
     {
      "ref": "orange",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "1 sliced into rounds, 1 zested and juiced"
     },
     {
      "ref": "star-anise",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "left whole"
     },
     {
      "ref": "honey",
@@ -7866,22 +8871,70 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 180C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 180C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pat {{ing:duck-leg}} dry. Rub with {{ing:orange}} and {{ing:star-anise}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:duck-leg}} dry. Prick the skin all over with a fork. About 2 minutes.",
+     "about_min": 2,
+     "how": "Prick the skin only, at an angle, not into the meat. The holes let the fat run out so the skin crisps."
     },
     {
-     "instruction": "Sit on {{ing:honey}} and {{ing:salt}} in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Rub the skin with {{ing:salt}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 1 hour 30 minutes, until the skin is crisp and the meat tender.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Slice one of {{ing:orange}} into rounds. Zest and juice the other. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Rest under foil 5 minutes before carving.",
-     "note": "Resting lets the juices settle back in.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Mix {{ing:honey}} with the zest and juice for the glaze. About 1 minute.",
+     "about_min": 1,
+     "note": "Honey is not for babies under 1."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Lay the orange slices and {{ing:star-anise}} in the tin. Sit the duck on top, skin up. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 180C for 1 hour 10 minutes.",
+     "duration_min": 70,
+     "look_for": "Lots of clear fat in the tin, skin golden and starting to crisp."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Carefully pour off the fat. Brush the duck with the glaze. About 2 minutes.",
+     "about_min": 2,
+     "how": "Hold the duck back with a spoon and tip the fat into the heatproof jug. Keep it in the fridge for roast potatoes.",
+     "note": "The fat is very hot. Pour away from you."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast for 20 minutes more, until glazed and crisp.",
+     "duration_min": 20,
+     "look_for": "Skin dark, glossy and crisp; meat soft and pulling from the bone. Glaze going black: take it out.",
+     "note": "Duck legs are safe at 75C, but they are best cooked well beyond that, until tender."
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Rest for 5 minutes.",
+     "duration_min": 5,
+     "technique": "rest-meat",
+     "look_for": "Glaze set and sticky.",
+     "note": "Resting lets the juices settle back in."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve the duck with the soft orange slices and tin juices. About 2 minutes.",
+     "about_min": 2,
+     "how": "Discard the star anise. Skim any fat from the juices before spooning them over."
     }
    ]
   },
@@ -7895,6 +8948,18 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 135,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a small bowl and fork",
+    "a large roasting tin",
+    "a meat thermometer",
+    "foil",
+    "a carving knife and board"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -7905,42 +8970,97 @@
     {
      "ref": "butter-unsalted",
      "quantity": 50,
-     "unit": "g"
+     "unit": "g",
+     "prep": "softened"
     },
     {
      "ref": "fresh-sage",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "4 leaves chopped, 4 left whole"
     },
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved, skins on"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 190C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 190C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Pat {{ing:turkey-crown}} dry. Rub with {{ing:butter-unsalted}} and {{ing:fresh-sage}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:turkey-crown}} dry with kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Wash your hands afterwards, and do not rinse the turkey.",
+     "note": "If you can, take the meat out of the fridge 30 minutes before; it cooks more evenly."
     },
     {
-     "instruction": "Sit on {{ing:onion-large}} and {{ing:lemon}} in a roasting tin."
+     "step_group": "Get ready",
+     "instruction": "Chop half of {{ing:fresh-sage}} finely. Keep the rest whole. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Roast 1 hour 40 minutes, until the juices run clear.",
-     "duration_min": 60
+     "step_group": "Get ready",
+     "instruction": "Mash {{ing:butter-unsalted}} with the chopped sage and a good pinch of salt. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Rest under foil 30 minutes before carving.",
-     "note": "Resting lets the juices settle back in.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Push the butter under the breast skin and smooth it out. About 4 minutes.",
+     "about_min": 4,
+     "how": "Loosen the skin with your fingers from the neck end, push the butter in, then press on the outside to spread it flat.",
+     "look_for": "An even layer over both breasts, skin unbroken."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:onion-large}} and {{ing:lemon}}. Lay them in the tin with the whole sage leaves. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Sit the turkey on the onions. Cover loosely with foil. Roast at 190C for 1 hour.",
+     "duration_min": 60,
+     "how": "A loose tent, not tight: it keeps the breast from drying out while the inside heats.",
+     "look_for": "Juices bubbling in the tin, skin pale under the foil."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Take off the foil. Baste. Roast for 40 minutes more, until golden.",
+     "duration_min": 40,
+     "how": "Spoon the buttery juices over the breast before it goes back in.",
+     "look_for": "Skin deep golden and crisp. Browning too fast: put the foil back on loosely."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Check the thickest part of the breast reads 75C. About 1 minute.",
+     "about_min": 1,
+     "technique": "check-chicken",
+     "look_for": "75C on the thermometer, or juices that run clear with no pink. Not there: 10 minutes more, then check again."
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Lift onto a board. Cover loosely with foil. Rest for 30 minutes.",
+     "duration_min": 30,
+     "technique": "rest-meat",
+     "look_for": "Juices settled. A crown stays hot under foil for half an hour.",
+     "note": "Resting lets the juices settle back in."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Carve the turkey. Squeeze the roast lemon into the tin juices to spoon over. About 5 minutes.",
+     "about_min": 5,
+     "how": "Cut each breast away from the bone in one piece, then slice it across."
     }
    ]
   },
@@ -7955,22 +9075,34 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 22,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a large roasting tin (about 30 x 40 cm)",
+    "a fish slice or two spatulas"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "sea-bream",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scaled and gutted"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "fennel-bulb",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "olive-oil",
@@ -7980,19 +9112,59 @@
     {
      "ref": "fresh-dill",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "half chopped, half in sprigs"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Lay {{ing:sea-bream}} in a roasting tin. Add {{ing:lemon}}, {{ing:fennel-bulb}}, {{ing:olive-oil}} and {{ing:fresh-dill}}."
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:fennel-bulb}}. Slice it thinly. About 4 minutes.",
+     "about_min": 4,
+     "how": "Halve it top to bottom, cut out the hard core, then slice each half as thin as you can.",
+     "look_for": "Slices about 3 mm thick, so they soften in the same time as the fish."
     },
     {
-     "instruction": "Roast 20 minutes, until the fish flakes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:lemon}}. Chop half of {{ing:fresh-dill}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bream}} dry. Cut 3 slashes on each side. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut down to the bone, about 1 cm deep, so the heat gets in evenly.",
+     "note": "Ask the fishmonger to scale and gut the fish for you."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Toss the fennel with half of {{ing:olive-oil}} and a pinch of salt. Spread in the tin. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Fill each fish with lemon slices and dill sprigs. Lay on the fennel. About 2 minutes.",
+     "about_min": 2,
+     "how": "Rub the rest of the oil over the fish and season with salt. Lay the spare lemon slices round them."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 20 minutes, until the fish flakes.",
+     "duration_min": 20,
+     "technique": "check-fish",
+     "look_for": "At the thickest point, flesh white all the way through and lifting cleanly off the bone. Still glassy near the bone: 5 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the chopped dill over. Lift the fish off the bone in fillets. About 4 minutes.",
+     "about_min": 4,
+     "how": "Run a knife along the backbone, slide the top fillet off, then lift out the bone to free the bottom fillet. Serve on the fennel.",
+     "note": "Watch for small bones."
     }
    ]
   },
@@ -8004,6 +9176,15 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 16,
+   "equipment": [
+    "a large roasting tin lined with baking paper",
+    "a small bowl",
+    "a sharp knife and chopping board",
+    "a fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -8024,19 +9205,53 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. Line the tin with baking paper. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Lay {{ing:salmon-fillet}} in a roasting tin. Add {{ing:pesto}}, {{ing:breadcrumbs-dried}} and {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:salmon-fillet}} dry. Lay skin side down in the tin. About 2 minutes.",
+     "about_min": 2,
+     "how": "Leave a small gap between each so they cook evenly."
     },
     {
-     "instruction": "Roast 15 minutes, until the fish flakes.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Spread {{ing:pesto}} over the tops. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the back of a spoon. A thin, even layer, right to the edges.",
+     "note": "Pesto usually contains milk (parmesan) and pine nuts."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Press {{ing:breadcrumbs-dried}} onto the pesto. About 1 minute.",
+     "about_min": 1,
+     "how": "Scatter, then pat down gently so they stick.",
+     "note": "Breadcrumbs contain wheat (gluten)."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into wedges. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes, until the fish flakes.",
+     "duration_min": 15,
+     "technique": "check-fish",
+     "look_for": "Crumbs golden and crisp; salmon opaque and flaking when pressed at the thickest part. Still dark and glassy: 3 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lift onto plates with the fish slice. Serve with the lemon wedges. About 1 minute.",
+     "about_min": 1,
+     "how": "Slide the slice between the skin and the flesh and the skin stays behind, if you prefer it off."
     }
    ]
   },
@@ -8051,6 +9266,16 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 25,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a large roasting tin (about 30 x 40 cm)",
+    "kitchen paper",
+    "a fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
@@ -8061,17 +9286,20 @@
     {
      "ref": "chorizo",
      "quantity": 80,
-     "unit": "g"
+     "unit": "g",
+     "prep": "sliced into rounds"
     },
     {
      "ref": "butter-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -8081,14 +9309,56 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Lay {{ing:cod-fillet}} in a roasting tin. Add {{ing:chorizo}}, {{ing:butter-beans-tinned}}, {{ing:cherry-tomato}} and {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:chorizo}} into thin rounds. About 2 minutes.",
+     "about_min": 2,
+     "how": "Peel off the skin first if it is the casing kind."
     },
     {
-     "instruction": "Roast 15 minutes, until the fish flakes.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:butter-beans-tinned}} in the sieve. Rinse. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry. Season with a little salt. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Toss the chorizo, beans and tomatoes with {{ing:olive-oil}} in the tin. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread in one layer. No salt needed: the chorizo is salty."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Chorizo sizzling and its red oil running, tomatoes starting to collapse."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Stir. Nestle the cod on top. Roast for 12 minutes, until the fish flakes.",
+     "duration_min": 12,
+     "technique": "check-fish",
+     "how": "Spoon a little of the red oil over the cod before it goes back in.",
+     "look_for": "Cod white all the way through and flaking into large pieces when pressed. Still glassy in the middle: 3 minutes more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the beans into bowls. Top with the cod. About 2 minutes.",
+     "about_min": 2,
+     "how": "Lift the cod with the fish slice so it stays whole. Spoon over the tin juices."
     }
    ]
   },
