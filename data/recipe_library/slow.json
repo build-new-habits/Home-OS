@@ -2866,13 +2866,28 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 23,
+   "cook_minutes": 180,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a mixing bowl",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "lamb-diced",
      "quantity": 900,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 4 cm chunks"
     },
     {
      "ref": "flour-plain",
@@ -2887,12 +2902,14 @@
     {
      "ref": "shallot",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, left whole"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "cinnamon-stick",
@@ -2922,39 +2939,105 @@
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:lamb-diced}} into large chunks. Toss in {{ing:flour-plain}}."
+     "step_group": "Get ready",
+     "instruction": "Cut any big pieces of {{ing:lamb-diced}} to 4 cm. Pat dry. About 4 minutes.",
+     "about_min": 4,
+     "how": "Trim off any thick, hard fat; the thin streaks melt and keep it moist.",
+     "look_for": "Chunks all about 4 cm so they finish together."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Toss the lamb in {{ing:flour-plain}} with salt and pepper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the mixing bowl. Shake off the loose flour so it does not burn in the pan."
     },
     {
-     "instruction": "Add {{ing:shallot}} and {{ing:garlic-clove}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Cover {{ing:shallot}} with boiling water for 5 minutes. Drain and peel. About 8 minutes.",
+     "about_min": 8,
+     "how": "The hot water loosens the skins so they slip off. Trim the root but leave it on so they stay whole."
     },
     {
-     "instruction": "Stir in {{ing:cinnamon-stick}}, {{ing:bay-leaf}} and {{ing:allspice}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. Chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:wine-red}}."
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Brown",
+     "instruction": "Brown the lamb in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Deep brown on most sides, a brown crust on the pan bottom. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Cook in the oven 2 hours 30 minutes, until the lamb is meltingly tender.",
-     "duration_min": 120
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the shallots and garlic for 8 minutes, until golden.",
+     "duration_min": 8,
+     "how": "Shake the pan now and then so the shallots colour on several sides. Scrape up the brown bits from the meat.",
+     "look_for": "Shallots golden brown in patches and starting to soften. Garlic pale gold. Garlic going dark brown: turn the heat down."
     },
     {
-     "instruction": "Scatter with chopped {{ing:fresh-parsley}}."
+     "step_group": "Brown",
+     "instruction": "On a medium heat, stir in {{ing:cinnamon-stick}}, {{ing:bay-leaf}} and {{ing:allspice}} for 1 minute.",
+     "about_min": 1,
+     "how": "Keep stirring so the spice does not catch.",
+     "look_for": "Smells warm and sweetly spiced."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Pour in {{ing:wine-red}}, then {{ing:chopped-tomatoes-tinned}}. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape hard as the wine bubbles; the brown bits flavour the whole sauce. Add 150 ml water if the meat will not be nearly covered."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the lamb and its juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 2 hours 30 minutes, until the lamb is meltingly tender.",
+     "duration_min": 150,
+     "how": "Check after 2 hours and stir. Add a splash of water if it looks dry.",
+     "look_for": "Meat breaks apart when pressed with a spoon; sauce thick and glossy. Still firm: 30 minutes more. Looking dry: add a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take out the cinnamon stick and bay leaves. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the parsley. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -2966,13 +3049,30 @@
    "default_slot": "dinner",
    "default_serves": 6,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 23,
+   "cook_minutes": 180,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a mixing bowl",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves",
+    "a vegetable peeler",
+    "a bowl of cold water"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "lamb-diced",
      "quantity": 900,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 4 cm chunks"
     },
     {
      "ref": "flour-plain",
@@ -2987,17 +3087,20 @@
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 2 cm pieces"
     },
     {
      "ref": "potato-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 3 cm chunks"
     },
     {
      "ref": "paprika",
@@ -3017,7 +3120,8 @@
     {
      "ref": "stock-cube",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled into 300 ml boiling water"
     },
     {
      "ref": "soured-cream",
@@ -3027,34 +3131,116 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:lamb-diced}} into large chunks. Toss in {{ing:flour-plain}}."
+     "step_group": "Get ready",
+     "instruction": "Cut any big pieces of {{ing:lamb-diced}} to 4 cm. Pat dry. About 4 minutes.",
+     "about_min": 4,
+     "how": "Trim off any thick, hard fat; the thin streaks melt and keep it moist.",
+     "look_for": "Chunks all about 4 cm so they finish together."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Toss the lamb in {{ing:flour-plain}} with salt and pepper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the mixing bowl. Shake off the loose flour so it does not burn in the pan."
     },
     {
-     "instruction": "Add {{ing:onion-large}}, {{ing:pepper-bell}} and {{ing:potato-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:onion-large}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Stir in {{ing:paprika}} and {{ing:caraway-seeds}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 2 cm pieces. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, then {{ing:stock-cube}} crumbled into 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Cut into 3 cm chunks. Cover with cold water. About 5 minutes.",
+     "about_min": 5,
+     "how": "Keep them in a bowl of cold water so they do not go brown before they go in."
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:stock-cube}} into 300 ml boiling water. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook in the oven 2 hours 30 minutes, until the lamb is meltingly tender.",
-     "duration_min": 120
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Serve with a spoon of {{ing:soured-cream}} on each."
+     "step_group": "Brown",
+     "instruction": "Brown the lamb in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Deep brown on most sides, a brown crust on the pan bottom. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion and pepper for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Turn to low. Stir in {{ing:paprika}} and {{ing:caraway-seeds}} for 1 minute.",
+     "about_min": 1,
+     "how": "Paprika burns fast and turns bitter, so the heat goes down first. Keep stirring.",
+     "look_for": "The onion turns brick red and smells sweet and warm. Smelling burnt: add the tomatoes straight away."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and the stock. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the brown bits off the bottom with the wooden spoon; they flavour the sauce."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the lamb and its juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 1 hour 30 minutes.",
+     "duration_min": 90,
+     "look_for": "Bubbling gently at the edges when you lift the lid. Boiling hard: turn the oven down 10 degrees."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Drain the potatoes. Stir them into the casserole. About 2 minutes.",
+     "about_min": 2,
+     "how": "Push the chunks down into the sauce so they cook evenly. Use oven gloves: the lid and pot are very hot."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook at 150C for 1 hour more, until the lamb is meltingly tender.",
+     "duration_min": 60,
+     "look_for": "Potatoes soft when poked with a knife. Meat breaks apart when pressed with a spoon; sauce thick and glossy. Still firm: 30 minutes more. Looking dry: add a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve with a spoonful of {{ing:soured-cream}} on each bowl. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3068,13 +3254,28 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 18,
+   "cook_minutes": 180,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a mixing bowl",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "lamb-diced",
      "quantity": 900,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into 4 cm chunks"
     },
     {
      "ref": "flour-plain",
@@ -3089,17 +3290,20 @@
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled, finely grated"
     },
     {
      "ref": "garam-masala",
@@ -3129,39 +3333,115 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:lamb-diced}} into large chunks. Toss in {{ing:flour-plain}}."
+     "step_group": "Get ready",
+     "instruction": "Cut any big pieces of {{ing:lamb-diced}} to 4 cm. Pat dry. About 4 minutes.",
+     "about_min": 4,
+     "how": "Trim off any thick, hard fat; the thin streaks melt and keep it moist.",
+     "look_for": "Chunks all about 4 cm so they finish together."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Toss the lamb in {{ing:flour-plain}} with salt and pepper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the mixing bowl. Shake off the loose flour so it does not burn in the pan."
     },
     {
-     "instruction": "Add {{ing:onion-large}}, {{ing:garlic-clove}} and {{ing:ginger-fresh}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-large}}. Crush {{ing:garlic-clove}}. About 5 minutes.",
+     "about_min": 5,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:garam-masala}} and {{ing:turmeric-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon, then grate on the fine side."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:coconut-milk-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-coriander}}. Set aside for the end. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Cook in the oven 2 hours 30 minutes, until the lamb is meltingly tender.",
-     "duration_min": 120
+     "step_group": "Brown",
+     "instruction": "Brown the lamb in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Deep brown on most sides, a brown crust on the pan bottom. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Stir in {{ing:spinach}} until wilted. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion, garlic and ginger for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "On a medium heat, stir in {{ing:garam-masala}} and {{ing:turmeric-ground}} for 1 minute.",
+     "about_min": 1,
+     "how": "Keep stirring so the spices do not catch.",
+     "look_for": "Smells warm and toasty. Smelling burnt: add the tomatoes straight away."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:coconut-milk-tinned}}. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake the coconut tin before opening. Scrape the brown bits off the bottom with the wooden spoon."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the lamb and its juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 2 hours 30 minutes, until the lamb is meltingly tender.",
+     "duration_min": 150,
+     "how": "Check after 2 hours and stir. Add a splash of water if it looks dry.",
+     "look_for": "Meat breaks apart when pressed with a spoon; sauce thick and glossy. Still firm: 30 minutes more. Looking dry: add a splash of water."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "On a medium heat, stir in {{ing:spinach}} for 2 minutes, until wilted.",
+     "about_min": 2,
+     "how": "Add it a handful at a time, letting each one collapse before the next.",
+     "look_for": "Dark green and floppy, stirred through the sauce.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3175,13 +3455,28 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 26,
+   "cook_minutes": 210,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a mixing bowl",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-shoulder",
      "quantity": 1000,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skin removed, cut into 4 cm chunks"
     },
     {
      "ref": "flour-plain",
@@ -3196,17 +3491,20 @@
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into thick slices"
     },
     {
      "ref": "mushroom-chestnut",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "bay-leaf",
@@ -3226,44 +3524,122 @@
     {
      "ref": "stock-cube",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled into 300 ml boiling water"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:pork-shoulder}} into large chunks. Toss in {{ing:flour-plain}}."
+     "step_group": "Get ready",
+     "instruction": "Cut the skin off {{ing:pork-shoulder}}. Cut into 4 cm chunks. Pat dry. About 7 minutes.",
+     "about_min": 7,
+     "how": "Slide a sharp knife under the skin and cut it away. Trim off thick, hard fat; the thin streaks melt and keep it moist.",
+     "look_for": "Chunks all about 4 cm so they finish together. Small pieces dry out."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Toss the pork in {{ing:flour-plain}} with salt and pepper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the mixing bowl. Shake off the loose flour so it does not burn in the pan."
     },
     {
-     "instruction": "Add {{ing:onion-medium}}, {{ing:carrot-medium}} and {{ing:mushroom-chestnut}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. Peel {{ing:carrot-medium}} and cut into thick slices. About 6 minutes.",
+     "about_min": 6,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:bay-leaf}} and {{ing:fresh-thyme}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:mushroom-chestnut}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:wine-red}}, then {{ing:stock-cube}} crumbled into 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-parsley}}. Set aside for the end. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:stock-cube}} into 300 ml boiling water. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook in the oven 3 hours, until the pork pulls apart.",
-     "duration_min": 180
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Scatter with chopped {{ing:fresh-parsley}}."
+     "step_group": "Brown",
+     "instruction": "Brown the pork in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Deep brown on most sides, a brown crust on the pan bottom. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion, carrot and mushrooms for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "On a medium heat, stir in {{ing:bay-leaf}} and {{ing:fresh-thyme}} for 1 minute.",
+     "about_min": 1,
+     "look_for": "The thyme smells warm and fragrant."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Pour in {{ing:wine-red}} and the stock. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape hard with the wooden spoon as the wine bubbles; the brown bits flavour the whole sauce."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the pork and its juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 3 hours, until the pork pulls apart.",
+     "duration_min": 180,
+     "how": "Check after 2 hours and stir. Add a splash of water if it looks dry.",
+     "look_for": "Meat pulls apart when pressed with a spoon; sauce thick and glossy. Still firm: 30 minutes more. Looking dry: add a splash of water.",
+     "note": "After this long the pork is well past the safe 70C all the way through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take out the bay leaves and thyme stalks. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the parsley. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3275,13 +3651,28 @@
    "default_slot": "dinner",
    "default_serves": 6,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 26,
+   "cook_minutes": 210,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a mixing bowl",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-shoulder",
      "quantity": 1000,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skin removed, cut into 4 cm chunks"
     },
     {
      "ref": "flour-plain",
@@ -3296,22 +3687,26 @@
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into thick slices"
     },
     {
      "ref": "apple-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored, cut into chunks"
     },
     {
      "ref": "fresh-sage",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "bay-leaf",
@@ -3326,7 +3721,8 @@
     {
      "ref": "stock-cube",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled into 300 ml boiling water"
     },
     {
      "ref": "wholegrain-mustard",
@@ -3341,34 +3737,107 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:pork-shoulder}} into large chunks. Toss in {{ing:flour-plain}}."
+     "step_group": "Get ready",
+     "instruction": "Cut the skin off {{ing:pork-shoulder}}. Cut into 4 cm chunks. Pat dry. About 7 minutes.",
+     "about_min": 7,
+     "how": "Slide a sharp knife under the skin and cut it away. Trim off thick, hard fat; the thin streaks melt and keep it moist.",
+     "look_for": "Chunks all about 4 cm so they finish together. Small pieces dry out."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Toss the pork in {{ing:flour-plain}} with salt and pepper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the mixing bowl. Shake off the loose flour so it does not burn in the pan."
     },
     {
-     "instruction": "Add {{ing:onion-medium}}, {{ing:carrot-medium}} and {{ing:apple-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. Peel {{ing:carrot-medium}} and cut into thick slices. About 6 minutes.",
+     "about_min": 6,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:fresh-sage}} and {{ing:bay-leaf}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and core {{ing:apple-medium}}. Cut into 3 cm chunks. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:cider-dry}}, then {{ing:stock-cube}} crumbled into 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-sage}} leaves. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:stock-cube}} into 300 ml boiling water. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook in the oven 3 hours, until the pork pulls apart.",
-     "duration_min": 180
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Stir in {{ing:wholegrain-mustard}} and {{ing:creme-fraiche}}."
+     "step_group": "Brown",
+     "instruction": "Brown the pork in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Deep brown on most sides, a brown crust on the pan bottom. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion, carrot and apple for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "On a medium heat, stir in the sage and {{ing:bay-leaf}} for 1 minute.",
+     "about_min": 1,
+     "look_for": "The sage smells warm and savoury."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Pour in {{ing:cider-dry}} and the stock. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape hard with the wooden spoon as the cider bubbles; the brown bits flavour the whole sauce."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the pork and its juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 3 hours, until the pork pulls apart.",
+     "duration_min": 180,
+     "how": "Check after 2 hours and stir. Add a splash of water if it looks dry.",
+     "look_for": "Meat pulls apart when pressed with a spoon; sauce thick and glossy. Still firm: 30 minutes more. Looking dry: add a splash of water.",
+     "note": "After this long the pork is well past the safe 70C all the way through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take out the bay leaves. Stir in {{ing:wholegrain-mustard}} and {{ing:creme-fraiche}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir off the heat so the crème fraîche stays smooth.",
+     "look_for": "A creamy, pale golden sauce flecked with mustard seeds."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ]
   },
@@ -3382,13 +3851,29 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 31,
+   "cook_minutes": 215,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a mixing bowl",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves",
+    "a vegetable peeler"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-shoulder",
      "quantity": 1000,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skin removed, cut into 4 cm chunks"
     },
     {
      "ref": "flour-plain",
@@ -3403,17 +3888,20 @@
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, deseeded, cut into 3 cm chunks"
     },
     {
      "ref": "dried-apricots",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved"
     },
     {
      "ref": "ras-el-hanout",
@@ -3433,49 +3921,147 @@
     {
      "ref": "stock-cube",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled into 300 ml boiling water"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:pork-shoulder}} into large chunks. Toss in {{ing:flour-plain}}."
+     "step_group": "Get ready",
+     "instruction": "Cut the skin off {{ing:pork-shoulder}}. Cut into 4 cm chunks. Pat dry. About 7 minutes.",
+     "about_min": 7,
+     "how": "Slide a sharp knife under the skin and cut it away. Trim off thick, hard fat; the thin streaks melt and keep it moist.",
+     "look_for": "Chunks all about 4 cm so they finish together. Small pieces dry out."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Toss the pork in {{ing:flour-plain}} with salt and pepper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the mixing bowl. Shake off the loose flour so it does not burn in the pan."
     },
     {
-     "instruction": "Add {{ing:onion-medium}}, {{ing:butternut-squash}} and {{ing:dried-apricots}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:ras-el-hanout}} and {{ing:cinnamon-stick}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and deseed {{ing:butternut-squash}}. Cut into 3 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Cut off the top and base, peel with a peeler, halve and scoop out the seeds. Keep the chunks in a bowl for later.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, then {{ing:stock-cube}} crumbled into 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:dried-apricots}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-coriander}}. Halve {{ing:lemon}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook in the oven 3 hours, until the pork pulls apart.",
-     "duration_min": 180
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:stock-cube}} into 300 ml boiling water. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Squeeze in {{ing:lemon}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Brown the pork in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Deep brown on most sides, a brown crust on the pan bottom. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "On a medium heat, stir in {{ing:ras-el-hanout}} and {{ing:cinnamon-stick}} for 1 minute.",
+     "about_min": 1,
+     "how": "Keep stirring so the spice does not catch.",
+     "look_for": "Smells warm and fragrant. Smelling burnt: add the liquid straight away."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, the stock and the apricots. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the brown bits off the bottom with the wooden spoon; they flavour the sauce."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the pork and its juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 2 hours.",
+     "duration_min": 120,
+     "look_for": "Bubbling gently at the edges when you lift the lid. Boiling hard: turn the oven down 10 degrees."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Stir the squash into the casserole. About 2 minutes.",
+     "about_min": 2,
+     "how": "Push the chunks down into the sauce so they cook evenly. Use oven gloves: the lid and pot are very hot."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook at 150C for 1 hour more, until the pork pulls apart.",
+     "duration_min": 60,
+     "look_for": "Squash soft when poked with a knife but holding its shape. Meat pulls apart when pressed with a spoon; sauce thick and glossy. Still firm: 30 minutes more. Looking dry: add a splash of water.",
+     "note": "After this long the pork is well past the safe 70C all the way through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take out the cinnamon stick. Squeeze in the lemon juice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3489,13 +4075,29 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 26,
+   "cook_minutes": 210,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a mixing bowl",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves",
+    "a sieve"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-shoulder",
      "quantity": 1000,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skin removed, cut into 4 cm chunks"
     },
     {
      "ref": "flour-plain",
@@ -3510,17 +4112,20 @@
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 2 cm pieces"
     },
     {
      "ref": "black-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "cumin-ground",
@@ -3545,49 +4150,140 @@
     {
      "ref": "stock-cube",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled into 300 ml boiling water"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:pork-shoulder}} into large chunks. Toss in {{ing:flour-plain}}."
+     "step_group": "Get ready",
+     "instruction": "Cut the skin off {{ing:pork-shoulder}}. Cut into 4 cm chunks. Pat dry. About 7 minutes.",
+     "about_min": 7,
+     "how": "Slide a sharp knife under the skin and cut it away. Trim off thick, hard fat; the thin streaks melt and keep it moist.",
+     "look_for": "Chunks all about 4 cm so they finish together. Small pieces dry out."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Toss the pork in {{ing:flour-plain}} with salt and pepper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the mixing bowl. Shake off the loose flour so it does not burn in the pan."
     },
     {
-     "instruction": "Add {{ing:onion-medium}}, {{ing:pepper-bell}} and {{ing:black-beans-tinned}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:cumin-ground}}, {{ing:smoked-paprika}} and {{ing:chilli-powder}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 2 cm pieces. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, then {{ing:stock-cube}} crumbled into 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:black-beans-tinned}} in the sieve. Rinse. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lime}} into wedges. Chop {{ing:fresh-coriander}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook in the oven 3 hours, until the pork pulls apart.",
-     "duration_min": 180
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:stock-cube}} into 300 ml boiling water. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Brown the pork in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Deep brown on most sides, a brown crust on the pan bottom. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion and pepper for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "On a medium heat, stir in {{ing:cumin-ground}}, {{ing:smoked-paprika}} and {{ing:chilli-powder}} for 1 minute.",
+     "about_min": 1,
+     "how": "Keep stirring so the spices do not catch.",
+     "look_for": "Smells warm and smoky. Smelling burnt: add the tomatoes straight away."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and the stock. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the brown bits off the bottom with the wooden spoon; they flavour the sauce."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the pork and its juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 2 hours 30 minutes.",
+     "duration_min": 150,
+     "look_for": "Bubbling gently at the edges when you lift the lid. Boiling hard: turn the oven down 10 degrees."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Stir the beans into the casserole. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use oven gloves: the lid and pot are very hot. The beans go in late so they stay whole."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook at 150C for 30 minutes more, until the pork pulls apart.",
+     "duration_min": 30,
+     "look_for": "Meat pulls apart when pressed with a spoon; sauce thick and glossy. Still firm: 30 minutes more. Looking dry: add a splash of water.",
+     "note": "After this long the pork is well past the safe 70C all the way through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the lime wedges. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3601,13 +4297,28 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 21,
+   "cook_minutes": 210,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a mixing bowl",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-shoulder",
      "quantity": 1000,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skin removed, cut into 4 cm chunks"
     },
     {
      "ref": "flour-plain",
@@ -3622,17 +4333,20 @@
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "celery-stick",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, chopped"
     },
     {
      "ref": "fresh-rosemary",
@@ -3642,7 +4356,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "passata",
@@ -3657,39 +4372,113 @@
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:pork-shoulder}} into large chunks. Toss in {{ing:flour-plain}}."
+     "step_group": "Get ready",
+     "instruction": "Cut the skin off {{ing:pork-shoulder}}. Cut into 4 cm chunks. Pat dry. About 7 minutes.",
+     "about_min": 7,
+     "how": "Slide a sharp knife under the skin and cut it away. Trim off thick, hard fat; the thin streaks melt and keep it moist.",
+     "look_for": "Chunks all about 4 cm so they finish together. Small pieces dry out."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Toss the pork in {{ing:flour-plain}} with salt and pepper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the mixing bowl. Shake off the loose flour so it does not burn in the pan."
     },
     {
-     "instruction": "Add {{ing:onion-medium}}, {{ing:celery-stick}} and {{ing:carrot-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}} and {{ing:celery-stick}}. About 5 minutes.",
+     "about_min": 5,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:fresh-rosemary}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and chop {{ing:carrot-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about 1 cm, the same size as the onion, so they soften together."
     },
     {
-     "instruction": "Add {{ing:passata}} and {{ing:wine-white}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Cook in the oven 3 hours, until the pork pulls apart.",
-     "duration_min": 180
+     "step_group": "Brown",
+     "instruction": "Brown the pork in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Deep brown on most sides, a brown crust on the pan bottom. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Tear over {{ing:fresh-basil}}."
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion, celery and carrot for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "On a medium heat, stir in the garlic and {{ing:fresh-rosemary}} sprigs for 1 minute.",
+     "about_min": 1,
+     "how": "Keep it moving so the garlic does not brown.",
+     "look_for": "Garlic smells sweet and is still pale. Brown garlic tastes bitter."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Pour in {{ing:wine-white}}, then {{ing:passata}}. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape hard as the wine bubbles; the brown bits flavour the whole sauce. Swirl a splash of water round the passata jar and add it."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the pork and its juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 3 hours, until the pork pulls apart.",
+     "duration_min": 180,
+     "how": "Check after 2 hours and stir. Add a splash of water if it looks dry.",
+     "look_for": "Meat pulls apart when pressed with a spoon; sauce thick and glossy. Still firm: 30 minutes more. Looking dry: add a splash of water.",
+     "note": "After this long the pork is well past the safe 70C all the way through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take out the rosemary stalks. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tear over {{ing:fresh-basil}}. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3701,13 +4490,30 @@
    "default_slot": "dinner",
    "default_serves": 6,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 26,
+   "cook_minutes": 210,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a mixing bowl",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves",
+    "a vegetable peeler",
+    "a bowl of cold water"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-shoulder",
      "quantity": 1000,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skin removed, cut into 4 cm chunks"
     },
     {
      "ref": "flour-plain",
@@ -3722,17 +4528,20 @@
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 2 cm pieces"
     },
     {
      "ref": "potato-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 3 cm chunks"
     },
     {
      "ref": "paprika",
@@ -3752,7 +4561,8 @@
     {
      "ref": "stock-cube",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled into 300 ml boiling water"
     },
     {
      "ref": "soured-cream",
@@ -3762,34 +4572,117 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:pork-shoulder}} into large chunks. Toss in {{ing:flour-plain}}."
+     "step_group": "Get ready",
+     "instruction": "Cut the skin off {{ing:pork-shoulder}}. Cut into 4 cm chunks. Pat dry. About 7 minutes.",
+     "about_min": 7,
+     "how": "Slide a sharp knife under the skin and cut it away. Trim off thick, hard fat; the thin streaks melt and keep it moist.",
+     "look_for": "Chunks all about 4 cm so they finish together. Small pieces dry out."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Toss the pork in {{ing:flour-plain}} with salt and pepper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the mixing bowl. Shake off the loose flour so it does not burn in the pan."
     },
     {
-     "instruction": "Add {{ing:onion-large}}, {{ing:pepper-bell}} and {{ing:potato-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:onion-large}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Stir in {{ing:paprika}} and {{ing:caraway-seeds}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 2 cm pieces. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, then {{ing:stock-cube}} crumbled into 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Cut into 3 cm chunks. Cover with cold water. About 5 minutes.",
+     "about_min": 5,
+     "how": "Keep them in a bowl of cold water so they do not go brown before they go in."
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:stock-cube}} into 300 ml boiling water. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook in the oven 3 hours, until the pork pulls apart.",
-     "duration_min": 180
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Serve with a spoon of {{ing:soured-cream}} on each."
+     "step_group": "Brown",
+     "instruction": "Brown the pork in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Deep brown on most sides, a brown crust on the pan bottom. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion and pepper for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Turn to low. Stir in {{ing:paprika}} and {{ing:caraway-seeds}} for 1 minute.",
+     "about_min": 1,
+     "how": "Paprika burns fast and turns bitter, so the heat goes down first. Keep stirring.",
+     "look_for": "The onion turns brick red and smells sweet and warm. Smelling burnt: add the tomatoes straight away."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and the stock. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the brown bits off the bottom with the wooden spoon; they flavour the sauce."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the pork and its juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 2 hours.",
+     "duration_min": 120,
+     "look_for": "Bubbling gently at the edges when you lift the lid. Boiling hard: turn the oven down 10 degrees."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Drain the potatoes. Stir them into the casserole. About 2 minutes.",
+     "about_min": 2,
+     "how": "Push the chunks down into the sauce so they cook evenly. Use oven gloves: the lid and pot are very hot."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook at 150C for 1 hour more, until the pork pulls apart.",
+     "duration_min": 60,
+     "look_for": "Potatoes soft when poked with a knife. Meat pulls apart when pressed with a spoon; sauce thick and glossy. Still firm: 30 minutes more. Looking dry: add a splash of water.",
+     "note": "After this long the pork is well past the safe 70C all the way through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve with a spoonful of {{ing:soured-cream}} on each bowl. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3803,13 +4696,29 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 21,
+   "cook_minutes": 210,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a mixing bowl",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves",
+    "a sieve"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-shoulder",
      "quantity": 1000,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skin removed, cut into 4 cm chunks"
     },
     {
      "ref": "flour-plain",
@@ -3824,12 +4733,14 @@
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "smoked-paprika",
@@ -3854,44 +4765,124 @@
     {
      "ref": "cannellini-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:pork-shoulder}} into large chunks. Toss in {{ing:flour-plain}}."
+     "step_group": "Get ready",
+     "instruction": "Cut the skin off {{ing:pork-shoulder}}. Cut into 4 cm chunks. Pat dry. About 7 minutes.",
+     "about_min": 7,
+     "how": "Slide a sharp knife under the skin and cut it away. Trim off thick, hard fat; the thin streaks melt and keep it moist.",
+     "look_for": "Chunks all about 4 cm so they finish together. Small pieces dry out."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Toss the pork in {{ing:flour-plain}} with salt and pepper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the mixing bowl. Shake off the loose flour so it does not burn in the pan."
     },
     {
-     "instruction": "Add {{ing:onion-large}} and {{ing:garlic-clove}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-large}}. Crush {{ing:garlic-clove}}. About 5 minutes.",
+     "about_min": 5,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:smoked-paprika}}, {{ing:sugar-soft-brown}} and {{ing:mustard-dijon}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:cannellini-beans-tinned}} in the sieve. Rinse. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:passata}} and {{ing:cannellini-beans-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. Set aside for the end. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Cook in the oven 3 hours, until the pork pulls apart.",
-     "duration_min": 180
+     "step_group": "Brown",
+     "instruction": "Brown the pork in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Deep brown on most sides, a brown crust on the pan bottom. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Scatter with sliced {{ing:spring-onion}}."
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion and garlic for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "On a medium heat, stir in {{ing:smoked-paprika}}, {{ing:sugar-soft-brown}} and {{ing:mustard-dijon}} for 1 minute.",
+     "about_min": 1,
+     "how": "Keep stirring: the sugar catches fast.",
+     "look_for": "Dark, sticky and smoky-smelling. Smelling burnt: add the passata straight away."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Pour in {{ing:passata}} and 200 ml water. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Swirl the water round the passata jar first to get all of it. Scrape the brown bits off the bottom."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the pork and its juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 2 hours 30 minutes.",
+     "duration_min": 150,
+     "look_for": "Bubbling gently at the edges when you lift the lid. Boiling hard: turn the oven down 10 degrees."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Stir the beans into the casserole. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use oven gloves: the lid and pot are very hot. The beans go in late so they stay whole."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook at 150C for 30 minutes more, until the pork pulls apart.",
+     "duration_min": 30,
+     "look_for": "Meat pulls apart when pressed with a spoon; sauce thick and glossy. Still firm: 30 minutes more. Looking dry: add a splash of water.",
+     "note": "After this long the pork is well past the safe 70C all the way through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the spring onions. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -3905,13 +4896,28 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 21,
+   "cook_minutes": 210,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a mixing bowl",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pork-shoulder",
      "quantity": 1000,
-     "unit": "g"
+     "unit": "g",
+     "prep": "skin removed, cut into 4 cm chunks"
     },
     {
      "ref": "flour-plain",
@@ -3926,17 +4932,20 @@
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled, finely grated"
     },
     {
      "ref": "garam-masala",
@@ -3966,39 +4975,116 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:pork-shoulder}} into large chunks. Toss in {{ing:flour-plain}}."
+     "step_group": "Get ready",
+     "instruction": "Cut the skin off {{ing:pork-shoulder}}. Cut into 4 cm chunks. Pat dry. About 7 minutes.",
+     "about_min": 7,
+     "how": "Slide a sharp knife under the skin and cut it away. Trim off thick, hard fat; the thin streaks melt and keep it moist.",
+     "look_for": "Chunks all about 4 cm so they finish together. Small pieces dry out."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Toss the pork in {{ing:flour-plain}} with salt and pepper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use the mixing bowl. Shake off the loose flour so it does not burn in the pan."
     },
     {
-     "instruction": "Add {{ing:onion-large}}, {{ing:garlic-clove}} and {{ing:ginger-fresh}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-large}}. Crush {{ing:garlic-clove}}. About 5 minutes.",
+     "about_min": 5,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:garam-masala}} and {{ing:turmeric-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon, then grate on the fine side."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:coconut-milk-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-coriander}}. Set aside for the end. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Cook in the oven 3 hours, until the pork pulls apart.",
-     "duration_min": 180
+     "step_group": "Brown",
+     "instruction": "Brown the pork in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Deep brown on most sides, a brown crust on the pan bottom. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Stir in {{ing:spinach}} until wilted. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion, garlic and ginger for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "On a medium heat, stir in {{ing:garam-masala}} and {{ing:turmeric-ground}} for 1 minute.",
+     "about_min": 1,
+     "how": "Keep stirring so the spices do not catch.",
+     "look_for": "Smells warm and toasty. Smelling burnt: add the tomatoes straight away."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:coconut-milk-tinned}}. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake the coconut tin before opening. Scrape the brown bits off the bottom with the wooden spoon."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the pork and its juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 3 hours, until the pork pulls apart.",
+     "duration_min": 180,
+     "how": "Check after 2 hours and stir. Add a splash of water if it looks dry.",
+     "look_for": "Meat pulls apart when pressed with a spoon; sauce thick and glossy. Still firm: 30 minutes more. Looking dry: add a splash of water.",
+     "note": "After this long the pork is well past the safe 70C all the way through."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "On a medium heat, stir in {{ing:spinach}} for 2 minutes, until wilted.",
+     "about_min": 2,
+     "how": "Add it a handful at a time, letting each one collapse before the next.",
+     "look_for": "Dark green and floppy, stirred through the sauce.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4012,13 +5098,27 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 24,
+   "cook_minutes": 150,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "each cut into 3 pieces"
     },
     {
      "ref": "olive-oil",
@@ -4028,17 +5128,20 @@
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into thick slices"
     },
     {
      "ref": "mushroom-chestnut",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "bay-leaf",
@@ -4058,44 +5161,122 @@
     {
      "ref": "stock-cube",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled into 300 ml boiling water"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into large chunks."
+     "step_group": "Get ready",
+     "instruction": "Cut each of {{ing:chicken-thigh-boneless}} into 3 pieces. Pat dry. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw chicken if you have one. Wash your hands, knife and board in hot soapy water afterwards.",
+     "look_for": "Pieces about 4 cm, all roughly the same size so they cook together."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Season the chicken with salt and pepper. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:onion-medium}}, {{ing:carrot-medium}} and {{ing:mushroom-chestnut}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. Peel {{ing:carrot-medium}} and cut into thick slices. About 6 minutes.",
+     "about_min": 6,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:bay-leaf}} and {{ing:fresh-thyme}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:mushroom-chestnut}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:wine-red}}, then {{ing:stock-cube}} crumbled into 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-parsley}}. Set aside for the end. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:stock-cube}} into 300 ml boiling water. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook in the oven 2 hours, until the chicken is very tender.",
-     "duration_min": 120
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Scatter with chopped {{ing:fresh-parsley}}."
+     "step_group": "Brown",
+     "instruction": "Brown the chicken in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Golden brown on most sides. Still pink inside is fine: it finishes in the oven. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion, carrot and mushrooms for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "On a medium heat, stir in {{ing:bay-leaf}} and {{ing:fresh-thyme}} for 1 minute.",
+     "about_min": 1,
+     "look_for": "The thyme smells warm and fragrant."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Pour in {{ing:wine-red}} and the stock. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape hard with the wooden spoon as the wine bubbles; the brown bits flavour the whole sauce."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the chicken and any juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 2 hours, until the chicken is very tender.",
+     "duration_min": 120,
+     "how": "Check after 1 hour and stir. Add a splash of water if it looks dry.",
+     "look_for": "Chicken falls apart when pressed and reads 75C in the thickest piece; sauce thick. Still firm: 15 minutes more. Looking dry: add a splash of water.",
+     "note": "Chicken must reach 75C in the middle. Two hours in the oven gets it well past that.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take out the bay leaves and thyme stalks. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the parsley. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4107,13 +5288,27 @@
    "default_slot": "dinner",
    "default_serves": 6,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 24,
+   "cook_minutes": 150,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "each cut into 3 pieces"
     },
     {
      "ref": "olive-oil",
@@ -4123,22 +5318,26 @@
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into thick slices"
     },
     {
      "ref": "apple-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cored, cut into chunks"
     },
     {
      "ref": "fresh-sage",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves roughly chopped"
     },
     {
      "ref": "bay-leaf",
@@ -4153,7 +5352,8 @@
     {
      "ref": "stock-cube",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled into 300 ml boiling water"
     },
     {
      "ref": "wholegrain-mustard",
@@ -4168,34 +5368,107 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into large chunks."
+     "step_group": "Get ready",
+     "instruction": "Cut each of {{ing:chicken-thigh-boneless}} into 3 pieces. Pat dry. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw chicken if you have one. Wash your hands, knife and board in hot soapy water afterwards.",
+     "look_for": "Pieces about 4 cm, all roughly the same size so they cook together."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Season the chicken with salt and pepper. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:onion-medium}}, {{ing:carrot-medium}} and {{ing:apple-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. Peel {{ing:carrot-medium}} and cut into thick slices. About 6 minutes.",
+     "about_min": 6,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:fresh-sage}} and {{ing:bay-leaf}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and core {{ing:apple-medium}}. Cut into 3 cm chunks. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:cider-dry}}, then {{ing:stock-cube}} crumbled into 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop {{ing:fresh-sage}} leaves. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:stock-cube}} into 300 ml boiling water. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook in the oven 2 hours, until the chicken is very tender.",
-     "duration_min": 120
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Stir in {{ing:wholegrain-mustard}} and {{ing:creme-fraiche}}."
+     "step_group": "Brown",
+     "instruction": "Brown the chicken in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Golden brown on most sides. Still pink inside is fine: it finishes in the oven. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion, carrot and apple for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "On a medium heat, stir in the sage and {{ing:bay-leaf}} for 1 minute.",
+     "about_min": 1,
+     "look_for": "The sage smells warm and savoury."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Pour in {{ing:cider-dry}} and the stock. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape hard with the wooden spoon as the cider bubbles; the brown bits flavour the whole sauce."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the chicken and any juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 2 hours, until the chicken is very tender.",
+     "duration_min": 120,
+     "how": "Check after 1 hour and stir. Add a splash of water if it looks dry.",
+     "look_for": "Chicken falls apart when pressed and reads 75C in the thickest piece; sauce thick. Still firm: 15 minutes more. Looking dry: add a splash of water.",
+     "note": "Chicken must reach 75C in the middle. Two hours in the oven gets it well past that.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take out the bay leaves. Stir in {{ing:wholegrain-mustard}} and {{ing:creme-fraiche}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Stir off the heat so the crème fraîche stays smooth.",
+     "look_for": "A creamy, pale golden sauce flecked with mustard seeds."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
     }
    ]
   },
@@ -4209,13 +5482,28 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 29,
+   "cook_minutes": 155,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves",
+    "a vegetable peeler"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "each cut into 3 pieces"
     },
     {
      "ref": "olive-oil",
@@ -4225,17 +5513,20 @@
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, deseeded, cut into 3 cm chunks"
     },
     {
      "ref": "dried-apricots",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved"
     },
     {
      "ref": "ras-el-hanout",
@@ -4255,49 +5546,147 @@
     {
      "ref": "stock-cube",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled into 300 ml boiling water"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into large chunks."
+     "step_group": "Get ready",
+     "instruction": "Cut each of {{ing:chicken-thigh-boneless}} into 3 pieces. Pat dry. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw chicken if you have one. Wash your hands, knife and board in hot soapy water afterwards.",
+     "look_for": "Pieces about 4 cm, all roughly the same size so they cook together."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Season the chicken with salt and pepper. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:onion-medium}}, {{ing:butternut-squash}} and {{ing:dried-apricots}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:ras-el-hanout}} and {{ing:cinnamon-stick}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and deseed {{ing:butternut-squash}}. Cut into 3 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Cut off the top and base, peel with a peeler, halve and scoop out the seeds. Keep the chunks in a bowl for later.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, then {{ing:stock-cube}} crumbled into 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:dried-apricots}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-coriander}}. Halve {{ing:lemon}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook in the oven 2 hours, until the chicken is very tender.",
-     "duration_min": 120
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:stock-cube}} into 300 ml boiling water. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Squeeze in {{ing:lemon}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Brown the chicken in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Golden brown on most sides. Still pink inside is fine: it finishes in the oven. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "On a medium heat, stir in {{ing:ras-el-hanout}} and {{ing:cinnamon-stick}} for 1 minute.",
+     "about_min": 1,
+     "how": "Keep stirring so the spice does not catch.",
+     "look_for": "Smells warm and fragrant. Smelling burnt: add the liquid straight away."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, the stock and the apricots. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the brown bits off the bottom with the wooden spoon; they flavour the sauce."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the chicken and any juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Bubbling gently at the edges when you lift the lid. Boiling hard: turn the oven down 10 degrees."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Stir the squash into the casserole. About 2 minutes.",
+     "about_min": 2,
+     "how": "Push the chunks down into the sauce so they cook evenly. Use oven gloves: the lid and pot are very hot."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook at 150C for 1 hour more, until the chicken is very tender.",
+     "duration_min": 60,
+     "look_for": "Squash soft when poked with a knife but holding its shape. Chicken falls apart when pressed and reads 75C in the thickest piece; sauce thick. Still firm: 15 minutes more. Looking dry: add a splash of water.",
+     "note": "Chicken must reach 75C in the middle. Two hours in the oven gets it well past that.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take out the cinnamon stick. Squeeze in the lemon juice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4311,13 +5700,28 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 24,
+   "cook_minutes": 150,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves",
+    "a sieve"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "each cut into 3 pieces"
     },
     {
      "ref": "olive-oil",
@@ -4327,17 +5731,20 @@
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 2 cm pieces"
     },
     {
      "ref": "black-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "cumin-ground",
@@ -4362,49 +5769,140 @@
     {
      "ref": "stock-cube",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled into 300 ml boiling water"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into large chunks."
+     "step_group": "Get ready",
+     "instruction": "Cut each of {{ing:chicken-thigh-boneless}} into 3 pieces. Pat dry. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw chicken if you have one. Wash your hands, knife and board in hot soapy water afterwards.",
+     "look_for": "Pieces about 4 cm, all roughly the same size so they cook together."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Season the chicken with salt and pepper. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:onion-medium}}, {{ing:pepper-bell}} and {{ing:black-beans-tinned}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:cumin-ground}}, {{ing:smoked-paprika}} and {{ing:chilli-powder}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 2 cm pieces. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, then {{ing:stock-cube}} crumbled into 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:black-beans-tinned}} in the sieve. Rinse. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lime}} into wedges. Chop {{ing:fresh-coriander}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook in the oven 2 hours, until the chicken is very tender.",
-     "duration_min": 120
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:stock-cube}} into 300 ml boiling water. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Brown the chicken in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Golden brown on most sides. Still pink inside is fine: it finishes in the oven. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion and pepper for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "On a medium heat, stir in {{ing:cumin-ground}}, {{ing:smoked-paprika}} and {{ing:chilli-powder}} for 1 minute.",
+     "about_min": 1,
+     "how": "Keep stirring so the spices do not catch.",
+     "look_for": "Smells warm and smoky. Smelling burnt: add the tomatoes straight away."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and the stock. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the brown bits off the bottom with the wooden spoon; they flavour the sauce."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the chicken and any juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 1 hour 30 minutes.",
+     "duration_min": 90,
+     "look_for": "Bubbling gently at the edges when you lift the lid. Boiling hard: turn the oven down 10 degrees."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Stir the beans into the casserole. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use oven gloves: the lid and pot are very hot. The beans go in late so they stay whole."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook at 150C for 30 minutes more, until the chicken is very tender.",
+     "duration_min": 30,
+     "look_for": "Chicken falls apart when pressed and reads 75C in the thickest piece; sauce thick. Still firm: 15 minutes more. Looking dry: add a splash of water.",
+     "note": "Chicken must reach 75C in the middle. Two hours in the oven gets it well past that.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the lime wedges. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4419,13 +5917,27 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 19,
+   "cook_minutes": 150,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "each cut into 3 pieces"
     },
     {
      "ref": "olive-oil",
@@ -4435,17 +5947,20 @@
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "celery-stick",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, chopped"
     },
     {
      "ref": "fresh-rosemary",
@@ -4455,7 +5970,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "passata",
@@ -4470,39 +5986,113 @@
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into large chunks."
+     "step_group": "Get ready",
+     "instruction": "Cut each of {{ing:chicken-thigh-boneless}} into 3 pieces. Pat dry. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw chicken if you have one. Wash your hands, knife and board in hot soapy water afterwards.",
+     "look_for": "Pieces about 4 cm, all roughly the same size so they cook together."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Season the chicken with salt and pepper. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:onion-medium}}, {{ing:celery-stick}} and {{ing:carrot-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}} and {{ing:celery-stick}}. About 5 minutes.",
+     "about_min": 5,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:fresh-rosemary}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and chop {{ing:carrot-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about 1 cm, the same size as the onion, so they soften together."
     },
     {
-     "instruction": "Add {{ing:passata}} and {{ing:wine-white}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Cook in the oven 2 hours, until the chicken is very tender.",
-     "duration_min": 120
+     "step_group": "Brown",
+     "instruction": "Brown the chicken in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Golden brown on most sides. Still pink inside is fine: it finishes in the oven. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Tear over {{ing:fresh-basil}}."
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion, celery and carrot for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "On a medium heat, stir in the garlic and {{ing:fresh-rosemary}} sprigs for 1 minute.",
+     "about_min": 1,
+     "how": "Keep it moving so the garlic does not brown.",
+     "look_for": "Garlic smells sweet and is still pale. Brown garlic tastes bitter."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Pour in {{ing:wine-white}}, then {{ing:passata}}. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape hard as the wine bubbles; the brown bits flavour the whole sauce. Swirl a splash of water round the passata jar and add it."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the chicken and any juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 2 hours, until the chicken is very tender.",
+     "duration_min": 120,
+     "how": "Check after 1 hour and stir. Add a splash of water if it looks dry.",
+     "look_for": "Chicken falls apart when pressed and reads 75C in the thickest piece; sauce thick. Still firm: 15 minutes more. Looking dry: add a splash of water.",
+     "note": "Chicken must reach 75C in the middle. Two hours in the oven gets it well past that.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take out the rosemary stalks. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tear over {{ing:fresh-basil}}. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4514,13 +6104,29 @@
    "default_slot": "dinner",
    "default_serves": 6,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 24,
+   "cook_minutes": 150,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves",
+    "a vegetable peeler",
+    "a bowl of cold water"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "each cut into 3 pieces"
     },
     {
      "ref": "olive-oil",
@@ -4530,17 +6136,20 @@
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 2 cm pieces"
     },
     {
      "ref": "potato-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 3 cm chunks"
     },
     {
      "ref": "paprika",
@@ -4560,7 +6169,8 @@
     {
      "ref": "stock-cube",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled into 300 ml boiling water"
     },
     {
      "ref": "soured-cream",
@@ -4570,34 +6180,117 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into large chunks."
+     "step_group": "Get ready",
+     "instruction": "Cut each of {{ing:chicken-thigh-boneless}} into 3 pieces. Pat dry. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw chicken if you have one. Wash your hands, knife and board in hot soapy water afterwards.",
+     "look_for": "Pieces about 4 cm, all roughly the same size so they cook together."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Season the chicken with salt and pepper. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:onion-large}}, {{ing:pepper-bell}} and {{ing:potato-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:onion-large}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Stir in {{ing:paprika}} and {{ing:caraway-seeds}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 2 cm pieces. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, then {{ing:stock-cube}} crumbled into 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Cut into 3 cm chunks. Cover with cold water. About 5 minutes.",
+     "about_min": 5,
+     "how": "Keep them in a bowl of cold water so they do not go brown before they go in."
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:stock-cube}} into 300 ml boiling water. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook in the oven 2 hours, until the chicken is very tender.",
-     "duration_min": 120
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Serve with a spoon of {{ing:soured-cream}} on each."
+     "step_group": "Brown",
+     "instruction": "Brown the chicken in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Golden brown on most sides. Still pink inside is fine: it finishes in the oven. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion and pepper for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Turn to low. Stir in {{ing:paprika}} and {{ing:caraway-seeds}} for 1 minute.",
+     "about_min": 1,
+     "how": "Paprika burns fast and turns bitter, so the heat goes down first. Keep stirring.",
+     "look_for": "The onion turns brick red and smells sweet and warm. Smelling burnt: add the tomatoes straight away."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and the stock. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the brown bits off the bottom with the wooden spoon; they flavour the sauce."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the chicken and any juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Bubbling gently at the edges when you lift the lid. Boiling hard: turn the oven down 10 degrees."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Drain the potatoes. Stir them into the casserole. About 2 minutes.",
+     "about_min": 2,
+     "how": "Push the chunks down into the sauce so they cook evenly. Use oven gloves: the lid and pot are very hot."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook at 150C for 1 hour more, until the chicken is very tender.",
+     "duration_min": 60,
+     "look_for": "Potatoes soft when poked with a knife. Chicken falls apart when pressed and reads 75C in the thickest piece; sauce thick. Still firm: 15 minutes more. Looking dry: add a splash of water.",
+     "note": "Chicken must reach 75C in the middle. Two hours in the oven gets it well past that.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve with a spoonful of {{ing:soured-cream}} on each bowl. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4612,13 +6305,28 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 19,
+   "cook_minutes": 150,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves",
+    "a sieve"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "each cut into 3 pieces"
     },
     {
      "ref": "olive-oil",
@@ -4628,12 +6336,14 @@
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "smoked-paprika",
@@ -4658,44 +6368,124 @@
     {
      "ref": "cannellini-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into large chunks."
+     "step_group": "Get ready",
+     "instruction": "Cut each of {{ing:chicken-thigh-boneless}} into 3 pieces. Pat dry. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw chicken if you have one. Wash your hands, knife and board in hot soapy water afterwards.",
+     "look_for": "Pieces about 4 cm, all roughly the same size so they cook together."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Season the chicken with salt and pepper. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:onion-large}} and {{ing:garlic-clove}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-large}}. Crush {{ing:garlic-clove}}. About 5 minutes.",
+     "about_min": 5,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:smoked-paprika}}, {{ing:sugar-soft-brown}} and {{ing:mustard-dijon}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:cannellini-beans-tinned}} in the sieve. Rinse. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:passata}} and {{ing:cannellini-beans-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. Set aside for the end. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Cook in the oven 2 hours, until the chicken is very tender.",
-     "duration_min": 120
+     "step_group": "Brown",
+     "instruction": "Brown the chicken in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Golden brown on most sides. Still pink inside is fine: it finishes in the oven. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Scatter with sliced {{ing:spring-onion}}."
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion and garlic for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "On a medium heat, stir in {{ing:smoked-paprika}}, {{ing:sugar-soft-brown}} and {{ing:mustard-dijon}} for 1 minute.",
+     "about_min": 1,
+     "how": "Keep stirring: the sugar catches fast.",
+     "look_for": "Dark, sticky and smoky-smelling. Smelling burnt: add the passata straight away."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Pour in {{ing:passata}} and 200 ml water. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Swirl the water round the passata jar first to get all of it. Scrape the brown bits off the bottom."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the chicken and any juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 1 hour 30 minutes.",
+     "duration_min": 90,
+     "look_for": "Bubbling gently at the edges when you lift the lid. Boiling hard: turn the oven down 10 degrees."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Stir the beans into the casserole. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use oven gloves: the lid and pot are very hot. The beans go in late so they stay whole."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook at 150C for 30 minutes more, until the chicken is very tender.",
+     "duration_min": 30,
+     "look_for": "Chicken falls apart when pressed and reads 75C in the thickest piece; sauce thick. Still firm: 15 minutes more. Looking dry: add a splash of water.",
+     "note": "Chicken must reach 75C in the middle. Two hours in the oven gets it well past that.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the spring onions. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4710,13 +6500,27 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 19,
+   "cook_minutes": 150,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "tongs",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 10,
-     "unit": "item"
+     "unit": "item",
+     "prep": "each cut into 3 pieces"
     },
     {
      "ref": "olive-oil",
@@ -4726,17 +6530,20 @@
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "ginger-fresh",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "peeled, finely grated"
     },
     {
      "ref": "garam-masala",
@@ -4766,39 +6573,116 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into large chunks."
+     "step_group": "Get ready",
+     "instruction": "Cut each of {{ing:chicken-thigh-boneless}} into 3 pieces. Pat dry. About 6 minutes.",
+     "about_min": 6,
+     "how": "Use a separate board for raw chicken if you have one. Wash your hands, knife and board in hot soapy water afterwards.",
+     "look_for": "Pieces about 4 cm, all roughly the same size so they cook together."
     },
     {
-     "instruction": "Brown in {{ing:olive-oil}} in a casserole, in batches. Lift out.",
-     "note": "Browning in batches stops the meat stewing grey."
+     "step_group": "Get ready",
+     "instruction": "Season the chicken with salt and pepper. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:onion-large}}, {{ing:garlic-clove}} and {{ing:ginger-fresh}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-large}}. Crush {{ing:garlic-clove}}. About 5 minutes.",
+     "about_min": 5,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:garam-masala}} and {{ing:turmeric-ground}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and finely grate {{ing:ginger-fresh}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the skin off with the edge of a teaspoon, then grate on the fine side."
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:coconut-milk-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-coriander}}. Set aside for the end. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Return the meat. Cover with a lid."
+     "step_group": "Brown",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the casserole for 2 minutes.",
+     "about_min": 2,
+     "look_for": "The oil shimmers and runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Cook in the oven 2 hours, until the chicken is very tender.",
-     "duration_min": 120
+     "step_group": "Brown",
+     "instruction": "Brown the chicken in 3 batches, 4 minutes each, on medium-high. Lift onto the plate.",
+     "duration_min": 12,
+     "how": "Lay the pieces apart and leave them 2 minutes before turning with tongs. Crowded meat steams and goes grey.",
+     "look_for": "Golden brown on most sides. Still pink inside is fine: it finishes in the oven. A black crust means the heat is too high.",
+     "note": "Browning in batches stops the pan cooling and the meat stewing grey.",
+     "technique": "brown-meat"
     },
     {
-     "instruction": "Stir in {{ing:spinach}} until wilted. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Brown",
+     "instruction": "Turn to medium. Fry the onion, garlic and ginger for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two and scrape the bottom; the juices from the vegetables lift the brown bits from the meat.",
+     "look_for": "Onion soft, see-through and golden at the edges, the brown bits lifting off the pan. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "On a medium heat, stir in {{ing:garam-masala}} and {{ing:turmeric-ground}} for 1 minute.",
+     "about_min": 1,
+     "how": "Keep stirring so the spices do not catch.",
+     "look_for": "Smells warm and toasty. Smelling burnt: add the tomatoes straight away."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and {{ing:coconut-milk-tinned}}. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Shake the coconut tin before opening. Scrape the brown bits off the bottom with the wooden spoon."
+    },
+    {
+     "step_group": "Brown",
+     "instruction": "Return the chicken and any juices. On a high heat, bring to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over. The liquid should almost cover the meat; top up with a little water if not.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 2 hours, until the chicken is very tender.",
+     "duration_min": 120,
+     "how": "Check after 1 hour and stir. Add a splash of water if it looks dry.",
+     "look_for": "Chicken falls apart when pressed and reads 75C in the thickest piece; sauce thick. Still firm: 15 minutes more. Looking dry: add a splash of water.",
+     "note": "Chicken must reach 75C in the middle. Two hours in the oven gets it well past that.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "On a medium heat, stir in {{ing:spinach}} for 2 minutes, until wilted.",
+     "about_min": 2,
+     "how": "Add it a handful at a time, letting each one collapse before the next.",
+     "look_for": "Dark green and floppy, stirred through the sauce.",
+     "technique": "wilt-greens"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -4814,13 +6698,25 @@
     "vegan",
     "dairy_free"
    ],
-   "method_note": "Better the next day. It freezes well.",
+   "detail": 2,
+   "prep_minutes": 19,
+   "cook_minutes": 140,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves"
+   ],
+   "method_note": "Better the next day. It freezes well. To keep it vegan, use a vegetable stock cube and a wine labelled vegan.",
    "course": "main",
    "ingredients": [
     {
      "ref": "butter-beans-tinned",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "olive-oil",
@@ -4830,17 +6726,20 @@
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into thick slices"
     },
     {
      "ref": "mushroom-chestnut",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "bay-leaf",
@@ -4860,40 +6759,115 @@
     {
      "ref": "stock-cube",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled into 300 ml boiling water"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Warm {{ing:olive-oil}} in a casserole on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:butter-beans-tinned}} in the sieve. Rinse. Set aside. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:onion-medium}}, {{ing:carrot-medium}} and {{ing:mushroom-chestnut}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. Peel {{ing:carrot-medium}} and cut into thick slices. About 6 minutes.",
+     "about_min": 6,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:bay-leaf}} and {{ing:fresh-thyme}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:mushroom-chestnut}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:wine-red}}, then {{ing:stock-cube}} crumbled into 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-parsley}}. Set aside for the end. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Drain {{ing:butter-beans-tinned}}. Add to the casserole. Cover."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:stock-cube}} into 300 ml boiling water. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook in the oven 2 hours, until the sauce is thick and rich.",
-     "duration_min": 120
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the casserole for 1 minute.",
+     "about_min": 1,
+     "look_for": "The oil runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Scatter with chopped {{ing:fresh-parsley}}."
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, fry the onion, carrot and mushrooms for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two so nothing catches on the bottom.",
+     "look_for": "Onion soft, see-through and golden at the edges. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, stir in {{ing:bay-leaf}} and {{ing:fresh-thyme}} for 1 minute.",
+     "about_min": 1,
+     "look_for": "The thyme smells warm and fragrant."
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "Pour in {{ing:wine-red}} and the stock. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape hard with the wooden spoon as the wine bubbles; the brown bits flavour the whole sauce."
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "On a high heat, bring the sauce to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over the surface. Very thick already: add 100 ml water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Bubbling gently at the edges when you lift the lid. Boiling hard: turn the oven down 10 degrees."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Stir the butter beans into the casserole. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use oven gloves: the lid and pot are very hot. Stir gently so the beans stay whole."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook at 150C for 1 hour more, until the sauce is thick and rich.",
+     "duration_min": 60,
+     "look_for": "Sauce thick and glossy, beans soft and creamy but still whole. Too thin: 15 minutes more with the lid off."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take out the bay leaves and thyme stalks. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the parsley. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -4915,13 +6889,26 @@
     "vegan",
     "dairy_free"
    ],
-   "method_note": "Better the next day. It freezes well.",
+   "detail": 2,
+   "prep_minutes": 24,
+   "cook_minutes": 140,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves",
+    "a vegetable peeler"
+   ],
+   "method_note": "Better the next day. It freezes well. To keep it vegan, use a vegetable stock cube.",
    "course": "main",
    "ingredients": [
     {
      "ref": "butter-beans-tinned",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "olive-oil",
@@ -4931,17 +6918,20 @@
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, deseeded, cut into 3 cm chunks"
     },
     {
      "ref": "dried-apricots",
      "quantity": 120,
-     "unit": "g"
+     "unit": "g",
+     "prep": "halved"
     },
     {
      "ref": "ras-el-hanout",
@@ -4961,45 +6951,129 @@
     {
      "ref": "stock-cube",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled into 300 ml boiling water"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Warm {{ing:olive-oil}} in a casserole on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:butter-beans-tinned}} in the sieve. Rinse. Set aside. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:onion-medium}}, {{ing:butternut-squash}} and {{ing:dried-apricots}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:ras-el-hanout}} and {{ing:cinnamon-stick}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and deseed {{ing:butternut-squash}}. Cut into 3 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Cut off the top and base, peel with a peeler, halve and scoop out the seeds. Keep the chunks in a bowl for later.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, then {{ing:stock-cube}} crumbled into 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:dried-apricots}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Drain {{ing:butter-beans-tinned}}. Add to the casserole. Cover."
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-coriander}}. Halve {{ing:lemon}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook in the oven 2 hours, until the sauce is thick and rich.",
-     "duration_min": 120
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:stock-cube}} into 300 ml boiling water. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Squeeze in {{ing:lemon}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the casserole for 1 minute.",
+     "about_min": 1,
+     "look_for": "The oil runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, fry the onion for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two so nothing catches on the bottom.",
+     "look_for": "Onion soft, see-through and golden at the edges. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, stir in {{ing:ras-el-hanout}} and {{ing:cinnamon-stick}} for 1 minute.",
+     "about_min": 1,
+     "how": "Keep stirring so the spice does not catch.",
+     "look_for": "Smells warm and fragrant. Smelling burnt: add the liquid straight away."
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, the stock and the apricots. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the brown bits off the bottom with the wooden spoon; they flavour the sauce."
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "On a high heat, bring the sauce to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over the surface. Very thick already: add 100 ml water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Bubbling gently at the edges when you lift the lid. Boiling hard: turn the oven down 10 degrees."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Stir the squash and butter beans into the casserole. About 2 minutes.",
+     "about_min": 2,
+     "how": "Push the chunks down into the sauce so they cook evenly. Use oven gloves: the lid and pot are very hot."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook at 150C for 1 hour more, until the sauce is thick and rich.",
+     "duration_min": 60,
+     "look_for": "Squash soft when poked with a knife but holding its shape. Sauce thick and glossy, beans soft and creamy but still whole. Too thin: 15 minutes more with the lid off."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take out the cinnamon stick. Squeeze in the lemon juice. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -5015,13 +7089,25 @@
     "vegan",
     "dairy_free"
    ],
-   "method_note": "Better the next day. It freezes well.",
+   "detail": 2,
+   "prep_minutes": 19,
+   "cook_minutes": 140,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves",
+    "a sieve"
+   ],
+   "method_note": "Better the next day. It freezes well. To keep it vegan, use a vegetable stock cube.",
    "course": "main",
    "ingredients": [
     {
      "ref": "butter-beans-tinned",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "olive-oil",
@@ -5031,17 +7117,20 @@
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 2 cm pieces"
     },
     {
      "ref": "black-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "cumin-ground",
@@ -5066,45 +7155,122 @@
     {
      "ref": "stock-cube",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled into 300 ml boiling water"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into wedges"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Warm {{ing:olive-oil}} in a casserole on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:butter-beans-tinned}} in the sieve. Rinse. Set aside. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:onion-medium}}, {{ing:pepper-bell}} and {{ing:black-beans-tinned}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:cumin-ground}}, {{ing:smoked-paprika}} and {{ing:chilli-powder}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 2 cm pieces. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, then {{ing:stock-cube}} crumbled into 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:black-beans-tinned}} in the sieve. Rinse. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Drain {{ing:butter-beans-tinned}}. Add to the casserole. Cover."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lime}} into wedges. Chop {{ing:fresh-coriander}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Cook in the oven 2 hours, until the sauce is thick and rich.",
-     "duration_min": 120
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:stock-cube}} into 300 ml boiling water. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Squeeze in {{ing:lime}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the casserole for 1 minute.",
+     "about_min": 1,
+     "look_for": "The oil runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, fry the onion and pepper for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two so nothing catches on the bottom.",
+     "look_for": "Onion soft, see-through and golden at the edges. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, stir in {{ing:cumin-ground}}, {{ing:smoked-paprika}} and {{ing:chilli-powder}} for 1 minute.",
+     "about_min": 1,
+     "how": "Keep stirring so the spices do not catch.",
+     "look_for": "Smells warm and smoky. Smelling burnt: add the tomatoes straight away."
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and the stock. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the brown bits off the bottom with the wooden spoon; they flavour the sauce."
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "On a high heat, bring the sauce to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over the surface. Very thick already: add 100 ml water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Bubbling gently at the edges when you lift the lid. Boiling hard: turn the oven down 10 degrees."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Stir both lots of beans into the casserole. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use oven gloves: the lid and pot are very hot. Stir gently so the beans stay whole."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook at 150C for 1 hour more, until the sauce is thick and rich.",
+     "duration_min": 60,
+     "look_for": "Sauce thick and glossy, beans soft and creamy but still whole. Too thin: 15 minutes more with the lid off."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the coriander. Serve with the lime wedges. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -5121,13 +7287,25 @@
     "gluten_free",
     "dairy_free"
    ],
-   "method_note": "Better the next day. It freezes well.",
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 140,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves"
+   ],
+   "method_note": "Better the next day. It freezes well. To keep it vegan, use a wine labelled vegan.",
    "course": "main",
    "ingredients": [
     {
      "ref": "butter-beans-tinned",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "olive-oil",
@@ -5137,17 +7315,20 @@
     {
      "ref": "onion-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "celery-stick",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "carrot-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, chopped"
     },
     {
      "ref": "fresh-rosemary",
@@ -5157,7 +7338,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "passata",
@@ -5172,35 +7354,106 @@
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Warm {{ing:olive-oil}} in a casserole on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:butter-beans-tinned}} in the sieve. Rinse. Set aside. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:onion-medium}}, {{ing:celery-stick}} and {{ing:carrot-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-medium}} and {{ing:celery-stick}}. About 5 minutes.",
+     "about_min": 5,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:fresh-rosemary}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel and chop {{ing:carrot-medium}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Pieces about 1 cm, the same size as the onion, so they soften together."
     },
     {
-     "instruction": "Add {{ing:passata}} and {{ing:wine-white}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Drain {{ing:butter-beans-tinned}}. Add to the casserole. Cover."
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the casserole for 1 minute.",
+     "about_min": 1,
+     "look_for": "The oil runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Cook in the oven 2 hours, until the sauce is thick and rich.",
-     "duration_min": 120
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, fry the onion, celery and carrot for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two so nothing catches on the bottom.",
+     "look_for": "Onion soft, see-through and golden at the edges. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Tear over {{ing:fresh-basil}}."
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, stir in the garlic and {{ing:fresh-rosemary}} sprigs for 1 minute.",
+     "about_min": 1,
+     "how": "Keep it moving so the garlic does not brown.",
+     "look_for": "Garlic smells sweet and is still pale. Brown garlic tastes bitter."
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "Pour in {{ing:wine-white}}, then {{ing:passata}}. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape hard as the wine bubbles; the brown bits flavour the whole sauce. Swirl a splash of water round the passata jar and add it."
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "On a high heat, bring the sauce to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over the surface. Very thick already: add 100 ml water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Bubbling gently at the edges when you lift the lid. Boiling hard: turn the oven down 10 degrees."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Stir the butter beans into the casserole. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use oven gloves: the lid and pot are very hot. Stir gently so the beans stay whole."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook at 150C for 1 hour more, until the sauce is thick and rich.",
+     "duration_min": 60,
+     "look_for": "Sauce thick and glossy, beans soft and creamy but still whole. Too thin: 15 minutes more with the lid off."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Take out the rosemary stalks. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tear over {{ing:fresh-basil}}. About 1 minute.",
+     "about_min": 1
     }
    ],
    "swaps": [
@@ -5220,13 +7473,27 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 19,
+   "cook_minutes": 140,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves",
+    "a vegetable peeler",
+    "a bowl of cold water"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "butter-beans-tinned",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "olive-oil",
@@ -5236,17 +7503,20 @@
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded, cut into 2 cm pieces"
     },
     {
      "ref": "potato-medium",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, cut into 3 cm chunks"
     },
     {
      "ref": "paprika",
@@ -5266,7 +7536,8 @@
     {
      "ref": "stock-cube",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crumbled into 300 ml boiling water"
     },
     {
      "ref": "soured-cream",
@@ -5276,30 +7547,99 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Warm {{ing:olive-oil}} in a casserole on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:butter-beans-tinned}} in the sieve. Rinse. Set aside. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:onion-large}}, {{ing:pepper-bell}} and {{ing:potato-medium}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:onion-large}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Stir in {{ing:paprika}} and {{ing:caraway-seeds}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 2 cm pieces. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Add {{ing:chopped-tomatoes-tinned}}, then {{ing:stock-cube}} crumbled into 300 ml water."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:potato-medium}}. Cut into 3 cm chunks. Cover with cold water. About 5 minutes.",
+     "about_min": 5,
+     "how": "Keep them in a bowl of cold water so they do not go brown before they go in."
     },
     {
-     "instruction": "Drain {{ing:butter-beans-tinned}}. Add to the casserole. Cover."
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:stock-cube}} into 300 ml boiling water. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook in the oven 2 hours, until the sauce is thick and rich.",
-     "duration_min": 120
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the casserole for 1 minute.",
+     "about_min": 1,
+     "look_for": "The oil runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Serve with a spoon of {{ing:soured-cream}} on each."
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, fry the onion and pepper for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two so nothing catches on the bottom.",
+     "look_for": "Onion soft, see-through and golden at the edges. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "Turn to low. Stir in {{ing:paprika}} and {{ing:caraway-seeds}} for 1 minute.",
+     "about_min": 1,
+     "how": "Paprika burns fast and turns bitter, so the heat goes down first. Keep stirring.",
+     "look_for": "The onion turns brick red and smells sweet and warm. Smelling burnt: add the tomatoes straight away."
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and the stock. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Scrape the brown bits off the bottom with the wooden spoon; they flavour the sauce."
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "On a high heat, bring the sauce to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over the surface. Very thick already: add 100 ml water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Bubbling gently at the edges when you lift the lid. Boiling hard: turn the oven down 10 degrees."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Drain the potatoes. Stir them and the butter beans into the casserole. About 2 minutes.",
+     "about_min": 2,
+     "how": "Push the chunks down into the sauce so they cook evenly. Use oven gloves: the lid and pot are very hot."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook at 150C for 1 hour more, until the sauce is thick and rich.",
+     "duration_min": 60,
+     "look_for": "Potatoes soft when poked with a knife. Sauce thick and glossy, beans soft and creamy but still whole. Too thin: 15 minutes more with the lid off."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve with a spoonful of {{ing:soured-cream}} on each bowl. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
@@ -5316,13 +7656,25 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 140,
+   "equipment": [
+    "a large casserole with a tight lid that can go in the oven (about 4 litres)",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a wooden spoon",
+    "oven gloves",
+    "a sieve"
+   ],
    "method_note": "Better the next day. It freezes well.",
    "course": "main",
    "ingredients": [
     {
      "ref": "butter-beans-tinned",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "olive-oil",
@@ -5332,12 +7684,14 @@
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "crushed"
     },
     {
      "ref": "smoked-paprika",
@@ -5362,40 +7716,106 @@
     {
      "ref": "cannellini-beans-tinned",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained and rinsed"
     },
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 150C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 150C. About 1 minute.",
+     "about_min": 1,
+     "how": "Set a shelf low enough for the casserole with its lid on."
     },
     {
-     "instruction": "Warm {{ing:olive-oil}} in a casserole on a medium heat."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:butter-beans-tinned}} in the sieve. Rinse. Set aside. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:onion-large}} and {{ing:garlic-clove}}. Fry 8 minutes, until soft.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:onion-large}}. Crush {{ing:garlic-clove}}. About 5 minutes.",
+     "about_min": 5,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Stir in {{ing:smoked-paprika}}, {{ing:sugar-soft-brown}} and {{ing:mustard-dijon}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:cannellini-beans-tinned}} in the sieve. Rinse. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:passata}} and {{ing:cannellini-beans-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:spring-onion}}. Set aside for the end. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Drain {{ing:butter-beans-tinned}}. Add to the casserole. Cover."
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the casserole for 1 minute.",
+     "about_min": 1,
+     "look_for": "The oil runs thin when you tilt the pan. Smoking means too hot: lift it off the heat for a moment."
     },
     {
-     "instruction": "Cook in the oven 2 hours, until the sauce is thick and rich.",
-     "duration_min": 120
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, fry the onion and garlic for 8 minutes, until soft.",
+     "duration_min": 8,
+     "how": "Stir every minute or two so nothing catches on the bottom.",
+     "look_for": "Onion soft, see-through and golden at the edges. Catching and blackening: add a splash of water.",
+     "technique": "sweat-onions"
     },
     {
-     "instruction": "Scatter with sliced {{ing:spring-onion}}."
+     "step_group": "On the hob",
+     "instruction": "On a medium heat, stir in {{ing:smoked-paprika}}, {{ing:sugar-soft-brown}} and {{ing:mustard-dijon}} for 1 minute.",
+     "about_min": 1,
+     "how": "Keep stirring: the sugar catches fast.",
+     "look_for": "Dark, sticky and smoky-smelling. Smelling burnt: add the passata straight away."
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "Pour in {{ing:passata}} and 200 ml water. Scrape the pan bottom. About 2 minutes.",
+     "about_min": 2,
+     "how": "Swirl the water round the passata jar first to get all of it. Scrape the brown bits off the bottom."
+    },
+    {
+     "step_group": "On the hob",
+     "instruction": "On a high heat, bring the sauce to a simmer, about 3 minutes.",
+     "about_min": 3,
+     "look_for": "Small bubbles breaking all over the surface. Very thick already: add 100 ml water.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook in the oven at 150C for 1 hour.",
+     "duration_min": 60,
+     "look_for": "Bubbling gently at the edges when you lift the lid. Boiling hard: turn the oven down 10 degrees."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Stir both lots of beans into the casserole. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use oven gloves: the lid and pot are very hot. Stir gently so the beans stay whole."
+    },
+    {
+     "step_group": "Oven",
+     "instruction": "Cover. Cook at 150C for 1 hour more, until the sauce is thick and rich.",
+     "duration_min": 60,
+     "look_for": "Sauce thick and glossy, beans soft and creamy but still whole. Too thin: 15 minutes more with the lid off."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Taste the sauce. Add salt and pepper if it needs it. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter with the spring onions. About 1 minute.",
+     "about_min": 1
     }
    ]
   },
