@@ -16,33 +16,48 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 5,
+   "wait_minutes": 120,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a blender or a stick blender and tall jug",
+    "a large jug with a cover",
+    "a ladle and 4 bowls"
+   ],
    "method_note": "Ripe tomatoes make or break it. Taste and add vinegar if it is flat.",
    "course": "starter",
    "ingredients": [
     {
      "ref": "tomato-medium",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cored and quartered"
     },
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "half roughly chopped, half finely diced to serve"
     },
     {
      "ref": "pepper-bell",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and roughly chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled"
     },
     {
      "ref": "sourdough",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "torn into small pieces"
     },
     {
      "ref": "olive-oil",
@@ -62,23 +77,64 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:tomato-medium}}, half of {{ing:cucumber}} and {{ing:pepper-bell}} roughly."
+     "step_group": "Get ready",
+     "instruction": "Cut the hard core from {{ing:tomato-medium}}. Quarter them. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut a small cone around the stalk end with the knife tip.",
+     "look_for": "Ripe tomatoes give a little when pressed and smell of tomato. Hard, pale ones make a flat soup."
     },
     {
-     "instruction": "Put in a blender with {{ing:garlic-clove}} and torn {{ing:sourdough}}."
+     "step_group": "Get ready",
+     "instruction": "Roughly chop half of {{ing:cucumber}}. Wrap the other half and chill it. About 2 minutes.",
+     "about_min": 2,
+     "how": "Leave the skin on the half that goes in the blender. The chilled half is diced at the end."
     },
     {
-     "instruction": "Add {{ing:olive-oil}}, {{ing:white-wine-vinegar}} and {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Chop it roughly. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Blend until smooth."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Tear {{ing:sourdough}} into small pieces. About 2 minutes.",
+     "about_min": 2,
+     "how": "Crust and all. The bread thickens the soup and makes it smooth."
     },
     {
-     "instruction": "Chill at least 2 hours, until very cold.",
-     "duration_min": 120
+     "step_group": "Blend",
+     "instruction": "Put the vegetables, garlic and bread in the blender with {{ing:olive-oil}}, {{ing:white-wine-vinegar}} and {{ing:salt}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Dice the rest of the cucumber. Scatter over to serve."
+     "step_group": "Blend",
+     "instruction": "Blend for 2 minutes, until completely smooth.",
+     "duration_min": 2,
+     "how": "Start slow, then go to full speed. With a stick blender, work in the tall jug in two batches.",
+     "look_for": "Smooth, thick and orange-red with no flecks of skin. Too thick to pour: blend in a splash of cold water."
+    },
+    {
+     "step_group": "Blend",
+     "instruction": "Taste. Add a splash more vinegar or a pinch of salt if it tastes flat. About 1 minute.",
+     "about_min": 1,
+     "technique": "season-taste"
+    },
+    {
+     "step_group": "Chill",
+     "instruction": "Pour into the jug. Cover and chill for at least 2 hours, until very cold.",
+     "duration_min": 120,
+     "look_for": "Cold right through when you dip a spoon in. It thickens a little as it chills: stir before serving.",
+     "note": "It keeps, covered in the fridge, for 2 days."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Finely dice the saved cucumber, about 5 mm. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir the soup. Ladle into bowls. Scatter the cucumber over. About 2 minutes.",
+     "about_min": 2,
+     "note": "Contains wheat (sourdough)."
     }
    ]
   },
@@ -93,32 +149,44 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 0,
+   "equipment": [
+    "a large sharp knife and chopping board",
+    "a large serving plate"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "watermelon",
      "quantity": 600,
-     "unit": "g"
+     "unit": "g",
+     "prep": "rind removed, cut into bite-size chunks"
     },
     {
      "ref": "feta",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "very thinly sliced"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked and torn"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -128,19 +196,45 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:watermelon}} into bite-size chunks. Pile on a plate."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Slice it as thinly as you can. About 3 minutes.",
+     "about_min": 3,
+     "how": "Halve it from top to root, lay it flat and slice across into half-moons.",
+     "look_for": "Slices thin enough to see the knife through. Thick slices taste harsh."
     },
     {
-     "instruction": "Crumble over {{ing:feta}}."
+     "step_group": "Get ready",
+     "instruction": "Cut the rind off {{ing:watermelon}}. Cut into bite-size chunks, about 3 cm. About 6 minutes.",
+     "about_min": 6,
+     "how": "Slice off both ends so it stands flat, then cut the rind away in strips from top to bottom. Pick out any black seeds you see."
     },
     {
-     "instruction": "Slice {{ing:red-onion}} very thinly. Scatter over."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Tear over {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:lime}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Drizzle with {{ing:olive-oil}}."
+     "step_group": "Put together",
+     "instruction": "Pile the watermelon on the plate. Crumble {{ing:feta}} over. About 1 minute.",
+     "about_min": 1,
+     "how": "Break it with your fingers into rough pieces the size of a hazelnut."
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Scatter the onion over. Tear the mint leaves over the top. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze the lime over. Drizzle with {{ing:olive-oil}}. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "how": "Squeeze over your other hand to catch the pips.",
+     "note": "Contains milk (feta). Feta is usually made with animal rennet; check the label if you need it vegetarian. Left to stand, the melon goes watery."
     }
    ]
   },
@@ -155,22 +249,33 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "wait_minutes": 20,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large serving plate"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "peach",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "stoned and cut into wedges"
     },
     {
      "ref": "burrata",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, out of the fridge 20 minutes"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "olive-oil",
@@ -190,19 +295,45 @@
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:peach}} into wedges. Lay on a plate."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:burrata}} out of the fridge for 20 minutes before serving.",
+     "duration_min": 20,
+     "look_for": "No longer fridge-cold to touch. Cold burrata tastes of very little.",
+     "note": "It is a fresh cheese: keep it in the fridge until this point."
     },
     {
-     "instruction": "Tear {{ing:burrata}} open. Put in the middle."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:peach}} around the stone. Twist apart. Cut into wedges. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut all the way round along the seam, twist the halves in opposite directions, then lever the stone out with the knife tip.",
+     "look_for": "Ripe peaches smell sweet and give a little at the stalk end. Hard ones will not twist apart: cut the flesh off the stone instead."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-basil}}."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Drizzle with {{ing:olive-oil}} and {{ing:balsamic-vinegar}}."
+     "step_group": "Put together",
+     "instruction": "Lay the peach wedges round the plate. Drain the burrata. Put it in the middle. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Grind over {{ing:black-pepper-ground}}."
+     "step_group": "Put together",
+     "instruction": "Tear the burrata open so the creamy middle spills out. About 1 minute.",
+     "about_min": 1,
+     "how": "Pull it apart gently with two forks or your fingers."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the basil over. Drizzle with {{ing:olive-oil}} and {{ing:balsamic-vinegar}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Grind {{ing:black-pepper-ground}} over. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains milk. Burrata is usually made with animal rennet; check the label if you need it vegetarian. Unpasteurised burrata is not for pregnancy."
     }
    ]
   },
@@ -216,13 +347,27 @@
    "dietary_tags": [
     "vegetarian"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 14,
+   "equipment": [
+    "a coarse grater",
+    "a sieve over a bowl",
+    "a clean tea towel",
+    "a mixing bowl",
+    "a sharp knife and chopping board",
+    "a large non-stick frying pan",
+    "a fish slice",
+    "a plate lined with kitchen paper"
+   ],
    "method_note": "Squeezing the courgette is what stops them going soggy.",
    "course": "starter",
    "ingredients": [
     {
      "ref": "courgette",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "coarsely grated"
     },
     {
      "ref": "salt",
@@ -232,7 +377,8 @@
     {
      "ref": "egg-medium",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "beaten"
     },
     {
      "ref": "flour-plain",
@@ -242,12 +388,14 @@
     {
      "ref": "feta",
      "quantity": 100,
-     "unit": "g"
+     "unit": "g",
+     "prep": "crumbled"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves finely chopped"
     },
     {
      "ref": "olive-oil",
@@ -262,24 +410,60 @@
    ],
    "steps": [
     {
-     "instruction": "Grate {{ing:courgette}}. Toss with {{ing:salt}} in a sieve. Leave 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Coarsely grate {{ing:courgette}} into the sieve. Toss with {{ing:salt}}. Leave for 10 minutes.",
+     "duration_min": 10,
+     "how": "Set the sieve over a bowl. The salt pulls the water out. Chop the mint and crumble the cheese while it sits.",
+     "look_for": "A pool of green water in the bowl and the courgette limp and darker."
     },
     {
-     "instruction": "Squeeze out as much water as you can."
+     "step_group": "Get ready",
+     "instruction": "Finely chop the leaves of {{ing:fresh-mint}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Mix with {{ing:egg-medium}}, {{ing:flour-plain}}, crumbled {{ing:feta}} and chopped {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "Tip the courgette into the tea towel. Twist and squeeze out the water. About 2 minutes.",
+     "about_min": 2,
+     "how": "Gather the corners, twist hard over the sink and keep going until only drips come.",
+     "look_for": "A fist-sized ball of dry strands. Wet courgette makes soggy fritters that fall apart.",
+     "note": "Squeezing is what stops them going soggy."
     },
     {
-     "instruction": "Put a frying pan on a medium heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Beat {{ing:egg-medium}} in the mixing bowl. Add the courgette, {{ing:flour-plain}} and the mint. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Fry spoonfuls 3 minutes each side, until golden.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Crumble {{ing:feta}} into the bowl. Mix gently. About 1 minute.",
+     "about_min": 1,
+     "look_for": "A thick, sticky mixture that holds on a spoon. Too wet: a spoonful more flour."
     },
     {
-     "instruction": "Serve with {{ing:tzatziki}}."
+     "step_group": "Fry",
+     "instruction": "On a medium heat, warm {{ing:olive-oil}} in the frying pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil runs thin and a drop of mixture sizzles at once. Smoking means too hot: lift the pan off for a moment."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "On a medium heat, fry heaped spoonfuls for 3 minutes a side, until golden.",
+     "duration_min": 6,
+     "how": "Flatten each one to about 1 cm with the spoon. Leave space between them. Fry in two batches if they do not fit.",
+     "look_for": "Deep golden underneath before you turn; set firm in the middle. Browning in under 2 minutes means the heat is too high."
+    },
+    {
+     "step_group": "Fry",
+     "instruction": "Lift onto the lined plate. Fry the rest the same way, 3 minutes a side.",
+     "duration_min": 6,
+     "look_for": "Golden on both sides and firm when pressed. Add a little more oil if the pan looks dry."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Serve hot with {{ing:tzatziki}} for dipping. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains egg, wheat and milk (feta, tzatziki). Feta is usually made with animal rennet; check the label if you need it vegetarian."
     }
    ]
   },
@@ -294,6 +478,16 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 6,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "kitchen paper",
+    "a large frying pan",
+    "tongs or a wooden spoon",
+    "a serving plate"
+   ],
    "course": "starter",
    "ingredients": [
     {
@@ -304,45 +498,87 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "chilli-fresh",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "king-prawns-raw",
      "quantity": 300,
-     "unit": "g"
+     "unit": "g",
+     "prep": "patted dry"
     },
     {
      "ref": "lime",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "1 juiced, 1 cut into wedges"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a frying pan on a high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:king-prawns-raw}} dry with kitchen paper. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pull out any dark vein along the back with the tip of a knife.",
+     "note": "Wash your hands and the board after handling raw prawns."
     },
     {
-     "instruction": "Slice {{ing:garlic-clove}} and {{ing:chilli-fresh}}. Fry 30 seconds."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Slice thinly. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:king-prawns-raw}}. Fry 3 minutes, turning, until pink all through.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Thinly slice {{ing:chilli-fresh}}. Leave the seeds in for more heat. About 1 minute.",
+     "about_min": 1,
+     "note": "Wash your hands after cutting chilli, before you touch your eyes."
     },
     {
-     "instruction": "Squeeze over the juice of one {{ing:lime}}."
+     "step_group": "Get ready",
+     "instruction": "Juice one of {{ing:lime}}. Cut the other into wedges. Pick the leaves from {{ing:fresh-coriander}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Scatter with {{ing:fresh-coriander}}. Serve with the other lime in wedges."
+     "step_group": "Cook",
+     "instruction": "On a high heat, warm {{ing:olive-oil}} in the frying pan for 1 minute.",
+     "duration_min": 1,
+     "look_for": "The oil shimmers and runs thin. Smoking hard means too hot: lift the pan off for a moment."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a high heat, fry the garlic and chilli for 30 seconds, stirring.",
+     "duration_min": 1,
+     "look_for": "Sizzling and smelling strongly, garlic barely turning pale gold. Brown garlic tastes bitter: move straight on."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add the prawns. On a high heat, fry for 3 minutes, turning, until pink all through.",
+     "duration_min": 3,
+     "how": "Spread them in one layer and turn each one once it is pink underneath.",
+     "look_for": "Pink all over and curled into a loose C. A tight O means overcooked and rubbery; any grey: 30 seconds more."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Off the heat, pour the lime juice over. Toss. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the coriander over. Serve with the lime wedges. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains crustaceans."
     }
    ]
   },
@@ -356,12 +592,23 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 4,
+   "wait_minutes": 15,
+   "equipment": [
+    "a sharp knife and chopping board, or a vegetable peeler",
+    "a mixing bowl",
+    "a sieve",
+    "4 plates"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "cucumber",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced very thinly"
     },
     {
      "ref": "white-wine-vinegar",
@@ -376,7 +623,8 @@
     {
      "ref": "fresh-dill",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "fronds picked"
     },
     {
      "ref": "smoked-salmon",
@@ -391,25 +639,52 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 4 wedges"
     }
    ],
    "steps": [
     {
-     "instruction": "Slice {{ing:cucumber}} as thinly as you can."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:cucumber}} as thinly as you can. About 5 minutes.",
+     "about_min": 5,
+     "how": "A peeler makes long thin ribbons; a sharp knife makes rounds. Either works.",
+     "look_for": "Slices thin enough to bend without snapping, so the pickle soaks in."
     },
     {
-     "instruction": "Stir {{ing:white-wine-vinegar}} with {{ing:sugar-caster}} until dissolved. Toss with the cucumber."
+     "step_group": "Get ready",
+     "instruction": "Stir {{ing:white-wine-vinegar}} with {{ing:sugar-caster}} in the bowl until dissolved. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "No grains left when you tilt the bowl."
     },
     {
-     "instruction": "Leave 15 minutes. Drain.",
-     "duration_min": 15
+     "step_group": "Pickle",
+     "instruction": "Toss the cucumber in the vinegar. Leave for 15 minutes.",
+     "duration_min": 15,
+     "how": "Cut the lemon and pick the dill while it sits.",
+     "look_for": "The cucumber limp, a little see-through and tasting sharp-sweet."
     },
     {
-     "instruction": "Lay {{ing:smoked-salmon}} on plates. Pile the cucumber beside it."
+     "step_group": "Pickle",
+     "instruction": "Cut {{ing:lemon}} into 4 wedges. Pick the fronds from {{ing:fresh-dill}}. About 2 minutes.",
+     "about_min": 2,
+     "while_waiting": true
     },
     {
-     "instruction": "Spoon on {{ing:creme-fraiche}}. Scatter with {{ing:fresh-dill}}. Add a wedge of {{ing:lemon}}."
+     "step_group": "Pickle",
+     "instruction": "Drain the cucumber in the sieve. Shake well. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Lay {{ing:smoked-salmon}} on the plates. Pile the cucumber beside it. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Add a spoonful of {{ing:creme-fraiche}}, the dill and a lemon wedge. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains fish and milk. Cold-smoked salmon is not advised in pregnancy unless cooked. Keep it in the fridge until you serve."
     }
    ]
   },
@@ -424,13 +699,21 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 0,
+   "equipment": [
+    "a large sharp knife and chopping board",
+    "a serving plate"
+   ],
    "method_note": "Any ripe melon works. Cantaloupe is the classic.",
    "course": "starter",
    "ingredients": [
     {
      "ref": "watermelon",
      "quantity": 400,
-     "unit": "g"
+     "unit": "g",
+     "prep": "cut into long wedges, rind removed"
     },
     {
      "ref": "prosciutto",
@@ -440,7 +723,8 @@
     {
      "ref": "fresh-mint",
      "quantity": 5,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "olive-oil",
@@ -455,16 +739,34 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:watermelon}} into long wedges. Cut off the rind."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:watermelon}} into long wedges, about 3 cm thick. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut it into rounds about 3 cm thick, then cut each round into wedges like a cake."
     },
     {
-     "instruction": "Drape {{ing:prosciutto}} over the melon."
+     "step_group": "Get ready",
+     "instruction": "Run the knife between flesh and rind to cut the rind off. About 3 minutes.",
+     "about_min": 3,
+     "how": "Hold the wedge rind-down on the board and slide the knife along the inside of the skin.",
+     "look_for": "Neat wedges with no pale green left on."
     },
     {
-     "instruction": "Tear over {{ing:fresh-mint}}."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Drizzle with {{ing:olive-oil}}. Grind over {{ing:black-pepper-ground}}."
+     "step_group": "Put together",
+     "instruction": "Lay the melon on the plate. Drape {{ing:prosciutto}} loosely over and around it. About 2 minutes.",
+     "about_min": 2,
+     "how": "Peel each slice off its paper gently; it tears. Loose folds look better than flat slices."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Tear the mint over. Drizzle with {{ing:olive-oil}}. Grind {{ing:black-pepper-ground}} over. About 1 minute.",
+     "about_min": 1,
+     "note": "Any ripe melon works; cantaloupe is the classic. Cured ham is not advised in pregnancy."
     }
    ]
   },
@@ -480,17 +782,29 @@
     "vegan",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 6,
+   "wait_minutes": 10,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a mixing bowl",
+    "a toaster, griddle pan or grill",
+    "a spoon"
+   ],
    "course": "starter",
    "ingredients": [
     {
      "ref": "cherry-tomato",
      "quantity": 20,
-     "unit": "item"
+     "unit": "item",
+     "prep": "quartered"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "torn"
     },
     {
      "ref": "olive-oil",
@@ -510,25 +824,50 @@
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Quarter {{ing:cherry-tomato}}. Put in a bowl."
+     "step_group": "Get ready",
+     "instruction": "Quarter {{ing:cherry-tomato}}. Put in the bowl. About 5 minutes.",
+     "about_min": 5
     },
     {
-     "instruction": "Tear in {{ing:fresh-basil}}. Add {{ing:olive-oil}} and {{ing:salt}}. Leave 10 minutes.",
-     "duration_min": 10
+     "step_group": "Get ready",
+     "instruction": "Tear in {{ing:fresh-basil}}. Add {{ing:olive-oil}} and {{ing:salt}}. Stir. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Toast {{ing:sourdough}}."
+     "step_group": "Get ready",
+     "instruction": "Leave the tomatoes for 10 minutes to make their juices.",
+     "duration_min": 10,
+     "look_for": "A pool of pink, oily juice in the bottom of the bowl. That is what soaks into the toast."
     },
     {
-     "instruction": "Rub each slice with {{ing:garlic-clove}} cut in half."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Cut in half. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Spoon the tomatoes and their juices on top."
+     "step_group": "Toast",
+     "instruction": "On a high heat, toast {{ing:sourdough}} for about 3 minutes a side, until golden and crisp.",
+     "duration_min": 6,
+     "how": "Under the grill, in a dry griddle pan or in the toaster. A griddle gives charred stripes.",
+     "look_for": "Golden with crisp edges and a little give in the middle. Black patches taste bitter: scrape them off."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Rub the cut side of the garlic over each hot slice. About 1 minute.",
+     "about_min": 1,
+     "how": "Rub firmly across the surface. The rough toast grates the garlic as you go."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the tomatoes and their juices on top. Serve straight away. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains wheat (sourdough). It goes soggy if it waits."
     }
    ]
   },
@@ -540,17 +879,32 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 18,
+   "cook_minutes": 16,
+   "wait_minutes": 20,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a fine grater",
+    "a mixing bowl",
+    "8 skewers (soak wooden ones for 20 minutes)",
+    "a grill pan or barbecue",
+    "tongs",
+    "a meat thermometer if you have one"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "chicken-thigh-boneless",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "dried-oregano",
@@ -560,7 +914,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely grated"
     },
     {
      "ref": "olive-oil",
@@ -575,12 +930,14 @@
     {
      "ref": "tomato-medium",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "tzatziki",
@@ -590,24 +947,62 @@
    ],
    "steps": [
     {
-     "instruction": "Cut {{ing:chicken-thigh-boneless}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:chicken-thigh-boneless}} into 3 cm chunks. About 6 minutes.",
+     "about_min": 6,
+     "how": "Trim off any large lumps of fat. Wash the board, knife and your hands afterwards.",
+     "note": "Keep raw chicken away from the salad."
     },
     {
-     "instruction": "Toss with the juice of {{ing:lemon}}, {{ing:dried-oregano}}, grated {{ing:garlic-clove}} and {{ing:olive-oil}}. Leave 20 minutes.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Juice {{ing:lemon}} into the bowl. Finely grate in {{ing:garlic-clove}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Thread onto skewers."
+     "step_group": "Get ready",
+     "instruction": "Add {{ing:dried-oregano}}, {{ing:olive-oil}} and the chicken. Mix well. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Grill on a high heat 12 minutes, turning, until charred and cooked through.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Leave the chicken to marinate for 20 minutes. Soak wooden skewers in water.",
+     "duration_min": 20,
+     "look_for": "Every piece coated. Longer is fine, up to a day, covered in the fridge.",
+     "note": "Soaked skewers do not burn on the grill."
     },
     {
-     "instruction": "Warm {{ing:pitta-bread}}."
+     "step_group": "Get ready",
+     "instruction": "Slice {{ing:tomato-medium}}. Peel and thinly slice {{ing:red-onion}}. About 4 minutes.",
+     "about_min": 4,
+     "while_waiting": true
     },
     {
-     "instruction": "Fill with the chicken, sliced {{ing:tomato-medium}}, {{ing:red-onion}} and {{ing:tzatziki}}."
+     "step_group": "Get ready",
+     "instruction": "Thread the chicken onto the skewers. About 4 minutes.",
+     "about_min": 4,
+     "how": "Leave a little space between pieces so the heat gets round them. Wash your hands afterwards."
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Under a high grill, cook the skewers for 12 minutes, turning, until charred and cooked through.",
+     "duration_min": 12,
+     "how": "Turn every 3 minutes with tongs. On a barbecue, cook over hot coals with grey ash, not flames.",
+     "look_for": "Charred at the edges, no pink in the middle of the thickest piece and juices clear, or 75C. Any pink: 2 minutes more.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "Grill",
+     "instruction": "Under the grill, warm {{ing:pitta-bread}} for 1 minute a side.",
+     "duration_min": 2,
+     "while_waiting": true,
+     "look_for": "Puffed and soft, not crisp. Split open along one edge to make a pocket."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Fill the pittas with the chicken, tomato and onion. Spoon in {{ing:tzatziki}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Slide the chicken off the skewers with a fork.",
+     "note": "Contains wheat (pitta) and milk (tzatziki)."
     }
    ]
   },
@@ -622,13 +1017,26 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 18,
+   "wait_minutes": 20,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "a griddle pan or heavy frying pan",
+    "tongs",
+    "a warm plate",
+    "foil"
+   ],
    "method_note": "Rest the steak on a warm plate. The juices settle back in.",
    "course": "main",
    "ingredients": [
     {
      "ref": "fresh-parsley",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "dried-oregano",
@@ -638,7 +1046,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "chilli-flakes",
@@ -658,7 +1067,8 @@
     {
      "ref": "beef-sirloin",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "out of the fridge 20 minutes"
     },
     {
      "ref": "salt",
@@ -668,24 +1078,68 @@
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:fresh-parsley}} and {{ing:garlic-clove}} finely."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:beef-sirloin}} out of the fridge 20 minutes before cooking.",
+     "duration_min": 20,
+     "look_for": "No longer fridge-cold to touch. Cold steak cooks unevenly.",
+     "note": "Make the chimichurri while it sits."
     },
     {
-     "instruction": "Mix with {{ing:dried-oregano}}, {{ing:chilli-flakes}}, {{ing:white-wine-vinegar}} and 5 tbsp of {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:fresh-parsley}}, stalks and all. About 4 minutes.",
+     "about_min": 4,
+     "look_for": "Fine and even, the size of rice grains. Mushy and dark means overdone."
     },
     {
-     "instruction": "Rub {{ing:beef-sirloin}} with the rest of the oil and {{ing:salt}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Chop finely. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Put a griddle pan on a high heat until smoking."
+     "step_group": "Get ready",
+     "instruction": "Mix the parsley and garlic with {{ing:dried-oregano}}, {{ing:chilli-flakes}} and {{ing:white-wine-vinegar}}. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Cook the steaks 3 minutes each side for medium-rare.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:olive-oil}}. Stir 5 tbsp into the herbs. Keep the rest for the steaks. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Loose, bright green and glossy. It should spoon, not clump."
     },
     {
-     "instruction": "Rest 5 minutes. Slice. Spoon over the chimichurri.",
-     "duration_min": 5
+     "step_group": "Get ready",
+     "instruction": "Rub the steaks with the rest of the oil and {{ing:salt}}. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a high heat, warm the griddle pan for 5 minutes, until smoking.",
+     "duration_min": 5,
+     "look_for": "A wisp of smoke and a drop of water skitters and vanishes. Open a window."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a high heat, cook the steaks for 3 minutes each side for medium-rare.",
+     "duration_min": 6,
+     "how": "Lay them away from you. Do not move them until it is time to turn, so they get a crust. Cook in two batches if crowded.",
+     "look_for": "A dark crust and a soft give when pressed. Firmer means more done: 4 minutes a side for medium.",
+     "technique": "cook-steak"
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Rest the steaks on the warm plate, loosely covered with foil, for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Juices gathering on the plate. Pour them into the chimichurri.",
+     "technique": "rest-meat",
+     "note": "Rest the steak on a warm plate. The juices settle back in."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Slice the steaks across the grain. Spoon the chimichurri over. About 2 minutes.",
+     "about_min": 2,
+     "how": "Look for the lines running along the meat and cut across them, about 1 cm thick.",
+     "note": "Medium-rare is pink in the middle. Cook to 70C if you prefer it well done."
     }
    ]
   },
@@ -700,27 +1154,42 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 16,
+   "wait_minutes": 20,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a small bowl",
+    "a griddle pan or heavy frying pan",
+    "tongs",
+    "a warm plate"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "fresh-parsley",
      "quantity": 20,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves finely chopped"
     },
     {
      "ref": "capers",
      "quantity": 15,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "drained and finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "mustard-dijon",
@@ -730,7 +1199,8 @@
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "juiced"
     },
     {
      "ref": "olive-oil",
@@ -740,29 +1210,73 @@
     {
      "ref": "lamb-chops",
      "quantity": 8,
-     "unit": "item"
+     "unit": "item",
+     "prep": "out of the fridge 20 minutes"
     }
    ],
    "steps": [
     {
-     "instruction": "Chop {{ing:fresh-parsley}}, {{ing:fresh-mint}}, {{ing:capers}} and {{ing:garlic-clove}} finely together."
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:lamb-chops}} out of the fridge 20 minutes before cooking.",
+     "duration_min": 20,
+     "look_for": "No longer fridge-cold to touch. Cold chops cook unevenly.",
+     "note": "Make the salsa verde while they sit."
     },
     {
-     "instruction": "Stir in {{ing:mustard-dijon}}, the juice of {{ing:lemon}} and 5 tbsp of {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Pick the leaves from {{ing:fresh-mint}}. Put on the board with {{ing:fresh-parsley}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Rub {{ing:lamb-chops}} with the rest of the oil."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:capers}}. Peel {{ing:garlic-clove}}. Add both to the herbs. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Put a griddle pan on a high heat."
+     "step_group": "Get ready",
+     "instruction": "Chop everything finely together. About 4 minutes.",
+     "about_min": 4,
+     "how": "Rock the knife back and forth through the pile, scraping it back into the middle now and then.",
+     "look_for": "Fine and even, the size of rice grains. Mushy and dark means overdone."
     },
     {
-     "instruction": "Cook the chops 3 minutes each side, until browned but pink inside.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Scrape the herbs into the bowl. Juice {{ing:lemon}} over. Stir in {{ing:mustard-dijon}} and 5 tbsp {{ing:olive-oil}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Squeeze the lemon over your other hand to catch the pips. Keep the rest of the oil for the chops.",
+     "look_for": "Loose, bright green and glossy. It should spoon, not clump."
     },
     {
-     "instruction": "Rest 3 minutes. Spoon over the salsa verde.",
-     "duration_min": 3
+     "step_group": "Get ready",
+     "instruction": "Rub the chops with the rest of the oil and a pinch of salt. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a high heat, warm the griddle pan for 5 minutes, until smoking.",
+     "duration_min": 5,
+     "look_for": "A wisp of smoke and a drop of water skitters and vanishes. Open a window."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a high heat, cook the chops for 3 minutes each side, until browned but pink inside.",
+     "duration_min": 6,
+     "how": "Then hold each one fat edge down with tongs for 30 seconds so the fat crisps. Cook in two batches if crowded.",
+     "look_for": "A dark crust, pink in the middle, a soft give when pressed. 4 minutes a side for less pink.",
+     "technique": "brown-meat"
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Rest the chops on the warm plate for 3 minutes.",
+     "duration_min": 3,
+     "look_for": "Juices gathering on the plate. Spoon them over with the salsa.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the salsa verde over the chops. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains mustard. Pink lamb chops are safe; cook to 70C if you prefer them well done."
     }
    ]
   },
@@ -777,12 +1291,23 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 26,
+   "equipment": [
+    "an oven",
+    "a sharp knife and chopping board",
+    "a roasting dish (about 30 x 20 cm)",
+    "a pastry brush or spoon",
+    "a fish slice"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "cherry-tomato",
      "quantity": 20,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olives-pitted",
@@ -792,7 +1317,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "olive-oil",
@@ -802,39 +1328,76 @@
     {
      "ref": "sea-bass-fillet",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves picked"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "It takes about 15 minutes to heat; do the prep while it does."
     },
     {
-     "instruction": "Halve {{ing:cherry-tomato}}. Toss in a dish with {{ing:olives-pitted}}, sliced {{ing:garlic-clove}} and 2 tbsp of {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Roast 15 minutes, until the tomatoes are soft.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Slice thinly. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Lay {{ing:sea-bass-fillet}} on top, skin side up. Brush with the rest of the oil."
+     "step_group": "Get ready",
+     "instruction": "Toss the tomatoes, garlic and {{ing:olives-pitted}} in the dish with 2 tbsp of {{ing:olive-oil}}. About 1 minute.",
+     "about_min": 1,
+     "how": "Spread them in one layer so they roast rather than stew."
     },
     {
-     "instruction": "Roast 8 minutes, until the fish flakes.",
-     "duration_min": 8
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:sea-bass-fillet}} dry with kitchen paper. Check for bones. About 2 minutes.",
+     "about_min": 2,
+     "how": "Run a finger along the flesh; pull out any pin bones you feel.",
+     "note": "Wash your hands after handling raw fish."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-basil}}. Squeeze over {{ing:lemon}}."
+     "step_group": "Roast",
+     "instruction": "Roast the tomatoes at 200C for 15 minutes, until soft.",
+     "duration_min": 15,
+     "look_for": "Tomatoes soft, wrinkled and starting to burst, juices bubbling. Black edges mean too long."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Lay the fish on top, skin side up. Brush with the rest of the oil. About 1 minute.",
+     "about_min": 1,
+     "how": "Take the dish out and close the oven door to keep the heat in."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 8 minutes, until the fish flakes.",
+     "duration_min": 8,
+     "look_for": "Flesh white and opaque all through, flaking when pressed with a fork. Still glassy in the middle: 2 minutes more.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pick the leaves from {{ing:fresh-basil}}. Scatter over. Squeeze {{ing:lemon}} over. About 2 minutes.",
+     "about_min": 2,
+     "note": "Contains fish."
     }
    ]
   },
@@ -849,17 +1412,34 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 30,
+   "equipment": [
+    "a large saucepan",
+    "a small saucepan",
+    "a slotted spoon",
+    "a bowl of cold water",
+    "a colander",
+    "a sharp knife and chopping board",
+    "a small bowl and a fork",
+    "a heavy frying pan",
+    "tongs",
+    "4 plates"
+   ],
    "course": "main",
    "ingredients": [
     {
      "ref": "new-potatoes",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved if large"
     },
     {
      "ref": "green-beans",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "trimmed"
     },
     {
      "ref": "egg-medium",
@@ -869,7 +1449,8 @@
     {
      "ref": "tuna-steak",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "patted dry"
     },
     {
      "ref": "olive-oil",
@@ -879,12 +1460,14 @@
     {
      "ref": "cos-lettuce",
      "quantity": 200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves separated and torn"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olives-pitted",
@@ -904,25 +1487,90 @@
    ],
    "steps": [
     {
-     "instruction": "Boil {{ing:new-potatoes}} 15 minutes. Add {{ing:green-beans}} for the last 4 minutes. Drain.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Put a large and a small pan of water on a high heat to boil. About 1 minute.",
+     "about_min": 1,
+     "technique": "boil-water"
     },
     {
-     "instruction": "Boil {{ing:egg-medium}} 7 minutes. Cool in cold water. Peel and halve.",
-     "duration_min": 7
+     "step_group": "Get ready",
+     "instruction": "Halve any large {{ing:new-potatoes}} so they are all a similar size. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Rub {{ing:tuna-steak}} with 1 tbsp of {{ing:olive-oil}}. Sear 2 minutes each side in a hot pan.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Trim the stalk ends from {{ing:green-beans}}. About 3 minutes.",
+     "about_min": 3,
+     "technique": "trim-beans"
     },
     {
-     "instruction": "Whisk the rest of the oil with {{ing:mustard-dijon}} and {{ing:white-wine-vinegar}}."
+     "step_group": "Get ready",
+     "instruction": "Separate {{ing:cos-lettuce}} into leaves. Wash, dry and tear. Halve {{ing:cherry-tomato}}. About 5 minutes.",
+     "about_min": 5
     },
     {
-     "instruction": "Arrange {{ing:cos-lettuce}}, the potatoes, beans, {{ing:cherry-tomato}} and {{ing:olives-pitted}} on plates."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:tuna-steak}} dry. Rub with 1 tbsp of {{ing:olive-oil}} and a pinch of salt. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Top with sliced tuna and the eggs. Spoon over the dressing."
+     "step_group": "Cook",
+     "instruction": "Lower the potatoes into the large pan. On medium-high, boil for 11 minutes.",
+     "duration_min": 11,
+     "look_for": "Rolling bubbles. A knife meets some resistance in the middle; they finish with the beans.",
+     "technique": "boil-veg"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Lower {{ing:egg-medium}} into the small pan with the slotted spoon. On medium, boil for 7 minutes.",
+     "duration_min": 7,
+     "while_waiting": true,
+     "how": "Lower them gently so they do not crack.",
+     "look_for": "A gentle boil. 7 minutes gives a set white and a soft, jammy yolk.",
+     "technique": "boil-egg"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add the beans to the potatoes. Boil for 4 minutes more.",
+     "duration_min": 4,
+     "look_for": "Beans bright green and tender with a little bite; potatoes slide off a knife. Dull, floppy beans mean too long."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Drain the potatoes and beans. Lift the eggs into the cold water for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Eggs cool enough to hold. Cracked all over, the shells come away cleanly.",
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a high heat, sear the tuna for 2 minutes each side.",
+     "duration_min": 4,
+     "how": "Heat the frying pan until very hot first. Do not move the steaks until it is time to turn.",
+     "look_for": "A golden crust, still pink in the middle. Grey all through means overdone and dry."
+    },
+    {
+     "step_group": "Dressing",
+     "instruction": "Whisk the rest of the oil with {{ing:mustard-dijon}} and {{ing:white-wine-vinegar}}. About 1 minute.",
+     "about_min": 1,
+     "technique": "make-dressing",
+     "look_for": "Thick and creamy, no streaks of oil. It separates as it stands: whisk again."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Arrange the lettuce, potatoes, beans, tomatoes and {{ing:olives-pitted}} on the plates. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Peel and halve the eggs. Slice the tuna. Lay both on top. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon the dressing over. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains fish, egg and mustard. Pink tuna steak: buy it fresh and keep it chilled. Use British Lion eggs for soft yolks."
     }
    ]
   },
@@ -934,6 +1582,17 @@
    "default_slot": "dinner",
    "default_serves": 4,
    "dietary_tags": [],
+   "detail": 2,
+   "prep_minutes": 8,
+   "cook_minutes": 14,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a large deep pan with a lid",
+    "a wooden spoon",
+    "a ladle",
+    "4 warm bowls",
+    "a bowl for empty shells"
+   ],
    "method_note": "Ready-cooked mussels in their shells only need heating through.",
    "course": "main",
    "ingredients": [
@@ -945,12 +1604,14 @@
     {
      "ref": "shallot",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "garlic-clove",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "finely chopped"
     },
     {
      "ref": "wine-white",
@@ -970,35 +1631,76 @@
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "sourdough",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Put a large pan with a lid on a medium heat. Melt {{ing:butter-unsalted}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:shallot}}. Chop finely. About 3 minutes.",
+     "about_min": 3,
+     "technique": "dice-onion"
     },
     {
-     "instruction": "Chop {{ing:shallot}} and {{ing:garlic-clove}}. Fry 4 minutes, until soft.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Chop finely. About 2 minutes.",
+     "about_min": 2,
+     "technique": "crush-garlic"
     },
     {
-     "instruction": "Add {{ing:wine-white}}. Bubble 2 minutes.",
-     "duration_min": 2
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:fresh-parsley}}. Measure {{ing:wine-white}} and {{ing:double-cream}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:mussels-cooked}}. Cover. Cook 4 minutes, shaking, until hot through.",
-     "duration_min": 4
+     "step_group": "Get ready",
+     "instruction": "Open {{ing:mussels-cooked}}. Tip into a bowl. Discard any with broken shells. About 1 minute.",
+     "about_min": 1,
+     "note": "These are ready-cooked, so they only need heating through."
     },
     {
-     "instruction": "Stir in {{ing:double-cream}} and chopped {{ing:fresh-parsley}}."
+     "step_group": "Cook",
+     "instruction": "On a medium heat, melt {{ing:butter-unsalted}} in the large pan. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Serve in bowls with {{ing:sourdough}} for the juices."
+     "step_group": "Cook",
+     "instruction": "On a medium heat, fry the shallot and garlic for 4 minutes, until soft.",
+     "duration_min": 4,
+     "look_for": "Soft and see-through, smelling sweet. Brown edges mean the heat is too high: turn it down.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Pour in the wine. On a medium-high heat, bubble for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Bubbling hard, the sharp smell of alcohol fading, the liquid down by about a third."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "Add the mussels. Cover. On a medium-high heat, cook for 4 minutes, shaking the pan.",
+     "duration_min": 4,
+     "how": "Hold the lid on with a cloth and shake the pan every minute to move the mussels round.",
+     "look_for": "Steam escaping and every mussel piping hot when you pick one out. Not hot yet: 1 minute more."
+    },
+    {
+     "step_group": "Cook",
+     "instruction": "On a low heat, stir in the cream and parsley for 1 minute.",
+     "duration_min": 1,
+     "look_for": "A creamy, pale broth, hot but not boiling. Boiling hard can split the cream."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Ladle the mussels and broth into the bowls. Serve with {{ing:sourdough}} for the juices. About 2 minutes.",
+     "about_min": 2,
+     "note": "Contains molluscs, milk, wheat and sulphites (wine). The alcohol does not all cook off. Keep cooked mussels chilled until you heat them."
     }
    ]
   },
@@ -1011,6 +1713,18 @@
    "default_serves": 4,
    "dietary_tags": [
     "vegetarian"
+   ],
+   "detail": 2,
+   "prep_minutes": 10,
+   "cook_minutes": 16,
+   "equipment": [
+    "a large saucepan",
+    "a coarse grater and a fine grater",
+    "a sharp knife and chopping board",
+    "a large frying pan",
+    "a mug",
+    "a colander",
+    "a wooden spoon"
    ],
    "course": "main",
    "ingredients": [
@@ -1027,17 +1741,20 @@
     {
      "ref": "courgette",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "coarsely grated"
     },
     {
      "ref": "garlic-clove",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "zested, then juiced"
     },
     {
      "ref": "ricotta",
@@ -1047,33 +1764,86 @@
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "torn"
     },
     {
      "ref": "parmesan",
      "quantity": 30,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely grated"
     }
    ],
    "steps": [
     {
-     "instruction": "Cook {{ing:penne-dry}} in boiling salted water for the time on the packet. Keep a mug of water."
+     "step_group": "Get ready",
+     "instruction": "Fill the large pan with water. Add a big pinch of salt. On a high heat, boil, about 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Big rolling bubbles breaking all over the surface.",
+     "technique": "boil-water",
+     "note": "Grate and slice while it heats."
     },
     {
-     "instruction": "Put a large frying pan on a medium-high heat. Add {{ing:olive-oil}}."
+     "step_group": "Get ready",
+     "instruction": "Coarsely grate {{ing:courgette}}. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Grate {{ing:courgette}} coarsely. Fry with sliced {{ing:garlic-clove}} 6 minutes, until soft.",
-     "duration_min": 6
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Slice thinly. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add the drained pasta and the zest and juice of {{ing:lemon}}."
+     "step_group": "Get ready",
+     "instruction": "Finely zest {{ing:lemon}}, then juice it. Finely grate {{ing:parmesan}}. About 3 minutes.",
+     "about_min": 3,
+     "how": "Zest before you cut it; only the yellow, not the white pith."
     },
     {
-     "instruction": "Stir in {{ing:ricotta}} and a splash of pasta water until creamy."
+     "step_group": "Pasta",
+     "instruction": "Cook {{ing:penne-dry}} in the boiling water for the packet time, about 11 minutes.",
+     "duration_min": 11,
+     "look_for": "Tender with a little bite in the middle.",
+     "technique": "cook-pasta"
     },
     {
-     "instruction": "Top with torn {{ing:fresh-basil}} and grated {{ing:parmesan}}."
+     "step_group": "Courgette",
+     "instruction": "On a medium-high heat, warm {{ing:olive-oil}} in the frying pan for 1 minute.",
+     "duration_min": 1,
+     "while_waiting": true,
+     "look_for": "The oil runs thin when you tilt the pan."
+    },
+    {
+     "step_group": "Courgette",
+     "instruction": "Add the courgette and garlic. On a medium-high heat, fry for 6 minutes, until soft.",
+     "duration_min": 6,
+     "while_waiting": true,
+     "how": "Stir every minute so the garlic does not catch.",
+     "look_for": "Soft, collapsed and lightly golden, most of the liquid gone. Brown garlic means too hot: turn it down."
+    },
+    {
+     "step_group": "Pasta",
+     "instruction": "Scoop out a mug of pasta water. Drain the pasta. About 1 minute.",
+     "about_min": 1,
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "On a low heat, add the pasta, lemon zest and juice to the courgette. Toss for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Pasta coated in courgette and steaming hot."
+    },
+    {
+     "step_group": "Put together",
+     "instruction": "Stir in {{ing:ricotta}} and a splash of pasta water for 1 minute, until creamy.",
+     "duration_min": 1,
+     "look_for": "A loose, creamy sauce clinging to the pasta. Thick and claggy: more pasta water, a splash at a time."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Spoon into bowls. Tear {{ing:fresh-basil}} over. Scatter the parmesan. About 2 minutes.",
+     "about_min": 2,
+     "note": "Contains wheat and milk. Parmesan is made with animal rennet; use a vegetarian hard cheese if you need it vegetarian."
     }
    ],
    "swaps": [
