@@ -1,5 +1,7 @@
 # Home-OS: New Recipes — Runbook
-10 Dec 2026 v2
+11 Dec 2026 v3
+
+v3: 40 recipes a run, every 2 hours (Graeme, 11 Dec 2026: "40 recipes every 2 hours sounds amazing"). Graeme also asks for batches in the chat; they claim a new-recipes-run-* branch the same way, so the step-aside check covers them. Traybakes and festive nibbles in bake_make.json now reach Cakes and Festive nibbles (scripts/build_recipe_tags.mjs).
 
 v2: the method rules, allergen and safety notes written out in full (Graeme: "the correct recipe rewrite rules"), and the photo list.
 
@@ -34,9 +36,9 @@ rewrite: ignore them; it never touches the files written here.
 
 ## 3. Pick the batch
 ```bash
-python3 scripts/new_recipes.py next 20
+python3 scripts/new_recipes.py next 40
 ```
-Write the next 20, in order. If none are left, see step 7.
+Write the next 40, in order (the scheduled task's prompt gives the number). Two halves of 20, each checked with the preview before the next, works well. If none are left, see step 7.
 
 ## 4. Write the recipes
 Write `/home/claude/work/batch.json`: a JSON list of complete recipes,
