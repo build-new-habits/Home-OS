@@ -8854,6 +8854,127 @@
    ]
   },
   {
+   "slug": "part-hl-chicken-noodle-broth-greens-broth",
+   "name": "Broth (from Chicken noodle broth with greens)",
+   "part": "Broth",
+   "part_of": {
+    "slug": "hl-chicken-noodle-broth-greens",
+    "name": "Chicken noodle broth with greens"
+   },
+   "cuisine": "Healthy",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "dairy_free",
+    "nut_free"
+   ],
+   "prep_minutes": 13,
+   "cook_minutes": 26,
+   "method_note": "Part of Chicken noodle broth with greens, on its own.",
+   "ingredients": [
+    {
+     "ref": "stock-chicken",
+     "quantity": 1400,
+     "unit": "ml",
+     "prep": "made up hot"
+    },
+    {
+     "ref": "ginger-fresh",
+     "quantity": 20,
+     "unit": "g",
+     "prep": "thinly sliced"
+    },
+    {
+     "ref": "garlic-clove",
+     "quantity": 3,
+     "unit": "item",
+     "prep": "thinly sliced"
+    },
+    {
+     "ref": "chicken-breast-skinless",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "whole"
+    },
+    {
+     "ref": "egg-noodles-dry",
+     "quantity": 2,
+     "unit": "item"
+    },
+    {
+     "ref": "spring-greens",
+     "quantity": 150,
+     "unit": "g",
+     "prep": "shredded"
+    },
+    {
+     "ref": "carrot-medium",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "peeled and cut into thin matchsticks"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-chicken}}. Slice {{ing:ginger-fresh}} and {{ing:garlic-clove}}, about 4 minutes.",
+     "about_min": 4,
+     "note": "Check the stock label: some contain celery or wheat."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Shred {{ing:spring-greens}}. Cut {{ing:carrot-medium}} into matchsticks, about 6 minutes.",
+     "about_min": 6,
+     "technique": "shred-cabbage"
+    },
+    {
+     "step_group": "Broth",
+     "instruction": "Bring the stock, ginger and garlic to the boil on high, about 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Rolling boil, smelling of ginger."
+    },
+    {
+     "step_group": "Broth",
+     "instruction": "Add {{ing:chicken-breast-skinless}}. Lid on, poach on low for 15 minutes.",
+     "duration_min": 15,
+     "how": "The broth should barely tremble. Hard boiling makes the chicken tough.",
+     "look_for": "Chicken white all through, 75C in the thickest part, juices clear.",
+     "note": "Raw chicken: wash your hands after handling it.",
+     "technique": "check-chicken"
+    },
+    {
+     "step_group": "Broth",
+     "instruction": "Lift out the chicken. Shred it with 2 forks, about 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "Broth",
+     "instruction": "Add {{ing:egg-noodles-dry}} and the carrot. Simmer on medium for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Noodles soft and separated.",
+     "note": "Egg noodles contain egg and wheat (gluten).",
+     "technique": "cook-noodles"
+    },
+    {
+     "step_group": "Broth",
+     "instruction": "Add the greens and chicken. Simmer on medium for 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Greens bright and wilted, chicken piping hot.",
+     "technique": "wilt-greens"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a sharp knife and chopping board",
+    "a grater",
+    "a large saucepan with a lid",
+    "2 forks",
+    "a ladle",
+    "a food thermometer if you have one"
+   ]
+  },
+  {
    "slug": "part-hob-noodle-chicken-ramen-broth",
    "name": "Broth (from Chicken ramen)",
    "part": "Broth",
@@ -38912,6 +39033,92 @@
     "a fish slice",
     "a measuring jug",
     "warm plates"
+   ]
+  },
+  {
+   "slug": "part-hl-turkey-courgette-meatballs-sauce",
+   "name": "Sauce (from Turkey and courgette meatballs)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "hl-turkey-courgette-meatballs",
+    "name": "Turkey and courgette meatballs"
+   },
+   "cuisine": "Healthy",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 5,
+   "dietary_tags": [
+    "dairy_free",
+    "nut_free"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 17,
+   "method_note": "Part of Turkey and courgette meatballs, on its own.",
+   "ingredients": [
+    {
+     "ref": "garlic-clove",
+     "quantity": 3,
+     "unit": "item",
+     "prep": "crushed"
+    },
+    {
+     "ref": "onion-medium",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "finely chopped"
+    },
+    {
+     "ref": "olive-oil",
+     "quantity": 10,
+     "unit": "ml"
+    },
+    {
+     "ref": "passata",
+     "quantity": 500,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Crush {{ing:garlic-clove}}. Chop {{ing:onion-medium}}. About 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "On a medium-low heat, soften the onion in {{ing:olive-oil}} for 6 minutes.",
+     "duration_min": 6,
+     "look_for": "Soft and see-through, not browned.",
+     "technique": "sweat-onions",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "Add the rest of the garlic for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Smells sweet. Stop before it colours.",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "Add {{ing:passata}}. Simmer on low for 10 minutes.",
+     "duration_min": 10,
+     "look_for": "Thickened slightly and a deeper red.",
+     "technique": "simmer",
+     "while_waiting": true
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a baking tray lined with baking paper",
+    "a grater",
+    "a clean tea towel",
+    "a mixing bowl",
+    "a sharp knife and chopping board",
+    "a large saucepan or deep frying pan",
+    "a wooden spoon",
+    "a food thermometer if you have one"
    ]
   },
   {
