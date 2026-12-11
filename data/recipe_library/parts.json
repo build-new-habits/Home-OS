@@ -19308,6 +19308,60 @@
    ]
   },
   {
+   "slug": "part-lb-noodle-jar-peanut-dressing-dressing",
+   "name": "Dressing (from Grown-up noodle jar with peanut dressing)",
+   "part": "Dressing",
+   "part_of": {
+    "slug": "lb-noodle-jar-peanut-dressing",
+    "name": "Grown-up noodle jar with peanut dressing"
+   },
+   "cuisine": "Lunch boxes",
+   "budget_tier": "everyday",
+   "default_slot": "lunch",
+   "default_serves": 2,
+   "dietary_tags": [
+    "vegetarian",
+    "dairy_free"
+   ],
+   "prep_minutes": 3,
+   "method_note": "Part of Grown-up noodle jar with peanut dressing, on its own.",
+   "ingredients": [
+    {
+     "ref": "peanut-butter",
+     "quantity": 30,
+     "unit": "g"
+    },
+    {
+     "ref": "soy-sauce",
+     "quantity": 15,
+     "unit": "ml"
+    },
+    {
+     "ref": "lime",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "juiced"
+    },
+    {
+     "ref": "honey",
+     "quantity": 10,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "instruction": "Whisk {{ing:peanut-butter}}, {{ing:soy-sauce}} and {{ing:honey}} with a fork, about 2 minutes.",
+     "about_min": 2,
+     "note": "Contains peanuts. Soy sauce contains soya and usually wheat."
+    },
+    {
+     "instruction": "Stir in the juice of {{ing:lime}} and 2 tbsp warm water, about 1 minute.",
+     "about_min": 1,
+     "look_for": "Smooth and pourable, like single cream. Too thick: another spoon of water."
+    }
+   ]
+  },
+  {
    "slug": "part-hl-lentil-feta-roast-beetroot-salad-dressing",
    "name": "Dressing (from Lentil, feta and roast beetroot salad)",
    "part": "Dressing",
@@ -25071,6 +25125,60 @@
     "a sharp knife and chopping board",
     "a jam jar with a lid",
     "a large bowl"
+   ]
+  },
+  {
+   "slug": "part-lb-noodle-jar-peanut-dressing-noodles",
+   "name": "Noodles (from Grown-up noodle jar with peanut dressing)",
+   "part": "Noodles",
+   "part_of": {
+    "slug": "lb-noodle-jar-peanut-dressing",
+    "name": "Grown-up noodle jar with peanut dressing"
+   },
+   "cuisine": "Lunch boxes",
+   "budget_tier": "everyday",
+   "default_slot": "lunch",
+   "default_serves": 2,
+   "dietary_tags": [
+    "vegetarian",
+    "dairy_free"
+   ],
+   "prep_minutes": 1,
+   "cook_minutes": 6,
+   "method_note": "Part of Grown-up noodle jar with peanut dressing, on its own.",
+   "ingredients": [
+    {
+     "ref": "egg-noodles-dry",
+     "quantity": 2,
+     "unit": "item"
+    },
+    {
+     "ref": "edamame-frozen",
+     "quantity": 80,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "instruction": "On a high heat, boil {{ing:egg-noodles-dry}} for 4 minutes.",
+     "duration_min": 4,
+     "look_for": "Soft and separated, still a little springy.",
+     "note": "Contains wheat (gluten) and egg.",
+     "technique": "cook-noodles"
+    },
+    {
+     "instruction": "Add {{ing:edamame-frozen}} to the pan for the last 2 minutes.",
+     "duration_min": 2,
+     "look_for": "Bright green and hot through.",
+     "note": "Edamame are soya beans. Contains soya."
+    },
+    {
+     "instruction": "Drain, then rinse under cold water for 1 minute.",
+     "about_min": 1,
+     "how": "Lift the colander and shake. Cold water stops the noodles cooking and sticking together.",
+     "look_for": "Noodles cold and loose.",
+     "technique": "drain-safely"
+    }
    ]
   },
   {
@@ -34468,6 +34576,74 @@
    ]
   },
   {
+   "slug": "part-sp-tuna-pasta-bake-lighter-prematch-sauce",
+   "name": "Sauce (from Lighter tuna pasta bake, pre-match)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "sp-tuna-pasta-bake-lighter-prematch",
+    "name": "Lighter tuna pasta bake, pre-match"
+   },
+   "cuisine": "Sport",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 3,
+   "dietary_tags": [
+    "nut_free"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 11,
+   "method_note": "Part of Lighter tuna pasta bake, pre-match, on its own.",
+   "ingredients": [
+    {
+     "ref": "onion-medium",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "finely chopped"
+    },
+    {
+     "ref": "olive-oil",
+     "quantity": 5,
+     "unit": "ml"
+    },
+    {
+     "ref": "chopped-tomatoes-tinned",
+     "quantity": 1,
+     "unit": "item"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}}, about 4 minutes.",
+     "about_min": 4,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "On a medium-low heat, soften the onion in {{ing:olive-oil}} for 6 minutes.",
+     "duration_min": 6,
+     "look_for": "Soft and see-through.",
+     "technique": "sweat-onions",
+     "while_waiting": true
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and simmer on low for 5 minutes.",
+     "duration_min": 5,
+     "look_for": "Slightly thickened."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large saucepan",
+    "a colander",
+    "a frying pan",
+    "a sharp knife and chopping board",
+    "a grater",
+    "an ovenproof dish (about 20 x 30 cm)"
+   ]
+  },
+  {
    "slug": "part-chef-lobster-mac-cheese-sauce",
    "name": "Sauce (from Lobster mac and cheese)",
    "part": "Sauce",
@@ -36057,6 +36233,93 @@
     "a sharp knife and chopping board",
     "a tin opener",
     "kitchen paper",
+    "a wooden spoon"
+   ]
+  },
+  {
+   "slug": "part-sp-spaghetti-tomato-prematch-sauce",
+   "name": "Sauce (from Pre-match spaghetti with tomato sauce)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "sp-spaghetti-tomato-prematch",
+    "name": "Pre-match spaghetti with tomato sauce"
+   },
+   "cuisine": "Sport",
+   "budget_tier": "budget",
+   "default_slot": "lunch",
+   "default_serves": 2,
+   "dietary_tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free",
+    "nut_free"
+   ],
+   "prep_minutes": 5,
+   "cook_minutes": 21,
+   "method_note": "Part of Pre-match spaghetti with tomato sauce, on its own.",
+   "ingredients": [
+    {
+     "ref": "onion-medium",
+     "quantity": 1,
+     "unit": "item",
+     "prep": "finely chopped"
+    },
+    {
+     "ref": "garlic-clove",
+     "quantity": 2,
+     "unit": "item",
+     "prep": "crushed"
+    },
+    {
+     "ref": "olive-oil",
+     "quantity": 15,
+     "unit": "ml"
+    },
+    {
+     "ref": "tomato-purée",
+     "quantity": 15,
+     "unit": "g"
+    },
+    {
+     "ref": "chopped-tomatoes-tinned",
+     "quantity": 1,
+     "unit": "item"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Finely chop {{ing:onion-medium}} and crush {{ing:garlic-clove}}, about 5 minutes.",
+     "about_min": 5,
+     "technique": "dice-onion"
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "On a medium-low heat, cook the onion in {{ing:olive-oil}} for 8 minutes.",
+     "duration_min": 8,
+     "look_for": "Soft and see-through, no brown edges.",
+     "technique": "sweat-onions"
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "Add the garlic and 1 tbsp (15 g) tomato purée; stir for 1 minute.",
+     "duration_min": 1,
+     "look_for": "Purée darkens slightly and smells rich."
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "Add {{ing:chopped-tomatoes-tinned}} and simmer on low for 12 minutes.",
+     "duration_min": 12,
+     "look_for": "Thick enough that a spoon drawn through leaves a gap for a second.",
+     "technique": "simmer"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large saucepan",
+    "a medium saucepan",
+    "a sharp knife and chopping board",
+    "a colander",
     "a wooden spoon"
    ]
   },
