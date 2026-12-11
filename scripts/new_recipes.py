@@ -44,7 +44,9 @@ def save(path, doc):
 def cmd_next(n):
     q = load(QUEUE)
     left = [i for i in q['items'] if not i.get('done')]
-    for item in left[:n]:
+    # 11 Dec 2026: an item marked "skipped" (with the reason) is passed over
+    # until the reason is fixed; it still counts as not done.
+    for item in [i for i in left if not i.get('skipped')][:n]:
         print(f"{item['file']:16} {item['collection']:18} {item['name']} — {item['brief']}")
     print(f"\n{len(q['items']) - len(left)} of {len(q['items'])} done.")
 
