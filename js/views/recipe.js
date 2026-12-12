@@ -1,4 +1,5 @@
-// js/views/recipe.js — 12 Dec 2026 v30
+// js/views/recipe.js — 12 Dec 2026 v31
+// v31: Free chooses its ten: "Show the method" (n left), planning claims one.
 // v30: Make it — cook one day, eat the same day, later, or not as a meal (To make).
 // v29: back to your library search, branch and place, not the beginning.
 // v28 (persona trace, 12 Dec 2026): Add to plan uses the shared day sheet, with
@@ -81,7 +82,7 @@ import { toSpoons } from '../lib/units.js';
 import { courseOf, courseLabel } from '../data/courses.js';
 import { everydayName, countedName } from '../lib/foodNames.js';
 import { loadAllRecipes, existingLibraryRefs, addLibraryRecipe, addMissingToList, useRewrittenMethod } from '../data/recipeLibrary.js';
-import { loadHearth, libraryOpen, FREE_LIMITS } from '../data/hearth.js';
+import { loadHearth, libraryOpen, libraryLeft, claimLibrary, isHearth, FREE_LIMITS } from '../data/hearth.js';
 import { loadTags, KNIFE_WORDS } from '../data/recipeTags.js';
 import { methodUpgradeButton } from '../data/upgradeLink.js';
 import { showHearthCard } from '../components/hearthCard.js';
@@ -701,6 +702,8 @@ export function render(mountEl) {
         if (!saved.ok && kept.draft.syncedMealId) saved = await saveDraft({ ...kept.draft, mealId: null }, nameIndex);
         if (saved.ok) { linkLocal(kept.id, saved.data.id); kept.draft.syncedMealId = saved.data.id; meal = saved.data; }
       } else if (!meal) {
+        // v31: planning a library recipe on Free makes it one of the month's ten.
+        if (!isHearth() && recipe && recipe.slug) claimLibrary(recipe.slug);
         const added = await addLibraryRecipe(recipe);
         meal = added.ok ? added.data : (added.existing || null);
       }
@@ -1386,12 +1389,34 @@ export function render(mountEl) {
     if (recipe.method_note) method.appendChild(el('p', { class: 'field-hint', text: recipe.method_note }));
     // 10 Dec 2026: on Free, a library recipe outside this month's ten keeps
     // its ingredients and loses its method, with one clear way to get it.
+    // v31 (12 Dec 2026): Free chooses its own ten a month. With room left,
+    // one tap opens the method and makes it one of the ten.
     if (libraryLocked) {
-      method.replaceChildren(
-        el('h2', { id: 'recipe-method-h', text: 'Method' }),
-        el('p', { text: `The method comes with Hearth. On Free, ${FREE_LIMITS.libraryPerMonth} library recipes come with their method each month, and a new ${FREE_LIMITS.libraryPerMonth} arrive next month.` }),
-        methodUpgradeButton({ recipeName: recipe.name })
-      );
+      const opened = Array.from(method.childNodes);
+      const left = libraryLeft();
+      if (left > 0) {
+        const open = el('button', { type: 'button', class: 'btn btn-primary', text: 'Show the method' });
+        open.addEventListener('click', () => {
+          const res = claimLibrary(recipe.slug);
+          if (!res.ok) { showHearthCard('library'); return; }
+          libraryLocked = false;
+          method.replaceChildren(...opened);
+          announce(`Method open. ${res.left} of your ${FREE_LIMITS.libraryPerMonth} left this month.`);
+          const h = method.querySelector('h2');
+          if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
+        });
+        method.replaceChildren(
+          el('h2', { id: 'recipe-method-h', text: 'Method' }),
+          el('p', { text: `On Free you choose ${FREE_LIMITS.libraryPerMonth} library recipes a month to cook from. You have ${left} left this month; showing this method uses one.` }),
+          open
+        );
+      } else {
+        method.replaceChildren(
+          el('h2', { id: 'recipe-method-h', text: 'Method' }),
+          el('p', { text: `You’ve chosen your ${FREE_LIMITS.libraryPerMonth} library recipes for this month; ${FREE_LIMITS.libraryPerMonth} more on the 1st. Hearth opens every method.` }),
+          methodUpgradeButton({ recipeName: recipe.name })
+        );
+      }
     }
     body.appendChild(method);
   })().catch((error) => {

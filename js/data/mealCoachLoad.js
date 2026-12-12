@@ -1,4 +1,5 @@
-// js/data/mealCoachLoad.js — 27 Nov 2026 v1
+// js/data/mealCoachLoad.js — 12 Dec 2026 v2
+// v2: Free's ten are chosen, not drawn: every recipe until ten are chosen.
 // Phase 39. What Help me choose reads: your meals, the library, the pantry,
 // the household and the last fortnight's plan. Read once and kept for two
 // minutes, so moving between the questions and the results is instant.
@@ -13,7 +14,7 @@ import { referenceBySlug } from './foodReference.js';
 import { listStock, useSoon } from './pantry.js';
 import { haveNames, normaliseName } from './recipeCoverage.js';
 import { getHousehold } from './household.js';
-import { loadHearth, isHearth, libraryThisMonth } from './hearth.js';
+import { loadHearth, isHearth, libraryMine, libraryLeft } from './hearth.js';
 import { foodWeekDays, mondaysOf } from '../lib/foodWeek.js';
 import { prepare, recentKeysFrom } from './weekShaper.js';
 import { factsOf, markRecent } from './mealCoach.js';
@@ -51,8 +52,13 @@ export async function loadCoachData({ force = false } = {}) {
   let recipes = library && library.ok ? (library.data || []) : [];
   const libraryAll = recipes.length;
   if (!hearth) {
-    const open = new Set(libraryThisMonth(recipes.map((r) => r.slug)));
-    recipes = recipes.filter((r) => open.has(r.slug));
+    // 12 Dec 2026: Free chooses its ten. While there is room, every recipe
+    // can be suggested (picking one makes it one of the ten); after that,
+    // only the ten chosen.
+    if (libraryLeft() === 0) {
+      const open = new Set(libraryMine());
+      recipes = recipes.filter((r) => open.has(r.slug));
+    }
   }
   const stockRows = stock && stock.ok ? (stock.data || []) : [];
   const candidates = prepare({

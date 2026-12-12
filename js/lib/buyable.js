@@ -1,4 +1,8 @@
-// js/lib/buyable.js — 12 Dec 2026 v3
+// js/lib/buyable.js — 12 Dec 2026 v4
+// v4 (ratings trace): no amount a shop can't sell. Tins are tins ("Coconut
+//     milk 75 ml" → 1 tin), dried food is a bag or a cupboard check ("Green
+//     lentils 20 g" → check), frozen is a bag, and big veg sold whole is
+//     counted ("Swede 50 g" → 1 swede).
 // v3 (quick-use trace): amounts read as a person says them: "¼ egg yolk", not 0.2;
 //     "122 g", not 121.7 g.
 // v2: fresh herbs and ginger are bought as a pack or a piece, never a cupboard check.
@@ -34,6 +38,37 @@ const SMALL_STAPLE_SHELVES = new Set(['baking']);
 const SPOON_ML = 45;      // three tablespoons and under is a spoonful
 const PINCH_G = 15;       // a few grams of anything loose is a pinch
 const SMALL_STAPLE_G = 100;
+
+/** Sold in bags or punnets, never loose by the gram. */
+const BAGGED = [
+  [/beansprout|bean sprout/i, 300],
+  [/spinach/i, 200],
+  [/rocket/i, 60],
+  [/salad leaves|mixed leaves|watercress/i, 100],
+  [/mushroom/i, 250],
+  [/cherry tomato/i, 250],
+  [/green beans|fine beans|mangetout|sugar ?snap/i, 200],
+  [/berries|blueberr|raspberr|strawberr/i, 150]
+];
+
+/** Veg sold whole, with a typical weight: 50 g of swede is still one swede. */
+const WHOLE_VEG = [
+  [/\bswede\b/i, 800, 'swede', 'swedes'],
+  [/butternut|\bsquash\b/i, 1000, 'squash', 'squashes'],
+  [/celeriac/i, 700, 'celeriac', 'celeriacs'],
+  [/\bcabbage\b/i, 900, 'cabbage', 'cabbages'],
+  [/cauliflower/i, 700, 'cauliflower', 'cauliflowers'],
+  [/\bbroccoli\b(?!.*tender)/i, 350, 'head of broccoli', 'heads of broccoli'],
+  [/pumpkin/i, 2000, 'pumpkin', 'pumpkins'],
+  [/aubergine/i, 300, 'aubergine', 'aubergines'],
+  [/courgette/i, 250, 'courgette', 'courgettes'],
+  [/cucumber/i, 350, 'cucumber', 'cucumbers'],
+  [/\bleeks?\b/i, 250, 'leek', 'leeks'],
+  [/fennel/i, 250, 'fennel bulb', 'fennel bulbs'],
+  [/lettuce/i, 400, 'lettuce', 'lettuces'],
+  [/pineapple/i, 900, 'pineapple', 'pineapples'],
+  [/\bmelon\b/i, 1000, 'melon', 'melons']
+];
 
 const FRACTIONS = [[0.25, '¼'], [0.5, '½'], [0.75, '¾'], [1 / 3, '⅓'], [2 / 3, '⅔']];
 
@@ -127,6 +162,42 @@ export function buyable(line, shelf = 'other') {
       qty: unit === 'item' ? whole : whole * per,
       unit
     };
+  }
+
+  // ---- Sold in a pack: tins, bags, whole veg (v4) ----
+  if (unit === 'g' || unit === 'ml') {
+    const name = String(food.name || '');
+    const packOf = (size, one, many) => {
+      const packs = Math.max(1, Math.ceil(n / size - 0.05));
+      return {
+        kind: 'buy',
+        text: `${packs} ${packs === 1 ? one : many}`,
+        detail: `Recipes use ${formatQuantity(Math.max(1, Math.round(n)), unit)}`,
+        qty: Math.max(n, packs * size),
+        unit
+      };
+    };
+    if (/pur[ée]e|\bpaste\b/i.test(name) && n <= 150) return packOf(150, 'tube or jar', 'tubes or jars');
+    if (shelf === 'tinned' || /\btinned\b|\bcanned\b|\btin\b/i.test(name)) return packOf(400, 'tin', 'tins');
+    if (shelf === 'dried') {
+      if (n <= SMALL_STAPLE_G) return check();
+      if (/noodle/i.test(name)) return packOf(300, 'pack', 'packs');
+      return packOf(/\brice\b/i.test(name) ? 1000 : 500, 'bag', 'bags');
+    }
+    if (/\bbutter\b/i.test(name) && !/nut butter|peanut|almond|buttermilk|butter ?beans?/i.test(name)) {
+      return n <= 60 ? check() : packOf(250, 'block', 'blocks');
+    }
+    if (shelf === 'dairy' && /cheese|cheddar|parmesan|mozzarella|feta|halloumi|gruy|paneer/i.test(name) && unit === 'g') {
+      return packOf(/parmesan|gruy/i.test(name) ? 150 : 200, 'pack', 'packs');
+    }
+    const bagged = BAGGED.find(([re]) => re.test(name));
+    if (bagged && unit === 'g') return packOf(bagged[1], 'pack', 'packs');
+    if (shelf === 'frozen') return packOf(/pea|sweetcorn|bean|veg|spinach|berr|fruit/i.test(name) ? 900 : 500, 'bag', 'bags');
+    const whole = WHOLE_VEG.find(([re]) => re.test(name));
+    if (whole && unit === 'g' && ['veg', 'fruit', 'other'].includes(shelf)) {
+      const [, grams, one, many] = whole;
+      return packOf(grams, one, many);
+    }
   }
 
   // ---- Loose, by weight or volume ----
