@@ -3691,23 +3691,35 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 11,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "tongs",
+    "a fish slice"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "cherry-tomato",
      "quantity": 20,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "courgette",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -3727,29 +3739,71 @@
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:cherry-tomato}}, {{ing:courgette}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}} and {{ing:pesto}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:courgette}} into 2 cm chunks. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Roast 20 minutes, until the vegetables start to colour.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Add {{ing:cod-fillet}} to the tin. Roast 12 minutes more, until the fish flakes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables in the tin with {{ing:olive-oil}} and half of {{ing:pesto}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-basil}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry with kitchen paper. Keep them in the fridge until needed. About 1 minute.",
+     "about_min": 1,
+     "how": "Run a finger along each fillet and pull out any small bones you feel. Wash your hands afterwards."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast the vegetables at 200C for 20 minutes, stirring once.",
+     "duration_min": 20,
+     "how": "Stir with the tongs after 10 minutes so the edges colour evenly.",
+     "look_for": "Starting to soften and colour at the edges. Not cooked through yet: they finish with the fish."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Push the vegetables aside. Lay in the cod, skin down. Spread the rest of the pesto over. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the fish slice: the fillets should sit flat on the tin, not on the vegetables. Skinless fillets go smooth side up."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 12 minutes more, until the cod flakes.",
+     "duration_min": 12,
+     "how": "Do not turn the fish. Cod is fragile: lift it with the fish slice right under it.",
+     "look_for": "Bright white all the way through and flaking into large pieces. Still glassy in the middle: 2 minutes more.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter {{ing:fresh-basil}} over. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains milk. Most pesto has hard cheese made with animal rennet, and some has nuts: check the label. Contains fish."
     }
    ],
    "swaps": [
@@ -3770,23 +3824,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "tongs",
+    "a fish slice"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "new-potatoes",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "carrot-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into 2 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -3811,29 +3877,72 @@
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:new-potatoes}}, {{ing:carrot-medium}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:new-potatoes}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Halved, they cook through in the same time as everything else. Cut any very large ones into quarters."
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}}, {{ing:honey}} and {{ing:wholegrain-mustard}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Cut into 2 cm chunks. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Roast 20 minutes, until the vegetables start to colour.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Add {{ing:cod-fillet}} to the tin. Roast 12 minutes more, until the fish flakes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables in the tin with {{ing:olive-oil}}, {{ing:honey}} and {{ing:wholegrain-mustard}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer, potatoes cut side down. A crowded tin steams instead of roasting."
     },
     {
-     "instruction": "Scatter with chopped {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry with kitchen paper. Keep them in the fridge until needed. About 1 minute.",
+     "about_min": 1,
+     "how": "Run a finger along each fillet and pull out any small bones you feel. Wash your hands afterwards."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast the vegetables at 200C for 20 minutes, stirring once.",
+     "duration_min": 20,
+     "how": "Stir with the tongs after 10 minutes so the edges colour evenly. If the glaze starts to blacken, add a splash of water.",
+     "look_for": "Starting to soften and colour at the edges. Not cooked through yet: they finish with the fish."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Push the vegetables aside. Lay in the cod, skin side down. Spoon the tin juices over. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the fish slice: the fillets should sit flat on the tin, not on the vegetables. Skinless fillets go smooth side up."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 12 minutes more, until the cod flakes.",
+     "duration_min": 12,
+     "how": "Do not turn the fish. Cod is fragile: lift it with the fish slice right under it.",
+     "look_for": "Bright white all the way through and flaking into large pieces. Still glassy in the middle: 2 minutes more.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Chop {{ing:fresh-parsley}}. Scatter over. About 2 minutes.",
+     "about_min": 2,
+     "note": "Contains mustard. Honey is not for babies under 1. Contains fish."
     }
    ]
   },
@@ -3848,23 +3957,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "tongs",
+    "a fish slice"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "potato-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed and cut into 2 cm chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into 3 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -3879,7 +4000,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "lightly crushed, skins on"
     },
     {
      "ref": "cod-fillet",
@@ -3889,34 +4011,86 @@
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:potato-medium}}, {{ing:pepper-bell}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:potato-medium}}. Cut into 2 cm chunks, skin on. About 5 minutes.",
+     "about_min": 5,
+     "how": "Keep them all about 2 cm across so they cook through in the time. Bigger pieces stay hard in the middle."
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}}, {{ing:smoked-paprika}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut round the stalk, pull out the core and shake out the seeds. Trim away the pale ribs inside."
     },
     {
-     "instruction": "Roast 20 minutes, until the vegetables start to colour.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Add {{ing:cod-fillet}} to the tin. Roast 12 minutes more, until the fish flakes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Crush each of {{ing:garlic-clove}} lightly with the flat of a knife, skins on. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down with the heel of your hand until the clove splits. The skin stops it burning in the hot oven."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}. Scatter with {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables and garlic in the tin with {{ing:olive-oil}} and {{ing:smoked-paprika}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry with kitchen paper. Keep them in the fridge until needed. About 1 minute.",
+     "about_min": 1,
+     "how": "Run a finger along each fillet and pull out any small bones you feel. Wash your hands afterwards."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast the vegetables at 200C for 20 minutes, stirring once.",
+     "duration_min": 20,
+     "how": "Stir with the tongs after 10 minutes so the edges colour evenly.",
+     "look_for": "Starting to soften and colour at the edges. Not cooked through yet: they finish with the fish."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Push the vegetables aside. Lay in the cod, skin side down. Spoon the tin juices over. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the fish slice: the fillets should sit flat on the tin, not on the vegetables. Skinless fillets go smooth side up."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 12 minutes more, until the cod flakes.",
+     "duration_min": 12,
+     "how": "Do not turn the fish. Cod is fragile: lift it with the fish slice right under it.",
+     "look_for": "Bright white all the way through and flaking into large pieces. Still glassy in the middle: 2 minutes more.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze {{ing:lemon}} over. Chop {{ing:fresh-parsley}} and scatter over. About 3 minutes.",
+     "about_min": 3,
+     "how": "Squeeze the soft garlic out of its skins and stir it through the vegetables, or leave the cloves for people to squeeze themselves.",
+     "note": "Contains fish."
     }
    ]
   },
@@ -3931,23 +4105,36 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "a bowl",
+    "tongs",
+    "a fish slice"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "sweet-potato",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed and cut into 2 cm chunks"
     },
     {
      "ref": "broccoli-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets, stalk sliced"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -3967,34 +4154,80 @@
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:sweet-potato}}, {{ing:broccoli-head}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:sweet-potato}}. Cut into 2 cm chunks, skin on. About 4 minutes.",
+     "about_min": 4,
+     "how": "No need to peel: the skin crisps up in the oven. Keep the chunks the same size so they are ready together."
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}} and {{ing:thai-red-curry-paste}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into small florets. Slice the stalk. Keep them in a bowl. About 3 minutes.",
+     "about_min": 3,
+     "how": "Florets about the size of a walnut. Peel the tough outside of the stalk and slice it into thin coins.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Roast 20 minutes, until the vegetables start to colour.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Add {{ing:cod-fillet}} to the tin. Roast 12 minutes more, until the fish flakes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Toss the sweet potato and onion in the tin with {{ing:olive-oil}} and {{ing:thai-red-curry-paste}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry with kitchen paper. Keep them in the fridge until needed. About 1 minute.",
+     "about_min": 1,
+     "how": "Run a finger along each fillet and pull out any small bones you feel. Wash your hands afterwards."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast the vegetables at 200C for 20 minutes, stirring once.",
+     "duration_min": 20,
+     "how": "Stir with the tongs after 10 minutes. The broccoli waits in its bowl.",
+     "look_for": "Starting to soften and colour at the edges. Not cooked through yet: they finish with the fish."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Lay in the cod, skin side down. Add the broccoli. Spoon the tin juices over. About 1 minute.",
+     "about_min": 1,
+     "how": "Toss the broccoli in the tin juices round the fish so it gets a coating. Use the fish slice: the fillets should sit flat on the tin, not on the vegetables. Skinless fillets go smooth side up."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 12 minutes more, until the cod flakes.",
+     "duration_min": 12,
+     "how": "Do not turn the fish. Cod is fragile: lift it with the fish slice right under it.",
+     "look_for": "Bright white all the way through and flaking into large pieces. Broccoli tender with dark tips. Still glassy in the middle: 2 minutes more.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze {{ing:lime}} over. Chop {{ing:fresh-coriander}} and scatter over. About 3 minutes.",
+     "about_min": 3,
+     "note": "Many Thai curry pastes contain fish sauce or shrimp: check the label. Contains fish."
     }
    ]
   },
@@ -4009,23 +4242,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "tongs",
+    "a fish slice"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "potato-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed and cut into 2 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -4040,7 +4285,8 @@
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "lightly crushed, skins on"
     },
     {
      "ref": "cod-fillet",
@@ -4050,29 +4296,84 @@
     {
      "ref": "olives-pitted",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:potato-medium}}, {{ing:red-onion}} and {{ing:lemon}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:potato-medium}}. Cut into 2 cm chunks, skin on. About 5 minutes.",
+     "about_min": 5,
+     "how": "Keep them all about 2 cm across so they cook through in the time. Bigger pieces stay hard in the middle."
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}}, {{ing:dried-oregano}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Roast 20 minutes, until the vegetables start to colour.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into 8 wedges. Pick out any pips. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:cod-fillet}} to the tin. Roast 12 minutes more, until the fish flakes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "Crush each of {{ing:garlic-clove}} lightly with the flat of a knife, skins on. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down with the heel of your hand until the clove splits. The skin stops it burning in the hot oven."
     },
     {
-     "instruction": "Scatter over {{ing:olives-pitted}}."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:olives-pitted}}. Set aside for the end. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Toss the potatoes, onion, lemon and garlic in the tin with {{ing:olive-oil}} and {{ing:dried-oregano}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry with kitchen paper. Keep them in the fridge until needed. About 1 minute.",
+     "about_min": 1,
+     "how": "Run a finger along each fillet and pull out any small bones you feel. Wash your hands afterwards."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast the vegetables at 200C for 20 minutes, stirring once.",
+     "duration_min": 20,
+     "how": "Stir with the tongs after 10 minutes so the edges colour evenly.",
+     "look_for": "Starting to soften and colour at the edges. Not cooked through yet: they finish with the fish."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Push the vegetables aside. Lay in the cod, skin side down. Spoon the tin juices over. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the fish slice: the fillets should sit flat on the tin, not on the vegetables. Skinless fillets go smooth side up."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 12 minutes more, until the cod flakes.",
+     "duration_min": 12,
+     "how": "Do not turn the fish. Cod is fragile: lift it with the fish slice right under it.",
+     "look_for": "Bright white all the way through and flaking into large pieces. Still glassy in the middle: 2 minutes more.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the olives over. Squeeze the roasted lemon wedges over everything. About 2 minutes.",
+     "about_min": 2,
+     "how": "Press the lemon wedges with the back of a spoon; they are soft and juicy after roasting. Squeeze the garlic out of its skins too.",
+     "note": "Contains fish."
     }
    ]
   },
@@ -4086,23 +4387,36 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "a bowl",
+    "tongs",
+    "a fish slice"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "aubergine",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm chunks"
     },
     {
      "ref": "broccoli-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets, stalk sliced"
     },
     {
      "ref": "spring-onion",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 3 cm lengths"
     },
     {
      "ref": "olive-oil",
@@ -4132,24 +4446,72 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:aubergine}}, {{ing:broccoli-head}} and {{ing:spring-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:aubergine}} into 3 cm chunks. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}}, {{ing:miso-paste}} and {{ing:maple-syrup}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into small florets. Slice the stalk. Keep them in a bowl. About 3 minutes.",
+     "about_min": 3,
+     "how": "Florets about the size of a walnut. Peel the tough outside of the stalk and slice it into thin coins.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Roast 20 minutes, until the vegetables start to colour.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Trim {{ing:spring-onion}}. Cut into 3 cm lengths. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:cod-fillet}} to the tin. Roast 12 minutes more, until the fish flakes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "In the tin, stir {{ing:miso-paste}}, {{ing:maple-syrup}} and {{ing:olive-oil}} into a smooth paste. About 2 minutes.",
+     "about_min": 2,
+     "how": "Work the miso into the oil with the back of a spoon until there are no lumps."
     },
     {
-     "instruction": "Scatter with {{ing:sesame-seeds}}."
+     "step_group": "Get ready",
+     "instruction": "Toss the aubergine and spring onion in the miso mix. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry with kitchen paper. Keep them in the fridge until needed. About 1 minute.",
+     "about_min": 1,
+     "how": "Run a finger along each fillet and pull out any small bones you feel. Wash your hands afterwards."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast the vegetables at 200C for 20 minutes, stirring once.",
+     "duration_min": 20,
+     "how": "Stir with the tongs after 10 minutes. The broccoli waits in its bowl. If the glaze starts to blacken, add a splash of water.",
+     "look_for": "Starting to soften and colour at the edges. Not cooked through yet: they finish with the fish."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Lay in the cod, skin side down. Add the broccoli. Spoon the tin juices over. About 1 minute.",
+     "about_min": 1,
+     "how": "Toss the broccoli in the tin juices round the fish so it gets a coating. Use the fish slice: the fillets should sit flat on the tin, not on the vegetables. Skinless fillets go smooth side up."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 12 minutes more, until the cod flakes.",
+     "duration_min": 12,
+     "how": "Do not turn the fish. Cod is fragile: lift it with the fish slice right under it.",
+     "look_for": "Bright white all the way through and flaking into large pieces. Broccoli tender with dark tips. Still glassy in the middle: 2 minutes more.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter {{ing:sesame-seeds}} over. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains soya and sesame. Some miso contains barley: check the label if you avoid gluten. Contains fish."
     }
    ]
   },
@@ -4163,23 +4525,35 @@
    "dietary_tags": [
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 35,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "tongs",
+    "a fish slice"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "cauliflower-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets"
     },
     {
      "ref": "red-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -4209,34 +4583,84 @@
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:cauliflower-head}}, {{ing:red-onion}} and {{ing:cherry-tomato}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cauliflower-head}} into small florets. Slice the stalk. About 4 minutes.",
+     "about_min": 4,
+     "how": "Florets about the size of a walnut, so they char at the edges and cook through. Thin slices of stalk roast well too.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}}, {{ing:garam-masala}}, {{ing:natural-yoghurt}} and {{ing:chilli-powder}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Roast 20 minutes, until the vegetables start to colour.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:cod-fillet}} to the tin. Roast 12 minutes more, until the fish flakes.",
-     "duration_min": 12
+     "step_group": "Get ready",
+     "instruction": "In the tin, stir {{ing:natural-yoghurt}}, {{ing:olive-oil}}, {{ing:garam-masala}} and {{ing:chilli-powder}} together. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables in the spiced yoghurt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Pat {{ing:cod-fillet}} dry with kitchen paper. Keep them in the fridge until needed. About 1 minute.",
+     "about_min": 1,
+     "how": "Run a finger along each fillet and pull out any small bones you feel. Wash your hands afterwards."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast the vegetables at 200C for 20 minutes, stirring once.",
+     "duration_min": 20,
+     "how": "Stir with the tongs after 10 minutes so the edges colour evenly.",
+     "look_for": "Starting to soften and colour at the edges. Not cooked through yet: they finish with the fish."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Push the vegetables aside. Lay in the cod, skin side down. Spoon the tin juices over. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the fish slice: the fillets should sit flat on the tin, not on the vegetables. Skinless fillets go smooth side up."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 12 minutes more, until the cod flakes.",
+     "duration_min": 12,
+     "how": "Do not turn the fish. Cod is fragile: lift it with the fish slice right under it.",
+     "look_for": "Bright white all the way through and flaking into large pieces. Still glassy in the middle: 2 minutes more.",
+     "technique": "check-fish"
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze {{ing:lime}} over. Chop {{ing:fresh-coriander}} and scatter over. About 3 minutes.",
+     "about_min": 3,
+     "note": "Contains milk (yoghurt). Contains fish."
     }
    ]
   },
@@ -4251,23 +4675,35 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 38,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "tongs",
+    "a fish slice or spatula"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into 3 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -4282,42 +4718,84 @@
     {
      "ref": "halloumi",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 1 cm slices"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:pepper-bell}}, {{ing:red-onion}} and {{ing:cherry-tomato}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut round the stalk, pull out the core and shake out the seeds. Trim away the pale ribs inside."
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}} and {{ing:harissa-paste}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Slice {{ing:halloumi}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Roast 20 minutes, until the vegetables start to colour.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables in the tin with {{ing:olive-oil}} and {{ing:harissa-paste}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
     },
     {
-     "instruction": "Add {{ing:halloumi}} to the tin. Roast 15 minutes more, until the halloumi is golden.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Cut each block of {{ing:halloumi}} into 8 slices, about 1 cm thick. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pat the slices dry with kitchen paper and keep them on a plate. Dry slices brown; wet ones steam and stay pale.",
+     "look_for": "Even slices about as thick as your little finger, so they all colour in the same time."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}. Scatter with torn {{ing:fresh-mint}}."
+     "step_group": "Roast",
+     "instruction": "Roast the vegetables at 200C for 20 minutes, stirring once.",
+     "duration_min": 20,
+     "how": "Stir with the tongs after 10 minutes so the edges colour evenly.",
+     "look_for": "Starting to soften and colour at the edges. Not cooked through yet: they finish with the halloumi."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Push the vegetables aside. Lay the halloumi flat on the tin in one layer. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the slices straight on the metal, not on the vegetables: that is where they brown. Spoon a little of the tin juices over."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes more, turning the halloumi once, until golden.",
+     "duration_min": 15,
+     "how": "Turn the slices with the fish slice after 8 minutes. Serve straight away: halloumi turns rubbery as it cools.",
+     "look_for": "Golden brown on both sides and soft when pressed. Dark brown and hard at the edges means it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze {{ing:lemon}} over. Tear {{ing:fresh-mint}} over the top. About 2 minutes.",
+     "about_min": 2,
+     "note": "Harissa varies in heat and ingredients: check the label. Contains milk (halloumi). Some halloumi is made with animal rennet: check the label if you are vegetarian."
     }
    ]
   },
@@ -4332,23 +4810,35 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 12,
+   "cook_minutes": 38,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "tongs",
+    "a fish slice or spatula"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "cherry-tomato",
      "quantity": 20,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "courgette",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -4363,37 +4853,77 @@
     {
      "ref": "halloumi",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 1 cm slices"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:cherry-tomato}}, {{ing:courgette}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}} and {{ing:pesto}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:courgette}} into 2 cm chunks. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Slice {{ing:halloumi}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Roast 20 minutes, until the vegetables start to colour.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables in the tin with {{ing:olive-oil}} and half of {{ing:pesto}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
     },
     {
-     "instruction": "Add {{ing:halloumi}} to the tin. Roast 15 minutes more, until the halloumi is golden.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Cut each block of {{ing:halloumi}} into 8 slices, about 1 cm thick. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pat the slices dry with kitchen paper and keep them on a plate. Dry slices brown; wet ones steam and stay pale.",
+     "look_for": "Even slices about as thick as your little finger, so they all colour in the same time."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-basil}}."
+     "step_group": "Roast",
+     "instruction": "Roast the vegetables at 200C for 20 minutes, stirring once.",
+     "duration_min": 20,
+     "how": "Stir with the tongs after 10 minutes so the edges colour evenly.",
+     "look_for": "Starting to soften and colour at the edges. Not cooked through yet: they finish with the halloumi."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Push the vegetables aside. Lay in the halloumi. Spread the rest of the pesto over. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the slices straight on the metal, not on the vegetables: that is where they brown. Spoon a little of the tin juices over."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes more, turning the halloumi once, until golden.",
+     "duration_min": 15,
+     "how": "Turn the slices with the fish slice after 8 minutes. Serve straight away: halloumi turns rubbery as it cools.",
+     "look_for": "Golden brown on both sides and soft when pressed. Dark brown and hard at the edges means it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter {{ing:fresh-basil}} over. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains milk. Most pesto has hard cheese made with animal rennet, and some has nuts: check the label. Some halloumi is made with animal rennet: check the label if you are vegetarian."
     }
    ],
    "swaps": [
@@ -4414,23 +4944,35 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 38,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "tongs",
+    "a fish slice or spatula"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "new-potatoes",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "carrot-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into 2 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -4450,37 +4992,78 @@
     {
      "ref": "halloumi",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 1 cm slices"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:new-potatoes}}, {{ing:carrot-medium}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:new-potatoes}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Halved, they cook through in the same time as everything else. Cut any very large ones into quarters."
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}}, {{ing:honey}} and {{ing:wholegrain-mustard}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Cut into 2 cm chunks. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Slice {{ing:halloumi}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Roast 20 minutes, until the vegetables start to colour.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables in the tin with {{ing:olive-oil}}, {{ing:honey}} and {{ing:wholegrain-mustard}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer, potatoes cut side down. A crowded tin steams instead of roasting."
     },
     {
-     "instruction": "Add {{ing:halloumi}} to the tin. Roast 15 minutes more, until the halloumi is golden.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Cut each block of {{ing:halloumi}} into 8 slices, about 1 cm thick. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pat the slices dry with kitchen paper and keep them on a plate. Dry slices brown; wet ones steam and stay pale.",
+     "look_for": "Even slices about as thick as your little finger, so they all colour in the same time."
     },
     {
-     "instruction": "Scatter with chopped {{ing:fresh-parsley}}."
+     "step_group": "Roast",
+     "instruction": "Roast the vegetables at 200C for 20 minutes, stirring once.",
+     "duration_min": 20,
+     "how": "Stir with the tongs after 10 minutes so the edges colour evenly. If the glaze starts to blacken, add a splash of water.",
+     "look_for": "Starting to soften and colour at the edges. Not cooked through yet: they finish with the halloumi."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Push the vegetables aside. Lay the halloumi flat on the tin in one layer. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the slices straight on the metal, not on the vegetables: that is where they brown. Spoon a little of the tin juices over."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes more, turning the halloumi once, until golden.",
+     "duration_min": 15,
+     "how": "Turn the slices with the fish slice after 8 minutes. Serve straight away: halloumi turns rubbery as it cools.",
+     "look_for": "Golden brown on both sides and soft when pressed. Dark brown and hard at the edges means it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Chop {{ing:fresh-parsley}}. Scatter over. About 2 minutes.",
+     "about_min": 2,
+     "note": "Contains mustard. Honey is not for babies under 1. Contains milk (halloumi). Some halloumi is made with animal rennet: check the label if you are vegetarian."
     }
    ]
   },
@@ -4495,23 +5078,35 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 16,
+   "cook_minutes": 38,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "tongs",
+    "a fish slice or spatula"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "potato-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed and cut into 2 cm chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into 3 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -4526,47 +5121,98 @@
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "lightly crushed, skins on"
     },
     {
      "ref": "halloumi",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 1 cm slices"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:potato-medium}}, {{ing:pepper-bell}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:potato-medium}}. Cut into 2 cm chunks, skin on. About 5 minutes.",
+     "about_min": 5,
+     "how": "Keep them all about 2 cm across so they cook through in the time. Bigger pieces stay hard in the middle."
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}}, {{ing:smoked-paprika}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut round the stalk, pull out the core and shake out the seeds. Trim away the pale ribs inside."
     },
     {
-     "instruction": "Slice {{ing:halloumi}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Roast 20 minutes, until the vegetables start to colour.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Crush each of {{ing:garlic-clove}} lightly with the flat of a knife, skins on. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down with the heel of your hand until the clove splits. The skin stops it burning in the hot oven."
     },
     {
-     "instruction": "Add {{ing:halloumi}} to the tin. Roast 15 minutes more, until the halloumi is golden.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables and garlic in the tin with {{ing:olive-oil}} and {{ing:smoked-paprika}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}. Scatter with {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Cut each block of {{ing:halloumi}} into 8 slices, about 1 cm thick. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pat the slices dry with kitchen paper and keep them on a plate. Dry slices brown; wet ones steam and stay pale.",
+     "look_for": "Even slices about as thick as your little finger, so they all colour in the same time."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast the vegetables at 200C for 20 minutes, stirring once.",
+     "duration_min": 20,
+     "how": "Stir with the tongs after 10 minutes so the edges colour evenly.",
+     "look_for": "Starting to soften and colour at the edges. Not cooked through yet: they finish with the halloumi."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Push the vegetables aside. Lay the halloumi flat on the tin in one layer. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the slices straight on the metal, not on the vegetables: that is where they brown. Spoon a little of the tin juices over."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes more, turning the halloumi once, until golden.",
+     "duration_min": 15,
+     "how": "Turn the slices with the fish slice after 8 minutes. Serve straight away: halloumi turns rubbery as it cools.",
+     "look_for": "Golden brown on both sides and soft when pressed. Dark brown and hard at the edges means it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze {{ing:lemon}} over. Chop {{ing:fresh-parsley}} and scatter over. About 3 minutes.",
+     "about_min": 3,
+     "how": "Squeeze the soft garlic out of its skins and stir it through the vegetables, or leave the cloves for people to squeeze themselves.",
+     "note": "Contains milk (halloumi). Some halloumi is made with animal rennet: check the label if you are vegetarian."
     }
    ]
   },
@@ -4581,23 +5227,35 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 38,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "tongs",
+    "a fish slice or spatula"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "potato-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed and cut into 2 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -4612,42 +5270,96 @@
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "lightly crushed, skins on"
     },
     {
      "ref": "halloumi",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 1 cm slices"
     },
     {
      "ref": "olives-pitted",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:potato-medium}}, {{ing:red-onion}} and {{ing:lemon}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:potato-medium}}. Cut into 2 cm chunks, skin on. About 5 minutes.",
+     "about_min": 5,
+     "how": "Keep them all about 2 cm across so they cook through in the time. Bigger pieces stay hard in the middle."
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}}, {{ing:dried-oregano}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Slice {{ing:halloumi}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into 8 wedges. Pick out any pips. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 20 minutes, until the vegetables start to colour.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Crush each of {{ing:garlic-clove}} lightly with the flat of a knife, skins on. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down with the heel of your hand until the clove splits. The skin stops it burning in the hot oven."
     },
     {
-     "instruction": "Add {{ing:halloumi}} to the tin. Roast 15 minutes more, until the halloumi is golden.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:olives-pitted}}. Set aside for the end. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Scatter over {{ing:olives-pitted}}."
+     "step_group": "Get ready",
+     "instruction": "Toss the potatoes, onion, lemon and garlic in the tin with {{ing:olive-oil}} and {{ing:dried-oregano}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Cut each block of {{ing:halloumi}} into 8 slices, about 1 cm thick. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pat the slices dry with kitchen paper and keep them on a plate. Dry slices brown; wet ones steam and stay pale.",
+     "look_for": "Even slices about as thick as your little finger, so they all colour in the same time."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast the vegetables at 200C for 20 minutes, stirring once.",
+     "duration_min": 20,
+     "how": "Stir with the tongs after 10 minutes so the edges colour evenly.",
+     "look_for": "Starting to soften and colour at the edges. Not cooked through yet: they finish with the halloumi."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Push the vegetables aside. Lay the halloumi flat on the tin in one layer. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the slices straight on the metal, not on the vegetables: that is where they brown. Spoon a little of the tin juices over."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes more, turning the halloumi once, until golden.",
+     "duration_min": 15,
+     "how": "Turn the slices with the fish slice after 8 minutes. Serve straight away: halloumi turns rubbery as it cools.",
+     "look_for": "Golden brown on both sides and soft when pressed. Dark brown and hard at the edges means it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the olives over. Squeeze the roasted lemon wedges over everything. About 2 minutes.",
+     "about_min": 2,
+     "how": "Press the lemon wedges with the back of a spoon; they are soft and juicy after roasting. Squeeze the garlic out of its skins too.",
+     "note": "Contains milk (halloumi). Some halloumi is made with animal rennet: check the label if you are vegetarian."
     }
    ]
   },
@@ -4662,23 +5374,35 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 38,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "tongs",
+    "a fish slice or spatula"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "cauliflower-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets"
     },
     {
      "ref": "red-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -4703,42 +5427,90 @@
     {
      "ref": "halloumi",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 1 cm slices"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:cauliflower-head}}, {{ing:red-onion}} and {{ing:cherry-tomato}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cauliflower-head}} into small florets. Slice the stalk. About 4 minutes.",
+     "about_min": 4,
+     "how": "Florets about the size of a walnut, so they char at the edges and cook through. Thin slices of stalk roast well too.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}}, {{ing:garam-masala}}, {{ing:natural-yoghurt}} and {{ing:chilli-powder}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Slice {{ing:halloumi}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Roast 20 minutes, until the vegetables start to colour.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "In the tin, stir {{ing:natural-yoghurt}}, {{ing:olive-oil}}, {{ing:garam-masala}} and {{ing:chilli-powder}} together. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:halloumi}} to the tin. Roast 15 minutes more, until the halloumi is golden.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables in the spiced yoghurt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Cut each block of {{ing:halloumi}} into 8 slices, about 1 cm thick. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pat the slices dry with kitchen paper and keep them on a plate. Dry slices brown; wet ones steam and stay pale.",
+     "look_for": "Even slices about as thick as your little finger, so they all colour in the same time."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast the vegetables at 200C for 20 minutes, stirring once.",
+     "duration_min": 20,
+     "how": "Stir with the tongs after 10 minutes so the edges colour evenly.",
+     "look_for": "Starting to soften and colour at the edges. Not cooked through yet: they finish with the halloumi."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Push the vegetables aside. Lay the halloumi flat on the tin in one layer. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the slices straight on the metal, not on the vegetables: that is where they brown. Spoon a little of the tin juices over."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes more, turning the halloumi once, until golden.",
+     "duration_min": 15,
+     "how": "Turn the slices with the fish slice after 8 minutes. Serve straight away: halloumi turns rubbery as it cools.",
+     "look_for": "Golden brown on both sides and soft when pressed. Dark brown and hard at the edges means it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze {{ing:lime}} over. Chop {{ing:fresh-coriander}} and scatter over. About 3 minutes.",
+     "about_min": 3,
+     "note": "Contains milk (yoghurt and halloumi). Some halloumi is made with animal rennet: check the label if you are vegetarian."
     }
    ]
   },
@@ -4753,23 +5525,35 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 18,
+   "cook_minutes": 38,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "tongs",
+    "a fish slice or spatula"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, deseeded and cut into 2 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -4784,12 +5568,14 @@
     {
      "ref": "fresh-rosemary",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves stripped and roughly chopped"
     },
     {
      "ref": "halloumi",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 1 cm slices"
     },
     {
      "ref": "rocket",
@@ -4799,27 +5585,73 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:butternut-squash}}, {{ing:red-onion}} and {{ing:cherry-tomato}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Peel and deseed {{ing:butternut-squash}}. Cut into 2 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Cut off both ends, then cut where the neck meets the round base. Peel with a speed peeler, scoop out the seeds with a spoon.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}}, {{ing:balsamic-vinegar}} and {{ing:fresh-rosemary}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Slice {{ing:halloumi}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Roast 20 minutes, until the vegetables start to colour.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Strip the leaves from {{ing:fresh-rosemary}}. Chop roughly. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:halloumi}} to the tin. Roast 15 minutes more, until the halloumi is golden.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables and rosemary in the tin with {{ing:olive-oil}} and {{ing:balsamic-vinegar}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
     },
     {
-     "instruction": "Scatter with {{ing:rocket}}."
+     "step_group": "Get ready",
+     "instruction": "Cut each block of {{ing:halloumi}} into 8 slices, about 1 cm thick. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pat the slices dry with kitchen paper and keep them on a plate. Dry slices brown; wet ones steam and stay pale.",
+     "look_for": "Even slices about as thick as your little finger, so they all colour in the same time."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast the vegetables at 200C for 20 minutes, stirring once.",
+     "duration_min": 20,
+     "how": "Stir with the tongs after 10 minutes so the edges colour evenly. If the glaze starts to blacken, add a splash of water.",
+     "look_for": "Starting to soften and colour at the edges. Not cooked through yet: they finish with the halloumi."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Push the vegetables aside. Lay the halloumi flat on the tin in one layer. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the slices straight on the metal, not on the vegetables: that is where they brown. Spoon a little of the tin juices over."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes more, turning the halloumi once, until golden.",
+     "duration_min": 15,
+     "how": "Turn the slices with the fish slice after 8 minutes. Serve straight away: halloumi turns rubbery as it cools.",
+     "look_for": "Golden brown on both sides and soft when pressed. Dark brown and hard at the edges means it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter {{ing:rocket}} over. About 1 minute.",
+     "about_min": 1,
+     "how": "Add it at the table, so the leaves wilt a little on the hot vegetables but stay green.",
+     "note": "Contains milk (halloumi). Some halloumi is made with animal rennet: check the label if you are vegetarian."
     }
    ]
   },
@@ -4834,23 +5666,35 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 38,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "tongs",
+    "a fish slice or spatula"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "sweet-potato",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed and cut into 2 cm chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into 3 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -4865,42 +5709,85 @@
     {
      "ref": "halloumi",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 1 cm slices"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:sweet-potato}}, {{ing:pepper-bell}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:sweet-potato}}. Cut into 2 cm chunks, skin on. About 4 minutes.",
+     "about_min": 4,
+     "how": "No need to peel: the skin crisps up in the oven. Keep the chunks the same size so they are ready together."
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}} and {{ing:jerk-paste}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut round the stalk, pull out the core and shake out the seeds. Trim away the pale ribs inside."
     },
     {
-     "instruction": "Slice {{ing:halloumi}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Roast 20 minutes, until the vegetables start to colour.",
-     "duration_min": 20
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables in the tin with {{ing:olive-oil}} and {{ing:jerk-paste}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
     },
     {
-     "instruction": "Add {{ing:halloumi}} to the tin. Roast 15 minutes more, until the halloumi is golden.",
-     "duration_min": 15
+     "step_group": "Get ready",
+     "instruction": "Cut each block of {{ing:halloumi}} into 8 slices, about 1 cm thick. About 2 minutes.",
+     "about_min": 2,
+     "how": "Pat the slices dry with kitchen paper and keep them on a plate. Dry slices brown; wet ones steam and stay pale.",
+     "look_for": "Even slices about as thick as your little finger, so they all colour in the same time."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Scatter with sliced {{ing:spring-onion}}."
+     "step_group": "Roast",
+     "instruction": "Roast the vegetables at 200C for 20 minutes, stirring once.",
+     "duration_min": 20,
+     "how": "Stir with the tongs after 10 minutes so the edges colour evenly.",
+     "look_for": "Starting to soften and colour at the edges. Not cooked through yet: they finish with the halloumi."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Push the vegetables aside. Lay the halloumi flat on the tin in one layer. About 1 minute.",
+     "about_min": 1,
+     "how": "Put the slices straight on the metal, not on the vegetables: that is where they brown. Spoon a little of the tin juices over."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes more, turning the halloumi once, until golden.",
+     "duration_min": 15,
+     "how": "Turn the slices with the fish slice after 8 minutes. Serve straight away: halloumi turns rubbery as it cools.",
+     "look_for": "Golden brown on both sides and soft when pressed. Dark brown and hard at the edges means it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze {{ing:lime}} over. Thinly slice {{ing:spring-onion}} and scatter over. About 3 minutes.",
+     "about_min": 3,
+     "note": "Jerk paste is often made with Scotch bonnet chillies and varies in heat: check the label. Contains milk (halloumi). Some halloumi is made with animal rennet: check the label if you are vegetarian."
     }
    ]
   },
@@ -4917,23 +5804,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 32,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "tongs"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into 3 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -4948,41 +5847,71 @@
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, rinsed and patted dry"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:pepper-bell}}, {{ing:red-onion}} and {{ing:cherry-tomato}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut round the stalk, pull out the core and shake out the seeds. Trim away the pale ribs inside."
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}} and {{ing:harissa-paste}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}. Turn to coat."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse, drain, then pat dry. About 3 minutes.",
+     "about_min": 3,
+     "how": "Shake the sieve well, then roll the chickpeas in kitchen paper or a clean tea towel. Throw away any loose skins.",
+     "look_for": "Dry to the touch, not glistening. Dry chickpeas crisp in the oven; wet ones steam and stay soft."
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until the chickpeas are crisp.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables and chickpeas in the tin with {{ing:olive-oil}} and {{ing:harissa-paste}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}. Scatter with torn {{ing:fresh-mint}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 30 minutes, turning once, until the chickpeas are crisp.",
+     "duration_min": 30,
+     "how": "Turn everything with the tongs after 15 minutes so the chickpeas colour on all sides. Spread back into one layer.",
+     "look_for": "Chickpeas golden and crunchy outside. Vegetables soft and charred at the edges. Blackened, hard pieces mean it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze {{ing:lemon}} over. Tear {{ing:fresh-mint}} over the top. About 2 minutes.",
+     "about_min": 2,
+     "note": "Harissa varies in heat and ingredients: check the label."
     }
    ]
   },
@@ -4997,23 +5926,35 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 13,
+   "cook_minutes": 32,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "tongs"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "cherry-tomato",
      "quantity": 20,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "courgette",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 2 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -5028,36 +5969,65 @@
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, rinsed and patted dry"
     },
     {
      "ref": "fresh-basil",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:cherry-tomato}}, {{ing:courgette}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}} and {{ing:pesto}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:courgette}} into 2 cm chunks. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}. Turn to coat."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse, drain, then pat dry. About 3 minutes.",
+     "about_min": 3,
+     "how": "Shake the sieve well, then roll the chickpeas in kitchen paper or a clean tea towel. Throw away any loose skins.",
+     "look_for": "Dry to the touch, not glistening. Dry chickpeas crisp in the oven; wet ones steam and stay soft."
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until the chickpeas are crisp.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables and chickpeas in the tin with {{ing:olive-oil}} and half of {{ing:pesto}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
     },
     {
-     "instruction": "Scatter with {{ing:fresh-basil}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 30 minutes, turning once, until the chickpeas are crisp.",
+     "duration_min": 30,
+     "how": "Turn everything with the tongs after 15 minutes so the chickpeas colour on all sides. Spread back into one layer.",
+     "look_for": "Chickpeas golden and crunchy outside. Vegetables soft and charred at the edges. Blackened, hard pieces mean it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Stir the rest of the pesto through. Scatter {{ing:fresh-basil}} over. About 2 minutes.",
+     "about_min": 2,
+     "note": "Contains milk. Most pesto has hard cheese made with animal rennet, and some has nuts: check the label.",
+     "how": "Fresh pesto on hot vegetables smells far brighter than pesto that has roasted the whole time."
     }
    ],
    "swaps": [
@@ -5079,23 +6049,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 32,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "tongs"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "new-potatoes",
      "quantity": 16,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "carrot-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into 2 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -5115,36 +6097,65 @@
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, rinsed and patted dry"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:new-potatoes}}, {{ing:carrot-medium}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:new-potatoes}}. About 4 minutes.",
+     "about_min": 4,
+     "how": "Halved, they cook through in the same time as everything else. Cut any very large ones into quarters."
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}}, {{ing:honey}} and {{ing:wholegrain-mustard}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-medium}}. Cut into 2 cm chunks. About 4 minutes.",
+     "about_min": 4
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}. Turn to coat."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse, drain, then pat dry. About 3 minutes.",
+     "about_min": 3,
+     "how": "Shake the sieve well, then roll the chickpeas in kitchen paper or a clean tea towel. Throw away any loose skins.",
+     "look_for": "Dry to the touch, not glistening. Dry chickpeas crisp in the oven; wet ones steam and stay soft."
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until the chickpeas are crisp.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables and chickpeas in the tin with {{ing:olive-oil}}, {{ing:honey}} and {{ing:wholegrain-mustard}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer, potatoes cut side down. A crowded tin steams instead of roasting."
     },
     {
-     "instruction": "Scatter with chopped {{ing:fresh-parsley}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 30 minutes, turning once, until the chickpeas are crisp.",
+     "duration_min": 30,
+     "how": "Turn everything with the tongs after 15 minutes so the chickpeas colour on all sides. If the glaze blackens, add a splash of water.",
+     "look_for": "Chickpeas golden and crunchy outside. Potatoes tender to a knife; if not, 5 minutes more. Blackened, hard pieces mean it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Chop {{ing:fresh-parsley}}. Scatter over. About 2 minutes.",
+     "about_min": 2,
+     "note": "Contains mustard. Honey is not for babies under 1."
     }
    ]
   },
@@ -5161,23 +6172,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 17,
+   "cook_minutes": 32,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "tongs"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "potato-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed and cut into 2 cm chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into 3 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -5192,46 +6215,84 @@
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "lightly crushed, skins on"
     },
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, rinsed and patted dry"
     },
     {
      "ref": "fresh-parsley",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "chopped"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:potato-medium}}, {{ing:pepper-bell}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:potato-medium}}. Cut into 2 cm chunks, skin on. About 5 minutes.",
+     "about_min": 5,
+     "how": "Keep them all about 2 cm across so they cook through in the time. Bigger pieces stay hard in the middle."
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}}, {{ing:smoked-paprika}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut round the stalk, pull out the core and shake out the seeds. Trim away the pale ribs inside."
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}. Turn to coat."
+     "step_group": "Get ready",
+     "instruction": "Crush each of {{ing:garlic-clove}} lightly with the flat of a knife, skins on. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down with the heel of your hand until the clove splits. The skin stops it burning in the hot oven."
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until the chickpeas are crisp.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse, drain, then pat dry. About 3 minutes.",
+     "about_min": 3,
+     "how": "Shake the sieve well, then roll the chickpeas in kitchen paper or a clean tea towel. Throw away any loose skins.",
+     "look_for": "Dry to the touch, not glistening. Dry chickpeas crisp in the oven; wet ones steam and stay soft."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}. Scatter with {{ing:fresh-parsley}}."
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables, garlic and chickpeas in the tin with {{ing:olive-oil}} and {{ing:smoked-paprika}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 30 minutes, turning once, until the chickpeas are crisp.",
+     "duration_min": 30,
+     "how": "Turn everything with the tongs after 15 minutes so the chickpeas colour on all sides. Spread back into one layer.",
+     "look_for": "Chickpeas golden and crunchy outside. Potatoes tender to a knife; if not, 5 minutes more. Blackened, hard pieces mean it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze {{ing:lemon}} over. Chop {{ing:fresh-parsley}} and scatter over. About 3 minutes.",
+     "about_min": 3,
+     "how": "Squeeze the soft garlic out of its skins and stir it through the vegetables, or leave the cloves for people to squeeze themselves."
     }
    ]
   },
@@ -5248,23 +6309,36 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 14,
+   "cook_minutes": 33,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a bowl",
+    "tongs"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "sweet-potato",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed and cut into 2 cm chunks"
     },
     {
      "ref": "broccoli-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets, stalk sliced"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -5279,41 +6353,86 @@
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, rinsed and patted dry"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:sweet-potato}}, {{ing:broccoli-head}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:sweet-potato}}. Cut into 2 cm chunks, skin on. About 4 minutes.",
+     "about_min": 4,
+     "how": "No need to peel: the skin crisps up in the oven. Keep the chunks the same size so they are ready together."
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}} and {{ing:thai-red-curry-paste}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:broccoli-head}} into small florets. Slice the stalk. Keep them in a bowl. About 3 minutes.",
+     "about_min": 3,
+     "how": "Florets about the size of a walnut. Peel the tough outside of the stalk and slice it into thin coins.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}. Turn to coat."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse, drain, then pat dry. About 3 minutes.",
+     "about_min": 3,
+     "how": "Shake the sieve well, then roll the chickpeas in kitchen paper or a clean tea towel. Throw away any loose skins.",
+     "look_for": "Dry to the touch, not glistening. Dry chickpeas crisp in the oven; wet ones steam and stay soft."
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until the chickpeas are crisp.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Toss the sweet potato, onion and chickpeas in the tin with {{ing:olive-oil}} and {{ing:thai-red-curry-paste}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes.",
+     "duration_min": 15,
+     "how": "The broccoli waits in its bowl: it goes in halfway so it chars rather than burns.",
+     "look_for": "Starting to colour at the edges and sizzling. Not cooked through yet."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Add the broccoli. Turn everything in the tin juices. About 1 minute.",
+     "about_min": 1,
+     "how": "Use the tongs, and turn gently."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 15 minutes more, until the chickpeas are crisp.",
+     "duration_min": 15,
+     "how": "Spread everything back out into one layer before it goes in.",
+     "look_for": "Chickpeas golden and crunchy outside. Sweet potato tender to a knife. Broccoli tender with dark tips. Black, bitter florets mean it went in too early."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze {{ing:lime}} over. Chop {{ing:fresh-coriander}} and scatter over. About 3 minutes.",
+     "about_min": 3,
+     "note": "Many Thai curry pastes contain fish sauce or shrimp: check the label."
     }
    ]
   },
@@ -5330,23 +6449,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 32,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "tongs"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "potato-medium",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed and cut into 2 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -5361,41 +6492,82 @@
     {
      "ref": "garlic-clove",
      "quantity": 4,
-     "unit": "item"
+     "unit": "item",
+     "prep": "lightly crushed, skins on"
     },
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, rinsed and patted dry"
     },
     {
      "ref": "olives-pitted",
      "quantity": 60,
-     "unit": "g"
+     "unit": "g",
+     "prep": "drained"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:potato-medium}}, {{ing:red-onion}} and {{ing:lemon}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:potato-medium}}. Cut into 2 cm chunks, skin on. About 5 minutes.",
+     "about_min": 5,
+     "how": "Keep them all about 2 cm across so they cook through in the time. Bigger pieces stay hard in the middle."
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}}, {{ing:dried-oregano}} and {{ing:garlic-clove}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:lemon}} into 8 wedges. Pick out any pips. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}. Turn to coat."
+     "step_group": "Get ready",
+     "instruction": "Crush each of {{ing:garlic-clove}} lightly with the flat of a knife, skins on. About 1 minute.",
+     "about_min": 1,
+     "how": "Press down with the heel of your hand until the clove splits. The skin stops it burning in the hot oven."
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until the chickpeas are crisp.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:olives-pitted}}. Set aside for the end. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Scatter over {{ing:olives-pitted}}."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse, drain, then pat dry. About 3 minutes.",
+     "about_min": 3,
+     "how": "Shake the sieve well, then roll the chickpeas in kitchen paper or a clean tea towel. Throw away any loose skins.",
+     "look_for": "Dry to the touch, not glistening. Dry chickpeas crisp in the oven; wet ones steam and stay soft."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Toss the potatoes, onion, lemon, garlic and chickpeas in the tin with {{ing:olive-oil}} and {{ing:dried-oregano}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 30 minutes, turning once, until the chickpeas are crisp.",
+     "duration_min": 30,
+     "how": "Turn everything with the tongs after 15 minutes so the chickpeas colour on all sides. Spread back into one layer.",
+     "look_for": "Chickpeas golden and crunchy outside. Potatoes tender to a knife; if not, 5 minutes more. Blackened, hard pieces mean it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter the olives over. Squeeze the roasted lemon wedges over everything. About 2 minutes.",
+     "about_min": 2,
+     "how": "Press the lemon wedges with the back of a spoon; they are soft and juicy after roasting. Squeeze the garlic out of its skins too."
     }
    ]
   },
@@ -5410,23 +6582,35 @@
     "vegetarian",
     "gluten_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 32,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "tongs"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "cauliflower-head",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into small florets"
     },
     {
      "ref": "red-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -5451,41 +6635,77 @@
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, rinsed and patted dry"
     },
     {
      "ref": "fresh-coriander",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "roughly chopped"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:cauliflower-head}}, {{ing:red-onion}} and {{ing:cherry-tomato}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Cut {{ing:cauliflower-head}} into small florets. Slice the stalk. About 4 minutes.",
+     "about_min": 4,
+     "how": "Florets about the size of a walnut, so they char at the edges and cook through. Thin slices of stalk roast well too.",
+     "technique": "cut-florets"
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}}, {{ing:garam-masala}}, {{ing:natural-yoghurt}} and {{ing:chilli-powder}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}. Turn to coat."
+     "step_group": "Get ready",
+     "instruction": "In the tin, stir {{ing:natural-yoghurt}}, {{ing:olive-oil}}, {{ing:garam-masala}} and {{ing:chilli-powder}} together. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until the chickpeas are crisp.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse, drain, then pat dry. About 3 minutes.",
+     "about_min": 3,
+     "how": "Shake the sieve well, then roll the chickpeas in kitchen paper or a clean tea towel. Throw away any loose skins.",
+     "look_for": "Dry to the touch, not glistening. Dry chickpeas crisp in the oven; wet ones steam and stay soft."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Scatter with {{ing:fresh-coriander}}."
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables and chickpeas in the spiced yoghurt. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 30 minutes, turning once, until the chickpeas are crisp.",
+     "duration_min": 30,
+     "how": "Turn everything with the tongs after 15 minutes so the chickpeas colour on all sides. Spread back into one layer.",
+     "look_for": "Chickpeas golden and crunchy outside. Vegetables soft and charred at the edges. Blackened, hard pieces mean it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze {{ing:lime}} over. Chop {{ing:fresh-coriander}} and scatter over. About 3 minutes.",
+     "about_min": 3,
+     "note": "Contains milk (yoghurt)."
     }
    ]
   },
@@ -5502,23 +6722,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 19,
+   "cook_minutes": 32,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "tongs"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "butternut-squash",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, deseeded and cut into 2 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -5533,12 +6765,14 @@
     {
      "ref": "fresh-rosemary",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "leaves stripped and roughly chopped"
     },
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, rinsed and patted dry"
     },
     {
      "ref": "rocket",
@@ -5548,26 +6782,59 @@
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:butternut-squash}}, {{ing:red-onion}} and {{ing:cherry-tomato}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Peel and deseed {{ing:butternut-squash}}. Cut into 2 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "how": "Cut off both ends, then cut where the neck meets the round base. Peel with a speed peeler, scoop out the seeds with a spoon.",
+     "technique": "prepare-squash"
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}}, {{ing:balsamic-vinegar}} and {{ing:fresh-rosemary}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}. Turn to coat."
+     "step_group": "Get ready",
+     "instruction": "Strip the leaves from {{ing:fresh-rosemary}}. Chop roughly. About 1 minute.",
+     "about_min": 1
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until the chickpeas are crisp.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse, drain, then pat dry. About 3 minutes.",
+     "about_min": 3,
+     "how": "Shake the sieve well, then roll the chickpeas in kitchen paper or a clean tea towel. Throw away any loose skins.",
+     "look_for": "Dry to the touch, not glistening. Dry chickpeas crisp in the oven; wet ones steam and stay soft."
     },
     {
-     "instruction": "Scatter with {{ing:rocket}}."
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables and chickpeas and rosemary in the tin with {{ing:olive-oil}} and {{ing:balsamic-vinegar}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
+    },
+    {
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 30 minutes, turning once, until the chickpeas are crisp.",
+     "duration_min": 30,
+     "how": "Turn everything with the tongs after 15 minutes so the chickpeas colour on all sides. If the glaze blackens, add a splash of water.",
+     "look_for": "Chickpeas golden and crunchy outside. Squash tender to a knife. Blackened, hard pieces mean it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Scatter {{ing:rocket}} over. About 1 minute.",
+     "about_min": 1,
+     "how": "Add it at the table, so the leaves wilt a little on the hot vegetables but stay green."
     }
    ]
   },
@@ -5584,23 +6851,35 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 32,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "tongs"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "sweet-potato",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "scrubbed and cut into 2 cm chunks"
     },
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into 3 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "olive-oil",
@@ -5615,41 +6894,72 @@
     {
      "ref": "chickpeas-tinned",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, rinsed and patted dry"
     },
     {
      "ref": "lime",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "spring-onion",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "thinly sliced"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:sweet-potato}}, {{ing:pepper-bell}} and {{ing:red-onion}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Scrub {{ing:sweet-potato}}. Cut into 2 cm chunks, skin on. About 4 minutes.",
+     "about_min": 4,
+     "how": "No need to peel: the skin crisps up in the oven. Keep the chunks the same size so they are ready together."
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}} and {{ing:jerk-paste}}."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut round the stalk, pull out the core and shake out the seeds. Trim away the pale ribs inside."
     },
     {
-     "instruction": "Drain {{ing:chickpeas-tinned}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 2 minutes.",
+     "about_min": 2,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Add {{ing:chickpeas-tinned}}. Turn to coat."
+     "step_group": "Get ready",
+     "instruction": "Tip {{ing:chickpeas-tinned}} into the sieve. Rinse, drain, then pat dry. About 3 minutes.",
+     "about_min": 3,
+     "how": "Shake the sieve well, then roll the chickpeas in kitchen paper or a clean tea towel. Throw away any loose skins.",
+     "look_for": "Dry to the touch, not glistening. Dry chickpeas crisp in the oven; wet ones steam and stay soft."
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until the chickpeas are crisp.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables and chickpeas in the tin with {{ing:olive-oil}} and {{ing:jerk-paste}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting."
     },
     {
-     "instruction": "Squeeze over {{ing:lime}}. Scatter with sliced {{ing:spring-onion}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 30 minutes, turning once, until the chickpeas are crisp.",
+     "duration_min": 30,
+     "how": "Turn everything with the tongs after 15 minutes so the chickpeas colour on all sides. Spread back into one layer.",
+     "look_for": "Chickpeas golden and crunchy outside. Sweet potato tender to a knife. Blackened, hard pieces mean it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze {{ing:lime}} over. Thinly slice {{ing:spring-onion}} and scatter over. About 3 minutes.",
+     "about_min": 3,
+     "note": "Jerk paste is often made with Scotch bonnet chillies and varies in heat: check the label."
     }
    ]
   },
@@ -5666,23 +6976,34 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 32,
+   "equipment": [
+    "a large roasting tin (about 30 x 40 cm)",
+    "a sharp knife and chopping board",
+    "tongs"
+   ],
    "method_note": "One tin, one wash-up.",
    "course": "main",
    "ingredients": [
     {
      "ref": "pepper-bell",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "deseeded and cut into 3 cm chunks"
     },
     {
      "ref": "red-onion",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "cut into 8 wedges"
     },
     {
      "ref": "cherry-tomato",
      "quantity": 12,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "olive-oil",
@@ -5697,41 +7018,71 @@
     {
      "ref": "tofu-firm",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "drained, pressed dry and cut into 2 cm cubes"
     },
     {
      "ref": "lemon",
      "quantity": 1,
-     "unit": "item"
+     "unit": "item",
+     "prep": "halved"
     },
     {
      "ref": "fresh-mint",
      "quantity": 10,
-     "unit": "g"
+     "unit": "g",
+     "prep": "leaves torn"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 200C."
+     "step_group": "Get ready",
+     "instruction": "Heat the oven to 200C. About 1 minute.",
+     "about_min": 1,
+     "note": "The oven takes about 15 minutes to heat. Do the rest of the getting ready while it does."
     },
     {
-     "instruction": "Cut {{ing:pepper-bell}}, {{ing:red-onion}} and {{ing:cherry-tomato}} into chunks."
+     "step_group": "Get ready",
+     "instruction": "Deseed {{ing:pepper-bell}}. Cut into 3 cm chunks. About 4 minutes.",
+     "about_min": 4,
+     "how": "Cut round the stalk, pull out the core and shake out the seeds. Trim away the pale ribs inside."
     },
     {
-     "instruction": "Toss in a large roasting tin with {{ing:olive-oil}} and {{ing:harissa-paste}}."
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:red-onion}}. Cut each into 8 wedges. About 3 minutes.",
+     "about_min": 3,
+     "how": "Cut through the root so a little holds each wedge together."
     },
     {
-     "instruction": "Cube {{ing:tofu-firm}}."
+     "step_group": "Get ready",
+     "instruction": "Halve {{ing:cherry-tomato}}. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Add {{ing:tofu-firm}}. Turn to coat."
+     "step_group": "Get ready",
+     "instruction": "Drain {{ing:tofu-firm}}. Press dry with kitchen paper. Cut into 2 cm cubes. About 4 minutes.",
+     "about_min": 4,
+     "how": "Wrap the block in kitchen paper and press down gently with a flat hand for a minute. Drier tofu browns better.",
+     "look_for": "Cubes about the size of a dice, holding their shape. If the block crumbles, it is soft tofu, which will not crisp."
     },
     {
-     "instruction": "Roast 30 minutes, turning once, until the tofu is crisp at the edges.",
-     "duration_min": 30
+     "step_group": "Get ready",
+     "instruction": "Toss the vegetables and tofu in the tin with {{ing:olive-oil}} and {{ing:harissa-paste}}. About 2 minutes.",
+     "about_min": 2,
+     "how": "Spread them out in one layer. A crowded tin steams instead of roasting. Turn the tofu gently so the cubes stay whole."
     },
     {
-     "instruction": "Squeeze over {{ing:lemon}}. Scatter with torn {{ing:fresh-mint}}."
+     "step_group": "Roast",
+     "instruction": "Roast at 200C for 30 minutes, turning once, until the tofu is crisp at the edges.",
+     "duration_min": 30,
+     "how": "Turn everything gently with the tongs after 15 minutes so the tofu colours on all sides.",
+     "look_for": "Tofu golden and firm at the edges. Vegetables soft and charred at the edges. Blackened, hard pieces mean it has had too long."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Squeeze {{ing:lemon}} over. Tear {{ing:fresh-mint}} over the top. About 2 minutes.",
+     "about_min": 2,
+     "note": "Harissa varies in heat and ingredients: check the label. Contains soya."
     }
    ]
   },
