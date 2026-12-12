@@ -104,10 +104,9 @@ Realistic case that moves Home's 2031 profit from about £3,800 to £5,800,
 and £3.99 needs only ~75% of the payers to earn the same. No price fixes
 the Low case: that is reach, not price.
 
-- **Founder price (decided 29 Nov 2026):** £29.99 a year, kept while the
-  subscription stays active, for the first users. Rewards early users
-  without fixing the price low for everyone. Opening and closing dates
-  still to decide.
+- **Founder price (decided 29 Nov 2026):** £29.99 a year. Since v6 (12 Dec
+  2026) this is the yearly price for everyone, so there is no separate
+  founder offer.
 - **Alongside bundle (later):** Move and Home together for about £9.99 a
   month (Move alone is £7.99).
 
@@ -123,7 +122,7 @@ week, the year ahead, and everyone in the house (29 Nov 2026).
 | Pantry | Simple list, up to 30 items | Unlimited; use-by; filled from shopping; taken off the list; use-it-soon |
 | Your recipes | Up to 10 | Unlimited |
 | Import | 3 a month, link or caption | Unlimited, plus AI import (Instagram, TikTok, photos, cookbook pages; fair use ~100 a month) |
-| Community library | 10 recipes this month | Full library |
+| Community library | Choose 10 recipes a month (12 Dec 2026) | Full library |
 | Upkeep | Today's jobs, fitted to energy and time; Do it with me | Seasonal jobs over Saturdays; an even week with lighter days; jobs shared; cleaning supplies to your list; jobs linked to your cooking |
 | Nutrition | Calories per serving | Full macros, daily %, per person |
 | Household | One phone | The whole family, synced |
