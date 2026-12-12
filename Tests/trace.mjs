@@ -1470,12 +1470,13 @@ console.log('\nRecipes page quick filters');
   const libView = await import(pathToFileURL(path.join(REPO, 'js/views/library.js')).href);
   const clean = libView.render(m);
   await settle(250);
-  const all = m.querySelectorAll('.library-row').length;
+  const count = () => Number(m.querySelector('.library-list')?.dataset.total || m.querySelectorAll('.library-row').length);
+  const all = count();
   const chip = (name) => [...m.querySelectorAll('.library-chips .chip-toggle')].find((c) => c.textContent === name);
   check('the quick filters are there', ['Vegetarian', 'Vegan', '30 minutes or less', 'Puddings'].every((n) => chip(n)));
   click(chip('Puddings'));
   await settle(50);
-  const puds = m.querySelectorAll('.library-row').length;
+  const puds = count();
   check('Puddings narrows the list to puddings', puds > 0 && puds < all && chip('Puddings').getAttribute('aria-pressed') === 'true', `${puds} of ${all}`);
   check('the filters stay folded, saying one is on', /More filters \(1 on\)/.test(m.querySelector('.library-more summary')?.textContent || '') && !m.querySelector('.library-more').open);
   check('focus stays on the chip that was pressed', window.document.activeElement === chip('Puddings'));
@@ -1483,7 +1484,7 @@ console.log('\nRecipes page quick filters');
   await settle(50);
   click(chip('30 minutes or less'));
   await settle(50);
-  const quick = m.querySelectorAll('.library-row').length;
+  const quick = count();
   check('30 minutes or less narrows the list', quick > 0 && quick < all, `${quick} of ${all}`);
   // 10 Dec 2026: the time moved from the meta line to the card marks
   // ("Prep 5 min · Cook 10 min"), so the whole row is read.

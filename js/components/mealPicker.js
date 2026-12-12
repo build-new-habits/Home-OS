@@ -1,4 +1,9 @@
-// js/components/mealPicker.js — 29 Nov 2026 v7
+// js/components/mealPicker.js — 12 Dec 2026 v8
+// v8 (persona trace J2, 12 Dec 2026): "what could I do Wednesday?" needs
+// the same card as the library: a photo, cost, knives, time and kcal. A
+// "Time to cook" filter (the library had one; the plan's picker did not).
+// Sides, starters and puddings are found by searching, so a dinner list is
+// dinners; with no search, photographed recipes come first.
 // v7: setTerm fills the search, for Find a recipe on a planned idea.
 // v6: Recently imported — recipes shared in during the last 14 days (Phase 33).
 // v5: a library that fails to load says so, and can be tried again.
@@ -36,6 +41,11 @@
 import { el } from '../lib/dom.js';
 import { loadAllRecipes, filterRecipes, addLibraryRecipe, existingLibraryRefs } from '../data/recipeLibrary.js';
 import { listRecipeNotes } from '../data/recipeNotes.js';
+import { loadTags, cardMarks } from '../data/recipeTags.js';
+import { loadImages } from '../data/recipeImages.js';
+import { recipePhoto } from './recipePhoto.js';
+import { estimateRecipeTime } from '../lib/recipeTime.js';
+import { courseOf } from '../data/courses.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from './toast.js';
 
@@ -103,7 +113,7 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
   let busy = false;
 
   const state = {
-    term: '', cuisine: '', budget: '', dietary: [], proteins: [],
+    term: '', cuisine: '', budget: '', dietary: [], proteins: [], maxMinutes: 0,
     source: 'all', favouritesOnly: false, importedOnly: false
   };
 
@@ -263,6 +273,10 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
   const cuisineSelect = el('select', { id: 'meal-picker-cuisine' });
   const budgetSelect = el('select', { id: 'meal-picker-budget' });
   for (const b of BUDGET) budgetSelect.appendChild(el('option', { value: b.value, text: b.label }));
+  const timeSelect = el('select', { id: 'meal-picker-time' });
+  for (const [value, text] of [['', 'Any time'], ['20', '20 minutes or less'], ['30', '30 minutes or less'], ['45', '45 minutes or less'], ['60', 'An hour or less']]) {
+    timeSelect.appendChild(el('option', { value, text }));
+  }
 
   const proteinRow = el('div', { class: 'meal-picker__chips', role: 'group' });
   proteinRow.setAttribute('aria-label', "What's in it");
@@ -301,6 +315,7 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
   const filterGrid = el('div', { class: 'meal-picker__filters' });
   filterGrid.append(
     labelled('Meal time', slotSelect),
+    labelled('Time to cook', timeSelect),
     labelled('Cuisine', cuisineSelect),
     labelled('Budget', budgetSelect)
   );
@@ -322,10 +337,11 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
     return wrap;
   }
 
-  for (const control of [slotSelect, cuisineSelect, budgetSelect]) {
+  for (const control of [slotSelect, timeSelect, cuisineSelect, budgetSelect]) {
     control.addEventListener('change', () => {
       state.cuisine = cuisineSelect.value;
       state.budget = budgetSelect.value;
+      state.maxMinutes = Number(timeSelect.value) || 0;
       slot = slotSelect.value;
       render();
     }, { signal });
@@ -405,8 +421,36 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
     });
   }
 
+  // v8: tags (cost, knives, time, kcal) and photos, read once, quietly. A
+  // card without them still works: it shows the time worked out from the steps.
+  let tags = new Map();
+  let images = new Map();
+  Promise.all([loadTags().catch(() => new Map()), loadImages().catch(() => new Map())]).then(([t, i]) => {
+    if (signal.aborted) return;
+    tags = t || new Map(); images = i || new Map();
+    if (libraryLoaded) render();
+  });
+  const minutesCache = new Map();
+  function minutesOf(recipe) {
+    if (!minutesCache.has(recipe.slug)) {
+      const tag = tags.get(recipe.slug);
+      const fromTag = tag ? (Number(tag.prep) || 0) + (Number(tag.cook) || 0) : 0;
+      const t = estimateRecipeTime(recipe);
+      minutesCache.set(recipe.slug, { total: fromTag || t.total || 0, waits: Boolean(t.needsWaiting) });
+    }
+    return minutesCache.get(recipe.slug);
+  }
+  // A dinner list is dinners: sides, starters and puddings (and parts) are
+  // there when you search for them.
+  function isAMeal(recipe) {
+    if (recipe.part_of || recipe.side === true) return false;
+    const c = courseOf(recipe);
+    return c !== 'starter' && c !== 'pudding';
+  }
+
   function matchingLibrary() {
-    return filterRecipes(library, {
+    const searching = state.term.trim().length >= 2;
+    const found = filterRecipes(library, {
       cuisine: state.cuisine,
       budget_tier: state.budget,
       default_slot: slot,
@@ -417,7 +461,17 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
     }).filter((r) => !owned.has(r.slug))
       .filter((r) => !state.favouritesOnly || recipeIsFavourite(r))
       // Library recipes are not imported ones.
-      .filter(() => !state.importedOnly);
+      .filter(() => !state.importedOnly)
+      .filter((r) => searching || isAMeal(r))
+      .filter((r) => {
+        if (!state.maxMinutes) return true;
+        const m = minutesOf(r);
+        return m.total > 0 && m.total <= state.maxMinutes && !m.waits;
+      });
+    // Inspiration is pictures: with no search, photographed recipes first
+    // (stable, so the library's own order holds within each group).
+    if (searching) return found;
+    return [...found].sort((a, b) => (images.has(b.slug) ? 1 : 0) - (images.has(a.slug) ? 1 : 0));
   }
 
   function render() {
@@ -468,13 +522,15 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
     });
   }
 
-  function row(name, metaBits, onPick, { chip = null } = {}) {
+  function row(name, metaBits, onPick, { chip = null, photo = null, marks = null } = {}) {
     const item = el('li', { class: 'meal-picker__item' });
     const button = el('button', { type: 'button', class: 'meal-picker__pick' });
+    if (photo) button.appendChild(photo);
     const text = el('span', { class: 'meal-picker__text' });
     text.appendChild(el('span', { class: 'meal-picker__name', text: name }));
     const meta = metaBits.filter(Boolean).join(' · ');
     if (meta) text.appendChild(el('span', { class: 'meal-picker__meta', text: meta }));
+    if (marks) text.appendChild(marks);
     button.appendChild(text);
     if (chip) button.appendChild(el('span', { class: 'meal-picker__chip', text: chip }));
     button.addEventListener('click', onPick, { signal });
@@ -498,12 +554,16 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
     // twice over, and useless the second time.
     const cuisine = (recipe.cuisine || '').toLowerCase() === (recipe.default_slot || '').toLowerCase()
       ? '' : recipe.cuisine;
+    // v8: the library's own card marks (cost, knives, time, kcal), or the
+    // time from the steps when a recipe has no tag yet.
+    const tag = tags.get(recipe.slug);
+    const m = tag ? null : minutesOf(recipe);
     return row(
       recipe.name,
-      [recipeIsFavourite(recipe) ? '♥ Favourite' : '', cuisine,
-        typeLabel(recipe.default_slot), servesLabel(recipe.default_serves)],
+      [recipeIsFavourite(recipe) ? '♥ Favourite' : '', 'Library', cuisine,
+        m && m.total ? `${m.total} min` : '', servesLabel(recipe.default_serves)],
       () => pickFromLibrary(recipe),
-      { chip: 'Library' }
+      { photo: recipePhoto(recipe, images.get(recipe.slug) || null, 'thumb'), marks: tag ? cardMarks(tag) : null }
     );
   }
 

@@ -1,4 +1,8 @@
-// js/views/planPlate.js — 5 Dec 2026 v4
+// js/views/planPlate.js — 12 Dec 2026 v5
+// v5 (persona trace J2): "Goes with" — once a main is on the plate, three or
+//     four sides that suit it (data/goesWith.js), one tap each. An empty plate
+//     offers "Ideas for Wednesday": five that fit the day (weekday dinners
+//     45 minutes or less, the household's diets), pictures first.
 // v4: "Your lunch ideas" under the add buttons: the meal's ideas list (planLists
 // ideasSlotOf), folded; tap one to put it on the plate. The list keeps it.
 // v3: "For 4 people · Change" under On the plate: sizes every part of the meal at once; on Free it can become how many you usually cook for (lib/cookFor.js).
@@ -32,6 +36,11 @@ import { readDraft, writeDraft, clearDraft } from '../lib/planDraft.js';
 import { navigate } from '../router.js';
 import { readPlace, plateHref, cookHref, plateOrigin, placeFromOrigin, PLATE_WORDS, clockWords, cleanSteps, stepMinutes, readyMatches } from '../lib/plate.js';
 import { loadAllRecipes, addLibraryRecipe } from '../data/recipeLibrary.js';
+import { sidesFor } from '../data/goesWith.js';
+import { candidatesFrom, bestFor, householdDiet, describeIdea } from '../data/weekIdeas.js';
+import { listMeals } from '../data/meals.js';
+import { loadImages } from '../data/recipeImages.js';
+import { recipePhoto } from '../components/recipePhoto.js';
 import { mainsAndSides, sideNames, recipeHrefFor } from './planHome.js';
 
 /** What a part of the plate is, in a few words. Pure. */
@@ -95,7 +104,7 @@ export function render(mountEl) {
   // v4: the ideas list for this meal, folded.
   const ideasWrap = el('div', { class: 'plate-ideas-wrap' });
 
-  const partsH = el('h2', { class: 'plate-h', id: 'plate-parts-h', text: 'On the plate' });
+  const partsH = el('h2', { class: 'plate-h', id: 'plate-parts-h', tabindex: '-1', text: 'On the plate' });
   const partsUl = el('ul', { class: 'plan-home-meals', 'aria-labelledby': 'plate-parts-h' });
   // v3: how many this meal is for, in plain sight, so "1 egg" never surprises.
   const sizeBtn = el('button', { type: 'button', class: 'plate-size', 'aria-haspopup': 'dialog' });
@@ -104,7 +113,12 @@ export function render(mountEl) {
   const cook = el('a', { class: 'btn btn-primary btn-block', href: cookHref(iso, slot), text: `Open the ${slotWord.toLowerCase()} recipe` });
   const moveAll = el('button', { type: 'button', class: 'btn btn-block', text: 'Move to another day', 'aria-haspopup': 'dialog' });
   const foot = el('div', { class: 'plate-foot' }, [cook, moveAll]);
-  page.append(top, typeWrap, adds, ideasWrap, partsH, sizeBtn, partsUl, status, foot);
+  // v5: sides that go with the main, under what is on the plate.
+  const goesWrap = el('section', { class: 'plate-goes', 'aria-labelledby': 'plate-goes-h' });
+  goesWrap.hidden = true;
+  const dayIdeas = el('section', { class: 'plate-goes plate-day-ideas', 'aria-labelledby': 'plate-dayideas-h' });
+  dayIdeas.hidden = true;
+  page.append(top, typeWrap, adds, dayIdeas, ideasWrap, partsH, sizeBtn, partsUl, goesWrap, status, foot);
 
   function hearth() { return isHearth(); }
   function locked() { return slot !== 'dinner' && !hearth() && !entries.length; }
@@ -136,7 +150,117 @@ export function render(mountEl) {
     const cookable = ordered.some((e) => !isGoingOut(e.meals));
     cook.hidden = !cookable;
     paintSize();
+    paintGoesWith(mains, ordered);
+    paintDayIdeas(ordered);
     moveAll.hidden = !ordered.length;
+  }
+
+  // ---- Goes with (v5) ---------------------------------------------------------
+  // A main on its own leaves you to think of the sides. These are offered,
+  // never added for you: one tap puts a side on the plate, and they go once
+  // the plate has four things on it.
+  let goesToken = 0;
+  async function paintGoesWith(mains, ordered) {
+    const token = ++goesToken;
+    const main = mains.find((e) => !isGoingOut(e.meals) && !isLeftover(e));
+    if (!main || ordered.length >= 4 || slot === 'breakfast' || slot === 'snack') { goesWrap.hidden = true; goesWrap.replaceChildren(); return; }
+    const lib = await library();
+    if (destroyed || token !== goesToken) return;
+    const meal = main.meals || {};
+    const bySlug = new Map(lib.map((r) => [r.slug, r]));
+    const recipe = (meal.library_ref && bySlug.get(meal.library_ref)) || { name: meal.name || '', cuisine: meal.cuisine || '' };
+    const sides = sidesFor(recipe, bySlug, { already: ordered.map((e) => (e.meals || {}).name), max: 4 });
+    if (!sides.length) { goesWrap.hidden = true; goesWrap.replaceChildren(); return; }
+    const ul = el('ul', { class: 'plain-list plate-ideas-list' });
+    for (const side of sides) {
+      const b = el('button', { type: 'button', class: 'plate-idea', text: `+ ${side.name}` });
+      b.setAttribute('aria-label', `+ ${side.name}: put it on the plate`);
+      b.addEventListener('click', async () => {
+        if (gate()) return;
+        b.disabled = true;
+        const ok = await addReady(side);
+        if (destroyed) return;
+        b.disabled = false;
+        if (ok) { const h = document.getElementById('plate-goes-h'); if (h) h.focus(); }
+      });
+      ul.appendChild(el('li', {}, [b]));
+    }
+    goesWrap.replaceChildren(el('h2', { class: 'plate-h', id: 'plate-goes-h', tabindex: '-1', text: `Goes with ${meal.name || 'this'}` }), ul);
+    goesWrap.hidden = false;
+  }
+
+  // ---- Ideas for the day (v5) -------------------------------------------------
+  // "What could I do Wednesday?" Five ideas before any search, chosen the way
+  // Fill the week chooses (weekday dinners 45 minutes or less, diets, not what
+  // is already planned this week), photographed ones first.
+  let ideaSeed = 1;
+  let ideaPool = null;
+  async function paintDayIdeas(ordered) {
+    if (ordered.length || !(slot === 'dinner' || (slot === 'lunch' && hearth()))) { dayIdeas.hidden = true; dayIdeas.replaceChildren(); return; }
+    if (!ideaPool) {
+      const [lib, mine, images] = await Promise.all([library(), listMeals().catch(() => null), loadImages().catch(() => new Map())]);
+      if (destroyed) return;
+      ideaPool = { candidates: candidatesFrom({ meals: mine && mine.ok ? (mine.data || []) : [], recipes: lib }), images: images || new Map() };
+    }
+    if (entries.length) return;
+    const diet = householdDiet(members);
+    const d = { value: keys.day_of_week, iso };
+    const avoid = new Set();
+    const picks = [];
+    let n = 0;
+    const rand = (() => { let x = ideaSeed * 9301 + 49297; return () => { x = (x * 9301 + 49297) % 233280; return x / 233280; }; })();
+    while (picks.length < 30 && n < 60) {
+      n += 1;
+      const pick = bestFor({ d, slot, candidates: ideaPool.candidates, diet, avoid, rand });
+      if (!pick) break;
+      avoid.add(pick.key);
+      picks.push(pick);
+    }
+    const has = (p) => Boolean(p.recipe && ideaPool.images.has(p.recipe.slug));
+    // Pictures first, and a spread: one from each cuisine before any second.
+    const sorted = [...picks].sort((a, b) => (has(b) ? 1 : 0) - (has(a) ? 1 : 0));
+    const five = [];
+    const cuisines = new Set();
+    // A weekday is not a feast: one special-occasion dish at most, and no
+    // cuisine (Christmas included) more than twice.
+    const fits = (p, perCuisine) => (p.budget !== 'special' || !five.some((q) => q.budget === 'special'))
+      && five.filter((q) => q.cuisine === p.cuisine).length < perCuisine;
+    for (const p of sorted) { if (five.length < 5 && !cuisines.has(p.cuisine) && fits(p, 1)) { five.push(p); cuisines.add(p.cuisine); } }
+    for (const p of sorted) { if (five.length < 5 && !five.includes(p) && fits(p, 2)) five.push(p); }
+    for (const p of sorted) { if (five.length < 5 && !five.includes(p)) five.push(p); }
+    if (!five.length) { dayIdeas.hidden = true; return; }
+    const ul = el('ul', { class: 'plain-list plate-day-ideas-list' });
+    for (const pick of five) {
+      const b = el('button', { type: 'button', class: 'plate-day-idea' });
+      if (pick.recipe) b.appendChild(recipePhoto(pick.recipe, ideaPool.images.get(pick.recipe.slug) || null, 'thumb'));
+      b.appendChild(el('span', { class: 'plate-day-idea-text' }, [
+        el('span', { class: 'plan-home-meal', text: pick.name }),
+        el('span', { class: 'plan-home-note', text: describeIdea(pick) })
+      ]));
+      b.setAttribute('aria-label', `${pick.name}${describeIdea(pick) ? `, ${describeIdea(pick)}` : ''}: put it on the plate`);
+      b.addEventListener('click', async () => {
+        if (gate()) return;
+        b.disabled = true;
+        let ok = false;
+        if (pick.meal && pick.meal.id) {
+          const res = await addPlanEntry({ meal_id: pick.meal.id, day_of_week: keys.day_of_week, slot, week_start: keys.week_start });
+          ok = res.ok;
+          if (ok) { requestListSync(); await load(); const msg = `${pick.name} on the plate.`; showToast(msg); announce(msg); }
+          else showToast('That did not save. Try again.');
+        } else if (pick.recipe) {
+          ok = await addReady(pick.recipe);
+        }
+        if (destroyed) return;
+        b.disabled = false;
+        if (ok) partsH.focus();
+      });
+      ul.appendChild(el('li', {}, [b]));
+    }
+    const again = el('button', { type: 'button', class: 'btn btn-quiet btn-small', text: 'Different ideas' });
+    again.addEventListener('click', () => { ideaSeed += 1; paintDayIdeas([]).then(() => { const h = document.getElementById('plate-dayideas-h'); if (h) h.focus(); }); });
+    const dayName = longDay(iso).split(' ')[0];
+    dayIdeas.replaceChildren(el('h2', { class: 'plate-h', id: 'plate-dayideas-h', tabindex: '-1', text: `Ideas for ${dayName}` }), ul, again);
+    dayIdeas.hidden = false;
   }
 
   // ---- How many it is for (v3) ---------------------------------------------

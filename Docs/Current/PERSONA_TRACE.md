@@ -139,4 +139,31 @@ Real Supabase sync and two-phone sharing (needs your phone), occasion menus end 
 - **Free:** Add to plan on a library recipe works from its page, as it already did from the Plan; only the method stays Hearth's. J7.tier now passes.
 - **Shape my week:** each idea's "Plan it" is a plain button (one primary action per screen).
 
-**Still open:** J1.pool, J2.suggest, J2.timefilter, J2.cardtime, J2.sides, J6.photos, J6.length.
+**12 Dec 2026, batch 2: 14 pass, 1 fail**
+
+- **Goes with** (`data/goesWith.js`, rules, not AI): once a main is on the plate, three or four sides that suit it are offered, one tap each.
+  - Fish gets new potatoes, green beans, broccoli and salad.
+  - Curry gets basmati, spinach and cauliflower.
+  - A roast gets roast potatoes, carrots, greens, gravy and Yorkshires.
+  - A main that brings its own carb gets vegetables and salad only.
+  - J2.sides now passes.
+- **Ideas for Wednesday:** an empty plate offers five ideas that fit the day before any search.
+  - They follow the same rules as Fill the week: weekday dinners take 45 minutes or less, and the household's diets apply.
+  - Photographed ideas come first, at most one special-occasion dish, and the cuisines are spread.
+  - "Different ideas" gives a new set.
+  - J2.suggest now passes.
+- **Meal picker:**
+  - Cards now carry a photo plus cost, knives, prep and cook time and kcal.
+  - A new "Time to cook" filter.
+  - A dinner list is dinners: sides, starters, puddings and parts appear when you search.
+  - With no search, photographed recipes come first.
+  - J2.timefilter and J2.cardtime now pass.
+- **Library:** 40 at a time with "Show 40 more", and photographed recipes first when not searching. The page is about 8,700 px instead of 537,030 px. J6.photos and J6.length now pass.
+
+**Still open:** J1.pool ("Not on a day yet" from a recipe's Add to plan).
+
+**Next, from the personas:**
+- Day feel building blocks (quick or explore, batch cook) set on the day.
+- Batch-cook portions offered on later days.
+- Label in name (WCAG 2.5.3) on the + Meal, + Item and library buttons.
+- The photo backlog for mains (27% have one).

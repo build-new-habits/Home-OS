@@ -1,4 +1,7 @@
-// js/views/meals/library.js — 10 Dec 2026 v12
+// js/views/meals/library.js — 12 Dec 2026 v13
+// v13 (persona trace J6, 12 Dec 2026): 40 at a time with "Show 40 more"
+// (every match at once made a page 537,030 px long), and with no search,
+// photographed recipes come first: inspiration is pictures.
 // v12 (Graeme, 10 Dec 2026): Healthy meals and Bake & make collections, a
 // calories cap, High protein, High fibre and Kids can help; every row shows
 // Library, £, knives, prep and cook and kcal (data/recipeTags.js). Free
@@ -358,6 +361,10 @@ function shortTags(tags = []) {
   return out;
 }
 
+const PAGE = 40;
+let libraryLimit = PAGE;
+let libraryShape = '';
+
 function renderLibraryList() {
   // filterRecipes knows nothing about favourites — they live in a table, not
   // in the recipe files — so the flag is applied here rather than smuggled
@@ -386,10 +393,19 @@ function renderLibraryList() {
 
   // Favourites first, always. Marking one and then hunting for it in
   // alphabetical order is the same problem in a smaller room.
+  const pictured = (r) => (libraryImages.has(r.slug) ? 1 : 0);
+  const searching = String(libraryFilters.term || '').trim().length >= 2;
   matches = [...matches].sort((a, b) => {
     if (isFavourite(a.slug) !== isFavourite(b.slug)) return isFavourite(a.slug) ? -1 : 1;
-    return 0;
+    return searching ? 0 : pictured(b) - pictured(a);
   });
+
+  // v13: a page at a time. A new set of filters starts from the top.
+  const shapeNow = JSON.stringify(libraryFilters);
+  if (shapeNow !== libraryShape) { libraryShape = shapeNow; libraryLimit = PAGE; }
+  const total = matches.length;
+  matches = matches.slice(0, libraryLimit);
+  libraryList.dataset.total = String(total);
 
   libraryList.replaceChildren();
 
@@ -483,6 +499,18 @@ function renderLibraryList() {
     }
 
     libraryList.appendChild(item);
+  }
+  if (total > matches.length) {
+    const more = el('button', { type: 'button', class: 'btn btn-block', text: `Show ${Math.min(PAGE, total - matches.length)} more (${total - matches.length} to go)` });
+    more.addEventListener('click', () => {
+      const firstNew = matches.length;
+      libraryLimit += PAGE;
+      renderLibraryList();
+      // Focus the first new recipe, so a keyboard or screen reader carries on reading.
+      const links = libraryList.querySelectorAll('.library-row-open');
+      if (links[firstNew]) links[firstNew].focus();
+    });
+    libraryList.appendChild(el('li', {}, [more]));
   }
 }
 
