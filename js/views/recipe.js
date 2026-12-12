@@ -1,5 +1,6 @@
 // js/views/recipe.js — 12 Dec 2026 v28
-// v28 (persona trace, 12 Dec 2026): Add to plan uses the shared day sheet,
+// v28 (persona trace, 12 Dec 2026): Add to plan uses the shared day sheet, with
+// "Not on a day yet" first;
 // so the days offered are the Plan's own: today onwards, by name and date.
 // "This week, Wednesday" had meant a calendar week from Monday, so on a
 // Friday it saved to a Wednesday already past and the meal vanished. Free
@@ -86,7 +87,7 @@ import { listStock } from '../data/pantry.js';
 import { haveNames, coverage } from '../data/recipeCoverage.js';
 import { addPlanEntry, DAYS, SLOTS, servingsForEntry } from '../data/mealPlan.js';
 import { openDaySheet } from '../components/daySheet.js';
-import { planKeys, longDay } from '../data/planLists.js';
+import { planKeys, longDay, addToPool } from '../data/planLists.js';
 import { getHousehold } from '../data/household.js';
 import { thisWeekStart, nextWeekStart } from '../lib/weeks.js';
 import { requestListSync } from '../data/listSync.js';
@@ -650,7 +651,7 @@ export function render(mountEl) {
       // v25: a course, with its drinks, into a menu of yours.
       if (['starter', 'main', 'pudding'].includes(recipe.course)) {
         const toMenu = el('button', { type: 'button', class: 'btn', text: '+ My menu', 'aria-haspopup': 'dialog' });
-        toMenu.setAttribute('aria-label', `Add ${recipe.name} to a menu of yours, with its drinks`);
+        toMenu.setAttribute('aria-label', `+ My menu: add ${recipe.name} to a menu of yours, with its drinks`);
         toMenu.addEventListener('click', async () => {
           toMenu.disabled = true;
           const menuRef = new URLSearchParams(String(window.location.hash).split('?')[1] || '').get('menu') || '';
@@ -683,7 +684,8 @@ export function render(mountEl) {
         title: `Add ${recipe.name} to the plan`,
         todayIso: todayIso(),
         slot: SLOTS.some((x) => x.value === recipe.default_slot) ? recipe.default_slot : 'dinner',
-        async onChoose({ iso, slot }) {
+        allowPool: true,
+        async onChoose({ iso, slot, pool }) {
           let meal = ownedMeal;
           if (!meal && kept) {
             // A phone recipe goes into your meals first (the plan needs a
@@ -701,6 +703,14 @@ export function render(mountEl) {
             return false;
           }
           ownedMeal = meal;
+          if (pool) {
+            const kept = await addToPool({ id: meal.id, name: meal.name, slug: recipe.source_slug || recipe.slug });
+            if (!kept.ok) { showToast(kept.error && kept.error.message ? kept.error.message : 'That did not save.'); return false; }
+            const words = `${meal.name} is in Not on a day yet. Put it on a day from the Plan.`;
+            status.textContent = words;
+            announce(words);
+            return true;
+          }
           const keys = planKeys(iso);
           const result = await addPlanEntry({ meal_id: meal.id, day_of_week: keys.day_of_week, slot, week_start: keys.week_start });
           if (!result.ok) {

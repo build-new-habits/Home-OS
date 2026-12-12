@@ -160,7 +160,17 @@ Real Supabase sync and two-phone sharing (needs your phone), occasion menus end 
   - J2.timefilter and J2.cardtime now pass.
 - **Library:** 40 at a time with "Show 40 more", and photographed recipes first when not searching. The page is about 8,700 px instead of 537,030 px. J6.photos and J6.length now pass.
 
-**Still open:** J1.pool ("Not on a day yet" from a recipe's Add to plan).
+**12 Dec 2026, batch 3: 15 pass, 0 fail**
+
+- **Not on a day yet:** Add to plan's day sheet now offers "Not on a day yet" first (`addToPool()`), for when you want it but not on a set day. J1.pool now passes.
+- **Label in Name (WCAG 2.5.3):** every accessible name now holds the words shown. Covered:
+  - Kitchen rows
+  - Plan day buttons ("Wed 16: Wednesday 16 December, 1 planned")
+  - + Meal, + Item and + Out
+  - the library's "Add to my meals"
+  - + My menu
+  - Shape my week's "Plan it"
+  - axe finds nothing on Kitchen, Meals, Plan, the plate, Shape my week, a recipe, the library or Shop.
 
 **Next, from the personas:**
 - Day feel building blocks (quick or explore, batch cook) set on the day.

@@ -1,4 +1,5 @@
-// js/views/planHome.js — 4 Dec 2026 v4
+// js/views/planHome.js — 12 Dec 2026 v5
+// v5: a day's name starts with what it shows ("Wed 16: Wednesday 16 December, 1 planned"): the accessible name holds the visible words (WCAG 2.5.3 Label in Name, persona trace).
 // v4 (Graeme's sketch, 4 Dec 2026): a meal is a plate. Each slot opens its
 // plate (views/planPlate.js); snacks and drinks join on Hearth. The range
 // opens a calendar for any week ahead; swiping the days moves a week.
@@ -358,9 +359,9 @@ export function render(mountEl) {
       const on = day.iso === selIso;
       const b = el('button', {
         type: 'button', class: 'plan-home-daybtn', 'data-iso': day.iso, 'aria-pressed': String(on),
-        'aria-label': `${dayTitle(day.iso, today) === 'Today' ? 'Today, ' : ''}${longDay(day.iso)}${n ? `, ${n} planned` : ', nothing planned'}`
+        'aria-label': `${wd} ${date.getDate()}: ${dayTitle(day.iso, today) === 'Today' ? 'today, ' : ''}${longDay(day.iso)}${n ? `, ${n} planned` : ', nothing planned'}`
       }, [
-        el('span', { class: 'plan-home-wd', text: wd }),
+        el('span', { class: 'plan-home-wd', text: wd }), document.createTextNode(' '),
         el('span', { class: 'plan-home-dn', text: String(date.getDate()) }),
         el('span', { class: `plan-home-dot${n ? ' has' : ''}`, 'aria-hidden': 'true' })
       ]);

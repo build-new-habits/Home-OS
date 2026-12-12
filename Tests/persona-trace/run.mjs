@@ -37,7 +37,7 @@ const go = async (page, r) => { await page.goto(BASE + '#/' + r); await page.wai
 const text = (page) => page.evaluate(() => document.querySelector('#app-main').innerText);
 async function pickMeal(page, dayIso, query, name) {
   await go(page, `plan-plate?d=${dayIso}&s=dinner`);
-  await page.getByRole('button', { name: /Add a meal from your recipes/ }).click(); await page.waitForTimeout(1200);
+  await page.getByRole('button', { name: /^\+ Meal from recipes/ }).click(); await page.waitForTimeout(1200);
   await page.fill('input[placeholder*="Search"]', query); await page.waitForTimeout(700);
   await page.locator('button', { hasText: name }).first().click(); await page.waitForTimeout(1200);
 }
@@ -50,7 +50,8 @@ async function pickMeal(page, dayIso, query, name) {
   await go(page, 'recipe?r=pf-salsa-verde-salmon');
   await page.getByRole('button', { name: 'Add to plan' }).first().click(); await page.waitForTimeout(600);
   const sheet = await page.evaluate(() => [...document.querySelectorAll('select')].map((s) => [...s.options].map((o) => o.text)));
-  check('J1.pool', 'Graeme', sheet.some((o) => o.some((t) => /not on a day|pool|decide later/i.test(t))) || (await page.getByRole('button', { name: /later|not on a day/i }).count()) > 0,
+  const sheetText = await page.evaluate(() => { const d = [...document.querySelectorAll('[role=dialog]')].pop(); return d ? d.innerText : ''; });
+  check('J1.pool', 'Graeme', sheet.some((o) => o.some((t) => /not on a day|pool|decide later/i.test(t))) || /not on a day yet/i.test(sheetText),
     'Add to plan offers "not on a day yet"');
   // The coming Wednesday, by date (the day sheet lists the Plan's days).
   const wedIso = iso(plus(target));
@@ -66,7 +67,7 @@ async function pickMeal(page, dayIso, query, name) {
   await page.waitForTimeout(1500);
   await go(page, 'plan-this-week');
   const label = `${DAYNAME[3]} ${plus(target).getDate()} `;
-  const wed = await page.evaluate((l) => [...document.querySelectorAll('button')].map((b) => b.getAttribute('aria-label') || b.textContent).find((t) => t && t.startsWith(l)) || '', label);
+  const wed = await page.evaluate((l) => [...document.querySelectorAll('button')].map((b) => b.getAttribute('aria-label') || b.textContent).find((t) => t && (t.startsWith(l) || t.includes(`: ${l}`) || t.includes(`, ${l}`))) || '', label);
   check('J1.week', 'Graeme', /planned/.test(wed) && !/nothing planned/.test(wed),
     `"This week, Wednesday" lands on a Wednesday the Plan shows (got: ${wed || 'no Wednesday in view'})`);
   await ctx.close();
@@ -80,7 +81,7 @@ async function pickMeal(page, dayIso, query, name) {
   const before = await text(page);
   check('J2.suggest', 'Graeme', /idea|suggest|try|fits/i.test(before.replace(/Type anything[\s\S]*eating out/i, '')),
     'An empty Wednesday plate offers a few ideas before any search');
-  await page.getByRole('button', { name: /Add a meal from your recipes/ }).click(); await page.waitForTimeout(1200);
+  await page.getByRole('button', { name: /^\+ Meal from recipes/ }).click(); await page.waitForTimeout(1200);
   const pick = await text(page);
   check('J2.timefilter', 'Graeme', /minutes|quick|time to cook/i.test(pick.split('to choose from')[0]),
     'The meal picker can filter by cooking time');

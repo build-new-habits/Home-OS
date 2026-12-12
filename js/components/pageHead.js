@@ -1,4 +1,5 @@
-// js/components/pageHead.js — 30 Nov 2026 v1
+// js/components/pageHead.js — 12 Dec 2026 v2
+// v2: a row's name is its title and line, as shown: the accessible name holds the visible words (WCAG 2.5.3 Label in Name, persona trace).
 // The top of a main screen, the same on every tab (quality review, wave 2):
 // a title in the display face, one line under it, an optional ••• button,
 // and room for one control (a switch, today's energy). On Hearth the head
@@ -65,12 +66,12 @@ export function linkRow({ href, title, sub = '', iconEl = null }) {
   const subEl = el('span', { class: 'row-sub', text: sub });
   const a = el('a', { class: 'row-link', href }, [
     ...(iconEl ? [el('span', { class: 'row-icon', 'aria-hidden': 'true' }, [iconEl])] : []),
-    el('span', { class: 'row-text' }, [el('span', { class: 'row-title', text: title }), subEl]),
+    el('span', { class: 'row-text' }, [el('span', { class: 'row-title', text: title }), document.createTextNode(' '), subEl]),
     el('span', { class: 'row-chev', 'aria-hidden': 'true', text: '›' })
   ]);
   return {
     element: el('li', {}, [a]),
     link: a,
-    setSub(text) { subEl.textContent = text; a.setAttribute('aria-label', text ? `${title}. ${text}` : title); }
+    setSub(text) { subEl.textContent = text; }
   };
 }
