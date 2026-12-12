@@ -1,4 +1,5 @@
-// js/components/fillSheet.js — 12 Dec 2026 v2
+// js/components/fillSheet.js — 12 Dec 2026 v3
+// v3: each idea shows its photo; Another idea follows the day's feel too.
 // v2: follows each day's feel (data/dayFeel.js), kept with Shape my week (quick-use trace).
 // Fill the open dinners (Hearth), as a sheet on Plan (quality review, wave
 // 3): ideas from your own meals and the library together, chosen by
@@ -9,6 +10,9 @@
 // food week; this one works on any run of days (Plan: seven from today).
 
 import { loadShape } from '../data/weekShape.js';
+import { feelFor } from '../data/dayFeel.js';
+import { loadImages } from '../data/recipeImages.js';
+import { recipePhoto } from './recipePhoto.js';
 import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from './toast.js';
@@ -51,6 +55,7 @@ export async function openFillSheet({ days, entries, members = [], hearth = true
     loadAllRecipes().catch(() => null), listMeals().catch(() => null), listStock().catch(() => null),
     loadShape().catch(() => null)
   ]);
+  const images = await loadImages().catch(() => new Map());
   // v2: each day's feel (quick, cheap, batch cook…) set on the plate.
   const feels = (shape && shape.rules && shape.rules.days) || {};
   const lib = (libRes && libRes.ok && libRes.data) || [];
@@ -118,10 +123,12 @@ export async function openFillSheet({ days, entries, members = [], hearth = true
           const dayLabel = (pdays.find((d) => d.value === p.day) || {}).label || '';
           const box = el('input', { type: 'checkbox', id: `plan-fill-${i}` });
           box.checked = true;
-          const label = el('label', { for: `plan-fill-${i}` }, [
+          const label = el('label', { for: `plan-fill-${i}`, class: 'fill-label' }, [
+            // v3: the week is chosen by eye, so each idea shows its photo.
+            p.pick.recipe ? recipePhoto(p.pick.recipe, (images && images.get(p.pick.recipe.slug)) || null, 'thumb') : null,
             el('span', { class: 'fill-when', text: `${dayLabel} ${SLOT_WORDS[p.slot] || p.slot}` }),
             el('span', { class: 'fill-meal', text: p.pick.name })
-          ]);
+          ].filter(Boolean));
           const about = describeIdea(p.pick);
           if (about) label.appendChild(el('span', { class: 'fill-about', text: about }));
           const swap = el('button', { type: 'button', class: 'btn btn-small fill-swap', id: `plan-fill-swap-${i}`, text: 'Another idea',
@@ -131,7 +138,7 @@ export async function openFillSheet({ days, entries, members = [], hearth = true
             const used = new Set(proposals.filter((x, j) => j !== i).map((x) => x.pick.key));
             for (const e of here) if (e.meal_id) used.add(`meal:${e.meal_id}`);
             const d = pdays.find((x) => x.value === p.day) || { value: p.day };
-            const next = bestFor({ d, slot: p.slot, candidates, diet, used, avoid, rand: seeded(`${seedBase}:${p.day}:${avoid.size}`) });
+            const next = bestFor({ d, slot: p.slot, candidates, diet, used, avoid, rand: seeded(`${seedBase}:${p.day}:${avoid.size}`), feel: feelFor(feels, p.day) });
             if (!next) { showToast('No more ideas for that meal.'); return; }
             proposals[i] = { ...p, pick: next };
             paintIdeas();

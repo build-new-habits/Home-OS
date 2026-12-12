@@ -1,4 +1,5 @@
-// js/views/planHome.js — 12 Dec 2026 v5
+// js/views/planHome.js — 12 Dec 2026 v6
+// v6: dinner leads the day; other empty meals are small + buttons in one row (quick-use fix plan).
 // v5: a day's name starts with what it shows ("Wed 16: Wednesday 16 December, 1 planned"): the accessible name holds the visible words (WCAG 2.5.3 Label in Name, persona trace).
 // v4 (Graeme's sketch, 4 Dec 2026): a meal is a plate. Each slot opens its
 // plate (views/planPlate.js); snacks and drinks join on Hearth. The range
@@ -389,6 +390,7 @@ export function render(mountEl) {
     daySection.replaceChildren(el('h2', { id: 'plan-home-day-h', text: dayTitle(day.iso, today) }));
     const ul = el('ul', { class: 'plan-home-meals' });
     let offered = false;
+    const quiet = []; // v6: empty meals other than dinner, as small buttons
     for (const slot of slotsFor(on, hearth())) {
       const here = on.filter((e) => e.slot === slot);
       const { mains, sides } = mainsAndSides(here);
@@ -425,12 +427,24 @@ export function render(mountEl) {
         ]));
         continue;
       }
+      // v6 (quick-use fix plan): dinner leads. An empty breakfast, lunch,
+      // snack or drink is a small "+" in one quiet row, not a big row each.
+      if (slot !== 'dinner') { quiet.push(slot); continue; }
       const addBtn = el('button', { type: 'button', class: 'plan-home-row plan-home-add' }, [
         el('span', { class: 'plan-home-slot', text: SLOT_WORDS[slot] }),
         el('span', { class: 'plan-home-name' }, [el('span', { class: 'plan-home-meal', text: `+ Add ${SLOT_WORDS[slot].toLowerCase()}` })])
       ]);
       addBtn.addEventListener('click', () => choose(slot));
       ul.appendChild(el('li', {}, [addBtn]));
+    }
+    if (quiet.length) {
+      const row = el('div', { class: 'plan-home-quiet', role: 'group', 'aria-label': 'Add another meal' });
+      for (const slot of quiet) {
+        const b = el('button', { type: 'button', class: 'plan-home-quiet-add', text: `+ ${SLOT_WORDS[slot]}` });
+        b.addEventListener('click', () => choose(slot));
+        row.appendChild(b);
+      }
+      ul.appendChild(el('li', {}, [row]));
     }
     daySection.appendChild(ul);
     if (!hearth()) {

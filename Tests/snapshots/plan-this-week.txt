@@ -50,30 +50,16 @@ div.is-hearth.plan-home
     h2"Today"
     ul.plan-home-meals
       li
-        button.plan-home-add.plan-home-row[type=button]"Breakfast+ Add breakfast"
-          span.plan-home-slot
-          span.plan-home-name
-            span.plan-home-meal
-      li
-        button.plan-home-add.plan-home-row[type=button]"Lunch+ Add lunch"
-          span.plan-home-slot
-          span.plan-home-name
-            span.plan-home-meal
-      li
         button.plan-home-add.plan-home-row[type=button]"Dinner+ Add dinner"
           span.plan-home-slot
           span.plan-home-name
             span.plan-home-meal
       li
-        button.plan-home-add.plan-home-row[type=button]"Snacks+ Add snacks"
-          span.plan-home-slot
-          span.plan-home-name
-            span.plan-home-meal
-      li
-        button.plan-home-add.plan-home-row[type=button]"Drinks+ Add drinks"
-          span.plan-home-slot
-          span.plan-home-name
-            span.plan-home-meal
+        div.plan-home-quiet[role=group]
+          button.plan-home-quiet-add[type=button]"+ Breakfast"
+          button.plan-home-quiet-add[type=button]"+ Lunch"
+          button.plan-home-quiet-add[type=button]"+ Snacks"
+          button.plan-home-quiet-add[type=button]"+ Drinks"
   section.plan-home-nutri[hidden=]
   section.plan-home-prep[hidden=]
   section.plan-home-lists

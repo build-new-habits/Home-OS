@@ -489,7 +489,11 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   check('seven days across, today first and pressed', dayBtns.length === 7 && dayBtns[0].getAttribute('aria-current') === 'date' && dayBtns[0].getAttribute('aria-pressed') === 'true');
   check('each day says whether anything is planned', dayBtns.every((b) => /planned/.test(b.getAttribute('aria-label'))));
   check('one day shown: Today', $('#plan-home-day-h').textContent === 'Today');
-  check('Hearth plans breakfast, lunch, dinner, snacks and drinks', ['Breakfast', 'Lunch', 'Dinner', 'Snacks', 'Drinks'].every((w) => $$('.plan-home-day .plan-home-slot').some((n) => n.textContent === w)));
+  // 12 Dec 2026: dinner leads; the other meals are small + buttons (quick-use fix plan).
+  check('Hearth plans breakfast, lunch, dinner, snacks and drinks: dinner leads, the rest one tap away',
+    $$('.plan-home-day .plan-home-slot').some((n) => n.textContent === 'Dinner')
+    && ['Breakfast', 'Lunch', 'Snacks', 'Drinks'].every((w) => $$('.plan-home-day .plan-home-quiet-add').some((n) => n.textContent === `+ ${w}`)
+      || $$('.plan-home-day .plan-home-slot').some((n) => n.textContent === w)));
   dayBtns[1].click();
   await settle();
   check('tapping a day shows that day', $('#plan-home-day-h').textContent === 'Tomorrow' && $$('.plan-home-daybtn')[1].getAttribute('aria-pressed') === 'true');

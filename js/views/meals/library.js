@@ -1,4 +1,5 @@
-// js/views/meals/library.js — 12 Dec 2026 v13
+// js/views/meals/library.js — 12 Dec 2026 v14
+// v14: four quick chips and Favourites on show; the rest under More filters.
 // v13 (persona trace J6, 12 Dec 2026): ?collection= opens on a collection; 40 at a time with "Show 40 more"
 // (every match at once made a page 537,030 px long), and with no search,
 // photographed recipes come first: inspiration is pictures.
@@ -294,8 +295,14 @@ function renderLibrary() {
     // v10 (Graeme, 4 Dec 2026): a dish's salsa verde, mash or pastry on its own.
     ['Sauces, sides and parts', () => libraryFilters.parts === 'only', (on) => { libraryFilters.parts = on ? 'search' : 'only'; }]
   ];
-  for (const [label, isOn, toggle] of quick) {
+  // v14 (quick-use fix plan): four quick chips and Favourites stay on show;
+  // the rest join More filters, so the first screen is mostly food.
+  const extraRow = el('div', { class: 'library-chips', role: 'group' });
+  extraRow.setAttribute('aria-label', 'More quick filters');
+  let extraOn = false;
+  for (const [index, [label, isOn, toggle]] of quick.entries()) {
     const chip = el('button', { type: 'button', class: 'chip-toggle', text: label });
+    if (index >= 4 && isOn()) extraOn = true;
     chip.setAttribute('aria-pressed', String(isOn()));
     chip.addEventListener('click', () => {
       toggle(isOn());
@@ -303,9 +310,12 @@ function renderLibrary() {
       const again = [...libraryBody.querySelectorAll('.library-chips .chip-toggle')].find((c) => c.textContent === label);
       if (again) again.focus();
     }, { signal });
-    favRow.appendChild(chip);
+    (index < 4 ? favRow : extraRow).appendChild(chip);
   }
   favRow.appendChild(favChip);
+  more.appendChild(extraRow);
+  // A chip pressed in here keeps the fold open, so focus stays on it.
+  if (extraOn) more.open = true;
 
   libraryBody.appendChild(filterRow);
   libraryBody.appendChild(favRow);
