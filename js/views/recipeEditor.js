@@ -1,4 +1,5 @@
-// js/views/recipeEditor.js — 26 Nov 2026 v7
+// js/views/recipeEditor.js — 12 Dec 2026 v8
+// v8: ?name= starts a new recipe with its name written (list lines).
 // v7: Free keeps 10 of your own recipes; a new one past that shows the Hearth card (Phase 36a).
 // v6: ingredients the name list cannot place are looked up in the offline
 // food tables automatically (data/ingredientMatch.js), so nutrition fills in
@@ -78,6 +79,14 @@ export function editIdFromHash(hash) {
 }
 
 /** #/recipe-edit?imported=1 — a draft handed over by the import screen. */
+/** "#/recipe-edit?name=Lentil%20curry" → "Lentil curry". Pure. */
+export function nameFromHash(hash) {
+  try {
+    const n = new URLSearchParams(String(hash || '').split('?')[1] || '').get('name');
+    return n ? n.replace(/\s+/g, ' ').trim().slice(0, 120) : '';
+  } catch { return ''; }
+}
+
 export function importedFromHash(hash) {
   return /[?&]imported=1\b/.test(String(hash || ''));
 }
@@ -209,7 +218,13 @@ export function render(mountEl) {
           restored = true;
           heading.textContent = 'Write your own recipe';
         }
-      } else if (stored && hasContent(stored)) { draft = stored; restored = true; } else draft = emptyDraft();
+      } else if (stored && hasContent(stored)) { draft = stored; restored = true; } else {
+        draft = emptyDraft();
+        // v8: #/recipe-edit?name=… starts with the name already written,
+        // from a list line that is not a recipe yet.
+        const named = nameFromHash(window.location.hash);
+        if (named) draft.name = named;
+      }
       heading.textContent = draft.imported ? 'Check the imported recipe' : 'Write your own recipe';
     }
     build(draft, index, haveSet, restored);
