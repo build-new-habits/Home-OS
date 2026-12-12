@@ -43,6 +43,9 @@ const SIDES = {
   everyday: ['basic-boiled-new-potatoes', 'basic-steamed-broccoli', 'bday-green-salad', 'basic-boiled-basmati-rice', 'basic-steamed-carrots']
 };
 
+/** Every side this file offers, so a plate knows it is a side, not a main. */
+export const SIDE_SLUGS = new Set([...Object.values(SIDES).flat(), 'basic-frozen-garlic-bread', 'bday-green-salad', 'bday-rainbow-slaw']);
+
 /** Carbs, so a main that brings its own can drop them. */
 const CARB_SLUGS = new Set([
   'basic-roast-potatoes', 'basic-boiled-basmati-rice', 'basic-jasmine-rice', 'basic-egg-noodles', 'basic-mashed-potatoes',

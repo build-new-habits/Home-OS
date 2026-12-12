@@ -1,9 +1,12 @@
-// js/lib/plate.js — 4 Dec 2026 v2
+// js/lib/plate.js — 12 Dec 2026 v3
+// v3: a side offered by Goes with counts as a side, not a second main.
 // v2: the Basics and parts of recipes count as sides on a plate (isSideMeal).
 // v1: a meal is a plate (Graeme's sketch, 4 Dec 2026). One screen per meal:
 // type anything, + Meal, + Item, + Out. Each part is a recipe, your own
 // quick steps, or just a name; together they make one recipe for the meal,
 // timed so everything is ready at once. Pure: addresses and the timeline.
+
+import { SIDE_SLUGS } from '../data/goesWith.js';
 
 export const PLATE_SLOTS = Object.freeze(['breakfast', 'lunch', 'dinner', 'snack', 'drink']);
 export const PLATE_WORDS = Object.freeze({ breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snacks', drink: 'Drinks' });
@@ -126,6 +129,9 @@ export function isSideMeal(meal, isIdea = () => false) {
   if (isIdea(meal)) return true;
   const ref = String(meal.library_ref || '');
   if (ref.startsWith('part-')) return true;
+  // 12 Dec 2026: a side offered by Goes with (Simple green salad, Rainbow
+  // slaw) is a side, not a second main.
+  if (SIDE_SLUGS.has(ref)) return true;
   return ref.startsWith('basic-') && !BASIC_MAINS.test(ref);
 }
 
