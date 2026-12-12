@@ -6115,3 +6115,5 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .plate-feel:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
 .plate-feel-words { font-weight: 600; }
 .plate-feel-change { text-decoration: underline; }
+/* The action bar sits above the bottom nav, never behind it (quick-use trace, 12 Dec 2026). */
+[data-has-bottom-nav="true"] .action-bar:not(.action-bar--top) { bottom: var(--bottom-nav-h, 0); }

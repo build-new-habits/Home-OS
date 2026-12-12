@@ -1,4 +1,5 @@
-// js/lib/foodNames.js — 27 Nov 2026 v3
+// js/lib/foodNames.js — 12 Dec 2026 v4
+// v4: readableName() — a reference code saved as a name reads as words.
 // v3: a name already in the plural of its label counts itself: "6 kaffir
 // lime leaves", "12 scallops", "16 chipolatas", not "6 leaves of kaffir lime
 // leaves" (Phase 38, the world pantry).
@@ -16,6 +17,30 @@
 import { pluraliseLabel } from './units.js';
 
 const STATES = /^(dry|dried|tinned|frozen|cooked|fresh|raw)$/i;
+
+/**
+ * v4 (quick-use trace): a food saved under its reference code
+ * ("bacon-streaky-raw", "cider-dry") reads as words: "Streaky bacon",
+ * "Cider". Any other name is returned as it is. Pure.
+ */
+const COOKED_AS = /^(roast|roasted|smoked|grilled|poached|baked)$/i;
+const HEADS = /^(bacon|beef|pork|lamb|turkey|rice|flour|sugar|oil|vinegar|cheese|wine|cider|stock|beans|lentils|pasta|salt|pepper|tomatoes|mushroom|mushrooms|onion|onions|potatoes|potato|cabbage|lettuce|olives|nuts|chocolate|cream|milk|yoghurt|ham)$/i;
+const CUTS = /^(breast|breasts|thigh|thighs|fillet|fillets|mince|legs?|wings?|drumsticks?|chops?|belly|shoulder|loin|steak|steaks|ribs|cubes|slices|sliced)$/i;
+export function readableName(name) {
+  const raw = String(name || '').trim();
+  if (!/^[a-z0-9]+(-[a-z0-9]+)+$/.test(raw)) return raw;
+  let words = raw.split('-').filter(Boolean);
+  while (words.length > 1 && STATES.test(words[words.length - 1])) words = words.slice(0, -1);
+  // "chicken-breast-roast": how it is cooked comes first ("roast chicken breast").
+  let lead = '';
+  if (words.length > 1 && COOKED_AS.test(words[words.length - 1])) { lead = words[words.length - 1]; words = words.slice(0, -1); }
+  // "bacon-streaky", "beef-braising": a head and its kind read kind first
+  // ("streaky bacon"). A cut stays put ("chicken breast"), and so does
+  // anything else ("plant sausages").
+  if (words.length === 2 && HEADS.test(words[0]) && !CUTS.test(words[1])) words = [words[1], words[0]];
+  const text = [lead, ...words].filter(Boolean).join(' ');
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
 
 export function everydayName(name) {
   let parts = String(name || '').split(',').map((p) => p.trim()).filter(Boolean);
