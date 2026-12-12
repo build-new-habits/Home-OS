@@ -376,32 +376,52 @@
     "gluten_free",
     "dairy_free"
    ],
+   "detail": 2,
+   "prep_minutes": 15,
+   "cook_minutes": 255,
+   "equipment": [
+    "a deep roasting tin big enough for the lamb and potatoes",
+    "foil",
+    "kitchen paper",
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a measuring jug",
+    "a large spoon or tongs",
+    "a board for resting",
+    "two forks",
+    "oven gloves"
+   ],
    "method_note": "Four hours, almost all of it unattended. Start after breakfast.",
    "ingredients": [
     {
-     "ref": "lamb-mince",
+     "ref": "lamb-shoulder",
      "quantity": 1200,
-     "unit": "g"
+     "unit": "g",
+     "prep": "half shoulder on the bone, out of the fridge"
     },
     {
      "ref": "onion-large",
      "quantity": 2,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and quartered"
     },
     {
      "ref": "garlic-clove",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled, left whole"
     },
     {
      "ref": "carrot-large",
      "quantity": 3,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into 5 cm chunks"
     },
     {
      "ref": "stock-chicken",
      "quantity": 500,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up hot"
     },
     {
      "ref": "dried-thyme",
@@ -416,50 +436,105 @@
     {
      "ref": "potato-large",
      "quantity": 6,
-     "unit": "item"
+     "unit": "item",
+     "prep": "peeled and cut into 5 cm chunks"
     }
    ],
    "steps": [
     {
-     "instruction": "Heat the oven to 160C.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Take {{ing:lamb-shoulder}} out of the fridge. Heat the oven to 160C. About 1 minute.",
+     "about_min": 1,
+     "note": "If you can, take the lamb out up to an hour ahead; it cooks more evenly. The oven takes about 15 minutes to heat."
     },
     {
-     "instruction": "Cut {{ing:onion-large}} and {{ing:carrot-large}} into big chunks.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:onion-large}}. Cut into quarters. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Put them in a deep roasting tin with {{ing:garlic-clove}}.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:carrot-large}}. Cut into 5 cm chunks. About 3 minutes.",
+     "about_min": 3,
+     "how": "Big pieces on purpose: they cook for nearly four hours and need to hold together.",
+     "technique": "peel-and-chop-roots"
     },
     {
-     "instruction": "Rub {{ing:lamb-mince}} with {{ing:olive-oil}} and {{ing:dried-thyme}}.",
-     "step_group": "Prep"
+     "step_group": "Get ready",
+     "instruction": "Peel {{ing:garlic-clove}}. Leave the cloves whole. About 2 minutes.",
+     "about_min": 2
     },
     {
-     "instruction": "Sit the lamb on the vegetables. Pour {{ing:stock-chicken}} around it.",
-     "step_group": "Roast"
+     "step_group": "Get ready",
+     "instruction": "Spread the onion, carrot and garlic over the deep roasting tin. About 1 minute.",
+     "about_min": 1,
+     "how": "They make a bed that lifts the lamb off the tin and flavours the juices."
     },
     {
-     "instruction": "Cover tightly with foil. Roast 3 hours.",
+     "step_group": "Get ready",
+     "instruction": "Pat the lamb dry. Rub all over with {{ing:olive-oil}} and {{ing:dried-thyme}}. About 3 minutes.",
+     "about_min": 3,
+     "note": "Wash your hands after handling raw meat."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-chicken}} in the jug. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Slow roast",
+     "instruction": "Sit the lamb on the vegetables, fat side up. Pour the stock around it. About 1 minute.",
+     "about_min": 1,
+     "how": "Pour the stock around the edge, not over the meat, so the rub stays on."
+    },
+    {
+     "step_group": "Slow roast",
+     "instruction": "Cover the tin tightly with foil. Roast at 160C for 3 hours.",
      "duration_min": 180,
-     "step_group": "Roast"
+     "how": "Crimp the foil firmly over the rim all round; the trapped steam is what makes the meat tender.",
+     "look_for": "The meat has shrunk back from the bone and gives with no resistance when pushed with a fork. Tin dry: add a mug of water."
     },
     {
-     "instruction": "Take the foil off. Roast 45 minutes more to colour the top.",
+     "step_group": "Potatoes",
+     "instruction": "Peel {{ing:potato-large}}. Cut into 5 cm chunks. About 8 minutes.",
+     "about_min": 8,
+     "while_waiting": true,
+     "how": "Do this in the last 15 minutes of the 3 hours. If they have to wait, keep them in a bowl of cold water and pat dry.",
+     "technique": "peel-and-chop-roots"
+    },
+    {
+     "step_group": "Slow roast",
+     "instruction": "Take off the foil. Tuck the potatoes into the juices around the lamb. About 2 minutes.",
+     "about_min": 2,
+     "how": "Use oven gloves and open the foil away from you; the steam is fierce. Turn the potatoes so they are coated in the fat."
+    },
+    {
+     "step_group": "Slow roast",
+     "instruction": "Roast uncovered at 160C for 45 minutes, until the top is brown.",
      "duration_min": 45,
-     "step_group": "Roast"
+     "look_for": "Crisp, browned fat on top, and the meat pulls apart with a spoon. Still firm: 15 minutes more."
     },
     {
-     "instruction": "Peel {{ing:potato-large}} and roast alongside for the last hour.",
-     "duration_min": 60,
-     "step_group": "Roast",
-     "while_waiting": true
-    },
-    {
-     "instruction": "Rest 20 minutes. It should pull apart with a spoon.",
+     "step_group": "Rest",
+     "instruction": "Lift the lamb onto the board. Cover loosely with foil. Rest for 20 minutes.",
      "duration_min": 20,
-     "step_group": "Roast"
+     "how": "Lift with the large spoon and tongs together; it is very tender and may fall apart. That is fine.",
+     "look_for": "The juices settle into the meat, so it stays moist when you pull it.",
+     "technique": "rest-meat"
+    },
+    {
+     "step_group": "Rest",
+     "instruction": "Turn the potatoes. Roast them for 20 minutes more while the lamb rests.",
+     "duration_min": 20,
+     "while_waiting": true,
+     "look_for": "Golden at the edges and soft when pierced with a knife."
+    },
+    {
+     "step_group": "To serve",
+     "instruction": "Pull the lamb into chunks with two forks. Serve with the potatoes and vegetables. About 5 minutes.",
+     "about_min": 5,
+     "how": "Lift out the bone as you go; it should slide out clean. Spoon the juices from the tin over the meat.",
+     "note": "Check the stock for celery."
     }
    ],
    "swaps": [
