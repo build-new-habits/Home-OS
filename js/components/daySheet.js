@@ -1,4 +1,5 @@
-// js/components/daySheet.js — 12 Dec 2026 v2
+// js/components/daySheet.js — 12 Dec 2026 v3
+// v3: seven days, then Another day (Hearth).
 // v2: allowPool adds "Not on a day yet" first: for when you know you want
 //     it but not when (persona trace J1.pool). onChoose gets { pool: true }.
 // v1: the one way to choose a day and a meal, shared by Lists and Days.
@@ -34,7 +35,9 @@ import { dayChoices, longDay, needsHearth, SLOTS, FREE_DAYS_AHEAD } from '../dat
 export function openDaySheet({ opener, title, subtitle = '', todayIso, iso, slot = 'dinner', count = 1, spread = false,
   askSlot = true, allowPool = false, onChoose, onClose }) {
   const hearth = isHearth();
-  const days = dayChoices(todayIso, hearth ? 14 : FREE_DAYS_AHEAD + 1);
+  // v3 (friction audit): the Plan's seven days; any other day is the date
+  // field below (Hearth). Fourteen radio buttons made a long sheet.
+  const days = dayChoices(todayIso, 7);
   let day = iso && iso >= todayIso ? iso : days[0].iso;
   let meal = slot;
   let apart = count > 1 && spread;

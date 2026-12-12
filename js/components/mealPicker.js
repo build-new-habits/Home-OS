@@ -1,4 +1,5 @@
-// js/components/mealPicker.js — 12 Dec 2026 v10
+// js/components/mealPicker.js — 12 Dec 2026 v11
+// v11: the search is remembered for the visit too.
 // v10: Meal time, Time to cook and Budget shown; the rest under More filters.
 // v9: Budget, Time to cook and Cuisine remembered for the visit (quick-use trace).
 // v8 (persona trace J2, 12 Dec 2026): "what could I do Wednesday?" needs
@@ -358,6 +359,9 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
       if (BUDGET.some((b) => b.value === kept.budget)) { budgetSelect.value = kept.budget; state.budget = kept.budget; }
       if ([...timeSelect.options].some((o) => o.value === String(kept.time || ''))) { timeSelect.value = String(kept.time || ''); state.maxMinutes = Number(kept.time) || 0; }
       if (kept.cuisine) state.cuisine = String(kept.cuisine); // applied once the cuisine list is built
+      // v11 (friction audit): the search too, so a second dish from the same
+      // search (two kinds of truffles) is one tap, not a fresh start.
+      if (typeof kept.term === 'string') state.term = kept.term;
     }
   } catch { /* fine */ }
   for (const control of [slotSelect, timeSelect, cuisineSelect, budgetSelect]) {
@@ -365,13 +369,18 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
       state.cuisine = cuisineSelect.value;
       state.budget = budgetSelect.value;
       state.maxMinutes = Number(timeSelect.value) || 0;
-      try { sessionStorage.setItem(MEMORY, JSON.stringify({ budget: state.budget, time: timeSelect.value, cuisine: state.cuisine })); } catch { /* fine */ }
+      try { sessionStorage.setItem(MEMORY, JSON.stringify({ budget: state.budget, time: timeSelect.value, cuisine: state.cuisine, term: state.term })); } catch { /* fine */ }
       slot = slotSelect.value;
       render();
     }, { signal });
   }
+  if (state.term && !search.value) search.value = state.term;
   search.addEventListener('input', () => {
     state.term = search.value;
+    try {
+      const kept = JSON.parse(sessionStorage.getItem('home-os-picker-filters') || '{}') || {};
+      sessionStorage.setItem('home-os-picker-filters', JSON.stringify({ ...kept, term: state.term }));
+    } catch { /* fine */ }
     render();
   }, { signal });
 

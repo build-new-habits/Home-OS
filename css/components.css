@@ -6129,3 +6129,25 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .fill-list .fill-label > :not(.recipe-photo) { grid-column: 2; }
 .fill-list .fill-label > .recipe-photo { grid-column: 1; grid-row: 1 / span 3; width: 3.5em; height: 3.5em; }
 .meal-picker__fold { margin-top: var(--space-2); }
+/* Library branches (12 Dec 2026, Graeme: "it needs to branch") */
+.library-branches { margin: var(--space-3) 0; }
+.library-branch-h { margin: var(--space-2) 0; }
+.library-branch-h:focus { outline: none; }
+.library-branch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5em), 1fr)); gap: var(--space-2); margin: 0; }
+.library-branch { width: 100%; min-height: calc(var(--tap-min) * 1.5); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--space-1); padding: var(--space-3); border: 1px solid var(--control-border, var(--color-border)); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font: inherit; text-align: left; cursor: pointer; }
+.library-branch:hover { background: var(--color-surface-alt); }
+.library-branch:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
+.library-branch-name { font-weight: 700; }
+.library-branch-n { color: var(--color-text-muted); }
+.library-branch-back { margin-bottom: var(--space-1); }
+/* On its own page the library is open: no "Browse the recipe library" line. */
+.library-own > details > summary { display: none; }
+/* Plan: To make (12 Dec 2026) */
+.plan-home-make { margin: var(--space-4) 0; }
+.plan-make-list { display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-2) 0; }
+.plan-make-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.plan-make-row input[type="checkbox"] { width: 1.5em; height: 1.5em; accent-color: var(--color-accent); }
+.plan-make-name { flex: 1; min-width: 8em; min-height: var(--tap-min); display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.plan-make-row.is-done .plan-make-name { text-decoration: line-through; color: var(--color-text-muted); }
+.plan-make-open { min-height: var(--tap-min); display: inline-flex; align-items: center; }
+.library-types { margin-top: var(--space-1); }

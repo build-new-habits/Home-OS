@@ -1,4 +1,6 @@
-// js/views/recipe.js — 12 Dec 2026 v28
+// js/views/recipe.js — 12 Dec 2026 v30
+// v30: Make it — cook one day, eat the same day, later, or not as a meal (To make).
+// v29: back to your library search, branch and place, not the beginning.
 // v28 (persona trace, 12 Dec 2026): Add to plan uses the shared day sheet, with
 // "Not on a day yet" first;
 // so the days offered are the Plan's own: today onwards, by name and date.
@@ -87,7 +89,8 @@ import { listStock } from '../data/pantry.js';
 import { haveNames, coverage } from '../data/recipeCoverage.js';
 import { addPlanEntry, DAYS, SLOTS, servingsForEntry } from '../data/mealPlan.js';
 import { openDaySheet } from '../components/daySheet.js';
-import { planKeys, longDay, addToPool } from '../data/planLists.js';
+import { planKeys, longDay, addToPool, dayChoices } from '../data/planLists.js';
+import { addToMake } from '../data/toMake.js';
 import { getHousehold } from '../data/household.js';
 import { thisWeekStart, nextWeekStart } from '../lib/weeks.js';
 import { requestListSync } from '../data/listSync.js';
@@ -381,10 +384,18 @@ export function render(mountEl) {
   const localId = mealId ? '' : localIdFromHash(window.location.hash);
 
   const entryId = localId ? '' : entryIdFromHash(window.location.hash);
+  // v29 (Graeme, 12 Dec 2026): from the library, back goes to where you
+  // were (your search, branch and place in the list), not the beginning.
+  let libraryReturn = '';
+  try {
+    const saved = JSON.parse(sessionStorage.getItem('home-os-library-return') || 'null');
+    if (saved && /^#\/library/.test(saved.hash || '')) libraryReturn = saved.hash;
+  } catch { /* fine */ }
+  const fromSearch = /[?&](q|b)=/.test(libraryReturn);
   const back = el('a', {
     class: 'back-link',
-    href: entryId ? '#/plan-this-week' : mealId ? '#/meals' : '#/library',
-    text: entryId ? 'Plan' : mealId ? 'Your meals' : localId ? 'Recipes' : 'All recipes'
+    href: entryId ? '#/plan-this-week' : mealId ? '#/meals' : (libraryReturn || '#/library'),
+    text: entryId ? 'Plan' : mealId ? 'Your meals' : localId ? 'Recipes' : fromSearch ? 'Back to your search' : 'All recipes'
   });
   mountEl.appendChild(back);
   const heading = el('h1', { class: 'recipe-page-title', text: 'Recipe' });
@@ -612,7 +623,11 @@ export function render(mountEl) {
       add.className = 'btn';
       add.textContent = `Add just the ${String(recipe.part || 'part').toLowerCase()}`;
     }
-    actions.append(add, fav);
+    // v30 (Graeme, 12 Dec 2026): cooking is not always eating. "Make it"
+    // puts a bake, or a batch for later in the week, on To make for the day
+    // you cook it, and (for a meal) the day you eat it gets it as cooked.
+    const make = el('button', { type: 'button', class: 'btn', text: 'Make it', 'aria-haspopup': 'dialog' });
+    actions.append(add, make, fav);
     // A recipe of yours, or one from the library; a phone-only draft has no
     // id the household can see yet, so it is linked once it has synced.
     const listMeal = ownMeal ? { id: ownMeal.id, name: recipe.name }
@@ -677,6 +692,98 @@ export function render(mountEl) {
     }).catch(() => {});
 
     add.addEventListener('click', () => openPlanSheet(), { signal });
+
+    // The plan and To make need the recipe as one of your meals first.
+    async function ensureMeal() {
+      let meal = ownedMeal;
+      if (!meal && kept) {
+        let saved = await saveDraft({ ...kept.draft, mealId: kept.draft.syncedMealId || null }, nameIndex);
+        if (!saved.ok && kept.draft.syncedMealId) saved = await saveDraft({ ...kept.draft, mealId: null }, nameIndex);
+        if (saved.ok) { linkLocal(kept.id, saved.data.id); kept.draft.syncedMealId = saved.data.id; meal = saved.data; }
+      } else if (!meal) {
+        const added = await addLibraryRecipe(recipe);
+        meal = added.ok ? added.data : (added.existing || null);
+      }
+      if (meal) ownedMeal = meal;
+      return meal;
+    }
+
+    // ---- Make it (v30) ----------------------------------------------------
+    // A meal (a main for breakfast, lunch or dinner) asks when you will eat
+    // it; a bake, pudding, snack or drink is just made.
+    const isAMeal = ['breakfast', 'lunch', 'dinner'].includes(recipe.default_slot) && courseOf(recipe) === 'main'
+      && !recipe.part_of && recipe.side !== true;
+    function openMakeSheet() {
+      const today = todayIso();
+      const days = dayChoices(today, 7).map((d) => d.iso);
+      openDetailSheet({
+        title: `Make ${recipe.name}`,
+        subtitle: isAMeal ? 'Cook it one day, eat it the same day or later.' : 'Its shopping goes on the list until it is made.',
+        returnFocusTo: make,
+        build(body, api) {
+          const radios = (name, legend, options, checked) => {
+            const fs = el('fieldset', { class: 'list-slots' }, [el('legend', { text: legend })]);
+            for (const o of options) {
+              const id = `${name}-${o.value || 'none'}`;
+              const r = el('input', { type: 'radio', name, id, value: o.value });
+              r.checked = o.value === checked;
+              fs.appendChild(el('label', { for: id, class: 'list-day-option' }, [r, el('span', { text: o.label })]));
+            }
+            return fs;
+          };
+          const dayLabel = (iso) => (iso === today ? 'Today' : longDay(iso));
+          const cookOpts = [{ value: '', label: 'This week, not sure which day' }, ...days.map((d) => ({ value: d, label: dayLabel(d) }))];
+          body.appendChild(radios('make-when', 'When will you make it?', cookOpts, today));
+          if (isAMeal) {
+            const eatOpts = [{ value: 'same', label: 'The day I make it' }, { value: 'none', label: 'Not a meal, just making it' },
+              ...days.slice(1).map((d) => ({ value: d, label: dayLabel(d) }))];
+            body.appendChild(radios('make-eat', 'When will you eat it?', eatOpts, 'same'));
+          }
+          const go = el('button', { type: 'button', class: 'btn btn-primary btn-block', text: 'Save' });
+          body.appendChild(go);
+          go.addEventListener('click', async () => {
+            const cook = (body.querySelector('input[name="make-when"]:checked') || {}).value || '';
+            let eat = isAMeal ? ((body.querySelector('input[name="make-eat"]:checked') || {}).value || 'same') : 'none';
+            if (eat === cook && cook) eat = 'same';
+            go.disabled = true;
+            const meal = await ensureMeal();
+            if (!meal) { go.disabled = false; showToast('That did not save. Check your connection and try again.'); return; }
+            const slot = SLOTS.some((x) => x.value === recipe.default_slot) ? recipe.default_slot : 'dinner';
+            const slotWord = String((SLOTS.find((x) => x.value === slot) || {}).label || slot).toLowerCase();
+            const slug = recipe.source_slug || recipe.slug;
+            let words = '';
+            if (eat === 'same' && cook) {
+              // Cooked and eaten the same day: that is a meal on the plan.
+              const keys = planKeys(cook);
+              const res = await addPlanEntry({ meal_id: meal.id, day_of_week: keys.day_of_week, slot, week_start: keys.week_start });
+              if (!res.ok) { go.disabled = false; showToast('That did not save.'); return; }
+              words = `On ${dayLabel(cook).toLowerCase() === 'today' ? 'today' : longDay(cook)}, ${slotWord}.`;
+            } else if (eat === 'same') {
+              const res = await addToPool({ id: meal.id, name: meal.name, slug });
+              if (!res.ok) { go.disabled = false; showToast('That did not save.'); return; }
+              words = `${meal.name}: this week, no day yet. Put it on a day from the Plan.`;
+            } else {
+              const res = await addToMake({ id: meal.id, name: meal.name, slug }, cook);
+              if (!res.ok) { go.disabled = false; showToast('That did not save.'); return; }
+              words = `${meal.name} is on To make ${cook ? `for ${dayLabel(cook).toLowerCase() === 'today' ? 'today' : longDay(cook)}` : 'this week'}.`;
+              if (eat !== 'none') {
+                // Eaten on another day: it is cooked already by then, so it
+                // is not bought or cooked twice.
+                const keys = planKeys(eat);
+                let res2 = await addPlanEntry({ meal_id: meal.id, day_of_week: keys.day_of_week, slot, week_start: keys.week_start, is_leftover: true });
+                if (!res2.ok) res2 = await addToPool({ id: meal.id, name: meal.name, slug });
+                words += res2.ok ? ` Eaten on ${longDay(eat)}, ${slotWord}.` : '';
+              }
+            }
+            requestListSync();
+            api.close();
+            status.textContent = `${words} The shopping list will follow.`;
+            announce(status.textContent);
+          });
+        }
+      });
+    }
+    make.addEventListener('click', () => openMakeSheet(), { signal });
 
     function openPlanSheet() {
       openDaySheet({

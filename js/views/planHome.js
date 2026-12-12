@@ -1,4 +1,5 @@
-// js/views/planHome.js — 12 Dec 2026 v6
+// js/views/planHome.js — 12 Dec 2026 v7
+// v7: To make on the day and this week with no day yet; ?d= opens on a day (friction audit).
 // v6: dinner leads the day; other empty meals are small + buttons in one row (quick-use fix plan).
 // v5: a day's name starts with what it shows ("Wed 16: Wednesday 16 December, 1 planned"): the accessible name holds the visible words (WCAG 2.5.3 Label in Name, persona trace).
 // v4 (Graeme's sketch, 4 Dec 2026): a meal is a plate. Each slot opens its
@@ -65,6 +66,7 @@ import { plateHref, isSideMeal } from '../lib/plate.js';
 import { navigate } from '../router.js';
 import { daysFrom, entriesOn, entryWords, swapMoves } from './planDays.js';
 import { openFillSheet } from '../components/fillSheet.js';
+import { toMakeItems, makeOn, makeSometime, markMade, setMakeDay, makeDayOf } from '../data/toMake.js';
 import { ingredientsForEntries } from '../data/plannedIngredients.js';
 import { groupByMeal, computeMacros } from '../data/meals.js';
 import { dayNutrition, nutritionRows } from '../data/nutrition.js';
@@ -196,6 +198,12 @@ export function render(mountEl) {
   let weekOffset = readWeek();
   let days = daysFrom(addDays(today, weekOffset * 7));
   let selIso = days[0].iso;
+  // v7 (friction audit): #/plan-this-week?d=<date> opens on that day, so Back
+  // from Wednesday's plate comes back to Wednesday, not to today.
+  try {
+    const want = new URLSearchParams(String(window.location.hash || '').split('?')[1] || '').get('d');
+    if (want && days.some((d) => d.iso === want)) selIso = want;
+  } catch { /* fine */ }
   let entries = [];
   let members = [];
   let lists = readListsNow();
@@ -230,9 +238,14 @@ export function render(mountEl) {
   const daySection = el('section', { class: 'plan-home-day', 'aria-labelledby': 'plan-home-day-h' });
   const prepWrap = el('section', { class: 'plan-home-prep', 'aria-labelledby': 'plan-home-prep-h' });
   const listsWrap = el('section', { class: 'plan-home-lists', 'aria-label': 'Lists' });
+  // v7: To make (a bake, a batch for later), and this week with no day yet.
+  const makeWrap = el('section', { class: 'plan-home-make', 'aria-labelledby': 'plan-home-make-h' });
+  makeWrap.hidden = true;
+  const weekWrap = el('section', { class: 'plan-home-make', 'aria-labelledby': 'plan-home-week-h' });
+  weekWrap.hidden = true;
   const status = el('p', { class: 'field-hint plan-home-status', role: 'status' });
   const nutriWrap = el('section', { class: 'plan-home-nutri', 'aria-label': 'Nutrition for the day' });
-  page.append(top, status, daySection, nutriWrap, prepWrap, listsWrap);
+  page.append(top, status, daySection, makeWrap, nutriWrap, prepWrap, weekWrap, listsWrap);
 
   const bar = createActionBar({ label: 'Add a meal', onClick: () => primaryAction && primaryAction() });
   mountEl.appendChild(bar.element);
@@ -474,7 +487,7 @@ export function render(mountEl) {
     const ideas = poolOf(lists.lists, lists.items, today).flatMap((g) => g.items).length;
     const n = countedLists(lists.lists);
     const count = hearth() ? `${n} list${n === 1 ? '' : 's'}` : `${n} of ${FREE_LIMITS.lists} lists`;
-    const words = n ? [count, ideas ? `${ideas} not on a day yet` : ''].filter(Boolean).join(' · ') : '';
+    const words = n ? [count, ideas ? `${ideas} to eat, not on a day yet` : ''].filter(Boolean).join(' · ') : (ideas ? `${ideas} to eat, not on a day yet` : '');
     listsWrap.replaceChildren(el('a', { class: 'plan-home-card', href: '#/plan-lists' }, [
       el('span', { class: 'plan-home-icon', 'aria-hidden': 'true' }),
       el('span', { class: 'plan-home-name' }, [
@@ -543,8 +556,68 @@ export function render(mountEl) {
     paintDay();
     paintNutri();
     paintPrep();
+    paintMake();
     paintLists();
     paintPrimary();
+  }
+
+  // ---- To make, and this week with no day yet (v7) -------------------------------
+  // Graeme, 12 Dec 2026: cooking or baking that is not a meal on that day,
+  // cooking ahead for later in the week, and "this week, no day yet".
+  function makeRow(item, { chooseDay = false } = {}) {
+    const id = `make-${item.id}`;
+    const box = el('input', { type: 'checkbox', id });
+    box.checked = Boolean(item.done);
+    box.addEventListener('change', async () => {
+      const res = await markMade(item.id, box.checked);
+      if (destroyed) return;
+      if (!res.ok) { box.checked = !box.checked; showToast('That did not save. Try again.'); return; }
+      lists = readListsNow();
+      requestListSync();
+      announce(box.checked ? `${item.name}: made.` : `${item.name}: not made yet.`);
+      paintMake();
+      const again = document.getElementById(id); if (again) again.focus();
+    });
+    const label = el('label', { for: id, class: 'plan-make-name' }, [el('span', { text: item.name })]);
+    const row = el('li', { class: `plan-make-row${item.done ? ' is-done' : ''}` }, [box, label]);
+    if (item.library_slug || item.meal_id) {
+      const href = item.library_slug ? `#/recipe?r=${encodeURIComponent(item.library_slug)}` : `#/recipe?m=${encodeURIComponent(item.meal_id)}`;
+      row.appendChild(el('a', { class: 'plan-make-open', href, text: 'Recipe' }));
+    }
+    if (chooseDay) {
+      const pick = el('button', { type: 'button', class: 'btn btn-small', text: 'Choose a day' });
+      pick.addEventListener('click', () => openDaySheet({
+        opener: pick, title: `When will you make ${item.name}?`, todayIso: today, askSlot: false,
+        async onChoose({ iso }) {
+          const res = await setMakeDay(item.id, iso);
+          if (!res.ok) { showToast('That did not save. Try again.'); return false; }
+          lists = readListsNow();
+          const msg = `${item.name}: to make on ${longDay(iso)}.`;
+          showToast(msg); announce(msg); paintMake();
+          return true;
+        }
+      }));
+      row.appendChild(pick);
+    }
+    return row;
+  }
+  function paintMake() {
+    const items = toMakeItems(lists, today);
+    const on = makeOn(items, selIso, today);
+    const word = selIso === today ? 'today' : `on ${longDay(selIso).split(' ')[0]}`;
+    makeWrap.replaceChildren();
+    makeWrap.hidden = !on.length;
+    if (on.length) {
+      makeWrap.append(el('h2', { id: 'plan-home-make-h', text: `To make ${word}` }),
+        el('ul', { class: 'plain-list plan-make-list' }, on.map((i) => makeRow(i))));
+    }
+    const sometime = makeSometime(items);
+    weekWrap.replaceChildren();
+    weekWrap.hidden = !sometime.length;
+    if (sometime.length) {
+      weekWrap.append(el('h2', { id: 'plan-home-week-h', text: 'To make this week, no day yet' }),
+        el('ul', { class: 'plain-list plan-make-list' }, sometime.map((i) => makeRow(i, { chooseDay: true }))));
+    }
   }
 
   // ---- Doing --------------------------------------------------------------------

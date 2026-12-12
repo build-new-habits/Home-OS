@@ -1,4 +1,5 @@
-// js/views/planList.js — 5 Dec 2026 v9
+// js/views/planList.js — 12 Dec 2026 v10
+// v10: To make groups read as days.
 // v9: an ideas list ("Lunch ideas") says what it is: it shows on every lunch plate,
 // and picking from it there never uses it up. No shopping days for it.
 // v8 (Graeme, 4 Dec 2026): shopping days for an event list. Each thing the
@@ -57,6 +58,15 @@ import {
   addItems, updateItem, updateList, setGroup, removeItems, restoreItems, placeItems, takeOff, SLOTS, MAX_GROUP,
   copyList, sameDayNextYear, copiedDays, setItemsDone, canManage, myUserId, visibilityWords, VISIBILITY, mayStartList,
   MAX_SHOP_DAYS, SHOP_DAY_LABELS, addDays as addDaysIso, ideasSlotOf } from '../data/planLists.js';
+
+// 12 Dec 2026: on To make, a group is the day it is made ("2026-12-13") or
+// "this-week"; those read as days, not codes.
+function groupWords(name) {
+  if (!name) return 'Not in a group';
+  if (name === 'this-week') return 'This week, no day yet';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(name)) return longDay(name);
+  return name;
+}
 import { eventShopping, addShopDay, removeShopDay, moveToDay, sendDay, countWords } from '../data/eventShopping.js';
 
 function todayIso(now = new Date()) {
@@ -187,7 +197,7 @@ export function render(mountEl) {
           announceCount();
         });
         section.appendChild(el('div', { class: 'list-group-head' }, [
-          el('h2', { id: headId, text: group.name || 'Not in a group' }), pick
+          el('h2', { id: headId, text: groupWords(group.name) }), pick
         ]));
       }
       const pills = el('ul', { class: 'list-pills' });
