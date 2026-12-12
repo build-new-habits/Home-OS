@@ -102,7 +102,42 @@ Tap counts include opening a dropdown and choosing from it, which counts as two 
 - Busy parent: 9/10 ★★★★★.
 - **Average 8/10, about 4★.**
 
-## What drags the scores down now (the work list)
+## Third pass: the fix plan (PRs #237–#239), reassessed 12 Dec 2026
+
+Plan: `QUICK_USE_FIX_PLAN_2026-12-12.md` in the project.
+
+**What was done**
+- **Photo priority sets** (PR #237).
+  - `photo_priority.mjs` asks the idea engine what it offers across the coming year and each day feel, and ranks the 480 suggested dishes with no photo.
+  - The top 200 are five priority sets (`prio-SS/NN.jpg`), first on the copy page.
+  - They're handed to the photo chat (`PHOTO_PRIORITY_HANDOFF.md`).
+- **Dinner leads the day.** Empty breakfast, lunch, snacks and drinks are small "+" buttons in one row.
+- **Choose a meal:** Meal time, Time to cook and Budget stay on show; the rest go under More filters. The first meal card moved from below the fold to 607 px.
+- **Library:** four quick chips and Favourites stay on show. The first recipe moved from 625 px to 521 px (905 px at the start of the day).
+- **The day's feel:** "Use this for every day of the week".
+- **The plate:** "For 1 person · cooking for more? Change" until someone is set up.
+- **Fill the week:** a photo beside each idea, and Another idea follows the day's feel.
+- **Found in the re-run and fixed:** a salad added from Goes with was badged "Main". Goes with sides now count as sides (PR #239).
+
+**Re-run results**
+- Persona trace: 15/15.
+- axe: clean on Plan, the plate, Choose a meal and the library.
+- All gates pass.
+
+| Persona | Taps now | Score now | Was (start of day) |
+|---|---|---|---|
+| Graeme | 6 plan-first, 7 library-first | **8/10 ★★★★☆**, 9 once the priority photos land | 6/10 |
+| First-timer | 5 | **9/10 ★★★★★** | 5/10 |
+| Student | about 17 (Budget set once) | **8/10 ★★★★☆** | 4/10 |
+| Busy parent | 4, list 371 words | **9/10 ★★★★★** | 4/10 |
+| **Average** | | **8.5/10, about 4.5★** | 4.8/10 |
+
+**What they'd still say**
+- **Graeme:** "Most idea cards and the Fill sheet still show a plain tile." This is the photo backlog; the priority sets fix it first.
+- **Student:** "Free still plans one day at a time." By design: it's the pull to Hearth.
+- **Busy parent:** "The Fill sheet rows are tall now there are photos; seven dinners need a scroll." Minor.
+
+## Earlier work list (from the second pass)
 
 | # | Fix | Lifts |
 |---|---|---|
