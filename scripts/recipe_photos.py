@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-# scripts/recipe_photos.py — 1 Dec 2026 v8
+# scripts/recipe_photos.py — 12 Dec 2026 v9
+# v9: priority sets first. Graeme, 12 Dec 2026: take the photos the app
+# suggests most first. scripts/photo_priority.mjs ranks the dishes without a
+# photo by how often Ideas for <day>, Fill the week and the first run offer
+# them; this makes them into their own fixed grids (photo_priority_grids.json),
+# saved as prio-SS/NN.jpg, and puts them at the top of the copy page. The
+# ordinary sets are untouched: a set-SS/NN.jpg still means the same grid.
 # v8: ingredient notes go in brackets and the prompt says never to write them on
 # the picture (set 09 came back with "Made with:" captions printed on photos).
 # v7: grids of four across the whole list, in sets of ten prompts (40 dishes
@@ -189,6 +195,22 @@ GRID_POSITIONS = {
 
 
 GRIDS = os.path.join(REPO, 'Docs', 'Current', 'photo_grids.json')
+PRIO_GRIDS = os.path.join(REPO, 'Docs', 'Current', 'photo_priority_grids.json')
+PRIO_RANK = os.path.join(REPO, 'Docs', 'Current', 'photo_priority.json')
+
+
+def priority_grids(have, top=200):
+    """The most-suggested dishes without a photo, in grids of four, fixed once
+    made (a prio-01/03.jpg always means the same four dishes)."""
+    grids = json.load(open(PRIO_GRIDS))['grids'] if os.path.exists(PRIO_GRIDS) else []
+    placed = {x for g in grids for x in g}
+    ranked = json.load(open(PRIO_RANK))['ranked'] if os.path.exists(PRIO_RANK) else []
+    queue = [r['slug'] for r in ranked if r['slug'] not in have and r['slug'] not in placed][:max(0, top - len(placed))]
+    queue = queue[:len(queue) - len(queue) % 4] if len(queue) > 4 else queue
+    grids += [queue[i:i + 4] for i in range(0, len(queue), 4)]
+    json.dump({'note': 'Priority grid n is set prio-SS (SS=(n-1)//10+1), photo NN=((n-1)%10)+1. Do not reorder.',
+               'grids': grids}, open(PRIO_GRIDS, 'w'), indent=1)
+    return grids
 
 
 def fixed_grids(batches, have):
@@ -276,6 +298,21 @@ def write_prompts():
             out.append('```')
             out.append('')
     page = []
+    pout = ['# Recipe photo prompts: most suggested first', '',
+            'The dishes the app offers most (Ideas for a day, Fill the week, first run) that have no photo yet,',
+            'ranked by scripts/photo_priority.mjs. Four photos a prompt, ten prompts a set.',
+            'Save each picture as the name above its prompt, for example `prio-01/07.jpg`, and drop them into a Home OS chat.', '']
+    for gnum, grid in enumerate(priority_grids(have), start=1):
+        rs = [by[x] for x in grid if x in by]
+        if not rs or all(r['slug'] in have for r in rs):
+            continue
+        sset, n = (gnum - 1) // 10 + 1, (gnum - 1) % 10 + 1
+        prompt = grid_prompt(rs, ref, gnum)
+        save = f'prio-{sset:02d}/{n:02d}.jpg'
+        page.append({'b': f'P{sset}', 'n': n, 'slug': f'prio-{gnum:03d}', 'save': save,
+                     'name': ' · '.join(r['name'] for r in rs), 'g': 'Most suggested', 'p': prompt})
+        pout += [f'**Priority set {sset:02d} · {n:02d}** — save as `{save}`', '', '```text', prompt, '```', '']
+    open(os.path.join(REPO, 'Docs', 'Current', 'PHOTO_PRIORITY_PROMPTS.md'), 'w').write('\n'.join(pout))
     gout = ['# Recipe photo prompts: grids of four', '',
             'Each prompt makes four photos in one picture. Ten prompts make a set (40 dishes).',
             'Save each picture as the name above its prompt, for example `set-02/07.jpg`, and drop them into a Home OS chat.', '']
@@ -359,6 +396,9 @@ def add_photos(folder):
     work = []
     sm = re.search(r'set-(\d+)', os.path.basename(os.path.normpath(folder)))
     grids = json.load(open(GRIDS))['grids'] if sm and os.path.exists(GRIDS) else []
+    pm = re.search(r'prio-(\d+)', os.path.basename(os.path.normpath(folder)))
+    if pm and os.path.exists(PRIO_GRIDS):
+        sm, grids = pm, json.load(open(PRIO_GRIDS))['grids']
     for fname in sorted(os.listdir(folder)):
         stem, ext = os.path.splitext(fname)
         if sm and stem.isdigit() and ext.lower() in ('.png', '.jpg', '.jpeg', '.webp'):
