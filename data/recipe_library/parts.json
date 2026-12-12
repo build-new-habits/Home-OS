@@ -20758,13 +20758,15 @@
     "vegan",
     "dairy_free"
    ],
+   "prep_minutes": 8,
    "cook_minutes": 20,
    "method_note": "Part of Root vegetable stew with herb dumplings, on its own.",
    "ingredients": [
     {
      "ref": "stock-vegetable",
      "quantity": 1200,
-     "unit": "ml"
+     "unit": "ml",
+     "prep": "made up hot"
     },
     {
      "ref": "flour-self-raising",
@@ -20779,17 +20781,50 @@
     {
      "ref": "fresh-parsley",
      "quantity": 15,
-     "unit": "g"
+     "unit": "g",
+     "prep": "finely chopped"
     }
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:flour-self-raising}}, {{ing:suet-vegetable}} and chopped {{ing:fresh-parsley}} with cold water to a soft dough."
+     "step_group": "Get ready",
+     "instruction": "Make up {{ing:stock-vegetable}} in the jug. Chop {{ing:fresh-parsley}}. About 3 minutes.",
+     "about_min": 3
     },
     {
-     "instruction": "Roll into 8 balls. Sit on the stew. Cover. Simmer 20 minutes, until risen and fluffy.",
-     "duration_min": 20
+     "step_group": "Dumplings",
+     "instruction": "Mix {{ing:flour-self-raising}}, {{ing:suet-vegetable}} and the parsley with about 6 tbsp cold water. About 3 minutes.",
+     "about_min": 3,
+     "while_waiting": true,
+     "how": "Do this in the stew's last 10 minutes. Add the water a tablespoon at a time, mixing with the table knife.",
+     "look_for": "A soft, slightly sticky dough that holds together. Dry and cracking: another tablespoon of water."
+    },
+    {
+     "step_group": "Dumplings",
+     "instruction": "With floured hands, roll the dough into 8 balls. About 2 minutes.",
+     "about_min": 2,
+     "while_waiting": true,
+     "how": "Roll lightly. Pressed hard, they turn heavy."
+    },
+    {
+     "step_group": "Dumplings",
+     "instruction": "Sit the dumplings on the stew. Cover. Simmer on low for 20 minutes, until risen.",
+     "duration_min": 20,
+     "how": "Space them out; they double in size. Keep the lid on so the steam cooks them.",
+     "look_for": "Doubled, fluffy inside when you break one open. Doughy in the middle: 5 minutes more with the lid on."
     }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a sieve",
+    "a measuring jug",
+    "a large casserole or deep pan with a lid",
+    "a wooden spoon",
+    "a mixing bowl",
+    "a table knife",
+    "a ladle"
    ]
   },
   {
@@ -24215,6 +24250,82 @@
    ]
   },
   {
+   "slug": "part-win-buttery-mash-mash",
+   "name": "Mash (from Buttery mash)",
+   "part": "Mash",
+   "part_of": {
+    "slug": "win-buttery-mash",
+    "name": "Buttery mash"
+   },
+   "cuisine": "Winter",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 5,
+   "cook_minutes": 2,
+   "method_note": "Part of Buttery mash, on its own.",
+   "ingredients": [
+    {
+     "ref": "butter-unsalted",
+     "quantity": 50,
+     "unit": "g",
+     "prep": "cubed"
+    },
+    {
+     "ref": "milk-whole",
+     "quantity": 150,
+     "unit": "ml"
+    },
+    {
+     "ref": "salt",
+     "quantity": 2.5,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Cube {{ing:butter-unsalted}}. Measure {{ing:milk-whole}} into the small pan. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Mash",
+     "instruction": "Drain. Leave in the pan off the heat for 2 minutes to steam dry.",
+     "duration_min": 2,
+     "look_for": "The potatoes look dull and floury, with no water in the pan.",
+     "technique": "drain-safely"
+    },
+    {
+     "step_group": "Mash",
+     "instruction": "Mash with the butter and warm milk. About 3 minutes.",
+     "about_min": 3,
+     "how": "Mash the butter in first, then add the milk a little at a time.",
+     "look_for": "Smooth and soft, with no lumps. Stop once smooth: overworked mash turns gluey.",
+     "technique": "mash-potatoes"
+    },
+    {
+     "step_group": "Mash",
+     "instruction": "Stir in {{ing:salt}}. Taste. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains milk.",
+     "technique": "season-taste"
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a large saucepan",
+    "a small saucepan",
+    "a colander",
+    "a potato masher"
+   ]
+  },
+  {
    "slug": "part-xmas-mustard-mash-mash",
    "name": "Mash (from Buttery mustard mash)",
    "part": "Mash",
@@ -24320,6 +24431,57 @@
     "a large saucepan with a lid",
     "a colander",
     "a potato masher"
+   ]
+  },
+  {
+   "slug": "part-win-carrot-swede-mash-mash",
+   "name": "Mash (from Carrot and swede mash)",
+   "part": "Mash",
+   "part_of": {
+    "slug": "win-carrot-swede-mash",
+    "name": "Carrot and swede mash"
+   },
+   "cuisine": "Winter",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 2,
+   "method_note": "Part of Carrot and swede mash, on its own.",
+   "ingredients": [
+    {
+     "ref": "butter-unsalted",
+     "quantity": 30,
+     "unit": "g"
+    },
+    {
+     "ref": "black-pepper-ground",
+     "quantity": 2.5,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "instruction": "Drain well. Leave in the colander for 2 minutes to steam dry.",
+     "duration_min": 2,
+     "look_for": "No water pooling. Wet swede makes a watery mash.",
+     "technique": "drain-safely"
+    },
+    {
+     "instruction": "Mash in the pan with {{ing:butter-unsalted}}. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "As smooth or rough as you like; the carrot keeps a little texture.",
+     "technique": "mash-potatoes"
+    },
+    {
+     "instruction": "Season with {{ing:black-pepper-ground}}. Stir. About 1 minute.",
+     "about_min": 1,
+     "note": "Contains milk."
+    }
    ]
   },
   {
@@ -34517,6 +34679,115 @@
    ]
   },
   {
+   "slug": "part-win-fish-pie-sauce",
+   "name": "Sauce (from Classic fish pie)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "win-fish-pie",
+    "name": "Classic fish pie"
+   },
+   "cuisine": "Winter",
+   "budget_tier": "everyday",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [],
+   "prep_minutes": 6,
+   "cook_minutes": 7,
+   "method_note": "Part of Classic fish pie, on its own.",
+   "ingredients": [
+    {
+     "ref": "butter-unsalted",
+     "quantity": 60,
+     "unit": "g",
+     "prep": "a third (about 20 g) kept for the mash"
+    },
+    {
+     "ref": "milk-whole",
+     "quantity": 600,
+     "unit": "ml"
+    },
+    {
+     "ref": "flour-plain",
+     "quantity": 45,
+     "unit": "ml"
+    },
+    {
+     "ref": "peas-frozen",
+     "quantity": 150,
+     "unit": "g"
+    },
+    {
+     "ref": "fresh-parsley",
+     "quantity": 15,
+     "unit": "g",
+     "prep": "finely chopped"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}}. Cut off a third, about 20 g, for the mash. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Measure {{ing:flour-plain}} and {{ing:peas-frozen}}. Keep the peas frozen. About 1 minute.",
+     "about_min": 1
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium heat, melt the rest of the butter in the medium pan, about 1 minute.",
+     "duration_min": 1,
+     "look_for": "Melted and foaming. Browning means the heat is too high."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Stir in the flour. Cook for 1 minute, stirring.",
+     "duration_min": 1,
+     "look_for": "A smooth, bubbling paste that smells a little like biscuits. It should stay pale.",
+     "technique": "roux"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Whisk in the warm milk a little at a time over 5 minutes, until thick.",
+     "duration_min": 5,
+     "how": "Add a splash, whisk until smooth, then add the next. Keep whisking into the corners of the pan.",
+     "look_for": "Smooth and thick enough to coat the back of a spoon, like custard. Lumps: take it off the heat and whisk hard.",
+     "technique": "roux"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Off the heat, flake in the fish. Stir in the peas and parsley. About 3 minutes.",
+     "about_min": 3,
+     "how": "Pull off any skin and feel for bones as you flake. Fold gently so the fish stays in big pieces.",
+     "look_for": "Large flakes of fish through the sauce, not a paste."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Spoon the filling into the baking dish. About 1 minute.",
+     "about_min": 1
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large saucepan",
+    "a vegetable peeler",
+    "a sharp knife and chopping board",
+    "a grater",
+    "a wide, shallow pan for the fish",
+    "a slotted spoon",
+    "a plate",
+    "a measuring jug",
+    "a medium saucepan",
+    "a whisk",
+    "a colander",
+    "a potato masher",
+    "a deep baking dish (about 2 litres)",
+    "a baking tray",
+    "oven gloves"
+   ]
+  },
+  {
    "slug": "part-goan-fish-curry-sauce",
    "name": "Sauce (from Coconut fish curry, Goan style)",
    "part": "Sauce",
@@ -36228,6 +36499,108 @@
     "a whisk",
     "a wide-necked food flask",
     "a lunch box with an ice pack"
+   ]
+  },
+  {
+   "slug": "part-win-macaroni-cheese-sauce",
+   "name": "Sauce (from Macaroni cheese)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "win-macaroni-cheese",
+    "name": "Macaroni cheese"
+   },
+   "cuisine": "Winter",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [
+    "vegetarian"
+   ],
+   "prep_minutes": 7,
+   "cook_minutes": 8,
+   "method_note": "Part of Macaroni cheese, on its own.",
+   "ingredients": [
+    {
+     "ref": "butter-unsalted",
+     "quantity": 50,
+     "unit": "g"
+    },
+    {
+     "ref": "flour-plain",
+     "quantity": 50,
+     "unit": "g"
+    },
+    {
+     "ref": "milk-whole",
+     "quantity": 800,
+     "unit": "ml"
+    },
+    {
+     "ref": "cheddar-cheese",
+     "quantity": 250,
+     "unit": "g",
+     "prep": "grated"
+    },
+    {
+     "ref": "mustard-dijon",
+     "quantity": 5,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Grate {{ing:cheddar-cheese}}. Set a large handful aside for the top. About 4 minutes.",
+     "about_min": 4
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh {{ing:butter-unsalted}} and {{ing:flour-plain}}. Measure {{ing:milk-whole}} into the jug. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "On a medium heat, melt the butter in the medium pan, about 1 minute.",
+     "duration_min": 1,
+     "while_waiting": true,
+     "look_for": "Melted and foaming. Browning means the heat is too high."
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Stir in the flour. Cook for 1 minute, stirring.",
+     "duration_min": 1,
+     "while_waiting": true,
+     "look_for": "A smooth, bubbling paste that smells a little like biscuits. It should stay pale.",
+     "technique": "roux"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Whisk in the milk a splash at a time over 6 minutes, until thick.",
+     "duration_min": 6,
+     "how": "Whisk each splash smooth before adding the next, and reach into the corners.",
+     "look_for": "Smooth, gently bubbling and thick enough to coat the back of a spoon. Lumps: off the heat and whisk hard.",
+     "technique": "roux"
+    },
+    {
+     "step_group": "The sauce",
+     "instruction": "Off the heat, stir in most of the cheese and {{ing:mustard-dijon}}. About 1 minute.",
+     "about_min": 1,
+     "look_for": "Melted, smooth and glossy. Grainy or oily means it got too hot: keep it off the heat."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large saucepan for the pasta",
+    "a colander",
+    "a medium saucepan",
+    "a whisk",
+    "a wooden spoon",
+    "a grater",
+    "a measuring jug",
+    "a sharp knife and chopping board",
+    "a baking dish (about 2 litres)",
+    "a baking tray",
+    "oven gloves"
    ]
   },
   {
@@ -40114,6 +40487,84 @@
    ]
   },
   {
+   "slug": "part-win-sticky-date-pudding-sauce",
+   "name": "Sauce (from Vegan sticky date pudding)",
+   "part": "Sauce",
+   "part_of": {
+    "slug": "win-sticky-date-pudding",
+    "name": "Vegan sticky date pudding"
+   },
+   "cuisine": "Winter",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 8,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 4,
+   "cook_minutes": 4,
+   "method_note": "Part of Vegan sticky date pudding, on its own.",
+   "ingredients": [
+    {
+     "ref": "dairy-free-spread",
+     "quantity": 125,
+     "unit": "g",
+     "prep": "half for the sponge, half for the sauce"
+    },
+    {
+     "ref": "sugar-muscovado",
+     "quantity": 175,
+     "unit": "g",
+     "prep": "100 g for the sponge, the rest for the sauce"
+    },
+    {
+     "ref": "golden-syrup",
+     "quantity": 45,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh half of {{ing:dairy-free-spread}}, about 60 g, into the bowl. Keep the rest. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh 100 g of {{ing:sugar-muscovado}} into the bowl. Keep the rest. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "On a medium heat, melt the rest of the spread and sugar with the syrup, about 2 minutes.",
+     "duration_min": 2,
+     "while_waiting": true,
+     "look_for": "Melted, with the sugar dissolved."
+    },
+    {
+     "step_group": "Sauce",
+     "instruction": "Bubble for 2 minutes, stirring, until glossy.",
+     "duration_min": 2,
+     "while_waiting": true,
+     "look_for": "A glossy, thickened toffee sauce. A burnt-sugar smell means it has gone too far."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a 20 cm square tin",
+    "baking paper",
+    "a sharp knife and chopping board",
+    "scales",
+    "a small saucepan",
+    "a mixing bowl",
+    "a wooden spoon or electric whisk",
+    "a skewer",
+    "oven gloves"
+   ]
+  },
+  {
    "slug": "part-xmas-vegan-sticky-toffee-sauce",
    "name": "Sauce (from Vegan sticky toffee pudding)",
    "part": "Sauce",
@@ -41308,6 +41759,100 @@
    ]
   },
   {
+   "slug": "part-win-sticky-date-pudding-sponge",
+   "name": "Sponge (from Vegan sticky date pudding)",
+   "part": "Sponge",
+   "part_of": {
+    "slug": "win-sticky-date-pudding",
+    "name": "Vegan sticky date pudding"
+   },
+   "cuisine": "Winter",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 8,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy_free"
+   ],
+   "prep_minutes": 13,
+   "cook_minutes": 30,
+   "method_note": "Part of Vegan sticky date pudding, on its own.",
+   "ingredients": [
+    {
+     "ref": "dates-pitted",
+     "quantity": 20,
+     "unit": "item",
+     "prep": "chopped (1 cm)"
+    },
+    {
+     "ref": "dairy-free-spread",
+     "quantity": 125,
+     "unit": "g",
+     "prep": "half for the sponge, half for the sauce"
+    },
+    {
+     "ref": "sugar-muscovado",
+     "quantity": 175,
+     "unit": "g",
+     "prep": "100 g for the sponge, the rest for the sauce"
+    },
+    {
+     "ref": "flour-self-raising",
+     "quantity": 175,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Chop {{ing:dates-pitted}} into 1 cm pieces. About 4 minutes.",
+     "about_min": 4
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh half of {{ing:dairy-free-spread}}, about 60 g, into the bowl. Keep the rest. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Weigh 100 g of {{ing:sugar-muscovado}} into the bowl. Keep the rest. About 2 minutes.",
+     "about_min": 2
+    },
+    {
+     "step_group": "Sponge",
+     "instruction": "Beat the spread and sugar in the bowl until fluffy. About 3 minutes.",
+     "about_min": 3,
+     "look_for": "Paler and lighter, with no streaks of spread.",
+     "technique": "cream-butter-sugar"
+    },
+    {
+     "step_group": "Sponge",
+     "instruction": "Stir in the dates and flour until no streaks remain. About 2 minutes.",
+     "about_min": 2,
+     "technique": "fold"
+    },
+    {
+     "step_group": "Sponge",
+     "instruction": "Spread in the tin. Bake at 180C for 30 minutes, until firm.",
+     "duration_min": 30,
+     "look_for": "Risen and springy, and a skewer comes out clean or with a few moist crumbs. Wet batter on it: 5 minutes more."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a 20 cm square tin",
+    "baking paper",
+    "a sharp knife and chopping board",
+    "scales",
+    "a small saucepan",
+    "a mixing bowl",
+    "a wooden spoon or electric whisk",
+    "a skewer",
+    "oven gloves"
+   ]
+  },
+  {
    "slug": "part-xmas-vegan-sticky-toffee-sponge",
    "name": "Sponge (from Vegan sticky toffee pudding)",
    "part": "Sponge",
@@ -42263,6 +42808,54 @@
     "a shallow metal tray or dish (about 20 x 30 cm)",
     "a fork",
     "6 small glasses"
+   ]
+  },
+  {
+   "slug": "part-win-poached-pears-syrup",
+   "name": "Syrup (from Spiced poached pears)",
+   "part": "Syrup",
+   "part_of": {
+    "slug": "win-poached-pears",
+    "name": "Spiced poached pears"
+   },
+   "cuisine": "Winter",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 4,
+   "dietary_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "prep_minutes": 6,
+   "cook_minutes": 5,
+   "method_note": "Part of Spiced poached pears, on its own.",
+   "ingredients": [
+    {
+     "ref": "sugar-caster",
+     "quantity": 150,
+     "unit": "g"
+    },
+    {
+     "ref": "pear",
+     "quantity": 4,
+     "unit": "item",
+     "prep": "peeled, stalks left on"
+    }
+   ],
+   "steps": [
+    {
+     "instruction": "On a medium-low heat, stir for 5 minutes, until the sugar dissolves.",
+     "duration_min": 5,
+     "look_for": "Clear syrup with no gritty sugar on the spoon or the bottom of the pan."
+    },
+    {
+     "instruction": "Peel {{ing:pear}}, keeping the stalks. Slice a thin piece off each base. About 6 minutes.",
+     "about_min": 6,
+     "while_waiting": true,
+     "how": "Peel them while the syrup heats; peeled pears go brown if they wait. The flat base lets them stand up to serve."
+    }
    ]
   },
   {
