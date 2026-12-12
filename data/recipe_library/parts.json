@@ -10040,6 +10040,94 @@
    ]
   },
   {
+   "slug": "part-win-scotch-broth-broth",
+   "name": "Broth (from Scotch broth)",
+   "part": "Broth",
+   "part_of": {
+    "slug": "win-scotch-broth",
+    "name": "Scotch broth"
+   },
+   "cuisine": "Winter",
+   "budget_tier": "budget",
+   "default_slot": "dinner",
+   "default_serves": 6,
+   "dietary_tags": [
+    "dairy_free"
+   ],
+   "prep_minutes": 6,
+   "cook_minutes": 78,
+   "method_note": "Part of Scotch broth, on its own.",
+   "ingredients": [
+    {
+     "ref": "lamb-diced",
+     "quantity": 300,
+     "unit": "g",
+     "prep": "large pieces of fat trimmed off"
+    },
+    {
+     "ref": "pearl-barley",
+     "quantity": 80,
+     "unit": "g",
+     "prep": "rinsed"
+    },
+    {
+     "ref": "stock-cube",
+     "quantity": 1,
+     "unit": "item"
+    }
+   ],
+   "steps": [
+    {
+     "step_group": "Get ready",
+     "instruction": "Rinse {{ing:pearl-barley}} in the sieve under the cold tap. About 1 minute.",
+     "about_min": 1,
+     "look_for": "The water running off is clearer, not milky."
+    },
+    {
+     "step_group": "Get ready",
+     "instruction": "Trim any big lumps of fat from {{ing:lamb-diced}}. Wash your hands afterwards. About 3 minutes.",
+     "about_min": 3
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Put the lamb, barley and {{ing:stock-cube}} in the pan with 1.5 litres of water. About 2 minutes.",
+     "about_min": 2,
+     "how": "Crumble the stock cube in with your fingers."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "On a high heat, bring to the boil, about 8 minutes. Skim off any grey foam.",
+     "duration_min": 8,
+     "how": "Lift the foam off with a large spoon and throw it away. It keeps the broth clear.",
+     "look_for": "Rolling bubbles all over. The grey froth is protein from the meat and is harmless, only cloudy."
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Turn to low. Simmer half-covered for 40 minutes.",
+     "duration_min": 40,
+     "look_for": "Small, lazy bubbles only. A hard boil makes the lamb tough and the broth cloudy.",
+     "technique": "simmer"
+    },
+    {
+     "step_group": "The broth",
+     "instruction": "Add the bowl of vegetables. Simmer 30 minutes more, until everything is tender.",
+     "duration_min": 30,
+     "how": "Stir now and then so the barley does not stick to the bottom.",
+     "look_for": "Barley plump and soft with a little chew. Swede soft to a knife. Lamb tender. Very thick: add a splash of boiling water."
+    }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large pan with a lid (at least 4 litres)",
+    "a sieve",
+    "a sharp knife and chopping board",
+    "a vegetable peeler",
+    "a colander",
+    "a large bowl",
+    "a ladle"
+   ]
+  },
+  {
    "slug": "part-st-fish-mussels-steamed-broth",
    "name": "Broth (from Steamed mussels with lemongrass and coconut)",
    "part": "Broth",
@@ -20590,6 +20678,7 @@
    "dietary_tags": [
     "dairy_free"
    ],
+   "prep_minutes": 7,
    "cook_minutes": 25,
    "method_note": "Part of Beef stew with dumplings, on its own.",
    "ingredients": [
@@ -20611,12 +20700,45 @@
    ],
    "steps": [
     {
-     "instruction": "Mix {{ing:flour-self-raising}} and {{ing:suet-vegetable}} with cold water to a soft dough."
+     "step_group": "Get ready",
+     "instruction": "Toss the beef in {{ing:flour-plain}} in the bowl. About 2 minutes.",
+     "about_min": 2,
+     "look_for": "A thin, even dusting on every piece. Shake off the extra."
     },
     {
-     "instruction": "Roll into 8 balls. Sit on the stew. Cook uncovered 25 minutes, until risen.",
-     "duration_min": 25
+     "step_group": "Dumplings",
+     "instruction": "Mix {{ing:flour-self-raising}} and {{ing:suet-vegetable}} with about 6 tbsp cold water to a soft dough. About 3 minutes.",
+     "about_min": 3,
+     "while_waiting": true,
+     "how": "Do this in the last 10 minutes of the stew. Add the water a tablespoon at a time, mixing with a table knife.",
+     "look_for": "Soft, a little sticky, and holding together. Dry and cracking: another tablespoon of water."
+    },
+    {
+     "step_group": "Dumplings",
+     "instruction": "With floured hands, roll the dough into 8 balls. About 2 minutes.",
+     "about_min": 2,
+     "while_waiting": true,
+     "how": "Roll lightly. Pressed hard, they turn heavy."
+    },
+    {
+     "step_group": "Dumplings",
+     "instruction": "Sit the dumplings on the stew. Bake uncovered at 160C for 25 minutes, until risen.",
+     "duration_min": 25,
+     "how": "Use oven gloves: the lid and pot are very hot. Space the dumplings out; they double in size.",
+     "look_for": "Doubled, fluffy inside and golden on top. Doughy when you break one open: 5 minutes more."
     }
+   ],
+   "detail": 2,
+   "equipment": [
+    "a large flameproof casserole with a lid",
+    "a sharp knife and chopping board",
+    "a vegetable peeler",
+    "a mixing bowl",
+    "a plate",
+    "a measuring jug",
+    "a wooden spoon",
+    "tongs",
+    "oven gloves"
    ]
   },
   {
