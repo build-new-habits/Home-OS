@@ -1,4 +1,6 @@
-// js/components/daySheet.js — 30 Nov 2026 v1
+// js/components/daySheet.js — 12 Dec 2026 v2
+// v2: allowPool adds "Not on a day yet" first: for when you know you want
+//     it but not when (persona trace J1.pool). onChoose gets { pool: true }.
 // v1: the one way to choose a day and a meal, shared by Lists and Days.
 //
 // Native radios with visible labels (no custom widgets to get wrong), the
@@ -25,16 +27,18 @@ import { dayChoices, longDay, needsHearth, SLOTS, FREE_DAYS_AHEAD } from '../dat
  * @param {number} [o.count]         how many things (asks together or apart when > 1)
  * @param {boolean} [o.spread]       start on one a day
  * @param {boolean} [o.askSlot=true]
+ * @param {boolean} [o.allowPool]   offer "Not on a day yet" (onChoose gets { pool: true })
  * @param {(choice: { iso, slot, spread }) => Promise<boolean>} o.onChoose  true closes the sheet
  * @param {() => void} [o.onClose]
  */
 export function openDaySheet({ opener, title, subtitle = '', todayIso, iso, slot = 'dinner', count = 1, spread = false,
-  askSlot = true, onChoose, onClose }) {
+  askSlot = true, allowPool = false, onChoose, onClose }) {
   const hearth = isHearth();
   const days = dayChoices(todayIso, hearth ? 14 : FREE_DAYS_AHEAD + 1);
   let day = iso && iso >= todayIso ? iso : days[0].iso;
   let meal = slot;
   let apart = count > 1 && spread;
+  let pooled = false;
   const uid = Math.random().toString(36).slice(2, 7);
 
   openDetailSheet({
@@ -45,11 +49,17 @@ export function openDaySheet({ opener, title, subtitle = '', todayIso, iso, slot
     build(body, api) {
       const dayField = el('fieldset', { class: 'list-days' }, [el('legend', { text: 'Which day' })]);
       const dayList = el('div', { class: 'list-day-options' });
+      if (allowPool) {
+        const rid = `day-${uid}-pool`;
+        const radio = el('input', { type: 'radio', name: `day-${uid}`, id: rid, value: 'pool' });
+        radio.addEventListener('change', () => { pooled = true; other.value = ''; label(); });
+        dayList.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text: 'Not on a day yet' })]));
+      }
       for (const d of days) {
         const rid = `day-${uid}-${d.iso}`;
         const radio = el('input', { type: 'radio', name: `day-${uid}`, id: rid, value: d.iso });
         radio.checked = d.iso === day;
-        radio.addEventListener('change', () => { day = d.iso; other.value = ''; label(); });
+        radio.addEventListener('change', () => { pooled = false; day = d.iso; other.value = ''; label(); });
         dayList.appendChild(el('label', { for: rid, class: 'list-day-option' }, [radio, el('span', { text: d.short })]));
       }
       dayField.appendChild(dayList);
@@ -60,6 +70,7 @@ export function openDaySheet({ opener, title, subtitle = '', todayIso, iso, slot
       other.setAttribute('aria-describedby', otherHint.id);
       other.addEventListener('change', () => {
         if (!other.value) return;
+        pooled = false;
         day = other.value;
         for (const r of dayList.querySelectorAll('input')) r.checked = r.value === day;
         label();
@@ -92,11 +103,20 @@ export function openDaySheet({ opener, title, subtitle = '', todayIso, iso, slot
       }
 
       const go = el('button', { type: 'button', class: 'btn btn-primary list-place-go' });
-      function label() { go.textContent = apart ? `Start on ${longDay(day)}` : `Put on ${longDay(day)}`; }
+      function label() { go.textContent = pooled ? 'Keep it, not on a day yet' : apart ? `Start on ${longDay(day)}` : `Put on ${longDay(day)}`; }
       label();
       body.appendChild(go);
 
       go.addEventListener('click', async () => {
+        if (pooled) {
+          go.disabled = true;
+          go.textContent = 'Saving…';
+          const kept = await onChoose({ pool: true, slot: meal });
+          go.disabled = false;
+          label();
+          if (kept) api.close();
+          return;
+        }
         if (!hearth && needsHearth(day, todayIso)) { await showHearthCard('planAhead'); return; }
         if (!hearth && askSlot && meal !== 'dinner') { await showHearthCard('planSlots'); return; }
         if (day < todayIso) { announce('Choose today or a day ahead.'); return; }

@@ -92,14 +92,13 @@ export function render(mountEl) {
 
   // ---- + Meal, + Item, + Out ---------------------------------------------
   const addBtn = (main, small, cls) => el('button', { type: 'button', class: `plate-add ${cls}` }, [
-    el('span', { class: 'plate-add-main', text: main }), el('span', { class: 'plate-add-small', text: small })
+    el('span', { class: 'plate-add-main', text: main }), document.createTextNode(' '), el('span', { class: 'plate-add-small', text: small })
   ]);
   const addMeal = addBtn('+ Meal', 'from recipes', 'is-primary');
   const addItem = addBtn('+ Item', 'broccoli, chips', '');
   const addOut = addBtn('+ Out', 'eating out', 'is-quiet');
-  addMeal.setAttribute('aria-label', 'Add a meal from your recipes');
-  addItem.setAttribute('aria-label', 'Add an item: a name, quick steps or a recipe');
-  addOut.setAttribute('aria-label', 'Eating out');
+  // Named by what they show ("+ Meal from recipes"), so voice control works.
+  addItem.title = 'A name, quick steps or a recipe';
   const adds = el('div', { class: 'plate-adds' }, [addMeal, addItem, addOut]);
   // v4: the ideas list for this meal, folded.
   const ideasWrap = el('div', { class: 'plate-ideas-wrap' });
@@ -174,7 +173,6 @@ export function render(mountEl) {
     const ul = el('ul', { class: 'plain-list plate-ideas-list' });
     for (const side of sides) {
       const b = el('button', { type: 'button', class: 'plate-idea', text: `+ ${side.name}` });
-      b.setAttribute('aria-label', `+ ${side.name}: put it on the plate`);
       b.addEventListener('click', async () => {
         if (gate()) return;
         b.disabled = true;
@@ -234,10 +232,9 @@ export function render(mountEl) {
       const b = el('button', { type: 'button', class: 'plate-day-idea' });
       if (pick.recipe) b.appendChild(recipePhoto(pick.recipe, ideaPool.images.get(pick.recipe.slug) || null, 'thumb'));
       b.appendChild(el('span', { class: 'plate-day-idea-text' }, [
-        el('span', { class: 'plan-home-meal', text: pick.name }),
+        el('span', { class: 'plan-home-meal', text: pick.name }), document.createTextNode(' '),
         el('span', { class: 'plan-home-note', text: describeIdea(pick) })
       ]));
-      b.setAttribute('aria-label', `${pick.name}${describeIdea(pick) ? `, ${describeIdea(pick)}` : ''}: put it on the plate`);
       b.addEventListener('click', async () => {
         if (gate()) return;
         b.disabled = true;

@@ -1,4 +1,5 @@
-// js/data/planLists.js — 5 Dec 2026 v7
+// js/data/planLists.js — 12 Dec 2026 v8
+// v8: addToPool() — a recipe straight into Not on a day yet (persona trace J1.pool).
 // v7: ideas lists. A food list named for a meal ("Lunch ideas", "Dinner", "Breakfasts")
 // is a standing set of options for that meal: it shows on every plate of that meal,
 // picking from it never uses it up, and it does not count towards Free's lists.
@@ -891,6 +892,28 @@ export async function moveEntries(moves = []) {
   if (touched.length) await mirror(state, { items: touched });
   if (moved) requestListSync();
   return { ok: true, data: { moved } };
+}
+
+/**
+ * Puts a meal in the pool ("Not on a day yet") without it ever going on a
+ * day: Add to plan from a recipe, when you know you want it but not when.
+ * Persona trace J1.pool. Library recipes keep their slug, so a later
+ * placement plans the library recipe.
+ * @param {{ id?: string, name: string, slug?: string }} meal
+ */
+export async function addToPool(meal) {
+  if (!meal || !meal.name) return { ok: false, error: new Error('Nothing to add.') };
+  await loadLists().catch(() => null);
+  const state = readLocal();
+  let pool = state.lists.find((l) => !l.archived && l.title === POOL_TITLE);
+  if (!pool) {
+    const made = await createList({ title: POOL_TITLE });
+    if (!made.ok) return made;
+    pool = made.data;
+  }
+  const res = await addItems(pool.id, '', { meal: { id: meal.id || null, name: meal.name, slug: meal.slug || null } });
+  if (res.ok) requestListSync();
+  return res;
 }
 
 /**

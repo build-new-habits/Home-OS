@@ -355,7 +355,7 @@ export function render(mountEl) {
   }
 
   function planButton(s, when) {
-    const btn = el('button', { type: 'button', class: 'btn', text: 'Plan it', 'aria-label': `Plan ${s.c.name} for ${when}` });
+    const btn = el('button', { type: 'button', class: 'btn', text: 'Plan it', 'aria-label': `Plan it: ${s.c.name} for ${when}` });
     btn.addEventListener('click', async () => {
       btn.disabled = true;
       btn.textContent = 'Planning…';

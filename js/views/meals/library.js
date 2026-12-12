@@ -469,7 +469,7 @@ function renderLibraryList() {
       item.appendChild(methodUpgradeButton({ recipeName: recipe.name }));
     } else {
       const add = el('button', { type: 'button', class: 'btn btn-small', text: 'Add to my meals' });
-      add.setAttribute('aria-label', `Add ${recipe.name} to my meals`);
+      add.setAttribute('aria-label', `Add to my meals: ${recipe.name}`);
       add.addEventListener('click', async () => {
         // 10 Dec 2026: Free saves up to 5 library recipes.
         if (libraryOpenSet && libraryOwned.size >= FREE_LIMITS.librarySaves) {
