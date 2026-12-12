@@ -1,4 +1,5 @@
-// js/views/kitchenShop.js — 12 Dec 2026 v21
+// js/views/kitchenShop.js — 12 Dec 2026 v22
+// v22: Check the cupboard folded into one row, with Have all (quick-use trace).
 // v21 (quick-use trace): Shop brings in a plan made a moment ago, and reloads
 //     when the plan changes the list while it is open.
 // v20 (Hearth): use-by estimated from what a food is when you put it away;
@@ -194,6 +195,7 @@ export function render(mountEl) {
   let items = [];
   // Open by default: the basket is where things get put away.
   let basketOpen = false; // 1 Dec 2026: folds start folded
+  let checkOpen = false;  // v22: Check the cupboard, folded
   let timer = null;
   // Pantry rows by food, so the put-away fields start from where a thing
   // already lives. Read once per load.
@@ -705,14 +707,32 @@ export function render(mountEl) {
       listWrap.appendChild(section);
     }
     // Spoonfuls and staples: a question about the cupboard, not a quantity.
+    // v22 (quick-use trace): folded, so the list is what to buy. "52 rows,
+    // each with Have it — in the shop I want to tick, not read." Starts
+    // folded (fold-outs start collapsed) and stays as you left it.
     if (toCheck.length) {
-      const section = el('section', { class: 'shop-group shop-check-group', 'aria-labelledby': 'aisle-check' });
-      section.appendChild(el('h2', { id: 'aisle-check', class: 'shop-aisle', text: 'Check the cupboard' }));
-      section.appendChild(el('p', { class: 'field-hint shop-check-hint', text: 'Small amounts of things most kitchens keep. Have it if there is some; tick it if you buy one.' }));
+      const sorted = toCheck.sort((x, y) => nameOf(x).localeCompare(nameOf(y)));
+      const fold = el('details', { class: 'shop-group shop-check-group' });
+      fold.open = checkOpen;
+      fold.addEventListener('toggle', () => { checkOpen = fold.open; });
+      const few = sorted.slice(0, 3).map(nameOf).join(', ');
+      fold.appendChild(el('summary', { class: 'shop-aisle', text: `Check the cupboard (${sorted.length}): ${few}${sorted.length > 3 ? '…' : ''}` }));
+      fold.appendChild(el('p', { class: 'field-hint shop-check-hint', text: 'Small amounts of things most kitchens keep. Have it if there is some; tick it if you buy one.' }));
+      const all = el('button', { type: 'button', class: 'btn btn-small', text: `Have all ${sorted.length}` });
+      all.addEventListener('click', async () => {
+        all.disabled = true;
+        let failed = 0;
+        for (const line of sorted) { const r = await setStatus(line.id, 'have', self ? self.id : null); if (!r.ok) failed += 1; }
+        if (destroyed) return;
+        const msg = failed ? 'Some of those did not save. Try again.' : `${sorted.length} things marked as in the cupboard.`;
+        showToast(msg); announce(msg);
+        await load();
+      });
+      fold.appendChild(all);
       const ul = el('ul', { class: 'shop-lines' });
-      for (const line of toCheck.sort((x, y) => nameOf(x).localeCompare(nameOf(y)))) ul.appendChild(neededRow(line));
-      section.appendChild(ul);
-      listWrap.appendChild(section);
+      for (const line of sorted) ul.appendChild(neededRow(line));
+      fold.appendChild(ul);
+      listWrap.appendChild(fold);
     }
 
     basket.hidden = bought.length === 0;

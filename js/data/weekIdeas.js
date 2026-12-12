@@ -1,4 +1,6 @@
-// js/data/weekIdeas.js — 12 Dec 2026 v6
+// js/data/weekIdeas.js — 12 Dec 2026 v7
+// v7: each day's feel (time, mood, cost, batch) shapes Fill the week; school
+//     nights lean everyday; at most two season or occasion dishes lead a week.
 // v6: a part of a dish (part_of) reads course 'part', never 'main' (persona trace J4).
 // v5: a month either side of a season counts too, with half the lift (Phase 42).
 // v4: seasons (Phase 41): a season's or occasion's recipe is only an idea in
@@ -39,7 +41,8 @@ import { courseOf } from './courses.js';
 import { proteinsOf } from './recipeLibrary.js';
 import { DAYS } from './mealPlan.js';
 import { mondayOf } from '../lib/weeks.js';
-import { seasonAllows, seasonState } from './seasons.js';
+import { seasonAllows, seasonState, occasionOf } from './seasons.js';
+import { feelFor, feelScore, maxMinutes } from './dayFeel.js';
 
 /** A side goes beside a main; it is not a meal idea by itself. Pure.
  *  A part of a dish (its sauce, batter, custard) is not a meal either:
@@ -170,7 +173,7 @@ function usesAny(recipe, soonLower) {
  * @param {Set<string>} [o.avoid]  candidate keys not to offer (swapped away)
  * @returns {Array<{ day, slot, pick }>}
  */
-export function planWeek({ entries = [], candidates = [], diet = new Set(), days, fromDayIndex = 0, slots = ['dinner'], seed = 1, avoid = new Set() }) {
+export function planWeek({ entries = [], candidates = [], diet = new Set(), days, fromDayIndex = 0, slots = ['dinner'], seed = 1, avoid = new Set(), feels = {} }) {
   const rand = seeded(seed);
   const used = new Set();
   for (const e of entries) {
@@ -179,6 +182,7 @@ export function planWeek({ entries = [], candidates = [], diet = new Set(), days
     if (ref) used.add(`recipe:${ref}`);
   }
   let specials = 0;
+  let occasions = 0;
   const lastBySlot = new Map();
   const proposals = [];
   for (const d of days.slice(fromDayIndex)) {
@@ -190,11 +194,12 @@ export function planWeek({ entries = [], candidates = [], diet = new Set(), days
         continue;
       }
       const prev = lastBySlot.get(slot) || null;
-      const pick = bestFor({ d, slot, prev, candidates, diet, used, avoid, rand, specials });
+      const pick = bestFor({ d, slot, prev, candidates, diet, used, avoid, rand, specials, occasions, feel: feelFor(feels, d.value) });
       if (!pick) continue;
       used.add(pick.key);
       if (pick.recipe) used.add(`recipe:${pick.recipe.slug}`);
       if (pick.budget === 'special') specials += 1;
+      if (occasionOf(pick.cuisine)) occasions += 1;
       lastBySlot.set(slot, { cuisine: pick.cuisine, protein: pick.protein });
       proposals.push({ day: d.value, slot, pick });
     }
@@ -203,7 +208,10 @@ export function planWeek({ entries = [], candidates = [], diet = new Set(), days
 }
 
 /** The single best idea for one open meal. Exported for "Another idea". */
-export function bestFor({ d, slot, prev = null, candidates, diet, used = new Set(), avoid = new Set(), rand = Math.random, specials = 0 }) {
+export function bestFor({ d, slot, prev = null, candidates, diet, used = new Set(), avoid = new Set(), rand = Math.random, specials = 0, occasions = 0, feel = null }) {
+  // v7: the day's feel (data/dayFeel.js) sets the time limit when there is
+  // one; without it, a weeknight dinner is 45 minutes as before.
+  const cap = feel ? maxMinutes(feel, d.value) : (WEEKDAYS.has(d.value) ? WEEKDAY_MAX_MINUTES : null);
   let best = null;
   let bestScore = -Infinity;
   for (const c of candidates) {
@@ -212,7 +220,7 @@ export function bestFor({ d, slot, prev = null, candidates, diet, used = new Set
     if (c.slot !== slot) continue;
     if (c.course && c.course !== 'main') continue;
     if (!suitsDiet(c, diet, c.ingredients ? null : [])) continue;
-    if (slot === 'dinner' && WEEKDAYS.has(d.value) && c.minutes !== null && c.minutes > WEEKDAY_MAX_MINUTES) continue;
+    if (slot === 'dinner' && cap !== null && c.minutes !== null && c.minutes > cap) continue;
     if (!seasonAllows(c, d.iso || null)) continue;
     let score = rand() * 2;
     const season = seasonState(c.cuisine, d.iso || null);
@@ -224,7 +232,12 @@ export function bestFor({ d, slot, prev = null, candidates, diet, used = new Set
     if (prev && c.cuisine && prev.cuisine && c.cuisine === prev.cuisine) score -= 2;
     if (prev && slot === 'dinner' && c.protein === prev.protein && c.protein !== 'none') score -= 1;
     if (c.budget === 'special' && specials >= 2) score -= 5;
-    if (c.budget === 'special' && WEEKDAYS.has(d.value)) score -= 1;
+    // v7 (quick-use trace): a school night is everyday food. Beef fillet and
+    // Armagnac were being chosen for a Tuesday.
+    if (c.budget === 'special' && WEEKDAYS.has(d.value)) score -= 3;
+    // A season's or occasion's dish lifts a week; it does not take it over.
+    if (occasionOf(c.cuisine) && !c.own && !c.favourite && occasions >= 2) score -= 4;
+    if (feel) score += feelScore(c, feel);
     if (score > bestScore) { bestScore = score; best = c; }
   }
   return best;

@@ -1,4 +1,5 @@
-// js/views/kitchenPlan.js — 30 Nov 2026 v21
+// js/views/kitchenPlan.js — 12 Dec 2026 v22
+// v22: Fill the week follows each day's feel (quick-use trace).
 // v21: no Eaten tick (Graeme: "We are not calorie counting").
 // v20: Plan opens on the days now (views/planDays.js); the grid says how to
 // get back to it, as a back link and in its week switch.
@@ -61,6 +62,7 @@
 // An empty square is "open". Never missed, never red, never counted
 // against anyone (behavioural principle 1).
 
+import { loadShape } from '../data/weekShape.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { showHearthCard } from '../components/hearthCard.js';
 import { el, field } from '../lib/dom.js';
@@ -324,12 +326,14 @@ export function render(mountEl, { week = 'this', lookedAhead = false } = {}) {
     if (stock && stock.ok) soonNames = useSoon(stock.data || []).map((x) => (x.row.foods && x.row.foods.name) || '');
     const candidates = candidatesFrom({ meals, recipes: lib, useSoonNames: soonNames });
     const diet = householdDiet(members);
+    const cachedShape = await loadShape().catch(() => null); // each day's feel
+    if (destroyed) return;
     let slots = ['dinner'];
     let round = 0;
     const avoid = new Set();
     let proposals = [];
     const recompute = () => {
-      proposals = planWeek({ entries, candidates, diet, days: days, fromDayIndex: Math.max(0, fromIndex), slots, seed: `${weekStart}:${round}`, avoid });
+      proposals = planWeek({ entries, candidates, diet, days: days, fromDayIndex: Math.max(0, fromIndex), slots, seed: `${weekStart}:${round}`, avoid, feels: (cachedShape && cachedShape.rules && cachedShape.rules.days) || {} });
     };
     recompute();
 
