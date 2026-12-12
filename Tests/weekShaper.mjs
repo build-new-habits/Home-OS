@@ -254,6 +254,25 @@ for (const line of words) check(`no-shame copy: "${line}"`, !BANNED.test(line));
   check('a batch-cook Sunday leads with what keeps (the chilli)', batch[0].key === 'c');
   const familiar = F.orderByFeel(ideas, { mood: 'familiar' }, 'sat');
   check('familiar favourites lead with a favourite', familiar[0].favourite === true);
+  check('keep it cheap leads with budget food and pushes special away',
+    F.feelScore({ budget: 'budget' }, { cost: 'cheap' }) > 0 && F.feelScore({ budget: 'special' }, { cost: 'cheap' }) < 0);
+  // Fill the week follows the day's feel (weekIdeas v7).
+  const I = await import(pathToFileURL(path.join(REPO, 'js/data/weekIdeas.js')).href);
+  const cands = [
+    { key: 'r:fillet', name: 'Beef fillet', slot: 'dinner', course: 'main', minutes: 35, budget: 'special', cuisine: 'British', protein: 'meat', dietary_tags: [], ingredients: [] },
+    { key: 'r:dal', name: 'Tarka dal', slot: 'dinner', course: 'main', minutes: 30, budget: 'budget', cuisine: 'Indian', protein: 'none', dietary_tags: ['vegetarian'], ingredients: [] },
+    { key: 'r:lamb', name: 'Slow lamb shoulder', slot: 'dinner', course: 'main', minutes: 240, budget: 'everyday', cuisine: 'British', protein: 'meat', dietary_tags: [], ingredients: [] }
+  ];
+  let fillets = 0;
+  for (let i = 0; i < 20; i++) {
+    const p = I.bestFor({ d: { value: 'tue', iso: '2026-03-10' }, slot: 'dinner', candidates: cands, diet: new Set(), rand: I.seeded(i), feel: { cost: 'cheap' } });
+    if (p && p.key === 'r:fillet') fillets += 1;
+  }
+  check('a cheap Tuesday never gets beef fillet', fillets === 0, `${fillets} of 20`);
+  const longSun = I.bestFor({ d: { value: 'wed', iso: '2026-03-11' }, slot: 'dinner', candidates: [cands[2]], diet: new Set(), rand: () => 0.5, feel: { time: 'long' } });
+  check('more time on a Wednesday allows the slow lamb', Boolean(longSun) && longSun.key === 'r:lamb');
+  const plainWed = I.bestFor({ d: { value: 'wed', iso: '2026-03-11' }, slot: 'dinner', candidates: [cands[2]], diet: new Set(), rand: () => 0.5 });
+  check('without a feel, a Wednesday keeps the 45-minute limit', plainWed === null);
   check('a feel reorders, never empties', F.orderByFeel(ideas, { time: 'quick' }, 'wed').length > 0 && F.orderByFeel([{ key: 'x', name: 'Roast', minutes: 120 }], { time: 'quick' }, 'wed').length === 1);
 }
 

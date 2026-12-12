@@ -49,7 +49,8 @@ import { listMeals } from '../data/meals.js';
 import { loadImages } from '../data/recipeImages.js';
 import { recipePhoto } from '../components/recipePhoto.js';
 import { loadShape, saveShape } from '../data/weekShape.js';
-import { TIMES, MOODS, JOBS, feelFor, feelWords, orderByFeel } from '../data/dayFeel.js';
+import { TIMES, MOODS, COSTS, JOBS, feelFor, feelWords } from '../data/dayFeel.js';
+import { occasionOf } from '../data/seasons.js';
 import { mainsAndSides, sideNames, recipeHrefFor } from './planHome.js';
 
 /** What a part of the plate is, in a few words. Pure. */
@@ -274,15 +275,14 @@ export function render(mountEl) {
     if (destroyed) return;
     const feel = feelFor((shape.rules || {}).days, keys.day_of_week);
     const diet = householdDiet(members);
-    // "More time" on a weeknight lifts the weeknight limit: asked as a weekend.
-    const d = { value: feel.time === 'long' ? 'sat' : keys.day_of_week, iso };
+    const d = { value: keys.day_of_week, iso };
     const avoid = new Set();
     const picks = [];
     let n = 0;
     const rand = (() => { let x = ideaSeed * 9301 + 49297; return () => { x = (x * 9301 + 49297) % 233280; return x / 233280; }; })();
     while (picks.length < 30 && n < 60) {
       n += 1;
-      const pick = bestFor({ d, slot, candidates: ideaPool.candidates, diet, avoid, rand });
+      const pick = bestFor({ d, slot, candidates: ideaPool.candidates, diet, avoid, rand, feel, occasions: picks.filter((p) => occasionOf(p.cuisine)).length });
       if (!pick) break;
       avoid.add(pick.key);
       picks.push(pick);
@@ -290,7 +290,7 @@ export function render(mountEl) {
     const has = (p) => Boolean(p.recipe && ideaPool.images.has(p.recipe.slug));
     // The day's feel first (time limit, familiar or new, batch cook), then
     // pictures, then a spread: one from each cuisine before any second.
-    const felt = orderByFeel(picks, feel, keys.day_of_week);
+    const felt = picks; // bestFor already follows the day's feel (weekIdeas v7)
     const rank = new Map(felt.map((p, i) => [p.key, i]));
     const sorted = [...felt].sort((a, b) => (Math.floor(rank.get(a.key) / 6) - Math.floor(rank.get(b.key) / 6)) || ((has(b) ? 1 : 0) - (has(a) ? 1 : 0)));
     const five = [];
@@ -388,7 +388,7 @@ export function render(mountEl) {
           }
           return fs;
         };
-        body.append(group('Time to cook', TIMES, 'time'), group('Mood', MOODS, 'mood'), group('Anything extra', JOBS, 'job'));
+        body.append(group('Time to cook', TIMES, 'time'), group('Mood', MOODS, 'mood'), group('Cost', COSTS, 'cost'), group('Anything extra', JOBS, 'job'));
         const save = el('button', { type: 'button', class: 'btn btn-primary btn-block', text: `Save for every ${dayName}` });
         body.appendChild(save);
         save.addEventListener('click', async () => {

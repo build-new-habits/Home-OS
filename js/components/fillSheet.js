@@ -1,4 +1,5 @@
-// js/components/fillSheet.js — 30 Nov 2026 v1
+// js/components/fillSheet.js — 12 Dec 2026 v2
+// v2: follows each day's feel (data/dayFeel.js), kept with Shape my week (quick-use trace).
 // Fill the open dinners (Hearth), as a sheet on Plan (quality review, wave
 // 3): ideas from your own meals and the library together, chosen by
 // data/weekIdeas.js, for the open meals in the days given. Nothing is added
@@ -7,6 +8,7 @@
 // The grid (views/kitchenPlan.js) keeps its own copy of this sheet for its
 // food week; this one works on any run of days (Plan: seven from today).
 
+import { loadShape } from '../data/weekShape.js';
 import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from './toast.js';
@@ -45,9 +47,12 @@ export function entriesIn(days = [], entries = []) {
 export async function openFillSheet({ days, entries, members = [], hearth = true, returnFocusTo, onAdded }) {
   const pdays = pickerDays(days);
   const here = entriesIn(days, entries);
-  const [libRes, mealRes, stockRes] = await Promise.all([
-    loadAllRecipes().catch(() => null), listMeals().catch(() => null), listStock().catch(() => null)
+  const [libRes, mealRes, stockRes, shape] = await Promise.all([
+    loadAllRecipes().catch(() => null), listMeals().catch(() => null), listStock().catch(() => null),
+    loadShape().catch(() => null)
   ]);
+  // v2: each day's feel (quick, cheap, batch cook…) set on the plate.
+  const feels = (shape && shape.rules && shape.rules.days) || {};
   const lib = (libRes && libRes.ok && libRes.data) || [];
   let meals = (mealRes && mealRes.ok && mealRes.data) || [];
   const soonNames = stockRes && stockRes.ok ? useSoon(stockRes.data || []).map((x) => (x.row.foods && x.row.foods.name) || '') : [];
@@ -59,7 +64,7 @@ export async function openFillSheet({ days, entries, members = [], hearth = true
   let proposals = [];
   const seedBase = days[0] ? days[0].iso : 'plan';
   const recompute = () => {
-    proposals = planWeek({ entries: here, candidates, diet, days: pdays, fromDayIndex: 0, slots, seed: `${seedBase}:${round}`, avoid });
+    proposals = planWeek({ entries: here, candidates, diet, days: pdays, fromDayIndex: 0, slots, seed: `${seedBase}:${round}`, avoid, feels });
   };
   recompute();
 
