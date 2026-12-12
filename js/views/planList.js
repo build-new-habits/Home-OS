@@ -1,4 +1,5 @@
-// js/views/planList.js — 12 Dec 2026 v10
+// js/views/planList.js — 12 Dec 2026 v11
+// v11: typing finds the recipe; words that match none offer to become one.
 // v10: To make groups read as days.
 // v9: an ideas list ("Lunch ideas") says what it is: it shows on every lunch plate,
 // and picking from it there never uses it up. No shopping days for it.
@@ -53,6 +54,7 @@ import { listMeals } from '../data/meals.js';
 import { getHousehold } from '../data/household.js';
 import { addOneOff } from '../data/upkeep.js';
 import { loadAllRecipes } from '../data/recipeLibrary.js';
+import { matchRecipes } from '../lib/recipeMatch.js';
 import {
   loadLists, readListsNow, itemsOf, groupsOf, summaryOf, isPlaced, shortDay, longDay,
   addItems, updateItem, updateList, setGroup, removeItems, restoreItems, placeItems, takeOff, SLOTS, MAX_GROUP,
@@ -119,7 +121,10 @@ export function render(mountEl) {
   addInput.setAttribute('aria-describedby', addHint.id);
   const addBtn = el('button', { type: 'submit', class: 'btn btn-primary', text: 'Add' });
   const addRecipe = el('button', { type: 'button', class: 'btn', text: 'Add a recipe' });
-  addForm.append(field('Add to the list', addInput, addHint), el('div', { class: 'list-add-buttons' }, [addBtn, addRecipe]));
+  // v11 (12 Dec 2026): typing finds the recipe. Matches show as you type;
+  // words that match nothing offer to become a recipe.
+  const suggest = el('div', { class: 'list-suggest', id: 'list-add-suggest', 'aria-live': 'polite' });
+  addForm.append(field('Add to the list', addInput, addHint), suggest, el('div', { class: 'list-add-buttons' }, [addBtn, addRecipe]));
 
   // ---- Choose ---------------------------------------------------------
   const chooseRow = el('div', { class: 'list-choose-row' });
@@ -463,16 +468,97 @@ export function render(mountEl) {
   }
 
   // ---- Writing --------------------------------------------------------
+  let recipes = null; let recipesLoading = null;
+  function loadRecipes() {
+    if (recipes || recipesLoading) return recipesLoading;
+    recipesLoading = Promise.all([listMeals().catch(() => null), loadAllRecipes().catch(() => null)]).then(([m, l]) => {
+      const yours = m && m.ok ? (m.data || []).filter((x) => x && x.name).map((x) => ({ id: x.id, name: x.name, from: 'Yours' })) : [];
+      const lib = l && l.ok ? (l.data || []).filter((x) => x && x.name && !String(x.slug || '').startsWith('part-')).map((x) => ({ slug: x.slug, name: x.name, from: 'Library' })) : [];
+      recipes = [...yours, ...lib];
+      if (!destroyed) paintSuggest();
+    });
+    return recipesLoading;
+  }
+  const forFood = () => (list() || {}).kind !== 'things';
+  const oneLine = (t) => t.trim() && !/\n/.test(t.trim());
+
+  function hitButton(hit, onPick, words) {
+    const b = el('button', { type: 'button', class: 'btn list-find-hit' }, [
+      el('span', { text: words || hit.name }), el('span', { class: 'list-find-from', text: hit.from })
+    ]);
+    b.addEventListener('click', () => onPick(hit));
+    return el('li', {}, [b]);
+  }
+
+  // While typing: recipes that match, one tap to add the recipe itself.
+  function paintSuggest() {
+    const text = addInput.value;
+    if (!forFood() || !oneLine(text) || text.trim().length < 3) { suggest.replaceChildren(); return; }
+    if (!recipes) { loadRecipes(); suggest.replaceChildren(el('p', { class: 'field-hint', text: 'Looking for recipes…' })); return; }
+    const found = matchRecipes(text, recipes, 5);
+    if (!found.length) { suggest.replaceChildren(el('p', { class: 'field-hint', text: 'No recipe by that name yet. Add it, and you can make it one.' })); return; }
+    const ul = el('ul', { class: 'list-find-results', 'aria-label': 'Matching recipes' });
+    for (const { hit } of found) ul.appendChild(hitButton(hit, addHit));
+    const close = !found[0].full;
+    suggest.replaceChildren(el('p', { class: 'list-suggest-h', text: close ? 'Close recipes' : (found.length === 1 ? 'A recipe that matches' : 'Recipes that match') }), ul);
+  }
+  async function addHit(hit) {
+    const res = await addItems(listId, '', { meal: hit });
+    if (destroyed) return;
+    if (!res.ok) { showToast(res.error.message); return; }
+    addInput.value = '';
+    suggest.replaceChildren();
+    refresh();
+    showWhere(res);
+    announce(`Added ${hit.name}, with its recipe.`);
+    addInput.focus();
+  }
+  addInput.addEventListener('input', paintSuggest);
+  addInput.addEventListener('focus', () => { if (forFood()) loadRecipes(); }, { once: true });
+
+  // After adding words that are not a recipe: link one, or write it as one.
+  function offerAfter(item) {
+    const found = recipes ? matchRecipes(item.name, recipes, 3) : [];
+    const write = el('a', { class: 'btn', href: `#/recipe-edit?name=${encodeURIComponent(item.name)}`, text: 'Write it as a recipe' });
+    const keep = el('button', { type: 'button', class: 'btn btn-quiet', text: 'Keep as words' });
+    keep.addEventListener('click', () => { suggest.replaceChildren(); addInput.focus(); });
+    const parts = [el('p', { class: 'list-suggest-h', text: found.length ? `Is “${item.name}” one of these?` : `“${item.name}” isn’t a recipe yet.` })];
+    if (found.length) {
+      const ul = el('ul', { class: 'list-find-results', 'aria-label': `Recipes for ${item.name}` });
+      for (const { hit } of found) {
+        ul.appendChild(hitButton(hit, async (h) => {
+          const res = await updateItem(item.id, { meal_id: h.id || null, library_slug: h.slug || null, name: h.name });
+          if (!res.ok) { showToast(res.error.message); return; }
+          suggest.replaceChildren();
+          refresh();
+          announce(`${h.name}: recipe linked.`);
+          addInput.focus();
+        }));
+      }
+      parts.push(ul);
+    }
+    parts.push(el('div', { class: 'list-add-buttons' }, [write, keep]));
+    suggest.replaceChildren(...parts);
+  }
+
   async function addTyped() {
     const text = addInput.value;
     if (!text.trim()) { announce('Write something to add first.'); addInput.focus(); return; }
+    // One line that is exactly a recipe's name: add the recipe, not the words.
+    if (forFood() && oneLine(text)) {
+      await loadRecipes();
+      const exact = matchRecipes(text, recipes || [], 1).find((m) => m.exact);
+      if (exact) { await addHit(exact.hit); return; }
+    }
     const res = await addItems(listId, text);
     if (destroyed) return;
     if (!res.ok) { showToast(res.error.message); return; }
     addInput.value = '';
+    suggest.replaceChildren();
     refresh();
     showWhere(res);
     announce(res.data.length === 1 ? `Added ${res.data[0].name}.` : `Added ${res.data.length} things.`);
+    if (forFood() && res.data.length === 1) offerAfter(res.data[0]);
     addInput.focus();
   }
   addForm.addEventListener('submit', (event) => { event.preventDefault(); addTyped(); });
@@ -505,10 +591,10 @@ export function render(mountEl) {
       const term = input.value.trim().toLowerCase();
       if (!term) return;
       if (!yours) { results.appendChild(el('li', { class: 'field-hint', text: 'Loading recipes…' })); return; }
-      const hits = [
-        ...yours.filter((m) => m.name.toLowerCase().includes(term)).slice(0, 6).map((m) => ({ id: m.id, name: m.name, from: 'Yours' })),
-        ...library.filter((r) => String(r.name).toLowerCase().includes(term)).slice(0, 6).map((r) => ({ slug: r.slug, name: r.name, from: 'Library' }))
-      ];
+      const hits = matchRecipes(term, [
+        ...yours.filter((m) => m && m.name).map((m) => ({ id: m.id, name: m.name, from: 'Yours' })),
+        ...library.filter((r) => r && r.name && !String(r.slug || '').startsWith('part-')).map((r) => ({ slug: r.slug, name: r.name, from: 'Library' }))
+      ], 10).map((m) => m.hit);
       if (!hits.length) { results.appendChild(el('li', { class: 'field-hint', text: 'No recipe by that name. You can add it as words; it goes on the plan as an idea.' })); return; }
       for (const hit of hits) {
         const b = el('button', { type: 'button', class: 'btn list-find-hit' }, [

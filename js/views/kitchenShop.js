@@ -1,4 +1,5 @@
-// js/views/kitchenShop.js — 12 Dec 2026 v22
+// js/views/kitchenShop.js — 12 Dec 2026 v23
+// v23: "Did you make these?" — last week assumed made; tap what wasn't (settleUp).
 // v22: Check the cupboard folded into one row, with Have all (quick-use trace).
 // v21 (quick-use trace): Shop brings in a plan made a moment ago, and reloads
 //     when the plan changes the list while it is open.
@@ -84,6 +85,7 @@
 // which is fast enough for two people in two aisles.
 
 import { pageHead } from '../components/pageHead.js';
+import { lastWeekCard } from '../components/lastWeekCard.js';
 import { el, field } from '../lib/dom.js';
 import { openDetailSheet } from '../components/detailSheet.js';
 import { setShopper, pullTrips, readTrips, liveTrips, setTrips, clearTrips, moveFoods, declineFresh, wasDeclined, firstNeeds, freshFlags, topUpDay, tripOf, foodWords, needWords } from '../data/shopTrips.js';
@@ -277,6 +279,8 @@ export function render(mountEl) {
   pantryCard.append(pantryText, el('span', { class: 'hub-chevron', 'aria-hidden': 'true', text: '›' }));
 
   // v12: Favourites and Usuals, one tap each, above the list they feed.
+  // v23 (12 Dec 2026): the past week is assumed made; ask once what wasn't.
+  mountEl.appendChild(lastWeekCard());
   const quick = el('section', { class: 'shop-quick', 'aria-labelledby': 'shop-quick-h' });
   mountEl.appendChild(quick);
   let favourites = null; // null until read; [] when there are none

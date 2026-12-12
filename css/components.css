@@ -2246,7 +2246,7 @@ body.sheet-open {
   gap: var(--space-2);
   /* 44px minimum target with room to spare — this is tapped in a shop,
      one-handed, often in a coat. (WCAG 2.5.8) */
-  min-height: 44px;
+  min-height: var(--tap-min);
   padding: var(--space-2);
   border: 1px solid var(--control-border);
   border-radius: var(--radius-sm);
@@ -2300,7 +2300,7 @@ body.sheet-open {
   width: 100%;
   text-align: left;
   padding: var(--space-2) 0;
-  min-height: 44px;
+  min-height: var(--tap-min);
   background: none;
   border: none;
   color: var(--color-text-muted);
@@ -2320,7 +2320,7 @@ body.sheet-open {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  min-height: 44px;
+  min-height: var(--tap-min);
   padding: var(--space-2) 0;
   border-bottom: 1px solid var(--color-border);
 }
@@ -2427,7 +2427,7 @@ body.sheet-open {
   align-items: center;
   gap: var(--space-2);
   /* Tapped with a thumb, so the row is the target, not the 20px box. */
-  min-height: 44px;
+  min-height: var(--tap-min);
 }
 
 .checkbox-row input[type="checkbox"] {
@@ -2625,7 +2625,7 @@ body.sheet-open {
 
 .option-select {
   width: 100%;
-  min-height: 44px;
+  min-height: var(--tap-min);
 }
 
 /* ---- Phase 20: who is eating ----------------------------------------- */
@@ -2644,7 +2644,7 @@ body.sheet-open {
 
 .diner-picker summary {
   font-size: var(--text-sm);
-  min-height: 44px;
+  min-height: var(--tap-min);
   display: flex;
   align-items: center;
 }
@@ -2668,7 +2668,7 @@ body.sheet-open {
 }
 
 .cook-band summary {
-  min-height: 44px;
+  min-height: var(--tap-min);
   display: flex;
   align-items: center;
   font-weight: 600;
@@ -2722,7 +2722,7 @@ body.sheet-open {
 }
 
 .library-section summary {
-  min-height: 44px;
+  min-height: var(--tap-min);
   display: flex;
   align-items: center;
   font-weight: 600;
@@ -5701,15 +5701,15 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .plan-home-chev { color: var(--color-text-muted); font-size: var(--text-xl); }
 .plan-home-add .plan-home-meal { color: var(--color-accent); }
 .plan-home-weekbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-2); }
-.plan-home-weeklabel { flex: 1; min-height: 44px; margin: 0; padding: 0 var(--space-2); border: 0; border-radius: 999px; background: transparent; text-align: center; font: inherit; font-size: var(--text-sm); font-weight: 700; color: var(--color-text); cursor: pointer; }
+.plan-home-weeklabel { flex: 1; min-height: var(--tap-min); margin: 0; padding: 0 var(--space-2); border: 0; border-radius: 999px; background: transparent; text-align: center; font: inherit; font-size: var(--text-sm); font-weight: 700; color: var(--color-text); cursor: pointer; }
 .plan-home-weekcal { color: var(--color-accent); }
 .plan-cal-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-2); }
 .plan-cal-month { margin: 0; font-size: var(--text-lg); }
-.plan-cal-nav { min-width: 44px; min-height: 44px; }
+.plan-cal-nav { min-width: 44px; min-height: var(--tap-min); }
 .plan-cal { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .plan-cal th { padding: var(--space-1) 0; font-size: var(--text-sm); color: var(--color-text-muted); font-weight: 700; }
 .plan-cal td { padding: 2px; text-align: center; }
-.plan-cal-day { width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: var(--color-surface); color: var(--color-text); font: inherit; font-weight: 600; cursor: pointer; }
+.plan-cal-day { width: 100%; min-height: var(--tap-min); border: 0; border-radius: 12px; background: var(--color-surface); color: var(--color-text); font: inherit; font-weight: 600; cursor: pointer; }
 .plan-cal-day.is-shown { background: var(--color-neutral-chip); }
 .plan-cal-day[aria-current="date"] { box-shadow: inset 0 0 0 2px var(--color-accent); }
 .plan-cal-day[aria-pressed="true"] { background: var(--ph-ember, #8A3E17); color: #FFFFFF; }
@@ -5744,7 +5744,7 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .plate-steps-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .plate-step { display: grid; grid-template-columns: 1fr 5rem; gap: var(--space-2); align-items: end; }
 .plate-step label { display: block; font-size: var(--text-sm); font-weight: 700; margin-bottom: 2px; }
-.plate-step input { width: 100%; box-sizing: border-box; min-height: 44px; }
+.plate-step input { width: 100%; box-sizing: border-box; min-height: var(--tap-min); }
 .plate-step-text, .plate-step-mins { min-width: 0; }
 .plate-step-min { text-align: center; }
 .cook-steps > li { border-top: 1px solid var(--color-border); }
@@ -5757,21 +5757,21 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .cook-missing { padding: var(--space-3) var(--space-4); border-radius: 20px; background: var(--ph-warm, #FBF0E8); display: flex; flex-direction: column; gap: var(--space-1); align-items: flex-start; }
 .cook-missing p { margin: 0; }
 .cook-missing-name { font-weight: 700; }
-.plan-home-weekbtn { min-height: 44px; min-width: 44px; }
+.plan-home-weekbtn { min-height: var(--tap-min); min-width: 44px; }
 .plan-home-weekbtn[hidden] { display: inline-flex; visibility: hidden; }
 .plan-home-meals > li:has(> .plan-home-side), .plan-home-meals > li:has(> .plan-home-addside) { border-top: 0; }
 .plan-home-side { min-height: 48px; padding-top: 0; }
 .plan-home-side .plan-home-meal { font-size: var(--text-base); font-weight: 600; }
-.plan-home-addside { min-height: 44px; padding-top: 0; }
+.plan-home-addside { min-height: var(--tap-min); padding-top: 0; }
 .plan-home-addside .plan-home-meal { font-size: var(--text-base); color: var(--color-accent); }
 .plan-sides { border: 0; margin: 0 0 var(--space-4); padding: 0; }
 .plan-sides legend { font-weight: 700; margin-bottom: var(--space-2); }
 .plan-sides-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.plan-sides-chip { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); cursor: pointer; }
+.plan-sides-chip { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding: 0 var(--space-3); border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); cursor: pointer; }
 .plan-sides-chip:has(input:checked) { border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); font-weight: 700; }
 .plan-sides-chip input { width: 20px; height: 20px; margin: 0; accent-color: var(--color-accent); }
 .plan-home-suggest .plan-home-meal { color: var(--ph-ember); }
-.plan-home-suggest-add { flex: none; min-height: 44px; padding: 0 var(--space-3); border-radius: 999px; border: 1px solid var(--ph-ember); background: transparent; color: var(--ph-ember); font: inherit; font-weight: 700; cursor: pointer; }
+.plan-home-suggest-add { flex: none; min-height: var(--tap-min); padding: 0 var(--space-3); border-radius: 999px; border: 1px solid var(--ph-ember); background: transparent; color: var(--ph-ember); font: inherit; font-weight: 700; cursor: pointer; }
 .plan-home-free { margin: var(--space-2) var(--space-1) 0; font-size: var(--text-sm); color: var(--color-text-muted); }
 .plan-home-why { border: 0; padding: 0; background: none; color: var(--color-accent); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; min-height: 24px; }
 .plan-home-prep { padding: var(--space-3) var(--space-4); background: var(--ph-warm); border-radius: 20px; }
@@ -5998,7 +5998,7 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .smart-check-q { margin: 0; }
 .smart-check-set { border: 0; margin: 0; padding: 0; }
 .smart-check-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.smart-check-chip { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); cursor: pointer; }
+.smart-check-chip { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding: 0 var(--space-3); border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); cursor: pointer; }
 .smart-check-chip:has(input:checked) { border: 2px solid var(--color-accent); background: var(--color-neutral-chip); font-weight: 700; }
 .smart-check-chip input { width: 20px; height: 20px; margin: 0; accent-color: var(--color-accent); }
 .smart-check .field { margin: 0; }
@@ -6018,7 +6018,7 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .list-shop-lines { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: flex; flex-direction: column; }
 .list-shop-line { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); }
 .list-shop-move-wrap { flex: none; }
-.list-shop-move { min-height: 44px; max-width: 11rem; font: inherit; }
+.list-shop-move { min-height: var(--tap-min); max-width: 11rem; font: inherit; }
 
 /* v132: Shop, probably due about now. */
 .shop-due-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
@@ -6035,7 +6035,7 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .linked-home { display: flex; flex-direction: column; gap: var(--space-4); padding-bottom: var(--space-4); }
 .linked-section { display: flex; flex-direction: column; gap: var(--space-3); }
 .linked-sub-h { font-size: var(--text-base); margin: var(--space-2) 0 0; }
-.linked-fold > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+.linked-fold > summary { min-height: var(--tap-min); display: flex; align-items: center; cursor: pointer; font-weight: 700; }
 .linked-offer { margin: 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-1); }
 
 /* ---- Sent from home (Kitchen, sentMealsCard.js) ---------------------------- */
@@ -6063,7 +6063,7 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .my-menu-foot { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2); }
 .my-menu-row { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
 .my-menu-sides { display: flex; flex-direction: column; gap: var(--space-1); margin: 0 0 var(--space-2); }
-.my-menu-side { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 44px; }
+.my-menu-side { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--tap-min); }
 .my-menu-drinks { display: flex; flex-direction: column; gap: var(--space-2); }
 .my-menu-drink { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-2); width: 100%; min-height: 48px; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); color: var(--color-text); font: inherit; text-align: left; cursor: pointer; }
 .my-menu-drink:focus-visible, .my-menu-pick:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
@@ -6079,7 +6079,7 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 
 /* ---- Choosing a course, smartly (myMenu v2), + My menu ------------------------ */
 .my-menu-filters { margin: var(--space-2) 0; }
-.my-menu-filters > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+.my-menu-filters > summary { min-height: var(--tap-min); display: flex; align-items: center; cursor: pointer; font-weight: 700; }
 .my-menu-filter-h { margin: var(--space-2) 0 var(--space-1); font-size: var(--text-sm); font-weight: 700; }
 .my-menu-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .my-menu-pick-rich { align-items: flex-start; }
@@ -6094,9 +6094,9 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .menu-course-adds { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .plate-ideas-wrap:empty { display: none; }
 .plate-ideas { margin: var(--space-2) 0 var(--space-3); padding: var(--space-2) var(--space-3); border-radius: 12px; background: var(--color-surface); }
-.plate-ideas > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+.plate-ideas > summary { min-height: var(--tap-min); display: flex; align-items: center; cursor: pointer; font-weight: 700; }
 .plate-ideas-list { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0; }
-.plate-idea { min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-bg, transparent); color: var(--color-text); font: inherit; cursor: pointer; text-align: left; }
+.plate-idea { min-height: var(--tap-min); padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-bg, transparent); color: var(--color-text); font: inherit; cursor: pointer; text-align: left; }
 .plate-idea:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
 
 /* ---- Plate: Goes with, and Ideas for the day (12 Dec 2026, persona trace) ---- */
@@ -6151,3 +6151,22 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .plan-make-row.is-done .plan-make-name { text-decoration: line-through; color: var(--color-text-muted); }
 .plan-make-open { min-height: var(--tap-min); display: inline-flex; align-items: center; }
 .library-types { margin-top: var(--space-1); }
+
+/* 12 Dec 2026 — list typing finds the recipe (planList v11) */
+.list-suggest:empty { display: none; }
+.list-suggest { margin: var(--space-2) 0 var(--space-3); }
+.list-suggest-h { font-weight: 600; margin: 0 0 var(--space-1); }
+
+/* 12 Dec 2026 — "Did you make these?" (lastWeekCard v1) */
+.last-week { margin: 0 0 var(--space-4); }
+.last-week-h { font-size: var(--text-lg); margin: 0 0 var(--space-1); }
+.last-week-list { list-style: none; margin: var(--space-2) 0 var(--space-3); padding: 0; display: grid; gap: var(--space-2); }
+.last-week-meal { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--space-3); width: 100%; min-height: var(--tap-min);
+  text-align: left; padding: var(--space-2) var(--space-3); border: 1px solid var(--control-border); border-radius: var(--radius-lg);
+  background: var(--color-surface); color: inherit; font: inherit; cursor: pointer; }
+.last-week-name { font-weight: 600; }
+.last-week-when { grid-column: 1; color: var(--color-text-muted); font-size: var(--text-sm); }
+.last-week-state { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-weight: 600; }
+.last-week-meal[aria-pressed="true"] { border-style: dashed; }
+.last-week-meal[aria-pressed="true"] .last-week-name { text-decoration: line-through; }
+.last-week-meal:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }

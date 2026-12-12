@@ -1,4 +1,5 @@
-// js/views/planHome.js — 12 Dec 2026 v7
+// js/views/planHome.js — 12 Dec 2026 v8
+// v8: "Did you make these?" card — past meals take their food by themselves.
 // v7: To make on the day and this week with no day yet; ?d= opens on a day (friction audit).
 // v6: dinner leads the day; other empty meals are small + buttons in one row (quick-use fix plan).
 // v5: a day's name starts with what it shows ("Wed 16: Wednesday 16 December, 1 planned"): the accessible name holds the visible words (WCAG 2.5.3 Label in Name, persona trace).
@@ -66,6 +67,7 @@ import { plateHref, isSideMeal } from '../lib/plate.js';
 import { navigate } from '../router.js';
 import { daysFrom, entriesOn, entryWords, swapMoves } from './planDays.js';
 import { openFillSheet } from '../components/fillSheet.js';
+import { lastWeekCard } from '../components/lastWeekCard.js';
 import { toMakeItems, makeOn, makeSometime, markMade, setMakeDay, makeDayOf } from '../data/toMake.js';
 import { ingredientsForEntries } from '../data/plannedIngredients.js';
 import { groupByMeal, computeMacros } from '../data/meals.js';
@@ -245,7 +247,7 @@ export function render(mountEl) {
   weekWrap.hidden = true;
   const status = el('p', { class: 'field-hint plan-home-status', role: 'status' });
   const nutriWrap = el('section', { class: 'plan-home-nutri', 'aria-label': 'Nutrition for the day' });
-  page.append(top, status, daySection, makeWrap, nutriWrap, prepWrap, weekWrap, listsWrap);
+  page.append(top, status, lastWeekCard(), daySection, makeWrap, nutriWrap, prepWrap, weekWrap, listsWrap);
 
   const bar = createActionBar({ label: 'Add a meal', onClick: () => primaryAction && primaryAction() });
   mountEl.appendChild(bar.element);
