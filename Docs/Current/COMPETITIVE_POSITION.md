@@ -1,5 +1,14 @@
 # Home-OS: Competitive Position
-29 Nov 2026 v5
+12 Dec 2026 v6
+
+v6: Price confirmed after the 12 Dec ratings trace (Graeme, 12 Dec 2026):
+£3.99 a month or £29.99 a year for everyone, first month free. £2.99 was
+looked at again and turned down. Lowering a store subscription later is easy,
+since existing subscribers renew at the lower price automatically. Raising it
+needs notice, and above Apple's limits subscribers have to opt in or they
+lapse. So the launch price is the higher one, with room to come down. The
+£29.99 founder price becomes the yearly price, and the free first month
+replaces the 14-day trial.
 
 v5: Free and Hearth reframed: Free helps with today, Hearth helps with the
 bigger picture (Graeme, 29 Nov 2026: the app is not a robot, so "Hearth
@@ -86,7 +95,7 @@ grocery ordering; sharing collections with friends; recipe volume.
 Drink and an AI planner already use it). Check UK trademarks and both
 stores before launch.
 
-**£3.99 a month or £34.99 a year, per household. 14-day Hearth trial.**
+**£3.99 a month or £29.99 a year, per household. First month free.** (v6; was £34.99 a year and a 14-day trial)
 
 Why (27 Nov 2026): £2.99 / £24.99 priced Hearth with the list apps while it
 does what ReciMe ($39.99) and Plan to Eat ($49) do. At £2.99 a household

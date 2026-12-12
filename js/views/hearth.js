@@ -1,4 +1,5 @@
-// js/views/hearth.js — 12 Dec 2026 v5
+// js/views/hearth.js — 12 Dec 2026 v6
+// v6: £3.99 a month or £29.99 a year, first month free (from HEARTH_PRICE).
 // v5: Free chooses its ten library recipes a month.
 // v4: Community library row: Free searches every recipe, gets the method for ten a month and saves 5.
 // v3: Upkeep row: free adds your own jobs and one-offs; Hearth fits the week to your time.
@@ -8,8 +9,8 @@
 // this household is on.
 //
 // Hearth is named for Hestia's domain, the hearth: home, food, family.
-// £3.99 a month or £34.99 a year for the whole household
-// (COMPETITIVE_POSITION.md v4). Not on sale yet: until the app stores,
+// £3.99 a month or £29.99 a year for the whole household, first month free
+// (COMPETITIVE_POSITION.md v6). Not on sale yet: until the app stores,
 // Hearth is switched on by hand. The page says so plainly rather than
 // showing a buy button that goes nowhere.
 //
@@ -18,7 +19,7 @@
 
 import { el } from '../lib/dom.js';
 import { createActionBar } from '../components/actionBar.js';
-import { loadHearth, isHearth, FREE_LIMITS } from '../data/hearth.js';
+import { loadHearth, isHearth, FREE_LIMITS, HEARTH_PRICE } from '../data/hearth.js';
 
 export const ROWS = [
   ['Plan', 'Dinners, this week', 'All meals, any week ahead, repeat a week'],
@@ -45,7 +46,7 @@ export function render(mountEl) {
   mountEl.appendChild(el('h1', { text: 'Hearth' }));
   const status = el('p', { class: 'hearth-status', role: 'status', text: 'Checking your household…' });
   mountEl.append(
-    el('p', { class: 'hearth-lead', text: 'Everything in Home-OS, for the whole household. £3.99 a month or £34.99 a year.' }),
+    el('p', { class: 'hearth-lead', text: `Everything in Home-OS, for the whole household. ${HEARTH_PRICE.month} a month or ${HEARTH_PRICE.year} a year, and the first month is free.` }),
     status
   );
 

@@ -1,4 +1,5 @@
-// js/data/hearth.js — 12 Dec 2026 v10
+// js/data/hearth.js — 12 Dec 2026 v11
+// v11: HEARTH_PRICE — £3.99 a month or £29.99 a year, first month free.
 // v10: Free chooses its own ten library recipes each month (12 Dec 2026 trace:
 // the student found the first 12 dinners all locked). The first ten whose
 // method you open, or that you plan, are yours until the month ends.
@@ -16,8 +17,8 @@
 // Phase 36a. Free and Hearth.
 //
 // Graeme, 26 Nov 2026: "Free needs to be basic and premium has all features."
-// Hearth is the paid tier (COMPETITIVE_POSITION.md v4). £3.99 a month or
-// £34.99 a year per household. No billing yet: a household is switched to
+// Hearth is the paid tier (COMPETITIVE_POSITION.md v6). £3.99 a month or
+// £29.99 a year per household, first month free (Graeme, 12 Dec 2026). No billing yet: a household is switched to
 // Hearth by hand in Supabase until the store phase.
 //
 // ---- Where the answer comes from ----
@@ -231,6 +232,9 @@ export function libraryThisMonth(slugs = [], now = new Date(), size = FREE_LIMIT
   // take a dish's place in Free's month; a part is open when its dish is.
   return [...new Set(slugs)].filter((x) => !String(x).startsWith('part-') && !String(x).startsWith('basic-')).sort((a, b) => hash(`${key}:${a}`) - hash(`${key}:${b}`) || a.localeCompare(b)).slice(0, size);
 }
+
+/** The price, in one place (12 Dec 2026: yearly £29.99, first month free). */
+export const HEARTH_PRICE = { month: '£3.99', year: '£29.99', freeMonths: 1 };
 
 // ---- Free's own ten (v10) --------------------------------------------
 const MINE_KEY = 'home-os-library-mine';
