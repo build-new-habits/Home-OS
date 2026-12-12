@@ -1,4 +1,6 @@
-// js/views/library.js — 27 Nov 2026 v10
+// js/views/library.js — 12 Dec 2026 v11
+// v11: the recipes come first; Help me choose, What can I make, Write your own,
+//      Import and Make a plate move below them, under More ways in.
 // v10: Help me choose, first of the links (Phase 39).
 // v9: called the Community library; back link to Meals (Phase 34).
 // v8: Import a recipe, beside Write your own recipe (Phase 33).
@@ -62,7 +64,8 @@ export function render(mountEl) {
   // 5 Oct 2026: crudités, dips and nibbles, ticked rather than written.
   tonight.appendChild(el('a', { class: 'btn', href: '#/plate', text: 'Make a plate' }));
   tonight.appendChild(el('a', { class: 'btn btn-quiet', href: '#/meals', text: 'Your recipes' }));
-  mountEl.appendChild(tonight);
+  // v11: below the recipes, so the first screen is food (quick-use trace:
+  // the first recipe started 905 px down, under the fold).
 
   // 3 Oct 2026: recipes kept on this phone (data/localRecipes.js). Above
   // the library when there are some; below it, out of the way, when not.
@@ -85,6 +88,8 @@ export function render(mountEl) {
   });
 
   mountEl.appendChild(panel.section);
+  mountEl.appendChild(el('h2', { id: 'library-more-ways-h', text: 'More ways in' }));
+  mountEl.appendChild(tonight);
   if (!hasLocal) mountEl.appendChild(phone);
 
   // The panel loads lazily on open, because it was built as a fold. On a

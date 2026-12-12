@@ -1,4 +1,6 @@
-// js/views/kitchenShop.js — 4 Dec 2026 v20
+// js/views/kitchenShop.js — 12 Dec 2026 v21
+// v21 (quick-use trace): Shop brings in a plan made a moment ago, and reloads
+//     when the plan changes the list while it is open.
 // v20 (Hearth): use-by estimated from what a food is when you put it away;
 // Probably due about now, from how often you buy things.
 // v19 (Graeme's sketch, 4 Dec 2026; Hearth): smart choice. A vague thing
@@ -89,6 +91,8 @@ import { getHousehold, findSelf } from '../data/household.js';
 import { shopperWords } from '../data/claims.js';
 import { listItems, setStatus, clearAll, restoreItems, setFor, canSplit, addItem } from '../data/shopping.js';
 import { buildWeekIntoList } from '../data/planShopping.js';
+import { onListSync, listSyncPending, flushListSync } from '../data/listSync.js';
+import { readableName } from '../lib/foodNames.js';
 import { confirmDialog } from '../components/confirmDialog.js';
 import { shelfFor, loadShelfChoices } from '../data/foodShelves.js';
 import { shelfLabel, shelfRank } from '../data/shelves.js';
@@ -127,7 +131,8 @@ export function groupByAisle(items) {
 }
 
 function nameOf(line) {
-  return (line.foods && line.foods.name) || 'Something';
+  // v21: never a code ("bacon-streaky-raw") on the list.
+  return readableName(line.foods && line.foods.name) || 'Something';
 }
 
 /** What to pick up for this line: see lib/buyable.js. */
@@ -610,7 +615,7 @@ export function render(mountEl) {
       fold.appendChild(el('summary', { text: `${title} · ${list.length}` }));
       const ul = el('ul', { class: 'shop-fold-list' });
       for (const fav of list) {
-        const nm = (fav.foods && fav.foods.name) || 'Something';
+        const nm = readableName(fav.foods && fav.foods.name) || 'Something';
         const onList = items.some((i) => i.food_id === fav.food_id && i.status === 'needed');
         const li = el('li', { class: 'shop-quick-row' });
         li.appendChild(el('span', { class: 'shop-quick-name', text: nm }));
@@ -1292,13 +1297,24 @@ export function render(mountEl) {
         status.textContent = words;
       }
     }
+    // v21 (quick-use trace, 12 Dec 2026): a plan made a moment ago is
+    // brought in now, not in 20 seconds. Planning seven dinners and opening
+    // Shop said "Nothing to buy. The list is clear" until the page reloaded.
+    if (listSyncPending()) {
+      summary.textContent = 'Bringing in what your plan needs…';
+      await flushListSync().catch(() => null);
+      if (destroyed) return;
+    }
     await load();
   })();
   startRefresh();
+  // And whenever the plan changes the list while Shop is open.
+  const stopListening = onListSync((result) => { if (result && result.ok && !destroyed) load(); });
 
   return () => {
     destroyed = true;
     stopRefresh();
+    stopListening();
     controller.abort();
   };
 }

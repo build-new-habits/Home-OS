@@ -1,4 +1,5 @@
-// js/components/mealPicker.js — 12 Dec 2026 v8
+// js/components/mealPicker.js — 12 Dec 2026 v9
+// v9: Budget, Time to cook and Cuisine remembered for the visit (quick-use trace).
 // v8 (persona trace J2, 12 Dec 2026): "what could I do Wednesday?" needs
 // the same card as the library: a photo, cost, knives, time and kcal. A
 // "Time to cook" filter (the library had one; the plan's picker did not).
@@ -337,11 +338,23 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
     return wrap;
   }
 
+  // v9 (quick-use trace): Budget, Time to cook and Cuisine are remembered for
+  // this visit, so planning four cheap dinners is not four times setting Budget.
+  const MEMORY = 'home-os-picker-filters';
+  try {
+    const kept = JSON.parse(sessionStorage.getItem(MEMORY) || 'null');
+    if (kept && typeof kept === 'object') {
+      if (BUDGET.some((b) => b.value === kept.budget)) { budgetSelect.value = kept.budget; state.budget = kept.budget; }
+      if ([...timeSelect.options].some((o) => o.value === String(kept.time || ''))) { timeSelect.value = String(kept.time || ''); state.maxMinutes = Number(kept.time) || 0; }
+      if (kept.cuisine) state.cuisine = String(kept.cuisine); // applied once the cuisine list is built
+    }
+  } catch { /* fine */ }
   for (const control of [slotSelect, timeSelect, cuisineSelect, budgetSelect]) {
     control.addEventListener('change', () => {
       state.cuisine = cuisineSelect.value;
       state.budget = budgetSelect.value;
       state.maxMinutes = Number(timeSelect.value) || 0;
+      try { sessionStorage.setItem(MEMORY, JSON.stringify({ budget: state.budget, time: timeSelect.value, cuisine: state.cuisine })); } catch { /* fine */ }
       slot = slotSelect.value;
       render();
     }, { signal });
@@ -386,6 +399,7 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
       const cuisines = [...new Set(library.map((r) => r.cuisine).filter(Boolean))].sort();
       cuisineSelect.replaceChildren(el('option', { value: '', text: 'Any cuisine' }));
       for (const c of cuisines) cuisineSelect.appendChild(el('option', { value: c, text: c }));
+      if (state.cuisine && cuisines.includes(state.cuisine)) cuisineSelect.value = state.cuisine; else state.cuisine = '';
     }
     if (refs.ok) owned = refs.data;
     // A failed read means no hearts, not an empty picker. Choosing dinner

@@ -1,4 +1,5 @@
-// js/views/planPlate.js — 12 Dec 2026 v6
+// js/views/planPlate.js — 12 Dec 2026 v7
+// v7: Next: <day> dinner on a plate with something on it (quick-use trace).
 // v5 (persona trace J2): "Goes with" — once a main is on the plate, three or
 //     four sides that suit it (data/goesWith.js), one tap each. An empty plate
 //     offers "Ideas for Wednesday": five that fit the day (weekday dinners
@@ -33,7 +34,7 @@ import { showHearthCard } from '../components/hearthCard.js';
 import { loadHearth, isHearth, libraryOpen } from '../data/hearth.js';
 import { listPlan, addPlanEntry, removePlanEntry, updatePlanEntry, isLeftover, leftoversReady } from '../data/mealPlan.js';
 import { getHousehold } from '../data/household.js';
-import { planKeys, longDay, moveEntries, readListsNow, loadLists, itemsOf, ideasListFor, addCooked, placeItems, isPlaced, COOKED_TITLE } from '../data/planLists.js';
+import { addDays, needsHearth, planKeys, longDay, moveEntries, readListsNow, loadLists, itemsOf, ideasListFor, addCooked, placeItems, isPlaced, COOKED_TITLE } from '../data/planLists.js';
 import { requestListSync } from '../data/listSync.js';
 import { isGoingOut, goingOutMeal } from '../data/goingOut.js';
 import { isIdea, sideIdea, saveIdeaSteps } from '../data/mealIdeas.js';
@@ -119,7 +120,13 @@ export function render(mountEl) {
   const status = el('p', { class: 'field-hint', role: 'status' });
   const cook = el('a', { class: 'btn btn-primary btn-block', href: cookHref(iso, slot), text: `Open the ${slotWord.toLowerCase()} recipe` });
   const moveAll = el('button', { type: 'button', class: 'btn btn-block', text: 'Move to another day', 'aria-haspopup': 'dialog' });
-  const foot = el('div', { class: 'plate-foot' }, [cook, moveAll]);
+  // v7 (quick-use trace): planning several days was five taps a day (back to
+  // the Plan, the day, Add dinner). Next goes straight to tomorrow's plate.
+  const nextIso = addDays(iso, 1);
+  const nextDay = longDay(nextIso).split(' ')[0];
+  const next = el('a', { class: 'btn btn-block', href: plateHref(nextIso, slot), text: `Next: ${nextDay} ${slotWord.toLowerCase()} ›` });
+  next.hidden = true;
+  const foot = el('div', { class: 'plate-foot' }, [cook, next, moveAll]);
   // v5: sides that go with the main, under what is on the plate.
   const goesWrap = el('section', { class: 'plate-goes', 'aria-labelledby': 'plate-goes-h' });
   goesWrap.hidden = true;
@@ -163,6 +170,7 @@ export function render(mountEl) {
     paintBatch(mains);
     paintDayIdeas(ordered);
     moveAll.hidden = !ordered.length;
+    next.hidden = !ordered.length || (!hearth() && needsHearth(nextIso, todayIso));
   }
 
   // ---- Goes with (v5) ---------------------------------------------------------

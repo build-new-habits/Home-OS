@@ -1,4 +1,5 @@
-// js/data/goesWith.js — 12 Dec 2026 v1
+// js/data/goesWith.js — 12 Dec 2026 v2
+// v2: soups and bowls get bread or salad; one-pot dishes a salad (quick-use trace).
 // v1: sides that go with a main, offered on the plate (persona trace J2.sides).
 //
 // Graeme, 11 Dec 2026: "the issue of not having side options for a main
@@ -26,6 +27,8 @@ const STEW = /\b(stew|casserole|bourguignon|hotpot|goulash|sausages?|bangers|mea
 const GRILL = /\b(steak|burgers?|chops?|kebabs?|bbq|barbecue|grilled|ribs|wings)\b/i;
 const FISH = /\b(salmon|cod|haddock|hake|trout|bass|mackerel|plaice|sole|bream|halibut|monkfish|pollock|fish|prawns?|scallops?|tuna)\b/i;
 const CHICKEN = /\b(chicken|turkey|duck)\b/i;
+const BOWL = /\b(soup|laksa|ramen|pho|chowder|broth|bisque|gazpacho)\b/i;
+const ONE_POT = /\b(risotto|paella|biryani|kedgeree|jambalaya|pilaf|pilau|fried rice|pad thai|lasagne|moussaka|cottage pie|shepherd'?s pie|fish pie)\b/i;
 
 /** The sides, by role. Each list is in order of how likely it is wanted. */
 const SIDES = {
@@ -95,6 +98,12 @@ export function sidesFor(main, bySlug, { already = [], max = 4 } = {}) {
   const carb = kind !== 'roast' && bringsCarb(main);
   let slugs = SIDES[kind] || SIDES.everyday;
   if (carb) slugs = [...slugs.filter((s) => !CARB_SLUGS.has(s)), ...GREENS];
+  // v2 (quick-use trace): a bowl is a meal. A laksa or a soup gets bread or
+  // a salad at most, a risotto or a kedgeree a salad, not green beans.
+  const name = String(main.name || '');
+  if (/\b(laksa|ramen|pho)\b/i.test(name)) return []; // complete as it is
+  if (BOWL.test(name)) slugs = ['basic-frozen-garlic-bread', 'bday-green-salad'];
+  else if (ONE_POT.test(name)) slugs = ['bday-green-salad', 'basic-steamed-green-beans'];
   const have = new Set(already.map((n) => String(n || '').trim().toLowerCase()).filter(Boolean));
   const out = [];
   const seen = new Set();

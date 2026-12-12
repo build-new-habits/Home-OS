@@ -1,4 +1,5 @@
-// js/app.js — 28 Nov 2026 v8
+// js/app.js — 12 Dec 2026 v9
+// v9: --bottom-nav-h, so the sticky action bar is never hidden behind the nav.
 // v8: a fifth display attribute, data-text-size, applied like the other four;
 // and applied from the phone's copy before sign-in, so the sign-in screen is
 // already the size somebody chose.
@@ -108,6 +109,16 @@ function buildAppShell() {
   document.body.appendChild(shell);
 
   bottomNavHandle = mountBottomNav(shell);
+  // v9 (quick-use trace): the action bar (Fill 7 open dinners, Add a meal)
+  // sits ABOVE the bottom nav, not behind it, at any text size.
+  try {
+    const navEl = shell.querySelector('.bottom-nav');
+    if (navEl && 'ResizeObserver' in window) {
+      const setNavHeight = () => document.documentElement.style.setProperty('--bottom-nav-h', `${navEl.offsetHeight}px`);
+      new ResizeObserver(setNavHeight).observe(navEl);
+      setNavHeight();
+    }
+  } catch { /* the bar falls back to the bottom edge */ }
 
   shellUnsubscribe = subscribe((state) => {
     offlineBanner.hidden = state.online;

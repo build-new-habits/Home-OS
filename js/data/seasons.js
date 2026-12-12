@@ -1,4 +1,6 @@
-// js/data/seasons.js — 27 Nov 2026 v2
+// js/data/seasons.js — 12 Dec 2026 v3
+// v3: Boxing Day and leftover-turkey dishes only from 26 December to 6 January
+//     (quick-use trace: Fill the week put Boxing Day turkey laksa on 14 December).
 // v2: a month either side (Graeme, 27 Nov 2026: "Seasonal recipes - not their
 // only month. You might want to consider a month either side as an option.")
 // A month before or after a season is 'near': offered while the shoulder
@@ -77,8 +79,22 @@ export function seasonLabel(cuisine) {
  * @param {Set<string>} [asked]  occasion keys the day asks for ('bbq' asks for outdoor too)
  * @param {{ shoulder?: boolean }} [o]  a month either side counts (default on)
  */
+/** v3: leftovers dishes ("Boxing Day turkey laksa") only make sense after
+ *  the day itself: 26 December to 6 January. Pure. */
+const AFTER_THE_DAY = /\b(boxing day|leftover|leftovers)\b/i;
+export function afterTheDayOnly(c, when) {
+  if (!c || !AFTER_THE_DAY.test(String(c.name || ''))) return false;
+  if (!/(christmas|winter)/i.test(String(c.cuisine || '')) && !/turkey|boxing/i.test(String(c.name || ''))) return false;
+  const d = when ? new Date(`${String(when).slice(0, 10)}T12:00:00`) : new Date();
+  if (Number.isNaN(d.getTime())) return false;
+  const m = d.getMonth(); const day = d.getDate();
+  const inWindow = (m === 11 && day >= 26) || (m === 0 && day <= 6);
+  return !inWindow;
+}
+
 export function seasonAllows(c, when, asked = new Set(), { shoulder = true } = {}) {
   if (c.own || c.favourite) return true;
+  if (afterTheDayOnly(c, when)) return false;
   const state = seasonState(c.cuisine, when);
   if (state === 'in' || state === 'none') return true;
   if (state === 'near' && shoulder) return true;

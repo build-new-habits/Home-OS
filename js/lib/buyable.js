@@ -1,4 +1,6 @@
-// js/lib/buyable.js — 04 Oct 2026 v2
+// js/lib/buyable.js — 12 Dec 2026 v3
+// v3 (quick-use trace): amounts read as a person says them: "¼ egg yolk", not 0.2;
+//     "122 g", not 121.7 g.
 // v2: fresh herbs and ginger are bought as a pack or a piece, never a cupboard check.
 // v1: what you actually pick up in a shop, from what the recipes need.
 //
@@ -43,7 +45,13 @@ export function friendlyAmount(n) {
   for (const [value, glyph] of FRACTIONS) {
     if (Math.abs(part - value) < 0.04) return whole ? `${whole}${glyph}` : glyph;
   }
-  return String(Math.round(n * 10) / 10);
+  // v3: nobody measures 0.2 of an egg yolk or 1.1 onions. Snap to the
+  // nearest everyday fraction: a little under a quarter reads as ¼, a
+  // little over a whole reads as the whole.
+  const near = [[0, ''], ...FRACTIONS, [1, '']].reduce((best, f) => (Math.abs(part - f[0]) < Math.abs(part - best[0]) ? f : best));
+  if (near[0] === 1) return String(whole + 1);
+  if (near[0] === 0) return whole ? String(whole) : '¼';
+  return whole ? `${whole}${near[1]}` : near[1];
 }
 
 /** Round up to an amount a person would ask for at a counter. */
@@ -115,7 +123,7 @@ export function buyable(line, shelf = 'other') {
     return {
       kind: 'buy',
       text: words,
-      detail: exact ? null : `Recipes use ${unit === 'item' ? `${friendlyAmount(count)} ${pluraliseLabel(label, count > 1 ? 2 : 1)}` : formatQuantity(n, 'g')}`,
+      detail: exact ? null : `Recipes use ${unit === 'item' ? `${friendlyAmount(count)} ${pluraliseLabel(label, count > 1 ? 2 : 1)}` : `${n < 10 ? 'about ' : ''}${formatQuantity(Math.max(1, Math.round(n)), 'g')}`}`,
       qty: unit === 'item' ? whole : whole * per,
       unit
     };
