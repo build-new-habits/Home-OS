@@ -1,4 +1,5 @@
-// Tests/library.mjs — 01 Sep 2026 v1
+// Tests/library.mjs — 12 Dec 2026 v2
+// v2: parts of dishes are never main-course ideas (persona trace J4).
 // Gate 8. Every seeded recipe, checked against RECIPE_STEP_STYLE.md and
 // against the reference food file.
 //
@@ -155,6 +156,16 @@ for (const file of files) {
       check(`parts.json:${p.slug} names the dish it came from`, Boolean(p.part_of && p.part_of.slug && p.part_of.name));
       check(`parts.json:${p.slug} dish is in the library`, allSlugs.has(p.part_of && p.part_of.slug));
       check(`parts.json:${p.slug} says what it is`, typeof p.part === 'string' && p.name.startsWith(p.part));
+    }
+    // 12 Dec 2026 (persona trace J4): a part is never a meal idea. Fill the
+    // week offered "Batter (from Sticky ginger parkin)" for a Thursday dinner.
+    const { pathToFileURL } = await import('node:url');
+    const ideas = await import(pathToFileURL(path.join(REPO, 'js', 'data', 'weekIdeas.js')).href).catch(() => null);
+    if (ideas && ideas.courseOrSide) {
+      const asMain = parts.filter((p) => ideas.courseOrSide(p) === 'main');
+      check('no part of a dish reads as a main course', asMain.length === 0, asMain.slice(0, 3).map((p) => p.slug).join(', '));
+      const offered = ideas.candidatesFrom({ recipes: parts }).filter((c) => c.course === 'main');
+      check('no part of a dish is a candidate main for Fill the week, the shaper or first run', offered.length === 0, offered.slice(0, 3).map((c) => c.name).join(', '));
     }
     const { execFileSync } = await import('node:child_process');
     try {

@@ -1,4 +1,5 @@
-// js/data/mealCoach.js — 27 Nov 2026 v4
+// js/data/mealCoach.js — 12 Dec 2026 v5
+// v5: a part of a dish is never a dinner idea (persona trace J4).
 // v4: "How is it cooked?" from data/cookingMethods.js (Phase 43). Your own
 // meals have no method to read, so they fit only Any.
 // v3: in-season food ranks a little higher (Phase 41). Nothing is hidden:
@@ -219,7 +220,7 @@ export function factsOf(c) {
   }
   const course = c.course || 'main';
   const slot = c.slot || 'dinner';
-  const forValue = course === 'starter' || course === 'pudding' || course === 'side' ? course : slot;
+  const forValue = course === 'starter' || course === 'pudding' || course === 'side' || course === 'part' ? course : slot;
   const spicy = SPICY_REF.test(joined) || SPICY_NAME.test(name);
   const kcal = Number.isFinite(c.kcal) ? c.kcal : null;
   const feel = new Set();

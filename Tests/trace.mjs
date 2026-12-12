@@ -1416,8 +1416,10 @@ console.log('\nYour own version, kept on this phone');
   if (add) click(add);
   await settle(60);
   const sheet = [...window.document.body.querySelectorAll('[role="dialog"]')].pop();
-  const form = sheet && sheet.querySelector('form.plan-add-form');
-  if (form) submit(form);
+  // v28: the shared day sheet (today onwards, by date), not week + day selects.
+  const goBtn = sheet && sheet.querySelector('.list-place-go');
+  check('Add to plan offers the Plan\u2019s days, from today', !!(sheet && sheet.querySelector('.list-day-options input[type="radio"]')) && !(sheet && sheet.querySelector('#plan-add-week')));
+  if (goBtn) click(goBtn);
   await settle(800);
   const w = writes();
   const mealInsert = w.find((c) => c.table === 'meals' && c.op === 'insert');

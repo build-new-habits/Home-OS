@@ -1,4 +1,8 @@
-// js/data/listWindow.js — 04 Oct 2026 v2
+// js/data/listWindow.js — 12 Dec 2026 v3
+// v3 (persona trace J3, 12 Dec 2026): the list also covers every day the
+// Plan shows (today and the six after). A dinner on Wednesday, seen on the
+// Plan on a Friday, stayed off the list until Sunday and Shop said the list
+// was clear. Anything you can see planned is now on the list.
 // v2: follows YOUR food week (lib/foodWeek.js). The list is for meals still
 // to come this food week, and on its last day (the night you shop) for the
 // whole of the next one too. A Monday week behaves as v1 did on a Sunday.
@@ -15,7 +19,7 @@
 
 import { listPlan } from './mealPlan.js';
 import { isEaten } from './eaten.js';
-import { foodWeekDays, mondaysOf, inDays, looksAhead, entryDate } from '../lib/foodWeek.js';
+import { foodWeekDays, planDays, mondaysOf, inDays, looksAhead, entryDate } from '../lib/foodWeek.js';
 
 /** Keep only meals still to come (today or later), not ticked Eaten. Pure. */
 export function stillToCome(entries = [], now = new Date()) {
@@ -33,6 +37,7 @@ export function stillToCome(entries = [], now = new Date()) {
 export async function planForList({ includeNext = false, now = new Date() } = {}) {
   const days = [...foodWeekDays(now, 0)];
   if (includeNext || looksAhead(now)) days.push(...foodWeekDays(now, 1));
+  for (const d of planDays(now)) if (!days.some((x) => x.iso === d.iso)) days.push(d);
   const mondays = mondaysOf(days);
   const reads = await Promise.all(mondays.map((monday) => listPlan(monday)));
   const failed = reads.find((r) => !r.ok);
