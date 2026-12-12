@@ -1,8 +1,14 @@
-// js/views/planPlate.js — 12 Dec 2026 v5
+// js/views/planPlate.js — 12 Dec 2026 v6
 // v5 (persona trace J2): "Goes with" — once a main is on the plate, three or
 //     four sides that suit it (data/goesWith.js), one tap each. An empty plate
 //     offers "Ideas for Wednesday": five that fit the day (weekday dinners
 //     45 minutes or less, the household's diets), pictures first.
+// v6: the day's feel (data/dayFeel.js: quick or more time, familiar or new,
+//     batch cook or bake) shapes those ideas, and is set here for every
+//     Wednesday with Change. Kept with the household's Shape my week rules.
+//     A batch-cook day offers "Make 4 extra for the freezer": the plate grows
+//     (the list follows) and the extra goes on Cooked, ready to eat, so later
+//     days offer it first ("From the freezer") and it is not bought again.
 // v4: "Your lunch ideas" under the add buttons: the meal's ideas list (planLists
 // ideasSlotOf), folded; tap one to put it on the plate. The list keeps it.
 // v3: "For 4 people · Change" under On the plate: sizes every part of the meal at once; on Free it can become how many you usually cook for (lib/cookFor.js).
@@ -27,7 +33,7 @@ import { showHearthCard } from '../components/hearthCard.js';
 import { loadHearth, isHearth, libraryOpen } from '../data/hearth.js';
 import { listPlan, addPlanEntry, removePlanEntry, updatePlanEntry, isLeftover, leftoversReady } from '../data/mealPlan.js';
 import { getHousehold } from '../data/household.js';
-import { planKeys, longDay, moveEntries, readListsNow, loadLists, itemsOf, ideasListFor } from '../data/planLists.js';
+import { planKeys, longDay, moveEntries, readListsNow, loadLists, itemsOf, ideasListFor, addCooked, placeItems, isPlaced, COOKED_TITLE } from '../data/planLists.js';
 import { requestListSync } from '../data/listSync.js';
 import { isGoingOut, goingOutMeal } from '../data/goingOut.js';
 import { isIdea, sideIdea, saveIdeaSteps } from '../data/mealIdeas.js';
@@ -41,6 +47,8 @@ import { candidatesFrom, bestFor, householdDiet, describeIdea } from '../data/we
 import { listMeals } from '../data/meals.js';
 import { loadImages } from '../data/recipeImages.js';
 import { recipePhoto } from '../components/recipePhoto.js';
+import { loadShape, saveShape } from '../data/weekShape.js';
+import { TIMES, MOODS, JOBS, feelFor, feelWords, orderByFeel } from '../data/dayFeel.js';
 import { mainsAndSides, sideNames, recipeHrefFor } from './planHome.js';
 
 /** What a part of the plate is, in a few words. Pure. */
@@ -115,9 +123,11 @@ export function render(mountEl) {
   // v5: sides that go with the main, under what is on the plate.
   const goesWrap = el('section', { class: 'plate-goes', 'aria-labelledby': 'plate-goes-h' });
   goesWrap.hidden = true;
+  const batchWrap = el('section', { class: 'plate-goes plate-batch', 'aria-labelledby': 'plate-batch-h' });
+  batchWrap.hidden = true;
   const dayIdeas = el('section', { class: 'plate-goes plate-day-ideas', 'aria-labelledby': 'plate-dayideas-h' });
   dayIdeas.hidden = true;
-  page.append(top, typeWrap, adds, dayIdeas, ideasWrap, partsH, sizeBtn, partsUl, goesWrap, status, foot);
+  page.append(top, typeWrap, adds, dayIdeas, ideasWrap, partsH, sizeBtn, partsUl, goesWrap, batchWrap, status, foot);
 
   function hearth() { return isHearth(); }
   function locked() { return slot !== 'dinner' && !hearth() && !entries.length; }
@@ -150,6 +160,7 @@ export function render(mountEl) {
     cook.hidden = !cookable;
     paintSize();
     paintGoesWith(mains, ordered);
+    paintBatch(mains);
     paintDayIdeas(ordered);
     moveAll.hidden = !ordered.length;
   }
@@ -192,6 +203,56 @@ export function render(mountEl) {
   // Fill the week chooses (weekday dinners 45 minutes or less, diets, not what
   // is already planned this week), photographed ones first.
   let ideaSeed = 1;
+  let shape = null; // v6: the household's Shape my week rules, with each day's feel
+  async function ensureShape() {
+    if (!shape) shape = await loadShape().catch(() => ({ rules: { days: {} }, events: {} }));
+    return shape;
+  }
+  /** What is cooked and waiting (Cooked, ready to eat), not yet on a day. */
+  function cookedWaiting() {
+    const st = readListsNow();
+    const list = (st.lists || []).find((l) => !l.archived && l.title === COOKED_TITLE);
+    return list ? itemsOf(st.items || [], list.id).filter((i) => !isPlaced(i) && !i.done) : [];
+  }
+
+  // ---- Batch cook (v6) ---------------------------------------------------------
+  async function paintBatch(mains) {
+    const main = mains.find((e) => !isGoingOut(e.meals) && !isLeftover(e));
+    if (!main || slot === 'breakfast' || slot === 'snack') { batchWrap.hidden = true; return; }
+    await ensureShape();
+    if (destroyed) return;
+    const feel = feelFor((shape.rules || {}).days, keys.day_of_week);
+    if (feel.job !== 'batch') { batchWrap.hidden = true; return; }
+    const meal = main.meals || {};
+    const name = meal.name || 'this';
+    const waiting = cookedWaiting().find((i) => i.meal_id && i.meal_id === meal.id);
+    const h = el('h2', { class: 'plate-h', id: 'plate-batch-h', tabindex: '-1', text: 'Batch cook day' });
+    if (waiting) {
+      batchWrap.replaceChildren(h, el('p', { text: `${waiting.portions || 'Extra'} portions of ${name} are down for the freezer. Other days offer them first.` }));
+      batchWrap.hidden = false;
+      return;
+    }
+    const row = el('div', { class: 'plate-ideas-list' });
+    for (const n of [2, 4, 6]) {
+      const b = el('button', { type: 'button', class: 'plate-idea', text: `+ ${n} for the freezer` });
+      b.addEventListener('click', async () => {
+        b.disabled = true;
+        const grown = await setSize(mealSize() + n);
+        const kept = await addCooked({ name, meal_id: meal.id || null, kept: 'freezer', portions: n }, iso);
+        if (destroyed) return;
+        b.disabled = false;
+        const msg = kept.ok
+          ? `${name} is now for ${peopleWords(mealSize())}, with ${n} portions for the freezer. Other days will offer them, ready to heat.`
+          : 'The extra portions could not be noted. Try again.';
+        showToast(msg); announce(msg);
+        if (!grown) showToast('Some of the plate did not resize. Check your signal.');
+        paintBatch(mains).then(() => h.focus());
+      });
+      row.appendChild(b);
+    }
+    batchWrap.replaceChildren(h, el('p', { class: 'field-hint', text: `Cook extra ${name} today and it is offered on other days, ready to heat.` }), row);
+    batchWrap.hidden = false;
+  }
   let ideaPool = null;
   async function paintDayIdeas(ordered) {
     if (ordered.length || !(slot === 'dinner' || (slot === 'lunch' && hearth()))) { dayIdeas.hidden = true; dayIdeas.replaceChildren(); return; }
@@ -201,8 +262,12 @@ export function render(mountEl) {
       ideaPool = { candidates: candidatesFrom({ meals: mine && mine.ok ? (mine.data || []) : [], recipes: lib }), images: images || new Map() };
     }
     if (entries.length) return;
+    await ensureShape();
+    if (destroyed) return;
+    const feel = feelFor((shape.rules || {}).days, keys.day_of_week);
     const diet = householdDiet(members);
-    const d = { value: keys.day_of_week, iso };
+    // "More time" on a weeknight lifts the weeknight limit: asked as a weekend.
+    const d = { value: feel.time === 'long' ? 'sat' : keys.day_of_week, iso };
     const avoid = new Set();
     const picks = [];
     let n = 0;
@@ -215,8 +280,11 @@ export function render(mountEl) {
       picks.push(pick);
     }
     const has = (p) => Boolean(p.recipe && ideaPool.images.has(p.recipe.slug));
-    // Pictures first, and a spread: one from each cuisine before any second.
-    const sorted = [...picks].sort((a, b) => (has(b) ? 1 : 0) - (has(a) ? 1 : 0));
+    // The day's feel first (time limit, familiar or new, batch cook), then
+    // pictures, then a spread: one from each cuisine before any second.
+    const felt = orderByFeel(picks, feel, keys.day_of_week);
+    const rank = new Map(felt.map((p, i) => [p.key, i]));
+    const sorted = [...felt].sort((a, b) => (Math.floor(rank.get(a.key) / 6) - Math.floor(rank.get(b.key) / 6)) || ((has(b) ? 1 : 0) - (has(a) ? 1 : 0)));
     const five = [];
     const cuisines = new Set();
     // A weekday is not a feast: one special-occasion dish at most, and no
@@ -228,6 +296,30 @@ export function render(mountEl) {
     for (const p of sorted) { if (five.length < 5 && !five.includes(p)) five.push(p); }
     if (!five.length) { dayIdeas.hidden = true; return; }
     const ul = el('ul', { class: 'plain-list plate-day-ideas-list' });
+    // Cooked and waiting (a batch cook, leftovers in the fridge) comes first:
+    // it is the quickest dinner there is, and it is not bought again.
+    for (const item of cookedWaiting().slice(0, 2)) {
+      const where = item.kept === 'freezer' ? 'From the freezer' : 'From the fridge';
+      const b = el('button', { type: 'button', class: 'plate-day-idea' }, [
+        el('span', { class: 'plate-day-idea-text' }, [
+          el('span', { class: 'plan-home-meal', text: item.name }), document.createTextNode(' '),
+          el('span', { class: 'plan-home-note', text: [where, item.portions ? `${item.portions} portions` : '', 'ready to heat'].filter(Boolean).join(' · ') })
+        ])
+      ]);
+      b.addEventListener('click', async () => {
+        if (gate()) return;
+        b.disabled = true;
+        const res = await placeItems([item.id], { iso, slot });
+        if (destroyed) return;
+        b.disabled = false;
+        if (!res.ok || !res.data.placed) { showToast((res.error && res.error.message) || 'That did not save. Try again.'); return; }
+        await load();
+        const msg = `${item.name} on the plate, from the ${item.kept === 'freezer' ? 'freezer' : 'fridge'}.`;
+        showToast(msg); announce(msg);
+        partsH.focus();
+      });
+      ul.appendChild(el('li', {}, [b]));
+    }
     for (const pick of five) {
       const b = el('button', { type: 'button', class: 'plate-day-idea' });
       if (pick.recipe) b.appendChild(recipePhoto(pick.recipe, ideaPool.images.get(pick.recipe.slug) || null, 'thumb'));
@@ -256,8 +348,57 @@ export function render(mountEl) {
     const again = el('button', { type: 'button', class: 'btn btn-quiet btn-small', text: 'Different ideas' });
     again.addEventListener('click', () => { ideaSeed += 1; paintDayIdeas([]).then(() => { const h = document.getElementById('plate-dayideas-h'); if (h) h.focus(); }); });
     const dayName = longDay(iso).split(' ')[0];
-    dayIdeas.replaceChildren(el('h2', { class: 'plate-h', id: 'plate-dayideas-h', tabindex: '-1', text: `Ideas for ${dayName}` }), ul, again);
+    const words = feelWords(feel);
+    const feelBtn = el('button', { type: 'button', class: 'plate-feel', 'aria-haspopup': 'dialog' }, [
+      el('span', { class: 'plate-feel-words', text: words || `How do ${dayName}s usually go?` }), document.createTextNode(' '),
+      el('span', { class: 'plate-feel-change', text: words ? 'Change' : 'Set it' })
+    ]);
+    feelBtn.addEventListener('click', () => openFeel(feelBtn, dayName));
+    const extras = [];
+    if (feel.job === 'bake') extras.push(el('a', { class: 'field-hint', href: '#/library?collection=cakes', text: `Baking on ${dayName}? Cakes, flapjacks and more` }));
+    dayIdeas.replaceChildren(el('h2', { class: 'plate-h', id: 'plate-dayideas-h', tabindex: '-1', text: `Ideas for ${dayName}` }), feelBtn, ul, again, ...extras);
     dayIdeas.hidden = false;
+  }
+
+  // ---- The day's feel (v6) ------------------------------------------------------
+  function openFeel(opener, dayName) {
+    const days = { ...((shape && shape.rules && shape.rules.days) || {}) };
+    let f = feelFor(days, keys.day_of_week);
+    openDetailSheet({
+      title: `Every ${dayName}`,
+      subtitle: 'Ideas for this day follow it. Change it any time.',
+      returnFocusTo: opener,
+      build(body, api) {
+        const group = (legend, list, key) => {
+          const fs = el('fieldset', { class: 'list-slots' }, [el('legend', { text: legend })]);
+          for (const o of list) {
+            const rid = `feel-${key}-${o.value || 'none'}`;
+            const r = el('input', { type: 'radio', name: `feel-${key}`, id: rid, value: o.value });
+            r.checked = f[key] === o.value;
+            r.addEventListener('change', () => { f = { ...f, [key]: o.value }; });
+            fs.appendChild(el('label', { for: rid, class: 'list-day-option' }, [r, el('span', { text: o.label })]));
+          }
+          return fs;
+        };
+        body.append(group('Time to cook', TIMES, 'time'), group('Mood', MOODS, 'mood'), group('Anything extra', JOBS, 'job'));
+        const save = el('button', { type: 'button', class: 'btn btn-primary btn-block', text: `Save for every ${dayName}` });
+        body.appendChild(save);
+        save.addEventListener('click', async () => {
+          save.disabled = true;
+          days[keys.day_of_week] = f;
+          const rules = { ...((shape && shape.rules) || {}), days };
+          const res = await saveShape({ rules, events: (shape && shape.events) || {} }, iso);
+          if (destroyed) return;
+          save.disabled = false;
+          shape = { ...(shape || {}), rules };
+          api.close();
+          const msg = res.ok ? `Saved. ${dayName}s: ${feelWords(f) || 'no limits'}.` : 'Saved on this phone. It will reach the household next time there is a signal.';
+          showToast(msg); announce(msg);
+          ideaSeed += 1;
+          paintDayIdeas([]);
+        });
+      }
+    });
   }
 
   // ---- How many it is for (v3) ---------------------------------------------

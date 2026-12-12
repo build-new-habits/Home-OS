@@ -1,5 +1,5 @@
 // js/views/meals/library.js — 12 Dec 2026 v13
-// v13 (persona trace J6, 12 Dec 2026): 40 at a time with "Show 40 more"
+// v13 (persona trace J6, 12 Dec 2026): ?collection= opens on a collection; 40 at a time with "Show 40 more"
 // (every match at once made a page 537,030 px long), and with no search,
 // photographed recipes come first: inspiration is pictures.
 // v12 (Graeme, 10 Dec 2026): Healthy meals and Bake & make collections, a
@@ -85,6 +85,11 @@ export function createLibraryPanel({ signal, isDestroyed, onAdded, ownPage = fal
     favouritesOnly: false,
     collection: '', kcalCap: '', highProtein: false, highFibre: false, kids: false
   };
+  // v13: #/library?collection=cakes opens on a collection (a day set to Bake).
+  try {
+    const wanted = new URLSearchParams(String(window.location.hash || '').split('?')[1] || '').get('collection');
+    if (wanted && COLLECTIONS.some((c) => c.value === wanted)) libraryFilters.collection = wanted;
+  } catch { /* fine */ }
   const libraryList = el('ul', { class: 'library-list' });
 
   const destroyed = () => isDestroyed();

@@ -1,4 +1,5 @@
-// js/data/weekShaper.js — 27 Nov 2026 v4
+// js/data/weekShaper.js — 12 Dec 2026 v5
+// v5: rules keep each weekday's feel (days: time, mood, job — data/dayFeel.js).
 // v4: a month either side of a season, as a rule (on by default): offered,
 // half the in-season lift, and the chip says "Christmas, a month early".
 // v3: seasons (Phase 41). A season's or occasion's recipe is offered only in
@@ -31,6 +32,7 @@
 // rest takes plain data. No queries, so the gates can run it as it is.
 
 import { candidatesFrom, suitsDiet, householdDiet } from './weekIdeas.js';
+import { normaliseFeels } from './dayFeel.js';
 import { proteinsOf } from './recipeLibrary.js';
 import { recipeNutrition } from './nutrition.js';
 import { computeMacros } from './meals.js';
@@ -102,7 +104,9 @@ export function normaliseRules(raw = {}) {
     weekends: time(r.weekends),
     useItUp: bool(r.useItUp, DEFAULT_RULES.useItUp),
     variety: bool(r.variety, DEFAULT_RULES.variety),
-    shoulder: bool(r.shoulder, DEFAULT_RULES.shoulder)
+    shoulder: bool(r.shoulder, DEFAULT_RULES.shoulder),
+    // v4: each weekday's feel (data/dayFeel.js), kept with the rules.
+    days: normaliseFeels(r.days)
   };
 }
 
