@@ -1,4 +1,7 @@
-// js/components/confirmDialog.js — 26 Nov 2026 v2
+// js/components/confirmDialog.js — 12 Dec 2026 v3
+// v3: the phone's Back (or any route change) closes the dialog as a Cancel.
+//     Persona trace J7: Back left the Hearth card over the library, so no tap
+//     anywhere did anything.
 // v2: `tone: 'primary'` for a confirm that is an invitation, not a deletion
 // (the Hearth card, Phase 36). Default stays the danger style.
 // Accessible modal confirm dialog. Deletions (a project, a meal, a
@@ -55,12 +58,21 @@ export function confirmDialog({
     backdrop.appendChild(dialog);
     document.body.appendChild(backdrop);
 
-    function cleanup(result) {
+    let done = false;
+    function cleanup(result, { refocus = true } = {}) {
+      if (done) return;
+      done = true;
       document.removeEventListener('keydown', onKeydown, true);
+      window.removeEventListener('hashchange', onRouteChange);
+      window.removeEventListener('popstate', onRouteChange);
       backdrop.remove();
-      if (previouslyFocused && previouslyFocused.focus) previouslyFocused.focus();
+      if (refocus && previouslyFocused && previouslyFocused.focus) previouslyFocused.focus();
       resolve(result);
     }
+
+    // The page underneath has changed: the question no longer applies.
+    // The new page takes focus, so focus is not pulled back to the old one.
+    function onRouteChange() { cleanup(false, { refocus: false }); }
 
     function onKeydown(e) {
       if (e.key === 'Escape') {
@@ -85,6 +97,8 @@ export function confirmDialog({
     cancelBtn.addEventListener('click', () => cleanup(false));
     confirmBtn.addEventListener('click', () => cleanup(true));
     document.addEventListener('keydown', onKeydown, true);
+    window.addEventListener('hashchange', onRouteChange);
+    window.addEventListener('popstate', onRouteChange);
 
     confirmBtn.focus();
   });

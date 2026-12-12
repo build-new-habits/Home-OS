@@ -1,4 +1,10 @@
-// js/views/recipe.js — 10 Dec 2026 v27
+// js/views/recipe.js — 12 Dec 2026 v28
+// v28 (persona trace, 12 Dec 2026): Add to plan uses the shared day sheet,
+// so the days offered are the Plan's own: today onwards, by name and date.
+// "This week, Wednesday" had meant a calendar week from Monday, so on a
+// Friday it saved to a Wednesday already past and the meal vanished. Free
+// plans a library recipe from here as it already could from the Plan (only
+// the method is Hearth's). A part of a dish leads with "Plan the whole meal".
 // v27 (Graeme, 10 Dec 2026): cost reads £ / ££ / £££ with its words, and a
 // library recipe says how hard it is (Kids can help, Steady, Tricky). On
 // Free, a library recipe outside this month's ten shows its ingredients but
@@ -79,6 +85,8 @@ import { showHearthCard } from '../components/hearthCard.js';
 import { listStock } from '../data/pantry.js';
 import { haveNames, coverage } from '../data/recipeCoverage.js';
 import { addPlanEntry, DAYS, SLOTS, servingsForEntry } from '../data/mealPlan.js';
+import { openDaySheet } from '../components/daySheet.js';
+import { planKeys, longDay } from '../data/planLists.js';
 import { getHousehold } from '../data/household.js';
 import { thisWeekStart, nextWeekStart } from '../lib/weeks.js';
 import { requestListSync } from '../data/listSync.js';
@@ -595,6 +603,14 @@ export function render(mountEl) {
     const actions = el('div', { class: 'recipe-actions' });
     const add = el('button', { type: 'button', class: 'btn btn-primary', text: 'Add to plan', 'aria-haspopup': 'dialog' });
     const fav = el('button', { type: 'button', class: 'btn' });
+    // A part of a dish (a sauce, a batter) is rarely the meal: the whole dish
+    // leads, and planning the part alone is still there, quieter.
+    const whole = recipe.part_of && recipe.part_of.slug ? recipe.part_of : null;
+    if (whole) {
+      actions.appendChild(el('a', { class: 'btn btn-primary', href: `#/recipe?r=${encodeURIComponent(whole.slug)}`, text: `Plan the whole meal: ${whole.name}` }));
+      add.className = 'btn';
+      add.textContent = `Add just the ${String(recipe.part || 'part').toLowerCase()}`;
+    }
     actions.append(add, fav);
     // A recipe of yours, or one from the library; a phone-only draft has no
     // id the household can see yet, so it is linked once it has synced.
@@ -659,75 +675,44 @@ export function render(mountEl) {
       ownedMeal = (refs.data instanceof Map && refs.data.get(recipe.slug)) || null;
     }).catch(() => {});
 
-    add.addEventListener('click', () => (libraryLocked ? showHearthCard('library') : openPlanSheet()), { signal });
+    add.addEventListener('click', () => openPlanSheet(), { signal });
 
     function openPlanSheet() {
-      const todayIndex = (new Date().getDay() + 6) % 7; // Monday = 0
-      openDetailSheet({
+      openDaySheet({
+        opener: add,
         title: `Add ${recipe.name} to the plan`,
-        returnFocusTo: add,
-        build(sheetBody, api) {
-          const form = el('form', { class: 'plan-add-form' });
-          const week = el('select', { id: 'plan-add-week' });
-          week.append(el('option', { value: 'this', text: 'This week' }), el('option', { value: 'next', text: 'Next week' }));
-          const day = el('select', { id: 'plan-add-day' });
-          DAYS.forEach((d, i) => {
-            const o = el('option', { value: d.value, text: d.label });
-            if (i === todayIndex) o.selected = true;
-            day.appendChild(o);
-          });
-          const slot = el('select', { id: 'plan-add-slot' });
-          for (const s2 of SLOTS) {
-            const o = el('option', { value: s2.value, text: s2.label });
-            if (s2.value === (recipe.default_slot || 'dinner')) o.selected = true;
-            slot.appendChild(o);
+        todayIso: todayIso(),
+        slot: SLOTS.some((x) => x.value === recipe.default_slot) ? recipe.default_slot : 'dinner',
+        async onChoose({ iso, slot }) {
+          let meal = ownedMeal;
+          if (!meal && kept) {
+            // A phone recipe goes into your meals first (the plan needs a
+            // meal), with its latest changes. Remembered, so planning it
+            // again updates that meal rather than adding a second one.
+            let saved = await saveDraft({ ...kept.draft, mealId: kept.draft.syncedMealId || null }, nameIndex);
+            if (!saved.ok && kept.draft.syncedMealId) saved = await saveDraft({ ...kept.draft, mealId: null }, nameIndex);
+            if (saved.ok) { linkLocal(kept.id, saved.data.id); kept.draft.syncedMealId = saved.data.id; meal = saved.data; }
+          } else if (!meal) {
+            const added = await addLibraryRecipe(recipe);
+            meal = added.ok ? added.data : (added.existing || null);
           }
-          const go = el('button', { type: 'submit', class: 'btn btn-primary btn-block', text: 'Add to plan' });
-          form.append(
-            el('label', { for: 'plan-add-week', text: 'Week' }), week,
-            el('label', { for: 'plan-add-day', text: 'Day' }), day,
-            el('label', { for: 'plan-add-slot', text: 'Meal' }), slot,
-            go
-          );
-          form.addEventListener('submit', async (event) => {
-            event.preventDefault();
-            go.disabled = true;
-            go.textContent = 'Adding…';
-            let meal = ownedMeal;
-            if (!meal && kept) {
-              // A phone recipe goes into your meals first (the plan needs a
-              // meal), with its latest changes. Remembered, so planning it
-              // again updates that meal rather than adding a second one.
-              let saved = await saveDraft({ ...kept.draft, mealId: kept.draft.syncedMealId || null }, nameIndex);
-              if (!saved.ok && kept.draft.syncedMealId) saved = await saveDraft({ ...kept.draft, mealId: null }, nameIndex);
-              if (saved.ok) { linkLocal(kept.id, saved.data.id); kept.draft.syncedMealId = saved.data.id; meal = saved.data; }
-            } else if (!meal) {
-              const added = await addLibraryRecipe(recipe);
-              meal = added.ok ? added.data : (added.existing || null);
-            }
-            if (!meal) {
-              go.disabled = false; go.textContent = 'Add to plan';
-              showToast('That did not save. Check your connection and try again.');
-              return;
-            }
-            ownedMeal = meal;
-            const result = await addPlanEntry({
-              meal_id: meal.id, day_of_week: day.value, slot: slot.value,
-              week_start: week.value === 'next' ? nextWeekStart() : thisWeekStart()
-            });
-            if (!result.ok) {
-              go.disabled = false; go.textContent = 'Add to plan';
-              showToast(result.error && result.error.message ? result.error.message : 'That did not save.');
-              return;
-            }
-            requestListSync();
-            const dayLabel = (DAYS.find((d) => d.value === day.value) || {}).label;
-            const words = `Added to ${week.value === 'next' ? 'next week\u2019s ' : ''}${dayLabel} ${slot.value}. The shopping list will follow.`;
-            api.close();
-            status.textContent = words;
-            announce(words);
-          });
-          sheetBody.appendChild(form);
+          if (!meal) {
+            showToast('That did not save. Check your connection and try again.');
+            return false;
+          }
+          ownedMeal = meal;
+          const keys = planKeys(iso);
+          const result = await addPlanEntry({ meal_id: meal.id, day_of_week: keys.day_of_week, slot, week_start: keys.week_start });
+          if (!result.ok) {
+            showToast(result.error && result.error.message ? result.error.message : 'That did not save.');
+            return false;
+          }
+          requestListSync();
+          const slotWord = (SLOTS.find((x) => x.value === slot) || {}).label || slot;
+          const words = `Added to ${longDay(iso)}, ${String(slotWord).toLowerCase()}. The shopping list will follow.`;
+          status.textContent = words;
+          announce(words);
+          return true;
         }
       });
     }

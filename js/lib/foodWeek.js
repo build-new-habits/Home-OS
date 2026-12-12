@@ -1,4 +1,5 @@
-// js/lib/foodWeek.js — 04 Oct 2026 v1
+// js/lib/foodWeek.js — 12 Dec 2026 v2
+// planDays(): the Plan's own seven days, shared (persona trace J1/J3).
 // v1: your food week starts on the day you choose.
 //
 // Graeme, 4 Oct 2026: "When does the week start? I tend to do shopping on
@@ -62,6 +63,17 @@ export function foodWeekDays(now = new Date(), offset = 0, startDay = foodWeekSt
   const first = foodWeekStartDate(now, offset, startDay);
   return Array.from({ length: 7 }, (_, i) => {
     const date = new Date(first.getFullYear(), first.getMonth(), first.getDate() + i);
+    const value = JS_DAY[date.getDay()];
+    return { value, label: LABELS[value], short: SHORT[value], date, iso: isoDate(date), weekStart: mondayOf(date) };
+  });
+}
+
+/** The days the Plan shows: today and the six after (offset 1: the seven
+ *  after those), in the same shape as foodWeekDays(). One definition of
+ *  "the week ahead" for the Plan, the shopping list and Shape my week. Pure. */
+export function planDays(now = new Date(), offset = 0) {
+  return Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset * 7 + i);
     const value = JS_DAY[date.getDay()];
     return { value, label: LABELS[value], short: SHORT[value], date, iso: isoDate(date), weekStart: mondayOf(date) };
   });

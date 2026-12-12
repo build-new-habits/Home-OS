@@ -1,4 +1,6 @@
-// js/views/weekShaper.js — 27 Nov 2026 v2
+// js/views/weekShaper.js — 12 Dec 2026 v3
+// v3: this week is the Plan's seven days from today (persona trace). Each idea's
+//     Plan it is a plain button: one primary action per screen.
 // v2: the rule "Seasonal food a month either side" (Phase 42).
 // Phase 37 (Hearth). Shape my week (#/week-shaper?week=this|next).
 //
@@ -26,7 +28,7 @@ import { listStock, useSoon } from '../data/pantry.js';
 import { haveNames, normaliseName } from '../data/recipeCoverage.js';
 import { getHousehold } from '../data/household.js';
 import { requestListSync } from '../data/listSync.js';
-import { foodWeekDays, mondaysOf, inDays } from '../lib/foodWeek.js';
+import { foodWeekDays, planDays, mondaysOf, inDays } from '../lib/foodWeek.js';
 import { loadShape, saveShape } from '../data/weekShape.js';
 import {
   prepare, rank, options, chooseOne, describeMissing, describeTally, tally,
@@ -58,8 +60,10 @@ export function render(mountEl) {
   const week = /[?&]week=next\b/.test(window.location.hash || '') ? 'next' : 'this';
   const backHref = week === 'next' ? '#/plan-next-week' : '#/plan-this-week?week=this';
   const todayIso = isoToday();
-  const allDays = foodWeekDays(new Date(), week === 'next' ? 1 : 0);
-  const days = week === 'this' ? allDays.filter((d) => d.iso >= todayIso) : allDays;
+  // The Plan's own days: today and the six after, or the seven after those.
+  // (A calendar week from Monday offered only Fri, Sat and Sun on a Friday.)
+  const allDays = planDays(new Date(), week === 'next' ? 1 : 0);
+  const days = allDays.filter((d) => d.iso >= todayIso);
 
   mountEl.appendChild(el('a', { class: 'back-link', href: backHref, text: week === 'next' ? 'Next week' : 'This week' }));
   mountEl.appendChild(el('h1', { text: 'Shape my week' }));
@@ -351,7 +355,7 @@ export function render(mountEl) {
   }
 
   function planButton(s, when) {
-    const btn = el('button', { type: 'button', class: 'btn btn-primary', text: 'Plan it', 'aria-label': `Plan ${s.c.name} for ${when}` });
+    const btn = el('button', { type: 'button', class: 'btn', text: 'Plan it', 'aria-label': `Plan ${s.c.name} for ${when}` });
     btn.addEventListener('click', async () => {
       btn.disabled = true;
       btn.textContent = 'Planning…';

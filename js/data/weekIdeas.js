@@ -1,4 +1,5 @@
-// js/data/weekIdeas.js — 27 Nov 2026 v5
+// js/data/weekIdeas.js — 12 Dec 2026 v6
+// v6: a part of a dish (part_of) reads course 'part', never 'main' (persona trace J4).
 // v5: a month either side of a season counts too, with half the lift (Phase 42).
 // v4: seasons (Phase 41): a season's or occasion's recipe is only an idea in
 // its months (your own meals always are), and in-season food comes a little first.
@@ -40,8 +41,11 @@ import { DAYS } from './mealPlan.js';
 import { mondayOf } from '../lib/weeks.js';
 import { seasonAllows, seasonState } from './seasons.js';
 
-/** A side goes beside a main; it is not a meal idea by itself. Pure. */
+/** A side goes beside a main; it is not a meal idea by itself. Pure.
+ *  A part of a dish (its sauce, batter, custard) is not a meal either:
+ *  its course reads 'part', so no idea engine offers it as dinner. */
 export function courseOrSide(recipe) {
+  if (recipe && recipe.part_of) return 'part';
   return recipe && recipe.side === true ? 'side' : courseOf(recipe);
 }
 
