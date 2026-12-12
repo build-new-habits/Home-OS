@@ -1,4 +1,5 @@
-// js/views/planPlate.js — 12 Dec 2026 v7
+// js/views/planPlate.js — 12 Dec 2026 v8
+// v8: "For 1 person · cooking for more? Change" until someone is set up.
 // v7: Next: <day> dinner on a plate with something on it (quick-use trace).
 // v5 (persona trace J2): "Goes with" — once a main is on the plate, three or
 //     four sides that suit it (data/goesWith.js), one tap each. An empty plate
@@ -389,18 +390,23 @@ export function render(mountEl) {
           return fs;
         };
         body.append(group('Time to cook', TIMES, 'time'), group('Mood', MOODS, 'mood'), group('Cost', COSTS, 'cost'), group('Anything extra', JOBS, 'job'));
+        // v8: one save for the whole week ("I'd set Keep it cheap on every day, one by one").
+        const every = el('input', { type: 'checkbox', id: 'feel-every-day' });
+        body.appendChild(el('div', { class: 'check-row' }, [every, el('label', { for: 'feel-every-day', text: 'Use this for every day of the week' })]));
         const save = el('button', { type: 'button', class: 'btn btn-primary btn-block', text: `Save for every ${dayName}` });
+        every.addEventListener('change', () => { save.textContent = every.checked ? 'Save for every day' : `Save for every ${dayName}`; });
         body.appendChild(save);
         save.addEventListener('click', async () => {
           save.disabled = true;
-          days[keys.day_of_week] = f;
+          if (every.checked) for (const k of ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']) days[k] = f;
+          else days[keys.day_of_week] = f;
           const rules = { ...((shape && shape.rules) || {}), days };
           const res = await saveShape({ rules, events: (shape && shape.events) || {} }, iso);
           if (destroyed) return;
           save.disabled = false;
           shape = { ...(shape || {}), rules };
           api.close();
-          const msg = res.ok ? `Saved. ${dayName}s: ${feelWords(f) || 'no limits'}.` : 'Saved on this phone. It will reach the household next time there is a signal.';
+          const msg = res.ok ? `Saved. ${every.checked ? 'Every day' : `${dayName}s`}: ${feelWords(f) || 'no limits'}.` : 'Saved on this phone. It will reach the household next time there is a signal.';
           showToast(msg); announce(msg);
           ideaSeed += 1;
           paintDayIdeas([]);
@@ -419,11 +425,15 @@ export function render(mountEl) {
     const n = mealSize();
     sizeBtn.hidden = !n;
     if (!n) return;
+    // v8 (quick-use fix plan): with nobody set up yet, say plainly that it
+    // can be more ("It says For 1 person. I didn't know I could change that").
+    const unset = n === 1 && members.length <= 1 && !readCookFor();
     sizeBtn.replaceChildren(
-      el('span', { class: 'plate-size-n', text: `For ${peopleWords(n)}` }),
+      el('span', { class: 'plate-size-n', text: unset ? 'For 1 person · cooking for more?' : `For ${peopleWords(n)}` }),
+      document.createTextNode(' '),
       el('span', { class: 'plate-size-change', text: 'Change' })
     );
-    sizeBtn.setAttribute('aria-label', `This ${slotWord.toLowerCase()} is for ${peopleWords(n)}. Change how many.`);
+    sizeBtn.removeAttribute('aria-label');
   }
   async function setSize(n) {
     const next = Math.max(1, Math.min(MAX_PORTIONS, Math.round(n)));

@@ -1,4 +1,5 @@
-// js/components/mealPicker.js — 12 Dec 2026 v9
+// js/components/mealPicker.js — 12 Dec 2026 v10
+// v10: Meal time, Time to cook and Budget shown; the rest under More filters.
 // v9: Budget, Time to cook and Cuisine remembered for the visit (quick-use trace).
 // v8 (persona trace J2, 12 Dec 2026): "what could I do Wednesday?" needs
 // the same card as the library: a photo, cost, knives, time and kcal. A
@@ -317,11 +318,21 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
   filterGrid.append(
     labelled('Meal time', slotSelect),
     labelled('Time to cook', timeSelect),
-    labelled('Cuisine', cuisineSelect),
     labelled('Budget', budgetSelect)
   );
-  more.append(filterGrid, proteinRow, dietRow);
+  // v10 (quick-use fix plan): "the filters take a whole screen before any
+  // meals". The three asked most stay; cuisine, meat or fish and diets fold
+  // under More filters, as in the library, folded at first.
+  const moreFold = el('details', { class: 'library-more meal-picker__fold' });
+  const moreSummary = el('summary', { text: 'More filters' });
+  const cuisineGrid = el('div', { class: 'meal-picker__filters' }, [labelled('Cuisine', cuisineSelect)]);
+  moreFold.append(moreSummary, cuisineGrid, proteinRow, dietRow);
+  more.append(filterGrid, moreFold);
   root.appendChild(more);
+  function paintMoreSummary() {
+    const on = (state.cuisine ? 1 : 0) + state.proteins.length + state.dietary.length;
+    moreSummary.textContent = on ? `More filters (${on} on)` : 'More filters';
+  }
 
   const count = el('p', { class: 'meal-picker__count', role: 'status' });
   root.appendChild(count);
@@ -489,6 +500,7 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
   }
 
   function render() {
+    paintMoreSummary();
     paintFavChip();
     paintImportChip();
     const mine = state.source === 'library' ? [] : matchingMine();

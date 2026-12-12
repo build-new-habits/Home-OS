@@ -31,23 +31,26 @@ div.meal-picker
           option
           option
       div.field.field-inline
-        label"Cuisine"
-        select
-      div.field.field-inline
         label"Budget"
         select
           option
           option
           option
           option
-    div.meal-picker__chips[role=group]
-      button.chip-toggle[type=button][aria-pressed=false]"Meat"
-      button.chip-toggle[type=button][aria-pressed=false]"Fish"
-    div.meal-picker__chips[role=group]
-      button.chip-toggle[type=button][aria-pressed=false]"Vegetarian"
-      button.chip-toggle[type=button][aria-pressed=false]"Vegan"
-      button.chip-toggle[type=button][aria-pressed=false]"Gluten free"
-      button.chip-toggle[type=button][aria-pressed=false]"Dairy free"
+    details.library-more.meal-picker__fold
+      summary"More filters"
+      div.meal-picker__filters
+        div.field.field-inline
+          label"Cuisine"
+          select
+      div.meal-picker__chips[role=group]
+        button.chip-toggle[type=button][aria-pressed=false]"Meat"
+        button.chip-toggle[type=button][aria-pressed=false]"Fish"
+      div.meal-picker__chips[role=group]
+        button.chip-toggle[type=button][aria-pressed=false]"Vegetarian"
+        button.chip-toggle[type=button][aria-pressed=false]"Vegan"
+        button.chip-toggle[type=button][aria-pressed=false]"Gluten free"
+        button.chip-toggle[type=button][aria-pressed=false]"Dairy free"
   p.meal-picker__count[role=status]
   div.meal-picker__more
     button.btn.btn-quiet[type=button]"Try again"
