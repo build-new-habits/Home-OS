@@ -1,4 +1,5 @@
-// js/views/planPlate.js — 12 Dec 2026 v8
+// js/views/planPlate.js — 12 Dec 2026 v9
+// v9: Plan link goes back to this day.
 // v8: "For 1 person · cooking for more? Change" until someone is set up.
 // v7: Next: <day> dinner on a plate with something on it (quick-use trace).
 // v5 (persona trace J2): "Goes with" — once a main is on the plate, three or
@@ -72,6 +73,7 @@ export function render(mountEl) {
   let destroyed = false;
   const page = el('div', { class: 'plan-home plate' });
   mountEl.appendChild(page);
+  // v9 (friction audit): back to the same day on the Plan, not to today.
   const back = el('a', { class: 'back-link', href: '#/plan-this-week', text: 'Plan' });
 
   const place = readPlace(window.location.hash);
@@ -82,6 +84,7 @@ export function render(mountEl) {
     return () => { destroyed = true; };
   }
   const { iso, slot } = place;
+  back.href = `#/plan-this-week?d=${iso}`;
   const slotWord = PLATE_WORDS[slot];
   const dayName = longDay(iso).split(' ')[0];
   const today = new Date();

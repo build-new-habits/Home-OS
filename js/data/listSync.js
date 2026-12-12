@@ -1,4 +1,5 @@
-// js/data/listSync.js — 17 Oct 2026 v6
+// js/data/listSync.js — 12 Dec 2026 v7
+// v7: To make items (a bake, a batch for later) are bought until made.
 // v6: what you said about each planned meal (data/plannedHave.js) is applied.
 // v5: ingredients for the planned meals only, repairing empty library meals first.
 // v4: the list is for meals still to come (data/listWindow.js): not past or eaten ones, and next week at the weekend.
@@ -101,6 +102,17 @@ export async function syncNow() {
     const [plan, pantry, foods, household] = await Promise.all([
       planForList(), listStock(), listFoods(), getHousehold()
     ]);
+    // v6 (12 Dec 2026): what is on To make (a bake, a batch for later in the
+    // week) is bought like a planned meal, until it is made. Read lazily, and
+    // never a reason for the sync to fail.
+    if (plan.ok) {
+      try {
+        const [{ makeEntries }, { readListsNow, loadLists }] = await Promise.all([import('./toMake.js'), import('./planLists.js')]);
+        await loadLists().catch(() => null);
+        const extra = makeEntries(readListsNow(), todayIso());
+        if (extra.length) plan.data = [...(plan.data || []), ...extra];
+      } catch { /* no lists here: the plan alone */ }
+    }
     // Only the planned meals' ingredients; an empty library meal is filled
     // in first, so its shopping is not silently missing.
     const ingredients = plan.ok ? await ingredientsForEntries(plan.data || [], { awaitRepair: true }) : { ok: false };

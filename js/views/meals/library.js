@@ -1,4 +1,7 @@
-// js/views/meals/library.js — 12 Dec 2026 v14
+// js/views/meals/library.js — 12 Dec 2026 v15
+// v15: branches (Dinners, Lunches, Breakfasts, Starters, Puddings, Baking, Snacks,
+//      Drinks, Sides, Seasons) and their types; where you are kept in the address
+//      and put back on return; a search leads with recipes named for it.
 // v14: four quick chips and Favourites on show; the rest under More filters.
 // v13 (persona trace J6, 12 Dec 2026): ?collection= opens on a collection; 40 at a time with "Show 40 more"
 // (every match at once made a page 537,030 px long), and with no search,
@@ -60,6 +63,7 @@ import { loadHearth, isHearth, libraryThisMonth, FREE_LIMITS } from '../../data/
 import { showHearthCard } from '../../components/hearthCard.js';
 import { loadTags, COLLECTIONS, KCAL_CAPS, inCollection, hasFlag, collectionsForTerm, cardMarks } from '../../data/recipeTags.js';
 import { methodUpgradeButton } from '../../data/upgradeLink.js';
+import { BRANCHES, branchOf, describe as describeRecipe, inBranch, branchForCollection } from '../../data/libraryBranches.js';
 
 /**
  * @param {{
@@ -84,12 +88,55 @@ export function createLibraryPanel({ signal, isDestroyed, onAdded, ownPage = fal
   const libraryFilters = {
     quick: false, parts: 'search', term: '', cuisine: '', budget_tier: '', default_slot: '', course: COURSES.some((c) => c.value === course) ? course : '', dietary: [], method: '',
     favouritesOnly: false,
-    collection: '', kcalCap: '', highProtein: false, highFibre: false, kids: false
+    collection: '', kcalCap: '', highProtein: false, highFibre: false, kids: false,
+    branch: '', type: ''
   };
+  // v15 (Graeme, 12 Dec 2026): on its own page the library keeps where you
+  // are (branch, type, search) in its address, so Back from a recipe brings
+  // you back to it, not to the very beginning.
+  if (ownPage) {
+    try {
+      const q = new URLSearchParams(String(window.location.hash || '').split('?')[1] || '');
+      if (branchOf(q.get('b') || '')) libraryFilters.branch = q.get('b');
+      if (libraryFilters.branch && q.get('t')) libraryFilters.type = q.get('t');
+      if (q.get('q')) libraryFilters.term = q.get('q');
+    } catch { /* fine */ }
+  }
   // v13: #/library?collection=cakes opens on a collection (a day set to Bake).
   try {
     const wanted = new URLSearchParams(String(window.location.hash || '').split('?')[1] || '').get('collection');
-    if (wanted && COLLECTIONS.some((c) => c.value === wanted)) libraryFilters.collection = wanted;
+    if (wanted && COLLECTIONS.some((c) => c.value === wanted)) {
+      const bt = branchForCollection(wanted);
+      if (bt) { libraryFilters.branch = bt[0]; libraryFilters.type = bt[1]; } else libraryFilters.collection = wanted;
+    }
+  } catch { /* fine */ }
+  // What each recipe is (branch, type), read once.
+  const described = new Map();
+  function about(r) {
+    if (!described.has(r.slug)) {
+      const tag = libraryTags.get(r.slug);
+      described.set(r.slug, describeRecipe(r, { tag, methods: methodsCached(r), collections: COLLECTIONS.filter((c) => inCollection(tag, c.value)).map((c) => c.value) }));
+    }
+    return described.get(r.slug);
+  }
+  function keepPlace() {
+    if (!ownPage) return;
+    const q = new URLSearchParams();
+    if (libraryFilters.branch) q.set('b', libraryFilters.branch);
+    if (libraryFilters.type) q.set('t', libraryFilters.type);
+    if (String(libraryFilters.term || '').trim()) q.set('q', libraryFilters.term.trim());
+    const hash = `#/library${q.toString() ? `?${q}` : ''}`;
+    try { if (window.location.hash !== hash) window.history.replaceState(window.history.state, '', hash); } catch { /* fine */ }
+  }
+  // Where you were in the list when you opened a recipe: put back on return.
+  const RETURN = 'home-os-library-return';
+  function rememberSpot() {
+    try { sessionStorage.setItem(RETURN, JSON.stringify({ hash: window.location.hash, y: window.scrollY, limit: libraryLimit })); } catch { /* fine */ }
+  }
+  let spot = null;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(RETURN) || 'null');
+    if (ownPage && saved && saved.hash === window.location.hash) spot = saved;
   } catch { /* fine */ }
   const libraryList = el('ul', { class: 'library-list' });
 
@@ -104,7 +151,7 @@ export function createLibraryPanel({ signal, isDestroyed, onAdded, ownPage = fal
   // "A place you visit occasionally" was wrong in both directions: browsing
   // is far more common than writing a recipe from scratch, and
   // "occasionally" is a reason to LABEL something well, not to bury it.
-  const section = el('section', { class: 'library-section' });
+  const section = el('section', { class: ownPage ? 'library-section library-own' : 'library-section' });
   // Suppressed when the panel IS the page. On its own route the view
   // already supplies an <h1> and the blurb, so this printed both a second
   // time — the same two paragraphs, one under the other, which reads as a
@@ -191,15 +238,12 @@ function renderLibrary() {
   searchWrap.append(el('label', { for: search.id, text: 'Search' }), search);
   search.addEventListener('input', () => {
     libraryFilters.term = search.value;
+    keepPlace();
     renderLibraryList();
   }, { signal });
   filterRow.appendChild(searchWrap);
-  // 10 Dec 2026: Healthy meals and Bake & make, beside the search, because
-  // they are where many searches start. Each says how many it has.
-  filterRow.appendChild(buildLibrarySelect('Collection', 'collection', COLLECTIONS.map((c) => {
-    const n = libraryRecipes.filter((r) => inCollection(libraryTags.get(r.slug), c.value)).length;
-    return { value: c.value, label: `${c.group}: ${c.label} (${n})` };
-  })));
+  // v15: Collections are types inside the branches now (Baking and treats →
+  // Cakes, Truffles…; Dinners → Healthy), not a 16-line dropdown.
 
   // 3 Oct 2026: on a phone, five dropdowns pushed the first recipe below
   // the fold. Search stays out; the rest fold away under "More filters",
@@ -310,7 +354,7 @@ function renderLibrary() {
       const again = [...libraryBody.querySelectorAll('.library-chips .chip-toggle')].find((c) => c.textContent === label);
       if (again) again.focus();
     }, { signal });
-    (index < 4 ? favRow : extraRow).appendChild(chip);
+    (ownPage ? extraRow : (index < 4 ? favRow : extraRow)).appendChild(chip);
   }
   favRow.appendChild(favChip);
   more.appendChild(extraRow);
@@ -318,10 +362,68 @@ function renderLibrary() {
   if (extraOn) more.open = true;
 
   libraryBody.appendChild(filterRow);
+  if (ownPage) libraryBody.appendChild(branchNav());
   libraryBody.appendChild(favRow);
   libraryBody.appendChild(more);
   libraryBody.appendChild(libraryList);
   renderLibraryList();
+  if (spot) {
+    // Back from a recipe: the same place in the same list.
+    const y = spot.y;
+    spot = null;
+    try { sessionStorage.removeItem(RETURN); } catch { /* fine */ }
+    requestAnimationFrame(() => window.scrollTo(0, y));
+  }
+}
+
+// ---- Branches (v15) ---------------------------------------------------------
+// Ten plain branches, then a branch's types: one tap each, a count on each.
+function branchNav() {
+  const wrap = el('nav', { class: 'library-branches', 'aria-label': 'Browse the library' });
+  const count = (fn) => libraryRecipes.reduce((n, r) => n + (fn(about(r)) ? 1 : 0), 0);
+  const go = (branch, type = '') => {
+    libraryFilters.branch = branch;
+    libraryFilters.type = type;
+    keepPlace();
+    renderLibrary();
+    const h = libraryBody.querySelector('#library-branch-h') || libraryBody.querySelector('#library-browse-h');
+    if (h) h.focus();
+  };
+  const b = branchOf(libraryFilters.branch);
+  if (!b) {
+    wrap.appendChild(el('h2', { id: 'library-browse-h', tabindex: '-1', class: 'library-branch-h', text: 'Browse' }));
+    const grid = el('ul', { class: 'library-branch-grid plain-list' });
+    for (const br of BRANCHES) {
+      const n = count((c) => br.match(c));
+      if (!n) continue;
+      const btn = el('button', { type: 'button', class: 'library-branch' }, [
+        el('span', { class: 'library-branch-name', text: br.label }), document.createTextNode(' '),
+        el('span', { class: 'library-branch-n', text: String(n) })
+      ]);
+      btn.addEventListener('click', () => go(br.key), { signal });
+      grid.appendChild(el('li', {}, [btn]));
+    }
+    wrap.appendChild(grid);
+    return wrap;
+  }
+  const back = el('button', { type: 'button', class: 'btn btn-quiet btn-small library-branch-back', text: '‹ All recipes' });
+  back.addEventListener('click', () => go(''), { signal });
+  wrap.append(back, el('h2', { id: 'library-branch-h', tabindex: '-1', class: 'library-branch-h', text: b.label }));
+  const chips = el('div', { class: 'library-chips library-types', role: 'group', 'aria-label': `Kinds of ${b.label.toLowerCase()}` });
+  const all = el('button', { type: 'button', class: 'chip-toggle', text: `All (${count((c) => b.match(c))})` });
+  all.setAttribute('aria-pressed', String(!libraryFilters.type));
+  all.addEventListener('click', () => go(b.key, ''), { signal });
+  chips.appendChild(all);
+  for (const t of b.types) {
+    const n = count((c) => b.match(c) && t.match(c));
+    if (n < 3) continue;
+    const chip = el('button', { type: 'button', class: 'chip-toggle', text: `${t.label} (${n})` });
+    chip.setAttribute('aria-pressed', String(libraryFilters.type === t.key));
+    chip.addEventListener('click', () => go(b.key, libraryFilters.type === t.key ? '' : t.key), { signal });
+    chips.appendChild(chip);
+  }
+  wrap.appendChild(chips);
+  return wrap;
 }
 
 
@@ -399,6 +501,7 @@ function renderLibraryList() {
   if (libraryFilters.highFibre) matches = matches.filter((r) => hasFlag(tagOf(r), 'high-fibre'));
   if (libraryFilters.kids) matches = matches.filter((r) => tagOf(r) && tagOf(r).knives === 1);
   if (libraryFilters.favouritesOnly) matches = matches.filter((r) => isFavourite(r.slug));
+  if (libraryFilters.branch) matches = matches.filter((r) => inBranch(about(r), libraryFilters.branch, libraryFilters.type));
   if (libraryFilters.quick) {
     matches = matches.filter((r) => {
       const t = estimateRecipeTime(r);
@@ -410,14 +513,19 @@ function renderLibraryList() {
   // alphabetical order is the same problem in a smaller room.
   const pictured = (r) => (libraryImages.has(r.slug) ? 1 : 0);
   const searching = String(libraryFilters.term || '').trim().length >= 2;
+  // v15: a search puts recipes NAMED for it first ("truffles" led with
+  // protein balls that merely contain chocolate), then pictures.
+  const words = String(libraryFilters.term || '').toLowerCase().split(/\s+/).filter((w) => w.length >= 2).map((w) => w.replace(/(es|s)$/, ''));
+  const nameScore = (r) => { const n = String(r.name || '').toLowerCase(); const hits = words.filter((w) => n.includes(w)).length; return hits === words.length ? 2 : hits ? 1 : 0; };
   matches = [...matches].sort((a, b) => {
     if (isFavourite(a.slug) !== isFavourite(b.slug)) return isFavourite(a.slug) ? -1 : 1;
-    return searching ? 0 : pictured(b) - pictured(a);
+    if (searching && nameScore(a) !== nameScore(b)) return nameScore(b) - nameScore(a);
+    return pictured(b) - pictured(a);
   });
 
   // v13: a page at a time. A new set of filters starts from the top.
   const shapeNow = JSON.stringify(libraryFilters);
-  if (shapeNow !== libraryShape) { libraryShape = shapeNow; libraryLimit = PAGE; }
+  if (shapeNow !== libraryShape) { libraryShape = shapeNow; libraryLimit = spot && spot.limit ? spot.limit : PAGE; }
   const total = matches.length;
   matches = matches.slice(0, libraryLimit);
   libraryList.dataset.total = String(total);
@@ -449,6 +557,7 @@ function renderLibraryList() {
       class: 'library-row-open', 'data-slug': recipe.slug, text: recipe.name,
       href: `${RECIPE_ROUTE}?r=${encodeURIComponent(recipe.slug)}`
     });
+    open.addEventListener('click', rememberSpot, { signal });
     item.appendChild(open);
 
     // Time rather than a step count: "35 min" answers "can I make this
