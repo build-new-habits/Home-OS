@@ -1,4 +1,7 @@
-// js/data/hearth.js — 10 Dec 2026 v9
+// js/data/hearth.js — 12 Dec 2026 v10
+// v10: Free chooses its own ten library recipes each month (12 Dec 2026 trace:
+// the student found the first 12 dinners all locked). The first ten whose
+// method you open, or that you plan, are yours until the month ends.
 // v9: Free searches the whole library and sees every card; this month's ten
 // come with their method, and Free saves up to 5 library recipes (Graeme, 10 Dec 2026).
 // v8: a linked home has Hearth while the home that linked it does (046, hearth_via_link).
@@ -229,13 +232,56 @@ export function libraryThisMonth(slugs = [], now = new Date(), size = FREE_LIMIT
   return [...new Set(slugs)].filter((x) => !String(x).startsWith('part-') && !String(x).startsWith('basic-')).sort((a, b) => hash(`${key}:${a}`) - hash(`${key}:${b}`) || a.localeCompare(b)).slice(0, size);
 }
 
-/** Can a library recipe be opened and planned this month? */
+// ---- Free's own ten (v10) --------------------------------------------
+const MINE_KEY = 'home-os-library-mine';
+
+/** The library recipes this phone has chosen this month. */
+export function libraryMine(now = new Date()) {
+  try {
+    const saved = JSON.parse(globalThis.localStorage.getItem(MINE_KEY) || 'null');
+    if (saved && saved.month === monthKey(now) && Array.isArray(saved.slugs)) return saved.slugs;
+  } catch { /* fine */ }
+  return [];
+}
+
+/** How many of this month's ten are still to choose. */
+export function libraryLeft(now = new Date()) {
+  return Math.max(0, FREE_LIMITS.libraryPerMonth - libraryMine(now).length);
+}
+
+/**
+ * Makes a library recipe one of this month's ten, if there is room.
+ * Hearth, the Basics and recipes already chosen are always fine.
+ * @returns {{ok: boolean, left: number, added: boolean}}
+ */
+export function claimLibrary(slug, now = new Date()) {
+  // A part ('part-<dish>-…') is open with its dish; it never takes a place.
+  const key = String(slug);
+  if (isHearth() || key.startsWith('basic-')) return { ok: true, left: libraryLeft(now), added: false };
+  const mine = libraryMine(now);
+  if (key.startsWith('part-')) {
+    const ok = mine.some((dish) => key.startsWith(`part-${dish}-`));
+    return { ok, left: libraryLeft(now), added: false };
+  }
+  if (mine.includes(key)) return { ok: true, left: libraryLeft(now), added: false };
+  if (mine.length >= FREE_LIMITS.libraryPerMonth) return { ok: false, left: 0, added: false };
+  const next = [...mine, key];
+  try { globalThis.localStorage.setItem(MINE_KEY, JSON.stringify({ month: monthKey(now), slugs: next })); } catch { /* fine */ }
+  return { ok: true, left: FREE_LIMITS.libraryPerMonth - next.length, added: true };
+}
+
+/** Is a library recipe's method open now (chosen, or Hearth, or a Basic)? */
 export function libraryOpen(slug, allSlugs, now = new Date()) {
   if (isHearth()) return true;
   // 4 Dec 2026: the Basics (steamed broccoli, boiled rice) are open to all,
   // a skills resource for first-time cooks; they never take a dish's place.
   if (String(slug).startsWith('basic-')) return true;
-  const month = libraryThisMonth(allSlugs, now);
-  if (String(slug).startsWith('part-')) return month.some((dish) => String(slug).startsWith(`part-${dish}-`));
-  return month.includes(slug);
+  const mine = libraryMine(now);
+  if (String(slug).startsWith('part-')) return mine.some((dish) => String(slug).startsWith(`part-${dish}-`));
+  return mine.includes(slug);
+}
+
+/** Could it be opened: chosen already, or there is room to choose it? */
+export function libraryCanOpen(slug, allSlugs, now = new Date()) {
+  return libraryOpen(slug, allSlugs, now) || (!String(slug).startsWith('part-') && libraryLeft(now) > 0);
 }

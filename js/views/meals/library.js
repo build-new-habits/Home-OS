@@ -1,4 +1,5 @@
-// js/views/meals/library.js — 12 Dec 2026 v15
+// js/views/meals/library.js — 12 Dec 2026 v16
+// v16: Free chooses its own ten a month; nothing looks locked until they are chosen.
 // v15: branches (Dinners, Lunches, Breakfasts, Starters, Puddings, Baking, Snacks,
 //      Drinks, Sides, Seasons) and their types; where you are kept in the address
 //      and put back on return; a search leads with recipes named for it.
@@ -59,7 +60,7 @@ import {
   loadAllRecipes, filterRecipes, existingLibraryRefs, addLibraryRecipe, describeAdd, methodsCached
 } from '../../data/recipeLibrary.js';
 import { listRecipeNotes } from '../../data/recipeNotes.js';
-import { loadHearth, isHearth, libraryThisMonth, FREE_LIMITS } from '../../data/hearth.js';
+import { loadHearth, isHearth, libraryMine, libraryLeft, claimLibrary, FREE_LIMITS } from '../../data/hearth.js';
 import { showHearthCard } from '../../components/hearthCard.js';
 import { loadTags, COLLECTIONS, KCAL_CAPS, inCollection, hasFlag, collectionsForTerm, cardMarks } from '../../data/recipeTags.js';
 import { methodUpgradeButton } from '../../data/upgradeLink.js';
@@ -205,7 +206,9 @@ async function loadLibrary() {
   await loadHearth();
   if (destroyed()) return;
   const fullCount = libraryRecipes.length;
-  libraryOpenSet = isHearth() ? null : new Set(libraryThisMonth(libraryRecipes.map((r) => r.slug)));
+  // v16 (12 Dec 2026): Free chooses its own ten; nothing looks locked until
+  // the ten are chosen.
+  libraryOpenSet = isHearth() || libraryLeft() > 0 ? null : new Set(libraryMine());
   libraryOwned = owned.ok ? owned.data : new Map();
   // A failed notes read narrows the panel rather than emptying it: no
   // hearts, no favourites chip, every recipe still browsable.
@@ -223,7 +226,10 @@ function renderLibrary() {
   libraryBody.replaceChildren();
   if (!isHearth() && libraryFullCount) {
     const note = el('p', { class: 'field-hint library-hearth-note' });
-    note.append(`Search all ${libraryFullCount} recipes. This month’s ${FREE_LIMITS.libraryPerMonth} come with their method, and a new ${FREE_LIMITS.libraryPerMonth} arrive next month. `);
+    const left = libraryLeft();
+    note.append(left > 0
+      ? `Choose any ${FREE_LIMITS.libraryPerMonth} recipes a month to cook from. ${left} left this month. `
+      : `You’ve chosen this month’s ${FREE_LIMITS.libraryPerMonth}; ${FREE_LIMITS.libraryPerMonth} more on the 1st. `);
     const more = el('button', { type: 'button', class: 'btn btn-small', text: 'What Hearth opens' });
     more.addEventListener('click', () => showHearthCard('library'), { signal });
     note.appendChild(more);
@@ -596,10 +602,12 @@ function renderLibraryList() {
       add.setAttribute('aria-label', `Add to my meals: ${recipe.name}`);
       add.addEventListener('click', async () => {
         // 10 Dec 2026: Free saves up to 5 library recipes.
-        if (libraryOpenSet && libraryOwned.size >= FREE_LIMITS.librarySaves) {
+        if (!isHearth() && libraryOwned.size >= FREE_LIMITS.librarySaves) {
           showHearthCard('librarySaves', { limit: FREE_LIMITS.librarySaves });
           return;
         }
+        // v16: on Free, saving a library recipe makes it one of the month's ten.
+        if (!isHearth() && !claimLibrary(recipe.slug).ok) { showHearthCard('library'); return; }
         add.disabled = true;
         add.textContent = 'Adding…';
         const result = await addLibraryRecipe(recipe);

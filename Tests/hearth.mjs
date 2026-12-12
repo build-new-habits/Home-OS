@@ -81,6 +81,25 @@ check('the same ten all month', nov.join() === nov2.join());
 check('a different ten next month', nov.join() !== dec.join());
 check('a small library shows all of it', h.libraryThisMonth(slugs.slice(0, 4), now).length === 4);
 
+// 4b. Free chooses its own ten (12 Dec 2026).
+answer = { data: [{ plan: 'free' }], error: null };
+await h.loadHearth({ force: true });
+store.clear();
+const d12 = new Date('2026-12-12');
+check('nothing chosen yet: ten left', h.libraryLeft(d12) === 10);
+check('an unchosen recipe is not open yet', !h.libraryOpen('recipe-3', slugs, d12));
+check('but it can be opened', h.libraryCanOpen('recipe-3', slugs, d12));
+for (let i = 0; i < 10; i += 1) check(`choose ${i + 1}`, h.claimLibrary(`recipe-${i}`, d12).ok);
+check('choosing the same one again costs nothing', h.claimLibrary('recipe-0', d12).ok && h.libraryLeft(d12) === 0);
+check('an eleventh is refused', !h.claimLibrary('recipe-40', d12).ok);
+check('a chosen recipe is open', h.libraryOpen('recipe-4', slugs, d12));
+check('its parts are open with it', h.libraryOpen('part-recipe-4-sauce', slugs, d12));
+check('the Basics never count', h.claimLibrary('basic-boiled-rice', d12).ok && h.libraryLeft(d12) === 0);
+check('a new ten next month', h.libraryLeft(new Date('2027-01-02')) === 10);
+answer = { data: [{ plan: 'hearth' }], error: null };
+await h.loadHearth({ force: true });
+check('Hearth: everything open', h.libraryOpen('recipe-40', slugs, d12) && h.claimLibrary('recipe-41', d12).ok);
+
 // 5. The words.
 const files = ['js/data/hearth.js', 'js/components/hearthCard.js', 'js/views/hearth.js'];
 for (const file of files) {

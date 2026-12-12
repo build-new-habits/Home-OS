@@ -1800,6 +1800,18 @@ check('and a price never set is not stale', !isStalePrice({}, new Date().toISOSt
   eq('round up to a counter amount', roundUpNice(132), 150);
   eq('fresh basil is a pack, not a check', buyable({ qty_needed: 4, unit: 'g', foods: { name: 'Fresh basil' } }, 'spices').text, '1 pack');
   eq('fresh ginger is a piece', buyable({ qty_needed: 15, unit: 'g', foods: { name: 'Ginger, fresh' } }, 'veg').text, '1 piece');
+  // v4 (12 Dec 2026 ratings trace): nothing a shop can't sell.
+  eq('67 ml of coconut milk is one tin', buyable({ qty_needed: 67, unit: 'ml', foods: { name: 'Coconut milk, tinned' } }, 'tinned').text, '1 tin');
+  eq('a tin goes in the pantry whole', buyable({ qty_needed: 67, unit: 'ml', foods: { name: 'Coconut milk, tinned' } }, 'tinned').qty, 400);
+  eq('17 g of dried lentils is a cupboard check', buyable({ qty_needed: 17, unit: 'g', foods: { name: 'Lentils, green, dry' } }, 'dried').kind, 'check');
+  eq('600 g of pasta is two bags', buyable({ qty_needed: 600, unit: 'g', foods: { name: 'Pasta, dried' } }, 'dried').text, '2 bags');
+  eq('dried noodles come in a pack', buyable({ qty_needed: 200, unit: 'g', foods: { name: 'Rice noodles, dry' } }, 'dried').text, '1 pack');
+  eq('50 g of swede is one swede', buyable({ qty_needed: 50, unit: 'g', foods: { name: 'Swede' } }, 'other').text, '1 swede');
+  eq('frozen peas are a bag', buyable({ qty_needed: 160, unit: 'g', foods: { name: 'Peas, frozen' } }, 'frozen').text, '1 bag');
+  eq('25 g of butter is a cupboard check', buyable({ qty_needed: 25, unit: 'g', foods: { name: 'Unsalted butter' } }, 'dairy').kind, 'check');
+  eq('beansprouts come in a pack', buyable({ qty_needed: 25, unit: 'g', foods: { name: 'Beansprouts' } }, 'veg').text, '1 pack');
+  eq('cheddar comes in a pack', buyable({ qty_needed: 60, unit: 'g', foods: { name: 'Cheddar, mature' } }, 'dairy').text, '1 pack');
+  eq('tomato purée is a tube', buyable({ qty_needed: 30, unit: 'g', foods: { name: 'Tomato purée' } }, 'tinned').text, '1 tube or jar');
   const { pluraliseLabel } = await import(pathToFileURL(path.join(REPO, 'js/lib/units.js')).href);
   eq('sweet potatoes, not potatos', pluraliseLabel('sweet potato', 2), 'sweet potatoes');
   eq('bunches', pluraliseLabel('bunch', 3), 'bunches');

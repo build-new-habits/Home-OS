@@ -1,4 +1,5 @@
-// js/views/planPlate.js — 12 Dec 2026 v9
+// js/views/planPlate.js — 12 Dec 2026 v10
+// v10: a library recipe added on Free becomes one of the month's ten.
 // v9: Plan link goes back to this day.
 // v8: "For 1 person · cooking for more? Change" until someone is set up.
 // v7: Next: <day> dinner on a plate with something on it (quick-use trace).
@@ -33,7 +34,7 @@ import { portionsControl } from '../components/portionsControl.js';
 import { entryPortions, peoplePortions, MAX_PORTIONS } from '../data/portions.js';
 import { readCookFor, writeCookFor, peopleWords } from '../lib/cookFor.js';
 import { showHearthCard } from '../components/hearthCard.js';
-import { loadHearth, isHearth, libraryOpen } from '../data/hearth.js';
+import { loadHearth, isHearth, claimLibrary } from '../data/hearth.js';
 import { listPlan, addPlanEntry, removePlanEntry, updatePlanEntry, isLeftover, leftoversReady } from '../data/mealPlan.js';
 import { getHousehold } from '../data/household.js';
 import { addDays, needsHearth, planKeys, longDay, moveEntries, readListsNow, loadLists, itemsOf, ideasListFor, addCooked, placeItems, isPlaced, COOKED_TITLE } from '../data/planLists.js';
@@ -685,7 +686,7 @@ export function render(mountEl) {
                 ]);
                 b.setAttribute('aria-label', `Add ${recipe.name} to the plate`);
                 b.addEventListener('click', async () => {
-                  if (!libraryOpen(recipe.slug, lib.map((r) => r.slug))) { api.close(); showHearthCard('library'); return; }
+                  if (!claimLibrary(recipe.slug).ok) { api.close(); showHearthCard('library'); return; }
                   b.disabled = true;
                   const ok = await addReady(recipe);
                   if (destroyed) return;
