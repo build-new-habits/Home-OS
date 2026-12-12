@@ -172,8 +172,22 @@ Real Supabase sync and two-phone sharing (needs your phone), occasion menus end 
   - Shape my week's "Plan it"
   - axe finds nothing on Kitchen, Meals, Plan, the plate, Shape my week, a recipe, the library or Shop.
 
+**12 Dec 2026, batch 4: each day's feel, and batch cooking**
+
+- **Each day's feel** (`data/dayFeel.js`). On any plate, "Ideas for Wednesday" carries a line with the day's feel. Change sets it for every Wednesday.
+  - Time: quick (30 minutes or less), normal, or more time.
+  - Mood: familiar favourites, or try something new.
+  - Extra: batch cook, or bake.
+  - It's kept in the household's Shape my week rules (`rules.days`), so both phones share it, with no migration.
+  - The ideas follow it: time limit first, then familiar or new, then what batch-cooks well.
+  - A bake day links to the library's cakes and bakes (`#/library?collection=cakes`).
+  - Free sets it by hand; learning it from what you plan is for Hearth, later.
+- **Batch cooking:** on a batch-cook day with a main on the plate, "+ 2 / + 4 / + 6 for the freezer" does three things:
+  - makes the plate bigger, and the shopping list follows;
+  - notes the extra on Cooked, ready to eat;
+  - makes later days offer it first ("From the freezer · 4 portions · ready to heat").
+  - Once on a plate, it counts as already cooked, so it isn't bought again.
+  - Checked end to end in the browser: Sunday chilli +4, then Wednesday.
+
 **Next, from the personas:**
-- Day feel building blocks (quick or explore, batch cook) set on the day.
-- Batch-cook portions offered on later days.
-- Label in name (WCAG 2.5.3) on the + Meal, + Item and library buttons.
 - The photo backlog for mains (27% have one).

@@ -6100,7 +6100,7 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .plate-idea:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
 
 /* ---- Plate: Goes with, and Ideas for the day (12 Dec 2026, persona trace) ---- */
-.plate-goes, .plate-day-ideas { margin: var(--space-3) 0; }
+.plate-goes, .plate-day-ideas, .plate-batch { margin: var(--space-3) 0; }
 .plate-goes .plate-h:focus { outline: none; }
 .plate-day-ideas-list { display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-2) 0; }
 .plate-day-idea { width: 100%; min-height: var(--tap-min); display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2); border: 1px solid var(--control-border, var(--color-border)); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font: inherit; text-align: left; cursor: pointer; }
@@ -6110,3 +6110,8 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .meal-picker__pick .recipe-photo-thumb { flex: none; align-self: flex-start; }
 .meal-picker__pick .meal-picker__text { flex: 1; min-width: 0; }
 .meal-picker__text .recipe-marks { margin-top: var(--space-1); }
+/* The day's feel on the plate (12 Dec 2026) */
+.plate-feel { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); width: 100%; min-height: var(--tap-min); margin: 0 0 var(--space-2); padding: var(--space-2) var(--space-3); border: 1px solid var(--control-border, var(--color-border)); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font: inherit; text-align: left; cursor: pointer; }
+.plate-feel:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
+.plate-feel-words { font-weight: 600; }
+.plate-feel-change { text-decoration: underline; }

@@ -235,6 +235,28 @@ const words = [
 ];
 for (const line of words) check(`no-shame copy: "${line}"`, !BANNED.test(line));
 
+// 11. Each day's feel (12 Dec 2026, persona trace): set by the household, kept with the rules.
+{
+  const F = await import(pathToFileURL(path.join(REPO, 'js/data/dayFeel.js')).href);
+  const kept = w.normaliseRules({ days: { wed: { time: 'quick', mood: 'explore' }, fri: { time: 'nonsense' } } });
+  check('a day\u2019s feel is kept with the rules, nonsense dropped', kept.days.wed.time === 'quick' && kept.days.wed.mood === 'explore' && !kept.days.fri);
+  check('feel words read plainly', F.feelWords({ time: 'quick', mood: 'explore', job: 'batch' }) === 'Quick · Try something new · Batch cook');
+  check('quick is 30 minutes; a weeknight is 45; more time has no limit', F.maxMinutes({ time: 'quick' }, 'sat') === 30 && F.maxMinutes({}, 'wed') === 45 && F.maxMinutes({ time: 'long' }, 'wed') === null);
+  const ideas = [
+    { key: 'a', name: 'Slow lamb', minutes: 180, own: true },
+    { key: 'b', name: 'Prawn stir-fry', minutes: 20, own: false },
+    { key: 'c', name: 'Beef chilli', minutes: 40, own: true, favourite: true },
+    { key: 'd', name: 'Halloumi wraps', minutes: 25, own: false }
+  ];
+  const quick = F.orderByFeel(ideas, { time: 'quick', mood: 'explore' }, 'wed');
+  check('a quick, explore Wednesday drops the 3-hour lamb and leads with something new', !quick.some((c) => c.key === 'a') && !quick[0].own);
+  const batch = F.orderByFeel(ideas, { time: 'long', job: 'batch' }, 'sun');
+  check('a batch-cook Sunday leads with what keeps (the chilli)', batch[0].key === 'c');
+  const familiar = F.orderByFeel(ideas, { mood: 'familiar' }, 'sat');
+  check('familiar favourites lead with a favourite', familiar[0].favourite === true);
+  check('a feel reorders, never empties', F.orderByFeel(ideas, { time: 'quick' }, 'wed').length > 0 && F.orderByFeel([{ key: 'x', name: 'Roast', minutes: 120 }], { time: 'quick' }, 'wed').length === 1);
+}
+
 console.log(`  ${checks} checks`);
 if (failures.length) { for (const x of failures) console.log(`  ✗ ${x}`); process.exit(1); }
 console.log('  ✓ week shaper: events shape the day, rules hold, same inputs, same list');
