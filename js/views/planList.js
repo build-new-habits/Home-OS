@@ -118,7 +118,7 @@ export function render(mountEl) {
   const sendList = el('button', { type: 'button', class: 'btn btn-small list-edit', text: 'Send', 'aria-label': 'Send this list to someone' });
   sendList.addEventListener('click', async () => {
     const t = list() || {};
-    const items = itemsOf(listId).filter((i) => !i.done);
+    const items = mine().filter((i) => !i.done);
     const lines = [t.title || 'List', ...items.map((i) => `• ${i.name}${i.placed_on ? ` (${shortDay(i.placed_on)})` : (i.group_name ? ` (${groupWords(i.group_name)})` : '')}`)];
     const text = lines.join('\n');
     try {

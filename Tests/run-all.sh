@@ -93,6 +93,7 @@ run "Linked homes — link, accept, send a meal, share, copy" linkedHomes.mjs
 run "Your own menus — build, drinks to match, keep, plan" myMenus.mjs
 run "Live schema check — SCHEMA_VERIFY.sql in step with schema.md" schemaVerify.mjs
 run "Platform — what only breaks on a device"        platform.mjs
+run "How-to guides — every label on its screen"     guides.mjs
 run "Snapshots — every view's structure, frozen"      snapshot.mjs
 
 echo ""

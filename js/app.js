@@ -1,4 +1,5 @@
-// js/app.js — 12 Dec 2026 v9
+// js/app.js — 13 Dec 2026 v10
+// v10: the Help link, drawn once by the shell (how-to guides).
 // v9: --bottom-nav-h, so the sticky action bar is never hidden behind the nav.
 // v8: a fifth display attribute, data-text-size, applied like the other four;
 // and applied from the phone's copy before sign-in, so the sign-in screen is
@@ -21,6 +22,7 @@
 // applies theme, starts the router. Write-once — later phases do not
 // edit this file; they add view files that routes.js already points at.
 
+import { icon } from './lib/icons.js';
 import { supabase } from './supabaseClient.js';
 import { getSettings, effectiveTextSize, readLetters } from './data/settings.js';
 import { startRouter, navigate } from './router.js';
@@ -105,6 +107,19 @@ function buildAppShell() {
   main.id = 'app-main';
   main.setAttribute('tabindex', '-1');
 
+  // v10 (13 Dec 2026): Help, in words with an icon, drawn once by the shell
+  // so it sits in the same place on every screen (WCAG 2.2 SC 3.2.6). Not
+  // fixed over content; hidden while cooking or doing a job step by step.
+  const helpBar = document.createElement('div');
+  helpBar.className = 'help-bar';
+  const helpLink = document.createElement('a');
+  helpLink.className = 'help-link';
+  helpLink.href = '#/help';
+  helpLink.appendChild(icon('help'));
+  helpLink.appendChild(document.createTextNode('Help'));
+  helpBar.appendChild(helpLink);
+  shell.appendChild(helpBar);
+
   shell.appendChild(main);
   document.body.appendChild(shell);
 
@@ -124,8 +139,11 @@ function buildAppShell() {
     offlineBanner.hidden = state.online;
   });
 
+  const NO_HELP = new Set(['help', 'plan-cook', 'upkeep-guide', 'first-run', 'cook']);
   startRouter(main, (path) => {
     if (bottomNavHandle) bottomNavHandle.setActive(path);
+    helpBar.hidden = NO_HELP.has(path);
+    helpLink.href = `#/help?from=${encodeURIComponent(window.location.hash || '#/dashboard')}`;
   });
 
   shellBuilding = false;

@@ -848,7 +848,7 @@ const reachable = new Set([
 // points at, and a navigate() call points at one. It would still fail on a
 // route that no hub lists AND no code navigates to, which is the case it
 // was written for.
-const viewDirs = ['js/views', 'js/views/pantry', 'js/views/meals', 'js/lib'];
+const viewDirs = ['js/views', 'js/views/pantry', 'js/views/meals', 'js/lib', 'js']; // 'js': app.js draws Help (13 Dec 2026)
 for (const dir of viewDirs) {
   // fs.readdirSync, not a bare readdirSync: this file imports the module,
   // not the functions. Written bare the first time, where the ReferenceError
