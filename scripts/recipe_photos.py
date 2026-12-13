@@ -86,7 +86,7 @@ INVISIBLE = {
     'gochujang', 'tomato-purée', 'marmite', 'tea-bags', 'lemongrass',
 }
 
-MEAT_FISH = re.compile(r'chicken|beef|lamb|pork|turkey|bacon|sausage|\bham\b|ham-|gammon|chorizo|pancetta|prosciutto|salami|nduja|duck|goose|venison|pheasant|quail|steak|mince|liver|chipolata|brisket|ribs|wings|chops|'
+MEAT_FISH = re.compile(r'samosa-meat|blt|all-day-breakfast|chicken|beef|lamb|pork|turkey|bacon|sausage|\bham\b|ham-|gammon|chorizo|pancetta|prosciutto|salami|nduja|duck|goose|venison|pheasant|quail|steak|mince|liver|chipolata|brisket|ribs|wings|chops|'
                        r'prawn|cod|salmon|sea-bass|sea-bream|tuna|sardine|anchov|mackerel|haddock|hake|monkfish|trout|turbot|halibut|crab|lobster|scallop|mussel|clam|oyster|langoustine|squid|caviar|scampi|fish')
 PLANT = {'plant-sausages', 'plant-burger', 'plant-mince', 'plant-bacon', 'plant-chicken-pieces', 'plant-nuggets', 'plant-fillets-breaded', 'sausage-roll-plant'}
 
@@ -199,7 +199,7 @@ PRIO_GRIDS = os.path.join(REPO, 'Docs', 'Current', 'photo_priority_grids.json')
 PRIO_RANK = os.path.join(REPO, 'Docs', 'Current', 'photo_priority.json')
 
 
-def priority_grids(have, top=200):
+def priority_grids(have, top=400):
     """The most-suggested dishes without a photo, in grids of four, fixed once
     made (a prio-01/03.jpg always means the same four dishes)."""
     grids = json.load(open(PRIO_GRIDS))['grids'] if os.path.exists(PRIO_GRIDS) else []
