@@ -95,6 +95,7 @@ run "Live schema check — SCHEMA_VERIFY.sql in step with schema.md" schemaVerif
 run "Platform — what only breaks on a device"        platform.mjs
 run "How-to guides — every label on its screen"     guides.mjs
 run "Diet tags — no meat in vegetarian, no egg or honey in vegan" dietTags.mjs
+run "Make it a meal — sides and drinks for every main"  goesWithDrinks.mjs
 run "Snapshots — every view's structure, frozen"      snapshot.mjs
 
 echo ""
