@@ -6158,19 +6158,21 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .list-suggest { margin: var(--space-2) 0 var(--space-3); }
 .list-suggest-h { font-weight: 600; margin: 0 0 var(--space-1); }
 
-/* 12 Dec 2026 — "Did you make these?" (lastWeekCard v1) */
+/* 13 Dec 2026 — "Did you make these?" grouped by day, ticked by default (lastWeekCard v2) */
 .last-week { margin: 0 0 var(--space-4); }
 .last-week-h { font-size: var(--text-lg); margin: 0 0 var(--space-1); }
-.last-week-list { list-style: none; margin: var(--space-2) 0 var(--space-3); padding: 0; display: grid; gap: var(--space-2); }
-.last-week-meal { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--space-3); width: 100%; min-height: var(--tap-min);
-  text-align: left; padding: var(--space-2) var(--space-3); border: 1px solid var(--control-border); border-radius: var(--radius-lg);
-  background: var(--color-surface); color: inherit; font: inherit; cursor: pointer; }
-.last-week-name { font-weight: 600; }
-.last-week-when { grid-column: 1; color: var(--color-text-muted); font-size: var(--text-sm); }
-.last-week-state { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-weight: 600; }
-.last-week-meal[aria-pressed="true"] { border-style: dashed; }
-.last-week-meal[aria-pressed="true"] .last-week-name { text-decoration: line-through; }
-.last-week-meal:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.last-week-hint { margin: 0 0 var(--space-2); }
+.last-week-days { display: grid; gap: var(--space-2); margin: 0 0 var(--space-3); }
+.last-week-day { border: 0; margin: 0; padding: 0; min-width: 0; }
+.last-week-legend { padding: 0; margin: 0 0 var(--space-1); font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); }
+.last-week-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.last-week-chip { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); max-width: 100%;
+  padding: var(--space-1) var(--space-3); border: 1px solid var(--control-border); border-radius: var(--radius-lg);
+  background: var(--color-surface); cursor: pointer; }
+.last-week-box { width: var(--space-5); height: var(--space-5); margin: 0; flex: none; accent-color: var(--color-accent); }
+.last-week-chip:has(input:not(:checked)) { border-style: dashed; }
+.last-week-chip:has(input:not(:checked)) .last-week-name { text-decoration: line-through; }
+.last-week-chip:has(input:focus-visible) { outline: 3px solid var(--color-accent); outline-offset: 2px; }
 
 /* 13 Dec 2026 — Upkeep: every room one tap away (upkeep v11) */
 .upkeep-rooms-strip { margin: var(--space-4) 0; }

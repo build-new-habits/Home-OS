@@ -1,8 +1,12 @@
-// js/components/lastWeekCard.js — 12 Dec 2026 v1
+// js/components/lastWeekCard.js — 13 Dec 2026 v2
+// v2: grouped by day, ticked by default (Graeme, 13 Dec 2026: "Assume I've
+//     made the meals and untick them if I haven't. Group by days. Otherwise
+//     this is a long list and very admin heavy"). One small line per day,
+//     each meal a ticked chip; untick one and its food goes back. Meals in a
+//     day run breakfast → lunch → dinner → snack → drink, not A–Z.
 // v1: "Anything from last week's plan you didn't make?" (Graeme, 12 Dec 2026).
 // Shown on the Plan and the Shop, once, after past meals have been assumed
-// made (data/settleUp.js). One tap per meal that did not happen puts its
-// food back in the pantry; "That's right" puts the card away.
+// made (data/settleUp.js). "That's right" puts the card away.
 
 import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
@@ -10,7 +14,22 @@ import { showToast } from './toast.js';
 import { settlePast, assumedToShow, setNotMade, markSeen } from '../data/settleUp.js';
 import { shortDay } from '../data/planLists.js';
 
-const SLOT_WORDS = { breakfast: 'breakfast', lunch: 'lunch', dinner: 'dinner', snack: 'snack', drink: 'drink' };
+const SLOT_ORDER = { breakfast: 0, lunch: 1, dinner: 2, snack: 3, drink: 4 };
+
+/** Meals grouped by day, oldest day first, meals in eating order. Pure. */
+export function groupByDay(items) {
+  const days = new Map();
+  for (const item of items) {
+    if (!days.has(item.iso)) days.set(item.iso, []);
+    days.get(item.iso).push(item);
+  }
+  return [...days.entries()]
+    .sort(([a], [b]) => String(a).localeCompare(String(b)))
+    .map(([iso, meals]) => ({
+      iso,
+      meals: meals.slice().sort((a, b) => (SLOT_ORDER[a.slot] ?? 9) - (SLOT_ORDER[b.slot] ?? 9))
+    }));
+}
 
 /** Returns an empty section that fills itself, or stays hidden. */
 export function lastWeekCard() {
@@ -25,28 +44,35 @@ export function lastWeekCard() {
     const items = assumedToShow();
     if (!items.length) { section.hidden = true; section.replaceChildren(); return; }
     section.hidden = false;
-    const list = el('ul', { class: 'last-week-list' });
-    for (const item of items) {
-      const state = el('span', { class: 'last-week-state', text: item.skipped ? 'Didn’t make it' : 'Made' });
-      const b = el('button', {
-        type: 'button', class: 'last-week-meal', 'aria-pressed': item.skipped ? 'true' : 'false'
-      }, [
-        el('span', { class: 'last-week-name', text: item.name }),
-        el('span', { class: 'last-week-when', text: `${shortDay(item.iso)}, ${SLOT_WORDS[item.slot] || 'meal'}` }),
-        state
-      ]);
-      b.addEventListener('click', async () => {
-        const notMade = b.getAttribute('aria-pressed') !== 'true';
-        b.disabled = true;
-        const res = await setNotMade(item.id, notMade);
-        b.disabled = false;
-        if (!res.ok) { showToast(res.error.message); return; }
-        b.setAttribute('aria-pressed', notMade ? 'true' : 'false');
-        state.textContent = notMade ? 'Didn’t make it' : 'Made';
-        announce(notMade ? `${item.name}: not made. Its food is back in the pantry.` : `${item.name}: made.`);
-      });
-      list.appendChild(el('li', {}, [b]));
+
+    const days = el('div', { class: 'last-week-days' });
+    for (const day of groupByDay(items)) {
+      const label = shortDay(day.iso);
+      const chips = el('div', { class: 'last-week-chips' });
+      for (const item of day.meals) {
+        const box = el('input', { type: 'checkbox', class: 'last-week-box' });
+        box.checked = !item.skipped;
+        box.addEventListener('change', async () => {
+          const notMade = !box.checked;
+          box.disabled = true;
+          const res = await setNotMade(item.id, notMade);
+          box.disabled = false;
+          if (!res.ok) { box.checked = notMade; showToast(res.error.message); return; }
+          announce(notMade
+            ? `${item.name} not made. Its food is back in the pantry.`
+            : `${item.name} made. Its food is out of the pantry.`);
+        });
+        chips.appendChild(el('label', { class: 'last-week-chip' }, [
+          box,
+          el('span', { class: 'last-week-name', text: item.name })
+        ]));
+      }
+      days.appendChild(el('fieldset', { class: 'last-week-day' }, [
+        el('legend', { class: 'last-week-legend', text: label }),
+        chips
+      ]));
     }
+
     const done = el('button', { type: 'button', class: 'btn btn-primary', text: 'That’s right' });
     done.addEventListener('click', () => {
       markSeen();
@@ -54,12 +80,14 @@ export function lastWeekCard() {
       section.replaceChildren();
       announce('Pantry up to date.');
     });
+
+    const one = items.length === 1;
     section.replaceChildren(
-      el('h2', { id: 'last-week-h', class: 'last-week-h', text: items.length === 1 ? 'Did you make this?' : 'Did you make these?' }),
-      el('p', { class: 'field-hint', text: items.length === 1
-        ? 'We’ve taken its food out of the pantry, for everyone it was planned for. If you didn’t make it, tap it and the food goes back.'
-        : 'We’ve taken their food out of the pantry, for everyone they were planned for. Tap any you didn’t make and its food goes back.' }),
-      list,
+      el('h2', { id: 'last-week-h', class: 'last-week-h', text: one ? 'Did you make this?' : 'Did you make these?' }),
+      el('p', { class: 'field-hint last-week-hint', text: one
+        ? 'We’ve assumed so and taken its food from the pantry. Untick it if you didn’t.'
+        : 'We’ve assumed so and taken their food from the pantry. Untick any you didn’t make.' }),
+      days,
       done
     );
   }
