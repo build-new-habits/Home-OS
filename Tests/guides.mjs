@@ -23,7 +23,7 @@ const norm = (t) => String(t || '').replace(/[’‘]/g, "'").replace(/\s+/g, ' 
 const routesSrc = fs.readFileSync(path.join(root, 'js/routes.js'), 'utf8');
 const routes = new Set([...routesSrc.matchAll(/path: '([^']+)'/g)].map((m) => m[1]));
 const navSrc = fs.readFileSync(path.join(root, 'js/navConfig.js'), 'utf8');
-const navLabels = [...navSrc.matchAll(/label: '([^']+)'/g)].map((m) => norm(m[1]));
+const navLabels = [...navSrc.matchAll(/label: '([^']+)'/g)].map((m) => norm(m[1])).concat(['help', 'settings']); // + the top bar (app.js)
 const snapDir = path.join(root, 'Tests/snapshots');
 const labelsOn = (route) => {
   const f = path.join(snapDir, `${route}.txt`);
@@ -49,7 +49,7 @@ for (const g of GUIDES) {
     if (!s.target || s.check === false) return;
     const want = [norm(s.target), s.match ? norm(s.match) : null].filter(Boolean);
     if (s.route === '') {
-      check(`${at}: "${s.target}" is on the bottom bar`, navLabels.some((l) => want.some((w) => l.startsWith(w))));
+      check(`${at}: "${s.target}" is on the bottom or top bar`, navLabels.some((l) => want.some((w) => l.startsWith(w))));
       return;
     }
     const labels = labelsOn(s.route);

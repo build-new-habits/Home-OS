@@ -1,4 +1,5 @@
-// js/data/recipeTags.js — 10 Dec 2026 v1
+// js/data/recipeTags.js — 13 Dec 2026 v2
+// v2: "Budget" visible on budget cards.
 // v1: cost, knives, prep and cook, kcal and the new collections (Healthy
 //     meals, Bake & make) for every library recipe (Graeme, 10 Dec 2026).
 //
@@ -122,7 +123,9 @@ export function cardMarks(tag) {
   if (!tag) return line;
   const cost = el('span', { class: 'recipe-mark recipe-mark-cost' });
   cost.appendChild(el('span', { 'aria-hidden': 'true', text: COST_MARKS[tag.cost] || '££' }));
-  cost.appendChild(el('span', { class: 'visually-hidden', text: COST_WORDS[tag.cost] || 'Moderate cost' }));
+  // v2 (13 Dec 2026): "Budget" is said out loud on the card too, so a
+  // cheap dinner stands out when scrolling; the others stay as marks.
+  cost.appendChild(el('span', { class: tag.cost === 1 ? '' : 'visually-hidden', text: tag.cost === 1 ? ' Budget' : (COST_WORDS[tag.cost] || 'Moderate cost') }));
   const knives = el('span', { class: 'recipe-mark recipe-mark-knives' });
   const icons = el('span', { class: 'recipe-knives', 'aria-hidden': 'true' });
   for (let i = 0; i < (tag.knives || 1); i++) icons.appendChild(knifeIcon());

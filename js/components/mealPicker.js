@@ -1,4 +1,5 @@
-// js/components/mealPicker.js — 12 Dec 2026 v11
+// js/components/mealPicker.js — 13 Dec 2026 v12
+// v12: Cheapest first, beside the search (remembered for this visit).
 // v11: the search is remembered for the visit too.
 // v10: Meal time, Time to cook and Budget shown; the rest under More filters.
 // v9: Budget, Time to cook and Cuisine remembered for the visit (quick-use trace).
@@ -116,7 +117,7 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
   let busy = false;
 
   const state = {
-    term: '', cuisine: '', budget: '', dietary: [], proteins: [], maxMinutes: 0,
+    term: '', cuisine: '', budget: '', dietary: [], proteins: [], maxMinutes: 0, cheapest: false,
     source: 'all', favouritesOnly: false, importedOnly: false
   };
 
@@ -143,7 +144,10 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
     placeholder: 'Search by name or an ingredient'
   });
   const searchLabel = el('label', { for: 'meal-picker-search', class: 'visually-hidden', text: 'Search meals' });
-  root.append(searchLabel, search);
+  // v12 (13 Dec 2026, the student): "Cheapest first", one tap, beside the
+  // search. Library recipes come in cost order: budget, everyday, special.
+  const cheapest = el('button', { type: 'button', class: 'chip meal-picker__cheapest', 'aria-pressed': 'false', text: 'Cheapest first' });
+  root.append(searchLabel, search, cheapest);
 
   // ---- Source: yours, the library, or both -----------------------------
   const sourceRow = el('div', { class: 'meal-picker__chips', role: 'group' });
@@ -362,6 +366,7 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
       // v11 (friction audit): the search too, so a second dish from the same
       // search (two kinds of truffles) is one tap, not a fresh start.
       if (typeof kept.term === 'string') state.term = kept.term;
+      if (kept.cheapest) { state.cheapest = true; cheapest.setAttribute('aria-pressed', 'true'); }
     }
   } catch { /* fine */ }
   for (const control of [slotSelect, timeSelect, cuisineSelect, budgetSelect]) {
@@ -375,6 +380,16 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
     }, { signal });
   }
   if (state.term && !search.value) search.value = state.term;
+  cheapest.addEventListener('click', () => {
+    state.cheapest = !state.cheapest;
+    cheapest.setAttribute('aria-pressed', String(state.cheapest));
+    try {
+      const kept = JSON.parse(sessionStorage.getItem('home-os-picker-filters') || '{}') || {};
+      sessionStorage.setItem('home-os-picker-filters', JSON.stringify({ ...kept, cheapest: state.cheapest }));
+    } catch { /* fine */ }
+    render();
+    announce(state.cheapest ? 'Cheapest first.' : 'Usual order.');
+  }, { signal });
   search.addEventListener('input', () => {
     state.term = search.value;
     try {
@@ -504,6 +519,8 @@ export function createMealPicker({ signal, getMeals, onChoose }) {
       });
     // Inspiration is pictures: with no search, photographed recipes first
     // (stable, so the library's own order holds within each group).
+    const costOf = (r) => (tags.get(r.slug) || {}).cost || 2;
+    if (state.cheapest) return [...found].sort((a, b) => costOf(a) - costOf(b) || (images.has(b.slug) ? 1 : 0) - (images.has(a.slug) ? 1 : 0));
     if (searching) return found;
     return [...found].sort((a, b) => (images.has(b.slug) ? 1 : 0) - (images.has(a.slug) ? 1 : 0));
   }

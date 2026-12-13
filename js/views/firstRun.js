@@ -1,4 +1,5 @@
-// js/views/firstRun.js — 04 Oct 2026 v5
+// js/views/firstRun.js — 13 Dec 2026 v6
+// v6: the last step says where Help is.
 // v5 (persona re-trace 3): about the person first. In the kitchen app it
 // asks who you cook for and whether anyone eats differently, then offers six
 // quick dinners that suit (not the first six in the file), then a day
@@ -465,6 +466,9 @@ export function render(mountEl) {
       fill.addEventListener('click', () => { markDone(); }, { signal });
       body.appendChild(fill);
     }
+
+    // v6 (13 Dec 2026): where help lives, said once at the end.
+    body.appendChild(el('p', { class: 'field-hint', text: 'Stuck on anything later? Help, at the top of every screen, walks you through it.' }));
 
     if (listResult && listResult.ok && listResult.count > 0) {
       const see = el('a', { class: 'btn btn-block', href: '#/shopping', text: 'See my shopping list' });

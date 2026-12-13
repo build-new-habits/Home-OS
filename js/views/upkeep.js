@@ -1,4 +1,7 @@
-// js/views/upkeep.js — 13 Dec 2026 v12
+// js/views/upkeep.js — 13 Dec 2026 v14
+// v14: a shared house's weekly room rota; Send our rota.
+// v13:
+// v13: the heavy-day note offers to move the jobs, in one tap (Free).
 // v12: the coach plans the week on Hearth; Free gets jobs when due and a
 //      calm "looks heavy" note to move things yourself.
 // v11 (Graeme, 13 Dec 2026: always the same 3 jobs): Today follows the
@@ -72,7 +75,7 @@ import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
 import { loadUpkeep, markDone, undoDone, loadContent, addOneOff, readDailyMinutes } from '../data/upkeep.js';
 import { roomName, syncRooms, myRooms } from '../data/homeRooms.js';
-import { planToday, kitchenLinks, groupWaiting, seasonSoon, addDaysIso } from '../lib/choreCoach.js';
+import { planToday, suggestMoves, rotaFor, kitchenLinks, groupWaiting, seasonSoon, addDaysIso } from '../lib/choreCoach.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { listPlan, DAYS } from '../data/mealPlan.js';
 import { readBuild } from '../data/favourites.js';
@@ -101,10 +104,19 @@ function chips(label, options, current, onPick, signal) {
 
 const BOARD = 'board';
 
-// v12: in a shared house, jobs in shared rooms say they're your turn.
+// v13: in a shared house, a shared room is yours in your rota weeks; in
+// other weeks its jobs are someone else's and stay off your Today.
+let homeInfo = null;
+let rotaRooms = [];
 function withShare(list, home) {
-  if (!home || home.homeType !== 'shared' || !(Number(home.sharers) > 1)) return list;
-  return list.map((j) => (j.room === 'bedrooms' || j.due_on ? j : { ...j, shared_by: Number(home.sharers) }));
+  homeInfo = home || null;
+  if (!home || home.homeType !== 'shared') return list;
+  const rooms = [...new Set(list.map((j) => j.room))];
+  rotaRooms = rooms;
+  const week = rotaFor(home, rooms, isoToday(), 1)[0];
+  return list
+    .filter((j) => j.room === 'bedrooms' || j.due_on || !week.rooms[j.room] || week.rooms[j.room] === 'You')
+    .map((j) => (week.rooms[j.room] === 'You' && !j.due_on ? { ...j, rota_room: roomName(j.room) } : j));
 }
 
 export function render(mountEl) {
@@ -176,6 +188,36 @@ export function render(mountEl) {
     return n <= 0 ? 'Cleaned today' : n === 1 ? 'Cleaned yesterday' : `Cleaned ${n} days ago`;
   }
 
+  // v13: the shared house's rota: this week, and Send for the group chat.
+  function rotaCard() {
+    const weeks = rotaFor(homeInfo, rotaRooms, today, 4);
+    const byPerson = {};
+    for (const [room, who] of Object.entries(weeks[0].rooms)) (byPerson[who] = byPerson[who] || []).push(roomName(room));
+    const card = el('section', { class: 'card upkeep-rota', 'aria-labelledby': 'upkeep-rota-h' });
+    card.appendChild(el('h2', { id: 'upkeep-rota-h', class: 'row-group-h', text: 'This week’s rota' }));
+    const ul = el('ul', { class: 'upkeep-rota-list' });
+    for (const [who, list] of Object.entries(byPerson)) ul.appendChild(el('li', {}, [el('strong', { text: `${who}: ` }), document.createTextNode(list.join(', '))]));
+    card.appendChild(ul);
+    card.appendChild(el('p', { class: 'field-hint', text: 'Rooms move round one place each Monday. Your own room is always yours.' }));
+    const send = el('button', { type: 'button', class: 'btn', text: 'Send our rota' });
+    send.addEventListener('click', async () => {
+      const lines = ['Our cleaning rota'];
+      for (const w of weeks) {
+        const per = {};
+        for (const [room, who] of Object.entries(w.rooms)) (per[who === 'You' ? 'Me' : who] = per[who === 'You' ? 'Me' : who] || []).push(roomName(room));
+        lines.push('', `Week of ${shortDay(w.weekStartIso)}`, ...Object.entries(per).map(([who, l]) => `• ${who}: ${l.join(', ')}`));
+      }
+      const text = lines.join('\n');
+      try {
+        if ('share' in navigator) { await navigator.share({ title: 'Our cleaning rota', text }); return; }
+        await navigator.clipboard.writeText(text);
+        showToast('Copied. Paste it into your house chat.');
+      } catch (err) { if (!err || err.name !== 'AbortError') showToast('That didn’t copy. Try again.'); }
+    }, { signal });
+    card.appendChild(send);
+    return card;
+  }
+
   function roomStrip() {
     const section = el('section', { class: 'upkeep-rooms-strip', 'aria-labelledby': 'upkeep-rooms-h' });
     section.appendChild(el('h2', { id: 'upkeep-rooms-h', class: 'row-group-h', text: 'Rooms' }));
@@ -241,7 +283,7 @@ export function render(mountEl) {
     // v11: Today follows the balanced week (planToday), at your daily time,
     // and a normal day until you say otherwise.
     const plan = planToday(applyStandards(turnsOn ? withTurns(dayJobs, today) : dayJobs), done, { todayIso: today, energy: choices.energy || 'full', minutes: choices.minutes ?? readDailyMinutes(), daily: readDailyMinutes(), gentle: choices.gentle, boost: links.boost, coach: isHearth(),
-      member: sharing && choices.who === 'mine' ? people.self.id : null, moved: movedForPlan(moves, shortDay) });
+      member: sharing && choices.who === 'mine' ? people.self.id : null, moved: movedForPlan(moves, shortDay), moves });
 
     // v12 (13 Dec 2026): on Free the week isn't planned for you, so a day
     // well over your time gets one calm note, and you choose what moves.
@@ -249,8 +291,25 @@ export function render(mountEl) {
       const nudge = el('aside', { class: 'card upkeep-heavy', 'aria-labelledby': 'upkeep-heavy-h' });
       nudge.append(
         el('h2', { id: 'upkeep-heavy-h', class: 'upkeep-heavy-h', text: `${shortDay(plan.heavy.iso)} looks heavy: ${plan.heavy.minutes} minutes` }),
-        el('p', { text: 'Move a job to a lighter day, or leave it. Hearth spreads the week for you, so no day gets heavy.' }),
-        el('a', { class: 'btn', href: ROUTES.week, text: 'See the week' }));
+        el('p', { text: 'Move some jobs to a lighter day, or leave it. Hearth spreads the week for you, so no day gets heavy.' }));
+      // v13: one tap to move them; you still decide.
+      const offer = suggestMoves(plan.week, plan.heavy, readDailyMinutes());
+      if (offer) {
+        const names = offer.jobs.map((j) => j.title);
+        const where = offer.to ? shortDay(offer.to) : 'lighter days';
+        const moveIt = el('button', { type: 'button', class: 'btn btn-primary', text: `Move ${names.length === 1 ? names[0] : `${names.length} jobs`} to ${where}` });
+        nudge.appendChild(el('p', { class: 'field-hint', text: `${offer.moves.map((x) => `${x.job.title} to ${shortDay(x.to)}`).join(', ')}. ${shortDay(offer.from)} would be ${offer.minutesAfter} minutes.` }));
+        moveIt.addEventListener('click', async () => {
+          const list = offer.moves.map((x) => ({ jobId: x.job.id, from: offer.from, to: x.to }));
+          await setMoves(list);
+          moves = readMovesNow(isoToday());
+          showToast(offer.to ? `Moved to ${shortDay(offer.to)}.` : 'Moved to lighter days.', { undo: async () => { await setMoves(list.map((x) => ({ ...x, to: null }))); moves = readMovesNow(isoToday()); paint(); } });
+          paint();
+        }, { signal });
+        nudge.appendChild(el('div', { class: 'upkeep-heavy-actions' }, [moveIt, el('a', { class: 'btn', href: ROUTES.week, text: 'See the week' })]));
+      } else {
+        nudge.appendChild(el('a', { class: 'btn', href: ROUTES.week, text: 'See the week' }));
+      }
       body.appendChild(nudge);
     }
 
@@ -301,6 +360,7 @@ export function render(mountEl) {
     // v11 (Graeme, 13 Dec 2026: "easier to get to other tasks by room …
     // a bit of a hunt"): every room one tap away, with when it was last
     // cleaned, said as a date, never a count (as Move's arc says it).
+    if (homeInfo && homeInfo.homeType === 'shared') body.appendChild(rotaCard());
     body.appendChild(roomStrip());
     const placeRows = [
       linkRow({ href: ROUTES.week, title: 'The week', sub: 'See each day, or move a job' }).element,

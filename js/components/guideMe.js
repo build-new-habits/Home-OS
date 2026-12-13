@@ -40,8 +40,9 @@ export function findTarget(step, root = document) {
   };
   const dialog = [...root.querySelectorAll('dialog[open], [role="dialog"]')].find((d) => d.open || d.offsetParent);
   const nav = root.querySelector('.bottom-nav');
+  const bar = root.querySelector('.help-bar');
   const main = root.querySelector('#app-main');
-  const order = step.route === '' ? [nav, dialog, main] : [dialog, main, nav];
+  const order = step.route === '' ? [nav, bar, dialog, main] : [dialog, main, nav, bar];
   for (const scope of order) { const hit = pick(scope); if (hit) return hit; }
   return null;
 }
