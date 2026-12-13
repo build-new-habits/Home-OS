@@ -1,0 +1,109 @@
+{
+  "ran": "2026-12-13T18:45:04.150Z",
+  "today": "2026-12-13",
+  "day": "Sunday",
+  "results": [
+    {
+      "id": "N4.door1.back",
+      "rule": "N4",
+      "ok": false,
+      "detail": "\"Open the recipe\" from plan-plate, then its \"‹ Plan\" link: lands on plan-this-week, not back on plan-plate"
+    },
+    {
+      "id": "N4.door2.back",
+      "rule": "N4",
+      "ok": false,
+      "detail": "\"Open the recipe\" from plan-plate, then its \"‹ Plan\" link: lands on plan-this-week, not back on plan-plate"
+    },
+    {
+      "id": "N4.door3.back",
+      "rule": "N4",
+      "ok": false,
+      "detail": "\"Open recipe\" from dashboard, then its \"‹ Plan\" link: lands on plan-this-week, not back on dashboard"
+    },
+    {
+      "id": "N4.door4.back",
+      "rule": "N4",
+      "ok": false,
+      "detail": "\"TONIGHT Leek, potato and Stilton soup ›\" from kitchen, then its \"‹ Plan\" link: lands on plan-this-week, not back on kitchen"
+    },
+    {
+      "id": "N1.onedish",
+      "rule": "N1",
+      "ok": true,
+      "detail": "All 4 doors open the same page (recipe)"
+    },
+    {
+      "id": "N3.portions",
+      "rule": "N3",
+      "ok": false,
+      "detail": "How many it's for: plate 1, sheet 4, recipe says nothing"
+    },
+    {
+      "id": "N3.amounts",
+      "rule": "N3",
+      "ok": true,
+      "detail": "Opened from a plate for 1, the ingredient amounts are scaled"
+    },
+    {
+      "id": "N7.recipe",
+      "rule": "N7",
+      "ok": true,
+      "detail": "recipe method reads as plain English"
+    },
+    {
+      "id": "N7.plan-cook",
+      "rule": "N7",
+      "ok": false,
+      "detail": "plan-cook method uses the library's internal names: \"butter block\", \"potato large\", \"stock vegetable\""
+    },
+    {
+      "id": "N2.plate",
+      "rule": "N2",
+      "ok": false,
+      "detail": "Salmon with new potatoes: plate \"Cook it all, in order\" → plan-cook; Today \"Open recipe\" → recipe; Kitchen \"TONIGHT Baked salmon fillets ›\" → recipe"
+    },
+    {
+      "id": "N5.tomorrow.dashboard",
+      "rule": "N5",
+      "ok": false,
+      "detail": "\"Plan tomorrow\" on dashboard goes to plan-this-week, the whole week, not tomorrow"
+    },
+    {
+      "id": "N6.recipe",
+      "rule": "N6",
+      "ok": false,
+      "detail": "recipe is reached by \"Open recipe\" and \"Open the recipe\": pick one wording"
+    },
+    {
+      "id": "N8.dashboard",
+      "rule": "N8",
+      "ok": true,
+      "detail": "dashboard → recipe via \"Open recipe\" → recipe-edit via \"Make your own version\""
+    },
+    {
+      "id": "N8.plan-this-week",
+      "rule": "N8",
+      "ok": true,
+      "detail": "plan-this-week → plan-plate via \"Dinner: Leek, potato and Stilt\" → recipe via \"Open the recipe\" → recipe-edit via \"Make your own version\""
+    },
+    {
+      "id": "N8.kitchen",
+      "rule": "N8",
+      "ok": true,
+      "detail": "kitchen → recipe via \"TONIGHT Leek, potato and Stilt\" → recipe-edit via \"Make your own version\""
+    },
+    {
+      "id": "N8.shopping",
+      "rule": "N8",
+      "ok": true,
+      "detail": "shopping → pantry via \"What we have\" → pantry-start via \"Quick start Tick the everyday \""
+    },
+    {
+      "id": "N8.upkeep",
+      "rule": "N8",
+      "ok": true,
+      "detail": "upkeep → upkeep-setup via \"Set up my home\" → upkeep-last via \"Next: when did you last…?\""
+    }
+  ]
+}

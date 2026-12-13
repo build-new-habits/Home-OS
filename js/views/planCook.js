@@ -1,4 +1,6 @@
-// js/views/planCook.js — 4 Dec 2026 v2
+// js/views/planCook.js — 13 Dec 2026 v3
+// v3: "for 4" is the plate's portions (entryPortions), not the recipe's own
+//     serves, so the plate and its timeline never disagree.
 // v2 (Hearth): Send to someone: who's cooking, a message, the steps in order
 // and a link, by the phone's share sheet (WhatsApp, Messages, anything).
 // v1: one recipe for the meal (Graeme's sketch, 4 Dec 2026). Every part of
@@ -14,7 +16,8 @@ import { showHearthCard } from '../components/hearthCard.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { getHousehold } from '../data/household.js';
 import { setCook } from '../data/claims.js';
-import { listPlan, isLeftover, servesFor } from '../data/mealPlan.js';
+import { listPlan, isLeftover } from '../data/mealPlan.js';
+import { entryPortions } from '../data/portions.js';
 import { planKeys, longDay } from '../data/planLists.js';
 import { isGoingOut } from '../data/goingOut.js';
 import { listStepsForMeals, resolveTokens } from '../data/mealSteps.js';
@@ -80,8 +83,9 @@ export function render(mountEl) {
   let shareEntries = [];
 
   async function load() {
-    const res = await listPlan(keys.week_start);
+    const [res, household] = await Promise.all([listPlan(keys.week_start), getHousehold().catch(() => null)]);
     if (destroyed) return;
+    const members = household && household.ok ? ((household.data && household.data.members) || []) : [];
     if (!res.ok) { status.textContent = 'This meal could not load. Check your signal.'; return; }
     const here = (res.data || []).filter((e) => e.day_of_week === keys.day_of_week && e.slot === slot);
     const { mains, sides } = mainsAndSides(here);
@@ -116,7 +120,7 @@ export function render(mountEl) {
     sharePlan = plan;
     shareEntries = cookable;
     send.hidden = !plan.rows.length;
-    const serves = Math.max(...cookable.map((e) => servesFor(e)), 1);
+    const serves = Math.max(...cookable.map((e) => entryPortions(e, members)), 1);
     sub.textContent = `${longDay(iso)} · for ${serves}${plan.total ? ` · about ${clockWords(plan.total)}` : ''}`;
     status.textContent = '';
     listH.hidden = !plan.rows.length;
