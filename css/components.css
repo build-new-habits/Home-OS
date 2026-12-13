@@ -6228,3 +6228,36 @@ body.guide-on.guide-box-top #app-main { padding-bottom: 0; }
 .meal-picker__cheapest { margin: var(--space-2) 0; }
 .upkeep-rota { margin: 0 0 var(--space-3); }
 .upkeep-rota-list { list-style: none; margin: var(--space-2) 0; padding: 0; display: grid; gap: var(--space-1); }
+
+/* ---- Make it a meal on a recipe (13 Dec 2026, v307) --------------------- */
+.recipe-meal {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.recipe-meal-wrap:empty { display: none; }
+.recipe-meal-title { margin: 0; font-size: var(--text-lg); }
+.recipe-meal-sub { margin: 0; padding: 0; font-size: var(--text-base); font-weight: 700; }
+.recipe-sides { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.recipe-sides .field-hint { margin: 0; }
+.recipe-sides-list { margin: 0; padding: 0; display: flex; flex-direction: column; }
+.recipe-side { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); min-height: var(--tap-min); border-top: 1px solid var(--color-border); }
+.recipe-side:first-child { border-top: 0; }
+.recipe-side input[type="checkbox"] { width: 1.5em; height: 1.5em; flex: 0 0 auto; margin: 0; accent-color: var(--color-accent); }
+.recipe-side-label { flex: 1 1 8em; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); min-height: var(--tap-min); align-content: center; cursor: pointer; }
+.recipe-side-name { font-weight: 600; }
+.recipe-side-time { color: var(--color-text-muted); font-size: var(--text-sm); }
+.recipe-side-how { flex: 0 0 auto; margin-left: auto; display: inline-flex; align-items: center; min-height: var(--tap-min); padding: 0 var(--space-2); }
+.recipe-drinks { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
+.recipe-drinks-list { margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.recipe-drink { display: flex; flex-direction: column; }
+.recipe-drink-kind { color: var(--color-text-muted); font-size: var(--text-sm); }
+.recipe-drink-text { font-weight: 600; }
+a.recipe-drink-text { display: inline-flex; align-items: center; min-height: var(--tap-min); }
+.recipe-drinks-toggle { margin: 0; }

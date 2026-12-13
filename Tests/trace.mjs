@@ -1411,7 +1411,10 @@ console.log('\nYour own version, kept on this phone');
   check('it can be changed and deleted from the phone',
     [...m2.querySelectorAll('a')].some((a) => /Change this recipe/.test(a.textContent) && /recipe-edit\?l=/.test(a.getAttribute('href')))
     && [...m2.querySelectorAll('button')].some((b) => /Delete from this phone/.test(b.textContent)));
-  const add = [...m2.querySelectorAll('button')].find((b) => /^Add to plan$/.test(b.textContent));
+  // v32 (13 Dec 2026): a main says how many sides go with it.
+  const add = [...m2.querySelectorAll('button')].find((b) => /^Add to plan( with \d sides?)?$/.test(b.textContent));
+  const ticked = [...m2.querySelectorAll('.recipe-sides input[type="checkbox"]')].filter((b) => b.checked);
+  check('a main offers sides, some ticked, and the button counts them', ticked.length > 0 && add && add.textContent === `Add to plan with ${ticked.length} side${ticked.length === 1 ? '' : 's'}`, add && add.textContent);
   clearCalls();
   if (add) click(add);
   await settle(60);
@@ -1429,6 +1432,17 @@ console.log('\nYour own version, kept on this phone');
   let kept = [];
   try { kept = JSON.parse(window.localStorage.getItem('home-os-local-recipes') || '[]'); } catch { kept = []; }
   check('and the phone copy remembers which meal it became', kept[0] && kept[0].draft.syncedMealId === 'new-row', JSON.stringify(kept[0] && kept[0].draft.syncedMealId));
+  // Block add: the ticked sides go on the same day and meal, in the same tap.
+  const planInserts = w.filter((c) => c.table === 'weekly_meal_plan' && c.op === 'insert');
+  check('every ticked side goes on the plan too, in one go', planInserts.length === 1 + ticked.length, `${planInserts.length} plan rows for 1 + ${ticked.length}`);
+  check('all on the same day and meal', planInserts.every((c) => c.payload.day_of_week === planInsert.payload.day_of_week && c.payload.slot === planInsert.payload.slot && c.payload.week_start === planInsert.payload.week_start),
+    JSON.stringify(planInserts.map((c) => [c.payload.week_start, c.payload.day_of_week, c.payload.slot])));
+  // Found in your meals, or added to them, by its library slug.
+  const sideMeals = calls.filter((c) => c.table === 'meals' && ((c.op === 'insert' && c.payload && c.payload.library_ref) || (c.op === 'select' && c.filters && c.filters.library_ref)))
+    .map((c) => (c.op === 'insert' ? c.payload.library_ref : c.filters.library_ref));
+  check('each side is its library recipe', ticked.every((b) => sideMeals.includes(b.value)), JSON.stringify(sideMeals));
+  const said = m2.querySelector('.recipe-page [role="status"]');
+  check('and it says so', said && / with /.test(said.textContent), said && said.textContent);
   if (typeof c2 === 'function') c2();
   m2.remove();
 }
