@@ -15,7 +15,7 @@ const NOT_VEGAN = new RegExp(src.match(/const NOT_VEGAN = \/(.*)\/;/)[1]);
 // Foods named like meat that are not: plant sausages, gooseberries, and the
 // vegetarian Worcestershire sauce. Shop-bought meat foods the list misses.
 const PLANT = /plant|vegan|veggie|vegetarian|quorn|gooseberr/;
-const ALSO_MEAT = /samosa-meat|sandwich-blt|all-day-breakfast|mincemeat-beef/;
+const ALSO_MEAT = /samosa-meat|sandwich-blt|all-day-breakfast|mincemeat-beef|cornish-pasty|scotch-egg|sushi-|pork-pie|kebab|cottage-pie|fish-pie/;
 
 const dir = path.join(REPO, 'data', 'recipe_library');
 const failures = []; let checks = 0;

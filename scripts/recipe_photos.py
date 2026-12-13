@@ -86,7 +86,7 @@ INVISIBLE = {
     'gochujang', 'tomato-purée', 'marmite', 'tea-bags', 'lemongrass',
 }
 
-MEAT_FISH = re.compile(r'samosa-meat|blt|all-day-breakfast|chicken|beef|lamb|pork|turkey|bacon|sausage|\bham\b|ham-|gammon|chorizo|pancetta|prosciutto|salami|nduja|duck|goose|venison|pheasant|quail|steak|mince|liver|chipolata|brisket|ribs|wings|chops|'
+MEAT_FISH = re.compile(r'cornish-pasty|scotch-egg|sushi-|pork-pie|kebab|cottage-pie|fish-pie|samosa-meat|blt|all-day-breakfast|chicken|beef|lamb|pork|turkey|bacon|sausage|\bham\b|ham-|gammon|chorizo|pancetta|prosciutto|salami|nduja|duck|goose|venison|pheasant|quail|steak|mince|liver|chipolata|brisket|ribs|wings|chops|'
                        r'prawn|cod|salmon|sea-bass|sea-bream|tuna|sardine|anchov|mackerel|haddock|hake|monkfish|trout|turbot|halibut|crab|lobster|scallop|mussel|clam|oyster|langoustine|squid|caviar|scampi|fish')
 PLANT = {'plant-sausages', 'plant-burger', 'plant-mince', 'plant-bacon', 'plant-chicken-pieces', 'plant-nuggets', 'plant-fillets-breaded', 'sausage-roll-plant'}
 
