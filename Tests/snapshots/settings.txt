@@ -2,6 +2,14 @@ h1"Settings"
 p.settings-hearth
   a"Free and Hearth"
 div
+  section.settings-group.settings-text-size
+    fieldset
+      legend"Text size"
+      div.toggle-group[role=group]
+        button.toggle-option[type=button][aria-pressed=true]"Standard"
+        button.toggle-option[type=button][aria-pressed=false]"Large"
+        button.toggle-option[type=button][aria-pressed=false]"Largest"
+      p.field-hint
   div
     fieldset
       legend"Household"
@@ -43,14 +51,7 @@ div
       span
       button.switch-control[role=switch][type=button]
   details.settings-group
-    summary"How it looks: text size, theme, contrast"
-    fieldset
-      legend"Text size"
-      div.toggle-group[role=group]
-        button.toggle-option[type=button][aria-pressed=true]"Standard"
-        button.toggle-option[type=button][aria-pressed=false]"Large"
-        button.toggle-option[type=button][aria-pressed=false]"Largest"
-      p.field-hint
+    summary"How it looks: theme, contrast, reading font"
     fieldset
       legend"Letters"
       div.toggle-group[role=group]

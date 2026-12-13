@@ -377,10 +377,16 @@ check('and roughly 2–8 hours a week, honestly counted', mins >= 120 && mins <=
   const free = c.planToday(jobs, jobs.filter((j) => j.schedule_mode !== 'fixed').map((j) => c.setupRecord(j, 'unsure', start)), { todayIso: start, daily: 30, minutes: 30, coach: false });
   check('Free: today still has jobs when due', free.picked.length >= 1);
   check('Free: the heavy-day note never points at today', !free.heavy || free.heavy.iso !== start);
-  const three = c.jobsForHome(T, { homeType: 'shared', bedrooms: 1, bathrooms: 1, sharers: 3 });
-  check('a shared kitchen wipe is your turn every third day', three.find((j) => j.template_id === 'k-surfaces').interval_days === 3);
-  check('your room stays yours', three.find((j) => j.template_id === 'bed-bedding').interval_days === T.find((t) => t.id === 'bed-bedding').interval_days);
-  check('a shared house is a light week', c.weeklyMinutes(three) / 7 < 25);
+  const home3 = { homeType: 'shared', sharers: 3, names: ['Sam', 'Alex'] };
+  const three = c.jobsForHome(T, { ...home3, bedrooms: 1, bathrooms: 1 });
+  const rooms = [...new Set(three.map((j) => j.room))];
+  const rota = c.rotaFor(home3, rooms, '2026-12-14', 3);
+  check('the rota names everyone', ['You', 'Sam', 'Alex'].every((p) => Object.values(rota[0].rooms).includes(p)));
+  check('your room is never on the rota', !('bedrooms' in rota[0].rooms));
+  check('rooms move round each week', rota[0].rooms.kitchen !== rota[1].rooms.kitchen);
+  check('everyone gets the kitchen in three weeks', new Set(rota.map((w) => w.rooms.kitchen)).size === 3);
+  check('the same week gives the same rota any day of it', JSON.stringify(c.rotaFor(home3, rooms, '2026-12-17', 1)[0].rooms) === JSON.stringify(rota[0].rooms));
+  check('no names given: Housemate 2 and 3', c.rotaPeople({ sharers: 3 }).join() === 'You,Housemate 2,Housemate 3');
   check('the bathroom is little and often', T.find((t) => t.id === 'b-clean').interval_days === 3);
 }
 

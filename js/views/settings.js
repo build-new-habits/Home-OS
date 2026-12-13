@@ -1,8 +1,10 @@
-// js/views/settings.js — 05 Dec 2026 v28
+// js/views/settings.js — 13 Dec 2026 v29
 // v28 (Graeme, 5 Dec): "Who eats with you" heads the people list with a count; a
 // person's portion is "How much they eat" (it was read as family size); "Does not
 // eat" became "Their diet" (it read as "does not eat vegetarian food").
 // v27: "Meals are for" under Household (components/cookForSection.js).
+// v29: Text size first and open (not in a fold); Settings is also in the
+//      top bar of every screen (app.js v11).
 // v26: Linked homes under Household (Hearth, migration 046).
 // v25: Recipe steps — Full detail or Simple, kept on this phone (lib/recipeDetail.js).
 // v24: Text size, first in How it looks, which now names it (revision 33).
@@ -737,7 +739,7 @@ export function render(mountEl) {
     lookSection.className = 'settings-group';
     const lookSummary = document.createElement('summary');
     // v24: the summary names text size, the one people come looking for.
-    lookSummary.textContent = 'How it looks: text size, theme, contrast';
+    lookSummary.textContent = 'How it looks: theme, contrast, reading font';
     lookSection.appendChild(lookSummary);
 
     const textGroup = buildToggleGroup({
@@ -750,7 +752,11 @@ export function render(mountEl) {
     textHint.className = 'field-hint';
     textHint.textContent = 'Makes every word in the app bigger. Your phone\'s own text size still works too.';
     textGroup.appendChild(textHint);
-    lookSection.appendChild(textGroup);
+    // v28 (13 Dec 2026, the how-to guides found it): text size is the one
+    // people come for, so it sits first, open, not inside a fold.
+    const textTop = document.createElement('section');
+    textTop.className = 'settings-group settings-text-size';
+    textTop.appendChild(textGroup);
 
     // 30 Nov 2026: letters, kept on this phone.
     const lettersGroup = buildToggleGroup({
@@ -1170,6 +1176,7 @@ export function render(mountEl) {
     weekSection.appendChild(weekField);
 
     bodyContainer.append(
+      textTop,
       householdSlot,
       weekSection,
       focusSection,

@@ -242,10 +242,8 @@ export const GUIDES = [
     end: 'Every screen uses your size. There’s also a theme, high contrast and an easier-to-read font.',
     screens: ['settings'],
     steps: [
-      { route: '', target: 'Today', say: 'Tap **Today** at the bottom.' },
-      { route: 'dashboard', target: 'Settings', say: 'Tap **Settings**.', check: false },
-      { route: 'settings', target: 'How it looks', say: 'Tap **How it looks: text size, theme, contrast**.' },
-      { route: 'settings', target: 'Large', say: 'Under text size, tap **Large** or **Largest**.' }
+      { route: '', target: 'Settings', say: 'Tap **Settings**, at the top of the screen.' },
+      { route: 'settings', target: 'Large', say: 'At the top, under **Text size**, tap **Large** or **Largest**.' }
     ],
     notQuite: ['start', 'household']
   },
@@ -255,8 +253,7 @@ export const GUIDES = [
     end: 'Meals and the shopping list now count them.',
     screens: ['settings'],
     steps: [
-      { route: '', target: 'Today', say: 'Tap **Today** at the bottom.' },
-      { route: 'dashboard', target: 'Settings', say: 'Tap **Settings**.', check: false },
+      { route: '', target: 'Settings', say: 'Tap **Settings**, at the top of the screen.' },
       { route: 'settings', target: '+ Add someone who eats with you', say: 'Tap **+ Add someone who eats with you**.', check: false }
     ],
     notQuite: ['text-size', 'plan-week']

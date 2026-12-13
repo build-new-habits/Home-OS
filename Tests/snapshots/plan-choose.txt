@@ -5,6 +5,7 @@ a.btn.btn-quiet"Back to the plan"
 div.meal-picker
   label.visually-hidden"Search meals"
   input.meal-picker__search[type=search]
+  button.chip.meal-picker__cheapest[type=button][aria-pressed=false]"Cheapest first"
   div.meal-picker__chips[role=group]
     button.chip-toggle[type=button][aria-pressed=true]"Everything"
     button.chip-toggle[type=button][aria-pressed=false]"My meals"

@@ -1,4 +1,6 @@
-// js/lib/choreCoach.js — 13 Dec 2026 v8
+// js/lib/choreCoach.js — 13 Dec 2026 v9
+// v9: suggestMoves() — a heavy day's one-tap offer on Free.
+// v8:
 // v8: planToday({ coach }) — the balanced week is Hearth; without it, jobs
 //     come when due and heavyDay() finds a day to nudge about.
 // v7 (Graeme, 13 Dec 2026: "I always get served just 3 jobs, and they're
@@ -217,7 +219,7 @@ export const LITTLE_OFTEN = {
 
 function reasonFor(job, fit) {
   if (fit.why) return fit.why;
-  if (Number(job.shared_by) > 1) return `Your turn: shared between ${job.shared_by} of you.`;
+  if (job.rota_room) return `Your week for the ${job.rota_room.toLowerCase()} on the rota.`;
   if (fit.version === 'full' && LITTLE_OFTEN[job.template_id]) return LITTLE_OFTEN[job.template_id];
   if (job.tier === 'hygiene') return 'Hygiene first: this one keeps the house healthy.';
   if (fit.minutes <= 5) return 'Five minutes, and the machine does the rest.';
@@ -677,17 +679,8 @@ export function jobsForHome(templates, home) {
         quick: t.quick ? { ...t.quick, title: named(t.quick.title) } : t.quick });
     }
   }
-  // v8: a shared house. Rooms you share come round as your turn: with three
-  // of you, the kitchen wipe is yours every third day. Your room is all yours.
-  if (type === 'shared') {
-    const n = Math.max(1, Math.min(8, Number(home.sharers) || 3));
-    for (const j of out) {
-      if (j.room === 'bedrooms' || n === 1) continue;
-      j.shared_by = n;
-      j.interval_days = Math.max(1, Math.round((Number(j.interval_days) || 7) * n));
-      j.slack_days = Math.max(Number(j.slack_days) || 0, n - 1);
-    }
-  }
+  // v9: a shared house keeps each job's own pace; who does a shared room is
+  // a weekly rota (rotaFor), so Today shows the rooms that are yours.
   // Pets: hoovering comes round twice as often.
   if (home.pets) for (const j of out) if (/hoover/i.test(j.title)) j.interval_days = Math.max(1, Math.round(j.interval_days / 2));
   return out;
@@ -749,12 +742,13 @@ export function fitToTime(jobs, daily = 30) {
  * shaped with your daily time; today's share of it is planned, then the day
  * is filled to your minutes and energy. Pure.
  */
-export function planToday(jobs, doneList, { todayIso, energy = 'full', minutes = 30, daily = 30, gentle = false, boost = {}, member = null, moved = {}, coach = true } = {}) {
+export function planToday(jobs, doneList, { todayIso, energy = 'full', minutes = 30, daily = 30, gentle = false, boost = {}, member = null, moved = {}, coach = true, moves = null } = {}) {
   // v8 (Graeme, 13 Dec 2026: "the automated coach is Hearth; seeing the plan
   // and adapting it yourself is Free"). Without the coach, jobs come on the
   // day they're due and the week is shown as it comes, for you to move.
   if (!coach) {
-    const week = shapeWeek(jobs, doneList, { weekStartIso: todayIso, even: false, todayIso });
+    const raw = shapeWeek(jobs, doneList, { weekStartIso: todayIso, even: false, todayIso });
+    const week = moves ? applyMoves(raw, moves, todayIso) : raw;
     return { ...planDay(jobs, doneList, { todayIso, energy, minutes, gentle, boost, member, moved }), week, heavy: heavyDay(week, daily) };
   }
   jobs = fitToTime(jobs, daily);
@@ -764,6 +758,75 @@ export function planToday(jobs, doneList, { todayIso, energy = 'full', minutes =
 }
 
 /** The first day in a week well over your daily time, for a gentle nudge. Pure. */
+// ---- A shared house's rota (v9) ---------------------------------------
+export const ROTA_ROOMS = ['kitchen', 'bathroom', 'living', 'whole_house', 'hall', 'utility', 'outside'];
+
+/** Everyone on the rota, you first ("You", then names or "Housemate 2"…). */
+export function rotaPeople(home = {}) {
+  const n = Math.max(2, Math.min(8, Number(home.sharers) || 3));
+  const given = (Array.isArray(home.names) ? home.names : []).map((x) => String(x).trim()).filter(Boolean);
+  const out = ['You'];
+  for (let i = 1; i < n; i += 1) out.push(given[i - 1] || `Housemate ${i + 1}`);
+  return out;
+}
+
+/** Monday on or before a date. Pure. */
+export function mondayOf(iso) { return addDaysIso(iso, -weekdayOf(iso)); }
+
+/**
+ * Who has each shared room, week by week. Rooms move round one place a
+ * week, so everyone gets every room in turn. Pure.
+ * @returns {{weekStartIso: string, rooms: Object<string,string>}[]}
+ */
+export function rotaFor(home, rooms, todayIso, weeks = 4) {
+  const people = rotaPeople(home);
+  const list = ROTA_ROOMS.filter((r) => (rooms || []).includes(r));
+  const first = mondayOf(todayIso);
+  const base = Math.floor(daysBetween('2024-01-01', first) / 7);
+  const out = [];
+  for (let w = 0; w < weeks; w += 1) {
+    const map = {};
+    list.forEach((r, i) => { map[r] = people[(i + base + w) % people.length]; });
+    out.push({ weekStartIso: addDaysIso(first, w * 7), rooms: map });
+  }
+  return out;
+}
+
+/**
+ * One-tap help for a heavy day on Free (v9): which jobs to move, and where.
+ * Only jobs that aren't hygiene, biggest first, to the lightest later day,
+ * until the heavy day is back near your time. You accept it; nothing moves
+ * by itself. Pure.
+ */
+export function suggestMoves(week, heavy, daily = 30) {
+  if (!week || !heavy) return null;
+  const days = (week.days || []).map((d) => ({ ...d }));
+  const from = days.find((d) => d.iso === heavy.iso);
+  if (!from) return null;
+  const others = days.filter((d, k) => k > 0 && d.iso !== heavy.iso);
+  if (!others.length) return null;
+  const cap = Math.round((Number(daily) || 30) * 1.2);
+  // A day it moves to can take it up to the week's average (or 1.5 × your
+  // time, if that's more): the heavy day comes down, no other day goes up much.
+  const avg = Math.ceil(days.slice(1).reduce((t, d) => t + d.minutes, 0) / Math.max(1, days.length - 1));
+  const roomCap = Math.max(Math.round((Number(daily) || 30) * 1.5), avg);
+  let left = from.minutes;
+  const moves = [];
+  const movable = from.jobs.filter((j) => j.tier !== 'hygiene' && !j.due_on).sort((a, b) => (Number(b.minutes) || 0) - (Number(a.minutes) || 0));
+  for (const j of movable) {
+    if (left <= Math.max(cap, avg)) break;
+    const m = Number(j.minutes) || 0;
+    // The lightest day that still has room for it.
+    const to = others.filter((d) => d.minutes + m <= roomCap).sort((a, b) => a.minutes - b.minutes)[0];
+    if (!to) continue;
+    moves.push({ job: j, to: to.iso, toName: to.name });
+    to.minutes += m; left -= m;
+  }
+  if (!moves.length) return null;
+  const toDays = [...new Set(moves.map((x) => x.to))];
+  return { from: from.iso, moves, jobs: moves.map((x) => x.job), to: toDays.length === 1 ? toDays[0] : null, minutesAfter: left };
+}
+
 export function heavyDay(week, daily = 30) {
   const limit = Math.max(30, Math.round((Number(daily) || 30) * 1.5));
   const d = (week && week.days || []).slice(1).find((x) => x.minutes > limit);

@@ -6189,7 +6189,7 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .list-title-actions { display: flex; gap: var(--space-2); align-items: center; }
 
 /* 13 Dec 2026 — How-to guides: Help, How do I…?, Guide me through it */
-.help-bar { display: flex; justify-content: flex-end; padding: var(--space-2) var(--space-4) 0; max-width: 48rem; margin: 0 auto; }
+.help-bar { display: flex; justify-content: flex-end; gap: var(--space-2); padding: var(--space-2) var(--space-4) 0; max-width: 48rem; margin: 0 auto; }
 .help-bar[hidden] { display: none; }
 .help-link { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--tap-min); min-width: var(--tap-min); padding: 0 var(--space-2);
   color: var(--color-accent); font-weight: 600; text-decoration: none; border-radius: var(--radius-lg); }
@@ -6222,3 +6222,7 @@ body.guide-on.guide-box-top #app-main { padding-bottom: 0; }
 @keyframes guide-pulse { 50% { outline-offset: 6px; } }
 @media (prefers-reduced-motion: reduce) { .guide-ring { animation: none; } }
 .help-cats, .help-found, .help-here, .help-stuck { margin: var(--space-3) 0; }
+.upkeep-heavy-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.meal-picker__cheapest { margin: var(--space-2) 0; }
+.upkeep-rota { margin: 0 0 var(--space-3); }
+.upkeep-rota-list { list-style: none; margin: var(--space-2) 0; padding: 0; display: grid; gap: var(--space-1); }

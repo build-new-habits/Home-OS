@@ -1,4 +1,6 @@
-// js/views/upkeepSetup.js — 13 Dec 2026 v3
+// js/views/upkeepSetup.js — 13 Dec 2026 v4
+// v4: housemates' names for the rota.
+// v3:
 // v3: a shared house asks how many share, and starts at 15 minutes a day.
 // v2 (13 Dec trace): where you live (a house, a flat, a shared house: your
 // room); about how long a day; and an honest line that matches the week
@@ -137,7 +139,13 @@ export function render(mountEl) {
   if (!draft.sharers) draft.sharers = 3;
   const sharers = el('section', { class: 'card', 'aria-label': 'Who you share with' });
   sharers.appendChild(stepper('sharers', 'People sharing the kitchen and bathroom, you included', 2, 8));
-  sharers.appendChild(el('p', { class: 'field-hint', text: 'Shared rooms come round as your turn. Your room is all yours.' }));
+  sharers.appendChild(el('p', { class: 'field-hint', text: 'Shared rooms go on a rota: each week everyone has their rooms, and they move round on Mondays. Your room is always yours.' }));
+  const namesIn = el('input', { id: 'upkeep-names', type: 'text', autocomplete: 'off', 'aria-describedby': 'upkeep-names-hint', value: (draft.names || []).join(', ') });
+  namesIn.addEventListener('input', () => { draft.names = namesIn.value.split(',').map((x) => x.trim()).filter(Boolean).slice(0, 7); }, { signal });
+  sharers.appendChild(el('div', { class: 'field' }, [
+    el('label', { for: 'upkeep-names', text: 'Housemates’ first names (optional)' }),
+    el('p', { class: 'field-hint', id: 'upkeep-names-hint', text: 'Separate them with commas. They stay on this phone.' }),
+    namesIn]));
   where.after(sharers);
   const flag = (key, label, hint) => switchRow(label, hint, draft[key], (on) => {
     draft[key] = on;

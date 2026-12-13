@@ -1,4 +1,6 @@
-// js/app.js — 13 Dec 2026 v10
+// js/app.js — 13 Dec 2026 v11
+// v11: Settings beside Help on every screen.
+// v10:
 // v10: the Help link, drawn once by the shell (how-to guides).
 // v9: --bottom-nav-h, so the sticky action bar is never hidden behind the nav.
 // v8: a fifth display attribute, data-text-size, applied like the other four;
@@ -117,7 +119,14 @@ function buildAppShell() {
   helpLink.href = '#/help';
   helpLink.appendChild(icon('help'));
   helpLink.appendChild(document.createTextNode('Help'));
-  helpBar.appendChild(helpLink);
+  // v11 (Graeme, 13 Dec 2026: "fix the settings issue so it's findable
+  // anywhere"): Settings sits beside Help, on every screen.
+  const settingsLink = document.createElement('a');
+  settingsLink.className = 'help-link';
+  settingsLink.href = '#/settings';
+  settingsLink.appendChild(icon('settings'));
+  settingsLink.appendChild(document.createTextNode('Settings'));
+  helpBar.append(settingsLink, helpLink);
   shell.appendChild(helpBar);
 
   shell.appendChild(main);
@@ -143,6 +152,7 @@ function buildAppShell() {
   startRouter(main, (path) => {
     if (bottomNavHandle) bottomNavHandle.setActive(path);
     helpBar.hidden = NO_HELP.has(path);
+    settingsLink.hidden = path === 'settings';
     helpLink.href = `#/help?from=${encodeURIComponent(window.location.hash || '#/dashboard')}`;
   });
 
