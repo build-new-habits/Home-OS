@@ -359,7 +359,7 @@ check('and roughly 2–8 hours a week, honestly counted', mins >= 120 && mins <=
   let done = jobs.filter((j) => j.schedule_mode !== 'fixed').map((j) => c.setupRecord(j, 'unsure', start));
   const offs = new Set(done.map((d) => d.on));
   check('"Not sure" guesses are spread, not all on one day', offs.size >= 3);
-  const firstDay = c.planToday(jobs, done, { todayIso: start, daily: 45, minutes: 45 });
+  const firstDay = c.planToday(jobs, done, { todayIso: start, daily: 45, minutes: 45, coach: true });
   check('day one has real jobs to do', firstDay.picked.length >= 2);
   const seen = new Set(); let biggest = 0;
   for (let k = 0; k < 28; k += 1) {
@@ -373,6 +373,14 @@ check('and roughly 2–8 hours a week, honestly counted', mins >= 120 && mins <=
   check('Low and 15 minutes make the day smaller', c.planToday(jobs, done, { todayIso: '2027-01-11', energy: 'low', daily: 45, minutes: 15 }).used <= 15);
   const shared = c.jobsForHome(T, { homeType: 'shared', bedrooms: 1, bathrooms: 1 });
   check('a shared house says "Your room"', shared.some((j) => j.title.startsWith('Your room: ')) && !shared.some((j) => j.template_id === 'h-stairs'));
+  // Free: no coach, jobs when due, a calm note about a heavy day.
+  const free = c.planToday(jobs, jobs.filter((j) => j.schedule_mode !== 'fixed').map((j) => c.setupRecord(j, 'unsure', start)), { todayIso: start, daily: 30, minutes: 30, coach: false });
+  check('Free: today still has jobs when due', free.picked.length >= 1);
+  check('Free: the heavy-day note never points at today', !free.heavy || free.heavy.iso !== start);
+  const three = c.jobsForHome(T, { homeType: 'shared', bedrooms: 1, bathrooms: 1, sharers: 3 });
+  check('a shared kitchen wipe is your turn every third day', three.find((j) => j.template_id === 'k-surfaces').interval_days === 3);
+  check('your room stays yours', three.find((j) => j.template_id === 'bed-bedding').interval_days === T.find((t) => t.id === 'bed-bedding').interval_days);
+  check('a shared house is a light week', c.weeklyMinutes(three) / 7 < 25);
   check('the bathroom is little and often', T.find((t) => t.id === 'b-clean').interval_days === 3);
 }
 

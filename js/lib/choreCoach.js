@@ -1,4 +1,6 @@
-// js/lib/choreCoach.js — 13 Dec 2026 v7
+// js/lib/choreCoach.js — 13 Dec 2026 v8
+// v8: planToday({ coach }) — the balanced week is Hearth; without it, jobs
+//     come when due and heavyDay() finds a day to nudge about.
 // v7 (Graeme, 13 Dec 2026: "I always get served just 3 jobs, and they're
 // always the same … I would never hoover, clean the bathroom, dust, change
 // beds"):
@@ -215,6 +217,7 @@ export const LITTLE_OFTEN = {
 
 function reasonFor(job, fit) {
   if (fit.why) return fit.why;
+  if (Number(job.shared_by) > 1) return `Your turn: shared between ${job.shared_by} of you.`;
   if (fit.version === 'full' && LITTLE_OFTEN[job.template_id]) return LITTLE_OFTEN[job.template_id];
   if (job.tier === 'hygiene') return 'Hygiene first: this one keeps the house healthy.';
   if (fit.minutes <= 5) return 'Five minutes, and the machine does the rest.';
@@ -434,7 +437,10 @@ export function weekOccurrences(jobs, doneList, weekStartIso, todayIso = null) {
     }
     const interval = Math.max(1, Number(job.interval_days) || 7);
     let due;
-    if (todayIso && daysBetween(todayIso, weekStartIso) > 7) {
+    // v8: any week after today is projected from today, so next week's
+    // Monday isn't a pile of everything due now (the Free week showed 259
+    // minutes on one Monday).
+    if (todayIso && daysBetween(todayIso, weekStartIso) > 0) {
       // v5: a week further ahead. Assume each time comes round when due from
       // today, rather than every overdue job piling onto that Monday.
       const f = freshness(job, doneList, todayIso);
@@ -671,6 +677,17 @@ export function jobsForHome(templates, home) {
         quick: t.quick ? { ...t.quick, title: named(t.quick.title) } : t.quick });
     }
   }
+  // v8: a shared house. Rooms you share come round as your turn: with three
+  // of you, the kitchen wipe is yours every third day. Your room is all yours.
+  if (type === 'shared') {
+    const n = Math.max(1, Math.min(8, Number(home.sharers) || 3));
+    for (const j of out) {
+      if (j.room === 'bedrooms' || n === 1) continue;
+      j.shared_by = n;
+      j.interval_days = Math.max(1, Math.round((Number(j.interval_days) || 7) * n));
+      j.slack_days = Math.max(Number(j.slack_days) || 0, n - 1);
+    }
+  }
   // Pets: hoovering comes round twice as often.
   if (home.pets) for (const j of out) if (/hoover/i.test(j.title)) j.interval_days = Math.max(1, Math.round(j.interval_days / 2));
   return out;
@@ -732,9 +749,23 @@ export function fitToTime(jobs, daily = 30) {
  * shaped with your daily time; today's share of it is planned, then the day
  * is filled to your minutes and energy. Pure.
  */
-export function planToday(jobs, doneList, { todayIso, energy = 'full', minutes = 30, daily = 30, gentle = false, boost = {}, member = null, moved = {} } = {}) {
+export function planToday(jobs, doneList, { todayIso, energy = 'full', minutes = 30, daily = 30, gentle = false, boost = {}, member = null, moved = {}, coach = true } = {}) {
+  // v8 (Graeme, 13 Dec 2026: "the automated coach is Hearth; seeing the plan
+  // and adapting it yourself is Free"). Without the coach, jobs come on the
+  // day they're due and the week is shown as it comes, for you to move.
+  if (!coach) {
+    const week = shapeWeek(jobs, doneList, { weekStartIso: todayIso, even: false, todayIso });
+    return { ...planDay(jobs, doneList, { todayIso, energy, minutes, gentle, boost, member, moved }), week, heavy: heavyDay(week, daily) };
+  }
   jobs = fitToTime(jobs, daily);
   const week = shapeWeek(jobs, doneList, { weekStartIso: todayIso, even: true, capacity: Array(7).fill(daily), todayIso });
   const planned = new Set((week.days[0] ? week.days[0].jobs : []).map((j) => j.id));
-  return { ...planDay(jobs, doneList, { todayIso, energy, minutes, gentle, boost, member, moved, planned }), week };
+  return { ...planDay(jobs, doneList, { todayIso, energy, minutes, gentle, boost, member, moved, planned }), week, heavy: null };
+}
+
+/** The first day in a week well over your daily time, for a gentle nudge. Pure. */
+export function heavyDay(week, daily = 30) {
+  const limit = Math.max(30, Math.round((Number(daily) || 30) * 1.5));
+  const d = (week && week.days || []).slice(1).find((x) => x.minutes > limit);
+  return d ? { iso: d.iso, name: d.name, minutes: d.minutes } : null;
 }

@@ -1,4 +1,6 @@
-// js/data/weekIdeas.js — 13 Dec 2026 v8
+// js/data/weekIdeas.js — 13 Dec 2026 v9
+// v9: "for two" recipes aren't offered to a bigger household (Fill knows
+//     how many people); sides marked in the library (Bombay potatoes).
 // v8 (13 Dec trace: a busy parent got halibut with prawns, mussels and
 //     plant-sausage hot dogs): a school night leans to familiar food. A
 //     well-known cuisine scores a little higher, and shellfish or a costly
@@ -177,7 +179,7 @@ function usesAny(recipe, soonLower) {
  * @param {Set<string>} [o.avoid]  candidate keys not to offer (swapped away)
  * @returns {Array<{ day, slot, pick }>}
  */
-export function planWeek({ entries = [], candidates = [], diet = new Set(), days, fromDayIndex = 0, slots = ['dinner'], seed = 1, avoid = new Set(), feels = {} }) {
+export function planWeek({ entries = [], candidates = [], diet = new Set(), days, fromDayIndex = 0, slots = ['dinner'], seed = 1, avoid = new Set(), feels = {}, people = 0 }) {
   const rand = seeded(seed);
   const used = new Set();
   for (const e of entries) {
@@ -198,7 +200,7 @@ export function planWeek({ entries = [], candidates = [], diet = new Set(), days
         continue;
       }
       const prev = lastBySlot.get(slot) || null;
-      const pick = bestFor({ d, slot, prev, candidates, diet, used, avoid, rand, specials, occasions, feel: feelFor(feels, d.value) });
+      const pick = bestFor({ d, slot, prev, candidates, diet, used, avoid, rand, specials, occasions, feel: feelFor(feels, d.value), people });
       if (!pick) continue;
       used.add(pick.key);
       if (pick.recipe) used.add(`recipe:${pick.recipe.slug}`);
@@ -212,7 +214,7 @@ export function planWeek({ entries = [], candidates = [], diet = new Set(), days
 }
 
 /** The single best idea for one open meal. Exported for "Another idea". */
-export function bestFor({ d, slot, prev = null, candidates, diet, used = new Set(), avoid = new Set(), rand = Math.random, specials = 0, occasions = 0, feel = null }) {
+export function bestFor({ d, slot, prev = null, candidates, diet, used = new Set(), avoid = new Set(), rand = Math.random, specials = 0, occasions = 0, feel = null, people = 0 }) {
   // v7: the day's feel (data/dayFeel.js) sets the time limit when there is
   // one; without it, a weeknight dinner is 45 minutes as before.
   const cap = feel ? maxMinutes(feel, d.value) : (WEEKDAYS.has(d.value) ? WEEKDAY_MAX_MINUTES : null);
@@ -242,6 +244,9 @@ export function bestFor({ d, slot, prev = null, candidates, diet, used = new Set
     // A season's or occasion's dish lifts a week; it does not take it over.
     if (occasionOf(c.cuisine) && !c.own && !c.favourite && occasions >= 2) score -= 4;
     if (feel) score += feelScore(c, feel);
+    // v9: "for two" is for two. A bigger household isn't offered it unless
+    // it's one of theirs.
+    if (people > 2 && FOR_TWO.test(String(c.name || '')) && !c.own && !c.favourite) score -= 6;
     // v8: Monday to Friday is familiar food; the adventurous dish is welcome
     // at the weekend, or any time it's yours.
     if (WEEKDAYS.has(d.value) && !c.own && !c.favourite) {
@@ -267,6 +272,7 @@ export function describeIdea(pick) {
 // ---- For the first run (v2) ----
 
 /** Cuisines most British households already cook, offered first. */
+const FOR_TWO = /\bfor (two|2)\b/i;
 const LUXURY = /\b(halibut|turbot|monkfish|sea bass|scallops?|mussels|clams|lobster|crab|oysters?|langoustines?|prawns?|fillet steak|beef fillet|venison|duck breast|lamb rack)\b/i;
 const FAMILIAR = ['British', 'Italian', 'Budget', 'Indian', 'Mexican', 'Chinese', 'Vegetarian', 'Spanish', 'Greek', 'Thai'];
 

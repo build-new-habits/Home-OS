@@ -1,4 +1,5 @@
-// js/views/upkeepSetup.js — 13 Dec 2026 v2
+// js/views/upkeepSetup.js — 13 Dec 2026 v3
+// v3: a shared house asks how many share, and starts at 15 minutes a day.
 // v2 (13 Dec trace): where you live (a house, a flat, a shared house: your
 // room); about how long a day; and an honest line that matches the week
 // (it said "most days 15 to 45 minutes" and the week then showed 60–77).
@@ -88,13 +89,21 @@ export function render(mountEl) {
     const t = TYPES.find((x) => x.value === draft.homeType);
     typeHint.textContent = (t && t.hint) || '';
     rooms.hidden = draft.homeType === 'shared';
+    sharers.hidden = draft.homeType !== 'shared';
     sum();
   };
   for (const t of TYPES) {
     const b = el('button', { type: 'button', class: 'upkeep-chip', 'data-value': t.value, text: t.label });
     b.addEventListener('click', () => {
       draft.homeType = t.value;
-      if (t.value === 'shared') Object.assign(draft, { bedrooms: 1, garden: false, kids: false });
+      if (t.value === 'shared') {
+        Object.assign(draft, { bedrooms: 1, garden: false, kids: false, sharers: draft.sharers || 3 });
+        // A student's day is shorter: 15 minutes unless they choose more.
+        if (!draft.dailyChosen) {
+          draft.daily = 15;
+          for (const x of timeRow.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x.textContent === '15'));
+        }
+      }
       if (t.value === 'flat') draft.garden = false;
       for (const k of ['garden', 'kids']) {
         const sw = toggles.querySelector(`#upkeep-flag-${k}`);
@@ -113,6 +122,7 @@ export function render(mountEl) {
     const b = el('button', { type: 'button', class: 'upkeep-chip', 'aria-pressed': String((draft.daily || 30) === m), 'aria-label': `${m} minutes a day`, text: String(m) });
     b.addEventListener('click', () => {
       draft.daily = m;
+      draft.dailyChosen = true;
       for (const x of timeRow.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
       sum();
       announce(`${m} minutes a day.`);
@@ -123,6 +133,12 @@ export function render(mountEl) {
     el('p', { class: 'field-hint', text: 'Minutes on a normal day. On a hard day you can tell Upkeep, and it does less.' }));
 
   rooms.append(stepper('bedrooms', 'Bedrooms', 0, 6), stepper('bathrooms', 'Bathrooms and toilets', 1, 4));
+  // v3: how many share the kitchen and bathroom (a shared house).
+  if (!draft.sharers) draft.sharers = 3;
+  const sharers = el('section', { class: 'card', 'aria-label': 'Who you share with' });
+  sharers.appendChild(stepper('sharers', 'People sharing the kitchen and bathroom, you included', 2, 8));
+  sharers.appendChild(el('p', { class: 'field-hint', text: 'Shared rooms come round as your turn. Your room is all yours.' }));
+  where.after(sharers);
   const flag = (key, label, hint) => switchRow(label, hint, draft[key], (on) => {
     draft[key] = on;
     toggles.querySelector(`#upkeep-flag-${key}`).setAttribute('aria-checked', String(on));

@@ -265,7 +265,7 @@ export function render(mountEl) {
     const day = todayIso();
     const c = todaysChoices(day);
     if (c.off) { upkeepCount.textContent = '0'; upkeepHint.textContent = 'Today’s off. Nothing piles up'; return; }
-    const plan = planToday(applyStandards(jobs), res.data.done, { todayIso: day, energy: c.energy || 'full', minutes: c.minutes ?? readDailyMinutes(), daily: readDailyMinutes(), gentle: c.gentle, moved: movedForPlan(readMovesNow(day), shortDay) });
+    const plan = planToday(applyStandards(jobs), res.data.done, { todayIso: day, energy: c.energy || 'full', minutes: c.minutes ?? readDailyMinutes(), daily: readDailyMinutes(), gentle: c.gentle, moved: movedForPlan(readMovesNow(day), shortDay), coach: isHearth() });
     const left = plan.picked.filter((p) => !p.done);
     upkeepCount.textContent = String(left.length);
     if (left.length && !cookingHours(new Date())) {

@@ -1,4 +1,6 @@
-// js/views/upkeepWeek.js — 13 Dec 2026 v6
+// js/views/upkeepWeek.js — 13 Dec 2026 v7
+// v7: Spread out (fitted to your time) is Hearth again; Free sees the week
+//     as it comes, moves jobs itself, and can look at Hearth's spread.
 // v6: Spread out is Free and fills each day to your daily time; plain words
 // (As they come / Spread out / Keep this week).
 // v5 (1 Dec 2026): days fold; today marked.
@@ -87,7 +89,7 @@ export function render(mountEl) {
   let offset = Number.isInteger(asked) && asked >= 0 && asked <= MAX_WEEKS ? asked : 0;
   let monday = addDaysIso(thisMonday, offset * 7);
   let jobs = []; let done = [];
-  let even = true;
+  let even = null; // v7: Hearth starts spread out; Free starts as it comes
   let light = readLight();
   let times = readWeekTime();
   let timeOpen = false;
@@ -108,26 +110,30 @@ export function render(mountEl) {
   actions.hidden = true;
   mountEl.appendChild(actions);
   const action = createActionBar({ label: 'Keep this week', signal, onClick: () => {
+    if (even && !isHearth()) { showHearthCard('upkeepWeek'); return; }
     showToast(even ? 'This week is set. Each day’s jobs show in Upkeep on the day.' : 'Each job shows in Upkeep on the day it comes round.');
   } });
   mountEl.appendChild(action.element);
-  loadHearth().then(() => { if (!destroyed) paint(); });
+  loadHearth().then(() => { if (!destroyed) { even = null; paint(); } });
 
   const say = (w) => { status.textContent = w; announce(w); };
 
   function paint() {
+    if (even === null) even = isHearth();
     body.replaceChildren();
     body.appendChild(weekNav());
     if (!jobs.length) {
       body.appendChild(el('p', { class: 'card', text: 'No jobs yet. Set up your home from Today and the week fills itself.' }));
       return;
     }
-    const asFalls = shapeWeek(fitToTime(applyStandards(jobs), readDailyMinutes()), done, { weekStartIso: monday, even: false, todayIso: today });
+    const fitted = isHearth() ? fitToTime(applyStandards(jobs), readDailyMinutes()) : applyStandards(jobs);
+    const asFalls = shapeWeek(fitted, done, { weekStartIso: monday, even: false, todayIso: today });
     // Your time each day is Hearth: without it the week is shaped as before.
-    // v8 (13 Dec 2026): every week is spread to your daily time, Free too;
-    // a different time for each weekday is Hearth.
-    const capacity = isHearth() && times ? times : Array(7).fill(readDailyMinutes());
-    const shaped = applyMoves(shapeWeek(fitToTime(applyStandards(jobs), readDailyMinutes()), done, { weekStartIso: monday, even, lightDays: even ? light : [], capacity, todayIso: today }), moves, monday);
+    // v7 (13 Dec 2026, Graeme): the coach that spreads the week to your time
+    // is Hearth. Free sees the week as it comes and moves jobs by hand, and
+    // can look at how Hearth would spread it.
+    const capacity = isHearth() ? (times || Array(7).fill(readDailyMinutes())) : null;
+    const shaped = applyMoves(shapeWeek(fitted, done, { weekStartIso: monday, even, lightDays: even ? light : [], capacity, todayIso: today }), moves, monday);
     const card = el('section', { class: 'card', 'aria-labelledby': 'upkeep-week-h' });
     const heavy = asFalls.days.reduce((a, d) => (d.minutes > a.minutes ? d : a), asFalls.days[0]);
     card.append(
@@ -143,6 +149,7 @@ export function render(mountEl) {
       seg.appendChild(b);
     }
     card.appendChild(seg);
+    if (even && !isHearth()) card.appendChild(el('p', { class: 'field-hint', text: 'This is how Hearth would spread your week. On Free, open a day and move any job yourself.' }));
     if (capacity) {
       card.appendChild(el('p', { class: 'upkeep-week-fit', text: shaped.later.length
         ? `${shaped.later.length} job${shaped.later.length === 1 ? '' : 's'} (${shaped.laterMinutes} min) don’t fit the time you gave. They move to the week after, listed below.`
@@ -406,7 +413,7 @@ export function render(mountEl) {
         const b = el('button', { type: 'button', class: 'btn btn-small', text: 'Move to this week', 'aria-label': `Move to the week of ${shortDate(monday)}: ${j.title}` });
         b.addEventListener('click', async () => {
           // Onto the day this week with the most room.
-          const week = shapeWeek(fitToTime(applyStandards(jobs), readDailyMinutes()), done, { weekStartIso: monday, even: true, capacity: isHearth() && times ? times : Array(7).fill(readDailyMinutes()), todayIso: today });
+          const week = shapeWeek(isHearth() ? fitToTime(applyStandards(jobs), readDailyMinutes()) : applyStandards(jobs), done, { weekStartIso: monday, even: true, capacity: isHearth() ? (times || Array(7).fill(readDailyMinutes())) : null, todayIso: today });
           const roomy = week.days.reduce((a, d) => ((d.cap ?? 600) - d.minutes > (a.cap ?? 600) - a.minutes ? d : a), week.days[0]);
           const out = await moveOneOff(j.id, roomy.iso);
           if (destroyed || !out.ok) return;

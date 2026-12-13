@@ -1,4 +1,6 @@
-// js/views/upkeep.js — 13 Dec 2026 v11
+// js/views/upkeep.js — 13 Dec 2026 v12
+// v12: the coach plans the week on Hearth; Free gets jobs when due and a
+//      calm "looks heavy" note to move things yourself.
 // v11 (Graeme, 13 Dec 2026: always the same 3 jobs): Today follows the
 // balanced week at your daily time; nothing is chosen for today until you
 // choose; Low and the minutes only shrink the day when you pick them.
@@ -98,6 +100,12 @@ function chips(label, options, current, onPick, signal) {
 }
 
 const BOARD = 'board';
+
+// v12: in a shared house, jobs in shared rooms say they're your turn.
+function withShare(list, home) {
+  if (!home || home.homeType !== 'shared' || !(Number(home.sharers) > 1)) return list;
+  return list.map((j) => (j.room === 'bedrooms' || j.due_on ? j : { ...j, shared_by: Number(home.sharers) }));
+}
 
 export function render(mountEl) {
   const controller = new AbortController();
@@ -232,8 +240,19 @@ export function render(mountEl) {
     const dayJobs = jobs.filter((j) => j.template_id !== BOARD);
     // v11: Today follows the balanced week (planToday), at your daily time,
     // and a normal day until you say otherwise.
-    const plan = planToday(applyStandards(turnsOn ? withTurns(dayJobs, today) : dayJobs), done, { todayIso: today, energy: choices.energy || 'full', minutes: choices.minutes ?? readDailyMinutes(), daily: readDailyMinutes(), gentle: choices.gentle, boost: links.boost,
+    const plan = planToday(applyStandards(turnsOn ? withTurns(dayJobs, today) : dayJobs), done, { todayIso: today, energy: choices.energy || 'full', minutes: choices.minutes ?? readDailyMinutes(), daily: readDailyMinutes(), gentle: choices.gentle, boost: links.boost, coach: isHearth(),
       member: sharing && choices.who === 'mine' ? people.self.id : null, moved: movedForPlan(moves, shortDay) });
+
+    // v12 (13 Dec 2026): on Free the week isn't planned for you, so a day
+    // well over your time gets one calm note, and you choose what moves.
+    if (plan.heavy) {
+      const nudge = el('aside', { class: 'card upkeep-heavy', 'aria-labelledby': 'upkeep-heavy-h' });
+      nudge.append(
+        el('h2', { id: 'upkeep-heavy-h', class: 'upkeep-heavy-h', text: `${shortDay(plan.heavy.iso)} looks heavy: ${plan.heavy.minutes} minutes` }),
+        el('p', { text: 'Move a job to a lighter day, or leave it. Hearth spreads the week for you, so no day gets heavy.' }),
+        el('a', { class: 'btn', href: ROUTES.week, text: 'See the week' }));
+      body.appendChild(nudge);
+    }
 
     // ---- Today's jobs (wave 2, from the canvas) ----
     // One white group of rows: a round tick to mark a job done, the job and
@@ -539,7 +558,7 @@ export function render(mountEl) {
     const [res, m] = await Promise.all([loadUpkeep(), syncMoves(isoToday()).catch(() => readMovesNow(isoToday()))]);
     if (destroyed) return;
     moves = m || readMovesNow(isoToday());
-    jobs = res.data.jobs; done = res.data.done;
+    jobs = withShare(res.data.jobs, res.data.home); done = res.data.done;
     if (!jobs.length) welcome(); else paint();
   }
 
@@ -547,7 +566,7 @@ export function render(mountEl) {
   Promise.all([loadUpkeep(), loadHearth(), readYesterday().catch(() => []), loadPeople(), loadContent().catch(() => ({ ok: false })), syncMoves(isoToday()).catch(() => moves), syncRooms().catch(() => null)]).then(([res, , meals, who, content, m]) => {
     if (destroyed) return;
     moves = m || moves;
-    jobs = res.data.jobs; done = res.data.done; yesterdayMeals = meals; people = who;
+    jobs = withShare(res.data.jobs, res.data.home); done = res.data.done; yesterdayMeals = meals; people = who;
     packs = content && content.ok ? content.data.packs : [];
     if (!jobs.length) welcome(); else paint();
   });
