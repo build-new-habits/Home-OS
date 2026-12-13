@@ -1,5 +1,5 @@
 # How-to guides — Alongside: Home
-<!-- Docs/Current/HOWTO_GUIDES.md · v2 · 13 Dec 2026 -->
+<!-- Docs/Current/HOWTO_GUIDES.md · v3 · 13 Dec 2026 -->
 
 Graeme, 13 Dec 2026: "We need how to guides like Alongside: Move does." Built to Move's spec (`alongside-app/docs/specs/alongside_howto_guides_12nov2026_v3.md`).
 
@@ -67,7 +67,7 @@ Graeme, 13 Dec 2026: "We need how to guides like Alongside: Move does." Built to
 
 - **`scripts/record_guides.mjs`** opens a trial phone with a made-up household (Upkeep set up and dinners planned, except where the guide needs a fresh start), runs Guide me through it for each guide, and writes everything below:
   - one picture per step, with the ring and the box → `website/assets/img/home/help/<id>-<n>.webp`
-  - a video of the whole walk, H.264, with captions written from the same step text, a poster and `lengths.json` → `website/assets/video/home/help/`. There's no sound yet; Graeme voices them later (spec §5).
+  - a video of the whole walk, H.264 with an AAC voice track, captions that say exactly what the voice says, a poster and `lengths.json` → `website/assets/video/home/help/`.
   - `website/tools/home-guides/guides.json`, from `js/data/guides.js`, so the website's words can't drift from the app's.
 - **Website** (`tools/build-pages.py` v12): Home's bar has **Help**.
   - `/home/help/` lists every guide by topic.
@@ -76,4 +76,12 @@ Graeme, 13 Dec 2026: "We need how to guides like Alongside: Move does." Built to
   - axe is clean on the index and the guide pages.
 - **In the app**, each guide links to its page: "Watch it, or print it, on our website (opens your browser)".
 - **To remake after a change:** serve the app, run `BASE=http://localhost:8766/ WEBSITE=../website node scripts/record_guides.mjs`, then `python3 tools/build-pages.py` in the website repo.
-- **Still to do:** narration (Graeme), and longer videos once they're voiced. The spec asks for 60–90 seconds; the silent walks are 19–37 seconds.
+- **Narration (13 Dec 2026, v3).** Graeme: "you can script the videos and use elevenlabs. Maybe use the alongside coach, or my cloned voice with digital coach."
+  - Voice: **Digital Pedagogy Coach V3**, Graeme's cloned voice (ElevenLabs `wK1UNMiLpHHNSE1y5H2f`, model eleven_multilingual_v2), one take per guide. Chosen over the Alongside coach because the spec wants the guide voice to differ from the coach's In Step voice, and the guides are Graeme showing you round.
+  - Script: `scripts/guide_narration.mjs` builds it from `js/data/guides.js`: the question, then each step led by First / Next / Then / After that / Last, then "That's it." and the end line. Every action is named (spec §5).
+  - Timing: each take was transcribed (ElevenLabs Scribe, word times) to find where each part starts. Takes and timings: `website/tools/home-guides/narration/` (`<id>.mp3`, `narration.json`).
+  - `scripts/record_guides.mjs` v2 waits on each screen for as long as its part is spoken, lays each part under the video at the moment that screen appears, and cuts the household set-up from the start. Videos are now 17–34 seconds, all with sound.
+  - Website (`build-pages.py` v13): the video isn't muted, its label says it has a voice and captions, and "Read what the voice says" sits under it (closed), with the words to download as text. Print hides it. axe clean.
+  - Cost: about 2,400 ElevenLabs characters (16 takes plus one test take); transcription was free.
+  - To change a guide's words: edit `guides.js`, print the new script, voice that guide again in the same voice, update `narration.json`, re-record that guide.
+- **Still to do:** the spec asks for 60–90 seconds; these are shorter because each guide is 2–5 taps. Lengthen only if testers say they're too quick.

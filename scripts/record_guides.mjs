@@ -1,4 +1,4 @@
-// scripts/record_guides.mjs — 13 Dec 2026 v1
+// scripts/record_guides.mjs — 13 Dec 2026 v2 (narrated)
 // Pictures and videos for the website's how-to guides, made from the real
 // app (Move's how-to spec v3, §4–5: "Claude records them as scripted
 // Chromium screen recordings: 390 × 844 … the fixture person … no real
@@ -13,7 +13,12 @@
 //   - holds long enough to read, then taps the ringed button.
 // The whole walk is recorded → website/assets/video/home/help/<id>.mp4,
 // with captions written from the same step text → <id>.vtt, a poster and
-// lengths.json. No sound yet: Graeme voices them later (spec §5).
+// lengths.json.
+// v2: narrated. website/tools/home-guides/narration/ holds one take per guide
+// (Graeme's cloned voice, from scripts/guide_narration.mjs) and narration.json
+// with where each part starts. The walk now waits on each screen for as long
+// as its part is spoken, and the voice is laid under the video at the moment
+// that screen appears, so what you hear always matches what you see.
 // Also writes website/tools/home-guides/guides.json from js/data/guides.js,
 // so the website's words come from the app's one file and can't drift.
 
@@ -47,7 +52,11 @@ console.log('wrote', path.relative(process.cwd(), path.join(dataDir, 'guides.jso
 
 // Where each guide starts, with the made-up household's things in place.
 const START = { 'cook-ahead': 'recipe?r=chilli-con-carne', 'make-week': 'recipe?r=chilli-con-carne', 'send-list': 'LIST' };
-const HOLD = 3500; // ms on each step, long enough to read
+const NAR_DIR = path.join(SITE, 'tools/home-guides/narration');
+const NAR = JSON.parse(fs.readFileSync(path.join(NAR_DIR, 'narration.json'), 'utf8')).guides;
+const HOLD = 3500; // ms on a step with no narration
+// How long part k of a guide's narration lasts, in ms.
+const partMs = (n, k) => Math.round(((k + 1 < n.starts.length ? n.starts[k + 1] : n.duration) - n.starts[k]) * 1000);
 
 const lengths = fs.existsSync(path.join(vidDir, 'lengths.json')) ? JSON.parse(fs.readFileSync(path.join(vidDir, 'lengths.json'), 'utf8')) : {};
 const stamp = (ms) => { const s = ms / 1000; const hh = Math.floor(s / 3600); const mm = Math.floor((s % 3600) / 60); const ss = (s % 60).toFixed(3).padStart(6, '0'); return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${ss}`; };
@@ -96,6 +105,10 @@ for (const g of GUIDES) {
   }
   await page.goto(`${BASE}#/${start}`); await page.waitForTimeout(1800);
   const from = `#/${start}`;
+  const nar = NAR[g.id] || null;
+  const parts = []; // { at, k } — when part k of the narration starts
+  const tIntro = Date.now() - t0;
+  if (nar) { parts.push({ at: tIntro, k: 0 }); await page.waitForTimeout(partMs(nar, 0) + 300); }
   await page.evaluate(async ({ id, from }) => {
     const { guideById } = await import('./js/data/guides.js');
     const { startGuide } = await import('./js/components/guideMe.js');
@@ -111,12 +124,17 @@ for (const g of GUIDES) {
     });
     if (!st) break;
     const at = Date.now() - t0;
-    if (/That’s it\./.test(st.text)) { cues.push({ at, text: `That’s it. ${plain(g.end)}` }); await page.waitForTimeout(HOLD + 1000); break; }
+    if (/That’s it\./.test(st.text)) {
+      cues.push({ at, text: `That’s it. ${plain(g.end)}` });
+      if (nar) parts.push({ at, k: nar.starts.length - 1 });
+      await page.waitForTimeout(nar ? partMs(nar, nar.starts.length - 1) + 1500 : HOLD + 1000); break;
+    }
     const n = cues.length + 1;
+    if (nar && n < nar.starts.length - 1) parts.push({ at, k: n });
     cues.push({ at, text: plain(g.steps[Math.min(n - 1, g.steps.length - 1)].say) });
     await page.screenshot({ path: path.join(tmp, `${n}.png`) });
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(tmp, `${n}.png`), '-vf', 'scale=600:-1', '-quality', '80', path.join(imgDir, `${g.id}-${n}.webp`)]);
-    await page.waitForTimeout(HOLD);
+    await page.waitForTimeout(nar && n < nar.starts.length - 1 ? Math.max(2200, partMs(nar, n) + 600) : HOLD);
     if (st.ring) { await page.locator('.guide-ring').first().click(); }
     else {
       const next = page.locator('.guide-box button', { hasText: /^(Next|Done)$/ });
@@ -128,18 +146,47 @@ for (const g of GUIDES) {
   await page.close();
   const webm = await page.video().path();
   await context.close();
-  // H.264 at veryfast; even dimensions; no sound track yet.
+  // The video starts where the narration does (the made-up household's
+  // setting-up is cut). Each spoken part is cut from the take and laid at
+  // the moment its screen appeared. H.264 at veryfast; AAC voice.
+  const cut = nar ? tIntro / 1000 : 0;
   const mp4 = path.join(vidDir, `${g.id}.mp4`);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', webm, '-vf', 'scale=720:-2,fps=30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26', '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart', mp4]);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '6', '-i', mp4, '-frames:v', '1', '-vf', 'scale=720:-2', '-quality', '75', path.join(vidDir, `${g.id}_poster.webp`)]);
+  const vArgs = ['-vf', 'scale=720:-2,fps=30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26', '-pix_fmt', 'yuv420p', '-movflags', '+faststart'];
+  if (nar) {
+    const mp3 = path.join(NAR_DIR, `${g.id}.mp3`);
+    const total = ((end - tIntro) / 1000).toFixed(3);
+    const chains = parts.map((p, j) => {
+      const a = nar.starts[p.k]; const b = p.k + 1 < nar.starts.length ? nar.starts[p.k + 1] : nar.duration;
+      const delay = Math.max(0, Math.round(p.at - tIntro));
+      return `[s${j}]atrim=${a.toFixed(3)}:${b.toFixed(3)},asetpts=PTS-STARTPTS,adelay=${delay}:all=1[p${j}]`;
+    });
+    const graph = [
+      `[0:v]trim=start=${cut.toFixed(3)},setpts=PTS-STARTPTS,scale=720:-2,fps=30[v]`,
+      `[1:a]asplit=${parts.length}${parts.map((_, j) => `[s${j}]`).join('')}`,
+      ...chains,
+      `${parts.map((_, j) => `[p${j}]`).join('')}amix=inputs=${parts.length}:normalize=0:duration=longest,apad=whole_dur=${total}[a]`
+    ].join(';');
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', webm, '-i', mp3, '-filter_complex', graph, '-map', '[v]', '-map', '[a]',
+      '-t', total, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '96k', mp4]);
+  } else {
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', webm, ...vArgs, '-an', mp4]);
+  }
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', nar ? '4' : '6', '-i', mp4, '-frames:v', '1', '-vf', 'scale=720:-2', '-quality', '75', path.join(vidDir, `${g.id}_poster.webp`)]);
+  // Captions say exactly what the voice says, when it says it.
   const vtt = ['WEBVTT', ''];
-  cues.forEach((c, k) => {
+  if (nar) {
+    parts.forEach((p, j) => {
+      const at = p.at - tIntro; const to = j + 1 < parts.length ? parts[j + 1].at - tIntro : end - tIntro;
+      vtt.push(`${j + 1}`, `${stamp(at)} --> ${stamp(Math.max(at + 1000, to - 100))}`, nar.segments[p.k], '');
+    });
+  } else cues.forEach((c, k) => {
     const to = k + 1 < cues.length ? cues[k + 1].at : end;
     vtt.push(`${k + 1}`, `${stamp(c.at)} --> ${stamp(Math.max(c.at + 1000, to - 100))}`, c.text, '');
   });
   fs.writeFileSync(path.join(vidDir, `${g.id}.vtt`), vtt.join('\n'));
-  lengths[g.id] = { secs: Math.round(end / 1000), steps: cues.length - 1, sound: false };
-  console.log(`recorded ${g.id}: ${Math.round(end / 1000)} s, ${cues.length - 1} pictures`);
+  const secs = Math.round((end - (nar ? tIntro : 0)) / 1000);
+  lengths[g.id] = { secs, steps: cues.length - 1, sound: Boolean(nar), transcript: nar ? nar.segments : undefined };
+  console.log(`recorded ${g.id}: ${secs} s, ${cues.length - 1} pictures${nar ? `, ${parts.length} spoken parts` : ''}`);
   fs.rmSync(tmp, { recursive: true, force: true });
 }
 fs.writeFileSync(path.join(vidDir, 'lengths.json'), JSON.stringify(lengths, null, 2) + '\n');
