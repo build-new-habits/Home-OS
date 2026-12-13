@@ -1,4 +1,5 @@
-// js/views/help.js — 13 Dec 2026 v1
+// js/views/help.js — 13 Dec 2026 v2
+// v2: each guide links to its video and print sheet on the website.
 // "How do I…?" (Move's how-to spec v3, §2.2). One screen, not a pop-out:
 //   1. On this screen: the guides for where you came from (left out if none).
 //   2. Search titles and the words people use. Rules only, nothing sent.
@@ -125,6 +126,12 @@ function renderGuide(mountEl, g, from, notQuite) {
     const ol = el('ol', { class: 'help-steps', 'aria-label': `${steps.length} steps` });
     for (const s of steps) ol.appendChild(el('li', {}, sayNodes(s.say)));
     parts.push(el('h2', { text: `The ${steps.length} ${steps.length === 1 ? 'step' : 'steps'}` }), ol);
+  }
+
+  // Move's spec §2.4: the video and the printable sheet live on the website;
+  // the link says it opens the browser.
+  if (steps.length) {
+    parts.push(el('p', {}, [el('a', { href: `https://buildnewhabits.co.uk/home/help/${encodeURIComponent(g.id)}/`, target: '_blank', rel: 'noopener', text: 'Watch it, or print it, on our website (opens your browser)' })]));
   }
 
   if (!notQuite && (g.notQuite || []).length) {

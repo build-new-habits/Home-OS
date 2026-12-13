@@ -1,5 +1,5 @@
 # How-to guides — Alongside: Home
-<!-- Docs/Current/HOWTO_GUIDES.md · v1 · 13 Dec 2026 -->
+<!-- Docs/Current/HOWTO_GUIDES.md · v2 · 13 Dec 2026 -->
 
 Graeme, 13 Dec 2026: "We need how to guides like Alongside: Move does." Built to Move's spec (`alongside-app/docs/specs/alongside_howto_guides_12nov2026_v3.md`).
 
@@ -58,7 +58,22 @@ Graeme, 13 Dec 2026: "We need how to guides like Alongside: Move does." Built to
 - Text size sits inside a fold in Settings, so changing it takes an extra step. That's a candidate to move.
 - Settings is reached from a link on Today rather than its own place.
 
-## Not built yet (from Move's spec)
+## Not built yet in v1 (see v2 below)
 
 - Printable guide sheets and videos on the website.
 - An export to the website from the same data file.
+
+## v2 (13 Dec 2026): the website side of the spec
+
+- **`scripts/record_guides.mjs`** opens a trial phone with a made-up household (Upkeep set up and dinners planned, except where the guide needs a fresh start), runs Guide me through it for each guide, and writes everything below:
+  - one picture per step, with the ring and the box → `website/assets/img/home/help/<id>-<n>.webp`
+  - a video of the whole walk, H.264, with captions written from the same step text, a poster and `lengths.json` → `website/assets/video/home/help/`. There's no sound yet; Graeme voices them later (spec §5).
+  - `website/tools/home-guides/guides.json`, from `js/data/guides.js`, so the website's words can't drift from the app's.
+- **Website** (`tools/build-pages.py` v12): Home's bar has **Help**.
+  - `/home/help/` lists every guide by topic.
+  - `/home/help/<id>/` has what you'll end up with, the video, each step with its picture, "Do it in the app", "Print or save this guide" and "Not quite what you need?".
+  - A print stylesheet turns the page into the guide sheet.
+  - axe is clean on the index and the guide pages.
+- **In the app**, each guide links to its page: "Watch it, or print it, on our website (opens your browser)".
+- **To remake after a change:** serve the app, run `BASE=http://localhost:8766/ WEBSITE=../website node scripts/record_guides.mjs`, then `python3 tools/build-pages.py` in the website repo.
+- **Still to do:** narration (Graeme), and longer videos once they're voiced. The spec asks for 60–90 seconds; the silent walks are 19–37 seconds.
