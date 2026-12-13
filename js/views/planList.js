@@ -1,4 +1,5 @@
-// js/views/planList.js — 12 Dec 2026 v11
+// js/views/planList.js — 13 Dec 2026 v12
+// v12: Send this list (share sheet or copy), for family outside the home.
 // v11: typing finds the recipe; words that match none offer to become one.
 // v10: To make groups read as days.
 // v9: an ideas list ("Lunch ideas") says what it is: it shows on every lunch plate,
@@ -112,7 +113,24 @@ export function render(mountEl) {
   const meta = el('p', { class: 'field-hint list-meta' });
   const editList = el('button', { type: 'button', class: 'btn btn-small list-edit', text: 'Edit', 'aria-haspopup': 'dialog', 'aria-label': 'Edit the list: name, date, who sees it' });
   const reuse = el('button', { type: 'button', class: 'btn list-edit', text: 'Use this list again', 'aria-haspopup': 'dialog' });
-  mountEl.append(back, el('div', { class: 'list-title-row' }, [h1, editList]), meta);
+  // v12 (13 Dec 2026): send the list to family, as text. You send it from
+  // your own phone; nothing is sent for you.
+  const sendList = el('button', { type: 'button', class: 'btn btn-small list-edit', text: 'Send', 'aria-label': 'Send this list to someone' });
+  sendList.addEventListener('click', async () => {
+    const t = list() || {};
+    const items = itemsOf(listId).filter((i) => !i.done);
+    const lines = [t.title || 'List', ...items.map((i) => `• ${i.name}${i.placed_on ? ` (${shortDay(i.placed_on)})` : (i.group_name ? ` (${groupWords(i.group_name)})` : '')}`)];
+    const text = lines.join('\n');
+    try {
+      if ('share' in navigator) { await navigator.share({ title: t.title || 'List', text }); return; }
+      await navigator.clipboard.writeText(text);
+      showToast('Copied. Paste it into a message.');
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      showToast('That didn’t copy. Try again.');
+    }
+  });
+  mountEl.append(back, el('div', { class: 'list-title-row' }, [h1, el('div', { class: 'list-title-actions' }, [sendList, editList])]), meta);
 
   // ---- Write ----------------------------------------------------------
   const addForm = el('form', { class: 'list-add', novalidate: '' });

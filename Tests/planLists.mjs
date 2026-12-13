@@ -594,7 +594,8 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   await open(`#/plan-list?id=${made.data.id}`, 'planList.js');
   await settle(120);
   const edit = byText('button', /^Edit$/);
-  check('Edit is beside the name', !!edit && edit.parentElement.classList.contains('list-title-row'));
+  check('Edit is beside the name', !!edit && !!edit.closest('.list-title-row'));
+  check('Send sits beside Edit (13 Dec 2026)', !!document.querySelector('.list-title-row button[aria-label="Send this list to someone"]'));
   edit.click();
   await settle();
   const t = document.getElementById('list-edit-title');

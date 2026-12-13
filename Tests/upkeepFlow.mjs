@@ -111,7 +111,7 @@ check('and a way to add jobs by hand', !!byText('a', /Add jobs myself/));
 await open('#/upkeep-setup', 'upkeepSetup.js');
 check('setup counts the jobs and the time, live', /That’s \d+ jobs, about /.test(text()), $('.upkeep-total') && $('.upkeep-total').textContent);
 const before = $('.upkeep-total').textContent;
-byText('button', /^\+$/).click();
+document.querySelector('button[aria-label="One more: bedrooms"]').click();
 await settle();
 check('one more bedroom changes the count', $('.upkeep-total').textContent !== before);
 const pets = document.getElementById('upkeep-flag-pets');

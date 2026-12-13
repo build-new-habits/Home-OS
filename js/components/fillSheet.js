@@ -1,4 +1,5 @@
-// js/components/fillSheet.js — 12 Dec 2026 v3
+// js/components/fillSheet.js — 13 Dec 2026 v4
+// v4: tells Fill how many people, so "for two" recipes go to two.
 // v3: each idea shows its photo; Another idea follows the day's feel too.
 // v2: follows each day's feel (data/dayFeel.js), kept with Shape my week (quick-use trace).
 // Fill the open dinners (Hearth), as a sheet on Plan (quality review, wave
@@ -69,7 +70,7 @@ export async function openFillSheet({ days, entries, members = [], hearth = true
   let proposals = [];
   const seedBase = days[0] ? days[0].iso : 'plan';
   const recompute = () => {
-    proposals = planWeek({ entries: here, candidates, diet, days: pdays, fromDayIndex: 0, slots, seed: `${seedBase}:${round}`, avoid, feels });
+    proposals = planWeek({ entries: here, candidates, diet, days: pdays, fromDayIndex: 0, slots, seed: `${seedBase}:${round}`, avoid, feels, people: members.length });
   };
   recompute();
 

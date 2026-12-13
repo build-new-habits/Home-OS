@@ -1,4 +1,5 @@
-// js/views/kitchenShop.js — 13 Dec 2026 v24
+// js/views/kitchenShop.js — 13 Dec 2026 v25
+// v25: "I have some of these" shows Have it on each row; off by default.
 // v24: "Recipes use …" only where the pack is much bigger than needed.
 // v23: "Did you make these?" — last week assumed made; tap what wasn't (settleUp).
 // v22: Check the cupboard folded into one row, with Have all (quick-use trace).
@@ -199,6 +200,7 @@ export function render(mountEl) {
   // Open by default: the basket is where things get put away.
   let basketOpen = false; // 1 Dec 2026: folds start folded
   let checkOpen = false;  // v22: Check the cupboard, folded
+  let haveMode = false;   // v25: Have it buttons only when asked for
   let timer = null;
   // Pantry rows by food, so the put-away fields start from where a thing
   // already lives. Read once per load.
@@ -693,6 +695,21 @@ export function render(mountEl) {
       const label = (LISTS.find((o) => o.value === whichList) || LISTS[0]).label;
       listWrap.appendChild(el('p', { class: 'shop-empty-title', text: `Nothing on the ${label} list.` }));
     }
+    // v25 (13 Dec trace: 41 controls, a "Have it" on every row): one switch
+    // for "I have some of these". Off, a row is a tick for the basket; on,
+    // each row shows Have it. The list reads as a list.
+    if (toBuy.length) {
+      const haveSwitch = el('button', { type: 'button', class: 'btn btn-small shop-have-mode', 'aria-pressed': String(haveMode),
+        text: 'I have some of these' });
+      haveSwitch.addEventListener('click', () => {
+        haveMode = !haveMode;
+        paint();
+        announce(haveMode ? 'Tap Have it on anything you already have.' : 'Tick things as they go in the basket.');
+        const again = listWrap.querySelector('.shop-have-mode');
+        if (again) again.focus();
+      }, { signal });
+      listWrap.appendChild(haveSwitch);
+    }
     for (const group of arrange(toBuy, (i) => shelfFor(i.foods || {}), sort)) {
       const section = el('section', { class: 'shop-group', 'aria-labelledby': `aisle-${group.key}` });
       section.appendChild(el('h2', { id: `aisle-${group.key}`, class: 'shop-aisle', text: group.label }));
@@ -1095,7 +1112,8 @@ export function render(mountEl) {
     const have = el('button', { type: 'button', class: 'btn btn-small shop-have', text: 'Have it' });
     have.setAttribute('aria-label', `I already have ${nameOf(line).toLowerCase()}`);
     have.addEventListener('click', () => change(line, 'have'), { signal });
-    li.append(box, label, have);
+    li.append(box, label);
+    if (haveMode) li.appendChild(have);
     return li;
   }
 

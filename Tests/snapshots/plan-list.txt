@@ -1,7 +1,9 @@
 a.back-link"Lists"
 div.list-title-row
   h1"This list has gone"
-  button.btn.btn-small.list-edit[type=button][hidden=]"Edit"
+  div.list-title-actions
+    button.btn.btn-small.list-edit[type=button]"Send"
+    button.btn.btn-small.list-edit[type=button][hidden=]"Edit"
 p.field-hint.list-meta
 div.list-choose-row[hidden=]
   label.list-choose-all"Choose everything"
