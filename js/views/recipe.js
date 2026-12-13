@@ -738,7 +738,7 @@ export function render(mountEl) {
           const cookOpts = [{ value: '', label: 'This week, not sure which day' }, ...days.map((d) => ({ value: d, label: dayLabel(d) }))];
           body.appendChild(radios('make-when', 'When will you make it?', cookOpts, today));
           if (isAMeal) {
-            const eatOpts = [{ value: 'same', label: 'The day I make it' }, { value: 'none', label: 'Not a meal, just making it' },
+            const eatOpts = [{ value: 'same', label: 'The day I make it' }, { value: 'none', label: 'Making it, not eating it as a meal' },
               ...days.slice(1).map((d) => ({ value: d, label: dayLabel(d) }))];
             body.appendChild(radios('make-eat', 'When will you eat it?', eatOpts, 'same'));
           }

@@ -99,6 +99,12 @@ export const routes = [
     load: () => import('./views/holidays.js')
   },
   {
+    path: 'help',
+    title: 'How do I…?',
+    nav: false,
+    load: () => import('./views/help.js')
+  },
+  {
     path: 'settings',
     title: 'Settings',
     nav: false,
