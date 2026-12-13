@@ -4688,6 +4688,7 @@ body.sheet-open {
 .upkeep-wait-all { padding: 0; }
 .upkeep-wait-summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 56px; padding: var(--space-2) var(--space-4); cursor: pointer; }
 .upkeep-wait-summary::-webkit-details-marker { display: none; }
+.upkeep-wait-all > .upkeep-wait-summary::before { content: none; display: none; }
 .upkeep-wait-summary::after { content: '›'; font-size: var(--text-xl); color: var(--color-text-muted); transition: transform var(--motion-fast) var(--motion-ease); }
 .upkeep-wait-all[open] > .upkeep-wait-summary::after { transform: rotate(90deg); }
 .upkeep-wait-all > .upkeep-wait { padding: 0 var(--space-4) var(--space-4); }
@@ -6170,3 +6171,15 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .last-week-meal[aria-pressed="true"] { border-style: dashed; }
 .last-week-meal[aria-pressed="true"] .last-week-name { text-decoration: line-through; }
 .last-week-meal:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+
+/* 13 Dec 2026 — Upkeep: every room one tap away (upkeep v11) */
+.upkeep-rooms-strip { margin: var(--space-4) 0; }
+.upkeep-room-grid { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.upkeep-room-tile { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: var(--space-2); align-items: center;
+  min-height: var(--tap-min); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface);
+  border: 1px solid var(--control-border); color: inherit; text-decoration: none; }
+.upkeep-room-tile > :first-child { grid-row: 1 / span 2; }
+.upkeep-room-tile-name { font-weight: 600; }
+.upkeep-room-tile-when { color: var(--color-text-muted); font-size: var(--text-sm); }
+.upkeep-room-tile:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.upkeep-setup-h { font-size: var(--text-lg); margin: 0 0 var(--space-2); }

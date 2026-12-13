@@ -1,4 +1,15 @@
-// js/lib/choreCoach.js — 30 Nov 2026 v6
+// js/lib/choreCoach.js — 13 Dec 2026 v7
+// v7 (Graeme, 13 Dec 2026: "I always get served just 3 jobs, and they're
+// always the same … I would never hoover, clean the bathroom, dust, change
+// beds"):
+//   - planDay takes `planned`: the jobs the balanced week puts on today.
+//     They come first after your own choices and the kitchen links, even a
+//     day or two early, so the week's arc is followed and no day gets heavy.
+//   - setupRecord: "Not sure" guesses are spread across each job's interval,
+//     so day one has a real day and the first week isn't one big pile.
+//   - Little and often: a short reason when a job is kept small by doing it
+//     more often (the bathroom twice a week is 12 minutes, not 40).
+//   - planToday(): the whole of Today's choice in one pure function.
 // v6: moved jobs (revision 39). planDay takes `moved` (job id → { from, to,
 // words }): moved away from today → waiting, "Moved to Thu 3 Dec"; moved
 // onto today → in today's plan, "You put this on today". applyMoves does
@@ -193,8 +204,18 @@ export function fitVersion(job, { energy = 'low', gentle = false, anyTier = fals
   return null;
 }
 
+/** v7: jobs kept small by doing them often, and why (plain words). */
+export const LITTLE_OFTEN = {
+  'b-clean': 'Little and often: twice a week keeps it to 12 minutes, with no grime to scrub.',
+  'k-floor': 'Little and often: a quick mop each week, so it never needs a scrub.',
+  'l-hoover': 'Little and often: a quick hoover, so dust never builds up.',
+  'bed-hoover': 'Little and often: a quick hoover, so dust never builds up.',
+  'b-floor': 'Little and often: a quick mop keeps the bathroom fresh.'
+};
+
 function reasonFor(job, fit) {
   if (fit.why) return fit.why;
+  if (fit.version === 'full' && LITTLE_OFTEN[job.template_id]) return LITTLE_OFTEN[job.template_id];
   if (job.tier === 'hygiene') return 'Hygiene first: this one keeps the house healthy.';
   if (fit.minutes <= 5) return 'Five minutes, and the machine does the rest.';
   return 'Next in line, and it fits your time.';
@@ -219,7 +240,8 @@ export function fineUntil(job, value, todayIso) {
  * @param opts      { todayIso, energy, minutes, gentle }
  * @returns {{ picked: object[], used: number, waiting: object[], doneToday: string[] }}
  */
-export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20, gentle = false, boost: linkBoost = {}, member = null, moved = {} } = {}) {
+export function planDay(jobs, doneList, { todayIso, energy = 'steady', minutes = 30, gentle = false, boost: linkBoost = {}, member = null, moved = {}, planned = null } = {}) {
+  const onPlan = planned instanceof Set ? planned : new Set(planned || []);
   // Moved onto today: as sure as a kitchen link. Moved away: not today.
   const boost = { ...linkBoost };
   const away = new Map();
@@ -241,6 +263,9 @@ export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20
     const f = freshness(job, doneList, todayIso);
     // A kitchen link makes a job ready today, whatever its bar says.
     if (boost[job.id] && !doneToday.has(job.id)) f.value = 1;
+    // v7: the week put it on today, so it's ready today (a day or two early
+    // at most, which keeps the heavy days light).
+    if (onPlan.has(job.id) && !doneToday.has(job.id)) f.value = Math.max(f.value ?? 0, 0.8);
     const fit = fitVersion(job, { energy, gentle, anyTier: Boolean(boost[job.id]) })
       || (chosen.has(job.id) ? { version: 'full', title: job.title, minutes: Number(job.minutes) || 10, why: '' } : null);
     return { job, f, fit };
@@ -254,8 +279,13 @@ export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20
       // A kitchen link is timely (a wipe while it's fresh), so it goes first.
       const ca = chosen.has(a.job.id) ? 1 : 0; const cb = chosen.has(b.job.id) ? 1 : 0;
       if (ca !== cb) return cb - ca;
+      // v7: a job already done today keeps its place on the day.
+      const da = doneToday.has(a.job.id) ? 1 : 0; const db = doneToday.has(b.job.id) ? 1 : 0;
+      if (da !== db) return db - da;
       const la = boost[a.job.id] ? 1 : 0; const lb = boost[b.job.id] ? 1 : 0;
       if (la !== lb) return lb - la;
+      const pa = onPlan.has(a.job.id) ? 1 : 0; const pb = onPlan.has(b.job.id) ? 1 : 0;
+      if (pa !== pb) return pb - pa;
       const sa = score(a.job, doneToday.has(a.job.id) ? 1 : a.f.value);
       const sb = score(b.job, doneToday.has(b.job.id) ? 1 : b.f.value);
       // Ties: the job that comes round more often matters more for
@@ -270,7 +300,9 @@ export function planDay(jobs, doneList, { todayIso, energy = 'low', minutes = 20
   // worth on its own, and a day of one thing four times isn't a plan.
   const perTemplate = new Map();
   for (const r of eligible) {
-    if (used + r.fit.minutes > minutes && !chosen.has(r.job.id)) continue;
+    // v7: a kitchen link is timely (the oven while it's fresh), so like your
+    // own choice it stays even past your minutes.
+    if (used + r.fit.minutes > minutes && !chosen.has(r.job.id) && !boost[r.job.id]) continue;
     const key = r.job.template_id || r.job.id;
     if (!doneToday.has(r.job.id) && (perTemplate.get(key) || 0) >= 2) continue;
     perTemplate.set(key, (perTemplate.get(key) || 0) + 1);
@@ -418,7 +450,9 @@ export function weekOccurrences(jobs, doneList, weekStartIso, todayIso = null) {
     }
     while (due < 7) {
       // May come forward up to two days, or slip by its slack, never past the week.
-      out.push({ job, due, earliest: Math.max(0, due - Math.min(2, interval - 1)), latest: Math.min(6, due + Math.max(0, Number(job.slack_days) || 0)) });
+      // v7: forward by a third of its interval at most (a three-day job one
+      // day early, never every day).
+      out.push({ job, due, earliest: Math.max(0, due - Math.min(2, Math.floor(interval / 3))), latest: Math.min(6, due + Math.max(0, Number(job.slack_days) || 0)) });
       due += interval;
     }
   }
@@ -476,8 +510,10 @@ export function shapeWeek(jobs, doneList, { weekStartIso, even = true, lightDays
       if (hygiene || !limited) {
         // Nowhere with room: it stays on the day in its window with the most
         // room. Hygiene doesn't wait; light means lighter, not empty.
+        // v7: a lighter day is the last place it goes.
         let k2 = o.due;
-        for (let k = o.earliest; k <= o.latest; k += 1) if (room(days[k]) > room(days[k2])) k2 = k;
+        const better = (k) => (days[k2].light && !days[k].light) || (days[k].light === days[k2].light && room(days[k]) > room(days[k2]));
+        for (let k = o.earliest; k <= o.latest; k += 1) if (better(k)) k2 = k;
         place(o, k2);
       } else {
         later.push(o.job);
@@ -611,7 +647,15 @@ export function spreadPack(items, saturdays, capMinutes = 45) {
  */
 export function jobsForHome(templates, home) {
   const out = [];
+  // v7: where you live. A flat has no stairs or wheelie bins to rinse; in a
+  // shared house Upkeep is your room and your share of the rest.
+  const type = home.homeType || 'house';
+  const SKIP = {
+    flat: new Set(['h-stairs', 'o-wheelie']),
+    shared: new Set(['h-stairs', 'o-wheelie', 'h-skirting', 'h-windows', 'k-oven', 'u-machine', 'c-toys', 'c-uniform', 'c-table'])
+  };
   for (const t of templates || []) {
+    if (SKIP[type] && SKIP[type].has(t.id)) continue;
     const when = t.applies_when || 'always';
     if (when === 'garden' && !home.garden) continue;
     if (when === 'pets' && !home.pets) continue;
@@ -620,7 +664,8 @@ export function jobsForHome(templates, home) {
       : when === 'per_bathroom' ? Math.max(0, Number(home.bathrooms) || 0) : 1;
     for (let k = 1; k <= count; k += 1) {
       const n = count > 1 ? ` ${k}` : '';
-      const prefix = when === 'per_bedroom' && count > 1 ? `Bedroom${n}: ` : when === 'per_bathroom' && count > 1 ? `Bathroom${n}: ` : '';
+      const prefix = when === 'per_bedroom' && type === 'shared' ? 'Your room: '
+        : when === 'per_bedroom' && count > 1 ? `Bedroom${n}: ` : when === 'per_bathroom' && count > 1 ? `Bathroom${n}: ` : '';
       const named = (title) => (prefix ? prefix + title.charAt(0).toLowerCase() + title.slice(1) : title);
       out.push({ ...t, template_id: t.id, id: count > 1 ? `${t.id}-${k}` : t.id, title: named(t.title),
         quick: t.quick ? { ...t.quick, title: named(t.quick.title) } : t.quick });
@@ -645,7 +690,51 @@ export function weeklyMinutes(jobs) {
  * "A while ago" is a full interval back (ready), "Not sure" is a guess.
  */
 export function setupRecord(job, answer, todayIso) {
-  if (answer === 'week') return { job_id: job.id, on: addDaysIso(todayIso, -3), kind: 'setup' };
+  // v7: "This week" means recently: a few days ago, or less for a job that
+  // comes round every few days (the bathroom, little and often).
+  if (answer === 'week') return { job_id: job.id, on: addDaysIso(todayIso, -Math.min(3, Math.floor((Number(job.interval_days) || 7) / 2))), kind: 'setup' };
   if (answer === 'while') return { job_id: job.id, on: addDaysIso(todayIso, -Math.max(1, job.interval_days || 7)), kind: 'setup' };
-  return { job_id: job.id, on: todayIso, kind: 'guess' };
+  // v7: spread the guesses. Each job gets its own place in its interval
+  // (the same place every time for the same job), so some come round today,
+  // some tomorrow and some next week, never all on one day.
+  const interval = Math.max(1, Number(job.interval_days) || 7);
+  const back = Math.round(spreadOf(job) * 0.4 * interval);
+  return { job_id: job.id, on: addDaysIso(todayIso, -back), kind: 'guess' };
+}
+
+/** A stable number from 0 to just under 1 for a job. Pure. */
+export function spreadOf(job) {
+  const key = String(job.template_id || '') + String(job.title || '') + String(job.room || '');
+  let h = 0;
+  for (let i = 0; i < key.length; i += 1) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+  return (h % 1000) / 1000;
+}
+
+/**
+ * More jobs than time (v7): the cleaning that keeps you healthy keeps its
+ * pace, and the rest come round a little less often, so every job still
+ * comes round and none is starved. Pure.
+ */
+export function fitToTime(jobs, daily = 30) {
+  const live = (jobs || []).filter((j) => !j.archived && !j.due_on && j.schedule_mode !== 'fixed' && j.job_kind !== 'book');
+  const week = weeklyMinutes(live);
+  const cap = Math.max(1, Number(daily) || 30) * 7;
+  if (week <= cap) return jobs;
+  const hygiene = weeklyMinutes(live.filter((j) => j.tier === 'hygiene'));
+  const room = Math.max(cap - hygiene, cap * 0.3);
+  const f = Math.max(1, (week - hygiene) / room);
+  return (jobs || []).map((j) => (live.includes(j) && j.tier !== 'hygiene'
+    ? { ...j, interval_days: Math.max(1, Math.round((Number(j.interval_days) || 7) * f)) } : j));
+}
+
+/**
+ * Today's jobs, following the balanced week (v7). The week from today is
+ * shaped with your daily time; today's share of it is planned, then the day
+ * is filled to your minutes and energy. Pure.
+ */
+export function planToday(jobs, doneList, { todayIso, energy = 'full', minutes = 30, daily = 30, gentle = false, boost = {}, member = null, moved = {} } = {}) {
+  jobs = fitToTime(jobs, daily);
+  const week = shapeWeek(jobs, doneList, { weekStartIso: todayIso, even: true, capacity: Array(7).fill(daily), todayIso });
+  const planned = new Set((week.days[0] ? week.days[0].jobs : []).map((j) => j.id));
+  return { ...planDay(jobs, doneList, { todayIso, energy, minutes, gentle, boost, member, moved, planned }), week };
 }

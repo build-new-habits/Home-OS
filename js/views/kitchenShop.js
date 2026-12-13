@@ -1,4 +1,5 @@
-// js/views/kitchenShop.js — 12 Dec 2026 v23
+// js/views/kitchenShop.js — 13 Dec 2026 v24
+// v24: "Recipes use …" only where the pack is much bigger than needed.
 // v23: "Did you make these?" — last week assumed made; tap what wasn't (settleUp).
 // v22: Check the cupboard folded into one row, with Have all (quick-use trace).
 // v21 (quick-use trace): Shop brings in a plan made a moment ago, and reloads
@@ -1083,7 +1084,11 @@ export function render(mountEl) {
     label.appendChild(el('span', { class: 'shop-name', text: nameOf(line) }));
     const b = buyOf(line);
     if (b.kind !== 'check' && b.text) label.appendChild(el('span', { class: 'shop-amount', text: b.text }));
-    if (b.detail) label.appendChild(el('span', { class: 'shop-amount-detail', text: b.detail }));
+    // v24 (13 Dec trace: 370 words): "Recipes use …" only when the pack is
+    // much bigger than the recipes need, which is when it helps.
+    if (b.detail && (!(b.qty > 0) || !(Number(line.qty_needed) > 0) || b.qty >= Number(line.qty_needed) * 1.5)) {
+      label.appendChild(el('span', { class: 'shop-amount-detail', text: b.detail }));
+    }
     // v18: split list — who is getting it, when it is someone else.
     if (line.for_member_id) label.appendChild(el('span', { class: 'shop-for', text: self && line.for_member_id === self.id ? 'You’re getting this' : `${memberName(line.for_member_id)}’s getting this` }));
     box.addEventListener('change', () => { if (box.checked) change(line, 'bought'); }, { signal });

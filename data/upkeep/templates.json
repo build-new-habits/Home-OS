@@ -82,7 +82,7 @@
         { "text": "Rinse it under the hot tap.", "done_when": "no bits are stuck to it" },
         { "text": "Twist it back in until it clicks.", "done_when": "it doesn't move" }
       ] },
-    { "id": "b-clean", "title": "Clean the bathroom", "room": "bathroom", "tier": "hygiene", "minutes": 25, "energy": "full", "body_demand": "demanding", "interval_days": 7, "slack_days": 2, "applies_when": "per_bathroom", "ask": true,
+    { "id": "b-clean", "title": "Clean the bathroom", "room": "bathroom", "tier": "hygiene", "minutes": 12, "energy": "steady", "body_demand": "demanding", "interval_days": 3, "slack_days": 1, "applies_when": "per_bathroom", "ask": true,
       "supplies": ["Toilet cleaner", "Bathroom spray", "Cloths"],
       "quick": { "title": "Toilet and sink", "minutes": 8, "energy": "low", "body_demand": "gentle",
         "steps": [
@@ -147,7 +147,7 @@
         { "text": "Take cups and plates to the kitchen.", "done_when": "none are left" },
         { "text": "Put everything else back where it lives.", "done_when": "the surfaces are clear" }
       ] },
-    { "id": "bed-hoover", "title": "Hoover the bedroom", "room": "bedrooms", "tier": "comfort", "minutes": 10, "energy": "steady", "body_demand": "demanding", "interval_days": 10, "slack_days": 4, "applies_when": "per_bedroom",
+    { "id": "bed-hoover", "title": "Hoover the bedroom", "room": "bedrooms", "tier": "comfort", "minutes": 10, "energy": "steady", "body_demand": "demanding", "interval_days": 7, "slack_days": 3, "applies_when": "per_bedroom",
       "steps": [
         { "text": "Pick up anything on the floor.", "done_when": "the floor is clear" },
         { "text": "Hoover the middle, then along the edges.", "done_when": "you can see lines on the carpet" }

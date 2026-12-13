@@ -1,4 +1,5 @@
-// js/views/upkeepLast.js — 28 Nov 2026 v1
+// js/views/upkeepLast.js — 13 Dec 2026 v2
+// v2: keeps your daily time; plainer words; a short "set up" message.
 // Phase 46. Upkeep › Set up your home, step 2 of 2 (#/upkeep-last):
 // "When did you last…?" for the five jobs that matter most to start honest.
 //
@@ -10,7 +11,7 @@
 import { el } from '../lib/dom.js';
 import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
-import { loadContent, setUpHome } from '../data/upkeep.js';
+import { loadContent, setUpHome, writeDailyMinutes, readWeekTime, writeWeekTime } from '../data/upkeep.js';
 import { ROUTES, setupDraft, clearSetupDraft, isoToday } from '../components/upkeepParts.js';
 
 const ANSWERS = [['week', 'This week'], ['while', 'A while ago'], ['unsure', 'Not sure']];
@@ -24,7 +25,7 @@ export function render(mountEl) {
   mountEl.appendChild(el('a', { class: 'back-link', href: ROUTES.setup, text: 'Step 1' }));
   mountEl.appendChild(el('h1', { text: 'When did you last…?' }));
   mountEl.appendChild(el('p', { class: 'field-hint', text: 'Step 2 of 2' }));
-  mountEl.appendChild(el('p', { text: 'So the bars start honest. A rough answer is fine. “Not sure” shows as a guess until you next do the job.' }));
+  mountEl.appendChild(el('p', { text: 'A rough answer is fine. It helps Upkeep start in the right place. “Not sure” is fine too.' }));
   const form = el('form', { class: 'card upkeep-last', novalidate: '' });
   form.addEventListener('submit', (e) => e.preventDefault(), { signal });
   mountEl.appendChild(form);
@@ -32,6 +33,8 @@ export function render(mountEl) {
   const action = createActionBar({ label: 'Set up my jobs', signal, onClick: async () => {
     action.setDisabled(true);
     action.setLabel('Setting up…');
+    writeDailyMinutes(draft.daily || 30);
+    if (!readWeekTime()) writeWeekTime(Array(7).fill(draft.daily || 30));
     const res = await setUpHome(draft, draft.answers, isoToday());
     if (destroyed) return;
     if (!res.ok) {
@@ -42,7 +45,8 @@ export function render(mountEl) {
     const guesses = Object.values(draft.answers).filter((a) => a === 'unsure').length;
     clearSetupDraft();
     window.location.hash = ROUTES.today;
-    showToast(`Your ${res.data.jobs.length} jobs are set up.${guesses ? ` ${guesses === 1 ? 'One is a guess' : `${guesses} are guesses`} until you next do ${guesses === 1 ? 'it' : 'them'}.` : ''}`);
+    void guesses;
+    showToast(`Your ${res.data.jobs.length} jobs are set up.`);
   } });
   mountEl.appendChild(action.element);
 

@@ -109,7 +109,7 @@ check('and a way to add jobs by hand', !!byText('a', /Add jobs myself/));
 
 // ---- Setup, step 1 ----------------------------------------------------------
 await open('#/upkeep-setup', 'upkeepSetup.js');
-check('setup counts the jobs and the week, live', /That’s \d+ jobs, about .* a week/.test(text()), $('.upkeep-total') && $('.upkeep-total').textContent);
+check('setup counts the jobs and the time, live', /That’s \d+ jobs, about /.test(text()), $('.upkeep-total') && $('.upkeep-total').textContent);
 const before = $('.upkeep-total').textContent;
 byText('button', /^\+$/).click();
 await settle();
@@ -136,16 +136,19 @@ pick('Clean the oven', 'week');
 document.querySelector('.action-bar button').click();
 await settle(80);
 check('setting up goes to Today', window.location.hash === '#/upkeep');
-check('and says how many jobs, and that guesses are guesses', /Your \d+ jobs are set up\./.test(toastText()) && /guess/.test(toastText()), toastText());
+check('and says how many jobs', /Your \d+ jobs are set up\./.test(toastText()), toastText());
 
 // ---- Today on a low day -------------------------------------------------------
 await open('#/upkeep', 'upkeep.js');
 check('Today asks how the day feels, in two chip rows', !!$('[role=group][aria-label="Today feels"]') && !!$('[role=group][aria-label="Minutes"]'));
 const energyLow = byText('.upkeep-chips button', /^Low$/);
-check('energy starts at Low', energyLow && energyLow.getAttribute('aria-pressed') === 'true');
+check('nothing is chosen for today until you choose (13 Dec 2026)', $$('[aria-label="Today feels"] button').every((b) => b.getAttribute('aria-pressed') === 'false'));
+check('a normal day plans the full bathroom clean, little and often', $$('.upkeep-job h3').some((h) => h.textContent === 'Clean the bathroom'), $$('.upkeep-job h3').map((h) => h.textContent).join(' / '));
+energyLow.click(); await settle();
+byText('.upkeep-chips button', /^15$/).click(); await settle();
 const picked = $$('.upkeep-job h3').map((h) => h.textContent);
-check('a low 20 minutes picks the quick bathroom, not the full clean', picked.includes('Toilet and sink') && !picked.includes('Clean the bathroom'), picked.join(' / '));
-check('the plan fits in 20 minutes', /· (\d+) min/.test(text()) && Number(text().match(/jobs? · (\d+) min/)[1]) <= 20);
+check('a low 15 minutes picks the quick bathroom, not the full clean', picked.includes('Toilet and sink') && !picked.includes('Clean the bathroom'), picked.join(' / '));
+check('the plan fits in 15 minutes', /· (\d+) min/.test(text()) && Number(text().match(/jobs? · (\d+) min/)[1]) <= 15);
 check('every picked job says its room', $$('.upkeep-job').every((c) => c.querySelector('p') && c.querySelector('p').textContent.length > 2));
 check('no generic why-line repeated down the list', !/Hygiene first: this one keeps/.test(text()));
 check('These can wait starts folded', !!$('.upkeep-wait-all') && !$('.upkeep-wait-all').open && $$('.upkeep-wait-fold').every((f) => !f.open));
@@ -170,7 +173,7 @@ check('a demanding job waits for a day your body is up to it', /For a day your b
 check('energy, time and Go gently are never stored', !/gentle|energy/.test(mem.get('home-os-upkeep').replace(/"body_demand":"[a-z]+"|"energy":"[a-z]+"|"quick":\{[^}]*\}/g, '')));
 await fromMore(/^Go gently: on/);
 byText('.upkeep-chips button', /^Low$/).click(); await settle();
-byText('.upkeep-chips button', /^20$/).click(); await settle();
+byText('.upkeep-chips button', /^15$/).click(); await settle();
 
 // ---- Do it with me, stop partway, undo ------------------------------------------
 const bathJob = store.jobs.find((j) => j.template_id === 'b-clean');
@@ -246,15 +249,15 @@ await open('#/upkeep-week', 'upkeepWeek.js');
 check('the week shows seven days', $$('.upkeep-day').length === 7);
 check('each day folds (details with a summary)', $$('.upkeep-day').every((d) => d.tagName === 'DETAILS' && d.querySelector(':scope > summary')));
 check('today is marked, once', $$('.upkeep-day.is-today').length === 1 && /Today/.test($$('.upkeep-day.is-today')[0].querySelector('summary').textContent));
-const evenTotal = $$('.upkeep-day-mins').reduce((s, n) => s + Number(n.textContent.replace(/\D/g, '')), 0);
-byText('button', /^As it falls$/).click(); await settle();
-const fallTotal = $$('.upkeep-day-mins').reduce((s, n) => s + Number(n.textContent.replace(/\D/g, '')), 0);
-check('evened out keeps every minute', evenTotal === fallTotal, `${evenTotal} vs ${fallTotal}`);
-byText('button', /^Evened out$/).click(); await settle();
-const monBefore = Number($$('.upkeep-day-mins')[0].textContent.replace(/\D/g, ''));
+const evenTotal = $$('.upkeep-day-mins').reduce((s, n) => s + Number((n.textContent.match(/\d+/) || [0])[0]), 0);
+byText('button', /^As they come$/).click(); await settle();
+const fallTotal = $$('.upkeep-day-mins').reduce((s, n) => s + Number((n.textContent.match(/\d+/) || [0])[0]), 0);
+check('spread out never adds minutes (what does not fit waits, listed)', evenTotal <= fallTotal, `${evenTotal} vs ${fallTotal}`);
+byText('button', /^Spread out$/).click(); await settle();
+const monBefore = Number(($$('.upkeep-day-mins')[0].textContent.match(/\d+/) || [0])[0]);
 byText('button', /^Make Monday lighter$/).click(); await settle();
-const monAfter = Number($$('.upkeep-day-mins')[0].textContent.replace(/\D/g, ''));
-const lightTotal = $$('.upkeep-day-mins').reduce((s, n) => s + Number(n.textContent.replace(/\D/g, '')), 0);
+const monAfter = Number(($$('.upkeep-day-mins')[0].textContent.match(/\d+/) || [0])[0]);
+const lightTotal = $$('.upkeep-day-mins').reduce((s, n) => s + Number((n.textContent.match(/\d+/) || [0])[0]), 0);
 check('Make Monday lighter makes Monday lighter', monAfter < monBefore, `${monBefore} → ${monAfter}`);
 const monJobs = [...$$('.upkeep-day')[0].querySelectorAll('.list-pill-name')].map((n) => n.textContent);
 const allJobs = JSON.parse(mem.get('home-os-upkeep')).jobs;

@@ -1,4 +1,5 @@
-// js/views/upkeepOccasion.js — 29 Nov 2026 v1
+// js/views/upkeepOccasion.js — 13 Dec 2026 v2
+// v2: a job whose day has passed says so plainly; you choose to do it today.
 // v1: Plan for an occasion (Hearth). Graeme, 29 Nov 2026: "I'd like to plan
 // ahead further than next week. Start planning things for Christmas, or
 // Easter."
@@ -114,7 +115,7 @@ export function render(mountEl) {
       }, { signal });
       const rel = item.offset < 0 ? `${-item.offset} day${item.offset === -1 ? '' : 's'} before` : item.offset > 0 ? `${item.offset} day${item.offset === 1 ? '' : 's'} after` : 'on the day';
       const when = item.planned ? `${shortDate(item.on)} · already planned`
-        : item.past ? `Was ${shortDate(item.on)}, so it would go on today · ${item.minutes} min`
+        : item.past ? `Its day has passed (${shortDate(item.on)}). Tick it to do it today · ${item.minutes} min`
         : `${shortDate(item.on)} · ${rel} · ${item.minutes} min`;
       const li = el('li', { class: 'upkeep-occasion-job' });
       const words = el('span', { class: 'upkeep-list-words' });

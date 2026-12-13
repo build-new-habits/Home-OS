@@ -1,4 +1,7 @@
-// js/data/upkeepRooms.js — 1 Dec 2026 v2
+// js/data/upkeepRooms.js — 13 Dec 2026 v3
+// v3: jobs set up before 13 Dec keep up with "little and often": a bathroom
+// clean still at the old 25 minutes once a week becomes 12 minutes every
+// three days (only while it is unchanged from the old default).
 // v2: everyWords says a range ("Every 5–7 days") and set days ("Every
 // Saturday"); a room's standard scales the top of a range too.
 // How clean is fine, room by room (Graeme, 30 Nov 2026: "I can't decide
@@ -50,8 +53,21 @@ export function factorFor(job, standards = {}) {
  * scaled by its room's standard. Fixed-day and one-off jobs are left alone.
  * Returns new objects; the stored jobs are never changed. Pure.
  */
+const LITTLE_OFTEN_UPGRADE = {
+  'b-clean': { from: { minutes: 25, interval_days: 7 }, to: { minutes: 12, interval_days: 3, slack_days: 1, energy: 'steady' } },
+  'bed-hoover': { from: { minutes: 10, interval_days: 10 }, to: { interval_days: 7, slack_days: 3 } }
+};
+
+/** Old default jobs brought up to the little-and-often defaults. Pure. */
+export function upgradeJob(job) {
+  const u = job && LITTLE_OFTEN_UPGRADE[job.template_id];
+  if (!u) return job;
+  const same = Object.entries(u.from).every(([k, v]) => Number(job[k]) === v);
+  return same ? { ...job, ...u.to } : job;
+}
+
 export function applyStandards(jobs = [], standards = readStandards()) {
-  return jobs.map((job) => {
+  return jobs.map(upgradeJob).map((job) => {
     if (!job || job.due_on || job.schedule_mode === 'fixed' || !Number(job.interval_days)) return job;
     const f = factorFor(job, standards);
     if (f === 1) return job;

@@ -1,4 +1,5 @@
-// js/views/planPlate.js — 12 Dec 2026 v10
+// js/views/planPlate.js — 13 Dec 2026 v11
+// v11: Next goes straight to choosing when that dinner is empty.
 // v10: a library recipe added on Free becomes one of the month's ten.
 // v9: Plan link goes back to this day.
 // v8: "For 1 person · cooking for more? Change" until someone is set up.
@@ -130,7 +131,7 @@ export function render(mountEl) {
   // the Plan, the day, Add dinner). Next goes straight to tomorrow's plate.
   const nextIso = addDays(iso, 1);
   const nextDay = longDay(nextIso).split(' ')[0];
-  const next = el('a', { class: 'btn btn-block', href: plateHref(nextIso, slot), text: `Next: ${nextDay} ${slotWord.toLowerCase()} ›` });
+  const next = el('a', { class: 'btn btn-block', href: `${plateHref(nextIso, slot)}&pick=1`, text: `Next: ${nextDay} ${slotWord.toLowerCase()} ›` });
   next.hidden = true;
   const foot = el('div', { class: 'plate-foot' }, [cook, next, moveAll]);
   // v5: sides that go with the main, under what is on the plate.
@@ -568,7 +569,16 @@ export function render(mountEl) {
     stepsByMeal = steps && steps.ok ? steps.data : new Map();
     status.textContent = '';
     paint();
+    // v11 (13 Dec trace: four dinners took the student 15 taps): Next lands
+    // straight in the recipe chooser when that dinner is still empty. Back
+    // from the chooser comes here, to the plate.
+    if (!pickAsked && /[?&]pick=1\b/.test(String(window.location.hash))) {
+      pickAsked = true;
+      history.replaceState(null, '', String(window.location.hash).replace(/[?&]pick=1\b/, ''));
+      if (!entries.length && !locked()) choose();
+    }
   }
+  let pickAsked = false;
 
   function gate() {
     if (!locked()) return false;
