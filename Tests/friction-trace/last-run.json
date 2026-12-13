@@ -1,31 +1,31 @@
 {
-  "ran": "2026-12-13T18:45:04.150Z",
+  "ran": "2026-12-13T21:12:00.454Z",
   "today": "2026-12-13",
   "day": "Sunday",
   "results": [
     {
       "id": "N4.door1.back",
       "rule": "N4",
-      "ok": false,
-      "detail": "\"Open the recipe\" from plan-plate, then its \"‹ Plan\" link: lands on plan-this-week, not back on plan-plate"
+      "ok": true,
+      "detail": "\"Open the recipe\" from plan-plate, then its \"‹ Sunday dinner\" link: lands on plan-plate"
     },
     {
       "id": "N4.door2.back",
       "rule": "N4",
-      "ok": false,
-      "detail": "\"Open the recipe\" from plan-plate, then its \"‹ Plan\" link: lands on plan-this-week, not back on plan-plate"
+      "ok": true,
+      "detail": "\"Open the recipe\" from plan-plate, then its \"‹ Sunday dinner\" link: lands on plan-plate"
     },
     {
       "id": "N4.door3.back",
       "rule": "N4",
-      "ok": false,
-      "detail": "\"Open recipe\" from dashboard, then its \"‹ Plan\" link: lands on plan-this-week, not back on dashboard"
+      "ok": true,
+      "detail": "\"Open the recipe\" from dashboard, then its \"‹ Today\" link: lands on dashboard"
     },
     {
       "id": "N4.door4.back",
       "rule": "N4",
-      "ok": false,
-      "detail": "\"TONIGHT Leek, potato and Stilton soup ›\" from kitchen, then its \"‹ Plan\" link: lands on plan-this-week, not back on kitchen"
+      "ok": true,
+      "detail": "\"TONIGHT Leek, potato and Stilton soup ›\" from kitchen, then its \"‹ Kitchen\" link: lands on kitchen"
     },
     {
       "id": "N1.onedish",
@@ -60,26 +60,20 @@
     {
       "id": "N2.plate",
       "rule": "N2",
-      "ok": false,
-      "detail": "Salmon with new potatoes: plate \"Cook it all, in order\" → plan-cook; Today \"Open recipe\" → recipe; Kitchen \"TONIGHT Baked salmon fillets ›\" → recipe"
+      "ok": true,
+      "detail": "Salmon with new potatoes: plate \"Cook it all, in order\" → plan-cook; Today \"Cook it all, in order\" → plan-cook; Kitchen \"TONIGHT Baked salmon fillets with new po\" → plan-cook"
     },
     {
       "id": "N5.tomorrow.dashboard",
       "rule": "N5",
-      "ok": false,
-      "detail": "\"Plan tomorrow\" on dashboard goes to plan-this-week, the whole week, not tomorrow"
-    },
-    {
-      "id": "N6.recipe",
-      "rule": "N6",
-      "ok": false,
-      "detail": "recipe is reached by \"Open recipe\" and \"Open the recipe\": pick one wording"
+      "ok": true,
+      "detail": "\"Plan tomorrow’s dinner\" on dashboard goes to plan-plate for 2026-12-14"
     },
     {
       "id": "N8.dashboard",
       "rule": "N8",
       "ok": true,
-      "detail": "dashboard → recipe via \"Open recipe\" → recipe-edit via \"Make your own version\""
+      "detail": "dashboard → recipe via \"Open the recipe\" → recipe-edit via \"Make your own version\""
     },
     {
       "id": "N8.plan-this-week",

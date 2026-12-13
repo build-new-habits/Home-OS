@@ -27,15 +27,18 @@ node Tests/friction-trace/run.mjs
 - **One recipe, one screen (N1).** With one recipe on the plate, the big button now says "Open the recipe" and opens the recipe page, the same one you get by tapping the dish. With two or more parts it says "Cook it all, in order" and opens the timeline.
 - **The timeline's "for 6" (N3).** It now uses the plate's portions, not the recipe's own serving count.
 
-## Still failing (8 pass, 9 fail)
+## Fixed in the second PR (now 14 pass, 2 fail)
 
-1. **Back from a recipe always goes to the week (N4, 4 fails).** Whether you came from the plate, Today or Kitchen, "‹ Plan" takes you to the Plan week. Coming from a plate, it should go back to that plate and say "‹ Sunday dinner". From Today it should go back to Today.
-2. **Today and Kitchen ignore the sides (N2).** For salmon with new potatoes, the plate's button opens "Cook it all, in order", but Today's "Open recipe" and Kitchen's "Tonight" open only the salmon. All three should do the same thing.
-3. **"Plan tomorrow" opens the whole week (N5).** It should open tomorrow's dinner plate, ready to choose.
-4. **The timeline uses the library's internal names (N7).** It shows "butter block", "potato large" and "stock vegetable". The timeline fills in step words without the ingredient list, so it falls back to the internal names. It should use the same names, and the same amounts, as the recipe page.
-5. **"Open recipe" and "Open the recipe" (N6).** Today uses one wording and the plate the other. Use "Open the recipe" everywhere.
-6. **The recipe page doesn't say how many it's for (N3).** Opened from a plate, the amounts are scaled, but nothing on the page says "for 4". The only number on it is the recipe's own "Serves 6" chip, which now reads as wrong.
-7. **The plate and its sheet can disagree (N3).** In a household that isn't set up yet, the sheet said "Making 4 portions" while the plate still said "For 1 person".
+- **Back goes where you came from (N4).** A recipe opened from a plate says "‹ Sunday dinner" and goes back to that plate. From Today it says "‹ Today", and from Kitchen "‹ Kitchen" (`lib/cameFrom.js`).
+- **One way into each meal (N2).** The plate, Today and Kitchen's Tonight all use `data/mealDoor.js`. One recipe opens that recipe; with sides, all three say "Cook it all, in order". Today and Kitchen lead with the main and show "with new potatoes", not whichever part was added first.
+- **"Plan tomorrow's dinner" (N5)** opens tomorrow's dinner plate, ready to choose.
+- **One wording (N6).** "Open the recipe" everywhere.
+
+## Still failing
+
+1. **The timeline uses the library's internal names (N7).** It shows "butter block", "potato large" and "stock vegetable". The timeline fills in step words without the ingredient list. It should use the same names, and the same amounts, as the recipe page.
+2. **The recipe page doesn't say how many it's for (N3).** Opened from a plate, the amounts are scaled, but nothing says "for 4", and the "Serves 6" chip now reads as wrong.
+3. **The plate and its sheet can disagree (N3).** In a household that isn't set up yet, the sheet said "Making 4 portions" while the plate still said "For 1 person".
 
 ## Limits
 

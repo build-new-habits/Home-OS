@@ -1,4 +1,7 @@
-// js/views/kitchen.js — 5 Dec 2026 v8
+// js/views/kitchen.js — 13 Dec 2026 v9
+// v9 (friction trace N2): Tonight opens what the plate's big button opens
+//     (data/mealDoor.js): the recipe, or with sides "Cook it all, in order".
+//     It names the main, not whichever part was added first.
 // v8: the Menus row opens Seasons and occasions.
 // v7: Sent from home, under Tonight: meals sent from a linked home (046).
 // v6 (quality review, wave 2): rebuilt from the approved canvas, "Home: a
@@ -19,6 +22,8 @@
 
 import { KITCHEN_PAGES, KITCHEN_HEARTH_PAGES } from '../navConfig.js';
 import { listPlan, DAYS } from '../data/mealPlan.js';
+import { mealDoor } from '../data/mealDoor.js';
+import { todayIso } from '../lib/dates.js';
 import { listMeals } from '../data/meals.js';
 import { listStock, useSoonFresh, needsAmount } from '../data/pantry.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
@@ -81,11 +86,14 @@ export function render(mountEl) {
     const own = (mealResult.data || []).filter((m) => !m.library_ref).length;
     setSub('meals-home', own ? `${own} recipe${own === 1 ? '' : 's'} of your own` : 'Add your own, or choose from the library');
     const today = DAYS[todayDayIndex()];
-    const entry = planResult.ok ? (planResult.data || []).find((e) => e.day_of_week === today.value && e.slot === 'dinner') : null;
+    const here = planResult.ok ? (planResult.data || []).filter((e) => e.day_of_week === today.value && e.slot === 'dinner')
+      .map((e) => (e.meals ? e : { ...e, meals: meals.get(e.meal_id) })) : [];
+    const door = mealDoor(here, todayIso(), 'dinner');
+    const entry = door.main;
     const meal = entry ? (entry.meals || meals.get(entry.meal_id)) : null;
     tonightWrap.replaceChildren();
     if (!entry || !meal) return;
-    const href = tonightHref(entry, meal);
+    const href = door.href || tonightHref(entry, meal);
     const card = el(href ? 'a' : 'div', { class: 'kitchen-tonight', ...(href ? { href } : {}) });
     const words = el('span', { class: 'kitchen-tonight-words' }, [
       el('span', { class: 'kitchen-tonight-label', text: 'Tonight' }),
@@ -95,6 +103,8 @@ export function render(mountEl) {
       const mins = (Number(meal.prep_minutes) || 0) + (Number(meal.cook_minutes) || 0);
       if (mins) words.appendChild(el('span', { class: 'kitchen-tonight-sub', text: `${mins} min` }));
     }
+    const withs = here.filter((e) => e !== entry && e.meals && e.meals.name).map((e) => e.meals.name.toLowerCase());
+    if (withs.length) words.appendChild(el('span', { class: 'kitchen-tonight-sub', text: `with ${withs.join(', ')}` }));
     card.appendChild(el('span', { class: 'kitchen-tonight-text' }, [words, ...(href ? [el('span', { class: 'row-chev', 'aria-hidden': 'true', text: '›' })] : [])]));
     tonightWrap.appendChild(card);
     if (meal.library_ref) {

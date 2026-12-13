@@ -1,4 +1,7 @@
-// js/views/recipe.js — 12 Dec 2026 v31
+// js/views/recipe.js — 13 Dec 2026 v32
+// v32 (friction trace N4): back goes where you came from (lib/cameFrom.js):
+//     "‹ Sunday dinner" back to the plate, "‹ Today", "‹ Kitchen". The old
+//     answers stay for anywhere else (the library keeps your search).
 // v31: Free chooses its ten: "Show the method" (n left), planning claims one.
 // v30: Make it — cook one day, eat the same day, later, or not as a meal (To make).
 // v29: back to your library search, branch and place, not the beginning.
@@ -77,6 +80,7 @@
 // change with the servings stepper: cooking for six makes six portions of
 // the same size. Only the ingredient amounts scale.
 
+import { cameFrom } from '../lib/cameFrom.js';
 import { el } from '../lib/dom.js';
 import { toSpoons } from '../lib/units.js';
 import { courseOf, courseLabel } from '../data/courses.js';
@@ -393,10 +397,11 @@ export function render(mountEl) {
     if (saved && /^#\/library/.test(saved.hash || '')) libraryReturn = saved.hash;
   } catch { /* fine */ }
   const fromSearch = /[?&](q|b)=/.test(libraryReturn);
+  const came = cameFrom();
   const back = el('a', {
     class: 'back-link',
-    href: entryId ? '#/plan-this-week' : mealId ? '#/meals' : (libraryReturn || '#/library'),
-    text: entryId ? 'Plan' : mealId ? 'Your meals' : localId ? 'Recipes' : fromSearch ? 'Back to your search' : 'All recipes'
+    href: came ? came.href : entryId ? '#/plan-this-week' : mealId ? '#/meals' : (libraryReturn || '#/library'),
+    text: came ? came.text : entryId ? 'Plan' : mealId ? 'Your meals' : localId ? 'Recipes' : fromSearch ? 'Back to your search' : 'All recipes'
   });
   mountEl.appendChild(back);
   const heading = el('h1', { class: 'recipe-page-title', text: 'Recipe' });
