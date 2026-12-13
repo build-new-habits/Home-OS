@@ -1,4 +1,7 @@
-// js/views/upkeepWeek.js — 1 Dec 2026 v5 (days fold; today marked)
+// js/views/upkeepWeek.js — 13 Dec 2026 v6
+// v6: Spread out is Free and fills each day to your daily time; plain words
+// (As they come / Spread out / Keep this week).
+// v5 (1 Dec 2026): days fold; today marked.
 // v4: the planning model in Upkeep (revision 39). Each day's jobs are
 // things you can choose (tap, tick and bold, never colour alone), then Move
 // to another day, Next week, or Put back; Swap trades two days. Moves are
@@ -32,8 +35,8 @@ import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
 import { showHearthCard } from '../components/hearthCard.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
-import { loadUpkeep, readWeekTime, writeWeekTime, moveOneOff } from '../data/upkeep.js';
-import { shapeWeek, applyMoves, addDaysIso, weekdayOf, DAY_NAMES } from '../lib/choreCoach.js';
+import { loadUpkeep, readWeekTime, writeWeekTime, moveOneOff, readDailyMinutes } from '../data/upkeep.js';
+import { shapeWeek, applyMoves, addDaysIso, weekdayOf, DAY_NAMES, fitToTime } from '../lib/choreCoach.js';
 import { openDaySheet } from '../components/daySheet.js';
 import { openDetailSheet } from '../components/detailSheet.js';
 import { readMovesNow, setMoves, syncMoves } from '../data/upkeepMoves.js';
@@ -104,9 +107,8 @@ export function render(mountEl) {
   actions.append(moveBtn, nextBtn, backBtn);
   actions.hidden = true;
   mountEl.appendChild(actions);
-  const action = createActionBar({ label: 'Use this week', signal, onClick: () => {
-    if (even && !isHearth()) { showHearthCard('upkeepWeek'); return; }
-    showToast(even ? 'This week is set. Each day’s jobs show on Today.' : 'Each job shows on Today on the day it comes round.');
+  const action = createActionBar({ label: 'Keep this week', signal, onClick: () => {
+    showToast(even ? 'This week is set. Each day’s jobs show in Upkeep on the day.' : 'Each job shows in Upkeep on the day it comes round.');
   } });
   mountEl.appendChild(action.element);
   loadHearth().then(() => { if (!destroyed) paint(); });
@@ -120,26 +122,27 @@ export function render(mountEl) {
       body.appendChild(el('p', { class: 'card', text: 'No jobs yet. Set up your home from Today and the week fills itself.' }));
       return;
     }
-    const asFalls = shapeWeek(applyStandards(jobs), done, { weekStartIso: monday, even: false, todayIso: today });
+    const asFalls = shapeWeek(fitToTime(applyStandards(jobs), readDailyMinutes()), done, { weekStartIso: monday, even: false, todayIso: today });
     // Your time each day is Hearth: without it the week is shaped as before.
-    const capacity = isHearth() ? times : null;
-    const shaped = applyMoves(shapeWeek(applyStandards(jobs), done, { weekStartIso: monday, even, lightDays: even ? light : [], capacity, todayIso: today }), moves, monday);
+    // v8 (13 Dec 2026): every week is spread to your daily time, Free too;
+    // a different time for each weekday is Hearth.
+    const capacity = isHearth() && times ? times : Array(7).fill(readDailyMinutes());
+    const shaped = applyMoves(shapeWeek(fitToTime(applyStandards(jobs), readDailyMinutes()), done, { weekStartIso: monday, even, lightDays: even ? light : [], capacity, todayIso: today }), moves, monday);
     const card = el('section', { class: 'card', 'aria-labelledby': 'upkeep-week-h' });
     const heavy = asFalls.days.reduce((a, d) => (d.minutes > a.minutes ? d : a), asFalls.days[0]);
     card.append(
       el('h2', { id: 'upkeep-week-h', text: even ? `No day over ${shaped.busiest} minutes` : `${heavy.name} takes ${heavy.minutes} minutes` }),
       el('p', { text: even
-        ? `The same ${shaped.total} minutes, spread so hygiene jobs come round more often and no day gets heavy.`
-        : 'Each job on the day it comes round. Evening it out keeps on top of it in smaller pieces.' })
+        ? `The same ${shaped.total} minutes, spread so no day is heavy and the cleaning that keeps you healthy comes first.`
+        : 'Each job on the day it comes round. Spreading it out keeps every day small.' })
     );
     const seg = el('div', { class: 'segmented', role: 'group', 'aria-label': 'Show the week' });
-    for (const [value, label] of [[false, 'As it falls'], [true, 'Evened out']]) {
+    for (const [value, label] of [[false, 'As they come'], [true, 'Spread out']]) {
       const b = el('button', { type: 'button', class: 'btn segmented-btn', 'aria-pressed': String(even === value), text: label });
       b.addEventListener('click', () => { even = value; paint(); say(label); }, { signal });
       seg.appendChild(b);
     }
     card.appendChild(seg);
-    if (even && !isHearth()) card.appendChild(el('p', { class: 'field-hint', text: 'Evening out is part of Hearth. You can look; Use this week says more.' }));
     if (capacity) {
       card.appendChild(el('p', { class: 'upkeep-week-fit', text: shaped.later.length
         ? `${shaped.later.length} job${shaped.later.length === 1 ? '' : 's'} (${shaped.laterMinutes} min) don’t fit the time you gave. They move to the week after, listed below.`
@@ -403,7 +406,7 @@ export function render(mountEl) {
         const b = el('button', { type: 'button', class: 'btn btn-small', text: 'Move to this week', 'aria-label': `Move to the week of ${shortDate(monday)}: ${j.title}` });
         b.addEventListener('click', async () => {
           // Onto the day this week with the most room.
-          const week = shapeWeek(applyStandards(jobs), done, { weekStartIso: monday, even: true, capacity: isHearth() ? times : null, todayIso: today });
+          const week = shapeWeek(fitToTime(applyStandards(jobs), readDailyMinutes()), done, { weekStartIso: monday, even: true, capacity: isHearth() && times ? times : Array(7).fill(readDailyMinutes()), todayIso: today });
           const roomy = week.days.reduce((a, d) => ((d.cap ?? 600) - d.minutes > (a.cap ?? 600) - a.minutes ? d : a), week.days[0]);
           const out = await moveOneOff(j.id, roomy.iso);
           if (destroyed || !out.ok) return;

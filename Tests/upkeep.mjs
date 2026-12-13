@@ -349,6 +349,33 @@ check('and roughly 2–8 hours a week, honestly counted', mins >= 120 && mins <=
   check('a season a month away is not flagged yet', !c.seasonSoon([{ id: 'a', opens_month: 1 }], [], '2026-11-26'));
 }
 
+// ---- 13 Dec 2026: the coach follows a balanced week ----
+{
+  const home = { bedrooms: 3, bathrooms: 1, garden: true, pets: false, kids: false };
+  const jobs = c.jobsForHome(T, home).map((t) => ({ ...t, id: t.id }));
+  const start = '2026-12-14';
+  // Everyone answered "Not sure": spread guesses, then a fortnight followed
+  // day by day, doing whatever Today offers on a normal day at 30 minutes.
+  let done = jobs.filter((j) => j.schedule_mode !== 'fixed').map((j) => c.setupRecord(j, 'unsure', start));
+  const offs = new Set(done.map((d) => d.on));
+  check('"Not sure" guesses are spread, not all on one day', offs.size >= 3);
+  const firstDay = c.planToday(jobs, done, { todayIso: start, daily: 45, minutes: 45 });
+  check('day one has real jobs to do', firstDay.picked.length >= 2);
+  const seen = new Set(); let biggest = 0;
+  for (let k = 0; k < 28; k += 1) {
+    const day = c.addDaysIso(start, k);
+    const p = c.planToday(jobs, done, { todayIso: day, daily: 45, minutes: 45 });
+    biggest = Math.max(biggest, p.used);
+    for (const x of p.picked) { seen.add(x.job.template_id); done = done.concat({ job_id: x.job.id, on: day, kind: x.version === 'quick' ? 'part' : 'full' }); }
+  }
+  for (const t of ['l-hoover', 'b-clean', 'bed-bedding', 'bed-dust', 'k-floor', 'h-stairs', 'bed-hoover']) check(`four normal weeks at 45 minutes include ${t}`, seen.has(t));
+  check('no day over the daily time on a normal day', biggest <= 45);
+  check('Low and 15 minutes make the day smaller', c.planToday(jobs, done, { todayIso: '2027-01-11', energy: 'low', daily: 45, minutes: 15 }).used <= 15);
+  const shared = c.jobsForHome(T, { homeType: 'shared', bedrooms: 1, bathrooms: 1 });
+  check('a shared house says "Your room"', shared.some((j) => j.title.startsWith('Your room: ')) && !shared.some((j) => j.template_id === 'h-stairs'));
+  check('the bathroom is little and often', T.find((t) => t.id === 'b-clean').interval_days === 3);
+}
+
 if (failures.length) {
   console.log(`FAIL — ${failures.length} of ${checks} checks`);
   for (const f of failures) console.log(`  ✗ ${f}`);

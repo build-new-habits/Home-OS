@@ -1,4 +1,7 @@
-// js/views/upkeepSetup.js — 28 Nov 2026 v1
+// js/views/upkeepSetup.js — 13 Dec 2026 v2
+// v2 (13 Dec trace): where you live (a house, a flat, a shared house: your
+// room); about how long a day; and an honest line that matches the week
+// (it said "most days 15 to 45 minutes" and the week then showed 60–77).
 // Phase 46. Upkeep › Set up your home, step 1 of 2 (#/upkeep-setup).
 //
 // Bedrooms and bathrooms, a garden, pets, children, and bin day. Nothing to
@@ -11,7 +14,7 @@
 import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { createActionBar } from '../components/actionBar.js';
-import { loadContent } from '../data/upkeep.js';
+import { loadContent, DAILY_CHOICES } from '../data/upkeep.js';
 import { jobsForHome, weeklyMinutes, DAY_NAMES } from '../lib/choreCoach.js';
 import { ROUTES, setupDraft, switchRow } from '../components/upkeepParts.js';
 
@@ -32,11 +35,13 @@ export function render(mountEl) {
   mountEl.appendChild(el('p', { class: 'field-hint', text: 'Step 1 of 2 · about a minute' }));
   mountEl.appendChild(el('p', { text: 'Tell us about your home and Upkeep sets up the jobs, how long they take and how often they come round. You can change any of it later.' }));
 
+  const where = el('section', { class: 'card', 'aria-labelledby': 'upkeep-where-h' });
   const rooms = el('section', { class: 'card', 'aria-label': 'Rooms' });
+  const time = el('section', { class: 'card', 'aria-labelledby': 'upkeep-time-h' });
   const toggles = el('section', { class: 'card', 'aria-label': 'Who and what' });
   const bins = el('section', { class: 'card', 'aria-labelledby': 'upkeep-bin-label' });
   const total = el('p', { class: 'card upkeep-total', role: 'status', 'aria-live': 'polite' });
-  mountEl.append(rooms, toggles, bins, total);
+  mountEl.append(where, rooms, toggles, bins, time, total);
 
   const action = createActionBar({ label: 'Next: when did you last…?', href: ROUTES.last, signal });
   mountEl.appendChild(action.element);
@@ -63,8 +68,59 @@ export function render(mountEl) {
     if (!templates.length) { total.textContent = ''; return; }
     const jobs = jobsForHome(templates, draft);
     const mins = weeklyMinutes(jobs);
-    total.textContent = `That’s ${jobs.length} jobs, about ${hoursWords(mins)} a week, spread over seven days. Most days are 15 to 45 minutes.`;
+    const perDay = Math.round(mins / 7);
+    const daily = draft.daily || 30;
+    total.textContent = perDay <= daily
+      ? `That’s ${jobs.length} jobs, about ${hoursWords(mins)} a week. Spread out, that’s about ${perDay} minutes a day, inside your ${daily}.`
+      : `That’s ${jobs.length} jobs, about ${perDay} minutes a day. With ${daily} minutes a day, the cleaning jobs that keep the house healthy come first and the rest come round a little less often.`;
   }
+
+  // Where you live (v2): three choices, one tap.
+  const TYPES = [
+    { value: 'house', label: 'A house' },
+    { value: 'flat', label: 'A flat' },
+    { value: 'shared', label: 'A shared house', hint: 'Your room, and your share of the kitchen and bathroom.' }
+  ];
+  const typeRow = el('div', { class: 'upkeep-chips', role: 'group', 'aria-labelledby': 'upkeep-where-h' });
+  const typeHint = el('p', { class: 'field-hint', id: 'upkeep-where-hint' });
+  const paintTypes = () => {
+    for (const b of typeRow.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.value === draft.homeType));
+    const t = TYPES.find((x) => x.value === draft.homeType);
+    typeHint.textContent = (t && t.hint) || '';
+    rooms.hidden = draft.homeType === 'shared';
+    sum();
+  };
+  for (const t of TYPES) {
+    const b = el('button', { type: 'button', class: 'upkeep-chip', 'data-value': t.value, text: t.label });
+    b.addEventListener('click', () => {
+      draft.homeType = t.value;
+      if (t.value === 'shared') Object.assign(draft, { bedrooms: 1, garden: false, kids: false });
+      if (t.value === 'flat') draft.garden = false;
+      for (const k of ['garden', 'kids']) {
+        const sw = toggles.querySelector(`#upkeep-flag-${k}`);
+        if (sw) sw.setAttribute('aria-checked', String(Boolean(draft[k])));
+      }
+      paintTypes();
+      announce(`${t.label}.`);
+    }, { signal });
+    typeRow.appendChild(b);
+  }
+  where.append(el('h2', { id: 'upkeep-where-h', class: 'upkeep-setup-h', text: 'Where do you live?' }), typeRow, typeHint);
+
+  // About how long a day (v2).
+  const timeRow = el('div', { class: 'upkeep-chips', role: 'group', 'aria-labelledby': 'upkeep-time-h' });
+  for (const m of DAILY_CHOICES) {
+    const b = el('button', { type: 'button', class: 'upkeep-chip', 'aria-pressed': String((draft.daily || 30) === m), 'aria-label': `${m} minutes a day`, text: String(m) });
+    b.addEventListener('click', () => {
+      draft.daily = m;
+      for (const x of timeRow.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
+      sum();
+      announce(`${m} minutes a day.`);
+    }, { signal });
+    timeRow.appendChild(b);
+  }
+  time.append(el('h2', { id: 'upkeep-time-h', class: 'upkeep-setup-h', text: 'About how long a day?' }), timeRow,
+    el('p', { class: 'field-hint', text: 'Minutes on a normal day. On a hard day you can tell Upkeep, and it does less.' }));
 
   rooms.append(stepper('bedrooms', 'Bedrooms', 0, 6), stepper('bathrooms', 'Bathrooms and toilets', 1, 4));
   const flag = (key, label, hint) => switchRow(label, hint, draft[key], (on) => {
@@ -93,7 +149,7 @@ export function render(mountEl) {
   loadContent().then((res) => {
     if (!res.ok) { total.textContent = 'The starter jobs could not load. Check the connection, then come back.'; return; }
     templates = res.data.templates;
-    sum();
+    paintTypes();
   });
 
   return () => controller.abort();

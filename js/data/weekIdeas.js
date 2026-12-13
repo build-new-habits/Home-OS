@@ -1,4 +1,8 @@
-// js/data/weekIdeas.js — 12 Dec 2026 v7
+// js/data/weekIdeas.js — 13 Dec 2026 v8
+// v8 (13 Dec trace: a busy parent got halibut with prawns, mussels and
+//     plant-sausage hot dogs): a school night leans to familiar food. A
+//     well-known cuisine scores a little higher, and shellfish or a costly
+//     fish is kept for the weekend unless it's yours or a favourite.
 // v7: each day's feel (time, mood, cost, batch) shapes Fill the week; school
 //     nights lean everyday; at most two season or occasion dishes lead a week.
 // v6: a part of a dish (part_of) reads course 'part', never 'main' (persona trace J4).
@@ -238,6 +242,12 @@ export function bestFor({ d, slot, prev = null, candidates, diet, used = new Set
     // A season's or occasion's dish lifts a week; it does not take it over.
     if (occasionOf(c.cuisine) && !c.own && !c.favourite && occasions >= 2) score -= 4;
     if (feel) score += feelScore(c, feel);
+    // v8: Monday to Friday is familiar food; the adventurous dish is welcome
+    // at the weekend, or any time it's yours.
+    if (WEEKDAYS.has(d.value) && !c.own && !c.favourite) {
+      if (FAMILIAR.includes(c.cuisine)) score += 1.5;
+      if (LUXURY.test(String(c.name || ''))) score -= 3;
+    }
     if (score > bestScore) { bestScore = score; best = c; }
   }
   return best;
@@ -257,6 +267,7 @@ export function describeIdea(pick) {
 // ---- For the first run (v2) ----
 
 /** Cuisines most British households already cook, offered first. */
+const LUXURY = /\b(halibut|turbot|monkfish|sea bass|scallops?|mussels|clams|lobster|crab|oysters?|langoustines?|prawns?|fillet steak|beef fillet|venison|duck breast|lamb rack)\b/i;
 const FAMILIAR = ['British', 'Italian', 'Budget', 'Indian', 'Mexican', 'Chinese', 'Vegetarian', 'Spanish', 'Greek', 'Thai'];
 
 /**

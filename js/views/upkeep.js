@@ -1,4 +1,7 @@
-// js/views/upkeep.js — 1 Dec 2026 v10
+// js/views/upkeep.js — 13 Dec 2026 v11
+// v11 (Graeme, 13 Dec 2026: always the same 3 jobs): Today follows the
+// balanced week at your daily time; nothing is chosen for today until you
+// choose; Low and the minutes only shrink the day when you pick them.
 // v10 (Graeme: "this doesn't look like the design"): built to the canvas.
 // Today feels / Minutes are chip rows in the head; Go gently, Did something
 // else, How we share and Take today off live under •••; each job says its
@@ -65,21 +68,21 @@ import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
-import { loadUpkeep, markDone, undoDone, loadContent, addOneOff } from '../data/upkeep.js';
-import { roomName, syncRooms } from '../data/homeRooms.js';
-import { planDay, kitchenLinks, groupWaiting, seasonSoon, addDaysIso } from '../lib/choreCoach.js';
+import { loadUpkeep, markDone, undoDone, loadContent, addOneOff, readDailyMinutes } from '../data/upkeep.js';
+import { roomName, syncRooms, myRooms } from '../data/homeRooms.js';
+import { planToday, kitchenLinks, groupWaiting, seasonSoon, addDaysIso } from '../lib/choreCoach.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { listPlan, DAYS } from '../data/mealPlan.js';
 import { readBuild } from '../data/favourites.js';
 import { mondayOf } from '../lib/weeks.js';
 import {
-  ROUTES, todaysChoices, isoToday, loadPeople, personName
+  ROUTES, todaysChoices, isoToday, loadPeople, personName, roomIcon
 } from '../components/upkeepParts.js';
 
 // 1 Dec 2026 (Graeme: "this doesn't look like the design"): the canvas's
 // two quiet chip rows under the title, not a card of big buttons.
 const ENERGY = [{ value: 'low', label: 'Low' }, { value: 'steady', label: 'Okay' }, { value: 'full', label: 'Good' }];
-const TIME = [10, 20, 45, 60].map((m) => ({ value: m, label: String(m), aria: `${m} minutes` }));
+const TIME = [15, 30, 45, 60].map((m) => ({ value: m, label: String(m), aria: `${m} minutes` }));
 // The generic why-lines say nothing a room name doesn't; only real reasons show.
 const PLAIN_REASONS = new Set(['Hygiene first: this one keeps the house healthy.', 'Five minutes, and the machine does the rest.', 'Next in line, and it fits your time.']);
 function chips(label, options, current, onPick, signal) {
@@ -157,6 +160,32 @@ export function render(mountEl) {
     action.element.hidden = true;
   }
 
+  function lastCleaned(roomKey) {
+    const ids = new Set(jobs.filter((j) => j.room === roomKey && !j.archived).map((j) => j.id));
+    const days = done.filter((d) => ids.has(d.job_id) && (d.kind === 'full' || d.kind === 'part')).map((d) => d.on).sort();
+    if (!days.length) return 'Not yet';
+    const n = Math.round((Date.parse(`${today}T12:00:00Z`) - Date.parse(`${days[days.length - 1]}T12:00:00Z`)) / 86400000);
+    return n <= 0 ? 'Cleaned today' : n === 1 ? 'Cleaned yesterday' : `Cleaned ${n} days ago`;
+  }
+
+  function roomStrip() {
+    const section = el('section', { class: 'upkeep-rooms-strip', 'aria-labelledby': 'upkeep-rooms-h' });
+    section.appendChild(el('h2', { id: 'upkeep-rooms-h', class: 'row-group-h', text: 'Rooms' }));
+    const ul = el('ul', { class: 'upkeep-room-grid' });
+    for (const r of myRooms()) {
+      const count = jobs.filter((j) => j.room === r.key && !j.archived && !j.due_on).length;
+      if (!count && !r.custom) continue;
+      const a = el('a', { class: 'upkeep-room-tile', href: `${ROUTES.room}?room=${encodeURIComponent(r.key)}` }, [
+        roomIcon(r.key),
+        el('span', { class: 'upkeep-room-tile-name', text: r.name }),
+        el('span', { class: 'upkeep-room-tile-when', text: lastCleaned(r.key) })
+      ]);
+      ul.appendChild(el('li', {}, [a]));
+    }
+    section.appendChild(ul);
+    return section;
+  }
+
   function paint() {
     body.replaceChildren();
     action.element.hidden = false;
@@ -171,7 +200,7 @@ export function render(mountEl) {
     // ---- How's today? Two chip rows in the head (canvas). ----
     headChips.replaceChildren(
       chips('Today feels', ENERGY, choices.energy, (v) => { choices.energy = v; paint(); say(`Today feels ${(ENERGY.find((e) => e.value === v) || {}).label}.`); }, signal),
-      chips('Minutes', TIME, choices.minutes, (v) => { choices.minutes = v; paint(); say(`${v} minutes.`); }, signal)
+      chips('Minutes', TIME, choices.minutes ?? readDailyMinutes(), (v) => { choices.minutes = v; paint(); say(`${v} minutes.`); }, signal)
     );
     if (choices.gentle) headChips.appendChild(el('p', { class: 'upkeep-gentle-note', text: 'Going gently: nothing heavy today.' }));
     const ask = headChips;
@@ -201,7 +230,9 @@ export function render(mountEl) {
     const rawById = new Map(jobs.map((j) => [j.id, j]));
     const turnsOn = people.style === 'turns' && isHearth();
     const dayJobs = jobs.filter((j) => j.template_id !== BOARD);
-    const plan = planDay(applyStandards(turnsOn ? withTurns(dayJobs, today) : dayJobs), done, { todayIso: today, energy: choices.energy, minutes: choices.minutes, gentle: choices.gentle, boost: links.boost,
+    // v11: Today follows the balanced week (planToday), at your daily time,
+    // and a normal day until you say otherwise.
+    const plan = planToday(applyStandards(turnsOn ? withTurns(dayJobs, today) : dayJobs), done, { todayIso: today, energy: choices.energy || 'full', minutes: choices.minutes ?? readDailyMinutes(), daily: readDailyMinutes(), gentle: choices.gentle, boost: links.boost,
       member: sharing && choices.who === 'mine' ? people.self.id : null, moved: movedForPlan(moves, shortDay) });
 
     // ---- Today's jobs (wave 2, from the canvas) ----
@@ -248,9 +279,13 @@ export function render(mountEl) {
     body.appendChild(jobsGroup);
     paintBoard();
     paintDoneToday();
+    // v11 (Graeme, 13 Dec 2026: "easier to get to other tasks by room …
+    // a bit of a hunt"): every room one tap away, with when it was last
+    // cleaned, said as a date, never a count (as Move's arc says it).
+    body.appendChild(roomStrip());
     const placeRows = [
-      linkRow({ href: ROUTES.rooms, title: 'Your rooms', sub: 'Rooms, pets and times of year: how tidy, and each job’s pace' }).element,
-      linkRow({ href: ROUTES.week, title: 'The week', sub: 'Move jobs, or swap two days' }).element
+      linkRow({ href: ROUTES.week, title: 'The week', sub: 'See each day, or move a job' }).element,
+      linkRow({ href: ROUTES.rooms, title: 'Rooms, pets and times of year', sub: 'Rename rooms, how tidy you like them, and how often jobs come round' }).element
     ];
     body.appendChild(el('section', { class: 'row-group' }, [el('ul', { class: 'row-group-list' }, placeRows)]));
 
@@ -381,7 +416,7 @@ export function render(mountEl) {
       .filter((j) => { const d = doneOn(j.id); return !d || d.on === today; })
       .sort((a, b) => Number(Boolean(doneOn(a.id))) - Number(Boolean(doneOn(b.id))) || String(a.title).localeCompare(String(b.title)));
     const board = el('section', { class: 'row-group upkeep-board', 'aria-labelledby': 'upkeep-board-h' });
-    board.appendChild(el('h2', { id: 'upkeep-board-h', class: 'row-group-h', text: 'On the board' }));
+    board.appendChild(el('h2', { id: 'upkeep-board-h', class: 'row-group-h', text: 'Your own jobs' }));
     const list = el('ul', { class: 'row-group-list' });
     for (const j of items) {
       const d = doneOn(j.id);
@@ -396,7 +431,7 @@ export function render(mountEl) {
     // Write a job: one line and Add, as on a whiteboard.
     const form = el('form', { class: 'upkeep-board-add', novalidate: '' });
     const input = el('input', { id: 'upkeep-board-new', type: 'text', maxlength: '80', autocomplete: 'off', enterkeyhint: 'done', placeholder: 'Write a job' });
-    const label = el('label', { for: 'upkeep-board-new', class: 'visually-hidden', text: 'Write a job for the board' });
+    const label = el('label', { for: 'upkeep-board-new', class: 'visually-hidden', text: 'Write a job of your own' });
     form.append(label, input, el('button', { type: 'submit', class: 'btn btn-primary', text: 'Add' }));
     form.addEventListener('submit', async (event) => {
       event.preventDefault();

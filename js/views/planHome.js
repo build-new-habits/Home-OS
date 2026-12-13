@@ -1,4 +1,5 @@
-// js/views/planHome.js — 12 Dec 2026 v8
+// js/views/planHome.js — 13 Dec 2026 v9
+// v9: ?fill=1 opens Fill the week (Today's one-tap start).
 // v8: "Did you make these?" card — past meals take their food by themselves.
 // v7: To make on the day and this week with no day yet; ?d= opens on a day (friction audit).
 // v6: dinner leads the day; other empty meals are small + buttons in one row (quick-use fix plan).
@@ -716,6 +717,7 @@ export function render(mountEl) {
   });
 
   // ---- Loading ---------------------------------------------------------------------
+  let fillAsked = false;
   async function load() {
     const mondays = [...new Set(days.map((d) => d.week_start))];
     const results = await Promise.all(mondays.map((m) => listPlan(m)));
@@ -735,6 +737,12 @@ export function render(mountEl) {
       showToast(msg); announce(msg);
     }
     openBefore = openNow;
+    // v9: #/plan-this-week?fill=1 (Today's one-tap start) opens Fill once.
+    if (!fillAsked && /[?&]fill=1\b/.test(String(window.location.hash))) {
+      fillAsked = true;
+      history.replaceState(null, '', String(window.location.hash).replace(/[?&]fill=1\b/, ''));
+      if (openNow) setTimeout(() => { if (!destroyed) fill(null); }, 0);
+    }
     if (hearth()) {
       const ing = await ingredientsForEntries(entries).catch(() => null);
       if (destroyed) return;

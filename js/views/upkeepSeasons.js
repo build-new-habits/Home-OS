@@ -1,4 +1,5 @@
-// js/views/upkeepSeasons.js — 28 Nov 2026 v1
+// js/views/upkeepSeasons.js — 13 Dec 2026 v2
+// v2: "6 jobs chosen", not "ticked" (it read as done).
 // Phase 46. Upkeep › Seasons (#/upkeep-seasons). The bigger jobs.
 //
 // The packs open now (a month either side of their season): tick the jobs
@@ -57,7 +58,7 @@ export function render(mountEl) {
     head.append(el('span', { class: 'upkeep-pack-when', text: packInSeason(pack, month) ? 'In season now' : 'Coming into season' }),
       el('h2', { id: `pack-${pack.id}`, text: pack.title }),
       el('p', { text: pack.blurb }),
-      el('p', { class: 'upkeep-pack-sum', text: `${chosen.length} of ${items.length} jobs ticked · about ${hoursWords(mins)} in all` }));
+      el('p', { class: 'upkeep-pack-sum', text: `${chosen.length} of ${items.length} jobs chosen · about ${hoursWords(mins)} in all` }));
     card.appendChild(head);
     const already = added(pack);
     const fs = el('fieldset', { class: 'upkeep-pack-jobs' });

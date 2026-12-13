@@ -1,4 +1,6 @@
-// js/views/kitchenToday.js — 30 Nov 2026 v22
+// js/views/kitchenToday.js — 13 Dec 2026 v24
+// v24: a one-tap start when nothing is planned (Fill this week / tonight's dinner).
+// v23: the Upkeep card counts the same day as Upkeep (planToday).
 // v22 (quality review, wave 1): Today fits in about two phone screens.
 // Kept: the next meal, the day's jobs (Hearth), the rest of today, tomorrow,
 // and three one-line rows (use soon, things to buy, Upkeep). Gone from here:
@@ -90,8 +92,8 @@ import { listItems as listShoppingItems } from '../data/shopping.js';
 import { mealGlyph, mealIcon, MEAL_SLOTS } from '../components/mealGlyph.js';
 import { FIRST_RUN_ACTION } from '../navConfig.js';
 import { getState } from '../lib/store.js';
-import { loadUpkeep } from '../data/upkeep.js';
-import { planDay } from '../lib/choreCoach.js';
+import { loadUpkeep, readDailyMinutes } from '../data/upkeep.js';
+import { planToday } from '../lib/choreCoach.js';
 import { todaysChoices, cookingHours } from '../components/upkeepParts.js';
 import { setEaten } from '../data/eaten.js';
 import { repairNutrition, unseenFixes } from '../data/nutritionRepair.js';
@@ -263,7 +265,7 @@ export function render(mountEl) {
     const day = todayIso();
     const c = todaysChoices(day);
     if (c.off) { upkeepCount.textContent = '0'; upkeepHint.textContent = 'Today’s off. Nothing piles up'; return; }
-    const plan = planDay(applyStandards(jobs), res.data.done, { todayIso: day, energy: c.energy, minutes: c.minutes, gentle: c.gentle, moved: movedForPlan(readMovesNow(day), shortDay) });
+    const plan = planToday(applyStandards(jobs), res.data.done, { todayIso: day, energy: c.energy || 'full', minutes: c.minutes ?? readDailyMinutes(), daily: readDailyMinutes(), gentle: c.gentle, moved: movedForPlan(readMovesNow(day), shortDay) });
     const left = plan.picked.filter((p) => !p.done);
     upkeepCount.textContent = String(left.length);
     if (left.length && !cookingHours(new Date())) {
@@ -438,7 +440,17 @@ export function render(mountEl) {
     if (!entry) {
       const empty = el('section', { class: 'today-next today-next-empty', 'aria-labelledby': 'today-next-h' });
       empty.appendChild(el('h2', { id: 'today-next-h', text: anyToday ? 'Nothing else planned today' : 'Nothing planned today' }));
-      empty.appendChild(el('a', { class: 'btn btn-primary', href: '#/plan-this-week', text: 'Plan a meal' }));
+      // v24 (13 Dec trace: a new user opened to "Nothing planned today"
+      // and no way to start): one tap to a planned week on Hearth, or to
+      // tonight's dinner on Free.
+      if (!anyToday && isHearth()) {
+        empty.appendChild(el('p', { class: 'field-hint', text: 'Ideas for every open dinner this week, from your meals and the library. You choose which to keep.' }));
+        empty.appendChild(el('a', { class: 'btn btn-primary', href: '#/plan-this-week?fill=1', text: 'Fill this week’s dinners' }));
+      } else if (!anyToday) {
+        empty.appendChild(el('a', { class: 'btn btn-primary', href: `#/plan-plate?d=${todayIso()}&s=dinner&pick=1`, text: 'Choose tonight’s dinner' }));
+      } else {
+        empty.appendChild(el('a', { class: 'btn btn-primary', href: '#/plan-this-week', text: 'Plan a meal' }));
+      }
       nextWrap.appendChild(empty);
       return;
     }

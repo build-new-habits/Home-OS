@@ -1,4 +1,6 @@
-// js/components/upkeepParts.js — 1 Dec 2026 v4
+// js/components/upkeepParts.js — 13 Dec 2026 v5
+// v5: nothing chosen for today until you choose (energy and minutes start
+// empty, not "Low"); setup's draft has a home type and a daily time.
 // v4: ROUTES.stopped (Jobs you’ve stopped).
 // v3: ROUTES.occasion.
 // v2 (46b): cookingHours(), so Today can lead with food at tea time and
@@ -60,13 +62,13 @@ export const ROUTES = Object.freeze({
 const session = { day: null, energy: 'low', minutes: 20, gentle: false, off: false, who: 'mine', draft: null };
 
 export function todaysChoices(todayIso) {
-  if (session.day !== todayIso) Object.assign(session, { day: todayIso, energy: 'low', minutes: 20, gentle: false, off: false, who: 'mine' });
+  if (session.day !== todayIso) Object.assign(session, { day: todayIso, energy: null, minutes: null, gentle: false, off: false, who: 'mine' });
   return session;
 }
 
 /** Setup's draft, carried from step 1 to step 2 (memory only). */
 export function setupDraft() {
-  if (!session.draft) session.draft = { bedrooms: 3, bathrooms: 1, garden: true, pets: false, kids: false, binDay: null, answers: {} };
+  if (!session.draft) session.draft = { homeType: 'house', bedrooms: 3, bathrooms: 1, garden: true, pets: false, kids: false, binDay: null, daily: 30, answers: {} };
   return session.draft;
 }
 export function clearSetupDraft() { session.draft = null; }

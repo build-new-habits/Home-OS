@@ -3,6 +3,13 @@ h1"Set up your home"
 p.field-hint
 p
 section.card
+  h2.upkeep-setup-h"Where do you live?"
+  div.upkeep-chips[role=group]
+    button.upkeep-chip[type=button]"A house"
+    button.upkeep-chip[type=button]"A flat"
+    button.upkeep-chip[type=button]"A shared house"
+  p.field-hint
+section.card
   div.upkeep-stepper
     span.upkeep-stepper-name
     div.upkeep-stepper-ctl[role=group]
@@ -42,6 +49,14 @@ section.card
     option
     option
     option
+  p.field-hint
+section.card
+  h2.upkeep-setup-h"About how long a day?"
+  div.upkeep-chips[role=group]
+    button.upkeep-chip[type=button][aria-pressed=false]"<n>"
+    button.upkeep-chip[type=button][aria-pressed=true]"<n>"
+    button.upkeep-chip[type=button][aria-pressed=false]"<n>"
+    button.upkeep-chip[type=button][aria-pressed=false]"<n>"
   p.field-hint
 p.card.upkeep-total[role=status]
 div.action-bar

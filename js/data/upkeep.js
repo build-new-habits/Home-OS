@@ -1,4 +1,5 @@
-// js/data/upkeep.js — 1 Dec 2026 v3
+// js/data/upkeep.js — 13 Dec 2026 v4
+// v4: readDailyMinutes / writeDailyMinutes (about how long a day).
 // v3 (Graeme, 1 Dec 2026: "I want to change the frequency ... maybe 5-7 days
 // or every 3-5 days or every week (then choose which day)"): max_days, the
 // top of a "roughly every" range (migration 044; kept on the phone until it
@@ -389,6 +390,20 @@ export function writeWeekTime(times) {
     if (!times || times.every((x) => x == null)) globalThis.localStorage.removeItem(TIME_KEY);
     else globalThis.localStorage.setItem(TIME_KEY, JSON.stringify(times));
   } catch { /* fine */ }
+}
+
+// v4 (13 Dec 2026): about how long a day, asked in setup. Today starts
+// from it; the balanced week fills each day to it.
+const DAILY_KEY = 'home-os-upkeep-daily';
+export const DAILY_CHOICES = [15, 30, 45, 60];
+export function readDailyMinutes() {
+  try {
+    const v = Number(globalThis.localStorage.getItem(DAILY_KEY));
+    return DAILY_CHOICES.includes(v) ? v : 30;
+  } catch { return 30; }
+}
+export function writeDailyMinutes(m) {
+  try { globalThis.localStorage.setItem(DAILY_KEY, String(m)); } catch { /* fine */ }
 }
 
 /** Stops a job coming round without deleting its history. */
