@@ -199,7 +199,7 @@ PRIO_GRIDS = os.path.join(REPO, 'Docs', 'Current', 'photo_priority_grids.json')
 PRIO_RANK = os.path.join(REPO, 'Docs', 'Current', 'photo_priority.json')
 
 
-def priority_grids(have, top=200):
+def priority_grids(have, top=400):
     """The most-suggested dishes without a photo, in grids of four, fixed once
     made (a prio-01/03.jpg always means the same four dishes)."""
     grids = json.load(open(PRIO_GRIDS))['grids'] if os.path.exists(PRIO_GRIDS) else []
