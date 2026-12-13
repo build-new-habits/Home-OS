@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# scripts/world_pantry.py — 11 Dec 2026 v6
+# scripts/world_pantry.py — 13 Dec 2026 v7
+# v7: fast-action dried yeast (CoFID), for the new steamed bao buns.
 # v6: popcorn kernels (USDA) and cooked turkey breast (CoFID), for the
 # new-recipe queue's spiced popcorn and turkey roll-ups.
 # v5: wholemeal flour (CoFID), for the new-recipe queue's soda bread.
@@ -217,6 +218,9 @@ SPEC = [
   dict(slug='popcorn-kernels', name='Popcorn kernels', category='food_ambient', aliases=['popcorn kernels', 'popping corn', 'unpopped popcorn', 'plain popcorn'],
        src=('us', 'Snacks, popcorn, air-popped'),
        basis_extra='Weighed unpopped: popping adds air, not weight.'),
+  # v7: for the bao buns (Graeme, 13 Dec 2026: Thai and Asian recipe ideas).
+  dict(slug='yeast-dried', name='Fast-action dried yeast', category='food_ambient', aliases=['dried yeast', 'fast action yeast', 'fast-action yeast', 'easy bake yeast', 'instant yeast', 'yeast'], grams_per_item=7, item_label='sachet', grams_per_ml=0.6,
+       src=('uk', 'Yeast, dried')),
   dict(slug='turkey-breast-cooked', name='Turkey breast, cooked', category='food_fresh', aliases=['cooked turkey breast', 'cooked turkey', 'turkey breast slices', 'sliced cooked turkey', 'roast turkey slices'],
        src=('uk', 'Turkey, breast, fillet, grilled, meat only')),
   dict(slug='five-spice', name='Chinese five-spice', category='food_ambient', aliases=['five spice', 'chinese five spice', '5 spice', 'five-spice powder'], grams_per_ml=0.45,
