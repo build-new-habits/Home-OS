@@ -1,5 +1,5 @@
 {
-  "ran": "2026-12-14T06:11:57.665Z",
+  "ran": "2026-12-14T06:25:11.337Z",
   "today": "2026-12-14",
   "day": "Monday",
   "results": [
@@ -36,14 +36,14 @@
     {
       "id": "N3.portions",
       "rule": "N3",
-      "ok": false,
-      "detail": "How many it's for: plate 1, sheet 4, recipe says nothing"
+      "ok": true,
+      "detail": "How many it's for: plate after the sheet 4, plate 4, sheet 4, recipe 4"
     },
     {
       "id": "N3.amounts",
       "rule": "N3",
       "ok": true,
-      "detail": "Opened from a plate for 1, the ingredient amounts are scaled"
+      "detail": "Opened from a plate for 4, the ingredient amounts are scaled"
     },
     {
       "id": "N7.recipe",
@@ -54,8 +54,8 @@
     {
       "id": "N7.plan-cook",
       "rule": "N7",
-      "ok": false,
-      "detail": "plan-cook method uses the library's internal names: \"butter block\", \"potato large\", \"stock vegetable\""
+      "ok": true,
+      "detail": "plan-cook method reads as plain English"
     },
     {
       "id": "N2.plate",

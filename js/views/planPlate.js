@@ -1,4 +1,6 @@
-// js/views/planPlate.js — 13 Dec 2026 v13
+// js/views/planPlate.js — 14 Dec 2026 v14
+// v14 (friction trace N3): changing a part's portions in its sheet updates
+//     the plate's "For 4 people" at once; it used to wait for a reload.
 // v13: the big button asks data/mealDoor.js, as Today and Kitchen do.
 // v12: one recipe on the plate, and the main button opens that recipe, the
 //      same page as tapping it. Two or more parts: "Cook it all, in order",
@@ -854,7 +856,7 @@ export function render(mountEl) {
       returnFocusTo: opener,
       build(body, api) {
         if (!isLeftover(entry) && !isGoingOut(meal)) {
-          body.appendChild(el('div', { class: 'plan-home-portions' }, [portionsControl(entry, { members, onChange: () => requestListSync() })]));
+          body.appendChild(el('div', { class: 'plan-home-portions' }, [portionsControl(entry, { members, onChange: () => { requestListSync(); paintSize(); } })]));
         }
         if (href) body.appendChild(el('a', { class: 'btn btn-primary btn-block', href, text: 'Open the recipe' }));
         const ul = el('ul', { class: 'plan-home-actions' });

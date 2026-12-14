@@ -1,4 +1,6 @@
-// js/views/planCook.js — 13 Dec 2026 v3
+// js/views/planCook.js — 14 Dec 2026 v4
+// v4 (friction trace N7): library steps read with the same names as the
+//     recipe page (lib/stepWords.js), not the library's internal ones.
 // v3: "for 4" is the plate's portions (entryPortions), not the recipe's own
 //     serves, so the plate and its timeline never disagree.
 // v2 (Hearth): Send to someone: who's cooking, a message, the steps in order
@@ -20,7 +22,9 @@ import { listPlan, isLeftover } from '../data/mealPlan.js';
 import { entryPortions } from '../data/portions.js';
 import { planKeys, longDay } from '../data/planLists.js';
 import { isGoingOut } from '../data/goingOut.js';
-import { listStepsForMeals, resolveTokens } from '../data/mealSteps.js';
+import { listStepsForMeals } from '../data/mealSteps.js';
+import { stepWords } from '../lib/stepWords.js';
+import { referenceBySlug } from '../data/foodReference.js';
 import { loadAllRecipes } from '../data/recipeLibrary.js';
 import { readPlace, plateHref, PLATE_WORDS, timeline, clockWords, atWords } from '../lib/plate.js';
 import { mainsAndSides } from './planHome.js';
@@ -102,6 +106,11 @@ export function render(mountEl) {
     if (destroyed) return;
     const byMeal = own && own.ok ? own.data : new Map();
     let library = null;
+    // Saved copies of library recipes keep the library's {{ing:…}} words, so
+    // every step is read with the reference names, as the recipe page does.
+    let refMap = await referenceBySlug().catch(() => new Map());
+    if (destroyed) return;
+    refMap = refMap || new Map();
     if (cookable.some((e) => !(byMeal.get(e.meals.id) || []).length && e.meals.library_ref)) {
       const lib = await loadAllRecipes().catch(() => null);
       if (destroyed) return;
@@ -113,7 +122,7 @@ export function render(mountEl) {
         const r = library.find((x) => x.slug === e.meals.library_ref);
         steps = (r && r.steps) || [];
       }
-      steps = steps.map((s) => ({ ...s, instruction: resolveTokens(s.instruction, [], 1) }));
+      steps = steps.map((s) => ({ ...s, instruction: stepWords(s.instruction, refMap) }));
       return { id: e.id, name: e.meals.name, steps };
     });
     const plan = timeline(parts);

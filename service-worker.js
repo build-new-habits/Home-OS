@@ -1,4 +1,5 @@
-// service-worker.js — 14 Dec 2026 v235
+// service-worker.js — 14 Dec 2026 v236
+// v236: cache v310, timeline step names match the recipe (lib/stepWords.js, new; planCook v4, recipe v34); the recipe says who it's for; the plate's number follows its sheet (planPlate v14).
 // v235: cache v309, friction fixes: back goes where you came from (lib/cameFrom.js, new; recipe v33, app v12); one door per meal (data/mealDoor.js, new; planPlate v13, kitchen v9, kitchenToday v25).
 // v234: cache v308, Make it a meal on a recipe — sides ticked, drinks to match (data/drinkPairing.js, components/recipeMeal.js, new; goesWith v3, recipe v32).
 // v233: cache v307, one recipe on the plate opens that recipe (planPlate v12); the timeline says the plate's portions (planCook v3).
@@ -379,7 +380,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v309';
+const CACHE_NAME = 'home-os-shell-v310';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -434,6 +435,7 @@ const SHELL_FILES = [
   './js/views/planCook.js',
   './js/lib/plate.js',
   './js/lib/cameFrom.js',
+  './js/lib/stepWords.js',
   './js/lib/smartChoice.js',
   './js/data/smartChoice.js',
   './js/data/eventShopping.js',
@@ -511,9 +513,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=309',
-  './css/base.css?v=309',
-  './css/components.css?v=309',
+  './css/tokens.css?v=310',
+  './css/base.css?v=310',
+  './css/components.css?v=310',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',
