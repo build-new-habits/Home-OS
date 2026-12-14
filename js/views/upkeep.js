@@ -1,4 +1,5 @@
-// js/views/upkeep.js — 14 Dec 2026 v15
+// js/views/upkeep.js — 14 Dec 2026 v16
+// v16: a Seasons row under The week, its way in now the tab strip has gone.
 // v15: one big button: "Add" beside Write a job is an ordinary button (friction trace N9).
 // v14: a shared house's weekly room rota; Send our rota.
 // v13:
@@ -365,6 +366,8 @@ export function render(mountEl) {
     body.appendChild(roomStrip());
     const placeRows = [
       linkRow({ href: ROUTES.week, title: 'The week', sub: 'See each day, or move a job' }).element,
+      // v16: Seasons lost its way in when the tab strip went (friction trace).
+      linkRow({ href: ROUTES.seasons, title: 'Seasons', sub: 'The bigger jobs, spread over Saturdays' }).element,
       linkRow({ href: ROUTES.rooms, title: 'Rooms, pets and times of year', sub: 'Rename rooms, how tidy you like them, and how often jobs come round' }).element
     ];
     body.appendChild(el('section', { class: 'row-group' }, [el('ul', { class: 'row-group-list' }, placeRows)]));
