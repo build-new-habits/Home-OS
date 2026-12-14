@@ -44,6 +44,26 @@ node Tests/friction-trace/run.mjs
 
 - **Cooking names read well.** "Butter, block" now reads "butter", not "block butter". How a food is sold (block, jar, takeaway) is dropped. A long note such as "tinned in spring water" goes after the food in the ingredients ("Tuna (tinned in spring water)") and is left out of the steps ("drain the tuna"). Sizes and kinds still go in front: "large potato", "vegetable stock".
 
+## Shop, Upkeep, Lists and Pantry (14 Dec, fifth PR)
+
+The trace now follows every link out of each screen in these areas and tries its back link. It also checks that each screen has one big button (N9), and that the bottom tabs share no label with anything else (N5).
+
+**Found (8 fails):**
+
+- A room opened from Upkeep went back to Rooms. A job added from the Bathroom went back to Rooms. Rooms opened from The week went back to Upkeep. "Do it with me" from a room's job went back to Upkeep.
+- The pantry's five pages were all headed "Pantry" and had no way back. Add to the list had no way back either.
+- The week and Seasons had a tab strip (Today, Week, Rooms, Seasons) that no other Upkeep screen had. Its "Today" meant Upkeep, while the bottom tab "Today" means the app's Today. The week was also headed "Upkeep", the same as Upkeep itself.
+- Upkeep and a list each had two big buttons ("Add" beside the typing box).
+
+**Fixed:**
+
+- Every back link goes where you came from. The shell points each one at the place you came from, named as that place was headed ("‹ Bathroom", "‹ Dinners to have soon"). Going back is never itself remembered, so two pages can't send you round in a loop (`lib/cameFrom.js` v2).
+- Each pantry page has its own heading and "‹ Pantry". Add to the list has "‹ Shop".
+- The week and Seasons are Upkeep pages with "‹ Upkeep", headed "The week" and "Seasons". The log says "‹ Upkeep", not "‹ Today".
+- "Add" beside a typing box is an ordinary button.
+
+**Result:** 46 pass, 0 fail. The two notes left are Shop's own tabs ("To buy" and "What we have"), which need no back link.
+
 ## Limits
 
 - It runs in local mode on Hearth, with one household and no members, so number checks for a set-up family still need a device check.

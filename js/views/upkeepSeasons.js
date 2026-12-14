@@ -1,4 +1,5 @@
-// js/views/upkeepSeasons.js — 13 Dec 2026 v2
+// js/views/upkeepSeasons.js — 14 Dec 2026 v3
+// v3: headed "Seasons", with "‹ Upkeep" in place of the tab strip (friction trace).
 // v2: "6 jobs chosen", not "ticked" (it read as done).
 // Phase 46. Upkeep › Seasons (#/upkeep-seasons). The bigger jobs.
 //
@@ -14,7 +15,7 @@ import { showHearthCard } from '../components/hearthCard.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { loadContent, loadUpkeep, addPackJobs, removePackJobs } from '../data/upkeep.js';
 import { packOpen, packInSeason, nextSaturdays, spreadPack, monthOf } from '../lib/choreCoach.js';
-import { upkeepTabs, isoToday } from '../components/upkeepParts.js';
+import { ROUTES, isoToday } from '../components/upkeepParts.js';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -36,8 +37,8 @@ export function render(mountEl) {
   let packs = []; let jobs = [];
   const ticked = new Map(); // pack id → Set of item ids
 
-  mountEl.appendChild(el('h1', { text: 'Upkeep' }));
-  mountEl.appendChild(upkeepTabs('seasons'));
+  mountEl.appendChild(el('a', { class: 'back-link', href: ROUTES.today, text: 'Upkeep' }));
+  mountEl.appendChild(el('h1', { text: 'Seasons' }));
   const status = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
   const body = el('div', { class: 'upkeep' });
   body.appendChild(el('p', { class: 'field-hint', text: 'Looking at the season…' }));

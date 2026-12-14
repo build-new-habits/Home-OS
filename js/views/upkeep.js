@@ -1,4 +1,5 @@
-// js/views/upkeep.js — 13 Dec 2026 v14
+// js/views/upkeep.js — 14 Dec 2026 v15
+// v15: one big button: "Add" beside Write a job is an ordinary button (friction trace N9).
 // v14: a shared house's weekly room rota; Send our rota.
 // v13:
 // v13: the heavy-day note offers to move the jobs, in one tap (Free).
@@ -511,7 +512,7 @@ export function render(mountEl) {
     const form = el('form', { class: 'upkeep-board-add', novalidate: '' });
     const input = el('input', { id: 'upkeep-board-new', type: 'text', maxlength: '80', autocomplete: 'off', enterkeyhint: 'done', placeholder: 'Write a job' });
     const label = el('label', { for: 'upkeep-board-new', class: 'visually-hidden', text: 'Write a job of your own' });
-    form.append(label, input, el('button', { type: 'submit', class: 'btn btn-primary', text: 'Add' }));
+    form.append(label, input, el('button', { type: 'submit', class: 'btn', text: 'Add' }));
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const title = input.value.trim();

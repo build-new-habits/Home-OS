@@ -1,4 +1,5 @@
-// js/views/planList.js — 13 Dec 2026 v12
+// js/views/planList.js — 14 Dec 2026 v13
+// v13: one big button: "Add" beside the typing box is an ordinary button (friction trace N9).
 // v12: Send this list (share sheet or copy), for family outside the home.
 // v11: typing finds the recipe; words that match none offer to become one.
 // v10: To make groups read as days.
@@ -137,7 +138,7 @@ export function render(mountEl) {
   const addInput = el('textarea', { id: 'list-add-text', rows: '2', maxlength: '2000', autocomplete: 'off', enterkeyhint: 'enter' });
   const addHint = el('p', { class: 'field-hint', id: 'list-add-hint', text: 'One thing at a time, or paste several lines.' });
   addInput.setAttribute('aria-describedby', addHint.id);
-  const addBtn = el('button', { type: 'submit', class: 'btn btn-primary', text: 'Add' });
+  const addBtn = el('button', { type: 'submit', class: 'btn', text: 'Add' });
   const addRecipe = el('button', { type: 'button', class: 'btn', text: 'Add a recipe' });
   // v11 (12 Dec 2026): typing finds the recipe. Matches show as you type;
   // words that match nothing offer to become a recipe.

@@ -1,5 +1,5 @@
 {
-  "ran": "2026-12-14T06:34:17.021Z",
+  "ran": "2026-12-14T06:52:46.426Z",
   "today": "2026-12-14",
   "day": "Monday",
   "results": [
@@ -98,6 +98,198 @@
       "rule": "N8",
       "ok": true,
       "detail": "upkeep → upkeep-setup via \"Set up my home\" → upkeep-last via \"Next: when did you last…?\""
+    },
+    {
+      "id": "N9.upkeep",
+      "rule": "N9",
+      "ok": true,
+      "detail": "upkeep: one big button, \"Start with change the towels\""
+    },
+    {
+      "id": "N4.Upkeep.upkeep>upkeep-guide",
+      "rule": "N4",
+      "ok": true,
+      "detail": "upkeep → \"Start with change the towels\" → upkeep-guide, then \"‹ Close\": back where it started"
+    },
+    {
+      "id": "N4.Upkeep.upkeep>upkeep-room",
+      "rule": "N4",
+      "ok": true,
+      "detail": "upkeep → \"Bathroom Not yet\" → upkeep-room, then \"‹ Upkeep\": back where it started"
+    },
+    {
+      "id": "N4.Upkeep.upkeep>upkeep-week",
+      "rule": "N4",
+      "ok": true,
+      "detail": "upkeep → \"The week See each day, or move\" → upkeep-week, then \"‹ Upkeep\": back where it started"
+    },
+    {
+      "id": "N4.Upkeep.upkeep>upkeep-rooms",
+      "rule": "N4",
+      "ok": true,
+      "detail": "upkeep → \"Rooms, pets and times of year \" → upkeep-rooms, then \"‹ Upkeep\": back where it started"
+    },
+    {
+      "id": "N9.upkeep-rooms",
+      "rule": "N9",
+      "ok": true,
+      "detail": "upkeep-rooms: no big button"
+    },
+    {
+      "id": "N4.Upkeep.upkeep-rooms>upkeep-pets",
+      "rule": "N4",
+      "ok": true,
+      "detail": "upkeep-rooms → \"Your pets Who lives with you, \" → upkeep-pets, then \"‹ Your rooms\": back where it started"
+    },
+    {
+      "id": "N4.Upkeep.upkeep-rooms>upkeep-year",
+      "rule": "N4",
+      "ok": true,
+      "detail": "upkeep-rooms → \"Times of year Garden and house\" → upkeep-year, then \"‹ Your rooms\": back where it started"
+    },
+    {
+      "id": "N4.Upkeep.upkeep-rooms>upkeep-room",
+      "rule": "N4",
+      "ok": true,
+      "detail": "upkeep-rooms → \"Bathroom How tidy: Just right \" → upkeep-room, then \"‹ Rooms\": back where it started"
+    },
+    {
+      "id": "N9.upkeep-room",
+      "rule": "N9",
+      "ok": true,
+      "detail": "upkeep-room: no big button"
+    },
+    {
+      "id": "N4.Upkeep.upkeep-room?room=bathroom>upkeep-job",
+      "rule": "N4",
+      "ok": true,
+      "detail": "upkeep-room?room=bathroom → \"+ Add a job to bathroom\" → upkeep-job, then \"‹ Bathroom\": back where it started"
+    },
+    {
+      "id": "N9.upkeep-week",
+      "rule": "N9",
+      "ok": true,
+      "detail": "upkeep-week: one big button, \"Keep this week\""
+    },
+    {
+      "id": "N4.Upkeep.upkeep-week>upkeep-job",
+      "rule": "N4",
+      "ok": true,
+      "detail": "upkeep-week → \"Add a one-off job\" → upkeep-job, then \"‹ Week\": back where it started"
+    },
+    {
+      "id": "N4.Upkeep.upkeep-week>upkeep-occasion",
+      "rule": "N4",
+      "ok": true,
+      "detail": "upkeep-week → \"Plan for Christmas, Easter or \" → upkeep-occasion, then \"‹ Week\": back where it started"
+    },
+    {
+      "id": "N9.upkeep-year",
+      "rule": "N9",
+      "ok": true,
+      "detail": "upkeep-year: no big button"
+    },
+    {
+      "id": "N9.shopping",
+      "rule": "N9",
+      "ok": true,
+      "detail": "shopping: no big button"
+    },
+    {
+      "id": "N4.Shop.pantry",
+      "rule": "note",
+      "ok": true,
+      "detail": "pantry has no back link (reached from shopping by \"What we have\")"
+    },
+    {
+      "id": "N4.Shop.shopping>shop-favourites",
+      "rule": "N4",
+      "ok": true,
+      "detail": "shopping → \"Add favourites and usuals\" → shop-favourites, then \"‹ Shopping list\": back where it started"
+    },
+    {
+      "id": "N4.Shop.shopping>shopping-add",
+      "rule": "N4",
+      "ok": true,
+      "detail": "shopping → \"+ Add something\" → shopping-add, then \"‹ Shop\": back where it started"
+    },
+    {
+      "id": "N9.pantry",
+      "rule": "N9",
+      "ok": true,
+      "detail": "pantry: no big button"
+    },
+    {
+      "id": "N4.Shop.pantry>pantry-start",
+      "rule": "N4",
+      "ok": true,
+      "detail": "pantry → \"Quick start Tick the everyday \" → pantry-start, then \"‹ Pantry\": back where it started"
+    },
+    {
+      "id": "N4.Shop.pantry>pantry-find",
+      "rule": "N4",
+      "ok": true,
+      "detail": "pantry → \"Find something Search by name,\" → pantry-find, then \"‹ Pantry\": back where it started"
+    },
+    {
+      "id": "N4.Shop.pantry>pantry-browse",
+      "rule": "N4",
+      "ok": true,
+      "detail": "pantry → \"What's in By kind: dairy, meat\" → pantry-browse, then \"‹ Pantry\": back where it started"
+    },
+    {
+      "id": "N4.Shop.pantry>pantry-fix",
+      "rule": "N4",
+      "ok": true,
+      "detail": "pantry → \"Needs an amount. Nothing to fi\" → pantry-fix, then \"‹ Pantry\": back where it started"
+    },
+    {
+      "id": "N4.Shop.pantry>pantry-use-soon",
+      "rule": "N4",
+      "ok": true,
+      "detail": "pantry → \"Worth using up. Nothing needs \" → pantry-use-soon, then \"‹ Pantry\": back where it started"
+    },
+    {
+      "id": "N4.Shop.pantry>pantry-add",
+      "rule": "N4",
+      "ok": true,
+      "detail": "pantry → \"Add something Scan a barcode o\" → pantry-add, then \"‹ Pantry\": back where it started"
+    },
+    {
+      "id": "N9.shop-favourites",
+      "rule": "N9",
+      "ok": true,
+      "detail": "shop-favourites: one big button, \"Back to the list\""
+    },
+    {
+      "id": "N4.Shop.shopping",
+      "rule": "note",
+      "ok": true,
+      "detail": "shopping has no back link (reached from shop-favourites by \"Back to the list\")"
+    },
+    {
+      "id": "N9.plan-lists",
+      "rule": "N9",
+      "ok": true,
+      "detail": "plan-lists: no big button"
+    },
+    {
+      "id": "N4.Lists.plan-lists>plan-list",
+      "rule": "N4",
+      "ok": true,
+      "detail": "plan-lists → \"Dinners to have soon Nothing w\" → plan-list, then \"‹ Lists\": back where it started"
+    },
+    {
+      "id": "N9.plan-list",
+      "rule": "N9",
+      "ok": true,
+      "detail": "plan-list: one big button, \"Put on a day\""
+    },
+    {
+      "id": "N4.Upkeep.room>guide",
+      "rule": "N4",
+      "ok": true,
+      "detail": "Bathroom → Change the towels → Do it with me, then \"‹ Bathroom\": back in the bathroom"
     }
   ]
 }
