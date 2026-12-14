@@ -3,12 +3,6 @@
 Each prompt makes four photos in one picture. Ten prompts make a set (40 dishes).
 Save each picture as the name above its prompt, for example `set-02/07.jpg`, and drop them into a Home OS chat.
 
-**Set 24 · 02** — save as `set-24/02.jpg`
-
-```text
-Create an image: a 2×2 grid of four separate food photographs, each the same size, divided by a thin white line, with no text or labels anywhere. Each photo is its own dish on its own plate, and nothing crosses between photos.  Top left: Spiced pear and cider punch, served in a clear glass; shot from about 45 degrees, from slightly to one side, as if seated at the table, behind it only a soft blur of warm cream and soft terracotta; a serving spoon beside it. (cooked with cider, pear, cinnamon stick, star anise) (no meat or fish) Top right: Baked squash halves with feta and lentils, served on a dark charcoal stoneware plate or bowl; shot from directly overhead, only the table top in the frame; nothing else in shot. (cooked with butternut squash, lentils, spinach, feta, pumpkin seeds, fresh sage) (no meat or fish) Bottom left: Blackened salmon with pumpkin mash, served on a dark charcoal stoneware plate or bowl; a tight close-up from about 30 degrees, the plate running off the edges, shallow focus, behind it only a soft blur of warm cream and soft terracotta; a serving spoon beside it. (cooked with pumpkin, potato, unsalted butter, smoked paprika, garlic powder, cayenne pepper, salmon) Bottom right: Bonfire jacket potatoes with cheese and beans, served on a warm cream speckled stoneware plate or bowl; shot low, almost at table height, so its height shows, behind it only a soft blur of warm cream and soft terracotta; nothing else in shot. (cooked with potato, baked beans, cheddar cheese, unsalted butter) (no meat or fish) These are four different set-ups from one shoot on the same day, not the same shot repeated: each photo has its own angle, framing and props, as a food photographer would vary them. All set on a scrubbed pine table, lit by warm late-afternoon sun from the left, gentle long shadows. No walls, corners, windows, cabinets or other room details can be made out. The food fills most of each photo. Real home-cooked food, generous but realistic portions, like phone photos taken in a real home: natural perspective, slightly imperfect, everything the right size. No hands, no people, no text, no logos, no packaging, no other food or dishes in any photo. Colours fresh and vivid but true to life.
-```
-
 **Set 25 · 01** — save as `set-25/01.jpg`
 
 ```text
