@@ -1,0 +1,217 @@
+{
+  "id": "mo",
+  "who": "Mo, standing in the supermarket",
+  "tier": "free",
+  "goals": [
+    {
+      "say": "Put milk on my list",
+      "ok": false,
+      "taps": 12,
+      "ideal": 3,
+      "secs": 15
+    },
+    {
+      "say": "Tick milk off, I’ve got it",
+      "ok": false,
+      "taps": 7,
+      "ideal": 2,
+      "secs": 8
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "loop",
+      "where": "/shopping",
+      "detail": "back on the same screen three times trying to \"Put milk on my list\""
+    },
+    {
+      "kind": "loop",
+      "where": "/shopping-add",
+      "detail": "back on the same screen three times trying to \"Put milk on my list\""
+    },
+    {
+      "kind": "gave-up",
+      "where": "/shopping",
+      "detail": "couldn't \"Put milk on my list\" in 12 taps"
+    },
+    {
+      "kind": "loop",
+      "where": "/shopping",
+      "detail": "back on the same screen three times trying to \"Tick milk off, I’ve got it\""
+    },
+    {
+      "kind": "axe:label-content-name-mismatch",
+      "where": "pantry",
+      "detail": "2× serious (e.g. a[href$=\"#/pantry-fix\"])"
+    },
+    {
+      "kind": "stuck",
+      "where": "/shopping",
+      "detail": "nothing left to try for \"Tick milk off, I’ve got it\""
+    },
+    {
+      "kind": "gave-up",
+      "where": "/shopping",
+      "detail": "couldn't \"Tick milk off, I’ve got it\" in 7 taps"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "shopping",
+    "shopping-add",
+    "shopping › Shop",
+    "pantry"
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "Put milk on my list",
+      "route": "/dashboard",
+      "tapped": "Shop",
+      "why": "words",
+      "ms": 768
+    },
+    {
+      "goal": "Put milk on my list",
+      "route": "/shopping",
+      "tapped": "+ Add something",
+      "why": "words",
+      "ms": 611
+    },
+    {
+      "goal": "Put milk on my list",
+      "route": "/shopping-add",
+      "tapped": "Add to list",
+      "why": "words",
+      "ms": 614
+    },
+    {
+      "goal": "Put milk on my list",
+      "route": "/shopping-add",
+      "tapped": "Shop",
+      "why": "words",
+      "ms": 764
+    },
+    {
+      "goal": "Put milk on my list",
+      "route": "/shopping",
+      "tapped": "More: send the list, add from the plan, arrange",
+      "why": "words",
+      "ms": 771
+    },
+    {
+      "goal": "Put milk on my list",
+      "route": "/shopping",
+      "tapped": "Add everything from the plan",
+      "why": "words",
+      "ms": 766
+    },
+    {
+      "goal": "Put milk on my list",
+      "route": "/shopping",
+      "tapped": "+ Add something",
+      "why": "words",
+      "ms": 612
+    },
+    {
+      "goal": "Put milk on my list",
+      "route": "/shopping-add",
+      "tapped": "Add to list",
+      "why": "words",
+      "ms": 611
+    },
+    {
+      "goal": "Put milk on my list",
+      "route": "/shopping-add",
+      "tapped": "Back to the list",
+      "why": "guess",
+      "ms": 764
+    },
+    {
+      "goal": "Put milk on my list",
+      "route": "/shopping",
+      "tapped": "More: send the list, add from the plan, arrange",
+      "why": "words",
+      "ms": 765
+    },
+    {
+      "goal": "Put milk on my list",
+      "route": "/shopping",
+      "tapped": "Add everything from the plan",
+      "why": "words",
+      "ms": 767
+    },
+    {
+      "goal": "Put milk on my list",
+      "route": "/shopping",
+      "tapped": "To buy",
+      "why": "guess",
+      "ms": 612
+    },
+    {
+      "goal": "Tick milk off, I’ve got it",
+      "route": "/shopping",
+      "tapped": "More: send the list, add from the plan, arrange",
+      "why": "guess",
+      "ms": 762
+    },
+    {
+      "goal": "Tick milk off, I’ve got it",
+      "route": "/shopping",
+      "tapped": "Aisle order",
+      "why": "guess",
+      "ms": 610
+    },
+    {
+      "goal": "Tick milk off, I’ve got it",
+      "route": "/shopping",
+      "tapped": "To buy",
+      "why": "guess",
+      "ms": 613
+    },
+    {
+      "goal": "Tick milk off, I’ve got it",
+      "route": "/shopping",
+      "tapped": "What we have",
+      "why": "guess",
+      "ms": 763
+    },
+    {
+      "goal": "Tick milk off, I’ve got it",
+      "route": "/pantry",
+      "tapped": "Shop",
+      "why": "words",
+      "ms": 765
+    },
+    {
+      "goal": "Tick milk off, I’ve got it",
+      "route": "/shopping",
+      "tapped": "+ Add something",
+      "why": "guess",
+      "ms": 612
+    },
+    {
+      "goal": "Tick milk off, I’ve got it",
+      "route": "/shopping-add",
+      "tapped": "Shop",
+      "why": "words",
+      "ms": 766
+    }
+  ],
+  "ran": "2026-12-14T07:55:25.339Z",
+  "secs": 28
+}

@@ -1,0 +1,191 @@
+{
+  "id": "ken",
+  "who": "Ken, tried it, now wants to keep his plan",
+  "tier": "free",
+  "goals": [
+    {
+      "say": "Get a dinner sorted for tonight",
+      "ok": true,
+      "taps": 12,
+      "ideal": 5,
+      "secs": 13
+    },
+    {
+      "say": "Make an account so I don’t lose it",
+      "ok": true,
+      "taps": 2,
+      "ideal": 3,
+      "secs": 4
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "long",
+      "where": "plan-choose",
+      "detail": "1485 words"
+    },
+    {
+      "kind": "crowded",
+      "where": "plan-choose",
+      "detail": "77 controls"
+    },
+    {
+      "kind": "loop",
+      "where": "/plan-choose",
+      "detail": "back on the same screen three times trying to \"Get a dinner sorted for tonight\""
+    },
+    {
+      "kind": "nothing",
+      "where": "/plan-choose",
+      "detail": "tapping \"Library\" changed nothing you could see"
+    },
+    {
+      "kind": "hunt",
+      "where": "/plan-plate?d=2026-12-14&s=dinner",
+      "detail": "\"Get a dinner sorted for tonight\" took 12 taps (a good app: 5)"
+    },
+    {
+      "kind": "two-buttons",
+      "where": "settings",
+      "detail": "\"\", \"\", \"\", \"Make an account\""
+    },
+    {
+      "kind": "long",
+      "where": "settings",
+      "detail": "420 words"
+    },
+    {
+      "kind": "crowded",
+      "where": "settings",
+      "detail": "47 controls"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/settings",
+      "detail": "\"Make an account\" was off the bottom of the screen"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "plan-choose",
+    "plan-plate",
+    "settings"
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/dashboard",
+      "tapped": "Choose tonight’s dinner",
+      "why": "words",
+      "ms": 891
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "Back to the plan",
+      "why": "guess",
+      "ms": 950
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-plate?d=2026-12-14&s=dinner",
+      "tapped": "Add",
+      "why": "words",
+      "ms": 616
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-plate?d=2026-12-14&s=dinner",
+      "tapped": "+ Meal from recipes",
+      "why": "words",
+      "ms": 688
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "Cheapest first",
+      "why": "guess",
+      "ms": 625
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "My meals",
+      "why": "guess",
+      "ms": 614
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "Everything",
+      "why": "guess",
+      "ms": 618
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "Library",
+      "why": "guess",
+      "ms": 623
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "More filters",
+      "why": "guess",
+      "ms": 615
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "Meat",
+      "why": "guess",
+      "ms": 613
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "More filters (1 on)",
+      "why": "guess",
+      "ms": 622
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "Browned beef mince Library · Basics · serves 4 £ Budget Stea",
+      "why": "guess",
+      "ms": 1006
+    },
+    {
+      "goal": "Make an account so I don’t lose it",
+      "route": "/plan-plate?d=2026-12-14&s=dinner",
+      "tapped": "Settings",
+      "why": "words",
+      "ms": 610
+    },
+    {
+      "goal": "Make an account so I don’t lose it",
+      "route": "/settings",
+      "tapped": "Make an account",
+      "why": "words",
+      "ms": 619
+    }
+  ],
+  "ran": "2026-12-14T07:53:22.525Z",
+  "secs": 24
+}

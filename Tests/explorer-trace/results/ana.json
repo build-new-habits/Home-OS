@@ -1,0 +1,150 @@
+{
+  "id": "ana",
+  "who": "Ana, wants to use what’s in the cupboard",
+  "tier": "free",
+  "goals": [
+    {
+      "say": "Tell it what I’ve already got",
+      "ok": true,
+      "taps": 8,
+      "ideal": 6,
+      "secs": 8
+    },
+    {
+      "say": "What can I make with it?",
+      "ok": true,
+      "taps": 2,
+      "ideal": 3,
+      "secs": 2
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "axe:label-content-name-mismatch",
+      "where": "shopping",
+      "detail": "1× serious (e.g. button[aria-label=\"Who’s doing the shop: change\"])"
+    },
+    {
+      "kind": "axe:label-content-name-mismatch",
+      "where": "pantry",
+      "detail": "2× serious (e.g. a[href$=\"#/pantry-fix\"])"
+    },
+    {
+      "kind": "crowded",
+      "where": "pantry-start",
+      "detail": "41 controls"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/pantry-start",
+      "detail": "\"Add to the pantry\" was off the bottom of the screen"
+    },
+    {
+      "kind": "loop",
+      "where": "/pantry-start",
+      "detail": "back on the same screen three times trying to \"Tell it what I’ve already got\""
+    },
+    {
+      "kind": "below-fold",
+      "where": "/pantry-start",
+      "detail": "\"Add 19 to the pantry\" was off the bottom of the screen"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "shopping",
+    "pantry",
+    "pantry-start",
+    "kitchen",
+    "tonight"
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "Tell it what I’ve already got",
+      "route": "/dashboard",
+      "tapped": "Shop",
+      "why": "words",
+      "ms": 920
+    },
+    {
+      "goal": "Tell it what I’ve already got",
+      "route": "/shopping",
+      "tapped": "What we have",
+      "why": "words",
+      "ms": 767
+    },
+    {
+      "goal": "Tell it what I’ve already got",
+      "route": "/pantry",
+      "tapped": "Quick start Tick the everyday things you already have. ›",
+      "why": "words",
+      "ms": 614
+    },
+    {
+      "goal": "Tell it what I’ve already got",
+      "route": "/pantry-start",
+      "tapped": "Add to the pantry",
+      "why": "words",
+      "ms": 612
+    },
+    {
+      "goal": "Tell it what I’ve already got",
+      "route": "/pantry-start",
+      "tapped": "Pantry",
+      "why": "words",
+      "ms": 613
+    },
+    {
+      "goal": "Tell it what I’ve already got",
+      "route": "/pantry",
+      "tapped": "Quick start Tick the everyday things you already have. ›",
+      "why": "words",
+      "ms": 609
+    },
+    {
+      "goal": "Tell it what I’ve already got",
+      "route": "/pantry-start",
+      "tapped": "Tick all of these",
+      "why": "words",
+      "ms": 610
+    },
+    {
+      "goal": "Tell it what I’ve already got",
+      "route": "/pantry-start",
+      "tapped": "Add 19 to the pantry",
+      "why": "words",
+      "ms": 762
+    },
+    {
+      "goal": "What can I make with it?",
+      "route": "/pantry",
+      "tapped": "Kitchen",
+      "why": "words",
+      "ms": 611
+    },
+    {
+      "goal": "What can I make with it?",
+      "route": "/kitchen",
+      "tapped": "What can I make? Meals from what is already in the house. ›",
+      "why": "words",
+      "ms": 617
+    }
+  ],
+  "ran": "2026-12-14T07:56:10.844Z",
+  "secs": 46
+}

@@ -1,0 +1,319 @@
+{
+  "id": "wanderer",
+  "who": "A curious first-timer who taps everything",
+  "tier": "free",
+  "goals": [],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "two-buttons",
+      "where": "settings",
+      "detail": "\"\", \"\", \"\", \"Make an account\""
+    },
+    {
+      "kind": "long",
+      "where": "settings",
+      "detail": "420 words"
+    },
+    {
+      "kind": "crowded",
+      "where": "settings",
+      "detail": "47 controls"
+    },
+    {
+      "kind": "axe:label-content-name-mismatch",
+      "where": "shopping",
+      "detail": "1× serious (e.g. button[aria-label=\"Who’s doing the shop: change\"])"
+    },
+    {
+      "kind": "axe:label-content-name-mismatch",
+      "where": "plan-this-week",
+      "detail": "1× serious (e.g. .plan-home-row)"
+    },
+    {
+      "kind": "long",
+      "where": "library",
+      "detail": "1244 words"
+    },
+    {
+      "kind": "crowded",
+      "where": "library",
+      "detail": "118 controls"
+    },
+    {
+      "kind": "two-buttons",
+      "where": "recipe",
+      "detail": "\"Add to plan\", \"Start cooking\""
+    },
+    {
+      "kind": "long",
+      "where": "recipe",
+      "detail": "331 words"
+    },
+    {
+      "kind": "axe:label-content-name-mismatch",
+      "where": "pantry",
+      "detail": "3× serious (e.g. a[href$=\"#/pantry-browse\"])"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "settings",
+    "shopping",
+    "kitchen",
+    "upkeep",
+    "dashboard",
+    "help",
+    "plan-this-week",
+    "plan-lists",
+    "library",
+    "recipe",
+    "dashboard › Portions",
+    "shopping › Who’s doing the shop?",
+    "shopping-add",
+    "pantry"
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "wander",
+      "route": "/dashboard",
+      "tapped": "Settings"
+    },
+    {
+      "goal": "wander",
+      "route": "/settings",
+      "tapped": "I have a code"
+    },
+    {
+      "goal": "wander",
+      "route": "/settings",
+      "tapped": "Make an account"
+    },
+    {
+      "goal": "wander",
+      "route": "/",
+      "tapped": "Sign in"
+    },
+    {
+      "goal": "wander",
+      "route": "/",
+      "tapped": "Email me a sign-in link instead"
+    },
+    {
+      "goal": "wander",
+      "route": "/",
+      "tapped": "I have forgotten my password"
+    },
+    {
+      "goal": "wander",
+      "route": "/",
+      "tapped": "Try it on this phone"
+    },
+    {
+      "goal": "wander",
+      "route": "/first-run",
+      "tapped": "Shop"
+    },
+    {
+      "goal": "wander",
+      "route": "/shopping",
+      "tapped": "Chickpeas, tinned 1 tin Recipes use ½ tin"
+    },
+    {
+      "goal": "wander",
+      "route": "/shopping",
+      "tapped": "Kitchen"
+    },
+    {
+      "goal": "wander",
+      "route": "/kitchen",
+      "tapped": "Shop"
+    },
+    {
+      "goal": "wander",
+      "route": "/shopping",
+      "tapped": "CHECK THE CUPBOARD (3): HONEY, OLIVE OIL, WHOLEGRAIN MUSTARD"
+    },
+    {
+      "goal": "wander",
+      "route": "/shopping",
+      "tapped": "New potatoes 4 potatoes"
+    },
+    {
+      "goal": "wander",
+      "route": "/shopping",
+      "tapped": "Upkeep"
+    },
+    {
+      "goal": "wander",
+      "route": "/upkeep",
+      "tapped": "Shop"
+    },
+    {
+      "goal": "wander",
+      "route": "/shopping",
+      "tapped": "Today"
+    },
+    {
+      "goal": "wander",
+      "route": "/dashboard",
+      "tapped": "Help"
+    },
+    {
+      "goal": "wander",
+      "route": "/help?from=%23%2Fdashboard",
+      "tapped": "What if I’m having a hard day?"
+    },
+    {
+      "goal": "wander",
+      "route": "/help?g=hard-day&from=%23%2Fdashboard",
+      "tapped": "Plan"
+    },
+    {
+      "goal": "wander",
+      "route": "/plan-this-week",
+      "tapped": "Lists Write down what you fancy ›"
+    },
+    {
+      "goal": "wander",
+      "route": "/plan-lists",
+      "tapped": "Kitchen"
+    },
+    {
+      "goal": "wander",
+      "route": "/kitchen",
+      "tapped": "Community library Recipes that come with the app, ready to c"
+    },
+    {
+      "goal": "wander",
+      "route": "/library",
+      "tapped": "Pan-fried salmon"
+    },
+    {
+      "goal": "wander",
+      "route": "/recipe?r=basic-pan-fried-salmon",
+      "tapped": "Add to favourites"
+    },
+    {
+      "goal": "wander",
+      "route": "/recipe?r=basic-pan-fried-salmon",
+      "tapped": "Settings"
+    },
+    {
+      "goal": "wander",
+      "route": "/settings",
+      "tapped": "Today"
+    },
+    {
+      "goal": "wander",
+      "route": "/dashboard",
+      "tapped": "Change portions of Honey mustard chickpea traybake with new "
+    },
+    {
+      "goal": "wander",
+      "route": "/dashboard",
+      "tapped": "Kitchen"
+    },
+    {
+      "goal": "wander",
+      "route": "/kitchen",
+      "tapped": "Today"
+    },
+    {
+      "goal": "wander",
+      "route": "/dashboard",
+      "tapped": "6 Things to buy Open the shopping list ›"
+    },
+    {
+      "goal": "wander",
+      "route": "/shopping",
+      "tapped": "Who’s doing the shop: change"
+    },
+    {
+      "goal": "wander",
+      "route": "/shopping",
+      "tapped": "Person 1"
+    },
+    {
+      "goal": "wander",
+      "route": "/shopping",
+      "tapped": "Me"
+    },
+    {
+      "goal": "wander",
+      "route": "/shopping",
+      "tapped": "+ Add something"
+    },
+    {
+      "goal": "wander",
+      "route": "/shopping-add",
+      "tapped": "Shop"
+    },
+    {
+      "goal": "wander",
+      "route": "/shopping",
+      "tapped": "I’ll go"
+    },
+    {
+      "goal": "wander",
+      "route": "/shopping",
+      "tapped": "Done shopping"
+    },
+    {
+      "goal": "wander",
+      "route": "/shopping",
+      "tapped": "What we have"
+    },
+    {
+      "goal": "wander",
+      "route": "/pantry",
+      "tapped": "Today"
+    },
+    {
+      "goal": "wander",
+      "route": "/dashboard",
+      "tapped": "Upkeep"
+    },
+    {
+      "goal": "wander",
+      "route": "/upkeep",
+      "tapped": "Settings"
+    },
+    {
+      "goal": "wander",
+      "route": "/settings",
+      "tapped": "Shop"
+    },
+    {
+      "goal": "wander",
+      "route": "/shopping",
+      "tapped": "Fresh parsley 1 pack Recipes use about 3 g"
+    },
+    {
+      "goal": "wander",
+      "route": "/shopping",
+      "tapped": "Help"
+    },
+    {
+      "goal": "wander",
+      "route": "/help?from=%23%2Fshopping",
+      "tapped": "Today"
+    }
+  ],
+  "ran": "2026-12-14T07:54:48.707Z",
+  "secs": 86
+}

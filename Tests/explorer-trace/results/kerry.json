@@ -1,0 +1,117 @@
+{
+  "id": "kerry",
+  "who": "Kerry, tired parent, house feels out of control",
+  "tier": "free",
+  "goals": [
+    {
+      "say": "Get the cleaning sorted",
+      "ok": true,
+      "taps": 6,
+      "ideal": 4,
+      "secs": 9
+    },
+    {
+      "say": "Do one quick job now",
+      "ok": true,
+      "taps": 3,
+      "ideal": 4,
+      "secs": 3
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/dashboard",
+      "detail": "\"+ Upkeep Set up your home in a minute ›\" was off the bottom of the screen"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "upkeep",
+    "upkeep-setup",
+    "upkeep-last",
+    "upkeep-guide"
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "Get the cleaning sorted",
+      "route": "/dashboard",
+      "tapped": "+ Upkeep Set up your home in a minute ›",
+      "why": "words",
+      "ms": 616
+    },
+    {
+      "goal": "Get the cleaning sorted",
+      "route": "/upkeep",
+      "tapped": "Set up my home",
+      "why": "words",
+      "ms": 613
+    },
+    {
+      "goal": "Get the cleaning sorted",
+      "route": "/upkeep-setup",
+      "tapped": "Upkeep",
+      "why": "words",
+      "ms": 613
+    },
+    {
+      "goal": "Get the cleaning sorted",
+      "route": "/upkeep",
+      "tapped": "Set up my home",
+      "why": "words",
+      "ms": 615
+    },
+    {
+      "goal": "Get the cleaning sorted",
+      "route": "/upkeep-setup",
+      "tapped": "Next: when did you last…?",
+      "why": "words",
+      "ms": 612
+    },
+    {
+      "goal": "Get the cleaning sorted",
+      "route": "/upkeep-last",
+      "tapped": "Set up my jobs",
+      "why": "words",
+      "ms": 767
+    },
+    {
+      "goal": "Do one quick job now",
+      "route": "/upkeep",
+      "tapped": "Start with change the towels",
+      "why": "words",
+      "ms": 612
+    },
+    {
+      "goal": "Do one quick job now",
+      "route": "/upkeep-guide?job=6d1fb782-2d64-4541-bec6-05dabc922f07&v=full",
+      "tapped": "Next step",
+      "why": "words",
+      "ms": 611
+    },
+    {
+      "goal": "Do one quick job now",
+      "route": "/upkeep-guide?job=6d1fb782-2d64-4541-bec6-05dabc922f07&v=full",
+      "tapped": "Finish",
+      "why": "words",
+      "ms": 617
+    }
+  ],
+  "ran": "2026-12-14T07:57:10.051Z",
+  "secs": 15
+}

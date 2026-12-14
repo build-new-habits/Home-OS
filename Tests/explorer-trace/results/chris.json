@@ -1,0 +1,234 @@
+{
+  "id": "chris",
+  "who": "Chris, batch cooks on Sunday for the week",
+  "tier": "hearth",
+  "goals": [
+    {
+      "say": "Plan a big chilli on Sunday",
+      "ok": true,
+      "taps": 7,
+      "ideal": 6,
+      "secs": 7
+    },
+    {
+      "say": "Have the rest on Wednesday from the freezer",
+      "ok": false,
+      "taps": 12,
+      "ideal": 4,
+      "secs": 17
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "long",
+      "where": "library",
+      "detail": "1228 words"
+    },
+    {
+      "kind": "crowded",
+      "where": "library",
+      "detail": "117 controls"
+    },
+    {
+      "kind": "two-buttons",
+      "where": "recipe",
+      "detail": "\"Add to plan with 2 sides\", \"Start cooking\""
+    },
+    {
+      "kind": "long",
+      "where": "recipe",
+      "detail": "642 words"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/recipe?r=aut-pumpkin-black-bean-chilli",
+      "detail": "\"Save\" was off the bottom of the screen"
+    },
+    {
+      "kind": "axe:label-content-name-mismatch",
+      "where": "plan-this-week",
+      "detail": "1× serious (e.g. .plan-home-row)"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/plan-this-week",
+      "detail": "\"Add these to the plan\" was off the bottom of the screen"
+    },
+    {
+      "kind": "loop",
+      "where": "/plan-this-week",
+      "detail": "back on the same screen three times trying to \"Have the rest on Wednesday from the freezer\""
+    },
+    {
+      "kind": "loop",
+      "where": "/recipe?r=op-green-chickpea&e=b14dee57-f73c-413c-9f73-20e8532ed729",
+      "detail": "back on the same screen three times trying to \"Have the rest on Wednesday from the freezer\""
+    },
+    {
+      "kind": "gave-up",
+      "where": "/recipe?r=op-green-chickpea&e=b14dee57-f73c-413c-9f73-20e8532ed729",
+      "detail": "couldn't \"Have the rest on Wednesday from the freezer\" in 12 taps"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "kitchen",
+    "library",
+    "recipe",
+    "recipe › Make Pumpkin and black bean ch",
+    "plan-this-week",
+    "plan-this-week › Fill the open dinners",
+    "recipe › Add Thai green chickpea curry "
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "Plan a big chilli on Sunday",
+      "route": "/dashboard",
+      "tapped": "Kitchen",
+      "why": "words",
+      "ms": 622
+    },
+    {
+      "goal": "Plan a big chilli on Sunday",
+      "route": "/kitchen",
+      "tapped": "Community library Recipes that come with the app, ready to c",
+      "why": "words",
+      "ms": 647
+    },
+    {
+      "goal": "Plan a big chilli on Sunday",
+      "route": "/library",
+      "typed": "chilli",
+      "into": "name or ingredient Search  search"
+    },
+    {
+      "goal": "Plan a big chilli on Sunday",
+      "route": "/library?q=chilli",
+      "tapped": "Pumpkin and black bean chilli",
+      "why": "first result",
+      "ms": 615
+    },
+    {
+      "goal": "Plan a big chilli on Sunday",
+      "route": "/recipe?r=aut-pumpkin-black-bean-chilli",
+      "tapped": "Make it",
+      "why": "words",
+      "ms": 768
+    },
+    {
+      "goal": "Plan a big chilli on Sunday",
+      "route": "/recipe?r=aut-pumpkin-black-bean-chilli",
+      "tapped": "Sunday 20 December",
+      "why": "words",
+      "ms": 609
+    },
+    {
+      "goal": "Plan a big chilli on Sunday",
+      "route": "/recipe?r=aut-pumpkin-black-bean-chilli",
+      "tapped": "Save",
+      "why": "words",
+      "ms": 611
+    },
+    {
+      "goal": "Have the rest on Wednesday from the freezer",
+      "route": "/recipe?r=aut-pumpkin-black-bean-chilli",
+      "tapped": "Plan",
+      "why": "words",
+      "ms": 918
+    },
+    {
+      "goal": "Have the rest on Wednesday from the freezer",
+      "route": "/plan-this-week",
+      "tapped": "Wed 16: Wednesday 16 December, nothing planned",
+      "why": "words",
+      "ms": 771
+    },
+    {
+      "goal": "Have the rest on Wednesday from the freezer",
+      "route": "/plan-this-week",
+      "tapped": "Fill 5 open dinners",
+      "why": "words",
+      "ms": 771
+    },
+    {
+      "goal": "Have the rest on Wednesday from the freezer",
+      "route": "/plan-this-week",
+      "tapped": "Another idea for Wed 16 dinner",
+      "why": "words",
+      "ms": 614
+    },
+    {
+      "goal": "Have the rest on Wednesday from the freezer",
+      "route": "/plan-this-week",
+      "tapped": "Add these to the plan",
+      "why": "words",
+      "ms": 767
+    },
+    {
+      "goal": "Have the rest on Wednesday from the freezer",
+      "route": "/plan-this-week",
+      "tapped": "Open Wednesday’s recipe",
+      "why": "words",
+      "ms": 612
+    },
+    {
+      "goal": "Have the rest on Wednesday from the freezer",
+      "route": "/recipe?r=op-green-chickpea&e=b14dee57-f73c-413c-9f73-20e8532ed729",
+      "tapped": "Add to plan",
+      "why": "words",
+      "ms": 765
+    },
+    {
+      "goal": "Have the rest on Wednesday from the freezer",
+      "route": "/recipe?r=op-green-chickpea&e=b14dee57-f73c-413c-9f73-20e8532ed729",
+      "tapped": "Wed 16 Dec",
+      "why": "words",
+      "ms": 614
+    },
+    {
+      "goal": "Have the rest on Wednesday from the freezer",
+      "route": "/recipe?r=op-green-chickpea&e=b14dee57-f73c-413c-9f73-20e8532ed729",
+      "tapped": "Put on Wednesday 16 December",
+      "why": "words",
+      "ms": 614
+    },
+    {
+      "goal": "Have the rest on Wednesday from the freezer",
+      "route": "/recipe?r=op-green-chickpea&e=b14dee57-f73c-413c-9f73-20e8532ed729",
+      "tapped": "Plan",
+      "why": "words",
+      "ms": 764
+    },
+    {
+      "goal": "Have the rest on Wednesday from the freezer",
+      "route": "/plan-this-week",
+      "tapped": "Wed 16: Wednesday 16 December, 2 planned",
+      "why": "words",
+      "ms": 765
+    },
+    {
+      "goal": "Have the rest on Wednesday from the freezer",
+      "route": "/plan-this-week",
+      "tapped": "Open Wednesday’s recipe",
+      "why": "words",
+      "ms": 614
+    }
+  ],
+  "ran": "2026-12-14T07:59:12.050Z",
+  "secs": 60
+}

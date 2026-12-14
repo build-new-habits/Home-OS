@@ -1,0 +1,229 @@
+{
+  "id": "gita",
+  "who": "Gita, vegetarian family of four",
+  "tier": "free",
+  "goals": [
+    {
+      "say": "Check it knows we’re vegetarian",
+      "ok": true,
+      "taps": 1,
+      "ideal": 3,
+      "secs": 1
+    },
+    {
+      "say": "Get a dinner sorted for tonight",
+      "ok": false,
+      "taps": 15,
+      "ideal": 5,
+      "secs": 17
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "two-buttons",
+      "where": "settings",
+      "detail": "\"\", \"\", \"\", \"Make an account\""
+    },
+    {
+      "kind": "long",
+      "where": "settings",
+      "detail": "432 words"
+    },
+    {
+      "kind": "crowded",
+      "where": "settings",
+      "detail": "49 controls"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/settings",
+      "detail": "\"+ Add someone who eats with you\" was off the bottom of the screen"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/settings",
+      "detail": "\"Add to household\" was off the bottom of the screen"
+    },
+    {
+      "kind": "loop",
+      "where": "/settings",
+      "detail": "back on the same screen three times trying to \"Get a dinner sorted for tonight\""
+    },
+    {
+      "kind": "nothing",
+      "where": "/settings",
+      "detail": "tapping \"Add to household\" changed nothing you could see"
+    },
+    {
+      "kind": "long",
+      "where": "meal-coach",
+      "detail": "319 words"
+    },
+    {
+      "kind": "crowded",
+      "where": "meal-coach",
+      "detail": "89 controls"
+    },
+    {
+      "kind": "loop",
+      "where": "/meal-coach?for=dinner",
+      "detail": "back on the same screen three times trying to \"Get a dinner sorted for tonight\""
+    },
+    {
+      "kind": "two-buttons",
+      "where": "recipe",
+      "detail": "\"Add to plan\", \"Start cooking\""
+    },
+    {
+      "kind": "long",
+      "where": "recipe",
+      "detail": "320 words"
+    },
+    {
+      "kind": "gave-up",
+      "where": "/recipe?r=basic-scrambled-eggs",
+      "detail": "couldn't \"Get a dinner sorted for tonight\" in 15 taps"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "settings",
+    "hearth",
+    "meals-home",
+    "meal-coach",
+    "meal-coach-results",
+    "recipe",
+    "recipe › Add Scrambled eggs to the plan"
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "Check it knows we’re vegetarian",
+      "route": "/dashboard",
+      "tapped": "Settings",
+      "why": "words",
+      "ms": 614
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/settings",
+      "tapped": "+ Add someone who eats with you",
+      "why": "words",
+      "ms": 614
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/settings",
+      "tapped": "Add to household",
+      "why": "words",
+      "ms": 612
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/settings",
+      "tapped": "Add to household",
+      "why": "words",
+      "ms": 615
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/settings",
+      "tapped": "Free and Hearth",
+      "why": "guess",
+      "ms": 615
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/hearth",
+      "tapped": "Back to Meals",
+      "why": "words",
+      "ms": 764
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/meals-home",
+      "tapped": "Help me choose A few taps, and the recipes that fit: what it",
+      "why": "words",
+      "ms": 952
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/meal-coach",
+      "tapped": "Dinner, 386 recipes",
+      "why": "words",
+      "ms": 617
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/meal-coach",
+      "tapped": "Show 386 recipes",
+      "why": "words",
+      "ms": 764
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/meal-coach-results?for=dinner",
+      "tapped": "Change my answers",
+      "why": "words",
+      "ms": 766
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/meal-coach?for=dinner",
+      "tapped": "Any, 2239 recipes",
+      "why": "guess",
+      "ms": 617
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/meal-coach?for=dinner",
+      "tapped": "Dinner, 386 recipes",
+      "why": "words",
+      "ms": 614
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/meal-coach?for=dinner",
+      "tapped": "Breakfast, 95 recipes",
+      "why": "guess",
+      "ms": 613
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/meal-coach?for=dinner",
+      "tapped": "Show 95 recipes",
+      "why": "words",
+      "ms": 611
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/meal-coach-results?for=breakfast",
+      "tapped": "Scrambled eggs",
+      "why": "guess",
+      "ms": 619
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/recipe?r=basic-scrambled-eggs",
+      "tapped": "Add to plan",
+      "why": "words",
+      "ms": 767
+    }
+  ],
+  "ran": "2026-12-14T07:52:11.775Z",
+  "secs": 23
+}

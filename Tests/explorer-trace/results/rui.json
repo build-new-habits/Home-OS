@@ -1,0 +1,204 @@
+{
+  "id": "rui",
+  "who": "Rui, uses a keyboard, not a mouse or touch",
+  "tier": "free",
+  "goals": [
+    {
+      "say": "Get a dinner sorted for tonight",
+      "ok": true,
+      "taps": 12,
+      "ideal": 5,
+      "secs": 10
+    },
+    {
+      "say": "See how to cook it",
+      "ok": true,
+      "taps": 1,
+      "ideal": 2,
+      "secs": 1
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "long",
+      "where": "plan-choose",
+      "detail": "1485 words"
+    },
+    {
+      "kind": "crowded",
+      "where": "plan-choose",
+      "detail": "77 controls"
+    },
+    {
+      "kind": "loop",
+      "where": "/plan-choose",
+      "detail": "back on the same screen three times trying to \"Get a dinner sorted for tonight\""
+    },
+    {
+      "kind": "keyboard",
+      "where": "/plan-choose",
+      "detail": "can't see where focus is on \"My meals\""
+    },
+    {
+      "kind": "keyboard",
+      "where": "/plan-choose",
+      "detail": "can't see where focus is on \"Everything\""
+    },
+    {
+      "kind": "keyboard",
+      "where": "/plan-choose",
+      "detail": "can't see where focus is on \"Library\""
+    },
+    {
+      "kind": "nothing",
+      "where": "/plan-choose",
+      "detail": "tapping \"Library\" changed nothing you could see"
+    },
+    {
+      "kind": "keyboard",
+      "where": "/plan-choose",
+      "detail": "can't see where focus is on \"Meat\""
+    },
+    {
+      "kind": "keyboard",
+      "where": "/plan-choose",
+      "detail": "can't see where focus is on \"Browned beef mince Library · Basics · se\""
+    },
+    {
+      "kind": "hunt",
+      "where": "/plan-plate?d=2026-12-14&s=dinner",
+      "detail": "\"Get a dinner sorted for tonight\" took 12 taps (a good app: 5)"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/plan-plate?d=2026-12-14&s=dinner",
+      "detail": "\"Open the recipe\" was off the bottom of the screen"
+    },
+    {
+      "kind": "two-buttons",
+      "where": "recipe",
+      "detail": "\"Add to plan\", \"Start cooking\""
+    },
+    {
+      "kind": "long",
+      "where": "recipe",
+      "detail": "392 words"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "plan-choose",
+    "plan-plate",
+    "recipe"
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/dashboard",
+      "tapped": "Choose tonight’s dinner",
+      "why": "words",
+      "ms": 790
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "Back to the plan",
+      "why": "guess",
+      "ms": 940
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-plate?d=2026-12-14&s=dinner",
+      "tapped": "Add",
+      "why": "words",
+      "ms": 613
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-plate?d=2026-12-14&s=dinner",
+      "tapped": "+ Meal from recipes",
+      "why": "words",
+      "ms": 658
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "Cheapest first",
+      "why": "guess",
+      "ms": 615
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "My meals",
+      "why": "guess",
+      "ms": 612
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "Everything",
+      "why": "guess",
+      "ms": 616
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "Library",
+      "why": "guess",
+      "ms": 619
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "More filters",
+      "why": "guess",
+      "ms": 614
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "Meat",
+      "why": "guess",
+      "ms": 615
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "More filters (1 on)",
+      "why": "guess",
+      "ms": 768
+    },
+    {
+      "goal": "Get a dinner sorted for tonight",
+      "route": "/plan-choose",
+      "tapped": "Browned beef mince Library · Basics · serves 4 £ Budget Stea",
+      "why": "guess",
+      "ms": 943
+    },
+    {
+      "goal": "See how to cook it",
+      "route": "/plan-plate?d=2026-12-14&s=dinner",
+      "tapped": "Open the recipe",
+      "why": "words",
+      "ms": 614
+    }
+  ],
+  "ran": "2026-12-14T07:51:29.038Z",
+  "secs": 17
+}

@@ -1,0 +1,409 @@
+{
+  "id": "jordan",
+  "who": "Jordan, 19, student, cooks for one on a budget",
+  "tier": "free",
+  "goals": [
+    {
+      "say": "Find a cheap dinner I can make",
+      "ok": false,
+      "taps": 12,
+      "ideal": 4,
+      "secs": 15
+    },
+    {
+      "say": "Put it on Tuesday",
+      "ok": false,
+      "taps": 12,
+      "ideal": 3,
+      "secs": 16
+    },
+    {
+      "say": "See what I need to buy",
+      "ok": false,
+      "taps": 12,
+      "ideal": 1,
+      "secs": 13
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "long",
+      "where": "library",
+      "detail": "1244 words"
+    },
+    {
+      "kind": "crowded",
+      "where": "library",
+      "detail": "118 controls"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/library",
+      "detail": "\"Your recipes\" was off the bottom of the screen"
+    },
+    {
+      "kind": "loop",
+      "where": "/library",
+      "detail": "back on the same screen three times trying to \"Find a cheap dinner I can make\""
+    },
+    {
+      "kind": "long",
+      "where": "meal-coach",
+      "detail": "314 words"
+    },
+    {
+      "kind": "crowded",
+      "where": "meal-coach",
+      "detail": "88 controls"
+    },
+    {
+      "kind": "gave-up",
+      "where": "/meal-coach",
+      "detail": "couldn't \"Find a cheap dinner I can make\" in 12 taps"
+    },
+    {
+      "kind": "nothing",
+      "where": "/plan-plate?d=2026-12-14&s=dinner",
+      "detail": "tapping \"Add\" changed nothing you could see"
+    },
+    {
+      "kind": "loop",
+      "where": "/plan-plate?d=2026-12-14&s=dinner",
+      "detail": "back on the same screen three times trying to \"Put it on Tuesday\""
+    },
+    {
+      "kind": "loop",
+      "where": "/plan-this-week",
+      "detail": "back on the same screen three times trying to \"Put it on Tuesday\""
+    },
+    {
+      "kind": "long",
+      "where": "plan-choose",
+      "detail": "1485 words"
+    },
+    {
+      "kind": "crowded",
+      "where": "plan-choose",
+      "detail": "77 controls"
+    },
+    {
+      "kind": "nothing",
+      "where": "/plan-plate?d=2026-12-15&s=dinner",
+      "detail": "tapping \"Add to the plate\" changed nothing you could see"
+    },
+    {
+      "kind": "gave-up",
+      "where": "/plan-plate?d=2026-12-15&s=dinner",
+      "detail": "couldn't \"Put it on Tuesday\" in 12 taps"
+    },
+    {
+      "kind": "loop",
+      "where": "/plan-plate?d=2026-12-15&s=dinner",
+      "detail": "back on the same screen three times trying to \"See what I need to buy\""
+    },
+    {
+      "kind": "two-buttons",
+      "where": "foods",
+      "detail": "\"Scan a barcode\", \"\""
+    },
+    {
+      "kind": "loop",
+      "where": "/shopping",
+      "detail": "back on the same screen three times trying to \"See what I need to buy\""
+    },
+    {
+      "kind": "gave-up",
+      "where": "/shopping",
+      "detail": "couldn't \"See what I need to buy\" in 12 taps"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "kitchen",
+    "library",
+    "meals",
+    "meals-match",
+    "library › This is part of Hearth",
+    "hearth",
+    "meals-home",
+    "meal-coach",
+    "plan-this-week",
+    "plan-plate",
+    "plan-choose",
+    "plan-plate › Add an item",
+    "shopping",
+    "shopping › Shop",
+    "foods"
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "Find a cheap dinner I can make",
+      "route": "/dashboard",
+      "tapped": "Kitchen",
+      "why": "words",
+      "ms": 612
+    },
+    {
+      "goal": "Find a cheap dinner I can make",
+      "route": "/kitchen",
+      "tapped": "Community library Recipes that come with the app, ready to c",
+      "why": "words",
+      "ms": 692
+    },
+    {
+      "goal": "Find a cheap dinner I can make",
+      "route": "/library",
+      "tapped": "Your recipes",
+      "why": "words",
+      "ms": 784
+    },
+    {
+      "goal": "Find a cheap dinner I can make",
+      "route": "/meals",
+      "tapped": "What could I make? Recipes you could cook from the cupboards",
+      "why": "words",
+      "ms": 633
+    },
+    {
+      "goal": "Find a cheap dinner I can make",
+      "route": "/meals-match",
+      "tapped": "Kitchen",
+      "why": "words",
+      "ms": 613
+    },
+    {
+      "goal": "Find a cheap dinner I can make",
+      "route": "/kitchen",
+      "tapped": "Community library Recipes that come with the app, ready to c",
+      "why": "words",
+      "ms": 614
+    },
+    {
+      "goal": "Find a cheap dinner I can make",
+      "route": "/library",
+      "tapped": "Your recipes",
+      "why": "words",
+      "ms": 612
+    },
+    {
+      "goal": "Find a cheap dinner I can make",
+      "route": "/meals",
+      "tapped": "Community library Recipes to add from, ready to cook. ›",
+      "why": "words",
+      "ms": 616
+    },
+    {
+      "goal": "Find a cheap dinner I can make",
+      "route": "/library",
+      "tapped": "What Hearth opens",
+      "why": "guess",
+      "ms": 766
+    },
+    {
+      "goal": "Find a cheap dinner I can make",
+      "route": "/library",
+      "tapped": "See Hearth",
+      "why": "words",
+      "ms": 611
+    },
+    {
+      "goal": "Find a cheap dinner I can make",
+      "route": "/hearth",
+      "tapped": "Back to Meals",
+      "why": "words",
+      "ms": 615
+    },
+    {
+      "goal": "Find a cheap dinner I can make",
+      "route": "/meals-home",
+      "tapped": "Help me choose A few taps, and the recipes that fit: what it",
+      "why": "words",
+      "ms": 879
+    },
+    {
+      "goal": "Put it on Tuesday",
+      "route": "/meal-coach",
+      "tapped": "Plan",
+      "why": "words",
+      "ms": 923
+    },
+    {
+      "goal": "Put it on Tuesday",
+      "route": "/plan-this-week",
+      "tapped": "Add tonight’s dinner",
+      "why": "words",
+      "ms": 1047
+    },
+    {
+      "goal": "Put it on Tuesday",
+      "route": "/plan-plate?d=2026-12-14&s=dinner",
+      "tapped": "Add",
+      "why": "words",
+      "ms": 619
+    },
+    {
+      "goal": "Put it on Tuesday",
+      "route": "/plan-plate?d=2026-12-14&s=dinner",
+      "tapped": "Add",
+      "why": "words",
+      "ms": 617
+    },
+    {
+      "goal": "Put it on Tuesday",
+      "route": "/plan-plate?d=2026-12-14&s=dinner",
+      "tapped": "Plan",
+      "why": "words",
+      "ms": 770
+    },
+    {
+      "goal": "Put it on Tuesday",
+      "route": "/plan-this-week",
+      "tapped": "Tue 15: Tuesday 15 December, nothing planned",
+      "why": "words",
+      "ms": 794
+    },
+    {
+      "goal": "Put it on Tuesday",
+      "route": "/plan-this-week",
+      "tapped": "Add Tuesday’s dinner",
+      "why": "words",
+      "ms": 964
+    },
+    {
+      "goal": "Put it on Tuesday",
+      "route": "/plan-plate?d=2026-12-15&s=dinner",
+      "tapped": "+ Meal from recipes",
+      "why": "guess",
+      "ms": 617
+    },
+    {
+      "goal": "Put it on Tuesday",
+      "route": "/plan-choose",
+      "tapped": "Back to the plan",
+      "why": "words",
+      "ms": 1061
+    },
+    {
+      "goal": "Put it on Tuesday",
+      "route": "/plan-plate?d=2026-12-15&s=dinner",
+      "tapped": "+ Item broccoli, chips",
+      "why": "guess",
+      "ms": 785
+    },
+    {
+      "goal": "Put it on Tuesday",
+      "route": "/plan-plate?d=2026-12-15&s=dinner",
+      "tapped": "Add to the plate",
+      "why": "words",
+      "ms": 612
+    },
+    {
+      "goal": "Put it on Tuesday",
+      "route": "/plan-plate?d=2026-12-15&s=dinner",
+      "tapped": "Add to the plate",
+      "why": "words",
+      "ms": 619
+    },
+    {
+      "goal": "See what I need to buy",
+      "route": "/plan-plate?d=2026-12-15&s=dinner",
+      "tapped": "Add to the plate",
+      "why": "words",
+      "ms": 614
+    },
+    {
+      "goal": "See what I need to buy",
+      "route": "/plan-plate?d=2026-12-15&s=dinner",
+      "tapped": "Quick steps",
+      "why": "guess",
+      "ms": 617
+    },
+    {
+      "goal": "See what I need to buy",
+      "route": "/plan-plate?d=2026-12-15&s=dinner",
+      "tapped": "Just the name",
+      "why": "guess",
+      "ms": 614
+    },
+    {
+      "goal": "See what I need to buy",
+      "route": "/plan-plate?d=2026-12-15&s=dinner",
+      "tapped": "Find a recipe",
+      "why": "guess",
+      "ms": 613
+    },
+    {
+      "goal": "See what I need to buy",
+      "route": "/plan-plate?d=2026-12-15&s=dinner",
+      "tapped": "Close",
+      "why": "guess",
+      "ms": 613
+    },
+    {
+      "goal": "See what I need to buy",
+      "route": "/plan-plate?d=2026-12-15&s=dinner",
+      "tapped": "Shop",
+      "why": "words",
+      "ms": 772
+    },
+    {
+      "goal": "See what I need to buy",
+      "route": "/shopping",
+      "tapped": "To buy",
+      "why": "words",
+      "ms": 611
+    },
+    {
+      "goal": "See what I need to buy",
+      "route": "/shopping",
+      "tapped": "More: send the list, add from the plan, arrange",
+      "why": "words",
+      "ms": 774
+    },
+    {
+      "goal": "See what I need to buy",
+      "route": "/shopping",
+      "tapped": "Things you buy",
+      "why": "words",
+      "ms": 611
+    },
+    {
+      "goal": "See what I need to buy",
+      "route": "/foods",
+      "tapped": "Shop",
+      "why": "words",
+      "ms": 768
+    },
+    {
+      "goal": "See what I need to buy",
+      "route": "/shopping",
+      "tapped": "To buy",
+      "why": "words",
+      "ms": 613
+    },
+    {
+      "goal": "See what I need to buy",
+      "route": "/shopping",
+      "tapped": "More: send the list, add from the plan, arrange",
+      "why": "words",
+      "ms": 768
+    }
+  ],
+  "ran": "2026-12-14T07:53:22.861Z",
+  "secs": 49
+}

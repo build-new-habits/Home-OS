@@ -1,0 +1,201 @@
+{
+  "id": "helen",
+  "who": "Helen, hosting Christmas for six",
+  "tier": "hearth",
+  "goals": [
+    {
+      "say": "Find a Christmas dinner menu",
+      "ok": true,
+      "taps": 3,
+      "ideal": 3,
+      "secs": 4
+    },
+    {
+      "say": "Put the whole menu on Christmas Day",
+      "ok": false,
+      "taps": 12,
+      "ideal": 3,
+      "secs": 14
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "leak",
+      "where": "menus",
+      "detail": "\"vol-au-vents\" on screen"
+    },
+    {
+      "kind": "long",
+      "where": "menus",
+      "detail": "5073 words"
+    },
+    {
+      "kind": "crowded",
+      "where": "menus",
+      "detail": "138 controls"
+    },
+    {
+      "kind": "axe:label-content-name-mismatch",
+      "where": "menu",
+      "detail": "3× serious (e.g. section[aria-labelledby=\"menu-starter-h\"] > .menu-course-add)"
+    },
+    {
+      "kind": "loop",
+      "where": "/menu?o=christmas&m=traditional-christmas-day",
+      "detail": "back on the same screen three times trying to \"Put the whole menu on Christmas Day\""
+    },
+    {
+      "kind": "axe:label-content-name-mismatch",
+      "where": "menu › Add to a list",
+      "detail": "1× serious (e.g. button[aria-label=\"Add to Snack ideas\"])"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/menu?o=christmas&m=traditional-christmas-day",
+      "detail": "\"Add the main, Roast turkey crown with lemon and th\" was off the bottom of the screen"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/menu?o=christmas&m=traditional-christmas-day",
+      "detail": "\"Add the pudding, Christmas pudding, to a menu of y\" was off the bottom of the screen"
+    },
+    {
+      "kind": "gave-up",
+      "where": "/menu?o=christmas&m=traditional-christmas-day",
+      "detail": "couldn't \"Put the whole menu on Christmas Day\" in 12 taps"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "kitchen",
+    "occasions",
+    "menus",
+    "menu",
+    "menu › Add to your menu",
+    "menu › Add to a list"
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "Find a Christmas dinner menu",
+      "route": "/dashboard",
+      "tapped": "Kitchen",
+      "why": "words",
+      "ms": 612
+    },
+    {
+      "goal": "Find a Christmas dinner menu",
+      "route": "/kitchen",
+      "tapped": "Menus Build your own, or pick one for any season or occasion",
+      "why": "words",
+      "ms": 766
+    },
+    {
+      "goal": "Find a Christmas dinner menu",
+      "route": "/occasions",
+      "tapped": "Christmas menus Starter to pudding, every kind of Christmas ",
+      "why": "words",
+      "ms": 767
+    },
+    {
+      "goal": "Put the whole menu on Christmas Day",
+      "route": "/menus?o=christmas",
+      "tapped": "Traditional Christmas Day Turkey with every trimming, from s",
+      "why": "words",
+      "ms": 611
+    },
+    {
+      "goal": "Put the whole menu on Christmas Day",
+      "route": "/menu?o=christmas&m=traditional-christmas-day",
+      "tapped": "Add this menu to My meals",
+      "why": "words",
+      "ms": 764
+    },
+    {
+      "goal": "Put the whole menu on Christmas Day",
+      "route": "/menu?o=christmas&m=traditional-christmas-day",
+      "tapped": "Add the starter, Spiced parsnip and apple soup, to a menu of",
+      "why": "words",
+      "ms": 769
+    },
+    {
+      "goal": "Put the whole menu on Christmas Day",
+      "route": "/menu?o=christmas&m=traditional-christmas-day",
+      "tapped": "+ A new menu",
+      "why": "words",
+      "ms": 764
+    },
+    {
+      "goal": "Put the whole menu on Christmas Day",
+      "route": "/menu?o=christmas&m=traditional-christmas-day",
+      "tapped": "Add Spiced parsnip and apple soup to a list, such as lunch i",
+      "why": "words",
+      "ms": 922
+    },
+    {
+      "goal": "Put the whole menu on Christmas Day",
+      "route": "/menu?o=christmas&m=traditional-christmas-day",
+      "tapped": "Add to Breakfast ideas",
+      "why": "words",
+      "ms": 767
+    },
+    {
+      "goal": "Put the whole menu on Christmas Day",
+      "route": "/menu?o=christmas&m=traditional-christmas-day",
+      "tapped": "Add the main, Roast turkey crown with lemon and thyme, to a ",
+      "why": "words",
+      "ms": 766
+    },
+    {
+      "goal": "Put the whole menu on Christmas Day",
+      "route": "/menu?o=christmas&m=traditional-christmas-day",
+      "tapped": "My starter menu Adds a main",
+      "why": "words",
+      "ms": 767
+    },
+    {
+      "goal": "Put the whole menu on Christmas Day",
+      "route": "/menu?o=christmas&m=traditional-christmas-day",
+      "tapped": "Add Roast turkey crown with lemon and thyme to a list, such ",
+      "why": "words",
+      "ms": 918
+    },
+    {
+      "goal": "Put the whole menu on Christmas Day",
+      "route": "/menu?o=christmas&m=traditional-christmas-day",
+      "tapped": "Add to Lunch ideas",
+      "why": "words",
+      "ms": 769
+    },
+    {
+      "goal": "Put the whole menu on Christmas Day",
+      "route": "/menu?o=christmas&m=traditional-christmas-day",
+      "tapped": "Add the pudding, Christmas pudding, to a menu of yours, with",
+      "why": "words",
+      "ms": 763
+    },
+    {
+      "goal": "Put the whole menu on Christmas Day",
+      "route": "/menu?o=christmas&m=traditional-christmas-day",
+      "tapped": "My starter menu Adds a pudding",
+      "why": "words",
+      "ms": 762
+    }
+  ],
+  "ran": "2026-12-14T07:58:12.514Z",
+  "secs": 24
+}

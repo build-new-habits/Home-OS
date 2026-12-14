@@ -1,0 +1,90 @@
+{
+  "id": "hamid",
+  "who": "Hamid, likes to read the help first",
+  "tier": "free",
+  "goals": [
+    {
+      "say": "Find out how to plan a week",
+      "ok": true,
+      "taps": 4,
+      "ideal": 3,
+      "secs": 6
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "long",
+      "where": "plan-choose",
+      "detail": "1485 words"
+    },
+    {
+      "kind": "crowded",
+      "where": "plan-choose",
+      "detail": "77 controls"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/plan-choose",
+      "detail": "\"Pumpkin and black bean chilli Library · Autumn · s\" was off the bottom of the screen"
+    },
+    {
+      "kind": "axe:label-content-name-mismatch",
+      "where": "plan-this-week",
+      "detail": "1× serious (e.g. .plan-home-row)"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "plan-choose",
+    "plan-plate",
+    "plan-this-week",
+    "help"
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "Find out how to plan a week",
+      "route": "/dashboard",
+      "tapped": "Plan tomorrow’s dinner",
+      "why": "words",
+      "ms": 957
+    },
+    {
+      "goal": "Find out how to plan a week",
+      "route": "/plan-choose",
+      "tapped": "Pumpkin and black bean chilli Library · Autumn · serves 6 £ ",
+      "why": "words",
+      "ms": 952
+    },
+    {
+      "goal": "Find out how to plan a week",
+      "route": "/plan-plate?d=2026-12-15&s=dinner",
+      "tapped": "Plan",
+      "why": "words",
+      "ms": 921
+    },
+    {
+      "goal": "Find out how to plan a week",
+      "route": "/plan-this-week?d=2026-12-15",
+      "tapped": "Help",
+      "why": "words",
+      "ms": 617
+    }
+  ],
+  "ran": "2026-12-14T07:52:20.933Z",
+  "secs": 9
+}

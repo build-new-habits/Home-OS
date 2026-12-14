@@ -1,0 +1,128 @@
+{
+  "id": "lou",
+  "who": "Lou, has a guinea pig called Nibbles",
+  "tier": "free",
+  "goals": [
+    {
+      "say": "Add my guinea pig so I remember to clean the cage",
+      "ok": true,
+      "taps": 10,
+      "ideal": 7,
+      "secs": 14
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/dashboard",
+      "detail": "\"+ Upkeep Set up your home in a minute ›\" was off the bottom of the screen"
+    },
+    {
+      "kind": "loop",
+      "where": "/upkeep",
+      "detail": "back on the same screen three times trying to \"Add my guinea pig so I remember to clean the cage\""
+    },
+    {
+      "kind": "below-fold",
+      "where": "/upkeep",
+      "detail": "\"Rooms, pets and times of year Rename rooms, how ti\" was off the bottom of the screen"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "upkeep",
+    "upkeep-setup",
+    "upkeep-last",
+    "upkeep-rooms",
+    "upkeep-pets"
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "Add my guinea pig so I remember to clean the cage",
+      "route": "/dashboard",
+      "tapped": "+ Upkeep Set up your home in a minute ›",
+      "why": "words",
+      "ms": 616
+    },
+    {
+      "goal": "Add my guinea pig so I remember to clean the cage",
+      "route": "/upkeep",
+      "tapped": "Set up my home",
+      "why": "words",
+      "ms": 634
+    },
+    {
+      "goal": "Add my guinea pig so I remember to clean the cage",
+      "route": "/upkeep-setup",
+      "tapped": "Upkeep",
+      "why": "words",
+      "ms": 616
+    },
+    {
+      "goal": "Add my guinea pig so I remember to clean the cage",
+      "route": "/upkeep",
+      "tapped": "Set up my home",
+      "why": "words",
+      "ms": 615
+    },
+    {
+      "goal": "Add my guinea pig so I remember to clean the cage",
+      "route": "/upkeep-setup",
+      "tapped": "Next: when did you last…?",
+      "why": "words",
+      "ms": 774
+    },
+    {
+      "goal": "Add my guinea pig so I remember to clean the cage",
+      "route": "/upkeep-last",
+      "tapped": "Set up my jobs",
+      "why": "words",
+      "ms": 767
+    },
+    {
+      "goal": "Add my guinea pig so I remember to clean the cage",
+      "route": "/upkeep",
+      "tapped": "Rooms, pets and times of year Rename rooms, how tidy you lik",
+      "why": "words",
+      "ms": 618
+    },
+    {
+      "goal": "Add my guinea pig so I remember to clean the cage",
+      "route": "/upkeep-rooms",
+      "tapped": "Your pets Who lives with you, and what they need ›",
+      "why": "words",
+      "ms": 619
+    },
+    {
+      "goal": "Add my guinea pig so I remember to clean the cage",
+      "route": "/upkeep-pets",
+      "tapped": "Guinea pig",
+      "why": "words",
+      "ms": 625
+    },
+    {
+      "goal": "Add my guinea pig so I remember to clean the cage",
+      "route": "/upkeep-pets",
+      "tapped": "Spot-clean the hutch Every day · 5 min",
+      "why": "words",
+      "ms": 619
+    }
+  ],
+  "ran": "2026-12-14T07:53:09.650Z",
+  "secs": 18
+}
