@@ -1,4 +1,5 @@
-// js/views/upkeepLog.js — 28 Nov 2026 v1
+// js/views/upkeepLog.js — 14 Dec 2026 v2
+// v2: "‹ Upkeep", not "‹ Today" (the app's Today is a different place; friction trace N5).
 // Phase 46. Upkeep › Did something else? (#/upkeep-log)
 //
 // Every job, by room, one tap to count it done today, with Undo. This is
@@ -19,7 +20,7 @@ export function render(mountEl) {
   const today = isoToday();
   let jobs = []; let done = [];
 
-  mountEl.appendChild(el('a', { class: 'back-link', href: ROUTES.today, text: 'Today' }));
+  mountEl.appendChild(el('a', { class: 'back-link', href: ROUTES.today, text: 'Upkeep' }));
   mountEl.appendChild(el('h1', { text: 'What did you do?' }));
   mountEl.appendChild(el('p', { class: 'field-hint', text: 'Tap a job to count it as done today. Undo is on the message that follows.' }));
   const body = el('div', { class: 'upkeep' });

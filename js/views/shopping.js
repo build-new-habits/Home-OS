@@ -1,4 +1,5 @@
-// js/views/shopping.js — 03 Oct 2026 v11
+// js/views/shopping.js — 14 Dec 2026 v12
+// v12: Add to the list has a back link, "‹ Shop" (friction trace N4).
 // v11: kitchen-only mode hands the list over to views/kitchenShop.js (K8).
 // Replaces the Phase 2 stub, whole.
 //
@@ -565,6 +566,7 @@ export function render(mountEl, { section = 'list' } = {}) {
     // The form, and the one-tap starter set, at the top of a page that has
     // nothing else on it.
     mountEl.replaceChildren();
+    mountEl.appendChild(el('a', { class: 'back-link', href: '#/shopping', text: 'Shop' }));
     mountEl.appendChild(pageHeading('Add to the list', 'shopping'));
     mountEl.appendChild(el('p', {
       class: 'field-hint',

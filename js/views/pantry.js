@@ -1,4 +1,5 @@
-// js/views/pantry.js — 26 Nov 2026 v25
+// js/views/pantry.js — 14 Dec 2026 v26
+// v26: each pantry page has its own heading and "‹ Pantry" (friction trace).
 // v25: Free keeps 30 things in the pantry; adding past that shows the Hearth card (Phase 36a).
 // v24: What's in is grouped by kind (Dairy, Meat, Tinned…), not by place.
 // v23: use-soon items open the item's sheet; the sheet offers ways to use it.
@@ -163,7 +164,15 @@ export function render(mountEl, { section = 'hub' } = {}) {
   let foods = [];
   const justAdded = [];  // stock ids added this session, newest first
 
-  mountEl.appendChild(pageHeading('Pantry', 'pantry'));
+  // v26 (friction trace N4, N6): a pantry page says what it is and how to get
+  // back. Every one of them used to be headed "Pantry", with no way back.
+  const ownPage = PANTRY_PAGES.find((p) => p.path === `pantry-${section}`);
+  if (section !== 'hub' && ownPage) {
+    mountEl.appendChild(el('a', { class: 'back-link', href: '#/pantry', text: 'Pantry' }));
+    mountEl.appendChild(pageHeading(ownPage.title, 'pantry'));
+  } else {
+    mountEl.appendChild(pageHeading('Pantry', 'pantry'));
+  }
 
   const offlineNote = el('p', { class: 'field-hint' });
   offlineNote.hidden = true;

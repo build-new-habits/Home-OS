@@ -1,4 +1,5 @@
-// service-worker.js — 14 Dec 2026 v237
+// service-worker.js — 14 Dec 2026 v238
+// v238: cache v312, friction trace on Shop, Upkeep and Lists: every back link goes where you came from (cameFrom v2, app v13); pantry pages and Add to the list have a way back; The week and Seasons are pages, not tabs; one big button on Upkeep and a list.
 // v237: cache v311, cooking names read well ("butter", not "block butter"; lib/stepWords v2).
 // v236: cache v310, timeline step names match the recipe (lib/stepWords.js, new; planCook v4, recipe v34); the recipe says who it's for; the plate's number follows its sheet (planPlate v14).
 // v235: cache v309, friction fixes: back goes where you came from (lib/cameFrom.js, new; recipe v33, app v12); one door per meal (data/mealDoor.js, new; planPlate v13, kitchen v9, kitchenToday v25).
@@ -381,7 +382,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v311';
+const CACHE_NAME = 'home-os-shell-v312';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -514,9 +515,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=311',
-  './css/base.css?v=311',
-  './css/components.css?v=311',
+  './css/tokens.css?v=312',
+  './css/base.css?v=312',
+  './css/components.css?v=312',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

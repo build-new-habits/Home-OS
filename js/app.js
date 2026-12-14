@@ -1,4 +1,5 @@
-// js/app.js — 13 Dec 2026 v12
+// js/app.js — 14 Dec 2026 v13
+// v13: watchCameFrom(main) points every page's back link at where you came from.
 // v12: watchCameFrom() before the router, so back links know where you came from (lib/cameFrom.js).
 // v11: Settings beside Help on every screen.
 // v10:
@@ -151,7 +152,7 @@ function buildAppShell() {
   });
 
   const NO_HELP = new Set(['help', 'plan-cook', 'upkeep-guide', 'first-run', 'cook']);
-  watchCameFrom();
+  watchCameFrom(main);
   startRouter(main, (path) => {
     if (bottomNavHandle) bottomNavHandle.setActive(path);
     helpBar.hidden = NO_HELP.has(path);

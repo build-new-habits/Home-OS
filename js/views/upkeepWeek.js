@@ -1,4 +1,5 @@
-// js/views/upkeepWeek.js — 13 Dec 2026 v7
+// js/views/upkeepWeek.js — 14 Dec 2026 v8
+// v8: headed "The week", with "‹ Upkeep" in place of the tab strip (friction trace N5, N6).
 // v7: Spread out (fitted to your time) is Hearth again; Free sees the week
 //     as it comes, moves jobs itself, and can look at Hearth's spread.
 // v6: Spread out is Free and fills each day to your daily time; plain words
@@ -43,7 +44,7 @@ import { openDaySheet } from '../components/daySheet.js';
 import { openDetailSheet } from '../components/detailSheet.js';
 import { readMovesNow, setMoves, syncMoves } from '../data/upkeepMoves.js';
 import { longDay } from '../data/planLists.js';
-import { ROUTES, upkeepTabs, isoToday } from '../components/upkeepParts.js';
+import { ROUTES, isoToday } from '../components/upkeepParts.js';
 
 const LIGHT_KEY = 'home-os-upkeep-light-days';
 const TIME_CHOICES = [15, 20, 30, 45, 60, 90, 120, 180, 240];
@@ -96,8 +97,11 @@ export function render(mountEl) {
   let moves = readMovesNow(today);
   const chosen = new Set(); // 'jobId|iso'
 
-  mountEl.appendChild(el('h1', { text: 'Upkeep' }));
-  mountEl.appendChild(upkeepTabs('week'));
+  // v8 (friction trace): a page of Upkeep like the rest, named for itself.
+  // The tab strip here and on Seasons only (not on Upkeep or Rooms) gave two
+  // ways round, and its "Today" was not the app's Today.
+  mountEl.appendChild(el('a', { class: 'back-link', href: ROUTES.today, text: 'Upkeep' }));
+  mountEl.appendChild(el('h1', { text: 'The week' }));
   const status = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
   const body = el('div', { class: 'upkeep' });
   mountEl.append(status, body);
