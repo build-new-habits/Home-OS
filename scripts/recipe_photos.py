@@ -304,11 +304,14 @@ def write_prompts():
             out.append('```')
             out.append('')
     page = []
-    redo = json.load(open(REDO))['redo'] if os.path.exists(REDO) else []
+    redo_raw = json.load(open(REDO))['redo'] if os.path.exists(REDO) else []
+    # An entry is a slug, or {"slug": ..., "note": ...} where the note says what to fix.
+    notes = {x['slug']: x.get('note', '') for x in redo_raw if isinstance(x, dict)}
+    redo = [x['slug'] if isinstance(x, dict) else x for x in redo_raw]
     for k, slug in enumerate([x for x in redo if x in by and x not in have], start=1):
         page.append({'b': 'R', 'n': k, 'slug': f'redo-{slug}', 'save': f'redo/{slug}.jpg',
                      'name': by[slug]['name'], 'g': 'Take again',
-                     'p': grid_prompt([by[slug]], ref, 1).replace(' (cooked with', ' (show only what the recipe has, nothing else in it; cooked with', 1)
+                     'p': grid_prompt([by[slug]], ref, 1).replace(' (cooked with', ' (show only what the recipe has, nothing else in it; ' + (notes.get(slug, '') + '; ' if notes.get(slug) else '') + 'cooked with', 1)
                      .replace('These are four different set-ups from one shoot on the same day, not the same shot repeated: each photo has its own angle, framing and props, as a food photographer would vary them. ', '')})
     done = lambda rs: all(r['slug'] in have or r['slug'] in redo for r in rs)
     pout = ['# Recipe photo prompts: most suggested first', '',
