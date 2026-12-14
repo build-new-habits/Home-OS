@@ -34,11 +34,15 @@ node Tests/friction-trace/run.mjs
 - **"Plan tomorrow's dinner" (N5)** opens tomorrow's dinner plate, ready to choose.
 - **One wording (N6).** "Open the recipe" everywhere.
 
-## Still failing
+## Fixed in the third PR (now 16 of 16)
 
-1. **The timeline uses the library's internal names (N7).** It shows "butter block", "potato large" and "stock vegetable". The timeline fills in step words without the ingredient list. It should use the same names, and the same amounts, as the recipe page.
-2. **The recipe page doesn't say how many it's for (N3).** Opened from a plate, the amounts are scaled, but nothing says "for 4", and the "Serves 6" chip now reads as wrong.
-3. **The plate and its sheet can disagree (N3).** In a household that isn't set up yet, the sheet said "Making 4 portions" while the plate still said "For 1 person".
+- **The timeline uses the recipe's names (N7).** Both screens read steps through `lib/stepWords.js`, so it's "large potato" and "vegetable stock" in both. Saved copies of library recipes are covered too.
+- **The recipe says who it's for (N3).** Opened from a plan, the "Serves 6" chip becomes "For 4 people", and a line above the ingredients says the recipe is written for 6 and these amounts are for 4.
+- **The plate's number follows its sheet (N3).** Changing portions in a part's sheet now updates "For 4 people" on the plate at once. Before, it waited for a reload. This was a real bug: the trace first missed it because going to the page already open doesn't reload it, which the trace now does.
+
+## Still to look at
+
+- "Block butter" reads oddly: the reference name "Butter, block" gets turned round. It's the same on the recipe page, so it's a naming issue, not a mismatch.
 
 ## Limits
 

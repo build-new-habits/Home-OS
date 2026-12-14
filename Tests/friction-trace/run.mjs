@@ -1,4 +1,6 @@
-// Tests/friction-trace/run.mjs — 13 Dec 2026 v2
+// Tests/friction-trace/run.mjs — 14 Dec 2026 v3
+// v3: reloads when going to the page already open (a goto there does nothing);
+//     N3 checks the plate's number right after the sheet changes it.
 // v2: Today's button can say "Cook it all, in order" (N2).
 // Friction trace: the messy-navigation problems the persona trace cannot see.
 //
@@ -75,7 +77,12 @@ async function fresh(tier = 'hearth') {
   return { ctx, page, errors };
 }
 const settle = (page, ms = 1300) => page.waitForTimeout(ms);
-const go = async (page, r) => { await page.goto(`${BASE}#/${r}`); await settle(page, 1600); };
+// Going to the address already open does nothing in a browser, so reload.
+const go = async (page, r) => {
+  const url = `${BASE}#/${String(r).replace(/^\//, '')}`;
+  if (page.url() === url) await page.reload(); else await page.goto(url);
+  await settle(page, 1600);
+};
 const route = (page) => (page.url().split('#')[1] || '/');
 const pathOf = (r) => String(r).replace(/^\//, '').split('?')[0];
 const params = (r) => new URLSearchParams(String(r).split('?')[1] || '');
@@ -168,6 +175,8 @@ async function hopAndBack(page, fromRoute, href, id, label) {
     await settle(page, 500);
   }
   await closeSheet(page); await settle(page, 1500);
+  // N3: the plate's number follows the sheet without a reload.
+  const afterSheet = plateNumber((await screen(page)).text);
 
   const plateRoute = `plan-plate?d=${TODAY}&s=dinner`;
   await go(page, plateRoute);
@@ -202,8 +211,8 @@ async function hopAndBack(page, fromRoute, href, id, label) {
 
   // N3: the number for the dish, everywhere.
   const recipeLanding = landings.find((l) => l.path === 'recipe');
-  const recipeN = recipeLanding ? (/(?:Making|For|for) (\d+)(?: portions| people| person)/.exec(recipeLanding.text) || [])[1] : null;
-  const nums = { plate: plateN, sheet: sheet.making, recipe: recipeN ? Number(recipeN) : null };
+  const recipeN = recipeLanding ? (/(?:Making|For|for) (\d+)(?: portions?| people| person| servings?)/.exec(recipeLanding.text) || [])[1] : null;
+  const nums = { 'plate after the sheet': afterSheet, plate: plateN, sheet: sheet.making, recipe: recipeN ? Number(recipeN) : null };
   const timeline = landings.find((l) => l.path === 'plan-cook');
   if (timeline) nums.timeline = Number((/· for (\d+)/.exec(timeline.text) || [])[1]) || null;
   const known = Object.values(nums).filter((n) => n !== null);

@@ -1,4 +1,7 @@
-// js/views/recipe.js — 14 Dec 2026 v33
+// js/views/recipe.js — 14 Dec 2026 v34
+// v34 (friction trace N7): step words from lib/stepWords.js, shared with the
+//     timeline. Opened from a plan, the page says how many it's for (N3):
+//     "For 4 people" by the ingredients, and the Serves chip is the recipe's own.
 // v33 (friction trace N4): back goes where you came from (lib/cameFrom.js):
 //     "‹ Sunday dinner" back to the plate, "‹ Today", "‹ Kitchen". The old
 //     answers stay for anywhere else (the library keeps your search).
@@ -125,7 +128,7 @@ import { confirmDialog } from '../components/confirmDialog.js';
 import { loadImages } from '../data/recipeImages.js';
 import { DIETS, dietsFor, switchRecipe, dietFromHash } from '../data/dietSwitch.js';
 import { recipePhoto } from '../components/recipePhoto.js';
-import { ovenWords } from '../lib/oven.js';
+import { cookingName, stepWords } from '../lib/stepWords.js';
 import { openNutritionFinder } from '../components/nutritionFinder.js';
 import { getPlanEntry, isLeftover } from '../data/mealPlan.js';
 import { ingredientsForEntries } from '../data/plannedIngredients.js';
@@ -341,17 +344,8 @@ export function scaledAmount(quantity, unit, scale) {
   return `${whole || ''}${FRACTIONS[frac] || ''}` || '¼';
 }
 
-/**
- * Reference names are written for a shopping list: "Oats, rolled",
- * "Milk, semi-skimmed". In a recipe they read "rolled oats". One comma is
- * turned round; anything more complicated is left exactly as written.
- */
-export function cookingName(name) {
-  const parts = String(name || '').split(',').map((p) => p.trim()).filter(Boolean);
-  if (parts.length !== 2) return String(name || '');
-  const turned = `${parts[1]} ${parts[0].charAt(0).toLowerCase()}${parts[0].slice(1)}`;
-  return turned.charAt(0).toUpperCase() + turned.slice(1);
-}
+// v34: cookingName and step words live in lib/stepWords.js, shared with the timeline.
+export { cookingName };
 
 function ingredientName(ing, entry, amountIsOne) {
   const base = entry ? cookingName(entry.name) : String(ing.ref || '').replace(/-/g, ' ');
@@ -377,10 +371,7 @@ function stepText(step, refMap) {
 }
 
 function tokenText(text, refMap) {
-  return ovenWords(String(text || '').replace(/\{\{ing:([a-z0-9-]+)\}\}/gi, (_, slug) => {
-    const entry = refMap.get(slug);
-    return entry ? cookingName(entry.name).toLowerCase() : slug.replace(/-/g, ' ');
-  }));
+  return stepWords(text, refMap);
 }
 
 export function render(mountEl) {
@@ -560,6 +551,8 @@ export function render(mountEl) {
 
     // ---- Facts -----------------------------------------------------------
     const facts = el('ul', { class: 'recipe-facts' });
+    // v34 (N3): opened from a plan, this chip says who it's for, as the plate does.
+    let servesChip = null;
     // A recipe written to the full standard states its own times.
     const authoredTimes = isFullDetail(recipe) ? timeFacts(recipe) : [];
     const time = authoredTimes.length ? null : describeRecipeTime(recipe);
@@ -579,7 +572,9 @@ export function render(mountEl) {
       const key = fact.toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
-      facts.appendChild(el('li', { class: 'chip', text: fact.replace(/\.$/, '') }));
+      const chip = el('li', { class: 'chip', text: fact.replace(/\.$/, '') });
+      if (fact === `Serves ${recipe.default_serves}`) servesChip = chip;
+      facts.appendChild(chip);
     }
     body.appendChild(facts);
     if (authoredTimes.length) {
@@ -1222,7 +1217,11 @@ export function render(mountEl) {
         plannedActive = true;
         serves = plannedServes; // cook mode follows the plan too
         stepper.hidden = true;
-        servesNote.textContent = `Planned for ${weekWords}${dayLabel} ${slotLabel}, ${plannedServes} ${plannedServes === 1 ? 'serving' : 'servings'}. Change servings on the plan.`;
+        // v34 (N3): the number the plate says, said first, where the amounts are.
+        const forWords = `${plannedServes} ${plannedServes === 1 ? 'person' : 'people'}`;
+        if (servesChip) servesChip.textContent = `For ${forWords}`;
+        servesNote.textContent = `For ${forWords}, ${weekWords}${dayLabel} ${slotLabel}.${plannedServes !== mealServes ? ` The recipe is written for ${mealServes}; these amounts are for ${plannedServes}.` : ''} Change it on the plate.`;
+        if (servesNote.parentNode !== ingSection || servesNote.previousSibling !== ingHead) ingSection.insertBefore(servesNote, list);
         const foodIds = [...new Set(rows.map((r) => r.foods.id))];
         const onList = foodIds.filter((id) => status.has(id)).length;
         plannedIntro.hidden = false;
