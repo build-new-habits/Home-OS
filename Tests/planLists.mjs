@@ -724,7 +724,19 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   check('the plate is named for its day and meal', $('h1') && $('h1').textContent === 'Wednesday dinner');
   check('type anything, with a label', !!$('#plate-type') && !!document.querySelector('label[for="plate-type"]'));
   check('+ Meal, + Item and + Out', ['+ Meal', '+ Item', '+ Out'].every((w) => $$('.plate-add-main').some((n) => n.textContent === w)));
-  check('one recipe for the meal', !!byText('a', /Open the dinner recipe/));
+  check('an empty plate has nothing to open', !!$('.plate-foot a.btn-primary') && $('.plate-foot a.btn-primary').hidden);
+  // 13 Dec 2026 (friction trace N1, N2): one door per meal, everywhere.
+  const D = await imp('js/data/mealDoor.js');
+  const soup = { id: 'e1', meals: { id: 'm1', name: 'Soup', library_ref: 'xmas-leek-potato-stilton-soup' } };
+  const spuds = { id: 'e2', meals: { id: 'm2', name: 'New potatoes', library_ref: 'basic-boiled-new-potatoes' } };
+  const one = D.mealDoor([soup], '2026-12-13', 'dinner');
+  check('one recipe opens that recipe, as tapping it does', one.kind === 'recipe' && one.text === 'Open the recipe' && one.href === '#/recipe?r=xmas-leek-potato-stilton-soup&e=e1');
+  const two = D.mealDoor([spuds, soup], '2026-12-13', 'dinner');
+  check('two or more open the timeline, and the main leads', two.kind === 'timeline' && two.text === 'Cook it all, in order' && /plan-cook\?d=2026-12-13&s=dinner/.test(two.href) && two.main === soup);
+  check('nothing to cook, nothing to open', D.mealDoor([], '2026-12-13', 'dinner').kind === 'none');
+  const C = await imp('js/lib/cameFrom.js');
+  check('back names the plate by its day', C.backLabel('#/plan-plate?d=2026-12-13&s=dinner&pick=1') === 'Sunday dinner' && C.backLabel('#/dashboard') === 'Today' && C.backLabel('#/recipe-edit') === null);
+  check('going back never reopens a chooser', C.cleanBack('#/plan-plate?d=2026-12-13&s=dinner&pick=1') === '#/plan-plate?d=2026-12-13&s=dinner');
   $$('.plate-add').find((b) => /\+ Item/.test(b.textContent)).click();
   await settle();
   check('+ Item asks how: a name, quick steps or a recipe', !!sheet() && sheet().querySelectorAll('input[type="radio"][name="plate-how"]').length === 3 && !!sheet().querySelector('#plate-item-name'));

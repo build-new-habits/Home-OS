@@ -1,4 +1,5 @@
-// js/views/planPlate.js — 13 Dec 2026 v12
+// js/views/planPlate.js — 13 Dec 2026 v13
+// v13: the big button asks data/mealDoor.js, as Today and Kitchen do.
 // v12: one recipe on the plate, and the main button opens that recipe, the
 //      same page as tapping it. Two or more parts: "Cook it all, in order",
 //      the timeline (views/planCook.js). One thing, one screen.
@@ -59,20 +60,7 @@ import { loadShape, saveShape } from '../data/weekShape.js';
 import { TIMES, MOODS, COSTS, JOBS, feelFor, feelWords } from '../data/dayFeel.js';
 import { occasionOf } from '../data/seasons.js';
 import { mainsAndSides, sideNames, recipeHrefFor } from './planHome.js';
-
-/**
- * Where the plate's main button goes (v12). One part with a recipe opens that
- * recipe, the same page as tapping its row, so one dish never has two looks.
- * Two or more parts open the timeline, named for what it is. Pure.
- */
-export function cookTarget(toCook = [], iso, slot, slotWord = 'Dinner') {
-  if (toCook.length === 1) {
-    const href = recipeHrefFor(toCook[0]);
-    if (href) return { href, text: 'Open the recipe', kind: 'recipe' };
-  }
-  if (toCook.length > 1) return { href: cookHref(iso, slot), text: 'Cook it all, in order', kind: 'timeline' };
-  return { href: cookHref(iso, slot), text: `Open the ${String(slotWord).toLowerCase()} recipe`, kind: 'timeline' };
-}
+import { mealDoor } from '../data/mealDoor.js';
 
 /** What a part of the plate is, in a few words. Pure. */
 export function partNote(entry, steps = []) {
@@ -187,11 +175,10 @@ export function render(mountEl) {
       btn.addEventListener('click', () => (isIdea(meal) ? openItem(entry, btn) : openPart(entry, btn)));
       partsUl.appendChild(el('li', {}, [btn]));
     }
-    const toCook = ordered.filter((e) => !isGoingOut(e.meals));
-    cook.hidden = !toCook.length;
-    const plan = cookTarget(toCook, iso, slot, slotWord);
-    cook.setAttribute('href', plan.href);
-    cook.textContent = plan.text;
+    const door = mealDoor(ordered, iso, slot);
+    cook.hidden = door.kind === 'none';
+    if (door.href) cook.setAttribute('href', door.href);
+    cook.textContent = door.text || 'Open the recipe';
     paintSize();
     paintGoesWith(mains, ordered);
     paintBatch(mains);

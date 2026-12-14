@@ -1,4 +1,8 @@
-// js/views/kitchenToday.js — 13 Dec 2026 v24
+// js/views/kitchenToday.js — 13 Dec 2026 v25
+// v25 (friction trace): the next meal opens what its plate opens
+//     (data/mealDoor.js), "Open the recipe" or "Cook it all, in order",
+//     and leads with the main, not a side. Plan tomorrow opens tomorrow's
+//     dinner, ready to choose, not the whole week.
 // v24: a one-tap start when nothing is planned (Fill this week / tonight's dinner).
 // v23: the Upkeep card counts the same day as Upkeep (planToday).
 // v22 (quality review, wave 1): Today fits in about two phone screens.
@@ -69,6 +73,7 @@ import { IDEA_NOTE } from '../data/mealIdeas.js';
 import { el } from '../lib/dom.js';
 import { todayIso } from '../lib/dates.js';
 import { listPlan, servesFor, isLeftover, leftoversReady } from '../data/mealPlan.js';
+import { mealDoor } from '../data/mealDoor.js';
 import { getHousehold } from '../data/household.js';
 import { portionsControl } from '../components/portionsControl.js';
 import { wasTaken, planForEntry, takeForEntry, markTaken } from '../data/pantryTaken.js';
@@ -100,7 +105,7 @@ import { repairNutrition, unseenFixes } from '../data/nutritionRepair.js';
 import { loadPrepJobs } from '../data/prepJobs.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
 import { readMovesNow, movedForPlan } from '../data/upkeepMoves.js';
-import { shortDay } from '../data/planLists.js';
+import { shortDay, addDays } from '../data/planLists.js';
 import { prepList } from '../components/prepList.js';
 
 const DAY_VALUES = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -294,8 +299,11 @@ export function render(mountEl) {
     members = household && household.ok ? ((household.data && household.data.members) || []) : [];
     weekEntries = plan.ok ? (plan.data || []) : [];
     const entries = weekEntries.filter((e) => e.day_of_week === dayValue);
-    const next = pickNext(entries, now);
-    paintNext(next, entries.length > 0);
+    const first = pickNext(entries, now);
+    // The meal's main leads (a side added first is not "what's next").
+    const door = first ? mealDoor(entries.filter((e) => e.slot === first.slot), todayIso(), first.slot) : null;
+    const next = door && door.main ? door.main : first;
+    paintNext(next, entries.length > 0, door);
     paintRest(entries, next);
     paintTomorrow(byMealFor(ingredients)).catch(() => {});
 
@@ -367,14 +375,15 @@ export function render(mountEl) {
     }
     // Which Plan page tomorrow is on depends on YOUR food week (lib/foodWeek.js).
     // Wave 2: Plan shows the next seven days from today, so tomorrow is always on it.
-    const planHref = '#/plan-this-week';
+    // v25 (friction trace N5): "Plan tomorrow" opens tomorrow's dinner, ready to choose.
+    const planHref = `#/plan-plate?d=${addDays(todayIso(), 1)}&s=dinner&pick=1`;
     const planned = entries.filter((e) => e.day_of_week === tomorrowValue);
     tomorrowBody.replaceChildren();
     tomorrowSection.hidden = false;
     if (planned.length === 0) {
       const p = el('p', { class: 'field-hint' });
       p.appendChild(document.createTextNode('Nothing planned yet. '));
-      p.appendChild(el('a', { href: planHref, text: 'Plan tomorrow' }));
+      p.appendChild(el('a', { href: planHref, text: 'Plan tomorrow’s dinner' }));
       tomorrowBody.appendChild(p);
       return;
     }
@@ -435,7 +444,7 @@ export function render(mountEl) {
     return row;
   }
 
-  function paintNext(entry, anyToday = true) {
+  function paintNext(entry, anyToday = true, door = null) {
     nextWrap.replaceChildren();
     if (!entry) {
       const empty = el('section', { class: 'today-next today-next-empty', 'aria-labelledby': 'today-next-h' });
@@ -462,6 +471,9 @@ export function render(mountEl) {
     when.appendChild(document.createTextNode(` ${label} is next`));
     card.appendChild(when);
     card.appendChild(el('h2', { id: 'today-next-h', class: 'today-next-name', text: meal.name || 'Planned' }));
+    const withs = weekEntries.filter((e) => e.day_of_week === entry.day_of_week && e.slot === entry.slot && e !== entry && e.meals && e.meals.name)
+      .map((e) => e.meals.name.toLowerCase());
+    if (withs.length) card.appendChild(el('p', { class: 'today-next-with', text: `With ${withs.join(', ')}` }));
     // The photo, once library recipes have one (4 Oct 2026).
     if (meal.library_ref) {
       loadImages().then((images) => {
@@ -479,7 +491,7 @@ export function render(mountEl) {
     // v10: one line and a Change button, not nine controls on the card.
     if (!isLeftover(entry)) card.appendChild(portionsLine(entry));
     const buttons = el('div', { class: 'today-next-buttons' });
-    buttons.appendChild(el('a', { class: 'btn today-next-open', href: recipeHref(meal, entry), text: 'Open recipe' }));
+    buttons.appendChild(el('a', { class: 'btn today-next-open', href: (door && door.href) || recipeHref(meal, entry), text: (door && door.text) || 'Open the recipe' }));
     const cooked = el('button', { type: 'button', class: 'btn today-next-cooked', text: 'We cooked it', 'aria-haspopup': 'dialog' });
     cooked.addEventListener('click', () => offerDepletion(entry, cooked), { signal: controller.signal });
     if (!isLeftover(entry)) buttons.appendChild(cooked);
@@ -566,7 +578,8 @@ export function render(mountEl) {
   function paintRest(entries, next) {
     restList.replaceChildren();
     for (const slot of MEAL_SLOTS) {
-      const here = entries.filter((e) => e.slot === slot.value && e !== next);
+      // v25: the featured meal's sides are on its card, so its whole slot is covered.
+      const here = entries.filter((e) => e.slot === slot.value && !(next && e.slot === next.slot));
       // The featured meal is already above; its slot is listed only if it
       // holds something else too.
       if (next && slot.value === next.slot && here.length === 0) continue;

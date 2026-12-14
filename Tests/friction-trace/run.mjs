@@ -1,4 +1,5 @@
-// Tests/friction-trace/run.mjs — 13 Dec 2026 v1
+// Tests/friction-trace/run.mjs — 13 Dec 2026 v2
+// v2: Today's button can say "Cook it all, in order" (N2).
 // Friction trace: the messy-navigation problems the persona trace cannot see.
 //
 // The persona trace asks "did the journey get there, and in how many taps?".
@@ -251,7 +252,7 @@ async function hopAndBack(page, fromRoute, href, id, label) {
   await go(page, plateRoute);
   const primary = (await links(page)).find((l) => l.primary);
   await go(page, 'dashboard');
-  const todayOpen = (await links(page)).find((l) => /^Open( the)? recipe/i.test(l.label));
+  const todayOpen = (await links(page)).find((l) => /^(Open( the)? recipe|Cook it all)/i.test(l.label));
   await go(page, 'kitchen');
   const kitchenOpen = (await links(page)).find((l) => /^TONIGHT/i.test(l.label));
   const got = [['plate', primary], ['Today', todayOpen], ['Kitchen', kitchenOpen]].map(([n, l]) => `${n} "${l ? l.label.slice(0, 40) : 'nothing'}" → ${l ? pathOf(l.href.slice(1)) : '-'}`);

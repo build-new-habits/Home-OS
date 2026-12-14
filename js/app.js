@@ -1,4 +1,5 @@
-// js/app.js — 13 Dec 2026 v11
+// js/app.js — 13 Dec 2026 v12
+// v12: watchCameFrom() before the router, so back links know where you came from (lib/cameFrom.js).
 // v11: Settings beside Help on every screen.
 // v10:
 // v10: the Help link, drawn once by the shell (how-to guides).
@@ -28,6 +29,7 @@ import { icon } from './lib/icons.js';
 import { supabase } from './supabaseClient.js';
 import { getSettings, effectiveTextSize, readLetters } from './data/settings.js';
 import { startRouter, navigate } from './router.js';
+import { watchCameFrom } from './lib/cameFrom.js';
 import { mountBottomNav } from './components/bottomNav.js';
 import { mountLiveRegion } from './components/liveRegion.js';
 import { setSession, setSettings, subscribe, getState } from './lib/store.js';
@@ -149,6 +151,7 @@ function buildAppShell() {
   });
 
   const NO_HELP = new Set(['help', 'plan-cook', 'upkeep-guide', 'first-run', 'cook']);
+  watchCameFrom();
   startRouter(main, (path) => {
     if (bottomNavHandle) bottomNavHandle.setActive(path);
     helpBar.hidden = NO_HELP.has(path);
