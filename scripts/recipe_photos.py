@@ -197,6 +197,10 @@ GRID_POSITIONS = {
 GRIDS = os.path.join(REPO, 'Docs', 'Current', 'photo_grids.json')
 PRIO_GRIDS = os.path.join(REPO, 'Docs', 'Current', 'photo_priority_grids.json')
 PRIO_RANK = os.path.join(REPO, 'Docs', 'Current', 'photo_priority.json')
+# v10 (14 Dec 2026): photos to take again. A slug here whose photo has been
+# removed gets its own one-dish prompt at the top of the page, saved as
+# redo/<slug>.jpg, and its old grid stays finished.
+REDO = os.path.join(REPO, 'Docs', 'Current', 'photo_redo.json')
 
 
 def priority_grids(have, top=400):
@@ -248,6 +252,8 @@ def grid_prompt(rs, ref, gnum):
     shape = {'2x2': 'a 2×2 grid of four', '1x3': 'a row of three', '1x2': 'two side-by-side', '1x1': 'one'}[layout]
     head = (f"Create an image: {shape} separate food photographs, each the same size, divided by a thin white line, "
             "with no text or labels anywhere. Each photo is its own dish on its own plate, and nothing crosses between photos. "
+            if len(rs) > 1 else
+            "Create an image: one food photograph, with no text or labels anywhere. "
             "The notes in brackets are only for you: never write them, or any captions, labels, ingredient lists or other words, on the picture.")
     dishes = ' '.join(dish_line(p, r, ref, gnum, k, sset) for k, (p, r) in enumerate(zip(positions, rs)))
     return f"{head} {dishes} {grid_style(sset)}"
@@ -298,13 +304,20 @@ def write_prompts():
             out.append('```')
             out.append('')
     page = []
+    redo = json.load(open(REDO))['redo'] if os.path.exists(REDO) else []
+    for k, slug in enumerate([x for x in redo if x in by and x not in have], start=1):
+        page.append({'b': 'R', 'n': k, 'slug': f'redo-{slug}', 'save': f'redo/{slug}.jpg',
+                     'name': by[slug]['name'], 'g': 'Take again',
+                     'p': grid_prompt([by[slug]], ref, 1).replace(' (cooked with', ' (show only what the recipe has, nothing else in it; cooked with', 1)
+                     .replace('These are four different set-ups from one shoot on the same day, not the same shot repeated: each photo has its own angle, framing and props, as a food photographer would vary them. ', '')})
+    done = lambda rs: all(r['slug'] in have or r['slug'] in redo for r in rs)
     pout = ['# Recipe photo prompts: most suggested first', '',
             'The dishes the app offers most (Ideas for a day, Fill the week, first run) that have no photo yet,',
             'ranked by scripts/photo_priority.mjs. Four photos a prompt, ten prompts a set.',
             'Save each picture as the name above its prompt, for example `prio-01/07.jpg`, and drop them into a Home OS chat.', '']
     for gnum, grid in enumerate(priority_grids(have), start=1):
         rs = [by[x] for x in grid if x in by]
-        if not rs or all(r['slug'] in have for r in rs):
+        if not rs or done(rs):
             continue
         sset, n = (gnum - 1) // 10 + 1, (gnum - 1) % 10 + 1
         prompt = grid_prompt(rs, ref, gnum)
@@ -318,7 +331,7 @@ def write_prompts():
             'Save each picture as the name above its prompt, for example `set-02/07.jpg`, and drop them into a Home OS chat.', '']
     for gnum, grid in enumerate(fixed_grids(batches, have), start=1):
         rs = [by[x] for x in grid if x in by]
-        if not rs or all(r['slug'] in have for r in rs):
+        if not rs or done(rs):
             continue
         sset, n = (gnum - 1) // 10 + 1, (gnum - 1) % 10 + 1
         c = rs[0].get('cuisine') or ''
