@@ -116,6 +116,10 @@ eq('5 ml is a teaspoon', scaledAmount(5, 'ml', 1), '1 tsp');
 eq('200 ml stays millilitres', scaledAmount(200, 'ml', 1), '200 ml');
 eq('a comma name turns round', cookingName('Oats, rolled'), 'Rolled oats');
 eq('a plain name is left alone', cookingName('Honey'), 'Honey');
+eq('how it is sold is dropped', cookingName('Butter, block'), 'Butter');
+eq('a long note goes after, and out of the steps', cookingName('Tuna, tinned in spring water'), 'Tuna (tinned in spring water)');
+eq('in a step, just the food', cookingName('Tuna, tinned in spring water', { inStep: true }), 'Tuna');
+eq('a size still goes in front', cookingName('Potato, large'), 'Large potato');
 eq('the slug comes from the hash', slugFromHash('#/recipe?r=overnight-oats'), 'overnight-oats');
 eq('no slug is empty, not undefined', slugFromHash('#/recipe'), '');
 

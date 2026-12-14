@@ -40,9 +40,9 @@ node Tests/friction-trace/run.mjs
 - **The recipe says who it's for (N3).** Opened from a plan, the "Serves 6" chip becomes "For 4 people", and a line above the ingredients says the recipe is written for 6 and these amounts are for 4.
 - **The plate's number follows its sheet (N3).** Changing portions in a part's sheet now updates "For 4 people" on the plate at once. Before, it waited for a reload. This was a real bug: the trace first missed it because going to the page already open doesn't reload it, which the trace now does.
 
-## Still to look at
+## Fixed in the fourth PR
 
-- "Block butter" reads oddly: the reference name "Butter, block" gets turned round. It's the same on the recipe page, so it's a naming issue, not a mismatch.
+- **Cooking names read well.** "Butter, block" now reads "butter", not "block butter". How a food is sold (block, jar, takeaway) is dropped. A long note such as "tinned in spring water" goes after the food in the ingredients ("Tuna (tinned in spring water)") and is left out of the steps ("drain the tuna"). Sizes and kinds still go in front: "large potato", "vegetable stock".
 
 ## Limits
 
