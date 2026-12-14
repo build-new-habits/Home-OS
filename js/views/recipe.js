@@ -1,7 +1,10 @@
-// js/views/recipe.js — 13 Dec 2026 v32
-// v32 (friction trace N4): back goes where you came from (lib/cameFrom.js):
+// js/views/recipe.js — 14 Dec 2026 v33
+// v33 (friction trace N4): back goes where you came from (lib/cameFrom.js):
 //     "‹ Sunday dinner" back to the plate, "‹ Today", "‹ Kitchen". The old
 //     answers stay for anywhere else (the library keeps your search).
+// v32: Make it a meal — sides that go with a main (a carb and a vegetable ticked)
+//     and a drink to match; Add to plan puts the main and its ticked sides on
+//     the day together, and What you have counts the whole meal.
 // v31: Free chooses its ten: "Show the method" (n left), planning claims one.
 // v30: Make it — cook one day, eat the same day, later, or not as a meal (To make).
 // v29: back to your library search, branch and place, not the beginning.
@@ -131,6 +134,8 @@ import { computeShortfall } from '../lib/shortfall.js';
 import { todayIso } from '../lib/dates.js';
 import { onListSync, describeListSync } from '../data/listSync.js';
 import { openAddToList } from '../components/addToListSheet.js';
+import { recipeMeal, sideWords } from '../components/recipeMeal.js';
+import { loadAllMenuDocs } from '../data/myMenus.js';
 
 const SLOT_WORDS = {
   breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack', drink: 'Drink'
@@ -420,6 +425,7 @@ export function render(mountEl) {
     let libraryLocked = false; // Phase 36a: a library recipe outside Free's ten this month
     let libraryTag = null;     // 10 Dec 2026: cost, knives, kcal (data/recipe_tags.json)
     let nameIndex = null;
+    let libraryAll = null;     // v32: every library recipe, for Make it a meal
     if (localId) {
       kept = getLocal(localId);
       const [refs, foods] = await Promise.all([
@@ -450,6 +456,7 @@ export function render(mountEl) {
         if (ownMeal.library_ref) {
           const library = await loadAllRecipes().catch(() => null);
           if (destroyed) return;
+          if (library && library.ok) libraryAll = library.data || [];
           const source = library && library.ok ? (library.data || []).find((r) => r.slug === ownMeal.library_ref) : null;
           if (source) {
             if (!recipe.swaps.length && Array.isArray(source.swaps)) recipe.swaps = source.swaps;
@@ -479,6 +486,7 @@ export function render(mountEl) {
         return;
       }
       refMap = refs;
+      libraryAll = library.data || [];
       await loadHearth();
       if (destroyed) return;
       // Phase 36a: still readable, but only this month's ten can be planned on Free.
@@ -689,6 +697,55 @@ export function render(mountEl) {
     const status = el('p', { class: 'field-hint', role: 'status' });
     body.appendChild(status);
 
+    // ---- Make it a meal (v32) ---------------------------------------------
+    // Sides that go with a main (a carb and a vegetable ticked to start) and
+    // a drink to match. Add to plan takes the main and every ticked side to
+    // the day together. Not for a part, a side, a pudding or a drink, and
+    // not when opened from the plan, where the plate offers its own.
+    const mealSlot = ['dinner', 'lunch'].includes(recipe.default_slot) ? recipe.default_slot : (recipe.default_slot ? '' : 'dinner');
+    const offersMeal = !entryId && Boolean(mealSlot) && courseOf(recipe) === 'main' && !recipe.part_of && recipe.side !== true
+      && !String(recipe.source_slug || recipe.slug || '').startsWith('basic-');
+    let mealSides = [];
+    let onSidesChange = () => {};
+    const paintAddLabel = () => {
+      if (whole) return;
+      add.textContent = mealSides.length ? `Add to plan with ${mealSides.length === 1 ? '1 side' : `${mealSides.length} sides`}` : 'Add to plan';
+    };
+    if (offersMeal) {
+      const mealSlotEl = el('div', { class: 'recipe-meal-wrap' });
+      body.appendChild(mealSlotEl);
+      (async () => {
+        let lib = libraryAll;
+        if (!lib) { const res = await loadAllRecipes().catch(() => null); lib = res && res.ok ? res.data : []; }
+        const docs = await loadAllMenuDocs().catch(() => []);
+        if (destroyed || !lib.length) return;
+        const meal = recipeMeal({
+          recipe, library: lib, menuDocs: docs, slot: mealSlot, signal,
+          onChange: (chosen) => { mealSides = chosen; paintAddLabel(); onSidesChange(chosen); }
+        });
+        mealSides = meal.chosen();
+        paintAddLabel();
+        mealSlotEl.replaceWith(meal.section);
+        onSidesChange(mealSides);
+      })().catch(() => { mealSlotEl.remove(); });
+    }
+
+    /** Puts every ticked side on a day and meal, after the main. */
+    async function addSidesTo(iso, slot) {
+      const keys = planKeys(iso);
+      const done = [];
+      for (const side of mealSides) {
+        const saved = await addLibraryRecipe(side);
+        const meal = saved.ok ? saved.data : (saved.existing || null);
+        if (!meal) continue;
+        const res = await addPlanEntry({ meal_id: meal.id, day_of_week: keys.day_of_week, slot, week_start: keys.week_start });
+        if (res.ok) done.push(side);
+      }
+      return done;
+    }
+    /** "Grilled sea bass, with jasmine rice and pak choi" for the status line. */
+    const withWords = (sides) => (sides.length ? `, with ${sideWords(sides).charAt(0).toLowerCase()}${sideWords(sides).slice(1)}` : '');
+
     // Your copy of this recipe, if you have one: planning uses it rather
     // than adding the recipe a second time.
     let ownedMeal = ownMeal;
@@ -765,7 +822,8 @@ export function render(mountEl) {
               const keys = planKeys(cook);
               const res = await addPlanEntry({ meal_id: meal.id, day_of_week: keys.day_of_week, slot, week_start: keys.week_start });
               if (!res.ok) { go.disabled = false; showToast('That did not save.'); return; }
-              words = `On ${dayLabel(cook).toLowerCase() === 'today' ? 'today' : longDay(cook)}, ${slotWord}.`;
+              const sidesOn = await addSidesTo(cook, slot);
+              words = `On ${dayLabel(cook).toLowerCase() === 'today' ? 'today' : longDay(cook)}, ${slotWord}${withWords(sidesOn)}.`;
             } else if (eat === 'same') {
               const res = await addToPool({ id: meal.id, name: meal.name, slug });
               if (!res.ok) { go.disabled = false; showToast('That did not save.'); return; }
@@ -779,8 +837,11 @@ export function render(mountEl) {
                 // is not bought or cooked twice.
                 const keys = planKeys(eat);
                 let res2 = await addPlanEntry({ meal_id: meal.id, day_of_week: keys.day_of_week, slot, week_start: keys.week_start, is_leftover: true });
+                const onDay = res2.ok;
                 if (!res2.ok) res2 = await addToPool({ id: meal.id, name: meal.name, slug });
-                words += res2.ok ? ` Eaten on ${longDay(eat)}, ${slotWord}.` : '';
+                // The sides are cooked fresh on the day it is eaten.
+                const sidesOn = onDay ? await addSidesTo(eat, slot) : [];
+                words += res2.ok ? ` Eaten on ${longDay(eat)}, ${slotWord}${withWords(sidesOn)}.` : '';
               }
             }
             requestListSync();
@@ -797,6 +858,7 @@ export function render(mountEl) {
       openDaySheet({
         opener: add,
         title: `Add ${recipe.name} to the plan`,
+        subtitle: mealSides.length ? `With ${sideWords(mealSides).charAt(0).toLowerCase()}${sideWords(mealSides).slice(1)}` : '',
         todayIso: todayIso(),
         slot: SLOTS.some((x) => x.value === recipe.default_slot) ? recipe.default_slot : 'dinner',
         allowPool: true,
@@ -821,7 +883,9 @@ export function render(mountEl) {
           if (pool) {
             const kept = await addToPool({ id: meal.id, name: meal.name, slug: recipe.source_slug || recipe.slug });
             if (!kept.ok) { showToast(kept.error && kept.error.message ? kept.error.message : 'That did not save.'); return false; }
-            const words = `${meal.name} is in Not on a day yet. Put it on a day from the Plan.`;
+            const words = mealSides.length
+              ? `${meal.name} is in Not on a day yet. When you put it on a day, the plate offers its sides again.`
+              : `${meal.name} is in Not on a day yet. Put it on a day from the Plan.`;
             status.textContent = words;
             announce(words);
             return true;
@@ -832,9 +896,12 @@ export function render(mountEl) {
             showToast(result.error && result.error.message ? result.error.message : 'That did not save.');
             return false;
           }
+          const sidesOn = await addSidesTo(iso, slot);
           requestListSync();
           const slotWord = (SLOTS.find((x) => x.value === slot) || {}).label || slot;
-          const words = `Added to ${longDay(iso)}, ${String(slotWord).toLowerCase()}. The shopping list will follow.`;
+          const notAdded = mealSides.length - sidesOn.length;
+          const words = `Added to ${longDay(iso)}, ${String(slotWord).toLowerCase()}${withWords(sidesOn)}. The shopping list will follow.`
+            + (notAdded > 0 ? ` ${notAdded === 1 ? 'One side' : `${notAdded} sides`} could not be added. Add from the plate.` : '');
           status.textContent = words;
           announce(words);
           return true;
@@ -848,13 +915,28 @@ export function render(mountEl) {
     body.appendChild(haveBox);
     // Opened from the plan, each ingredient says it for itself (below), and
     // adding the missing by hand would put them on the list twice.
+    // v32: with ticked sides, what you need is for the whole meal.
+    let haveSet = null;
+    const paintCoverage = () => {
+      if (!haveSet || destroyed) return;
+      const seen = new Set();
+      const ingredients = [];
+      for (const ing of [...(recipe.ingredients || []), ...mealSides.flatMap((s) => s.ingredients || [])]) {
+        const key = ing.ref || ing.name;
+        if (key && seen.has(key)) continue;
+        if (key) seen.add(key);
+        ingredients.push(ing);
+      }
+      paintHave(coverage({ ...recipe, ingredients }, haveSet, refMap), mealSides.length > 0);
+    };
+    onSidesChange = () => paintCoverage();
     if (!entryId) listStock().then((stockResult) => {
       if (destroyed || !stockResult.ok) return;
-      const result = coverage(recipe, haveNames(stockResult.data || [], new Date().toISOString()), refMap);
-      paintHave(result);
+      haveSet = haveNames(stockResult.data || [], new Date().toISOString());
+      paintCoverage();
     }).catch(() => {});
 
-    function paintHave(result) {
+    function paintHave(result, withSides = false) {
       haveBox.replaceChildren();
       haveBox.hidden = false;
       const all = result.missing.length === 0;
@@ -862,6 +944,7 @@ export function render(mountEl) {
         id: 'recipe-have-h', class: 'recipe-have-title',
         text: all ? 'You have everything' : `You have ${result.have.length} of ${result.total}`
       }));
+      if (withSides) haveBox.appendChild(el('p', { class: 'field-hint', text: 'For the dish and its ticked sides.' }));
       if (all) return;
       haveBox.appendChild(el('p', {
         class: 'recipe-have-missing',

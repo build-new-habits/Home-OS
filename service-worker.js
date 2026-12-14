@@ -1,5 +1,6 @@
-// service-worker.js — 13 Dec 2026 v234
-// v234: cache v308, friction fixes: back goes where you came from (lib/cameFrom.js, new; recipe v32, app v12); one door per meal (data/mealDoor.js, new; planPlate v13, kitchen v9, kitchenToday v25).
+// service-worker.js — 14 Dec 2026 v235
+// v235: cache v309, friction fixes: back goes where you came from (lib/cameFrom.js, new; recipe v33, app v12); one door per meal (data/mealDoor.js, new; planPlate v13, kitchen v9, kitchenToday v25).
+// v234: cache v308, Make it a meal on a recipe — sides ticked, drinks to match (data/drinkPairing.js, components/recipeMeal.js, new; goesWith v3, recipe v32).
 // v233: cache v307, one recipe on the plate opens that recipe (planPlate v12); the timeline says the plate's portions (planCook v3).
 // v232: cache v306, diet tag fixes (vegetarian Worcestershire, rice noodles, soy sauce, maple syrup).
 // v231: Healthy meals, Bake & make and the card marks (data/recipeTags.js, data/upgradeLink.js, new; library v12, recipe v27, hearth v9, views/hearth v4; components.css v138). Shell v279.
@@ -378,7 +379,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v308';
+const CACHE_NAME = 'home-os-shell-v309';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -493,6 +494,8 @@ const SHELL_FILES = [
   './js/data/listWindow.js',
   './js/data/weekIdeas.js',
   './js/data/goesWith.js',
+  './js/data/drinkPairing.js',
+  './js/components/recipeMeal.js',
   './js/data/dayFeel.js',
   './js/data/toMake.js',
   './js/data/guides.js',
@@ -508,9 +511,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=308',
-  './css/base.css?v=308',
-  './css/components.css?v=308',
+  './css/tokens.css?v=309',
+  './css/base.css?v=309',
+  './css/components.css?v=309',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',
