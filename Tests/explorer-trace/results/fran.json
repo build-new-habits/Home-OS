@@ -1,0 +1,125 @@
+{
+  "id": "fran",
+  "who": "Fran, planning party food",
+  "tier": "free",
+  "goals": [
+    {
+      "say": "Start a list for party food",
+      "ok": true,
+      "taps": 4,
+      "ideal": 4,
+      "secs": 4
+    },
+    {
+      "say": "Add sausage rolls to it",
+      "ok": true,
+      "taps": 2,
+      "ideal": 2,
+      "secs": 2
+    },
+    {
+      "say": "Put sausage rolls on Saturday",
+      "ok": true,
+      "taps": 4,
+      "ideal": 3,
+      "secs": 4
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "plan-this-week",
+    "plan-lists",
+    "plan-lists › New list",
+    "plan-list",
+    "plan-list › Put on a day"
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "Start a list for party food",
+      "route": "/dashboard",
+      "tapped": "Plan",
+      "why": "words",
+      "ms": 922
+    },
+    {
+      "goal": "Start a list for party food",
+      "route": "/plan-this-week",
+      "tapped": "Lists Write down what you fancy ›",
+      "why": "words",
+      "ms": 611
+    },
+    {
+      "goal": "Start a list for party food",
+      "route": "/plan-lists",
+      "tapped": "New list",
+      "why": "words",
+      "ms": 792
+    },
+    {
+      "goal": "Start a list for party food",
+      "route": "/plan-lists",
+      "typed": "Party food",
+      "into": "Name  text"
+    },
+    {
+      "goal": "Add sausage rolls to it",
+      "route": "/plan-lists",
+      "tapped": "Party food Nothing written yet ›",
+      "why": "words",
+      "ms": 617
+    },
+    {
+      "goal": "Add sausage rolls to it",
+      "route": "/plan-list?id=770ec5c9-794b-4c5a-ac0d-8c0ea8d1d4e6",
+      "typed": "Sausage rolls",
+      "into": "Add to the list  textarea"
+    },
+    {
+      "goal": "Put sausage rolls on Saturday",
+      "route": "/plan-list?id=770ec5c9-794b-4c5a-ac0d-8c0ea8d1d4e6",
+      "tapped": "Sausage rolls",
+      "why": "words",
+      "ms": 613
+    },
+    {
+      "goal": "Put sausage rolls on Saturday",
+      "route": "/plan-list?id=770ec5c9-794b-4c5a-ac0d-8c0ea8d1d4e6",
+      "tapped": "Put on a day",
+      "why": "words",
+      "ms": 918
+    },
+    {
+      "goal": "Put sausage rolls on Saturday",
+      "route": "/plan-list?id=770ec5c9-794b-4c5a-ac0d-8c0ea8d1d4e6",
+      "tapped": "Sat 19 Dec",
+      "why": "words",
+      "ms": 615
+    },
+    {
+      "goal": "Put sausage rolls on Saturday",
+      "route": "/plan-list?id=770ec5c9-794b-4c5a-ac0d-8c0ea8d1d4e6",
+      "tapped": "Put on Saturday 19 December",
+      "why": "words",
+      "ms": 767
+    }
+  ],
+  "ran": "2026-12-14T07:58:57.035Z",
+  "secs": 13
+}

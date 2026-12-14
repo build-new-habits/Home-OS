@@ -1,0 +1,69 @@
+{
+  "id": "ola",
+  "who": "Ola, on Free, wonders what paying gets her",
+  "tier": "free",
+  "goals": [
+    {
+      "say": "See what Hearth is and what it costs",
+      "ok": true,
+      "taps": 2,
+      "ideal": 3,
+      "secs": 2
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "two-buttons",
+      "where": "settings",
+      "detail": "\"\", \"\", \"\", \"Make an account\""
+    },
+    {
+      "kind": "long",
+      "where": "settings",
+      "detail": "420 words"
+    },
+    {
+      "kind": "crowded",
+      "where": "settings",
+      "detail": "47 controls"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "settings",
+    "hearth"
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "See what Hearth is and what it costs",
+      "route": "/dashboard",
+      "tapped": "Settings",
+      "why": "words",
+      "ms": 621
+    },
+    {
+      "goal": "See what Hearth is and what it costs",
+      "route": "/settings",
+      "tapped": "Free and Hearth",
+      "why": "words",
+      "ms": 613
+    }
+  ],
+  "ran": "2026-12-14T07:52:58.908Z",
+  "secs": 38
+}

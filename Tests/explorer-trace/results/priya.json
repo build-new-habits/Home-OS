@@ -1,0 +1,256 @@
+{
+  "id": "priya",
+  "who": "Priya, parent of four, plans on a Sunday",
+  "tier": "hearth",
+  "goals": [
+    {
+      "say": "Plan dinners for the whole week",
+      "ok": true,
+      "taps": 3,
+      "ideal": 4,
+      "secs": 4
+    },
+    {
+      "say": "See what I need to buy",
+      "ok": true,
+      "taps": 3,
+      "ideal": 1,
+      "secs": 3
+    },
+    {
+      "say": "Swap Wednesday and Friday round",
+      "ok": false,
+      "taps": 15,
+      "ideal": 5,
+      "secs": 18
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "axe:label-content-name-mismatch",
+      "where": "plan-this-week",
+      "detail": "1× serious (e.g. .plan-home-row)"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/plan-this-week",
+      "detail": "\"Add these to the plan\" was off the bottom of the screen"
+    },
+    {
+      "kind": "crowded",
+      "where": "shopping",
+      "detail": "58 controls"
+    },
+    {
+      "kind": "axe:label-content-name-mismatch",
+      "where": "shopping",
+      "detail": "1× serious (e.g. button[aria-label=\"Who’s doing the shop: change\"])"
+    },
+    {
+      "kind": "hunt",
+      "where": "/shopping",
+      "detail": "\"See what I need to buy\" took 3 taps (a good app: 1)"
+    },
+    {
+      "kind": "two-buttons",
+      "where": "recipe",
+      "detail": "\"Add to plan\", \"Start cooking\""
+    },
+    {
+      "kind": "long",
+      "where": "recipe",
+      "detail": "579 words"
+    },
+    {
+      "kind": "loop",
+      "where": "/recipe?r=hob-pasta-pumpkin-sage&e=441cd6b5-5b66-4e69-b31e-9a7a5a5d9882",
+      "detail": "back on the same screen three times trying to \"Swap Wednesday and Friday round\""
+    },
+    {
+      "kind": "loop",
+      "where": "/plan-this-week",
+      "detail": "back on the same screen three times trying to \"Swap Wednesday and Friday round\""
+    },
+    {
+      "kind": "gave-up",
+      "where": "/recipe?r=hob-pasta-pumpkin-sage&e=441cd6b5-5b66-4e69-b31e-9a7a5a5d9882",
+      "detail": "couldn't \"Swap Wednesday and Friday round\" in 15 taps"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "plan-this-week",
+    "plan-this-week › Fill the open dinners",
+    "plan-this-week › Plan",
+    "shopping",
+    "shopping › Shop",
+    "recipe",
+    "recipe › Add Pumpkin and sage pasta to "
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "Plan dinners for the whole week",
+      "route": "/dashboard",
+      "tapped": "Plan",
+      "why": "words",
+      "ms": 923
+    },
+    {
+      "goal": "Plan dinners for the whole week",
+      "route": "/plan-this-week",
+      "tapped": "Fill 6 open dinners",
+      "why": "words",
+      "ms": 769
+    },
+    {
+      "goal": "Plan dinners for the whole week",
+      "route": "/plan-this-week",
+      "tapped": "Add these to the plan",
+      "why": "words",
+      "ms": 766
+    },
+    {
+      "goal": "See what I need to buy",
+      "route": "/plan-this-week",
+      "tapped": "More: shopping list, the whole week, the grid",
+      "why": "words",
+      "ms": 772
+    },
+    {
+      "goal": "See what I need to buy",
+      "route": "/plan-this-week",
+      "tapped": "Update the shopping list",
+      "why": "words",
+      "ms": 765
+    },
+    {
+      "goal": "See what I need to buy",
+      "route": "/plan-this-week",
+      "tapped": "Shop",
+      "why": "words",
+      "ms": 768
+    },
+    {
+      "goal": "Swap Wednesday and Friday round",
+      "route": "/shopping",
+      "tapped": "More: send the list, add from the plan, arrange",
+      "why": "words",
+      "ms": 768
+    },
+    {
+      "goal": "Swap Wednesday and Friday round",
+      "route": "/shopping",
+      "tapped": "Add everything from the plan",
+      "why": "words",
+      "ms": 767
+    },
+    {
+      "goal": "Swap Wednesday and Friday round",
+      "route": "/shopping",
+      "tapped": "Plan",
+      "why": "words",
+      "ms": 767
+    },
+    {
+      "goal": "Swap Wednesday and Friday round",
+      "route": "/plan-this-week",
+      "tapped": "Wed 16: Wednesday 16 December, 1 planned",
+      "why": "words",
+      "ms": 766
+    },
+    {
+      "goal": "Swap Wednesday and Friday round",
+      "route": "/plan-this-week",
+      "tapped": "Open Wednesday’s recipe",
+      "why": "words",
+      "ms": 615
+    },
+    {
+      "goal": "Swap Wednesday and Friday round",
+      "route": "/recipe?r=hob-pasta-pumpkin-sage&e=441cd6b5-5b66-4e69-b31e-9a7a5a5d9882",
+      "tapped": "Add to plan",
+      "why": "words",
+      "ms": 770
+    },
+    {
+      "goal": "Swap Wednesday and Friday round",
+      "route": "/recipe?r=hob-pasta-pumpkin-sage&e=441cd6b5-5b66-4e69-b31e-9a7a5a5d9882",
+      "tapped": "Wed 16 Dec",
+      "why": "words",
+      "ms": 613
+    },
+    {
+      "goal": "Swap Wednesday and Friday round",
+      "route": "/recipe?r=hob-pasta-pumpkin-sage&e=441cd6b5-5b66-4e69-b31e-9a7a5a5d9882",
+      "tapped": "Put on Wednesday 16 December",
+      "why": "words",
+      "ms": 616
+    },
+    {
+      "goal": "Swap Wednesday and Friday round",
+      "route": "/recipe?r=hob-pasta-pumpkin-sage&e=441cd6b5-5b66-4e69-b31e-9a7a5a5d9882",
+      "tapped": "Add to plan",
+      "why": "words",
+      "ms": 769
+    },
+    {
+      "goal": "Swap Wednesday and Friday round",
+      "route": "/recipe?r=hob-pasta-pumpkin-sage&e=441cd6b5-5b66-4e69-b31e-9a7a5a5d9882",
+      "tapped": "Fri 18 Dec",
+      "why": "words",
+      "ms": 1073
+    },
+    {
+      "goal": "Swap Wednesday and Friday round",
+      "route": "/recipe?r=hob-pasta-pumpkin-sage&e=441cd6b5-5b66-4e69-b31e-9a7a5a5d9882",
+      "tapped": "Put on Friday 18 December",
+      "why": "words",
+      "ms": 615
+    },
+    {
+      "goal": "Swap Wednesday and Friday round",
+      "route": "/recipe?r=hob-pasta-pumpkin-sage&e=441cd6b5-5b66-4e69-b31e-9a7a5a5d9882",
+      "tapped": "Plan",
+      "why": "words",
+      "ms": 766
+    },
+    {
+      "goal": "Swap Wednesday and Friday round",
+      "route": "/plan-this-week",
+      "tapped": "Wed 16: Wednesday 16 December, 2 planned",
+      "why": "words",
+      "ms": 768
+    },
+    {
+      "goal": "Swap Wednesday and Friday round",
+      "route": "/plan-this-week",
+      "tapped": "Open Wednesday’s recipe",
+      "why": "words",
+      "ms": 617
+    },
+    {
+      "goal": "Swap Wednesday and Friday round",
+      "route": "/recipe?r=hob-pasta-pumpkin-sage&e=441cd6b5-5b66-4e69-b31e-9a7a5a5d9882",
+      "tapped": "Add to plan",
+      "why": "words",
+      "ms": 767
+    }
+  ],
+  "ran": "2026-12-14T08:01:32.836Z",
+  "secs": 60
+}

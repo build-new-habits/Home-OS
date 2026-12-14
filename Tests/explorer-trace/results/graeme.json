@@ -1,0 +1,108 @@
+{
+  "id": "graeme",
+  "who": "Graeme, keen cook, family of four, wants something new",
+  "tier": "hearth",
+  "goals": [
+    {
+      "say": "Find something Thai to try",
+      "ok": true,
+      "taps": 4,
+      "ideal": 4,
+      "secs": 5
+    },
+    {
+      "say": "Cook it, step by step",
+      "ok": true,
+      "taps": 1,
+      "ideal": 3,
+      "secs": 1
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "long",
+      "where": "library",
+      "detail": "1228 words"
+    },
+    {
+      "kind": "crowded",
+      "where": "library",
+      "detail": "117 controls"
+    },
+    {
+      "kind": "two-buttons",
+      "where": "recipe",
+      "detail": "\"Add to plan\", \"Start cooking\""
+    },
+    {
+      "kind": "long",
+      "where": "recipe",
+      "detail": "741 words"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/recipe?r=xmas-thai-crab-cakes",
+      "detail": "\"Start cooking\" was off the bottom of the screen"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "kitchen",
+    "library",
+    "recipe",
+    "recipe › Thai crab cakes with lime leaf"
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "Find something Thai to try",
+      "route": "/dashboard",
+      "tapped": "Kitchen",
+      "why": "words",
+      "ms": 622
+    },
+    {
+      "goal": "Find something Thai to try",
+      "route": "/kitchen",
+      "tapped": "Community library Recipes that come with the app, ready to c",
+      "why": "words",
+      "ms": 694
+    },
+    {
+      "goal": "Find something Thai to try",
+      "route": "/library",
+      "typed": "thai",
+      "into": "name or ingredient Search  search"
+    },
+    {
+      "goal": "Find something Thai to try",
+      "route": "/library?q=thai",
+      "tapped": "Thai crab cakes with lime leaf and sweet chilli",
+      "why": "first result",
+      "ms": 613
+    },
+    {
+      "goal": "Cook it, step by step",
+      "route": "/recipe?r=xmas-thai-crab-cakes",
+      "tapped": "Start cooking",
+      "why": "words",
+      "ms": 617
+    }
+  ],
+  "ran": "2026-12-14T07:54:03.888Z",
+  "secs": 41
+}

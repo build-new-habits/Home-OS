@@ -156,3 +156,7 @@ adds a colour pair, add it to `PAIRS` in `contrast.mjs`. When a gate finds a
 real bug, add the assertion that would have caught it earlier and say in the
 comment which bug it was — the comments in these files are the reason they
 are worth keeping, not the assertions.
+
+## Explorer trace (14 Dec 2026)
+
+`Tests/explorer-trace/`: 21 first-time personas, each arriving cold with their own goals, tapping only what the words on screen suggest. It also audits every screen it reaches (axe WCAG 2.2 AA, cut-off content, one big button). Run `node Tests/explorer-trace/run.mjs` with the local server up, then `node Tests/explorer-trace/report.mjs`. See `Docs/Current/EXPLORER_FINDINGS_2026-12-14.md`.

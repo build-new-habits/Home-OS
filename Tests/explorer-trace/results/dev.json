@@ -1,0 +1,95 @@
+{
+  "id": "dev",
+  "who": "Dev, first-time homeowner",
+  "tier": "hearth",
+  "goals": [
+    {
+      "say": "Get reminded to service the boiler every year",
+      "ok": true,
+      "taps": 5,
+      "ideal": 5,
+      "secs": 8
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/dashboard",
+      "detail": "\"+ Upkeep Set up your home in a minute ›\" was off the bottom of the screen"
+    },
+    {
+      "kind": "axe:target-size",
+      "where": "upkeep-job",
+      "detail": "2× serious (e.g. .chip-toggle:nth-child(7))"
+    },
+    {
+      "kind": "loop",
+      "where": "/upkeep-job",
+      "detail": "back on the same screen three times trying to \"Get reminded to service the boiler every year\""
+    },
+    {
+      "kind": "axe:label-content-name-mismatch",
+      "where": "upkeep-room",
+      "detail": "1× serious (e.g. .row-link)"
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "upkeep",
+    "upkeep-job",
+    "upkeep-room"
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "Get reminded to service the boiler every year",
+      "route": "/dashboard",
+      "tapped": "+ Upkeep Set up your home in a minute ›",
+      "why": "words",
+      "ms": 611
+    },
+    {
+      "goal": "Get reminded to service the boiler every year",
+      "route": "/upkeep",
+      "tapped": "Add jobs myself instead",
+      "why": "words",
+      "ms": 613
+    },
+    {
+      "goal": "Get reminded to service the boiler every year",
+      "route": "/upkeep-job",
+      "typed": "Service the boiler",
+      "into": "What is the job?  text"
+    },
+    {
+      "goal": "Get reminded to service the boiler every year",
+      "route": "/upkeep-job",
+      "tapped": "Choose my own",
+      "why": "first result",
+      "ms": 614
+    },
+    {
+      "goal": "Get reminded to service the boiler every year",
+      "route": "/upkeep-job",
+      "tapped": "Add this job",
+      "why": "words",
+      "ms": 768
+    }
+  ],
+  "ran": "2026-12-14T07:52:51.968Z",
+  "secs": 12
+}

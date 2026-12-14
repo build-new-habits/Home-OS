@@ -1,0 +1,107 @@
+{
+  "id": "tom",
+  "who": "Tom, shares a house with three others",
+  "tier": "free",
+  "goals": [
+    {
+      "say": "Set it up for a shared house",
+      "ok": true,
+      "taps": 7,
+      "ideal": 4,
+      "secs": 11
+    },
+    {
+      "say": "See whose turn it is",
+      "ok": true,
+      "taps": 0,
+      "ideal": 2,
+      "secs": 0
+    }
+  ],
+  "frictions": [
+    {
+      "kind": "two-buttons",
+      "where": "(start)",
+      "detail": "\"Try it on this phone\", \"Sign in\""
+    },
+    {
+      "kind": "no-heading",
+      "where": "(start)",
+      "detail": "0 main headings"
+    },
+    {
+      "kind": "below-fold",
+      "where": "/dashboard",
+      "detail": "\"+ Upkeep Set up your home in a minute ›\" was off the bottom of the screen"
+    },
+    {
+      "kind": "loop",
+      "where": "/upkeep-setup",
+      "detail": "back on the same screen three times trying to \"Set it up for a shared house\""
+    }
+  ],
+  "screens": [
+    "(start)",
+    "first-run",
+    "upkeep",
+    "upkeep-setup",
+    "upkeep-last"
+  ],
+  "steps": [
+    {
+      "goal": "welcome",
+      "route": "/dashboard"
+    },
+    {
+      "goal": "Set it up for a shared house",
+      "route": "/dashboard",
+      "tapped": "+ Upkeep Set up your home in a minute ›",
+      "why": "words",
+      "ms": 614
+    },
+    {
+      "goal": "Set it up for a shared house",
+      "route": "/upkeep",
+      "tapped": "Set up my home",
+      "why": "words",
+      "ms": 611
+    },
+    {
+      "goal": "Set it up for a shared house",
+      "route": "/upkeep-setup",
+      "tapped": "A shared house",
+      "why": "words",
+      "ms": 765
+    },
+    {
+      "goal": "Set it up for a shared house",
+      "route": "/upkeep-setup",
+      "tapped": "Upkeep",
+      "why": "words",
+      "ms": 614
+    },
+    {
+      "goal": "Set it up for a shared house",
+      "route": "/upkeep",
+      "tapped": "Set up my home",
+      "why": "words",
+      "ms": 613
+    },
+    {
+      "goal": "Set it up for a shared house",
+      "route": "/upkeep-setup",
+      "tapped": "Next: when did you last…?",
+      "why": "words",
+      "ms": 614
+    },
+    {
+      "goal": "Set it up for a shared house",
+      "route": "/upkeep-last",
+      "tapped": "Set up my jobs",
+      "why": "words",
+      "ms": 773
+    }
+  ],
+  "ran": "2026-12-14T07:52:40.453Z",
+  "secs": 14
+}
