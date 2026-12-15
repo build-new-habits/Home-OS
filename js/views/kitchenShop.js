@@ -1,4 +1,8 @@
-// js/views/kitchenShop.js — 13 Dec 2026 v25
+// js/views/kitchenShop.js — 15 Dec 2026 v26
+// v26 (Graeme, 15 Dec 2026): shopping days are just dates (Sat 19 Dec, Tue
+//     22 Dec), up to four, set in one short sheet (components/shopDays.js).
+//     Each thing goes on the shop before its meal; anything needed sooner
+//     shows under Today. Fewer, plainer words.
 // v25: "I have some of these" shows Have it on each row; off by default.
 // v24: "Recipes use …" only where the pack is much bigger than needed.
 // v23: "Did you make these?" — last week assumed made; tap what wasn't (settleUp).
@@ -90,8 +94,9 @@ import { pageHead } from '../components/pageHead.js';
 import { lastWeekCard } from '../components/lastWeekCard.js';
 import { el, field } from '../lib/dom.js';
 import { openDetailSheet } from '../components/detailSheet.js';
-import { setShopper, pullTrips, readTrips, liveTrips, setTrips, clearTrips, moveFoods, declineFresh, wasDeclined, firstNeeds, freshFlags, topUpDay, tripOf, foodWords, needWords } from '../data/shopTrips.js';
-import { shortDay, longDay, addDays, myUserId } from '../data/planLists.js';
+import { setShopper, pullTrips, readTrips, liveTrips, setDays, moveFoods, declineFresh, wasDeclined, firstNeeds, freshFlags, topUpDay, tripOf, foodWords, needWords } from '../data/shopTrips.js';
+import { openShopDays } from '../components/shopDays.js';
+import { shortDay, longDay, myUserId } from '../data/planLists.js';
 import { getHousehold, findSelf } from '../data/household.js';
 import { shopperWords } from '../data/claims.js';
 import { listItems, setStatus, clearAll, restoreItems, setFor, canSplit, addItem } from '../data/shopping.js';
@@ -294,6 +299,7 @@ export function render(mountEl) {
   let needs = new Map();
   let needsFor = '';
   let whichTrip = 0;
+  let tripPicked = false;
   let forceTrips = false;
   let members = [];
   let self = null;
@@ -383,7 +389,8 @@ export function render(mountEl) {
           const id = `shop-send-${line.id}`;
           const box = el('input', { type: 'checkbox', id });
           const amount = amountOf(line);
-          const trip = trips.length > 1 ? ` (${trips[tripOf(line, readTrips(), trips, needs, { auto: isHearth() })].label.toLowerCase()})` : '';
+          const k = tripOf(line, readTrips(), trips, needs);
+          const trip = trips.length ? ` (${k < 0 ? 'today' : shortDay(trips[k].on)})` : '';
           box.addEventListener('change', () => {
             if (box.checked) chosen.add(line.id); else chosen.delete(line.id);
             allBox.checked = chosen.size === needed.length;
@@ -666,12 +673,14 @@ export function render(mountEl) {
         listLabels.get(option.value).textContent = `${option.label} (${n})`;
       }
     }
-    // v13: with two trips, one trip at a time.
+    // v26: one shopping day at a time.
     const tripState = readTrips();
     const trips = liveTrips(tripState, todayIso());
-    if (whichTrip >= trips.length) whichTrip = 0;
-    paintTrips(needed, trips, tripState);
-    const onTrip = trips.length > 1 ? allToBuy.filter((i) => tripOf(i, tripState, trips, needs, { auto: isHearth() }) === whichTrip) : allToBuy;
+    const buckets = bucketsFor(allToBuy, tripState);
+    // Until a day is picked, show the first day with something on it.
+    if (!tripPicked || !buckets.some((b) => b.key === whichTrip)) whichTrip = (buckets.find((b) => b.count) || buckets[0] || { key: 0 }).key;
+    paintTrips(needed, buckets, tripState);
+    const onTrip = buckets.length > 1 ? allToBuy.filter((i) => tripOf(i, tripState, trips, needs) === whichTrip) : allToBuy;
     const toBuy = threeLists ? onTrip.filter((i) => listKind(i) === whichList) : onTrip;
 
     summary.textContent = total === 0
@@ -892,46 +901,41 @@ export function render(mountEl) {
     });
   }
 
-  // ---- v13: trips ---------------------------------------------------------
-  function paintTrips(needed, trips, tripState) {
+  // ---- v26: shopping days ---------------------------------------------------
+  // Graeme, 15 Dec 2026: "simply a day for shopping ... the language needs
+  // to be easy and clear." Days are dates; the list shows one at a time.
+  function paintTrips(needed, buckets, tripState) {
     // A refresh on the timer never rebuilds this under a finger; a choice
     // made here (forceTrips) always does.
     if (!forceTrips && tripsWrap.contains(document.activeElement) && document.activeElement.type !== 'radio') return;
     forceTrips = false;
     tripsWrap.replaceChildren();
     const today = todayIso();
-    if (members.length > 1 && needed.length) tripsWrap.appendChild(shopperRow(trips[whichTrip] || trips[0] || null, today));
-    if (trips.length < 2) {
+    const trips = liveTrips(tripState, today);
+    if (members.length > 1 && needed.length) {
+      const b = buckets.find((x) => x.key === whichTrip);
+      tripsWrap.appendChild(shopperRow(b && b.key >= 0 ? trips[b.key] : (trips[0] || null), today));
+    }
+    const daysBtn = el('button', { type: 'button', class: 'btn btn-small', 'aria-haspopup': 'dialog',
+      text: trips.length ? 'Change days' : 'Add shopping days' });
+    daysBtn.addEventListener('click', () => openDays(daysBtn));
+    if (!trips.length) {
       const flags = freshFlags(needed, needs, today);
       const ids = flags.map((f) => f.item.food_id);
-      if (flags.length && !wasDeclined(tripState, ids) && !isHearth()) {
-        // Free: one quiet line, once per set of things; Not now ends it.
-        const line = el('p', { class: 'field-hint shop-hearth-taste' });
-        const more = el('button', { type: 'button', class: 'btn btn-small', text: 'What Hearth adds' });
-        more.addEventListener('click', () => showHearthCard('freshTrips', { fact: `${foodWords(flags).replace(/^./, (c) => c.toUpperCase())} ${flags.length === 1 ? 'is' : 'are'} for later in the week.` }));
-        const hide = el('button', { type: 'button', class: 'btn btn-small btn-quiet', text: 'Not now' });
-        hide.addEventListener('click', () => { declineFresh(ids); forceTrips = true; paint(); shareBtn.focus(); });
-        line.append(`Hearth spotted ${flags.length} fresh ${flags.length === 1 ? 'thing' : 'things'} best bought nearer the day. `);
-        tripsWrap.append(line, el('div', { class: 'list-add-buttons' }, [more, hide]));
-        if (needed.length) {
-          const split = el('button', { type: 'button', class: 'btn btn-small', text: 'Shopping more than once? Split into two trips', 'aria-haspopup': 'dialog' });
-          split.addEventListener('click', () => openTrips(split));
-          tripsWrap.appendChild(split);
-        }
-        return;
-      }
-      if (flags.length && !wasDeclined(tripState, ids)) {
+      if (flags.length && !wasDeclined(tripState, ids) && isHearth()) {
+        // Hearth: fresh things for a meal further off than they keep.
         const day = topUpDay(flags, today);
         const card = el('div', { class: 'shop-fresh' });
-        card.appendChild(el('h2', { class: 'shop-fresh-h', text: 'Buy these nearer the time?' }));
-        card.appendChild(el('p', { text: `${foodWords(flags).replace(/^./, (c) => c.toUpperCase())} ${flags.length === 1 ? 'is' : 'are'} for meals on ${needWords(flags)}. Bought today, ${flags.length === 1 ? 'it' : 'they'} might not be at ${flags.length === 1 ? 'its' : 'their'} best by then.` }));
-        const yes = el('button', { type: 'button', class: 'btn btn-primary', text: `Yes, a top-up shop on ${shortDay(day)}` });
+        const names = foodWords(flags).replace(/^./, (c) => c.toUpperCase());
+        card.appendChild(el('h2', { class: 'shop-fresh-h', text: 'Buy these nearer the day?' }));
+        card.appendChild(el('p', { text: `${names}: for ${needWords(flags)}. Fresher if bought later.` }));
+        const yes = el('button', { type: 'button', class: 'btn btn-primary', text: `Shop today and ${shortDay(day)}` });
         yes.addEventListener('click', () => {
-          setTrips(today, day);
+          setDays([today, day], today);
           whichTrip = 0;
           forceTrips = true;
           paint();
-          const words = `Two trips: today and ${longDay(day)}. ${foodWords(flags).replace(/^./, (c) => c.toUpperCase())} ${flags.length === 1 ? 'is' : 'are'} on the top-up.`;
+          const words = `Shopping days: today and ${longDay(day)}.`;
           showToast(words); announce(words);
           const first = tripsWrap.querySelector('input[type="radio"]');
           if (first) first.focus();
@@ -942,45 +946,75 @@ export function render(mountEl) {
         tripsWrap.appendChild(card);
         return;
       }
-      if (needed.length) {
-        const split = el('button', { type: 'button', class: 'btn btn-small', text: 'Shopping more than once? Split into two trips', 'aria-haspopup': 'dialog' });
-        split.addEventListener('click', () => openTrips(split));
-        tripsWrap.appendChild(split);
+      if (flags.length && !wasDeclined(tripState, ids)) {
+        // Free: one quiet line, once per set of things; Not now ends it.
+        const line = el('p', { class: 'field-hint shop-hearth-taste' });
+        const more = el('button', { type: 'button', class: 'btn btn-small', text: 'What Hearth adds' });
+        more.addEventListener('click', () => showHearthCard('freshTrips', { fact: `${foodWords(flags).replace(/^./, (c) => c.toUpperCase())} ${flags.length === 1 ? 'is' : 'are'} for later in the week.` }));
+        const hide = el('button', { type: 'button', class: 'btn btn-small btn-quiet', text: 'Not now' });
+        hide.addEventListener('click', () => { declineFresh(ids); forceTrips = true; paint(); shareBtn.focus(); });
+        line.append(`Hearth spotted ${flags.length} fresh ${flags.length === 1 ? 'thing' : 'things'} best bought nearer the day. `);
+        tripsWrap.append(line, el('div', { class: 'list-add-buttons' }, [more, hide]));
       }
+      if (needed.length) tripsWrap.appendChild(daysBtn);
       return;
     }
-    const group = el('fieldset', { class: 'shop-sort shop-trip-choice' });
-    group.appendChild(el('legend', { class: 'shop-sort__legend', text: 'Which trip' }));
-    const options = el('div', { class: 'shop-sort__options' });
-    trips.forEach((trip, i) => {
-      const n = needed.filter((x) => buyOf(x).kind !== 'check' && tripOf(x, tripState, trips, needs, { auto: isHearth() }) === i).length;
-      const id = `shop-trip-${i}`;
-      const input = el('input', { type: 'radio', name: 'shop-trip', id, value: String(i), class: 'shop-sort__input' });
-      input.checked = i === whichTrip;
-      input.addEventListener('change', () => {
-        if (!input.checked) return;
-        whichTrip = i;
-        paint();
-        status.textContent = `${trip.label}, ${longDay(trip.on)}.`;
-        const again = document.getElementById(id);
-        if (again) again.focus();
-      });
-      options.append(input, el('label', { for: id, class: 'shop-sort__label', text: `${trip.label}, ${shortDay(trip.on)} (${n})` }));
-    });
-    group.appendChild(options);
-    tripsWrap.appendChild(group);
-    const move = el('button', { type: 'button', class: 'btn btn-small', text: 'Move things', 'aria-haspopup': 'dialog' });
-    move.addEventListener('click', () => openMove(move, needed, trips));
-    const change = el('button', { type: 'button', class: 'btn btn-small', text: 'Change trips', 'aria-haspopup': 'dialog' });
-    change.addEventListener('click', () => openTrips(change));
-    tripsWrap.appendChild(el('div', { class: 'list-add-buttons' }, [move, change]));
+    if (buckets.length > 1) {
+      const group = el('fieldset', { class: 'shop-sort shop-trip-choice' });
+      group.appendChild(el('legend', { class: 'shop-sort__legend', text: 'Shopping day' }));
+      const options = el('div', { class: 'shop-sort__options' });
+      for (const b of buckets) {
+        const id = `shop-trip-${b.key < 0 ? 'now' : b.key}`;
+        const input = el('input', { type: 'radio', name: 'shop-trip', id, value: String(b.key), class: 'shop-sort__input' });
+        input.checked = b.key === whichTrip;
+        input.addEventListener('change', () => {
+          if (!input.checked) return;
+          whichTrip = b.key;
+          tripPicked = true;
+          paint();
+          status.textContent = `${b.long}.`;
+          const again = document.getElementById(id);
+          if (again) again.focus();
+        });
+        options.append(input, el('label', { for: id, class: 'shop-sort__label', text: `${b.label} (${b.count})` }));
+      }
+      group.appendChild(options);
+      tripsWrap.appendChild(group);
+    } else {
+      tripsWrap.appendChild(el('p', { class: 'field-hint shop-days-one', text: `Shopping on ${buckets[0] ? buckets[0].long : longDay(trips[0].on)}.` }));
+    }
+    const row = [daysBtn];
+    if (trips.length > 1) {
+      const move = el('button', { type: 'button', class: 'btn btn-small', text: 'Move things', 'aria-haspopup': 'dialog' });
+      move.addEventListener('click', () => openMove(move, needed, trips));
+      row.unshift(move);
+    }
+    tripsWrap.appendChild(el('div', { class: 'list-add-buttons' }, row));
+  }
+
+  /** v26: one bucket per shopping day, plus Today for anything needed before the first. */
+  function bucketsFor(allToBuy, tripState) {
+    const today = todayIso();
+    const trips = liveTrips(tripState, today);
+    if (!trips.length) return [];
+    const at = (i) => tripOf(i, tripState, trips, needs);
+    const out = [];
+    const now = allToBuy.filter((i) => at(i) === -1).length;
+    if (now) out.push({ key: -1, on: today, label: 'Today', long: 'Today', count: now });
+    trips.forEach((t, k) => out.push({ key: k, on: t.on, label: t.on === today ? 'Today' : shortDay(t.on),
+      long: t.on === today ? 'Today' : longDay(t.on), count: allToBuy.filter((i) => at(i) === k).length }));
+    return out;
+  }
+
+  function openDays(opener) {
+    openShopDays({ opener, todayIso: todayIso(), onChange: () => { forceTrips = true; paint(); } });
   }
 
   // ---- v16: who's doing the shop ------------------------------------------
   function shopperRow(trip, today) {
     const row = el('div', { class: 'shop-shopper' });
     const who = trip ? trip.shopper : null;
-    const where = trip ? ` (${trip.label.toLowerCase()}, ${shortDay(trip.on)})` : '';
+    const where = trip ? ` (${shortDay(trip.on)})` : '';
     row.appendChild(el('p', { class: 'shop-shopper-words', text: `${shopperWords(who, members, self && self.id)}${who ? where : ''}` }));
     const buttons = [];
     if (self && who !== self.id) {
@@ -998,7 +1032,7 @@ export function render(mountEl) {
     change.addEventListener('click', () => {
       openDetailSheet({
         title: 'Who’s doing the shop?',
-        subtitle: trip ? `${trip.label}, ${longDay(trip.on)}` : 'Today',
+        subtitle: trip ? longDay(trip.on) : 'Today',
         returnFocusTo: change,
         onClose: () => { forceTrips = true; paint(); },
         build(body, api) {
@@ -1029,49 +1063,19 @@ export function render(mountEl) {
     return row;
   }
 
-  function openTrips(opener) {
-    const today = todayIso();
-    const current = liveTrips(readTrips(), today);
-    openDetailSheet({
-      title: 'Two trips',
-      subtitle: 'A big shop, and a top-up for fresh things nearer the day.',
-      returnFocusTo: opener,
-      onClose: () => { forceTrips = true; paint(); },
-      build(body, api) {
-        const big = el('input', { type: 'date', id: 'shop-trip-big', min: today, value: (current[0] && current[0].on) || today });
-        const top = el('input', { type: 'date', id: 'shop-trip-top', min: today, value: (current[1] && current[1].on) || addDays(today, 3) });
-        body.append(field('Big shop', big), field('Top-up', top));
-        const save = el('button', { type: 'button', class: 'btn btn-primary', text: 'Save the trips' });
-        save.addEventListener('click', () => {
-          if (!big.value || !top.value || top.value <= big.value) { announce('The top-up needs to be after the big shop.'); top.focus(); return; }
-          setTrips(big.value, top.value);
-          whichTrip = 0;
-          api.close();
-          announce(`Big shop ${longDay(big.value)}, top-up ${longDay(top.value)}.`);
-        });
-        body.appendChild(save);
-        if (current.length) {
-          const one = el('button', { type: 'button', class: 'btn', text: 'Back to one list' });
-          one.addEventListener('click', () => { clearTrips(); whichTrip = 0; api.close(); announce('One list again.'); });
-          body.appendChild(one);
-        }
-        big.focus();
-      }
-    });
-  }
-
   function openMove(opener, needed, trips) {
     const state = readTrips();
-    const here = needed.filter((x) => buyOf(x).kind !== 'check' && tripOf(x, state, trips, needs, { auto: isHearth() }) === whichTrip);
-    const to = whichTrip === 0 ? 1 : 0;
+    const here = needed.filter((x) => buyOf(x).kind !== 'check' && tripOf(x, state, trips, needs) === whichTrip);
+    const others = trips.map((t, k) => ({ ...t, k })).filter((t) => t.k !== whichTrip);
+    const fromWords = whichTrip < 0 ? 'Today' : shortDay(trips[whichTrip].on);
     openDetailSheet({
-      title: `Move to the ${trips[to].label.toLowerCase()}`,
-      subtitle: `${trips[to].label}, ${longDay(trips[to].on)}.`,
+      title: 'Move things',
+      subtitle: `From ${fromWords}.`,
       returnFocusTo: opener,
       onClose: () => { forceTrips = true; paint(); },
       build(body, api) {
-        if (!here.length) { body.appendChild(el('p', { class: 'field-hint', text: 'Nothing on this trip to move.' })); return; }
-        const set = el('fieldset', { class: 'days-fill-set' }, [el('legend', { text: `From the ${trips[whichTrip].label.toLowerCase()}` })]);
+        if (!here.length) { body.appendChild(el('p', { class: 'field-hint', text: 'Nothing on this day to move.' })); return; }
+        const set = el('fieldset', { class: 'days-fill-set' }, [el('legend', { text: 'What to move' })]);
         const picked = new Set();
         for (const line of here) {
           const id = `shop-move-${line.id}`;
@@ -1080,12 +1084,16 @@ export function render(mountEl) {
           set.appendChild(el('label', { for: id, class: 'list-day-option days-fill-option' }, [box, el('span', { text: nameOf(line) })]));
         }
         body.appendChild(set);
-        const go = el('button', { type: 'button', class: 'btn btn-primary', text: `Move to the ${trips[to].label.toLowerCase()}` });
+        const to = el('select', { id: 'shop-move-to' });
+        for (const t of others) to.appendChild(el('option', { value: String(t.k), text: longDay(t.on) }));
+        body.appendChild(field('Move to', to));
+        const go = el('button', { type: 'button', class: 'btn btn-primary', text: 'Move' });
         go.addEventListener('click', () => {
           if (!picked.size) { announce('Tick what to move first.'); return; }
-          moveFoods([...picked], to);
+          const k = Number(to.value);
+          moveFoods([...picked], k);
           api.close();
-          const words = `${picked.size} moved to the ${trips[to].label.toLowerCase()}.`;
+          const words = `${picked.size} moved to ${shortDay(trips[k].on)}.`;
           showToast(words); announce(words);
         });
         body.appendChild(go);

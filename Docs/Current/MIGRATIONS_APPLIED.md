@@ -95,6 +95,7 @@ Status values are deliberately blunt:
 | 045_event_shopping | APPLIED | 4 Dec 2026 | run against "Home OS", then VERIFY (screenshot 10:39): two PASS. Event lists' shopping days sync to the household |
 | 046_linked_homes | APPLIED | 5 Dec 2026 | run against "Home OS" (screenshot 07:01, success), then VERIFY (07:05): nine PASS. Linked homes, sent meals and linked recipes now sync |
 | 047_my_menus | APPLIED | 5 Dec 2026 | run against "Home OS", then VERIFY (screenshot 07:34): four PASS. Your own menus sync to the household; phone copies move up on next open |
+| 048_shopping_days | NOT APPLIED | — | written 15 Dec 2026. Lets the household share up to four shopping days (was two). Until run, days after the second stay on the phone that set them |
 
 ## The honest caveat
 

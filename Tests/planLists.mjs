@@ -129,7 +129,7 @@ const $$ = (sel, root = mount) => [...root.querySelectorAll(sel)];
 const byText = (sel, re, root = mount) => $$(sel, root).find((node) => re.test(node.textContent));
 const sheet = () => document.querySelector('.sheet');
 const pills = () => $$('.list-pill');
-const pickGroup = (name) => $$('.list-group').find((g) => g.querySelector('h2') && g.querySelector('h2').textContent === name).querySelector('.list-group-pick');
+const pickGroup = (name) => $$('.list-group').find((g) => g.querySelector('h2') && (g.querySelector('h2').textContent === name || g.querySelector('h2').textContent.startsWith(`${name} · `))).querySelector('.list-group-pick');
 const toastText = () => [...document.querySelectorAll('.toast')].map((t) => t.textContent).join(' | ');
 
 await open('#/plan-lists', 'planLists.js');
@@ -172,7 +172,7 @@ document.getElementById('list-group-name').value = 'Christmas dinner';
 byText('button', /Put in this group/, sheet()).click();
 await settle();
 check('a group with its own heading', !!byText('.list-group h2', /Christmas dinner/));
-check('and the loose one apart', !!byText('.list-group h2', /Not in a group/));
+check('and the loose one apart', !!byText('.list-group h2', /Not on a day yet/));
 
 pickGroup('Christmas dinner').click();
 await settle();
@@ -502,7 +502,8 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   check('one primary action', $$('.action-bar button, .action-bar a').length === 1);
   // 3 Dec 2026: Later moves the seven days on a week; Earlier comes back.
   const laterBtn = $$('.plan-home-weekbtn').find((b) => /Later/.test(b.textContent));
-  check('Later is there on this week, Earlier is not', !!laterBtn && $$('.plan-home-weekbtn').find((b) => /Earlier/.test(b.textContent)).hidden === true);
+  // 15 Dec 2026: Earlier is there too, to look back at last week.
+  check('Later and Earlier are both there on this week', !!laterBtn && $$('.plan-home-weekbtn').find((b) => /Earlier/.test(b.textContent)).hidden === false);
   const firstBefore = $$('.plan-home-daybtn')[0].dataset.iso;
   laterBtn.click();
   await settle(200);
@@ -511,7 +512,17 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   $$('.plan-home-weekbtn').find((b) => /Earlier/.test(b.textContent)).click();
   await settle(200);
   check('Earlier comes back to this week', $$('.plan-home-daybtn')[0].dataset.iso === firstBefore);
-  check('a week is counted from today', H.weekOffsetFor('2026-12-10', '2026-12-03') === 1 && H.weekOffsetFor('2026-12-09', '2026-12-03') === 0 && H.weekOffsetFor('2026-12-01', '2026-12-03') === 0);
+  $$('.plan-home-weekbtn').find((b) => /Earlier/.test(b.textContent)).click();
+  await settle(200);
+  const backDays = $$('.plan-home-daybtn');
+  check('Earlier again shows the seven days before, landing on yesterday',
+    Math.round((Date.parse(firstBefore) - Date.parse(backDays[0].dataset.iso)) / 86400000) === 7
+    && backDays[6].getAttribute('aria-pressed') === 'true' && $('#plan-home-day-h').textContent === 'Yesterday', $('#plan-home-day-h').textContent);
+  laterBtn.click();
+  await settle(200);
+  check('Later comes forward to this week again', $$('.plan-home-daybtn')[0].dataset.iso === firstBefore);
+  check('a week is counted from today', H.weekOffsetFor('2026-12-10', '2026-12-03') === 1 && H.weekOffsetFor('2026-12-09', '2026-12-03') === 0 && H.weekOffsetFor('2026-12-01', '2026-12-03') === -1 && H.weekOffsetFor('2026-10-01', '2026-12-03') === -4);
+  check('yesterday is called Yesterday', H.dayTitle('2026-12-02', '2026-12-03') === 'Yesterday');
   check('the range reads plainly', H.rangeWords([{ iso: '2026-12-29' }, { iso: '2027-01-04' }]) === '29 December to 4 January');
   // Sides: chips with sea bass, no recipe needed.
   const fish = { slot: 'dinner', meals: { name: 'Sea bass', method_note: null } };
@@ -639,18 +650,53 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   const made = await L6.createList({ title: 'Christmas food', occasion_date: '2026-12-25' });
   await open(`#/plan-list?id=${made.data.id}`, 'planList.js');
   await settle(150);
-  check('a food list asks about shopping days', !!$('#list-shop-h') && !!byText('button', /Add a shopping day/));
-  await L6.updateList(made.data.id, { shopping: { days: [{ id: 'd1', on: '2026-12-19', label: 'Big shop' }, { id: 'd2', on: '2026-12-23', label: 'Fresh things' }] } });
+  // 15 Dec 2026: the household's shopping days, set by date alone.
+  const ST = await imp('js/data/shopTrips.js');
+  ST.setDays([]);
+  check('a food list shows Shopping days with one way to add them', !!$('#list-shop-h') && !!byText('button', /^Add days$/));
+  const p2 = (n) => String(n).padStart(2, '0');
+  const ahead = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`; };
+  await L6.updateList(made.data.id, { shopping: { days: [{ id: 'd1', on: ahead(4), label: 'Big shop' }, { id: 'd2', on: ahead(7), label: 'Fresh things' }] } });
   await open(`#/plan-list?id=${made.data.id}`, 'planList.js');
   await settle(300);
-  const dayRows = [...document.querySelectorAll('.list-shop .plan-home-action')];
-  check('each shopping day is a row you can open', dayRows.length === 2 && /Big shop/.test(dayRows[0].textContent) && dayRows[0].getAttribute('aria-haspopup') === 'dialog');
-  dayRows[0].click();
+  check('days set on the list before join the household’s', ST.shopDays(ahead(0)).join() === `${ahead(4)},${ahead(7)}`, ST.shopDays(ahead(0)).join());
+  check('and the list no longer keeps its own', !L6.readListsNow().lists.find((l) => l.id === made.data.id).shopping);
+  check('the days read as dates', new RegExp(`${L6.shortDay(ahead(4))} and ${L6.shortDay(ahead(7))}`).test($('.list-shop').textContent), $('.list-shop').textContent);
+  byText('button', /^Change$/).click();
   await settle();
-  check('a day opens with Put these on the shopping list', !!sheet() && !!byText('button', /Put these on the shopping list/, sheet()) && !!byText('button', /Remove this shopping day/, sheet()));
+  check('Change opens one short sheet: each day with Remove, and Add a day', !!sheet() && sheet().querySelectorAll('.shop-days-row').length === 2 && !!sheet().querySelector('label[for="shop-day-new"]') && !!byText('button', /^Add$/, sheet()));
+  check('Remove names its day', byText('button', /^Remove$/, sheet()).getAttribute('aria-label') === `Remove ${L6.longDay(ahead(4))}`);
+  const dateIn = sheet().querySelector('#shop-day-new');
+  dateIn.value = ahead(2);
+  byText('button', /^Add$/, sheet()).click();
+  await settle();
+  check('a day added goes in date order', ST.shopDays(ahead(0)).join() === `${ahead(2)},${ahead(4)},${ahead(7)}`);
+  byText('button', /^Remove$/, sheet()).click();
+  await settle();
+  check('a day removed', ST.shopDays(ahead(0)).join() === `${ahead(4)},${ahead(7)}`);
   const closeS = sheet() && sheet().querySelector('.sheet-close, [aria-label="Close"]');
   if (closeS) closeS.click();
   await settle();
+  ST.setDays([]);
+}
+
+// ---- 15 Dec 2026: a list sorts itself by date ---------------------------------
+{
+  const PL = await imp('js/views/planList.js');
+  const items = [
+    { id: 'a', name: 'Trifle' },
+    { id: 'b', name: 'Turkey', placed_entry_id: 'e1', placed_on: '2026-12-25', placed_slot: 'dinner' },
+    { id: 'c', name: 'Mince pies', placed_entry_id: 'e2', placed_on: '2026-12-20', placed_slot: 'snack' },
+    { id: 'd', name: 'Porridge', placed_entry_id: 'e3', placed_on: '2026-12-25', placed_slot: 'breakfast' },
+    { id: 'e', name: 'Salmon', group_name: 'Boxing Day', placed_entry_id: 'e4', placed_on: '2026-12-26', placed_slot: 'dinner' },
+    { id: 'f', name: 'Cheese board', group_name: 'Boxing Day' }
+  ];
+  const s = PL.sectionsByDate(items);
+  check('days soonest first, groups at their day, not on a day last',
+    s.map((x) => `${x.kind}:${x.on || '-'}`).join() === 'day:2026-12-20,day:2026-12-25,group:2026-12-26,loose:-', s.map((x) => `${x.kind}:${x.on}`).join());
+  check('within a day, breakfast before dinner', s[1].items.map((i) => i.id).join() === 'd,b');
+  check('a group keeps its unplaced things after its placed ones', s[2].items.map((i) => i.id).join() === 'e,f');
+  check('nothing placed: one plain section', PL.sectionsByDate([{ id: 'x', name: 'Chilli' }]).length === 1);
 }
 
 // ---- 4 Dec 2026: Free plans for one, Hearth for the household ------------------
