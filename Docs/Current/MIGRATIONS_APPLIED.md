@@ -95,7 +95,7 @@ Status values are deliberately blunt:
 | 045_event_shopping | APPLIED | 4 Dec 2026 | run against "Home OS", then VERIFY (screenshot 10:39): two PASS. Event lists' shopping days sync to the household |
 | 046_linked_homes | APPLIED | 5 Dec 2026 | run against "Home OS" (screenshot 07:01, success), then VERIFY (07:05): nine PASS. Linked homes, sent meals and linked recipes now sync |
 | 047_my_menus | APPLIED | 5 Dec 2026 | run against "Home OS", then VERIFY (screenshot 07:34): four PASS. Your own menus sync to the household; phone copies move up on next open |
-| 048_shopping_days | NOT APPLIED | — | written 15 Dec 2026. Lets the household share up to four shopping days (was two). Until run, days after the second stay on the phone that set them |
+| 048_shopping_days | APPLIED | 16 Dec 2026 | run against "Home OS" (screenshot 06:11): Success. VERIFY v1 failed on shop_trips only because Postgres quotes "position"; the corrected check (screenshot 06:12) shows CHECK ((("position" >= 0) AND ("position" <= 3))): PASS, and shop_trip_moves PASS. The household shares up to four shopping days |
 
 ## The honest caveat
 
