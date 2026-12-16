@@ -1,4 +1,5 @@
-// js/views/planHome.js — 15 Dec 2026 v10
+// js/views/planHome.js — 16 Dec 2026 v11
+// v11: the ••• menu's pages open after the sheet has closed (detailSheet v5).
 // v10 (Graeme, 15 Dec 2026: "scroll back a few days or to last week"): Earlier,
 //     the swipe and the calendar go back up to four weeks, on Free too.
 //     Yesterday is called Yesterday.
@@ -50,7 +51,7 @@ import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
-import { openDetailSheet } from '../components/detailSheet.js';
+import { openDetailSheet, afterSheetsClose } from '../components/detailSheet.js';
 import { openDaySheet } from '../components/daySheet.js';
 import { prepList } from '../components/prepList.js';
 import { showHearthCard } from '../components/hearthCard.js';
@@ -720,10 +721,10 @@ export function render(mountEl) {
         });
         add('Fill the open dinners', () => { api.close(); fill(more); }, hearth() ? '' : 'Hearth');
         add('Swap this day with another', () => { api.close(); openSwap(selDay(), more); });
-        add('The whole week, with what is not on a day', () => { api.close(); navigate('plan-days'); });
-        add('See as a grid, with nutrition', () => { api.close(); (window.location.hash = '#/plan-this-week?week=this'); });
-        add('Weeks ahead', () => { api.close(); if (hearth()) navigate('plan-next-week'); else showHearthCard('planAhead'); }, hearth() ? '' : 'Hearth');
-        add('Future plans: Christmas, ideas with no date', () => { api.close(); navigate('plan-future'); });
+        add('The whole week, with what is not on a day', () => { api.close(); afterSheetsClose(() => navigate('plan-days')); });
+        add('See as a grid, with nutrition', () => { api.close(); afterSheetsClose(() => { window.location.hash = '#/plan-this-week?week=this'; }); });
+        add('Weeks ahead', () => { api.close(); if (hearth()) afterSheetsClose(() => navigate('plan-next-week')); else showHearthCard('planAhead'); }, hearth() ? '' : 'Hearth');
+        add('Future plans: Christmas, ideas with no date', () => { api.close(); afterSheetsClose(() => navigate('plan-future')); });
         body.appendChild(ul);
       }
     });

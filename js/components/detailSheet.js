@@ -1,4 +1,8 @@
-// js/components/detailSheet.js — 2 Dec 2026 v4
+// js/components/detailSheet.js — 16 Dec 2026 v5
+// v5: afterSheetsClose(fn) runs fn once a closing sheet's history.back()
+//     has landed. Device test 16 Dec 2026: Find a recipe on the plate "does
+//     nothing" — it closed the sheet and went to the picker at once, and the
+//     late back step undid the move. Go to another page only through this.
 // v4: one sheet can open another. Device test 2 Dec 2026: "Moving a meal
 //     to another day does not work." Closing the meal sheet calls
 //     history.back(), which lands a moment LATER; the Move sheet opened in
@@ -80,6 +84,12 @@ function unwindOne() {
   clearTimeout(unwindTimer);
   unwindTimer = setTimeout(settleUnwinding, 600);
   window.history.back();
+}
+
+/** Runs fn after any sheet that is closing has finished with history. */
+export function afterSheetsClose(fn) {
+  if (unwinding > 0) waiting.push(fn);
+  else fn();
 }
 
 export function openDetailSheet({ title = '', subtitle = '', build, returnFocusTo, onClose } = {}) {

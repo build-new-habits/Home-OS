@@ -800,6 +800,48 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   check('a broken address says so', /could not be found/.test($('h1').textContent));
 }
 
+// ---- 16 Dec 2026: a thing on a list gets its recipe, on the plan too ----------
+{
+  const p2 = (n) => String(n).padStart(2, '0');
+  const ahead = (k) => { const d = new Date(); d.setDate(d.getDate() + k); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`; };
+  const made = await L.createList({ title: 'Fish week' });
+  await L.addItems(made.data.id, 'Fish pie');
+  const item = L.itemsOf(L.readListsNow().items, made.data.id)[0];
+  await L.placeItems([item.id], { iso: ahead(4), slot: 'dinner' });
+  const placed = L.itemsOf(L.readListsNow().items, made.data.id)[0];
+  const oldEntry = placed.placed_entry_id;
+  check('placed as an idea first', !!oldEntry && plan.some((r) => r.id === oldEntry));
+  const res = await L.linkRecipe(item.id, { id: 'meal-fish-pie', name: 'Fish pie with leeks', from: 'Yours' });
+  const after = L.itemsOf(L.readListsNow().items, made.data.id)[0];
+  check('linking swaps the plan’s idea for the recipe, same day and slot',
+    res.ok && after.meal_id === 'meal-fish-pie' && after.placed_entry_id !== oldEntry && !plan.some((r) => r.id === oldEntry)
+    && plan.some((r) => r.id === after.placed_entry_id && r.meal_id === 'meal-fish-pie' && r.slot === 'dinner'), JSON.stringify(after));
+  check('and the list shows the recipe’s name', after.name === 'Fish pie with leeks' && after.placed_on === ahead(4));
+  await L.relinkEntry(after.placed_entry_id, 'entry-new', { meal_id: 'meal-other', name: 'Smoked fish pie' });
+  const relinked = L.itemsOf(L.readListsNow().items, made.data.id)[0];
+  check('a recipe chosen on the plate moves the list item with it', relinked.placed_entry_id === 'entry-new' && relinked.meal_id === 'meal-other' && relinked.name === 'Smoked fish pie');
+
+  // The page: choose it, Find a recipe.
+  await L.addItems(made.data.id, 'Chicken curry');
+  const curry = L.itemsOf(L.readListsNow().items, made.data.id).find((i) => i.name === 'Chicken curry');
+  await open(`#/plan-list?id=${made.data.id}`, 'planList.js');
+  await settle(300);
+  const pill = $$('[data-item]').find((b) => b.dataset.item === curry.id);
+  pill.click();
+  await settle();
+  const find = byText('.list-actions button', /^Find a recipe$/);
+  check('choosing a thing with no recipe offers Find a recipe', !!find && !find.hidden);
+  find.click();
+  await settle(300);
+  check('the sheet looks for its name at once, and offers to write one', !!sheet() && /Chicken curry/.test(sheet().textContent)
+    && /recipe-edit\?name=Chicken%20curry&list=.+&item=/.test(byText('a', /Write it/, sheet()).getAttribute('href')), sheet() && sheet().textContent);
+  const R = await imp('js/views/recipeEditor.js');
+  check('the editor reads where to link back', JSON.stringify(R.linkFromHash('#/recipe-edit?name=X&list=L1&item=I1')) === '{"list":"L1","item":"I1"}' && R.linkFromHash('#/recipe-edit?name=X') === null);
+  const closeF = sheet() && sheet().querySelector('.sheet-close, [aria-label="Close"]');
+  if (closeF) closeF.click();
+  await settle();
+}
+
 if (typeof cleanup === 'function') cleanup();
 if (failures.length) {
   console.log(`FAIL — ${failures.length} of ${checks} checks`);

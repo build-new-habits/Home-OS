@@ -1,4 +1,5 @@
-// js/views/upkeepRoom.js — 30 Nov 2026 v3
+// js/views/upkeepRoom.js — 16 Dec 2026 v4
+// v4: back to Rooms after the sheet has closed (detailSheet v5), so the late back step can't undo it.
 // v3 (Graeme, 30 Nov 2026: "I can't decide what is fine for each room or
 // how often I would like to do it"). From the canvas, "A room: how clean
 // is fine":
@@ -16,7 +17,7 @@ import { el } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { loadUpkeep } from '../data/upkeep.js';
 import { isRoom, roomName, renameRoom, removeRoom, restoreRoom } from '../data/homeRooms.js';
-import { openDetailSheet } from '../components/detailSheet.js';
+import { openDetailSheet, afterSheetsClose } from '../components/detailSheet.js';
 import { showToast } from '../components/toast.js';
 import { freshness, fineUntil } from '../lib/choreCoach.js';
 import { ROUTES, isoToday, loadPeople, personName } from '../components/upkeepParts.js';
@@ -91,7 +92,7 @@ export function render(mountEl) {
         const name = roomName(room);
         const res = await removeRoom(room);
         api.close();
-        window.location.hash = ROUTES.rooms;
+        afterSheetsClose(() => { window.location.hash = ROUTES.rooms; });
         const n = res.data.jobIds.length;
         showToast(`${name} removed${n ? `, and its ${n} ${n === 1 ? 'job' : 'jobs'}` : ''}.`, { undo: async () => { await restoreRoom(room, res.data.jobIds); announce(`${name} is back.`); window.location.hash = `${ROUTES.room}?room=${room}`; } });
       });

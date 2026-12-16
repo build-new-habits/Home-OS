@@ -1,4 +1,6 @@
-// js/views/planPlate.js — 14 Dec 2026 v14
+// js/views/planPlate.js — 16 Dec 2026 v15
+// v15 (device test 16 Dec 2026): Find a recipe on an item goes to the picker
+//     after the sheet has closed (detailSheet v5); it used to land back here.
 // v14 (friction trace N3): changing a part's portions in its sheet updates
 //     the plate's "For 4 people" at once; it used to wait for a reload.
 // v13: the big button asks data/mealDoor.js, as Today and Kitchen do.
@@ -34,7 +36,7 @@
 import { el, field } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
-import { openDetailSheet } from '../components/detailSheet.js';
+import { openDetailSheet, afterSheetsClose } from '../components/detailSheet.js';
 import { openDaySheet } from '../components/daySheet.js';
 import { openLeftoverSheet } from '../components/leftoverSheet.js';
 import { portionsControl } from '../components/portionsControl.js';
@@ -44,7 +46,7 @@ import { showHearthCard } from '../components/hearthCard.js';
 import { loadHearth, isHearth, claimLibrary } from '../data/hearth.js';
 import { listPlan, addPlanEntry, removePlanEntry, updatePlanEntry, isLeftover, leftoversReady } from '../data/mealPlan.js';
 import { getHousehold } from '../data/household.js';
-import { addDays, needsHearth, planKeys, longDay, moveEntries, readListsNow, loadLists, itemsOf, ideasListFor, addCooked, placeItems, isPlaced, COOKED_TITLE } from '../data/planLists.js';
+import { addDays, needsHearth, planKeys, longDay, moveEntries, readListsNow, loadLists, itemsOf, ideasListFor, addCooked, placeItems, isPlaced, COOKED_TITLE, relinkEntry } from '../data/planLists.js';
 import { requestListSync } from '../data/listSync.js';
 import { isGoingOut, goingOutMeal } from '../data/goingOut.js';
 import { isIdea, sideIdea, saveIdeaSteps } from '../data/mealIdeas.js';
@@ -787,7 +789,7 @@ export function render(mountEl) {
           err.textContent = '';
           const name = meal ? meal.name : String(nameIn.value || '').trim();
           if (!name) { err.textContent = 'Give it a name first.'; nameIn.focus(); return; }
-          if (mode === 'recipe') { api.close(); choose(name, entry ? entry.id : null); return; }
+          if (mode === 'recipe') { api.close(); afterSheetsClose(() => choose(name, entry ? entry.id : null)); return; }
           const steps = mode === 'steps' ? cleanSteps([...stepsOl.children].map((li) => {
             const inputs = li.querySelectorAll('input');
             return { instruction: inputs[0].value, minutes: inputs[1].value };
@@ -910,7 +912,11 @@ export function render(mountEl) {
     const res = await addPlanEntry({ meal_id: draft.mealId, day_of_week: keys.day_of_week, slot, week_start: keys.week_start });
     if (destroyed) return;
     if (!res.ok) { showToast('That did not save. Try again.'); return; }
-    if (draft.replaceEntryId) await removePlanEntry(draft.replaceEntryId);
+    if (draft.replaceEntryId) {
+      await removePlanEntry(draft.replaceEntryId);
+      // v15: a list item that put the idea here now points at the recipe.
+      await relinkEntry(draft.replaceEntryId, res.data.id, { meal_id: draft.mealId, name: draft.mealName || '' });
+    }
     requestListSync();
     const msg = `${draft.mealName || 'The recipe'} on the plate.`;
     showToast(msg); announce(msg);

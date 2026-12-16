@@ -1,4 +1,7 @@
-// js/views/recipeEditor.js — 12 Dec 2026 v8
+// js/views/recipeEditor.js — 16 Dec 2026 v9
+// v9: ?list=<id>&item=<id> (from a list's Find a recipe): once saved, the
+//     recipe is linked to that thing on the list, and to its day on the
+//     plan, and you go back to the list.
 // v8: ?name= starts a new recipe with its name written (list lines).
 // v7: Free keeps 10 of your own recipes; a new one past that shows the Hearth card (Phase 36a).
 // v6: ingredients the name list cannot place are looked up in the offline
@@ -61,6 +64,7 @@ import { listStock } from '../data/pantry.js';
 import { listMeals, listIngredients } from '../data/meals.js';
 import { listSteps } from '../data/mealSteps.js';
 import { recipeNutrition } from '../data/nutrition.js';
+import { linkRecipe } from '../data/planLists.js';
 import { haveNames, coverage, normaliseName } from '../data/recipeCoverage.js';
 import {
   DIET_TAGS, KINDS, MAX_NOTE, MAX_STEP, ENTRY_UNITS,
@@ -85,6 +89,15 @@ export function nameFromHash(hash) {
     const n = new URLSearchParams(String(hash || '').split('?')[1] || '').get('name');
     return n ? n.replace(/\s+/g, ' ').trim().slice(0, 120) : '';
   } catch { return ''; }
+}
+
+/** "#/recipe-edit?name=Fish%20pie&list=L&item=I" → { list, item } or null. Pure. */
+export function linkFromHash(hash) {
+  try {
+    const q = new URLSearchParams(String(hash || '').split('?')[1] || '');
+    const list = q.get('list'); const item = q.get('item');
+    return list && item ? { list, item } : null;
+  } catch { return null; }
 }
 
 export function importedFromHash(hash) {
@@ -472,6 +485,15 @@ export function render(mountEl) {
       }
       if (!editId) clearStoredDraft();
       saveStatus.textContent = '';
+      const link = !editId && linkFromHash(window.location.hash);
+      if (link) {
+        const linked = await linkRecipe(link.item, { id: result.data.id, name: result.data.name });
+        if (destroyed) return;
+        const words = linked.ok ? `${result.data.name} saved, and on your list.` : `${result.data.name} saved. ${linked.error.message}`;
+        showToast(words); announce(words);
+        window.location.hash = `#/plan-list?id=${encodeURIComponent(link.list)}`;
+        return;
+      }
       showToast(`${result.data.name} saved.`);
       announce(`${result.data.name} saved.`);
       window.location.hash = `#/recipe?m=${encodeURIComponent(result.data.id)}`;
