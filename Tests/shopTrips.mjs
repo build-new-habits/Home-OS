@@ -80,17 +80,30 @@ check('only fresh things the plan needs later than they keep', flags.map((f) => 
 check('needed tomorrow: no question', T.freshFlags(list, new Map([['f1', plus(1)]]), TODAY).length === 0);
 const top = T.topUpDay(flags, TODAY);
 check('top-up late enough for both, before the meal', top === plus(3) && top < plus(5), top);
-const trips = [{ on: TODAY, label: 'Big shop' }, { on: top, label: 'Top-up' }];
-check('fresh things go on the top-up; onions on the big shop', T.tripOf(list[0], { moved: {} }, trips, needs) === 1 && T.tripOf(list[1], { moved: {} }, trips, needs) === 0);
+// 15 Dec 2026: shopping days are dates; each thing goes on the shop before its meal.
+const trips = [{ on: TODAY, label: 'Shop' }, { on: top, label: 'Shop' }];
+check('each thing goes on the last shop before its meal', T.tripOf(list[0], { moved: {} }, trips, needs) === 1 && T.tripOf(list[1], { moved: {} }, trips, needs) === 1);
+check('a thing needed before the next shop goes on the shop before', T.tripOf(list[1], { moved: {} }, trips, new Map([['f2', plus(1)]])) === 0);
+check('needed before the first shop: today', T.tripOf(list[1], { moved: {} }, [{ on: plus(3) }], new Map([['f2', plus(1)]])) === -1);
+check('not from the plan: the first shop', T.tripOf(list[1], { moved: {} }, trips, new Map()) === 0);
 check('a move by hand wins', T.tripOf(list[0], { moved: { f1: 0 } }, trips, needs) === 0);
-check('Free: nothing placed by itself, everything on the first trip', T.tripOf(list[0], { moved: {} }, trips, needs, { auto: false }) === 0);
-check('one trip: everything on it', T.tripOf(list[0], { moved: {} }, trips.slice(0, 1), needs) === 0);
-check('words', T.foodWords(flags) === 'coriander and salmon fillets');
+check('one day: everything on it', T.tripOf(list[0], { moved: {} }, trips.slice(0, 1), needs) === 0);
+T.setDays([plus(6), plus(2), plus(2), 'nonsense', plus(9), plus(4), plus(12)], TODAY);
+check('days: in order, no repeats, four at most', T.shopDays(TODAY).join() === [plus(2), plus(4), plus(6), plus(9)].join(), T.shopDays(TODAY).join());
+T.moveFoods(['f1'], 1);
+T.removeShopDay(plus(2), TODAY);
+check('a move follows its day when days change', T.readTrips().moved.f1 === 0);
+T.removeShopDay(plus(4), TODAY);
+check('a move to a day removed is forgotten', T.readTrips().moved.f1 === undefined);
+T.addShopDay(plus(1), TODAY);
+check('add puts a day in order', T.shopDays(TODAY)[0] === plus(1));
+T.setDays([]);
+check('words for days', (await imp('js/components/shopDays.js')).daysWords(['2026-12-19', '2026-12-22']) === 'Sat 19 Dec and Tue 22 Dec');
 const W = await imp('js/data/claims.js');
 check('shopper words', W.shopperWords(null) === 'Nobody’s said yet' && W.shopperWords('p1', [], 'p1') === 'You’re going');
 T.setShopper(null, 'p1', TODAY);
 check('I\'ll do the shop with no trips makes one, today', T.readTrips().trips.length === 1 && T.readTrips().trips[0].shopper === 'p1' && T.readTrips().trips[0].on === TODAY);
-T.clearTrips();
+T.setDays([]);
 
 // ---- The page -------------------------------------------------------------------
 const mount = document.getElementById('app-main');
@@ -105,7 +118,7 @@ H.setHearthForTests(false);
 let cleanup = mod.render(mount, {});
 await settle(300);
 check('Free: a quiet line, not the question', /Hearth spotted 2 fresh things best bought nearer the day/.test(mount.querySelector('.shop-trips').textContent) && !mount.querySelector('.shop-fresh'));
-check('Free: trips by hand are still there', !!byText('.shop-trips button', /Split into two trips/));
+check('Free: shopping days are there to add', !!byText('.shop-trips button', /^Add shopping days$/));
 if (typeof cleanup === 'function') cleanup();
 mount.replaceChildren();
 H.setHearthForTests(true);
@@ -113,26 +126,25 @@ cleanup = mod.render(mount, {});
 await settle(300);
 
 const card = mount.querySelector('.shop-fresh');
-check('asks about the fresh things, in Graeme\'s words', card && /Buy these nearer the time\?/.test(card.textContent) && /Coriander and salmon fillets are for meals on/.test(card.textContent) && /might not be at their best/.test(card.textContent), card && card.textContent);
+check('Hearth asks about the fresh things, in few words', card && /Buy these nearer the day\?/.test(card.textContent) && /Coriander and salmon fillets: for /.test(card.textContent) && /Fresher if bought later/.test(card.textContent), card && card.textContent);
 check('not about the onions', card && !/onion/i.test(card.textContent));
-byText('.shop-fresh button', /^Yes, a top-up/).click();
+byText('.shop-fresh button', /^Shop today and/).click();
 await settle();
 const radios = $$('input[name="shop-trip"]');
-check('two trips, a labelled radio group', radios.length === 2 && radios.every((r) => mount.querySelector(`label[for="${r.id}"]`)));
-check('the counts are right', /Big shop, .*\(1\)/.test(mount.querySelector('label[for="shop-trip-0"]').textContent) && /Top-up, .*\(2\)/.test(mount.querySelector('label[for="shop-trip-1"]').textContent));
-check('the big shop shows the onions, not the coriander', /Onions/.test(listText()) && !/Coriander/.test(listText()));
+check('two shopping days, a labelled radio group', radios.length === 2 && radios.every((r) => mount.querySelector(`label[for="${r.id}"]`)));
+check('the days read as dates with counts', /^Today \(0\)$/.test(mount.querySelector('label[for="shop-trip-0"]').textContent) && /\(3\)$/.test(mount.querySelector('label[for="shop-trip-1"]').textContent), mount.querySelector('label[for="shop-trip-0"]').textContent + ' / ' + mount.querySelector('label[for="shop-trip-1"]').textContent);
 radios[1].checked = true; radios[1].dispatchEvent(new window.Event('change'));
 await settle();
-check('the top-up shows the fresh things', /Coriander/.test(listText()) && /Salmon/.test(listText()) && !/Onions/.test(listText()));
+check('the later shop has everything for the curry', /Coriander/.test(listText()) && /Salmon/.test(listText()) && /Onions/.test(listText()));
 
 byText('.shop-trips button', /Move things/).click();
 await settle();
-check('Move things lists this trip\'s things', sheet() && /Coriander/.test(sheet().textContent) && !/Onions/.test(sheet().textContent));
-const coriander = $$('input[type="checkbox"]', sheet()).find((b) => /Coriander/.test(sheet().querySelector(`label[for="${b.id}"]`).textContent));
-coriander.checked = true; coriander.dispatchEvent(new window.Event('change'));
-byText('button', /^Move to the big shop/, sheet()).click();
+check('Move things lists this day\'s things and asks where to', sheet() && /Coriander/.test(sheet().textContent) && !!sheet().querySelector('label[for="shop-move-to"]'));
+const onions = $$('input[type="checkbox"]', sheet()).find((b) => /Onions/.test(sheet().querySelector(`label[for="${b.id}"]`).textContent));
+onions.checked = true; onions.dispatchEvent(new window.Event('change'));
+byText('button', /^Move$/, sheet()).click();
 await settle();
-check('moved: the top-up keeps the salmon only', !/Coriander/.test(listText()) && /Salmon/.test(listText()), listText());
+check('moved: the later shop keeps the fresh things only', !/Onions/.test(listText()) && /Salmon/.test(listText()), listText());
 
 // 30 Nov 2026: Send to someone lives under Shop's ••• menu.
 mount.querySelector('.page-head-more').click();

@@ -158,8 +158,8 @@ the phone that made it, and will not hide a list the household already has.
 ticked off. `plan_lists.kind = 'things'` lists are not in the pool.
 
 **Shared ticks and trips.** `prep_done` (`unique (household_id, job_key)`):
-a job before a meal ticked done, for everyone. `shop_trips` (position 0 or
-1, `unique (household_id, position)`) and `shop_trip_moves` (`unique
+a job before a meal ticked done, for everyone. `shop_trips` (position 0 to
+3 since revision 48, `unique (household_id, position)`) and `shop_trip_moves` (`unique
 (household_id, food_id)`): the household's trips and what was moved
 between them. All three household-scoped with the standard policy.
 
@@ -1796,9 +1796,9 @@ Revision 37. `unique (household_id, job_key)`.
 | Column | Type | Notes |
 |---|---|---|
 | household_id | uuid | not null, default my_household_id() |
-| position | smallint | not null; check in (0, 1). The first trip or the second |
+| position | smallint | not null; check between 0 and 3 (revision 48; was 0 or 1). The shopping day, soonest first |
 | on_date | date | not null |
-| label | text | not null; 1–40 characters. "Big shop", "Top-up" |
+| label | text | not null; 1–40 characters. "Shop" since 15 Dec 2026 (the date is the name) |
 | shopper_member_id | uuid | nullable, references household_members, on delete set null. Who is doing it (revision 38) |
 
 Revision 37. `unique (household_id, position)`.
@@ -1808,7 +1808,7 @@ Revision 37. `unique (household_id, position)`.
 |---|---|---|
 | household_id | uuid | not null, default my_household_id() |
 | food_id | uuid | not null, references foods, on delete cascade |
-| trip | smallint | not null; check in (0, 1). Moved by hand to this trip |
+| trip | smallint | not null; check between 0 and 3 (revision 48; was 0 or 1). Moved by hand to this shopping day |
 
 Revision 37. `unique (household_id, food_id)`.
 

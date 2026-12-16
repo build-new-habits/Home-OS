@@ -1,4 +1,7 @@
-// js/views/kitchen.js — 13 Dec 2026 v9
+// js/views/kitchen.js — 15 Dec 2026 v10
+// v10 (Graeme, 15 Dec 2026: "find them in Kitchen where all other meals are"):
+//     Your lists sits under Your meals, naming the lists; it opens the same
+//     Lists as Plan (lib/cameFrom.js brings Back here).
 // v9 (friction trace N2): Tonight opens what the plate's big button opens
 //     (data/mealDoor.js): the recipe, or with sides "Cook it all, in order".
 //     It names the main, not whichever part was added first.
@@ -34,6 +37,7 @@ import { icon } from '../lib/icons.js';
 import { el } from '../lib/dom.js';
 import { sentMealsCard } from '../components/sentMealsCard.js';
 import { isLocalMode } from '../lib/localClient.js';
+import { loadLists, listOrder } from '../data/planLists.js';
 
 /** Monday-first index of today, matching mealPlan.DAYS. */
 function todayDayIndex() {
@@ -67,6 +71,11 @@ export function render(mountEl) {
     const r = linkRow({ href: `#/${page.path}`, title: page.title, sub: page.blurb, iconEl: icon(ICON_FOR[page.path] || 'meal', { size: 22 }) });
     rows.set(page.path, r);
     main.list.appendChild(r.element);
+    if (page.path === 'meals-home') {
+      const lists = linkRow({ href: '#/plan-lists', title: 'Your lists', sub: 'Christmas, ideas, anything you’re planning.', iconEl: icon('chores', { size: 22 }) });
+      rows.set('plan-lists', lists);
+      main.list.appendChild(lists.element);
+    }
   }
   mountEl.appendChild(main.element);
 
@@ -131,13 +140,22 @@ export function render(mountEl) {
     setSub('pantry', bits.join(' · '));
   }
 
+  // Your lists names them, soonest first: "Christmas, Lunch ideas and 1 more".
+  async function loadListNames() {
+    const res = await loadLists();
+    if (destroyed || !res || !res.data) return;
+    const names = listOrder(res.data.lists || [], todayIso()).map((l) => l.title).filter(Boolean);
+    if (!names.length) return;
+    setSub('plan-lists', names.length <= 2 ? names.join(' and ') : `${names[0]}, ${names[1]} and ${names.length - 2} more`);
+  }
+
   loadHearth().catch(() => null).then(() => {
     if (destroyed) return;
     head.setHearth(isHearth());
     hearthGroup.element.hidden = !isHearth();
   });
 
-  Promise.allSettled([loadTonight(), loadPantry()]).then((results) => {
+  Promise.allSettled([loadTonight(), loadPantry(), loadListNames()]).then((results) => {
     for (const r of results) if (r.status === 'rejected') console.error('Kitchen summary failed:', r.reason);
   });
 

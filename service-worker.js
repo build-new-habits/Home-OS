@@ -1,4 +1,5 @@
-// service-worker.js — 14 Dec 2026 v239
+// service-worker.js — 15 Dec 2026 v240
+// v240: cache v328, shopping days are dates (components/shopDays.js, new; shopTrips v5, listWindow v4, kitchenShop v26); lists sort by date and sit in Kitchen too (planList v14, kitchen v10); Plan goes back four weeks (planHome v10); components.css v141.
 // v239: cache v313, Seasons has a row on Upkeep.
 // v238: cache v312, friction trace on Shop, Upkeep and Lists: every back link goes where you came from (cameFrom v2, app v13); pantry pages and Add to the list have a way back; The week and Seasons are pages, not tabs; one big button on Upkeep and a list.
 // v237: cache v311, cooking names read well ("butter", not "block butter"; lib/stepWords v2).
@@ -383,7 +384,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v327';
+const CACHE_NAME = 'home-os-shell-v328';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -457,6 +458,7 @@ const SHELL_FILES = [
   './js/views/linkAccept.js',
   './js/components/linkedHomesSection.js',
   './js/components/sentMealsCard.js',
+  './js/components/shopDays.js',
   './js/components/pageHead.js',
   './js/components/fillSheet.js',
   './js/components/upkeepJobSheet.js',
@@ -516,9 +518,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=327',
-  './css/base.css?v=327',
-  './css/components.css?v=327',
+  './css/tokens.css?v=328',
+  './css/base.css?v=328',
+  './css/components.css?v=328',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

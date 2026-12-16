@@ -1,4 +1,7 @@
-// js/views/planHome.js — 13 Dec 2026 v9
+// js/views/planHome.js — 15 Dec 2026 v10
+// v10 (Graeme, 15 Dec 2026: "scroll back a few days or to last week"): Earlier,
+//     the swipe and the calendar go back up to four weeks, on Free too.
+//     Yesterday is called Yesterday.
 // v9: ?fill=1 opens Fill the week (Today's one-tap start).
 // v8: "Did you make these?" card — past meals take their food by themselves.
 // v7: To make on the day and this week with no day yet; ?d= opens on a day (friction audit).
@@ -81,6 +84,7 @@ const HEARTH_SLOTS = ['breakfast', 'lunch', 'dinner', 'snack', 'drink'];
 const ALL_SLOTS = ['breakfast', 'lunch', 'dinner', 'snack', 'drink'];
 const FREE_SLOTS = ['dinner'];
 const MAX_WEEKS_AHEAD = 52;
+export const MAX_WEEKS_BACK = 4;
 const WEEK_KEY = 'home-os-plan-home-week';
 // Quick sides: tap one or write your own. Each is a plain idea, no recipe.
 export const QUICK_SIDES = ['Chips', 'New potatoes', 'Mash', 'Rice', 'Peas', 'Green veg', 'Salad', 'Bread', 'Garlic bread', 'Coleslaw'];
@@ -119,6 +123,7 @@ function todayIso(now = new Date()) {
 export function dayTitle(iso, today) {
   if (iso === today) return 'Today';
   if (iso === daysFrom(today)[1].iso) return 'Tomorrow';
+  if (iso === addDays(today, -1)) return 'Yesterday';
   return longDay(iso);
 }
 
@@ -143,12 +148,13 @@ export function openDinners(days = [], entries = []) {
   return days.filter((d) => !entriesOn(entries, d).some((e) => e.slot === 'dinner'));
 }
 
-/** How many weeks on from this one a day is (0 for the next seven days). Pure. */
+/** How many weeks on from this one a day is (0 for the next seven days, -1 the seven before). Pure. */
 export function weekOffsetFor(iso, today) {
   const a = Date.parse(`${today}T12:00:00Z`);
   const b = Date.parse(`${iso}T12:00:00Z`);
-  if (!Number.isFinite(a) || !Number.isFinite(b) || b < a) return 0;
-  return Math.min(MAX_WEEKS_AHEAD, Math.floor(Math.round((b - a) / 86400000) / 7));
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return 0;
+  const w = Math.floor(Math.round((b - a) / 86400000) / 7);
+  return Math.max(-MAX_WEEKS_BACK, Math.min(MAX_WEEKS_AHEAD, w));
 }
 
 /** 'next' for a swipe right to left, 'back' for left to right, '' for anything else. Pure. */
@@ -188,7 +194,7 @@ export function rangeWords(days = []) {
 }
 
 function readWeek() {
-  try { return Math.max(0, Math.min(MAX_WEEKS_AHEAD, Number(globalThis.sessionStorage.getItem(WEEK_KEY)) || 0)); } catch { return 0; }
+  try { return Math.max(-MAX_WEEKS_BACK, Math.min(MAX_WEEKS_AHEAD, Number(globalThis.sessionStorage.getItem(WEEK_KEY)) || 0)); } catch { return 0; }
 }
 function writeWeek(n) {
   try { globalThis.sessionStorage.setItem(WEEK_KEY, String(n)); } catch { /* fine */ }
@@ -263,29 +269,34 @@ export function render(mountEl) {
       badge.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-7z"/></svg>Hearth';
       sub.append(badge, document.createTextNode(weekOffset === 0 ? ' The next seven days' : ` ${weekWords()}`));
     } else {
-      sub.textContent = 'This week, from today';
+      sub.textContent = weekOffset < 0 ? weekWords() : 'This week, from today';
     }
     weekLabel.replaceChildren(
       el('span', { text: weekOffset === 0 ? `This week, ${rangeWords(days)}` : rangeWords(days) }),
       el('span', { class: 'plan-home-weekcal', 'aria-hidden': 'true', text: ' ▾' }));
     weekLabel.setAttribute('aria-label', `${weekOffset === 0 ? 'This week' : weekWords()}, ${rangeWords(days)}. Open the calendar`);
-    earlier.hidden = weekOffset === 0;
+    earlier.hidden = weekOffset <= -MAX_WEEKS_BACK;
     later.hidden = weekOffset >= MAX_WEEKS_AHEAD;
     earlier.setAttribute('aria-label', 'Earlier: the seven days before these');
     later.setAttribute('aria-label', `Later: the seven days after these${hearth() ? '' : ' (Hearth)'}`);
   }
 
   function weekWords() {
+    if (weekOffset === -1) return 'The week before';
+    if (weekOffset < 0) return `${-weekOffset} weeks ago`;
     return weekOffset === 1 ? 'The week after' : `In ${weekOffset} weeks`;
   }
 
   function goWeek(n, focusEl) {
-    const next = Math.max(0, Math.min(MAX_WEEKS_AHEAD, n));
+    const next = Math.max(-MAX_WEEKS_BACK, Math.min(MAX_WEEKS_AHEAD, n));
     if (next > 0 && !hearth()) { showHearthCard('planAhead'); return; }
+    const back = next < weekOffset;
     weekOffset = next;
+    openBefore = null;
     writeWeek(next);
     days = daysFrom(addDays(today, weekOffset * 7));
-    selIso = days[0].iso;
+    // Going back from this week lands on yesterday, the day you most likely want.
+    selIso = back && next < 0 ? days[days.length - 1].iso : days[0].iso;
     entries = [];
     paintAll();
     announce(`${weekOffset === 0 ? 'This week' : weekWords()}: ${rangeWords(days)}.`);
@@ -308,13 +319,14 @@ export function render(mountEl) {
     const dir = swipeDirection(t.clientX - touchX, t.clientY - touchY);
     touchX = null;
     if (dir === 'next') goWeek(weekOffset + 1, later);
-    else if (dir === 'back' && weekOffset > 0) goWeek(weekOffset - 1, earlier);
+    else if (dir === 'back' && weekOffset > -MAX_WEEKS_BACK) goWeek(weekOffset - 1, earlier);
   }, { passive: true });
 
   function openCalendar(opener) {
     if (!hearth()) { showHearthCard('planAhead'); return; }
     let month = days[0].iso.slice(0, 7);
     const lastIso = addDays(today, MAX_WEEKS_AHEAD * 7 + 6);
+    const firstIso = addDays(today, -MAX_WEEKS_BACK * 7);
     openDetailSheet({
       title: 'Go to a day',
       subtitle: 'Tap a day to plan it.',
@@ -328,13 +340,13 @@ export function render(mountEl) {
         function paintMonth() {
           const cal = monthGrid(month);
           label.textContent = cal.title;
-          prev.disabled = month <= today.slice(0, 7);
+          prev.disabled = month <= firstIso.slice(0, 7);
           next.disabled = month >= lastIso.slice(0, 7);
           const head = el('tr', {}, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => el('th', { scope: 'col', abbr: d, text: d.slice(0, 1) })));
           const rows = cal.weeks.map((week) => el('tr', {}, week.map((iso) => {
             if (!iso) return el('td', {});
             const n = Number(iso.slice(8));
-            const off = iso < today || iso > lastIso;
+            const off = iso < firstIso || iso > lastIso;
             const b = el('button', { type: 'button', class: 'plan-cal-day', text: String(n), 'aria-label': longDay(iso) });
             if (iso === today) b.setAttribute('aria-current', 'date');
             if (days.some((d) => d.iso === iso)) b.classList.add('is-shown');
@@ -344,6 +356,7 @@ export function render(mountEl) {
               api.close();
               const w = weekOffsetFor(iso, today);
               weekOffset = w;
+              openBefore = null;
               writeWeek(w);
               days = daysFrom(addDays(today, w * 7));
               selIso = iso;
@@ -507,7 +520,7 @@ export function render(mountEl) {
     const on = entriesOn(entries, day);
     const dinner = mainsAndSides(on.filter((e) => e.slot === 'dinner')).mains[0];
     const dayWord = day.iso === today ? 'tonight’s' : `${longDay(day.iso).split(' ')[0]}’s`;
-    if (weekOffset > 0 && !dinner) {
+    if (weekOffset !== 0 && !dinner) {
       bar.setLabel(`Add ${dayWord} dinner`);
       primaryAction = () => choose('dinner');
       bar.setDisabled(false);
@@ -765,7 +778,7 @@ export function render(mountEl) {
     clearDraft();
     if (draft.iso && !days.some((d) => d.iso === draft.iso)) {
       const w = weekOffsetFor(draft.iso, today);
-      if (w > 0 && hearth()) { weekOffset = w; writeWeek(w); days = daysFrom(addDays(today, w * 7)); }
+      if (w < 0 || (w > 0 && hearth())) { weekOffset = w; writeWeek(w); days = daysFrom(addDays(today, w * 7)); }
     }
     if (draft.iso && days.some((d) => d.iso === draft.iso)) selIso = draft.iso;
     const res = await addPlanEntry({ meal_id: draft.mealId, day_of_week: draft.day, slot: draft.slot, week_start: draft.week_start });

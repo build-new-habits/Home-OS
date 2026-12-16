@@ -1,4 +1,11 @@
-// js/data/shopTrips.js — 30 Nov 2026 v4
+// js/data/shopTrips.js — 15 Dec 2026 v5
+// v5 (Graeme, 15 Dec 2026: "simply a day for shopping. Eg, Saturday 19th,
+//     Tuesday 22nd December. Then shopping can work from the plan"): a trip
+//     is just a day you shop, up to four. Each thing goes on the last shop
+//     on or before the first meal that needs it, on Free and Hearth alike;
+//     a thing needed before the first shop is for today (-1). Moves by hand
+//     still win and follow their day when days change. Without migration 048
+//     the household keeps the first two days; the phone keeps them all.
 // v4 (revision 38): who is doing each trip (shopper). Without 038 the trip
 // still syncs and the shopper stays on this phone.
 // v3 (revision 37): trips and moves are shared with the household
@@ -41,7 +48,9 @@ const noShopperColumn = (e) => Boolean(e) && (e.code === '42703' || e.code === '
 const missing = (e) => Boolean(e) && (e.code === '42P01' || e.code === 'PGRST205' || /does not exist|schema cache/i.test(e.message || ''));
 
 const KEY = 'home-os-shop-trips';
-export const MAX_TRIPS = 2;
+export const MAX_TRIPS = 4;
+let householdMax = MAX_TRIPS;
+const tooMany = (e) => Boolean(e) && (e.code === '23514' || /check constraint/i.test(e.message || ''));
 
 function empty() { return { trips: [], moved: {}, declined: [], dirty: false }; }
 
@@ -67,25 +76,40 @@ async function pushTrips(state) {
   try {
     let { error } = await supabase.from(TRIPS).delete().gte('position', 0);
     if (!error && state.trips.length) {
-      const rows = state.trips.slice(0, MAX_TRIPS).map((t, i) => ({ position: i, on_date: t.on, label: t.label, ...(shopperColumn ? { shopper_member_id: t.shopper || null } : {}) }));
+      const rowsFor = (n) => state.trips.slice(0, n).map((t, i) => ({ position: i, on_date: t.on, label: t.label || 'Shop', ...(shopperColumn ? { shopper_member_id: t.shopper || null } : {}) }));
+      let rows = rowsFor(householdMax);
       ({ error } = await supabase.from(TRIPS).insert(rows));
+      if (error && tooMany(error) && householdMax > 2) {
+        householdMax = 2;
+        rows = rowsFor(2);
+        ({ error } = await supabase.from(TRIPS).insert(rows));
+      }
       if (error && shopperColumn && noShopperColumn(error)) {
         shopperColumn = false;
         ({ error } = await supabase.from(TRIPS).insert(rows.map(({ shopper_member_id, ...r }) => r)));
       }
     }
     if (!error) ({ error } = await supabase.from(MOVES).delete().gte('trip', 0));
-    const moves = Object.entries(state.moved || {}).map(([food_id, trip]) => ({ food_id, trip }));
+    const moves = Object.entries(state.moved || {}).filter(([, trip]) => Number.isInteger(trip) && trip >= 0 && trip < householdMax).map(([food_id, trip]) => ({ food_id, trip }));
     if (!error && moves.length) ({ error } = await supabase.from(MOVES).insert(moves));
     if (error) { if (missing(error)) tablesMissing = true; return false; }
     return true;
   } catch { return false; }
 }
 
+// v5: once sent, mark the phone's copy clean only if nothing changed while
+// it was sending; never write the older copy back over a newer change.
+function markSent(sent) {
+  const cur = readTrips();
+  const same = JSON.stringify([cur.trips, cur.moved]) === JSON.stringify([sent.trips, sent.moved]);
+  if (same) { cur.dirty = false; write(cur); }
+}
+
 async function save(state) {
   state.dirty = true;
   write(state);
-  if (await pushTrips(state)) { state.dirty = false; write(state); }
+  const sent = { trips: state.trips, moved: state.moved };
+  if (await pushTrips(state)) markSent(sent);
   return state;
 }
 
@@ -97,8 +121,9 @@ export async function pullTrips() {
   const state = readTrips();
   if (tablesMissing || isOffline()) return state;
   if (state.dirty) {
-    if (await pushTrips(state)) { state.dirty = false; write(state); }
-    return state;
+    const sent = { trips: state.trips, moved: state.moved };
+    if (await pushTrips(state)) markSent(sent);
+    return readTrips();
   }
   try {
     const cols = shopperColumn ? 'position, on_date, label, shopper_member_id' : 'position, on_date, label';
@@ -112,6 +137,8 @@ export async function pullTrips() {
     }
     if (t.error || m.error) { if (missing(t.error) || missing(m.error)) tablesMissing = true; return state; }
     const before = state.trips || [];
+    // Without 048 the household holds two days; days after those stay on this phone.
+    if (householdMax === 2 && before.length > 2 && (t.data || []).length <= 2) return state;
     // Without 038, each trip keeps the shopper this phone knows.
     state.trips = (t.data || []).map((r, i) => ({ on: r.on_date, label: r.label,
       shopper: shopperColumn ? (r.shopper_member_id || null) : ((before[i] && before[i].on === r.on_date && before[i].shopper) || null) }));
@@ -121,15 +148,48 @@ export async function pullTrips() {
   return state;
 }
 
-/** Sets the trips: a big shop and a top-up. Moves made by hand are kept. */
-export function setTrips(bigIso, topUpIso) {
+/**
+ * v5: the shopping days, soonest first, no repeats, up to four; days that
+ * have passed drop off. A thing moved by hand stays on its day while that
+ * day is kept.
+ */
+export function setDays(isos = [], todayIso = null) {
   const state = readTrips();
   const was = state.trips || [];
-  state.trips = [{ on: bigIso, label: 'Big shop', shopper: (was[0] && was[0].shopper) || null }];
-  if (topUpIso && topUpIso > bigIso) state.trips.push({ on: topUpIso, label: 'Top-up', shopper: (was[1] && was[1].shopper) || null });
+  const days = [...new Set(isos.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d || ''))))]
+    .filter((d) => !todayIso || d >= todayIso).sort().slice(0, MAX_TRIPS);
+  const moved = {};
+  const ref = liveTrips(state, todayIso || '0000-00-00');
+  for (const [food, i] of Object.entries(state.moved || {})) {
+    const on = ref[i] && ref[i].on;
+    const at = days.indexOf(on);
+    if (at >= 0) moved[food] = at;
+  }
+  state.trips = days.map((on) => ({ on, label: 'Shop', shopper: (was.find((t) => t.on === on) || {}).shopper || null }));
+  state.moved = moved;
   write(state);
   save(state);
   return state;
+}
+
+/** The shopping days still to come, as dates. */
+export function shopDays(todayIso) {
+  return liveTrips(readTrips(), todayIso).map((t) => t.on);
+}
+
+/** Adds a shopping day. */
+export function addShopDay(iso, todayIso) {
+  return setDays([...shopDays(todayIso), iso], todayIso);
+}
+
+/** Takes a shopping day away; its things go on the other days. */
+export function removeShopDay(iso, todayIso) {
+  return setDays(shopDays(todayIso).filter((d) => d !== iso), todayIso);
+}
+
+/** Kept for older callers: two days. */
+export function setTrips(bigIso, topUpIso) {
+  return setDays([bigIso, topUpIso].filter(Boolean));
 }
 
 /**
@@ -157,7 +217,7 @@ export function clearTrips() {
   return state;
 }
 
-/** Moves things (by food) to a trip: 0 the first, 1 the second. */
+/** Moves things (by food) to a shopping day: 0 the first, 1 the second, and so on. */
 export function moveFoods(foodIds = [], to = 0) {
   const state = readTrips();
   for (const id of foodIds) state.moved[id] = to;
@@ -241,18 +301,21 @@ export function topUpDay(flags = [], todayIso) {
 }
 
 /**
- * Which trip a thing is on: 0 the first, 1 the second. A move by hand
- * wins; then a fresh thing needed after the top-up goes on it. Pure.
+ * v5: which shopping day a thing is on (0 the first). A move by hand wins.
+ * Otherwise it goes on the last shop on or before the first meal that
+ * needs it; needed before the first shop, it is for today (-1). Things
+ * not from the plan go on the first shop. Pure.
  */
-export function tripOf(item, state, trips, needs = new Map(), { auto = true } = {}) {
-  if (trips.length < 2) return 0;
+export function tripOf(item, state, trips, needs = new Map()) {
+  if (!trips || !trips.length) return 0;
   const moved = (state.moved || {})[item.food_id];
-  if (moved === 0 || moved === 1) return moved;
-  if (!auto) return 0;
+  if (Number.isInteger(moved) && moved >= 0 && moved < trips.length) return moved;
   const need = needs.get(item.food_id);
-  const keeps = keepsFor(nameOf(item));
-  if (need && keeps && need >= trips[1].on && daysFrom(trips[0].on, need) > keeps) return 1;
-  return 0;
+  if (!need) return 0;
+  if (need < trips[0].on) return -1;
+  let at = 0;
+  trips.forEach((t, i) => { if (t.on <= need) at = i; });
+  return at;
 }
 
 /** "Coriander and salmon". Pure. */

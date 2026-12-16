@@ -1,4 +1,7 @@
-// js/views/planList.js — 14 Dec 2026 v13
+// js/views/planList.js — 15 Dec 2026 v14
+// v14 (Graeme, 15 Dec 2026): put something on a day and the list sorts itself
+//     by date: each day is a heading, soonest first; groups sit at their
+//     first day; what is not on a day yet comes last.
 // v13: one big button: "Add" beside the typing box is an ordinary button (friction trace N9).
 // v12: Send this list (share sheet or copy), for family outside the home.
 // v11: typing finds the recipe; words that match none offer to become one.
@@ -61,7 +64,7 @@ import {
   loadLists, readListsNow, itemsOf, groupsOf, summaryOf, isPlaced, shortDay, longDay,
   addItems, updateItem, updateList, setGroup, removeItems, restoreItems, placeItems, takeOff, SLOTS, MAX_GROUP,
   copyList, sameDayNextYear, copiedDays, setItemsDone, canManage, myUserId, visibilityWords, VISIBILITY, mayStartList,
-  MAX_SHOP_DAYS, SHOP_DAY_LABELS, addDays as addDaysIso, ideasSlotOf } from '../data/planLists.js';
+  ideasSlotOf } from '../data/planLists.js';
 
 // 12 Dec 2026: on To make, a group is the day it is made ("2026-12-13") or
 // "this-week"; those read as days, not codes.
@@ -71,7 +74,9 @@ function groupWords(name) {
   if (/^\d{4}-\d{2}-\d{2}$/.test(name)) return longDay(name);
   return name;
 }
-import { eventShopping, addShopDay, removeShopDay, moveToDay, sendDay, countWords } from '../data/eventShopping.js';
+import { shopDays, addShopDay as addHouseDay } from '../data/shopTrips.js';
+import { openShopDays, daysWords } from '../components/shopDays.js';
+import { requestListSync } from '../data/listSync.js';
 
 function todayIso(now = new Date()) {
   const p = (n) => String(n).padStart(2, '0');
@@ -90,6 +95,42 @@ export function suggestSlot(items = [], listTitle = '') {
   const placed = items.find((i) => i.placed_slot);
   if (placed) return placed.placed_slot;
   return /lunch/i.test(listTitle) ? 'lunch' : 'dinner';
+}
+
+const SLOT_ORDER = { breakfast: 0, lunch: 1, dinner: 2, snack: 3, drink: 4 };
+const byTime = (a, b) => String(a.placed_on || '').localeCompare(String(b.placed_on || ''))
+  || (SLOT_ORDER[a.placed_slot] ?? 9) - (SLOT_ORDER[b.placed_slot] ?? 9);
+
+/**
+ * v14: a food list in date order. Things on a day are grouped under that
+ * day, soonest first; a named group sits at its first day, its things in
+ * date order; things on no day come last. Pure.
+ * @returns {{ kind: 'day'|'group'|'loose', name: string|null, on: string|null, items: object[] }[]}
+ */
+export function sectionsByDate(items = []) {
+  const named = new Map();
+  const days = new Map();
+  const loose = [];
+  for (const item of items) {
+    if (item.group_name) {
+      if (!named.has(item.group_name)) named.set(item.group_name, []);
+      named.get(item.group_name).push(item);
+    } else if (isPlaced(item)) {
+      if (!days.has(item.placed_on)) days.set(item.placed_on, []);
+      days.get(item.placed_on).push(item);
+    } else loose.push(item);
+  }
+  const out = [];
+  for (const [on, list] of days) out.push({ kind: 'day', name: on, on, items: list.slice().sort(byTime) });
+  for (const [name, list] of named) {
+    const placed = list.filter(isPlaced).sort(byTime);
+    const on = placed.length ? placed[0].placed_on : (/^\d{4}-\d{2}-\d{2}$/.test(name) ? name : null);
+    out.push({ kind: 'group', name, on, items: [...placed, ...list.filter((i) => !isPlaced(i))] });
+  }
+  const dated = out.filter((s) => s.on).sort((a, b) => a.on.localeCompare(b.on) || (a.kind === 'day' ? -1 : 1));
+  const undated = out.filter((s) => !s.on);
+  if (loose.length) undated.push({ kind: 'loose', name: null, on: null, items: loose });
+  return [...dated, ...undated];
 }
 
 /** "Turkey, roast potatoes and 3 more". Pure. */
@@ -167,9 +208,6 @@ export function render(mountEl) {
   // v8: shopping days for an event (Graeme, 4 Dec 2026).
   const shopWrap = el('section', { class: 'list-shop', 'aria-labelledby': 'list-shop-h' });
   mountEl.append(shopWrap, actions, where);
-  let shopData = null;
-  let shopSig = '';
-  let shopBusy = false;
   const bar = createActionBar({ label: 'Put on a day', onClick: () => openPlace(bar.element.querySelector('button')) });
   mountEl.appendChild(bar.element);
 
@@ -199,16 +237,22 @@ export function render(mountEl) {
     if (ideasFor) meta.textContent = `Shows on every ${ideasFor} plate, ready to pick. Picking one keeps it here. ${summaryOf(items)}`;
     if (things) { shopWrap.hidden = true; paintThings(items); return; }
     for (const node of [chooseRow, actions, bar.element]) node.hidden = false;
-    paintShop(theList, items);
+    paintShop(theList);
     if (ideasFor) shopWrap.hidden = true;
 
     const focusedId = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.item : null;
     groupsWrap.replaceChildren();
-    const groups = groupsOf(items);
-    const anyNamed = groups.some((g) => g.name);
+    // v14: in date order, a heading per day.
+    const groups = sectionsByDate(items);
+    const heads = groups.length > 1 || groups.some((g) => g.kind !== 'loose');
+    const headWords = (g) => {
+      if (g.kind === 'day') return longDay(g.on);
+      if (g.kind === 'loose') return 'Not on a day yet';
+      return g.on && !/^\d{4}-\d{2}-\d{2}$/.test(g.name) ? `${g.name} · ${shortDay(g.on)}` : groupWords(g.name);
+    };
     groups.forEach((group, gi) => {
       const section = el('section', { class: 'list-group' });
-      if (group.name || anyNamed) {
+      if (heads) {
         const headId = `list-group-${gi}`;
         section.setAttribute('aria-labelledby', headId);
         const all = group.items.every((i) => chosen.has(i.id));
@@ -221,13 +265,14 @@ export function render(mountEl) {
           announceCount();
         });
         section.appendChild(el('div', { class: 'list-group-head' }, [
-          el('h2', { id: headId, text: groupWords(group.name) }), pick
+          el('h2', { id: headId, text: headWords(group) }), pick
         ]));
       }
       const pills = el('ul', { class: 'list-pills' });
       for (const item of group.items) {
         const on = chosen.has(item.id);
-        const note = placedWords(item) || (item.meal_id || item.library_slug ? 'Recipe' : '');
+        const note = group.kind === 'day' ? slotWord(item.placed_slot).replace(/^./, (c) => c.toUpperCase())
+          : (placedWords(item) || (item.meal_id || item.library_slug ? 'Recipe' : ''));
         const pill = el('button', { type: 'button', class: 'chip-toggle list-pill', 'aria-pressed': String(on), 'data-item': item.id }, [
           el('span', { class: 'list-pill-tick', 'aria-hidden': 'true', text: on ? '✓' : '' }),
           el('span', { class: 'list-pill-name', text: item.name })
@@ -261,178 +306,31 @@ export function render(mountEl) {
     bar.setLabel(picked.length && picked.every(isPlaced) ? 'Move to another day' : 'Put on a day');
   }
 
-  // ---- v8: shopping days ------------------------------------------------------
-  function paintShop(theList, items) {
+  // ---- v14: shopping days, the household's -------------------------------------
+  // Graeme, 15 Dec 2026: "simply a day for shopping. Eg, Saturday 19th,
+  // Tuesday 22nd December. Then shopping can work from the plan to fill the
+  // list." The same days as Shop; what this list's meals need goes on the
+  // shopping list by itself, on the shop before each meal.
+  let folded = false;
+  function paintShop(theList) {
     shopWrap.hidden = false;
-    const shopping = theList.shopping;
-    const days = (shopping && shopping.days) || [];
-    const sig = JSON.stringify([days, shopping && shopping.moved, items.filter(isPlaced).map((i) => i.placed_entry_id).sort()]);
-    if (days.length && sig !== shopSig && !shopBusy) {
-      shopSig = sig;
-      shopBusy = true;
-      eventShopping(theList, data.items, { auto: isHearth() }).then((res) => {
-        shopBusy = false;
-        if (destroyed) return;
-        shopData = res && res.ok ? res.data : null;
-        if (!shopWrap.contains(document.activeElement)) paintShop(list(), mine());
-      }).catch(() => { shopBusy = false; });
+    // Days set on this list before v14 join the household's, once, and the
+    // list's meals then flow to the shopping list like any others.
+    const old = (theList.shopping && theList.shopping.days) || [];
+    if (old.length && !folded) {
+      folded = true;
+      for (const d of old) if (d.on >= today) addHouseDay(d.on, today);
+      updateList(theList.id, { shopping: null }).then(() => { requestListSync(); if (!destroyed) refresh(); });
     }
-    shopWrap.replaceChildren(el('h2', { id: 'list-shop-h', text: 'Shopping days' }));
-    if (!days.length) {
-      shopWrap.appendChild(el('p', { class: 'field-hint', text: 'Shopping for this? Set the days you will shop, and each thing the meals need goes on one of them.' }));
-    } else {
-      const ul = el('ul', { class: 'plan-home-actions' });
-      for (const day of days) {
-        const n = shopData && shopData.byDay.get(day.id) ? shopData.byDay.get(day.id).length : null;
-        const note = [n === null ? 'Working it out…' : countWords(n), day.sent_at ? 'on the shopping list' : ''].filter(Boolean).join(' · ');
-        const b = el('button', { type: 'button', class: 'plan-home-action', 'aria-haspopup': 'dialog' }, [
-          el('span', { class: 'plan-home-name' }, [
-            el('span', { class: 'plan-home-meal', text: `${day.label}, ${shortDay(day.on)}` }),
-            el('span', { class: 'plan-home-note', text: note })
-          ]),
-          el('span', { class: 'plan-home-chev', 'aria-hidden': 'true', text: '›' })
-        ]);
-        b.addEventListener('click', () => openShopDay(theList, day, b));
-        ul.appendChild(el('li', {}, [b]));
-      }
-      shopWrap.appendChild(ul);
-      if (shopData && shopData.noRecipe.length) {
-        shopWrap.appendChild(el('p', { class: 'field-hint', text: `Nothing to buy yet for ${shopData.noRecipe.join(', ')}. Open it on its day and add what it needs.` }));
-      }
-      const unplaced = items.length - items.filter(isPlaced).length;
-      if (unplaced) shopWrap.appendChild(el('p', { class: 'field-hint', text: `${unplaced} ${unplaced === 1 ? 'thing is' : 'things are'} not on a day yet, so not counted.` }));
-    }
-    const addDay = el('button', { type: 'button', class: 'btn', text: '+ Add a shopping day', 'aria-haspopup': 'dialog' });
-    addDay.hidden = days.length >= MAX_SHOP_DAYS;
-    addDay.addEventListener('click', () => openAddShopDay(theList, addDay));
-    shopWrap.appendChild(addDay);
-    if (days.length > 1) {
-      if (isHearth()) shopWrap.appendChild(el('p', { class: 'field-hint', text: 'Fresh things go on a later day, so they are at their best. Move anything you like.' }));
-      else {
-        const why = el('button', { type: 'button', class: 'plan-home-why', text: 'Hearth' });
-        why.addEventListener('click', () => showHearthCard('freshTrips'));
-        const p = el('p', { class: 'field-hint' });
-        p.append('Everything goes on the first day; move things yourself. ', why, ' puts fresh things nearer the day.');
-        shopWrap.appendChild(p);
-      }
-    }
-  }
-
-  function openAddShopDay(theList, opener) {
-    openDetailSheet({
-      title: 'Add a shopping day',
-      subtitle: theList.title,
-      returnFocusTo: opener,
-      build(body, api) {
-        const suggested = theList.occasion_date && theList.occasion_date > today ? addDaysIso(theList.occasion_date, -3) : addDaysIso(today, 1);
-        const dateIn = el('input', { type: 'date', id: 'shop-day-on', min: today, value: suggested < today ? today : suggested });
-        body.appendChild(field('Which day?', dateIn));
-        const set = el('fieldset', { class: 'plate-how' }, [el('legend', { text: 'What is it?' })]);
-        const row = el('div', { class: 'plan-sides-chips' });
-        let label = SHOP_DAY_LABELS[(theList.shopping && theList.shopping.days.length) || 0] || 'Shop';
-        SHOP_DAY_LABELS.forEach((text, i) => {
-          const r = el('input', { type: 'radio', name: 'shop-day-label', id: `shop-day-label-${i}`, value: text });
-          r.checked = text === label;
-          r.addEventListener('change', () => { label = text; own.value = ''; });
-          row.appendChild(el('label', { for: r.id, class: 'plan-sides-chip' }, [r, el('span', { text })]));
-        });
-        set.appendChild(row);
-        body.appendChild(set);
-        const own = el('input', { type: 'text', id: 'shop-day-own', maxlength: '40', autocomplete: 'off' });
-        body.appendChild(field('Or call it something else', own));
-        const err = el('p', { class: 'field-error', role: 'alert' });
-        const go = el('button', { type: 'button', class: 'btn btn-primary btn-block', text: 'Add this day' });
-        body.append(err, go);
-        go.addEventListener('click', async () => {
-          err.textContent = '';
-          go.disabled = true;
-          const res = await addShopDay(theList, { on: dateIn.value, label: own.value.trim() || label });
-          if (destroyed) return;
-          go.disabled = false;
-          if (!res.ok) { err.textContent = res.error.message; return; }
-          api.close();
-          shopSig = '';
-          refresh();
-          const msg = `Shopping day added: ${shortDay(dateIn.value)}.`;
-          showToast(msg); announce(msg);
-        });
-        dateIn.focus();
-      }
-    });
-  }
-
-  function qtyWords(line) {
-    const q = Number(line.qty);
-    if (!Number.isFinite(q) || q <= 0) return '';
-    if (line.unit === 'g') return q >= 1000 ? `${Math.round(q / 100) / 10} kg` : `${Math.round(q)} g`;
-    if (line.unit === 'ml') return q >= 1000 ? `${Math.round(q / 100) / 10} litres` : `${Math.round(q)} ml`;
-    return `${Math.ceil(q * 10) / 10}`;
-  }
-
-  function openShopDay(theList, day, opener) {
-    const days = theList.shopping.days;
-    const lines = (shopData && shopData.byDay.get(day.id)) || [];
-    openDetailSheet({
-      title: `${day.label}, ${longDay(day.on)}`,
-      subtitle: `${countWords(lines.length)} for ${theList.title}`,
-      returnFocusTo: opener,
-      build(body, api) {
-        const ul = el('ul', { class: 'list-shop-lines' });
-        lines.forEach((line, i) => {
-          const li = el('li', { class: 'list-shop-line' }, [
-            el('span', { class: 'plan-home-name' }, [
-              el('span', { class: 'plan-home-meal', text: line.food.name }),
-              el('span', { class: 'plan-home-note', text: [qtyWords(line), line.need ? `for ${shortDay(line.need)}` : ''].filter(Boolean).join(' · ') })
-            ])
-          ]);
-          if (days.length > 1) {
-            const sel = el('select', { id: `shop-move-${i}`, class: 'list-shop-move' });
-            for (const d of days) {
-              const o = el('option', { value: d.id, text: `${d.label}, ${shortDay(d.on)}` });
-              if (d.id === day.id) o.selected = true;
-              sel.appendChild(o);
-            }
-            sel.addEventListener('change', async () => {
-              await moveToDay(theList, [line.food.id], sel.value);
-              if (destroyed) return;
-              shopSig = '';
-              announce(`${line.food.name} moved.`);
-              refresh();
-            });
-            li.appendChild(el('div', { class: 'list-shop-move-wrap' }, [
-              el('label', { for: sel.id, class: 'visually-hidden', text: `Shopping day for ${line.food.name}` }), sel
-            ]));
-          }
-          ul.appendChild(li);
-        });
-        if (!lines.length) body.appendChild(el('p', { class: 'field-hint', text: shopData ? 'Nothing on this day. Put meals from the list on days, or move things here.' : 'Still working it out. Try again in a moment.' }));
-        body.appendChild(ul);
-        if (day.sent_at) body.appendChild(el('p', { class: 'field-hint', text: 'These are on the shopping list already. Doing it again adds them again.' }));
-        const send = el('button', { type: 'button', class: 'btn btn-primary btn-block', text: 'Put these on the shopping list' });
-        send.disabled = !lines.length;
-        const drop = el('button', { type: 'button', class: 'btn btn-block', text: 'Remove this shopping day' });
-        body.append(send, drop);
-        send.addEventListener('click', async () => {
-          send.disabled = true;
-          const res = await sendDay(theList, day.id, lines);
-          if (destroyed) return;
-          send.disabled = false;
-          if (!res.ok) { showToast('That did not save. Check your signal and try again.'); return; }
-          api.close();
-          refresh();
-          const msg = `${countWords(res.data.added)} on the shopping list for ${shortDay(day.on)}.`;
-          showToast(msg); announce(msg);
-        });
-        drop.addEventListener('click', async () => {
-          await removeShopDay(theList, day.id);
-          if (destroyed) return;
-          api.close();
-          shopSig = '';
-          refresh();
-          announce('Shopping day removed.');
-        });
-      }
-    });
+    const days = shopDays(today);
+    const change = el('button', { type: 'button', class: 'btn btn-small', 'aria-haspopup': 'dialog', text: days.length ? 'Change' : 'Add days' });
+    change.addEventListener('click', () => openShopDays({ opener: change, todayIso: today, onChange: () => { if (!destroyed) paint(); } }));
+    const words = days.length
+      ? el('p', { class: 'list-shop-days', text: daysWords(days) })
+      : el('p', { class: 'field-hint', text: 'Add the days you shop. The food goes on the list.' });
+    const parts = [el('div', { class: 'list-group-head' }, [el('h2', { id: 'list-shop-h', text: 'Shopping days' }), change]), words];
+    if (days.length && mine().some(isPlaced)) parts.push(el('a', { class: 'card-link', href: '#/shopping', text: 'See the shopping list' }));
+    shopWrap.replaceChildren(...parts);
   }
 
   // ---- Things lists: tick off ---------------------------------------------

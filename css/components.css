@@ -1,4 +1,5 @@
-/* css/components.css — 13 Dec 2026 v140 */
+/* css/components.css — 15 Dec 2026 v141 */
+/* v141: shopping days (components/shopDays.js) on Shop and on a food list. */
 /* v140: the sides under Today's next meal (.today-next-with). */
 /* v139: Goes with and Ideas for the day on the plate; photos and marks in the meal picker. */
 /* v138: card marks (£, knives, prep and cook, kcal) on library rows. */
@@ -6263,3 +6264,16 @@ body.guide-on.guide-box-top #app-main { padding-bottom: 0; }
 .recipe-drink-text { font-weight: 600; }
 a.recipe-drink-text { display: inline-flex; align-items: center; min-height: var(--tap-min); }
 .recipe-drinks-toggle { margin: 0; }
+
+/* ---- Shopping days (15 Dec 2026, v141; components/shopDays.js) ---------- */
+.shop-days-list { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: flex; flex-direction: column; }
+.shop-days-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--tap-min); border-top: 1px solid var(--color-border); }
+.shop-days-row:first-child { border-top: 0; }
+.shop-days-row .btn-small { min-height: var(--tap-min); }
+.shop-days-name { font-weight: 600; }
+.shop-days-add { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2) var(--space-3); }
+.shop-days-add[hidden] { display: none; }
+.shop-days-add .field { flex: 1 1 10em; margin: 0; }
+.shop-days-add .btn { min-height: var(--tap-min); }
+.shop-days-one { margin: 0 0 var(--space-2); }
+.list-shop-days { margin: 0; font-weight: 600; }

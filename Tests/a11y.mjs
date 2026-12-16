@@ -895,11 +895,12 @@ const realPaths = new Set(allRoutes.map((r) => r.path));
 
 // 30 Nov 2026: the hub is built from the shared rows (components/pageHead.js).
 const kitLinks = [...kitMount.querySelectorAll('.row-group:not(.is-hearth) .row-link')];
-check('kitchen: the hub links to every kitchen page',
-  kitLinks.length === KITCHEN_PAGES.length,
+// 15 Dec 2026: plus Your lists, the same Lists as Plan's.
+check('kitchen: the hub links to every kitchen page, and Your lists',
+  kitLinks.length === KITCHEN_PAGES.length + 1 && kitLinks.some((a) => a.getAttribute('href') === '#/plan-lists'),
   `${kitLinks.length} links for ${KITCHEN_PAGES.length} pages`);
 check('kitchen: every link points at a route that exists',
-  kitLinks.every((a) => realPaths.has((a.getAttribute('href') || '').replace(/^#\//, ''))),
+  kitLinks.every((a) => realPaths.has((a.getAttribute('href') || '').replace(/^#\//, '').split('?')[0])),
   kitLinks.map((a) => a.getAttribute('href')).join(' '));
 // 30 Nov 2026: the shopping list is its own tab (Shop); Kitchen is recipes
 // and what's in, so it leads with your own meals.
