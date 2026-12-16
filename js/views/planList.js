@@ -1,4 +1,9 @@
-// js/views/planList.js — 15 Dec 2026 v14
+// js/views/planList.js — 16 Dec 2026 v15
+// v15 (Graeme, 16 Dec 2026): choose a thing and Find a recipe. Recipes like
+//     its name show at once; tap one to link it, and if it is on a day the
+//     plan gets the recipe too. None? Write it as a recipe, and it comes
+//     back linked. Every link here now updates the plan (data linkRecipe).
+//     An idea on a day is not a recipe, so it gets Find a recipe too.
 // v14 (Graeme, 15 Dec 2026): put something on a day and the list sorts itself
 //     by date: each day is a heading, soonest first; groups sit at their
 //     first day; what is not on a day yet comes last.
@@ -50,7 +55,7 @@ import { el, field } from '../lib/dom.js';
 import { announce } from '../lib/a11y.js';
 import { showToast } from '../components/toast.js';
 import { createActionBar } from '../components/actionBar.js';
-import { openDetailSheet } from '../components/detailSheet.js';
+import { openDetailSheet, afterSheetsClose } from '../components/detailSheet.js';
 import { confirmDialog } from '../components/confirmDialog.js';
 import { openDaySheet } from '../components/daySheet.js';
 import { loadHearth, isHearth } from '../data/hearth.js';
@@ -64,7 +69,7 @@ import {
   loadLists, readListsNow, itemsOf, groupsOf, summaryOf, isPlaced, shortDay, longDay,
   addItems, updateItem, updateList, setGroup, removeItems, restoreItems, placeItems, takeOff, SLOTS, MAX_GROUP,
   copyList, sameDayNextYear, copiedDays, setItemsDone, canManage, myUserId, visibilityWords, VISIBILITY, mayStartList,
-  ideasSlotOf } from '../data/planLists.js';
+  ideasSlotOf, linkRecipe } from '../data/planLists.js';
 
 // 12 Dec 2026: on To make, a group is the day it is made ("2026-12-13") or
 // "this-week"; those read as days, not codes.
@@ -202,8 +207,9 @@ export function render(mountEl) {
   const groupBtn = el('button', { type: 'button', class: 'btn', text: 'Group' });
   const offBtn = el('button', { type: 'button', class: 'btn', text: 'Take off days' });
   const editBtn = el('button', { type: 'button', class: 'btn', text: 'Edit' });
+  const findBtn = el('button', { type: 'button', class: 'btn', text: 'Find a recipe', 'aria-haspopup': 'dialog' });
   const removeBtn = el('button', { type: 'button', class: 'btn', text: 'Remove' });
-  actions.append(groupBtn, offBtn, editBtn, removeBtn);
+  actions.append(findBtn, groupBtn, offBtn, editBtn, removeBtn);
   const where = el('p', { class: 'field-hint lists-where', role: 'status' });
   // v8: shopping days for an event (Graeme, 4 Dec 2026).
   const shopWrap = el('section', { class: 'list-shop', 'aria-labelledby': 'list-shop-h' });
@@ -302,6 +308,7 @@ export function render(mountEl) {
     actions.hidden = !picked.length;
     offBtn.hidden = !picked.some(isPlaced);
     editBtn.hidden = picked.length !== 1;
+    findBtn.hidden = !(forFood() && picked.length === 1 && !hasRecipe(picked[0]));
     bar.setDisabled(!picked.length);
     bar.setLabel(picked.length && picked.every(isPlaced) ? 'Move to another day' : 'Put on a day');
   }
@@ -386,10 +393,16 @@ export function render(mountEl) {
 
   // ---- Writing --------------------------------------------------------
   let recipes = null; let recipesLoading = null;
+  let recipeIds = null;
+  // A recipe, not an idea: from the library, or one of your recipes. Until
+  // your recipes have loaded, a meal_id counts as one.
+  const hasRecipe = (i) => Boolean(i.library_slug) || (Boolean(i.meal_id) && (!recipeIds || recipeIds.has(i.meal_id)));
   function loadRecipes() {
     if (recipes || recipesLoading) return recipesLoading;
     recipesLoading = Promise.all([listMeals().catch(() => null), loadAllRecipes().catch(() => null)]).then(([m, l]) => {
+      // listMeals leaves ideas out, so these are real recipes only.
       const yours = m && m.ok ? (m.data || []).filter((x) => x && x.name).map((x) => ({ id: x.id, name: x.name, from: 'Yours' })) : [];
+      recipeIds = new Set(yours.map((x) => x.id));
       const lib = l && l.ok ? (l.data || []).filter((x) => x && x.name && !String(x.slug || '').startsWith('part-')).map((x) => ({ slug: x.slug, name: x.name, from: 'Library' })) : [];
       recipes = [...yours, ...lib];
       if (!destroyed) paintSuggest();
@@ -436,7 +449,7 @@ export function render(mountEl) {
   // After adding words that are not a recipe: link one, or write it as one.
   function offerAfter(item) {
     const found = recipes ? matchRecipes(item.name, recipes, 3) : [];
-    const write = el('a', { class: 'btn', href: `#/recipe-edit?name=${encodeURIComponent(item.name)}`, text: 'Write it as a recipe' });
+    const write = el('a', { class: 'btn', href: writeHref(item), text: 'Write it as a recipe' });
     const keep = el('button', { type: 'button', class: 'btn btn-quiet', text: 'Keep as words' });
     keep.addEventListener('click', () => { suggest.replaceChildren(); addInput.focus(); });
     const parts = [el('p', { class: 'list-suggest-h', text: found.length ? `Is “${item.name}” one of these?` : `“${item.name}” isn’t a recipe yet.` })];
@@ -444,7 +457,7 @@ export function render(mountEl) {
       const ul = el('ul', { class: 'list-find-results', 'aria-label': `Recipes for ${item.name}` });
       for (const { hit } of found) {
         ul.appendChild(hitButton(hit, async (h) => {
-          const res = await updateItem(item.id, { meal_id: h.id || null, library_slug: h.slug || null, name: h.name });
+          const res = await linkRecipe(item.id, h, await libraryMap(h));
           if (!res.ok) { showToast(res.error.message); return; }
           suggest.replaceChildren();
           refresh();
@@ -649,6 +662,66 @@ export function render(mountEl) {
     });
   });
 
+  // ---- v15: Find a recipe for a thing on the list --------------------------
+  const writeHref = (item) => `#/recipe-edit?name=${encodeURIComponent(item.name)}&list=${encodeURIComponent(listId)}&item=${encodeURIComponent(item.id)}`;
+  async function libraryMap(hit) {
+    if (!hit || !hit.slug) return null;
+    const lib = await loadAllRecipes().catch(() => null);
+    return new Map(((lib && lib.ok && lib.data) || []).map((r) => [r.slug, r]));
+  }
+
+  findBtn.addEventListener('click', () => {
+    const [item] = chosenItems();
+    if (item) openFind(item, findBtn);
+  });
+
+  function openFind(item, opener) {
+    openDetailSheet({
+      title: 'Find a recipe',
+      subtitle: isPlaced(item) ? `${item.name} · ${shortDay(item.placed_on)}` : item.name,
+      returnFocusTo: opener,
+      onClose: refresh,
+      build(body, api) {
+        const head = el('h3', { class: 'list-suggest-h', text: 'Looking…' });
+        const ul = el('ul', { class: 'list-find-results', 'aria-label': `Recipes for ${item.name}` });
+        const search = el('input', { id: 'list-find-other', type: 'search', autocomplete: 'off', enterkeyhint: 'search' });
+        const write = el('a', { class: 'btn', href: writeHref(item), text: 'Write it as a recipe' });
+        body.append(head, ul, field('Or search', search), el('div', { class: 'list-add-buttons' }, [write]));
+        async function pick(hit, b) {
+          b.disabled = true;
+          const res = await linkRecipe(item.id, hit, await libraryMap(hit));
+          if (destroyed) return;
+          if (!res.ok) { b.disabled = false; showToast(res.error.message); announce(res.error.message); return; }
+          chosen.clear();
+          api.close();
+          const words = isPlaced(item) ? `${hit.name}: on ${shortDay(item.placed_on)} with its recipe.` : `${hit.name}: recipe linked.`;
+          showToast(words); announce(words);
+        }
+        function show() {
+          const term = search.value.trim() || item.name;
+          const found = matchRecipes(term, recipes || [], 6);
+          ul.replaceChildren();
+          for (const { hit } of found) {
+            const b = el('button', { type: 'button', class: 'btn list-find-hit' }, [
+              el('span', { text: hit.name }), el('span', { class: 'list-find-from', text: hit.from })
+            ]);
+            b.addEventListener('click', () => pick(hit, b));
+            ul.appendChild(el('li', {}, [b]));
+          }
+          const own = !search.value.trim();
+          head.textContent = found.length
+            ? (own ? `Recipes like “${item.name}”` : 'Recipes that match')
+            : (own ? `No recipe called “${item.name}” yet.` : 'Nothing matches that.');
+          write.textContent = found.length ? 'None of these? Write it' : 'Write it as a recipe';
+        }
+        search.addEventListener('input', show);
+        Promise.resolve(loadRecipes()).then(() => { if (!destroyed) show(); });
+        if (recipes) show();
+        (ul.querySelector('button') || search).focus();
+      }
+    });
+  }
+
   editBtn.addEventListener('click', () => {
     const [item] = chosenItems();
     if (item) openEdit(item, editBtn);
@@ -713,7 +786,7 @@ export function render(mountEl) {
         }
         const recipe = el('section', { class: 'list-item-recipe', 'aria-labelledby': 'list-item-recipe-h' });
         recipe.appendChild(el('h3', { id: 'list-item-recipe-h', text: 'Recipe' }));
-        if (item.meal_id || item.library_slug) {
+        if (hasRecipe(item)) {
           const href = item.meal_id ? `#/recipe?m=${encodeURIComponent(item.meal_id)}` : `#/recipe?r=${encodeURIComponent(item.library_slug)}`;
           recipe.appendChild(el('a', { class: 'card-link', href, text: 'Open the recipe' }));
           const unlink = el('button', { type: 'button', class: 'btn', text: 'Use a different recipe' });
@@ -728,7 +801,7 @@ export function render(mountEl) {
           recipeFinder(recipe, {
             label: 'Link a recipe',
             async onPick(hit) {
-              const res = await updateItem(item.id, { meal_id: hit.id || null, library_slug: hit.slug || null });
+              const res = await linkRecipe(item.id, hit, await libraryMap(hit));
               if (!res.ok) { showToast(res.error.message); return; }
               api.close();
               announce(`Linked to ${hit.name}.`);
@@ -845,7 +918,7 @@ export function render(mountEl) {
           if (!ok) return;
           await updateList(listId, { archived: true });
           api.close();
-          window.location.hash = '#/plan-lists';
+          afterSheetsClose(() => { window.location.hash = '#/plan-lists'; });
           showToast(`${theList.title} deleted.`);
         });
         // v7: Use this list again lives here, with the list's other settings.
@@ -932,6 +1005,8 @@ export function render(mountEl) {
     paint();
     if (res.data.from === 'phone') where.textContent = 'Kept on this phone for now. It joins your household when it can.';
   });
+  // v15: knowing which meals are only ideas decides who gets Find a recipe.
+  if (forFood()) Promise.resolve(loadRecipes()).then(() => { if (!destroyed) paint(); });
 
   return () => { destroyed = true; };
 }

@@ -1,4 +1,5 @@
-// js/views/upkeepRooms.js — 1 Dec 2026 v3
+// js/views/upkeepRooms.js — 16 Dec 2026 v4
+// v4: a new room opens after the sheet has closed (detailSheet v5), so the late back step can't undo it.
 // v3: Jobs you’ve stopped, at the foot, when there are any.
 // v2 (Graeme: "I need to be able to edit rooms ... I also have extra rooms
 // ... and we call it different names"). From the canvas, "Your rooms":
@@ -16,7 +17,7 @@ import { myRooms, addRoom, syncRooms, readPets, PET_TYPES } from '../data/homeRo
 import { freshness } from '../lib/choreCoach.js';
 import { ROUTES, roomIcon, isoToday } from '../components/upkeepParts.js';
 import { pageHead, linkRow } from '../components/pageHead.js';
-import { openDetailSheet } from '../components/detailSheet.js';
+import { openDetailSheet, afterSheetsClose } from '../components/detailSheet.js';
 
 export function render(mountEl) {
   const controller = new AbortController();
@@ -87,7 +88,7 @@ export function render(mountEl) {
         if (!res.ok) { err.textContent = res.error.message; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', 'new-room-err'); input.focus(); return; }
         api.close();
         announce(`${res.data.name} added. Add its jobs next.`);
-        window.location.hash = `${ROUTES.room}?room=${encodeURIComponent(res.data.key)}`;
+        afterSheetsClose(() => { window.location.hash = `${ROUTES.room}?room=${encodeURIComponent(res.data.key)}`; });
       });
       sheet.appendChild(form);
       setTimeout(() => input.focus(), 0);

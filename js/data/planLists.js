@@ -1,4 +1,8 @@
-// js/data/planLists.js — 12 Dec 2026 v8
+// js/data/planLists.js — 16 Dec 2026 v9
+// v9: linkRecipe — a thing on a list gets its recipe, and if it is already
+//     on a day the plan swaps the idea for the recipe there too.
+//     relinkEntry — when the plate swaps an idea for a recipe, the list item
+//     follows (Graeme: "fix items in the list retrospectively").
 // v8: addToPool() — a recipe straight into Not on a day yet (persona trace J1.pool).
 // v7: ideas lists. A food list named for a meal ("Lunch ideas", "Dinner", "Breakfasts")
 // is a standing set of options for that meal: it shows on every plate of that meal,
@@ -660,6 +664,54 @@ export async function updateItem(id, patch = {}) {
   if (patch.library_slug !== undefined) item.library_slug = patch.library_slug || null;
   const where = await mirror(state, { items: [id] });
   return { ok: true, data: cleanItem(item), where };
+}
+
+/**
+ * Gives a list item its recipe. On a day already, the plan's idea is
+ * swapped for the recipe on the same day and slot.
+ * @param hit { id } one of yours, or { slug, name } from the library
+ */
+export async function linkRecipe(itemId, hit, libraryBySlug = null) {
+  const state = readLocal();
+  const item = state.items.find((i) => i.id === itemId);
+  if (!item) return { ok: false, error: new Error('That has gone from the list.') };
+  const link = { meal_id: hit.id || null, library_slug: hit.slug || null };
+  if (item.placed_entry_id && item.placed_on) {
+    if (isOffline()) return { ok: false, error: new Error('Changing a meal on a day needs a signal.') };
+    const meal = await mealFor({ ...item, ...link }, libraryBySlug);
+    if (!meal.ok) return meal;
+    const keys = planKeys(item.placed_on);
+    const added = await addPlanEntry({ meal_id: meal.id, ...keys, slot: item.placed_slot || 'dinner', is_leftover: Boolean(item.kept) });
+    if (!added.ok) return added;
+    const old = item.placed_entry_id;
+    const gone = await removePlanEntry(old);
+    if (!gone.ok && !/not found|no rows/i.test(String(gone.error && gone.error.message))) {
+      await removePlanEntry(added.data.id);
+      return { ok: false, error: gone.error };
+    }
+    link.meal_id = meal.id;
+    item.placed_entry_id = added.data.id;
+  }
+  item.meal_id = link.meal_id;
+  item.library_slug = link.library_slug;
+  if (hit.name) item.name = tidy(hit.name, MAX_NAME) || item.name;
+  const where = await mirror(state, { items: [itemId] });
+  requestListSync();
+  return { ok: true, data: cleanItem(item), where };
+}
+
+/** The plate swapped an idea for a recipe: the list item that put it there follows. */
+export async function relinkEntry(oldEntryId, newEntryId, { meal_id = null, name = '' } = {}) {
+  const state = readLocal();
+  const touched = state.items.filter((i) => i.placed_entry_id && i.placed_entry_id === oldEntryId);
+  if (!touched.length) return { ok: true, data: { relinked: 0 } };
+  for (const item of touched) {
+    item.placed_entry_id = newEntryId;
+    if (meal_id) { item.meal_id = meal_id; item.library_slug = null; }
+    if (name) item.name = tidy(name, MAX_NAME) || item.name;
+  }
+  await mirror(state, { items: touched.map((i) => i.id) });
+  return { ok: true, data: { relinked: touched.length } };
 }
 
 /** Ticks things off a things list, or back on. */
