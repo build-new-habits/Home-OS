@@ -1,4 +1,5 @@
-// service-worker.js — 16 Dec 2026 v241
+// service-worker.js — 19 Dec 2026 v242
+// v242: cache v330, Send this list: the text day by day, Send or Download as text (planList v16); components.css v142.
 // v241: cache v329, Find a recipe on a list (planList v15, planLists v9, recipeEditor v9); Find a recipe on the plate works (detailSheet v5, planPlate v15).
 // v240: cache v328, shopping days are dates (components/shopDays.js, new; shopTrips v5, listWindow v4, kitchenShop v26); lists sort by date and sit in Kitchen too (planList v14, kitchen v10); Plan goes back four weeks (planHome v10); components.css v141.
 // v239: cache v313, Seasons has a row on Upkeep.
@@ -385,7 +386,7 @@
 //
 // Precache is all-or-nothing: cache.addAll() rejects the whole install if
 // any single path 404s, so every path below must be verified to return 200.
-const CACHE_NAME = 'home-os-shell-v329';
+const CACHE_NAME = 'home-os-shell-v330';
 const SCOPE = self.registration.scope; // e.g. https://<user>.github.io/Home-OS/
 const SHELL_FILES = [
   './js/lib/choreCoach.js',
@@ -519,9 +520,9 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './404.html',
   './assets/icons/icon.svg',
-  './css/tokens.css?v=329',
-  './css/base.css?v=329',
-  './css/components.css?v=329',
+  './css/tokens.css?v=330',
+  './css/base.css?v=330',
+  './css/components.css?v=330',
   './js/config.js',
   './js/supabaseClient.js',
   './js/vendor/supabase-js.js',

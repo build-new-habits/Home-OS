@@ -606,7 +606,18 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   await settle(120);
   const edit = byText('button', /^Edit$/);
   check('Edit is beside the name', !!edit && !!edit.closest('.list-title-row'));
-  check('Send sits beside Edit (13 Dec 2026)', !!document.querySelector('.list-title-row button[aria-label="Send this list to someone"]'));
+  const sendBtn = document.querySelector('.list-title-row button[aria-label="Send or download this list"]');
+  check('Send sits beside Edit (13 Dec 2026)', !!sendBtn);
+  // 19 Dec 2026: Send opens a sheet with the text, Send and Download as text.
+  if (sendBtn) {
+    sendBtn.click();
+    await settle(40);
+    const sheet = document.querySelector('.sheet[role="dialog"]');
+    check('Send opens a sheet with the list as text', !!sheet && /^Mrs/.test(sheet.querySelector('.list-send-text')?.textContent || ''));
+    check('the sheet offers Download as text', !!sheet && [...sheet.querySelectorAll('button')].some((b) => b.textContent === 'Download as text'));
+    sheet?.querySelector('.sheet-close, button[aria-label^="Close"]')?.click();
+    await settle(40);
+  }
   edit.click();
   await settle();
   const t = document.getElementById('list-edit-title');
@@ -697,6 +708,29 @@ check('ticked stays ticked when the page comes back', (await (async () => { awai
   check('within a day, breakfast before dinner', s[1].items.map((i) => i.id).join() === 'd,b');
   check('a group keeps its unplaced things after its placed ones', s[2].items.map((i) => i.id).join() === 'e,f');
   check('nothing placed: one plain section', PL.sectionsByDate([{ id: 'x', name: 'Chilli' }]).length === 1);
+}
+
+// ---- 19 Dec 2026: Send this list as text, day by day ---------------------------
+{
+  const PL = await imp('js/views/planList.js');
+  const items = [
+    { id: 'a', name: 'Trifle' },
+    { id: 'b', name: 'Turkey crown', placed_entry_id: 'e1', placed_on: '2026-12-25', placed_slot: 'dinner' },
+    { id: 'd', name: 'Smoked salmon blinis', placed_entry_id: 'e3', placed_on: '2026-12-25', placed_slot: 'breakfast' },
+    { id: 'c', name: 'Gammon', placed_entry_id: 'e2', placed_on: '2026-12-24', placed_slot: 'dinner' },
+    { id: 'e', name: 'Cheese board', group_name: 'Boxing Day' },
+    { id: 'f', name: 'Old idea', removed: true },
+    { id: 'g', name: 'Bought', done: true }
+  ];
+  const text = PL.listText({ title: 'Christmas food', occasion_date: '2026-12-25' }, items);
+  const want = ['Christmas food', 'For Friday 25 December', '', 'Thursday 24 December', '• Dinner: Gammon', '',
+    'Friday 25 December', '• Breakfast: Smoked salmon blinis', '• Dinner: Turkey crown', '',
+    'Not on a day yet', '• Trifle', '• Cheese board (Boxing Day)'].join('\n');
+  check('list as text: days soonest first, meal named, not on a day last', text === want, text);
+  check('list as text: done and removed things left out', !/Old idea|Bought/.test(text));
+  check('list as text: nothing placed reads as a plain list', PL.listText({ title: 'Ideas' }, [{ name: 'Chilli' }]) === 'Ideas\n\nOn the list\n• Chilli');
+  check('list as text: an empty list says so', /Nothing on this list yet/.test(PL.listText({ title: 'X' }, [])));
+  check('a safe file name', PL.listFileName('Christmas food') === 'Christmas food.txt' && PL.listFileName('Mum & Dad’s / tea?') === 'Mum Dad s tea.txt' && PL.listFileName('') === 'List.txt');
 }
 
 // ---- 4 Dec 2026: Free plans for one, Hearth for the household ------------------
