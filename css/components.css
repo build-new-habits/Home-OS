@@ -1,4 +1,5 @@
-/* css/components.css — 15 Dec 2026 v141 */
+/* css/components.css — 19 Dec 2026 v142 */
+/* v142: Send this list sheet (.list-send-text, .list-send-actions). */
 /* v141: shopping days (components/shopDays.js) on Shop and on a food list. */
 /* v140: the sides under Today's next meal (.today-next-with). */
 /* v139: Goes with and Ideas for the day on the plate; photos and marks in the meal picker. */
@@ -6192,6 +6193,13 @@ details.upkeep-day[open] > .upkeep-day-summary::after { transform: rotate(90deg)
 .upkeep-heavy-h { font-size: var(--text-lg); margin: 0 0 var(--space-1); }
 .shop-have-mode { margin: 0 0 var(--space-3); }
 .list-title-actions { display: flex; gap: var(--space-2); align-items: center; }
+/* 19 Dec 2026 — Send this list: the text, then Send / Download as text */
+.list-send-text { font-family: var(--font-body); font-size: var(--text-base); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
+  margin: var(--space-3) 0; padding: var(--space-3); background: var(--color-surface-raised); color: var(--color-text);
+  border: 1px solid var(--color-border); border-radius: var(--radius-md); max-height: 50vh; overflow-y: auto; }
+.list-send-text:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
+.list-send-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.list-send-actions .btn { flex: 1 1 auto; min-height: var(--tap-min); }
 
 /* 13 Dec 2026 — How-to guides: Help, How do I…?, Guide me through it */
 .help-bar { display: flex; justify-content: flex-end; gap: var(--space-2); padding: var(--space-2) var(--space-4) 0; max-width: 48rem; margin: 0 auto; }

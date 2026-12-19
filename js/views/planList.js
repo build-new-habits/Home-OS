@@ -1,4 +1,10 @@
-// js/views/planList.js — 16 Dec 2026 v15
+// js/views/planList.js — 19 Dec 2026 v16
+// v16 (Graeme, 19 Dec 2026: "share my Christmas food list with my wife …
+//     download it as text … the meals and the days we've assigned them to").
+//     Send opens one sheet: the list as text, day by day with the meal
+//     (lunch, dinner…), then what is not on a day yet. Send it from your
+//     phone, or Download as text (a .txt file). It says who in the house
+//     can already see it in the app.
 // v15 (Graeme, 16 Dec 2026): choose a thing and Find a recipe. Recipes like
 //     its name show at once; tap one to link it, and if it is on a day the
 //     plan gets the recipe too. None? Write it as a recipe, and it comes
@@ -138,6 +144,49 @@ export function sectionsByDate(items = []) {
   return [...dated, ...undated];
 }
 
+const SLOT_LABEL = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack', drink: 'Drink' };
+
+/**
+ * v16: a list as plain text, to send or download. Each day is a heading
+ * ("Friday 25 December"), soonest first, its meals in time order with the
+ * meal they are for; what is not on a day yet comes last. Group names are
+ * kept in brackets. Done or removed things are left out. Pure.
+ */
+export function listText(theList = {}, items = []) {
+  const title = (theList.title || 'List').trim();
+  const live = items.filter((i) => i && !i.done && !i.removed);
+  const lines = [title];
+  if (theList.occasion_date) lines.push(`For ${longDay(theList.occasion_date)}`);
+  const days = new Map();
+  const waiting = [];
+  for (const item of live) {
+    if (isPlaced(item)) {
+      if (!days.has(item.placed_on)) days.set(item.placed_on, []);
+      days.get(item.placed_on).push(item);
+    } else waiting.push(item);
+  }
+  const extra = (i) => (i.group_name ? ` (${groupWords(i.group_name)})` : '');
+  for (const on of [...days.keys()].sort()) {
+    lines.push('', longDay(on) || on);
+    for (const i of days.get(on).sort(byTime)) {
+      const slot = SLOT_LABEL[i.placed_slot];
+      lines.push(`• ${slot ? `${slot}: ` : ''}${i.name}${extra(i)}`);
+    }
+  }
+  if (waiting.length) {
+    lines.push('', days.size ? 'Not on a day yet' : 'On the list');
+    for (const i of waiting) lines.push(`• ${i.name}${extra(i)}`);
+  }
+  if (!live.length) lines.push('', 'Nothing on this list yet.');
+  return lines.join('\n');
+}
+
+/** A file name for the list's text: "Christmas food.txt". Pure. */
+export function listFileName(title = '') {
+  const safe = String(title).replace(/[^\p{L}\p{N} ._-]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+  return `${safe || 'List'}.txt`;
+}
+
 /** "Turkey, roast potatoes and 3 more". Pure. */
 export function namesWords(items = []) {
   const names = items.map((i) => i.name);
@@ -162,20 +211,53 @@ export function render(mountEl) {
   const reuse = el('button', { type: 'button', class: 'btn list-edit', text: 'Use this list again', 'aria-haspopup': 'dialog' });
   // v12 (13 Dec 2026): send the list to family, as text. You send it from
   // your own phone; nothing is sent for you.
-  const sendList = el('button', { type: 'button', class: 'btn btn-small list-edit', text: 'Send', 'aria-label': 'Send this list to someone' });
-  sendList.addEventListener('click', async () => {
+  // v16: one sheet: the text day by day, Send it, or Download as text.
+  const sendList = el('button', { type: 'button', class: 'btn btn-small list-edit', text: 'Send', 'aria-haspopup': 'dialog', 'aria-label': 'Send or download this list' });
+  sendList.addEventListener('click', () => {
     const t = list() || {};
-    const items = mine().filter((i) => !i.done);
-    const lines = [t.title || 'List', ...items.map((i) => `• ${i.name}${i.placed_on ? ` (${shortDay(i.placed_on)})` : (i.group_name ? ` (${groupWords(i.group_name)})` : '')}`)];
-    const text = lines.join('\n');
-    try {
-      if ('share' in navigator) { await navigator.share({ title: t.title || 'List', text }); return; }
-      await navigator.clipboard.writeText(text);
-      showToast('Copied. Paste it into a message.');
-    } catch (err) {
-      if (err && err.name === 'AbortError') return;
-      showToast('That didn’t copy. Try again.');
-    }
+    const text = listText(t, mine());
+    openDetailSheet({
+      title: 'Send this list',
+      subtitle: 'The meals and the days they are on.',
+      returnFocusTo: sendList,
+      build(body, api) {
+        const who = visibilityWords(t, members);
+        body.appendChild(el('p', { class: 'field-hint', text: who
+          ? `In the app: ${who.charAt(0).toLowerCase()}${who.slice(1)}. Change it in Edit.`
+          : 'Everyone in your household already sees this list in the app.' }));
+        const preview = el('pre', { class: 'list-send-text', tabindex: '0', 'aria-label': 'The list as text', text });
+        body.appendChild(preview);
+        const send = el('button', { type: 'button', class: 'btn btn-primary', text: 'Send' });
+        send.addEventListener('click', async () => {
+          try {
+            if ('share' in navigator) { await navigator.share({ title: t.title || 'List', text }); api.close(); return; }
+            await navigator.clipboard.writeText(text);
+            showToast('Copied. Paste it into a message.');
+            api.close();
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+            showToast('That didn’t send. Try Download as text.');
+          }
+        });
+        const download = el('button', { type: 'button', class: 'btn', text: 'Download as text' });
+        download.addEventListener('click', () => {
+          try {
+            const blob = new Blob([text + '\n'], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = el('a', { href: url, download: listFileName(t.title) });
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            announce(`Downloaded ${listFileName(t.title)}.`);
+            showToast('Saved to your downloads.');
+          } catch {
+            showToast('That didn’t download. Try again.');
+          }
+        });
+        body.appendChild(el('div', { class: 'list-send-actions' }, [send, download]));
+      }
+    });
   });
   mountEl.append(back, el('div', { class: 'list-title-row' }, [h1, el('div', { class: 'list-title-actions' }, [sendList, editList])]), meta);
 
